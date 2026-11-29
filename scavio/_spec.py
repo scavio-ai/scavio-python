@@ -54333,7 +54333,10 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
             "and end dates. Pass item_id for one item or item_ids for several. With "
             "include_online_stock, each item adds online_stock: the live ship-to-home status "
             "(in_stock, low_stock, out_of_stock, back_order, presell, ship_restricted, or no_record) "
-            "and estimated_delivery_date for zip, including items search does not return."
+            "and estimated_delivery_date for zip, including items search does not return. That is "
+            "distribution-center stock: a limited drop can read in_stock while its page is closed. "
+            "With include_storefront_status, each item adds storefront_status: open, waiting_room, "
+            "event_ended, page_unavailable or unknown, read from the product page itself."
         ),
         params=(
             # item_id stays positional (with a None default) so the common
@@ -54361,12 +54364,19 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
                 "code with country 'ca'. Defaults to 98101 (us) / M5V 2T6 (ca). Only with "
                 "include_online_stock.",
             ),
+            _bool(
+                "include_storefront_status",
+                "Add whether each item's costco.com / costco.ca page can be shopped right now as "
+                "storefront_status (us and ca only). For restock alerts, require online_stock "
+                "in_stock and storefront_status open.",
+            ),
         ),
         one_of=(("item_id", "item_ids"),),
         credits=1,
         credits_note=(
             "1 credit per call. With include_online_stock, 1 credit per 5 lookups counting the "
-            "product call: 1-4 ids = 1, 9 = 2, 20 = 5."
+            "product call: 1-4 ids = 1, 9 = 2, 20 = 5. include_storefront_status adds 2 credits "
+            "per id."
         ),
     ),
     Endpoint(

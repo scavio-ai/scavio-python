@@ -12652,3 +12652,9 @@ def test_aliexpress_1129_paths_credits_timeouts():
 
 def test_google_trends_compare_is_3_credits_in_the_note():
     assert "3 credits" in ENDPOINTS["google_trends"].credits_note
+
+
+def test_costco_product_carries_the_storefront_status_param():
+    params = {p.name for p in ENDPOINTS["costco_product"].params}
+    assert "include_storefront_status" in params
+    assert "2 credits" in ENDPOINTS["costco_product"].credits_note
