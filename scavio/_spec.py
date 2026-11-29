@@ -48469,6 +48469,192 @@ _MEIJER_ENDPOINTS: tuple[Endpoint, ...] = (
 
 
 
+# ====== 2026-11-29: AliExpress catch-up ======
+# From backend src/routes/aliexpress.ts (6 endpoints, 1 credit each). product,
+# seller and seller_products typically answer in 20-60 s and are retried on the
+# server, so their timeout floor is 240 s; the listing endpoints get 90 s.
+
+_ALI_PRODUCT_ID_DOC = (
+    "AliExpress product id or product URL. Both id spaces are accepted (canonical "
+    "1005..., or the 3256... alias search pages emit), e.g. 1005006677984952."
+)
+_ALI_STORE_ID_DOC = (
+    "AliExpress store id, or any storefront URL containing /store/<id>, e.g. "
+    "1101547016. product() returns its seller's store_id when the page shows it."
+)
+_ALI_LISTING_PARAMS: tuple[Param, ...] = (
+    _int("page", "Results page, 1-based (60 items per full page)."),
+    _lit(
+        "sort_by",
+        ("best_match", "orders", "price_low", "price_high"),
+        "Sort order. Default best_match; orders sorts by units sold.",
+    ),
+    _float("min_price", "Minimum price, in the selected currency."),
+    _float("max_price", "Maximum price, in the selected currency."),
+    _str(
+        "ship_from",
+        "Only items shipped from this 2-letter country (e.g. US for local warehouses, "
+        "CN). Omit for all origins.",
+    ),
+    _bool("free_shipping", "Only items with free shipping."),
+    _str(
+        "ship_to",
+        "2-letter ISO destination country, default US. Changes prices, VAT, delivery "
+        "estimates and which items appear at all.",
+    ),
+    _str("currency", "3-letter ISO currency for returned prices, default USD."),
+)
+_ALI_LISTING_RETURNS = (
+    "Returns data {ship_to, currency, page, page_size, total_results, total_pages, "
+    "products [{pos, product_id, title, url, image, images, currency, price, "
+    "price_formatted, original_price, original_price_formatted, discount_percent, "
+    "tax_rate, sku_id, rating, sold_text, sold, exact_sold, ship_from, free_shipping, "
+    "delivery {min_days, max_days, date_from, date_to}, tags, sponsored, store_name, "
+    "company_name}], products_count, count}. With min_price or max_price set, "
+    "total_results is null (AliExpress reports a broadened count)."
+)
+
+_ALIEXPRESS_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="aliexpress_search",
+        namespace="aliexpress",
+        method="search",
+        http="POST",
+        path="/api/v1/aliexpress/search",
+        summary=(
+            "Search AliExpress products: prices with discounts, ratings, units sold, "
+            "delivery estimates, ship-from country and images, plus related search terms. "
+            + _ALI_LISTING_RETURNS
+            + " Search also returns query and related_searches. 1 credit."
+        ),
+        params=(
+            _req("query", "Search terms (1-500 characters), e.g. usb c hub."),
+            _str("category_id", "Restrict the search to one AliExpress category id, e.g. 44."),
+            *_ALI_LISTING_PARAMS,
+        ),
+        credits=1,
+        min_timeout=90.0,
+    ),
+    Endpoint(
+        key="aliexpress_category",
+        namespace="aliexpress",
+        method="category",
+        http="POST",
+        path="/api/v1/aliexpress/category",
+        summary=(
+            "Products within an AliExpress category, with the same product shape and "
+            "filters as search. Sort by orders for the category's best sellers. "
+            + _ALI_LISTING_RETURNS
+            + " Category also returns category_id and category_path [{name, url}]. 1 credit."
+        ),
+        params=(
+            _req(
+                "category_id",
+                "AliExpress category id (the number in a /category/<id>/... URL), e.g. 44.",
+            ),
+            *_ALI_LISTING_PARAMS,
+        ),
+        credits=1,
+        min_timeout=90.0,
+    ),
+    Endpoint(
+        key="aliexpress_reviews",
+        namespace="aliexpress",
+        method="reviews",
+        http="POST",
+        path="/api/v1/aliexpress/reviews",
+        summary=(
+            "Customer reviews for an AliExpress product: text with English translation, "
+            "star rating, buyer country, per-SKU variant, photos, votes and the product's "
+            "rating breakdown. Up to 50 reviews per call. Returns data {product_id, page, "
+            "page_size, filter, total_reviews, total_pages, reviews_pool, summary "
+            "{average_rating, total_ratings, five_star ... one_star, five_star_rate ... "
+            "one_star_rate, positive_rate, negative_rate}, impressions [{text, count, "
+            "emotion}], reviews [{id, rating, text, translation, author, anonymous, "
+            "country, date, sku, sku_id, images, thumbnails, ...}], count}. When "
+            "AliExpress pools reviews across sellers of the same item, reviews_pool is "
+            "merged_similar_products. 1 credit."
+        ),
+        params=(
+            _req("product_id", _ALI_PRODUCT_ID_DOC),
+            _int("page", "Reviews page, 1-based."),
+            _int("page_size", "Reviews per page, 1-50. Default 20."),
+            _lit(
+                "filter",
+                ("all", "image", "local", "additional", "with_personal"),
+                "all (default), image (with photos), local (buyer's country), additional "
+                "(follow-up reviews), with_personal (with personal info).",
+            ),
+        ),
+        credits=1,
+        min_timeout=90.0,
+    ),
+    Endpoint(
+        key="aliexpress_product",
+        namespace="aliexpress",
+        method="product",
+        http="POST",
+        path="/api/v1/aliexpress/product",
+        summary=(
+            "Full details for one AliExpress product. Returns data {product_id, url, "
+            "title, currency, price, original_price, discount_percent, rating, "
+            "review_count, seller_name, store_id, store_url, seller_positive_rate, "
+            "seller_followers, seller_sales, total_sales, variants [{name, selected, "
+            "options, option_count}], images, image_count, free_shipping, "
+            "has_specifications}. Seller fields are null when the page does not show "
+            "them. Typically responds in 20-60 seconds; the request timeout is raised "
+            "to at least 240 s. 1 credit."
+        ),
+        params=(
+            _req("product_id", _ALI_PRODUCT_ID_DOC),
+            _str("ship_to", "2-letter ISO destination country, default US."),
+            _str("currency", "3-letter ISO currency for returned prices, default USD."),
+        ),
+        credits=1,
+        min_timeout=240.0,
+    ),
+    Endpoint(
+        key="aliexpress_seller",
+        namespace="aliexpress",
+        method="seller",
+        http="POST",
+        path="/api/v1/aliexpress/seller",
+        summary=(
+            "An AliExpress storefront's profile. Returns data {store_id, store_url, name, "
+            "positive_feedback_rate, followers, rating, opened, product_count}; fields "
+            "AliExpress does not publish for that store are null. The seller's "
+            "positive-feedback rate is usually on the product() response instead. "
+            "Typically responds in 20-60 seconds; the request timeout is raised to at "
+            "least 240 s. 1 credit."
+        ),
+        params=(_req("store_id", _ALI_STORE_ID_DOC),),
+        credits=1,
+        min_timeout=240.0,
+    ),
+    Endpoint(
+        key="aliexpress_seller_products",
+        namespace="aliexpress",
+        method="seller_products",
+        http="POST",
+        path="/api/v1/aliexpress/seller-products",
+        summary=(
+            "An AliExpress seller's catalogue, 30 items per page, with total_products "
+            "reporting the full size: per item the id, title, price, list price, "
+            "currency, rating, order count and image. Storefronts that publish no "
+            "catalogue return 404. Typically responds in 20-60 seconds; the request "
+            "timeout is raised to at least 240 s. 1 credit."
+        ),
+        params=(
+            _req("store_id", _ALI_STORE_ID_DOC),
+            _int("page", "Catalogue page, 1-based (30 items per page)."),
+        ),
+        credits=1,
+        min_timeout=240.0,
+    ),
+)
+
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -48785,7 +48971,11 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
         path="/api/v2/google/trends",
         summary="Google Trends interest data.",
         params=(
-            _req("query", "Search term(s); comma-separated for comparisons."),
+            _req(
+                "query",
+                "Search term(s); up to 5 comma-separated terms to compare them. "
+                "Comparing 2-5 terms costs 3 credits.",
+            ),
             _str("geo", "Location code (e.g. 'US', 'GB', 'US-CA')."),
             _HL,
             _str("date", "Time range (e.g. 'today 12-m', 'now 7-d')."),
@@ -48798,6 +48988,10 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
             _str("cat", "Category id."),
             _lit("gprop", ("images", "news", "youtube", "froogle"), "Google property filter."),
             _lit("region", ("COUNTRY", "REGION", "DMA", "CITY"), "Resolution for GEO_MAP data."),
+        ),
+        credits_note=(
+            "Costs 1 credit for one term, 3 credits when query compares 2-5 "
+            "comma-separated terms."
         ),
     ),
     Endpoint(
@@ -53007,7 +53201,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
             "Ranked Google Play apps: package name, title, developer, rating, install count, price and "
             "IAP range, content rating, icon and screenshots. A branded query returns the hero card as "
             "result 1 in the same row shape, plus Play's related-query rail. NO PAGINATION - one shelf "
-            "of about 30 apps. Costs 2 credits."
+            "of about 19-22 apps. Costs 2 credits."
         ),
         params=(
             _req(
@@ -66046,6 +66240,8 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_RSCOMPONENTS_ENDPOINTS,
     # ====== batch 9 2026-11-28: Meijer ======
     *_MEIJER_ENDPOINTS,
+    # ====== 2026-11-29: AliExpress catch-up ======
+    *_ALIEXPRESS_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -73060,6 +73256,7 @@ NAMESPACES: tuple[str, ...] = (
     "mouser",
     "rscomponents",
     "meijer",
+    "aliexpress",
 )
 
 

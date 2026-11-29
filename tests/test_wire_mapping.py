@@ -729,6 +729,7 @@ BODY_PRICED_KEYS = {
     "ferguson_search",
     "ferguson_product",
     "digikey_product",
+    "google_trends",
 }
 
 
@@ -12615,3 +12616,39 @@ def test_meijer_1128_one_of_is_enforced(key):
     client = ScavioClient(api_key="sk_test")
     with pytest.raises(ScavioError):
         getattr(client.meijer, ep.method)()
+
+
+# --- 2026-11-29: AliExpress catch-up ---
+
+ALIEXPRESS_1129 = {
+    "search": ("search", 90.0),
+    "category": ("category", 90.0),
+    "reviews": ("reviews", 90.0),
+    "product": ("product", 240.0),
+    "seller": ("seller", 240.0),
+    "seller_products": ("seller-products", 240.0),
+}
+
+
+def test_aliexpress_1129_paths_credits_timeouts():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "aliexpress"}
+    assert sorted(eps) == sorted(ALIEXPRESS_1129)
+    for method, (segment, floor) in ALIEXPRESS_1129.items():
+        ep = eps[method]
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/aliexpress/{segment}", ep.key
+        assert ep.credits == 1 and ep.credits_note is None, ep.key
+        assert ep.min_timeout == floor, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+    assert [p.name for p in eps["search"].required_params] == ["query"]
+    assert [p.name for p in eps["category"].required_params] == ["category_id"]
+    for method in ("reviews", "product"):
+        assert [p.name for p in eps[method].required_params] == ["product_id"], method
+    for method in ("seller", "seller_products"):
+        assert [p.name for p in eps[method].required_params] == ["store_id"], method
+
+
+def test_google_trends_compare_is_3_credits_in_the_note():
+    assert "3 credits" in ENDPOINTS["google_trends"].credits_note

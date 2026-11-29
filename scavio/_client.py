@@ -117,6 +117,7 @@ from ._namespaces_sync import (
     _McmasterNamespace,
     _MediaExpertNamespace,
     _MeijerNamespace,
+    _AliExpressNamespace,
     _MenardsNamespace,
     _MercadoLibreNamespace,
     _MercariNamespace,
@@ -469,6 +470,7 @@ class ScavioClient:
         self.mouser = _MouserNamespace(self)
         self.rscomponents = _RscomponentsNamespace(self)
         self.meijer = _MeijerNamespace(self)
+        self.aliexpress = _AliExpressNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

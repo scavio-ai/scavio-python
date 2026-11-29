@@ -209,6 +209,7 @@ __all__ = [
     "_AsyncMouserNamespace",
     "_AsyncRscomponentsNamespace",
     "_AsyncMeijerNamespace",
+    "_AsyncAliExpressNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -706,10 +707,11 @@ class _AsyncGoogleNamespace:
     ) -> dict[str, Any]:
         """Google Trends interest data.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit for one term, 3 credits when query compares 2-5 comma-separated terms.
+        Returns the API response as a dict.
 
         Args:
-            query: Search term(s); comma-separated for comparisons.
+            query: Search term(s); up to 5 comma-separated terms to compare them. Comparing 2-5 terms costs 3 credits.
             geo: Location code (e.g. 'US', 'GB', 'US-CA').
             hl: UI language (ISO 639-1, e.g. 'en').
             date: Time range (e.g. 'today 12-m', 'now 7-d').
@@ -4800,7 +4802,7 @@ class _AsyncGooglePlayNamespace:
         gl: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Ranked Google Play apps: package name, title, developer, rating, install count, price and IAP range, content rating, icon and screenshots. A branded query returns the hero card as result 1 in the same row shape, plus Play's related-query rail. NO PAGINATION - one shelf of about 30 apps. Costs 2 credits.
+        """Ranked Google Play apps: package name, title, developer, rating, install count, price and IAP range, content rating, icon and screenshots. A branded query returns the hero card as result 1 in the same row shape, plus Play's related-query rail. NO PAGINATION - one shelf of about 19-22 apps. Costs 2 credits.
 
         Costs 2 credits. Returns the API response as a dict.
 
@@ -38881,3 +38883,150 @@ class _AsyncMeijerNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("meijer_reviews", {"meijer_id": meijer_id, "upc": upc}, extra)
+
+class _AsyncAliExpressNamespace:
+    """AliExpress search, category, reviews, product, seller and seller catalogue endpoints; prices, units sold, delivery estimates, SKU variants and translated reviews. 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: str,
+        *,
+        category_id: Optional[str] = None,
+        page: Optional[int] = None,
+        sort_by: Optional[Literal["best_match", "orders", "price_low", "price_high"]] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        ship_from: Optional[str] = None,
+        free_shipping: Optional[bool] = None,
+        ship_to: Optional[str] = None,
+        currency: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search AliExpress products: prices with discounts, ratings, units sold, delivery estimates, ship-from country and images, plus related search terms. Returns data {ship_to, currency, page, page_size, total_results, total_pages, products [{pos, product_id, title, url, image, images, currency, price, price_formatted, original_price, original_price_formatted, discount_percent, tax_rate, sku_id, rating, sold_text, sold, exact_sold, ship_from, free_shipping, delivery {min_days, max_days, date_from, date_to}, tags, sponsored, store_name, company_name}], products_count, count}. With min_price or max_price set, total_results is null (AliExpress reports a broadened count). Search also returns query and related_searches. 1 credit.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search terms (1-500 characters), e.g. usb c hub.
+            category_id: Restrict the search to one AliExpress category id, e.g. 44.
+            page: Results page, 1-based (60 items per full page).
+            sort_by: Sort order. Default best_match; orders sorts by units sold.
+            min_price: Minimum price, in the selected currency.
+            max_price: Maximum price, in the selected currency.
+            ship_from: Only items shipped from this 2-letter country (e.g. US for local warehouses, CN). Omit for all origins.
+            free_shipping: Only items with free shipping.
+            ship_to: 2-letter ISO destination country, default US. Changes prices, VAT, delivery estimates and which items appear at all.
+            currency: 3-letter ISO currency for returned prices, default USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("aliexpress_search", {"query": query, "category_id": category_id, "page": page, "sort_by": sort_by, "min_price": min_price, "max_price": max_price, "ship_from": ship_from, "free_shipping": free_shipping, "ship_to": ship_to, "currency": currency}, extra)
+
+    async def category(
+        self,
+        category_id: str,
+        *,
+        page: Optional[int] = None,
+        sort_by: Optional[Literal["best_match", "orders", "price_low", "price_high"]] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        ship_from: Optional[str] = None,
+        free_shipping: Optional[bool] = None,
+        ship_to: Optional[str] = None,
+        currency: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Products within an AliExpress category, with the same product shape and filters as search. Sort by orders for the category's best sellers. Returns data {ship_to, currency, page, page_size, total_results, total_pages, products [{pos, product_id, title, url, image, images, currency, price, price_formatted, original_price, original_price_formatted, discount_percent, tax_rate, sku_id, rating, sold_text, sold, exact_sold, ship_from, free_shipping, delivery {min_days, max_days, date_from, date_to}, tags, sponsored, store_name, company_name}], products_count, count}. With min_price or max_price set, total_results is null (AliExpress reports a broadened count). Category also returns category_id and category_path [{name, url}]. 1 credit.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category_id: AliExpress category id (the number in a /category/<id>/... URL), e.g. 44.
+            page: Results page, 1-based (60 items per full page).
+            sort_by: Sort order. Default best_match; orders sorts by units sold.
+            min_price: Minimum price, in the selected currency.
+            max_price: Maximum price, in the selected currency.
+            ship_from: Only items shipped from this 2-letter country (e.g. US for local warehouses, CN). Omit for all origins.
+            free_shipping: Only items with free shipping.
+            ship_to: 2-letter ISO destination country, default US. Changes prices, VAT, delivery estimates and which items appear at all.
+            currency: 3-letter ISO currency for returned prices, default USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("aliexpress_category", {"category_id": category_id, "page": page, "sort_by": sort_by, "min_price": min_price, "max_price": max_price, "ship_from": ship_from, "free_shipping": free_shipping, "ship_to": ship_to, "currency": currency}, extra)
+
+    async def reviews(
+        self,
+        product_id: str,
+        *,
+        page: Optional[int] = None,
+        page_size: Optional[int] = None,
+        filter: Optional[Literal["all", "image", "local", "additional", "with_personal"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Customer reviews for an AliExpress product: text with English translation, star rating, buyer country, per-SKU variant, photos, votes and the product's rating breakdown. Up to 50 reviews per call. Returns data {product_id, page, page_size, filter, total_reviews, total_pages, reviews_pool, summary {average_rating, total_ratings, five_star ... one_star, five_star_rate ... one_star_rate, positive_rate, negative_rate}, impressions [{text, count, emotion}], reviews [{id, rating, text, translation, author, anonymous, country, date, sku, sku_id, images, thumbnails, ...}], count}. When AliExpress pools reviews across sellers of the same item, reviews_pool is merged_similar_products. 1 credit.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            product_id: AliExpress product id or product URL. Both id spaces are accepted (canonical 1005..., or the 3256... alias search pages emit), e.g. 1005006677984952.
+            page: Reviews page, 1-based.
+            page_size: Reviews per page, 1-50. Default 20.
+            filter: all (default), image (with photos), local (buyer's country), additional (follow-up reviews), with_personal (with personal info).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("aliexpress_reviews", {"product_id": product_id, "page": page, "page_size": page_size, "filter": filter}, extra)
+
+    async def product(
+        self,
+        product_id: str,
+        *,
+        ship_to: Optional[str] = None,
+        currency: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Full details for one AliExpress product. Returns data {product_id, url, title, currency, price, original_price, discount_percent, rating, review_count, seller_name, store_id, store_url, seller_positive_rate, seller_followers, seller_sales, total_sales, variants [{name, selected, options, option_count}], images, image_count, free_shipping, has_specifications}. Seller fields are null when the page does not show them. Typically responds in 20-60 seconds; the request timeout is raised to at least 240 s. 1 credit.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            product_id: AliExpress product id or product URL. Both id spaces are accepted (canonical 1005..., or the 3256... alias search pages emit), e.g. 1005006677984952.
+            ship_to: 2-letter ISO destination country, default US.
+            currency: 3-letter ISO currency for returned prices, default USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("aliexpress_product", {"product_id": product_id, "ship_to": ship_to, "currency": currency}, extra)
+
+    async def seller(
+        self,
+        store_id: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """An AliExpress storefront's profile. Returns data {store_id, store_url, name, positive_feedback_rate, followers, rating, opened, product_count}; fields AliExpress does not publish for that store are null. The seller's positive-feedback rate is usually on the product() response instead. Typically responds in 20-60 seconds; the request timeout is raised to at least 240 s. 1 credit.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            store_id: AliExpress store id, or any storefront URL containing /store/<id>, e.g. 1101547016. product() returns its seller's store_id when the page shows it.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("aliexpress_seller", {"store_id": store_id}, extra)
+
+    async def seller_products(
+        self,
+        store_id: str,
+        *,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """An AliExpress seller's catalogue, 30 items per page, with total_products reporting the full size: per item the id, title, price, list price, currency, rating, order count and image. Storefronts that publish no catalogue return 404. Typically responds in 20-60 seconds; the request timeout is raised to at least 240 s. 1 credit.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            store_id: AliExpress store id, or any storefront URL containing /store/<id>, e.g. 1101547016. product() returns its seller's store_id when the page shows it.
+            page: Catalogue page, 1-based (30 items per page).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("aliexpress_seller_products", {"store_id": store_id, "page": page}, extra)

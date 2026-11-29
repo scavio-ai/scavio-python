@@ -119,6 +119,7 @@ from ._namespaces_async import (
     _AsyncMcmasterNamespace,
     _AsyncMediaExpertNamespace,
     _AsyncMeijerNamespace,
+    _AsyncAliExpressNamespace,
     _AsyncMenardsNamespace,
     _AsyncMercadoLibreNamespace,
     _AsyncMercariNamespace,
@@ -464,6 +465,7 @@ class AsyncScavioClient:
         self.mouser = _AsyncMouserNamespace(self)
         self.rscomponents = _AsyncRscomponentsNamespace(self)
         self.meijer = _AsyncMeijerNamespace(self)
+        self.aliexpress = _AsyncAliExpressNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------
