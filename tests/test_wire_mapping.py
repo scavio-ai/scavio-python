@@ -12033,9 +12033,13 @@ def test_batch8w1_1128_one_of_is_enforced(key):
 
 
 def test_batch8w1_1128_credits_wire_and_timeouts():
-    """Global Industrial and Zoro: 1 credit; MSC 5 (super pool since 2026-11-29); 300 s on MSC pages, 240 s on Zoro pages."""
+    """Global Industrial and Zoro: 1 credit, MSC 5 (super pool since 2026-11-29).
+
+    300 s on MSC pages, 240 s on Zoro pages.
+    """
     for ns in BATCH8W1_1128:
-        assert {ep.credits for ep in ENDPOINTS.values() if ep.namespace == ns} == ({5} if ns == "msc" else {1}), ns
+        want = {5} if ns == "msc" else {1}
+        assert {ep.credits for ep in ENDPOINTS.values() if ep.namespace == ns} == want, ns
     w1 = [ep for ep in ENDPOINTS.values() if ep.namespace in BATCH8W1_1128]
     assert len(w1) == 16
     assert not [ep.key for ep in w1 if ep.credits_note]
