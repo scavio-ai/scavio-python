@@ -8748,10 +8748,10 @@ inventory and service locations (not pickup stores) with their published
 business phone numbers, narrowed by type, state and country. Prices in USD as
 shown to a visitor who is not signed in; review text, account pricing and
 per-branch stock are not returned. Namespace `msc`, 5 endpoints: `search`,
-`category`, `product`, `clearance`, `locations`. Credits: 1 credit each.
-`credits_used` in the response is what was charged. MSC pages are slow: the
-request timeout is raised to at least 300s on `search`, `category` and
-`product`, 180s on `clearance` and `locations`. See the [MSC Industrial Supply
+`category`, `product`, `clearance`, `locations`. Credits: 5 credits each.
+`credits_used` in the response is what was charged. Calls usually take 4 to
+30 seconds; the request timeout is raised to at least 300s on `search`,
+`category` and `product`, 180s on `clearance` and `locations`. See the [MSC Industrial Supply
 API page](https://scavio.dev/msc-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
 and the
 [docs](https://scavio.dev/docs/msc-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).

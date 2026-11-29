@@ -44825,9 +44825,8 @@ _MSC_ENDPOINTS: tuple[Endpoint, ...] = (
             "value_count, values [{value, count}]}] (up to 50 values each), note. Also query "
             "and redirected_to ({type: product, msc_number, url} when MSC answers an MSC# "
             "search with the product page; then items holds that product). A keyword with no "
-            "products returns total 0. 1 credit. A not-found is charged; failed upstream calls "
-            "and refused inputs are not. MSC pages are slow: usually 30-120 s, up to about 240 "
-            "s; set a client timeout of at least 300 s."
+            "products returns total 0. 5 credits. A not-found is charged; failed upstream calls "
+            "and refused inputs are not. Usually 4-30 s, up to about 120 s; set a client timeout of at least 150 s."
         ),
         params=(
             Param(
@@ -44855,7 +44854,7 @@ _MSC_ENDPOINTS: tuple[Endpoint, ...] = (
                 ),
             ),
         ),
-        credits=1,
+        credits=5,
         min_timeout=300.0,
     ),
     Endpoint(
@@ -44885,9 +44884,8 @@ _MSC_ENDPOINTS: tuple[Endpoint, ...] = (
             "counts), ratings [{stars, count}], attributes [{name, value_count, values [{value, "
             "count}]}] (up to 50 values each), note. Also navid, category {name, navid, url} "
             "and breadcrumbs [{name, navid, url}] (from the top level down). An unknown navid "
-            "is a charged 404. 1 credit. A not-found is charged; failed upstream calls and "
-            "refused inputs are not. MSC pages are slow: usually 30-120 s, up to about 240 s; "
-            "set a client timeout of at least 300 s."
+            "is a charged 404. 5 credits. A not-found is charged; failed upstream calls and "
+            "refused inputs are not. Usually 4-30 s, up to about 120 s; set a client timeout of at least 150 s."
         ),
         params=(
             Param(
@@ -44924,7 +44922,7 @@ _MSC_ENDPOINTS: tuple[Endpoint, ...] = (
             ),
         ),
         one_of=(("navid", "url"),),
-        credits=1,
+        credits=5,
         min_timeout=300.0,
     ),
     Endpoint(
@@ -44951,9 +44949,8 @@ _MSC_ENDPOINTS: tuple[Endpoint, ...] = (
             "sheets), compliance {prop65, prop65_warning, notices}, alternative_msc_numbers "
             "(the alternates MSC lists), note. Review text, account pricing, delivery estimates "
             "and per-branch stock (MSC does not publish it) are not returned. An unknown MSC# "
-            "is a charged 404. 1 credit. A not-found is charged; failed upstream calls and "
-            "refused inputs are not. MSC pages are slow: usually 30-120 s, up to about 240 s; "
-            "set a client timeout of at least 300 s."
+            "is a charged 404. 5 credits. A not-found is charged; failed upstream calls and "
+            "refused inputs are not. Usually 4-30 s, up to about 120 s; set a client timeout of at least 150 s."
         ),
         params=(
             Param(
@@ -44974,7 +44971,7 @@ _MSC_ENDPOINTS: tuple[Endpoint, ...] = (
             ),
         ),
         one_of=(("msc_number", "url"),),
-        credits=1,
+        credits=5,
         min_timeout=300.0,
     ),
     Endpoint(
@@ -44991,8 +44988,8 @@ _MSC_ENDPOINTS: tuple[Endpoint, ...] = (
             "Returns country, currency, list, name, url, heading, count, items [{position, "
             "msc_number, order_number (MSC's order number for the offer), name, label, "
             "sale_price, currency, image, url}], note. MSC publishes no end dates on these "
-            "lists. 1 credit. A not-found is charged; failed upstream calls and refused inputs "
-            "are not. Usually 5-40 s; set a client timeout of at least 180 s."
+            "lists. 5 credits. A not-found is charged; failed upstream calls and refused inputs "
+            "are not. Usually about 4 s, up to about 120 s; set a client timeout of at least 150 s."
         ),
         params=(
             Param(
@@ -45004,7 +45001,7 @@ _MSC_ENDPOINTS: tuple[Endpoint, ...] = (
                 ),
             ),
         ),
-        credits=1,
+        credits=5,
         min_timeout=180.0,
     ),
     Endpoint(
@@ -45023,9 +45020,8 @@ _MSC_ENDPOINTS: tuple[Endpoint, ...] = (
             "this data. Returns country, total, type, state, location_country, count, "
             "location_types [{type, count}], locations [{name, types, affiliate, address "
             "{line1, line2, city, state, zip, country}, phones {toll_free, local, fax, other "
-            "[{label, number}]}, website}], note. 1 credit. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Usually 5-40 s; set a client timeout of "
-            "at least 180 s."
+            "[{label, number}]}, website}], note. 5 credits. A not-found is charged; failed "
+            "upstream calls and refused inputs are not. Usually about 4 s, up to about 120 s; set a client timeout of at least 150 s."
         ),
         params=(
             Param(
@@ -45054,7 +45050,7 @@ _MSC_ENDPOINTS: tuple[Endpoint, ...] = (
                 ),
             ),
         ),
-        credits=1,
+        credits=5,
         min_timeout=180.0,
     ),
 )

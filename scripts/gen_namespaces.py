@@ -1047,7 +1047,7 @@ _NS_META = {
         "Msc",
         "MSC Industrial Supply (mscdirect.com, the US metalworking and MRO distributor) search, "
         "category, product, clearance and locations endpoints; United States, prices in USD with "
-        "the per-quantity price, unit price, minimum and order multiple, 1 credit each."
+        "the per-quantity price, unit price, minimum and order multiple, 5 credits each."
     ),
     "zoro": (
         "Zoro",
