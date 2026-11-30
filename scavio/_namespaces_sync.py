@@ -210,6 +210,9 @@ __all__ = [
     "_RscomponentsNamespace",
     "_MeijerNamespace",
     "_AliExpressNamespace",
+    "_MetroNamespace",
+    "_AnkorstoreNamespace",
+    "_VeepeeNamespace",
 ]
 
 class _GoogleNamespace:
@@ -39033,3 +39036,399 @@ class _AliExpressNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("aliexpress_seller_products", {"store_id": store_id, "page": page}, extra)
+
+class _MetroNamespace:
+    """METRO / Makro (METRO AG's cash-and-carry wholesale online shops across Europe; 19 markets, pick one with country) search, product, category, categories, deals, stores, store and recommendations endpoints; net and gross prices with VAT, quantity tiers, promotions and deposits per store in 10 markets plus France non-food, catalog data in the other 8. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        country: Literal["nl", "es", "bg", "hu", "kz", "md", "pl", "ro", "rs", "ua", "fr", "de", "at", "hr", "cz", "it", "pt", "sk", "tr"],
+        *,
+        store_id: Optional[Union[str, int]] = None,
+        page: Optional[int] = None,
+        sort: Optional[Literal["relevance", "price_asc"]] = None,
+        brand: Optional[str] = None,
+        promotion: Optional[bool] = None,
+        own_brand: Optional[bool] = None,
+        category: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search METRO / Makro, the cash-and-carry wholesaler, on its national online shops (pick one with country). Scavio fetches the public shop page data on request. Names come in the market's language as the shop writes them; prices are numbers in the market's currency (EUR, HUF, KZT, MDL, PLN, RON, RSD, UAH), net and gross (VAT), for the store asked for. Returns query, country, store_brand (METRO or Makro), locale, currency, prices (shown, non_food_only or login_required), store_id (the store the shop answered for), store_requested, filters {brand, promotion, own_brand, category}, sort, page, page_size, total, total_pages, has_more, count, items (id (variant id), article_id (the input of product), variant_number, name, brand, own_brand, food, image, url, categories, availability, bundles [{bundle_id, bundle_number, label (the pack as the shop names it, e.g. 4 PAK), name, bundle_size (pieces in the pack), ean, availability (the store's stock status: available, limited, unavailable; no unit counts), price_visible, price_hidden_reason (login_required: the shop shows prices to logged-in customers only; login_required_food: France shows food prices to logged-in customers only; not_shown), price (null when hidden) {currency, net, gross, vat_percent, vat_amount, list_net, list_gross (the price before a promotion), strike_through_net, strike_through_gross, unit_price {net, gross} (per piece of the pack, deposit excluded), deposit {net, gross} (when the pack carries a deposit, included in net / gross), net_without_deposit, gross_without_deposit, price_per_unit {unit, content_units, net, gross} (the shop's comparison price, e.g. per kg), quantity_tiers [{min_quantity, net, gross, discount_fraction}] (as the shop states them), promotions [{name, value_type (percent_off or net_unit_price), start, end (null = open-ended), tiers [{min_quantity, value}]}], labels [{type, text, start, end}]}}]), facets {brands [{name, count}], diet_types, certificates, promotion_count, own_brand_count}, result_categories [{name, path, count, children}]. A search with no match (or a store id the market does not have) answers 200 with total 0. Not available: search suggestions, reviews (the shops have none), stock unit counts (status only), leaflets and the METRO Markets marketplace. 1 credit. Failed upstream calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search text (the market's language works best: koffie, café, kawa, kávé).
+            country: The national shop (required): nl, es, bg, hu, kz, md, pl, ro, rs, ua and fr show prices to visitors (fr: non-food only); de, at, hr, cz, it, pt, sk and tr show prices to logged-in customers only, so their answers carry product data with every price null (price_visible false, price_hidden_reason login_required).
+            store_id: A store number of the market (stores()[].store_id, e.g. 00001). Default: the shop's own default store. Prices and availability are per store; one store per request.
+            page: Page, 1-200 (24 products a page); total_pages says how deep the list goes.
+            sort: relevance (default) or price_asc (lowest list price first; not offered where prices are login-only).
+            brand: One brand, as facets.brands[].name lists it, e.g. RIOBA.
+            promotion: True: only articles on promotion at the store.
+            own_brand: True: only METRO / Makro own brands (METRO Chef, aro, ...); False: only other brands.
+            category: Limit to a category path (categories()[].path, e.g. vers/agf).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("metro_search", {"query": query, "country": country, "store_id": store_id, "page": page, "sort": sort, "brand": brand, "promotion": promotion, "own_brand": own_brand, "category": category}, extra)
+
+    def product(
+        self,
+        country: Literal["nl", "es", "bg", "hu", "kz", "md", "pl", "ro", "rs", "ua", "fr", "de", "at", "hr", "cz", "it", "pt", "sk", "tr"],
+        article_id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        store_id: Optional[Union[str, int]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One METRO / Makro article in full at one store, by article id or link. METRO / Makro, the cash-and-carry wholesaler, on its national online shops (pick one with country). Scavio fetches the public shop page data on request. Names come in the market's language as the shop writes them; prices are numbers in the market's currency (EUR, HUF, KZT, MDL, PLN, RON, RSD, UAH), net and gross (VAT), for the store asked for. Returns country, store_brand (METRO or Makro), locale, currency, prices (shown, non_food_only or login_required), store_id, store_requested, requested, article_id, name, brand, own_brand, food, url, categories, details (the shop's spec bullets), features [{type, label, value, values [{label, value, unit, qualifier}]}] (ingredients, allergens with qualifier, storage, manufacturer), characteristics [{name, value, unit}], nutrition {columns, rows}, images, documents [{title, url}], variant_count, variants [{variant_id, variant_number, name, image, url, availability, categories, bundles (as in search, plus eans, article_number, packaging_type, weight_article, net_content, base_content, gross_weight, dimensions, deposit_article, warranty_months)}]. Where the market's prices are login-only every price is null. An article id the shop does not have at the store is a charged 404. 1 credit. Failed upstream calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            country: The national shop (required): nl, es, bg, hu, kz, md, pl, ro, rs, ua and fr show prices to visitors (fr: non-food only); de, at, hr, cz, it, pt, sk and tr show prices to logged-in customers only, so their answers carry product data with every price null (price_visible false, price_hidden_reason login_required).
+            article_id: Article id as the shop writes it (items[].article_id, e.g. BTY-X13731 or BTY-Z42). Send article_id or url.
+            url: Or a product link of the market's shop (https://<shop>/shop/pv/BTY-X13731/0032/0021: article, variant, pack), instead of article_id.
+            store_id: A store number of the market (stores()[].store_id, e.g. 00001). Default: the shop's own default store. Prices and availability are per store; one store per request.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("metro_product", {"country": country, "article_id": article_id, "url": url, "store_id": store_id}, extra)
+
+    def category(
+        self,
+        category: str,
+        country: Literal["nl", "es", "bg", "hu", "kz", "md", "pl", "ro", "rs", "ua", "fr", "de", "at", "hr", "cz", "it", "pt", "sk", "tr"],
+        *,
+        store_id: Optional[Union[str, int]] = None,
+        page: Optional[int] = None,
+        sort: Optional[Literal["relevance", "price_asc"]] = None,
+        brand: Optional[str] = None,
+        promotion: Optional[bool] = None,
+        own_brand: Optional[bool] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One METRO / Makro category's products by path or link, with filters, sort and paging. METRO / Makro, the cash-and-carry wholesaler, on its national online shops (pick one with country). Scavio fetches the public shop page data on request. Names come in the market's language as the shop writes them; prices are numbers in the market's currency (EUR, HUF, KZT, MDL, PLN, RON, RSD, UAH), net and gross (VAT), for the store asked for. Returns url, country, store_brand (METRO or Makro), locale, currency, prices (shown, non_food_only or login_required), store_id (the store the shop answered for), store_requested, filters {brand, promotion, own_brand, category}, sort, page, page_size, total, total_pages, has_more, count, items (id (variant id), article_id (the input of product), variant_number, name, brand, own_brand, food, image, url, categories, availability, bundles [{bundle_id, bundle_number, label (the pack as the shop names it, e.g. 4 PAK), name, bundle_size (pieces in the pack), ean, availability (the store's stock status: available, limited, unavailable; no unit counts), price_visible, price_hidden_reason (login_required: the shop shows prices to logged-in customers only; login_required_food: France shows food prices to logged-in customers only; not_shown), price (null when hidden) {currency, net, gross, vat_percent, vat_amount, list_net, list_gross (the price before a promotion), strike_through_net, strike_through_gross, unit_price {net, gross} (per piece of the pack, deposit excluded), deposit {net, gross} (when the pack carries a deposit, included in net / gross), net_without_deposit, gross_without_deposit, price_per_unit {unit, content_units, net, gross} (the shop's comparison price, e.g. per kg), quantity_tiers [{min_quantity, net, gross, discount_fraction}] (as the shop states them), promotions [{name, value_type (percent_off or net_unit_price), start, end (null = open-ended), tiers [{min_quantity, value}]}], labels [{type, text, start, end}]}}]), facets {brands [{name, count}], diet_types, certificates, promotion_count, own_brand_count}, result_categories [{name, path, count, children}]. A path the shop does not have is a charged 404. 1 credit. Failed upstream calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A category path (categories()[].path, e.g. vers/agf or frescos/carne) or a category link of the market's shop.
+            country: The national shop (required): nl, es, bg, hu, kz, md, pl, ro, rs, ua and fr show prices to visitors (fr: non-food only); de, at, hr, cz, it, pt, sk and tr show prices to logged-in customers only, so their answers carry product data with every price null (price_visible false, price_hidden_reason login_required).
+            store_id: A store number of the market (stores()[].store_id, e.g. 00001). Default: the shop's own default store. Prices and availability are per store; one store per request.
+            page: Page, 1-200 (24 products a page); total_pages says how deep the list goes.
+            sort: relevance (default) or price_asc (lowest list price first; not offered where prices are login-only).
+            brand: One brand, as facets.brands[].name lists it, e.g. RIOBA.
+            promotion: True: only articles on promotion at the store.
+            own_brand: True: only METRO / Makro own brands (METRO Chef, aro, ...); False: only other brands.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("metro_category", {"category": category, "country": country, "store_id": store_id, "page": page, "sort": sort, "brand": brand, "promotion": promotion, "own_brand": own_brand}, extra)
+
+    def categories(
+        self,
+        country: Literal["nl", "es", "bg", "hu", "kz", "md", "pl", "ro", "rs", "ua", "fr", "de", "at", "hr", "cz", "it", "pt", "sk", "tr"],
+        *,
+        store_id: Optional[Union[str, int]] = None,
+        depth: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The METRO / Makro shop's category tree for one market and store. METRO / Makro, the cash-and-carry wholesaler, on its national online shops (pick one with country). Scavio fetches the public shop page data on request. Names come in the market's language as the shop writes them; prices are numbers in the market's currency (EUR, HUF, KZT, MDL, PLN, RON, RSD, UAH), net and gross (VAT), for the store asked for. Returns country, store_brand (METRO or Makro), locale, currency, prices (shown, non_food_only or login_required), store_id, depth, count, node_count, categories [{id, name, path (the input of category), children}] (node_count counts the levels returned). 1 credit. Failed upstream calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            country: The national shop (required): nl, es, bg, hu, kz, md, pl, ro, rs, ua and fr show prices to visitors (fr: non-food only); de, at, hr, cz, it, pt, sk and tr show prices to logged-in customers only, so their answers carry product data with every price null (price_visible false, price_hidden_reason login_required).
+            store_id: A store number of the market (stores()[].store_id, e.g. 00001). Default: the shop's own default store. Prices and availability are per store; one store per request.
+            depth: Levels to return, 1 to 6 (default 3; 6 is the whole tree, about 200 KB in nl).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("metro_categories", {"country": country, "store_id": store_id, "depth": depth}, extra)
+
+    def deals(
+        self,
+        country: Literal["nl", "es", "bg", "hu", "kz", "md", "pl", "ro", "rs", "ua", "fr", "de", "at", "hr", "cz", "it", "pt", "sk", "tr"],
+        *,
+        store_id: Optional[Union[str, int]] = None,
+        page: Optional[int] = None,
+        sort: Optional[Literal["relevance", "price_asc"]] = None,
+        brand: Optional[str] = None,
+        own_brand: Optional[bool] = None,
+        category: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The METRO / Makro articles on promotion at one store, with the promotion detail per pack (promotions, quantity_tiers, labels, strike-through prices). METRO / Makro, the cash-and-carry wholesaler, on its national online shops (pick one with country). Scavio fetches the public shop page data on request. Names come in the market's language as the shop writes them; prices are numbers in the market's currency (EUR, HUF, KZT, MDL, PLN, RON, RSD, UAH), net and gross (VAT), for the store asked for. Returns country, store_brand (METRO or Makro), locale, currency, prices (shown, non_food_only or login_required), store_id (the store the shop answered for), store_requested, filters {brand, promotion, own_brand, category}, sort, page, page_size, total, total_pages, has_more, count, items (id (variant id), article_id (the input of product), variant_number, name, brand, own_brand, food, image, url, categories, availability, bundles [{bundle_id, bundle_number, label (the pack as the shop names it, e.g. 4 PAK), name, bundle_size (pieces in the pack), ean, availability (the store's stock status: available, limited, unavailable; no unit counts), price_visible, price_hidden_reason (login_required: the shop shows prices to logged-in customers only; login_required_food: France shows food prices to logged-in customers only; not_shown), price (null when hidden) {currency, net, gross, vat_percent, vat_amount, list_net, list_gross (the price before a promotion), strike_through_net, strike_through_gross, unit_price {net, gross} (per piece of the pack, deposit excluded), deposit {net, gross} (when the pack carries a deposit, included in net / gross), net_without_deposit, gross_without_deposit, price_per_unit {unit, content_units, net, gross} (the shop's comparison price, e.g. per kg), quantity_tiers [{min_quantity, net, gross, discount_fraction}] (as the shop states them), promotions [{name, value_type (percent_off or net_unit_price), start, end (null = open-ended), tiers [{min_quantity, value}]}], labels [{type, text, start, end}]}}]), facets {brands [{name, count}], diet_types, certificates, promotion_count, own_brand_count}, result_categories [{name, path, count, children}]. Where the market's prices are login-only the list is returned with every price and promotion detail null. 1 credit. Failed upstream calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            country: The national shop (required): nl, es, bg, hu, kz, md, pl, ro, rs, ua and fr show prices to visitors (fr: non-food only); de, at, hr, cz, it, pt, sk and tr show prices to logged-in customers only, so their answers carry product data with every price null (price_visible false, price_hidden_reason login_required).
+            store_id: A store number of the market (stores()[].store_id, e.g. 00001). Default: the shop's own default store. Prices and availability are per store; one store per request.
+            page: Page, 1-200 (24 products a page); total_pages says how deep the list goes.
+            sort: relevance (default) or price_asc (lowest list price first; not offered where prices are login-only).
+            brand: One brand, as facets.brands[].name lists it, e.g. RIOBA.
+            own_brand: True: only METRO / Makro own brands (METRO Chef, aro, ...); False: only other brands.
+            category: Limit to a category path (categories()[].path).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("metro_deals", {"country": country, "store_id": store_id, "page": page, "sort": sort, "brand": brand, "own_brand": own_brand, "category": category}, extra)
+
+    def stores(
+        self,
+        country: Literal["nl", "es", "bg", "hu", "kz", "md", "pl", "ro", "rs", "ua", "fr", "de", "at", "hr", "cz", "it", "pt", "sk", "tr"],
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Every store of one METRO / Makro market's shop (e.g. 102 in de, 37 in es). METRO / Makro, the cash-and-carry wholesaler, on its national online shops (pick one with country). Scavio fetches the public shop page data on request. Names come in the market's language as the shop writes them; prices are numbers in the market's currency (EUR, HUF, KZT, MDL, PLN, RON, RSD, UAH), net and gross (VAT), for the store asked for. Returns country, store_brand (METRO or Makro), locale, currency, prices (shown, non_food_only or login_required), count, stores [{store_id, city, phone, email (the store's business contacts), hours [{day, open, close, closed_from, closed_to}], store_page}]. The street address of a store is in store. 1 credit. Failed upstream calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            country: The national shop (required): nl, es, bg, hu, kz, md, pl, ro, rs, ua and fr show prices to visitors (fr: non-food only); de, at, hr, cz, it, pt, sk and tr show prices to logged-in customers only, so their answers carry product data with every price null (price_visible false, price_hidden_reason login_required).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("metro_stores", {"country": country}, extra)
+
+    def store(
+        self,
+        country: Literal["nl", "es", "bg", "hu", "kz", "md", "pl", "ro", "rs", "ua", "fr", "de", "at", "hr", "cz", "it", "pt", "sk", "tr"],
+        store_id: Union[str, int],
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One METRO / Makro store by number. METRO / Makro, the cash-and-carry wholesaler, on its national online shops (pick one with country). Scavio fetches the public shop page data on request. Names come in the market's language as the shop writes them; prices are numbers in the market's currency (EUR, HUF, KZT, MDL, PLN, RON, RSD, UAH), net and gross (VAT), for the store asked for. Returns country, store_brand (METRO or Makro), locale, currency, prices (shown, non_food_only or login_required), store_id, country_code, name, address {street, house_number, postcode, city, district, province, country}, timezone, contact {phone, email, website} (the store's business contact block), city, phone, email, hours, store_page. A store number the market does not have is a charged 404. 1 credit. Failed upstream calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            country: The national shop (required): nl, es, bg, hu, kz, md, pl, ro, rs, ua and fr show prices to visitors (fr: non-food only); de, at, hr, cz, it, pt, sk and tr show prices to logged-in customers only, so their answers carry product data with every price null (price_visible false, price_hidden_reason login_required).
+            store_id: A store number of the market (stores()[].store_id, e.g. 00001).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("metro_store", {"country": country, "store_id": store_id}, extra)
+
+    def recommendations(
+        self,
+        country: Literal["nl", "es", "bg", "hu", "kz", "md", "pl", "ro", "rs", "ua", "fr", "de", "at", "hr", "cz", "it", "pt", "sk", "tr"],
+        article_id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        store_id: Optional[Union[str, int]] = None,
+        bundle: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The METRO / Makro shop's "frequently bought together" articles for one article at one store (up to 6). METRO / Makro, the cash-and-carry wholesaler, on its national online shops (pick one with country). Scavio fetches the public shop page data on request. Names come in the market's language as the shop writes them; prices are numbers in the market's currency (EUR, HUF, KZT, MDL, PLN, RON, RSD, UAH), net and gross (VAT), for the store asked for. Returns country, store_brand (METRO or Makro), locale, currency, prices (shown, non_food_only or login_required), store_id, store_requested, article_id, variant_number, bundle_number, count, items [{article_id, variant_id, name, brand, own_brand, food, image, url, categories, bundles [{bundle_id, bundle_number, label, name, article_number, availability, price_visible, price_hidden_reason, price}]}]. 1 credit. Failed upstream calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            country: The national shop (required): nl, es, bg, hu, kz, md, pl, ro, rs, ua and fr show prices to visitors (fr: non-food only); de, at, hr, cz, it, pt, sk and tr show prices to logged-in customers only, so their answers carry product data with every price null (price_visible false, price_hidden_reason login_required).
+            article_id: Article id as the shop writes it (items[].article_id, e.g. BTY-X13731 or BTY-Z42). Send article_id or url.
+            url: Or a product link of the market's shop (https://<shop>/shop/pv/BTY-X13731/0032/0021: article, variant, pack), instead of article_id.
+            store_id: A store number of the market (stores()[].store_id, e.g. 00001). Default: the shop's own default store. Prices and availability are per store; one store per request.
+            bundle: A pack of the article (bundles[].bundle_number, e.g. 0021). Default: its first pack.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("metro_recommendations", {"country": country, "article_id": article_id, "url": url, "store_id": store_id, "bundle": bundle}, extra)
+
+class _AnkorstoreNamespace:
+    """Ankorstore (ankorstore.com, the European wholesale marketplace where independent shops buy from brands) search, product, brand, categories and category endpoints; the public view: retail price (MSRP), margin band, pack multiple, stock flag and brand terms. Wholesale prices are not returned. search and category 5 credits, the rest 1."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        language: Optional[Literal["en", "fr", "de", "es", "it"]] = None,
+        country: Optional[Literal["GB", "FR", "DE", "ES", "IT"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search the products of Ankorstore (ankorstore.com, the European wholesale marketplace where independent retailers buy from brands; storefronts in English, French, German, Spanish and Italian). Scavio fetches the public Ankorstore page on request and returns what a visitor without an account sees. Keywords, in one storefront language, for one visitor country (prices and the brands shown follow it), paged 100 at a time. Returns query, market {language, country_requested, country (as the page states it), country_matches, currency (as the page states it)}, page, page_size, total (Ankorstore caps it at 10,000), total_pages, has_more, count, products [{position (1-based on the page), id, name (in the asked language when the brand provides it), original_name, url, images, description (trimmed), product_type, tags, retail_price, wholesale_price, wholesale_price_visible, margin, pack_multiplier, out_of_stock, is_new, sponsored (the site's sponsored tiles, in page order), variants [{id, sku, gtin, options [{name, value}], retail_price, out_of_stock}], brand {id, name, url, country_code, country, lead_time_days {min, max}, rating, reviews_count, opened_countries (ISO codes of the countries the brand ships to), is_open}}], notes. retail_price {amount (major units), amount_cents (integer cents / pence, as Ankorstore lists it), currency (ISO 4217, as stated)} is the MSRP Ankorstore lists. wholesale_price is always null and wholesale_price_visible false: Ankorstore shows wholesale prices to signed-in retailers only. margin {label, min, max} is Ankorstore's retail-to-wholesale price ratio band, label as given (2.0_2.5: retail is 2.0 to 2.5 times wholesale; below_1.5 and above_5.0 are open bands). pack_multiplier is Ankorstore's 'Sold by N' order multiple (1: sold by the unit); the MSRP and the multiple are never multiplied. 5 credits. Billed on what the request spent (credits_used). Failed upstream calls and refused inputs are not charged; a not-found is charged. Typically 20-45 s: allow a client timeout of at least 180 s.
+
+        Costs 5 credits. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, as typed in Ankorstore's search box, e.g. candle.
+            language: Storefront language: en (default), fr, de, es or it. Names, descriptions, tags and category names come back in that language when the brand provides them.
+            country: Visitor country the listing is shown for: GB, FR, DE, ES or IT. Default: the language's home market (GB for en, FR, DE, ES, IT). Ankorstore prices for the visitor country (GBP for GB, EUR for FR, DE, ES and IT) and lists only brands that ship there; market.country and market.currency are what the page itself states, and country_matches flags an answer for another market.
+            page: Page (1-100, default 1). Ankorstore lists up to 100 products a page (99 on category pages, plus sponsored tiles) and at most 10,000 results.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("ankorstore_search", {"query": query, "language": language, "country": country, "page": page}, extra)
+
+    def product(
+        self,
+        url: Optional[str] = None,
+        *,
+        brand: Optional[str] = None,
+        product: Optional[str] = None,
+        language: Optional[Literal["en", "fr", "de", "es", "it"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Ankorstore product by link or brand + product slug-id. Ankorstore (ankorstore.com, the European wholesale marketplace where independent retailers buy from brands; storefronts in English, French, German, Spanish and Italian). Scavio fetches the public Ankorstore page on request and returns what a visitor without an account sees. Returns language, requested, id, name, url, images, description (trimmed), sku, gtin, retail_price, wholesale_price (null), wholesale_price_visible (false), sold_by (the page's 'Sold by ...' line, as written), pack_multiplier, availability (in_stock, out_of_stock, ...), country_of_origin, category, category_url, attributes [{name, value}] (dimensions, weight, volume, ingredients, storage temperature ... as the page lists them), tags (as the page shows them), brand_name, brand {id, name, url, active, coming_soon, founded (the year the brand gives), on_ankorstore_since, minimum_order {first_order, reorder} ({amount, amount_cents, currency} as the page states them), lead_time_days {min, max}, location {city, region, country, country_code} (no street, postal code or coordinates), opened_countries, made_in, main_category {id, name, url}, product_count, original_language, holiday_mode {enabled, start_date, end_date}, images {logo, square, cover}}, notes. retail_price {amount (major units), amount_cents (integer cents / pence, as Ankorstore lists it), currency (ISO 4217, as stated)} is the MSRP Ankorstore lists. wholesale_price is always null and wholesale_price_visible false: Ankorstore shows wholesale prices to signed-in retailers only. margin {label, min, max} is Ankorstore's retail-to-wholesale price ratio band, label as given (2.0_2.5: retail is 2.0 to 2.5 times wholesale; below_1.5 and above_5.0 are open bands). pack_multiplier is Ankorstore's 'Sold by N' order multiple (1: sold by the unit); the MSRP and the multiple are never multiplied. Product pages are priced for the storefront's default market (the currency is stated). An unknown or removed product is a charged 404. 1 credit. Billed on what the request spent (credits_used). Failed upstream calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: An Ankorstore product link (www, fr, de, es or it), e.g. https://www.ankorstore.com/brand/small-foot-12652/wasserspielzeug-aufzieh-wal-1010892. Or send brand + product.
+            brand: The brand's slug-id, as in /brand/<brand>/<product>, e.g. small-foot-12652 (with product).
+            product: The product's slug-id, as in /brand/<brand>/<product> (products[].url in search), e.g. wasserspielzeug-aufzieh-wal-1010892 (with brand).
+            language: Storefront language: en, fr, de, es or it (default: the link's language, else en).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("ankorstore_product", {"url": url, "brand": brand, "product": product, "language": language}, extra)
+
+    def brand(
+        self,
+        brand: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        language: Optional[Literal["en", "fr", "de", "es", "it"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Ankorstore brand's public profile by slug-id or link. Ankorstore (ankorstore.com, the European wholesale marketplace where independent retailers buy from brands; storefronts in English, French, German, Spanish and Italian). Scavio fetches the public Ankorstore page on request and returns what a visitor without an account sees. Returns language, requested, id, name, url, active, coming_soon, founded (the year the brand gives), on_ankorstore_since, minimum_order {first_order, reorder} ({amount, amount_cents, currency} as the page states them), lead_time_days {min, max}, location {city, region, country, country_code} (no street, postal code or coordinates), opened_countries, made_in, main_category {id, name, url}, product_count, original_language, holiday_mode {enabled, start_date, end_date}, images {logo, square, cover}, story (trimmed), notes. The brand's product list is not part of the answer: search returns products with their brand. An unknown brand is a charged 404. 1 credit. Billed on what the request spent (credits_used). Failed upstream calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            brand: The brand's slug-id (products[].brand.url ends with it), e.g. small-foot-12652, or its Ankorstore link.
+            url: An Ankorstore brand link, instead of brand.
+            language: Storefront language: en, fr, de, es or it (default: the link's language, else en).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("ankorstore_brand", {"brand": brand, "url": url, "language": language}, extra)
+
+    def categories(
+        self,
+        *,
+        language: Optional[Literal["en", "fr", "de", "es", "it"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The Ankorstore shop tree in one storefront language, up to 3 levels. Ankorstore (ankorstore.com, the European wholesale marketplace where independent retailers buy from brands; storefronts in English, French, German, Spanish and Italian). Scavio fetches the public Ankorstore page on request and returns what a visitor without an account sees. Returns language, count, top_level_count, categories [{id, name, path (the input of category), url, level, parent_id, children [...]}], notes. 1 credit. Billed on what the request spent (credits_used). Failed upstream calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            language: Storefront language: en (default), fr, de, es or it. Names, descriptions, tags and category names come back in that language when the brand provides them.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("ankorstore_categories", {"language": language}, extra)
+
+    def category(
+        self,
+        category: str,
+        *,
+        language: Optional[Literal["en", "fr", "de", "es", "it"]] = None,
+        country: Optional[Literal["GB", "FR", "DE", "ES", "IT"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The products of one Ankorstore category, as its page lists them for one visitor country, paged 99 at a time (plus sponsored tiles). Ankorstore (ankorstore.com, the European wholesale marketplace where independent retailers buy from brands; storefronts in English, French, German, Spanish and Italian). Scavio fetches the public Ankorstore page on request and returns what a visitor without an account sees. Returns category {id, path, url}, market {language, country_requested, country (as the page states it), country_matches, currency (as the page states it)}, page, page_size, total (Ankorstore caps it at 10,000), total_pages, has_more, count, products [{position (1-based on the page), id, name (in the asked language when the brand provides it), original_name, url, images, description (trimmed), product_type, tags, retail_price, wholesale_price, wholesale_price_visible, margin, pack_multiplier, out_of_stock, is_new, sponsored (the site's sponsored tiles, in page order), variants [{id, sku, gtin, options [{name, value}], retail_price, out_of_stock}], brand {id, name, url, country_code, country, lead_time_days {min, max}, rating, reviews_count, opened_countries (ISO codes of the countries the brand ships to), is_open}}], notes. retail_price {amount (major units), amount_cents (integer cents / pence, as Ankorstore lists it), currency (ISO 4217, as stated)} is the MSRP Ankorstore lists. wholesale_price is always null and wholesale_price_visible false: Ankorstore shows wholesale prices to signed-in retailers only. margin {label, min, max} is Ankorstore's retail-to-wholesale price ratio band, label as given (2.0_2.5: retail is 2.0 to 2.5 times wholesale; below_1.5 and above_5.0 are open bands). pack_multiplier is Ankorstore's 'Sold by N' order multiple (1: sold by the unit); the MSRP and the multiple are never multiplied. An unknown category is a charged 404. 5 credits. Billed on what the request spent (credits_used). Failed upstream calls and refused inputs are not charged; a not-found is charged. Typically 20-45 s: allow a client timeout of at least 180 s.
+
+        Costs 5 credits. Returns the API response as a dict.
+
+        Args:
+            category: A category path from categories() in the same language (slugs are localized), e.g. home-kitchen-1246/candles-home-fragrances-1769/scented-candles-1785, a /shop/... path or an Ankorstore /shop link.
+            language: Storefront language: en, fr, de, es or it (default: the link's language, else en). Use the path categories() gives for that language.
+            country: Visitor country the listing is shown for: GB, FR, DE, ES or IT. Default: the language's home market (GB for en, FR, DE, ES, IT). Ankorstore prices for the visitor country (GBP for GB, EUR for FR, DE, ES and IT) and lists only brands that ship there; market.country and market.currency are what the page itself states, and country_matches flags an answer for another market.
+            page: Page (1-100, default 1). Ankorstore lists up to 100 products a page (99 on category pages, plus sponsored tiles) and at most 10,000 results.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("ankorstore_category", {"category": category, "language": language, "country": country, "page": page}, extra)
+
+class _VeepeeNamespace:
+    """Veepee marketplace (veepee.fr's public marketplace catalogue; France only, EUR) categories, category, product and brand endpoints; prices with the 30-day low or comparison price, variants, seller and delivery terms. Flash sales and keyword search are members-only and not covered. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def categories(
+        self,
+        *,
+        category: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The category tree of the Veepee marketplace (France): the public catalogue of partner sellers on veepee.fr. Scavio fetches the public veepee.fr page on request. French names and labels as the page writes them, prices in EUR as shown to a visitor who is not signed in. Veepee's flash sales and keyword search are reserved for signed-in members and are not available. Returns store, marketplace, host, country (fr), language (fr-FR), currency (EUR), source, notes and, without input: universe_count, count, universes [{universe, category_count, categories [{category, path, url}]}], as the public catalogue sitemap lists them (paths; the sitemap carries no names). With category: requested, universe {universe, name}, category {category, name, path, url}, subcategory_count, node_count, subcategories [{subcategory, name, path, url, subcategory_count, subcategories [{subcategory, name, path, url}]}], as the category's page lists them. A category that is not public is a charged 404. 1 credit. A not-found is charged; failed upstream calls and refused inputs are not. Usually 1-10 s; set a client timeout of at least 120 s.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: Optional. A category path (universe/category, as the no-input answer lists them), e.g. maison/petit-electromenager-11228, for that category's name, its universe's name and its current subcategories. Leave it out for every universe and category of the public catalogue.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("veepee_categories", {"category": category}, extra)
+
+    def category(
+        self,
+        category: str,
+        *,
+        page: Optional[int] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc"]] = None,
+        brand: Optional[str] = None,
+        color: Optional[str] = None,
+        gender: Optional[str] = None,
+        product_type: Optional[str] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One category's products on the Veepee marketplace (France): the public catalogue of partner sellers on veepee.fr. Scavio fetches the public veepee.fr page on request. French names and labels as the page writes them, prices in EUR as shown to a visitor who is not signed in. Veepee's flash sales and keyword search are reserved for signed-in members and are not available. By category path, 48 a page, in the page's 3 sorts, filtered by brand, colour, gender, product type and price. Returns store, marketplace, host, country (fr), language (fr-FR), currency (EUR), universe {universe, name}, category {category, name, subcategory, subcategory_name, path, url}, page, page_size, total, total_pages, has_more, count, items [{position, item_id, name, brand, color, seller_id, category_path, url, image, price, price_from (the page shows a from-price), currency, lowest_price_30_days (the struck-through price where the page notes it as the seller's lowest price of the last 30 days), comparison_price (the struck-through price where the page notes it as a comparison price: other sellers or the maker's list price), reference_price_note (the page's note on it), discount_percent}], filters [{filter, name, input (the parameter that applies it, or null), options [{value, label, count, selected, min, max}] (a tree for product types)}], subcategories (as in categories), sort, filters_applied, redirected_to (the page Veepee answered with when it rewrote the query, else null), notes. A category Veepee does not show publicly, or a subcategory it has retired (the site sends it to its parent), is a charged 404 with the reason. 1 credit. A not-found is charged; failed upstream calls and refused inputs are not. Usually 1-10 s; set a client timeout of at least 120 s.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A category path: universe/category, or universe/category/subcategory (categories[].path, subcategories[].path, items[].category_path), e.g. maison/petit-electromenager-11228. A veepee.fr category link works too.
+            page: Results page, 1-200 (48 products a page); total_pages says how deep the listing goes.
+            sort: relevance (default), price_asc or price_desc (the page's 3 sorts). Veepee places an item with a from-price (price_from) by one of its variants' prices, so a price sort is not always strictly ordered by the price shown.
+            brand: A brand as the category's brand filter lists it (filters Brand options[].value, e.g. Bosch).
+            color: A colour as the colour filter lists it (filters Color options[].value, e.g. Noir).
+            gender: female or male (filters Gender), where the category has that filter.
+            product_type: A product type (filters UnisexCategory options[].value), e.g. #38:L3/3741/3759/3814/.
+            price_min: Lowest price in EUR (any bound; the page's own bands are listed in filters).
+            price_max: Highest price in EUR (any bound; the page's own bands are listed in filters).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("veepee_category", {"category": category, "page": page, "sort": sort, "brand": brand, "color": color, "gender": gender, "product_type": product_type, "price_min": price_min, "price_max": price_max}, extra)
+
+    def product(
+        self,
+        item_id: Optional[str] = None,
+        *,
+        category: Optional[str] = None,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One item of the Veepee marketplace (France): the public catalogue of partner sellers on veepee.fr. Scavio fetches the public veepee.fr page on request. French names and labels as the page writes them, prices in EUR as shown to a visitor who is not signed in. Veepee's flash sales and keyword search are reserved for signed-in members and are not available. By item_id with its category, or by link. Returns store, marketplace, host, country (fr), language (fr-FR), currency (EUR), requested_id, item_id, name, brand, brand_slug, color, universe, category_path, url, images, price, price_from (the page shows a from-price), currency, lowest_price_30_days (the struck-through price where the page notes it as the seller's lowest price of the last 30 days), comparison_price (the struck-through price where the page notes it as a comparison price: other sellers or the maker's list price), reference_price_note (the page's note on it), discount_percent, variant_count, variants [{variant_id, name, price, lowest_price_30_days, comparison_price, discount_percent, max_order_quantity (the most units one order holds: not a stock count), stock_label}], seller {seller_id, name, legal_name, delivery_conditions [{title, text}], return_conditions [{title, text}]} (a business: no contact details), delivery {estimated_from, estimated_to, price, free_from, text, offer_text}, eco_participation {amount, currency, included_in_price}, repairability_index {score}, extra_discount {text, tiers [{percent, min_order}]}, specs [{group, name, value}] (the seller's datasheet as key / value pairs), related_count, related_products [{item_id, name, price, price_from, currency, category_path, url, image}], notes. No reviews exist on the page. An item Veepee no longer lists (the site sends it to the category page) is a charged 404. 1 credit. A not-found is charged; failed upstream calls and refused inputs are not. Usually 1-10 s; set a client timeout of at least 120 s.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            item_id: A Veepee item id (items[].item_id), e.g. bppf98101260, with category.
+            category: The item's universe/category (items[].category_path), e.g. maison/art-de-la-table-11291, with item_id: Veepee serves an item under its own category.
+            url: Or a veepee.fr product link (/gr/p/...), instead of item_id and category.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("veepee_product", {"item_id": item_id, "category": category, "url": url}, extra)
+
+    def brand(
+        self,
+        brand: str,
+        *,
+        page: Optional[int] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One brand's products on the Veepee marketplace (France): the public catalogue of partner sellers on veepee.fr. Scavio fetches the public veepee.fr page on request. French names and labels as the page writes them, prices in EUR as shown to a visitor who is not signed in. Veepee's flash sales and keyword search are reserved for signed-in members and are not available. By brand slug, 24 a page, in the page's 3 sorts. Returns store, marketplace, host, country (fr), language (fr-FR), currency (EUR), brand {brand, name, url, logo}, page, page_size, total, total_pages, has_more, count, items [{position, item_id, name, brand, color, seller_id, category_path, url, image, price, price_from (the page shows a from-price), currency, lowest_price_30_days (the struck-through price where the page notes it as the seller's lowest price of the last 30 days), comparison_price (the struck-through price where the page notes it as a comparison price: other sellers or the maker's list price), reference_price_note (the page's note on it), discount_percent}], categories [{name, path, url}] (the brand's top categories), filters [{filter, name, input (the parameter that applies it, or null), options [{value, label, count, selected, min, max}] (a tree for product types)}] (counts; this endpoint applies sort), sort, redirected_to, notes. A brand with no current offer (the site sends it to its members' home) is a charged 404. 1 credit. A not-found is charged; failed upstream calls and refused inputs are not. Usually 1-10 s; set a client timeout of at least 120 s.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            brand: A brand slug as Veepee's brand pages write it (brand_slug on a product, e.g. dyson, bosch, garmin).
+            page: Results page, 1-200 (24 products a page); total_pages says how deep the listing goes.
+            sort: relevance (default), price_asc or price_desc (the page's 3 sorts). Veepee places an item with a from-price (price_from) by one of its variants' prices, so a price sort is not always strictly ordered by the price shown.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("veepee_brand", {"brand": brand, "page": page, "sort": sort}, extra)

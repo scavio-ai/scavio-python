@@ -48651,6 +48651,735 @@ _ALIEXPRESS_ENDPOINTS: tuple[Endpoint, ...] = (
 
 
 
+# ====== batch 10 2026-11-30: METRO / Makro, Ankorstore, Veepee ======
+# From backend src/routes/{metro,ankorstore,veepee}.ts (OpenAPI descriptions are the source of
+# every summary and param doc). METRO / Makro: 8 endpoints, 1 credit each, 120 s floor.
+# Ankorstore: 5 endpoints; search and category 5 credits (180 s floor), product, brand and
+# categories 1 (120 s). Veepee marketplace (France): 4 endpoints, 1 credit each, 120 s floor.
+
+_METRO_COUNTRIES = (
+    "nl", "es", "bg", "hu", "kz", "md", "pl", "ro", "rs", "ua",
+    "fr", "de", "at", "hr", "cz", "it", "pt", "sk", "tr",
+)
+_METRO_COUNTRY = Param(
+    "country",
+    "Literal[" + ", ".join(f'"{c}"' for c in _METRO_COUNTRIES) + "]",
+    required=True,
+    doc=(
+        "The national shop (required): nl, es, bg, hu, kz, md, pl, ro, rs, ua and fr show "
+        "prices to visitors (fr: non-food only); de, at, hr, cz, it, pt, sk and tr show prices "
+        "to logged-in customers only, so their answers carry product data with every price "
+        "null (price_visible false, price_hidden_reason login_required)."
+    ),
+)
+_METRO_STORE_ID = Param(
+    "store_id",
+    "Optional[Union[str, int]]",
+    doc=(
+        "A store number of the market (stores()[].store_id, e.g. 00001). Default: the shop's "
+        "own default store. Prices and availability are per store; one store per request."
+    ),
+)
+_METRO_ARTICLE_ID = Param(
+    "article_id",
+    "Optional[str]",
+    positional=True,
+    doc=(
+        "Article id as the shop writes it (items[].article_id, e.g. BTY-X13731 or BTY-Z42). "
+        "Send article_id or url."
+    ),
+)
+_METRO_URL = _str(
+    "url",
+    "Or a product link of the market's shop (https://<shop>/shop/pv/BTY-X13731/0032/0021: "
+    "article, variant, pack), instead of article_id.",
+)
+_METRO_PAGE = _int(
+    "page", "Page, 1-200 (24 products a page); total_pages says how deep the list goes."
+)
+_METRO_SORT = _lit(
+    "sort",
+    ("relevance", "price_asc"),
+    "relevance (default) or price_asc (lowest list price first; not offered where prices are "
+    "login-only).",
+)
+_METRO_BRAND = _str("brand", "One brand, as facets.brands[].name lists it, e.g. RIOBA.")
+_METRO_PROMOTION = _bool("promotion", "True: only articles on promotion at the store.")
+_METRO_OWN_BRAND = _bool(
+    "own_brand",
+    "True: only METRO / Makro own brands (METRO Chef, aro, ...); False: only other brands.",
+)
+_METRO_SHOP = (
+    "METRO / Makro, the cash-and-carry wholesaler, on its national online shops (pick one "
+    "with country). Scavio fetches the public shop page data on request. Names come in the "
+    "market's language as the shop writes them; prices are numbers in the market's currency "
+    "(EUR, HUF, KZT, MDL, PLN, RON, RSD, UAH), net and gross (VAT), for the store asked for."
+)
+_METRO_CREDITS = (
+    "1 credit. Failed upstream calls and refused inputs are not charged; a not-found is charged."
+)
+_METRO_MARKET_OUT = (
+    "country, store_brand (METRO or Makro), locale, currency, prices (shown, non_food_only or "
+    "login_required)"
+)
+_METRO_PRICE = (
+    "price_visible, price_hidden_reason (login_required: the shop shows prices to logged-in "
+    "customers only; login_required_food: France shows food prices to logged-in customers "
+    "only; not_shown), price (null when hidden) {currency, net, gross, vat_percent, vat_amount, "
+    "list_net, list_gross (the price before a promotion), strike_through_net, "
+    "strike_through_gross, unit_price {net, gross} (per piece of the pack, deposit excluded), "
+    "deposit {net, gross} (when the pack carries a deposit, included in net / gross), "
+    "net_without_deposit, gross_without_deposit, price_per_unit {unit, content_units, net, "
+    "gross} (the shop's comparison price, e.g. per kg), quantity_tiers [{min_quantity, net, "
+    "gross, discount_fraction}] (as the shop states them), promotions [{name, value_type "
+    "(percent_off or net_unit_price), start, end (null = open-ended), tiers [{min_quantity, "
+    "value}]}], labels [{type, text, start, end}]}"
+)
+_METRO_BUNDLE = (
+    "bundles [{bundle_id, bundle_number, label (the pack as the shop names it, e.g. 4 PAK), "
+    "name, bundle_size (pieces in the pack), ean, availability (the store's stock status: "
+    "available, limited, unavailable; no unit counts), " + _METRO_PRICE + "}]"
+)
+_METRO_ITEM = (
+    "id (variant id), article_id (the input of product), variant_number, name, brand, "
+    "own_brand, food, image, url, categories, availability, " + _METRO_BUNDLE
+)
+_METRO_LIST = (
+    _METRO_MARKET_OUT + ", store_id (the store the shop answered for), store_requested, "
+    "filters {brand, promotion, own_brand, category}, sort, page, page_size, total, "
+    "total_pages, has_more, count, items (" + _METRO_ITEM + "), facets {brands [{name, "
+    "count}], diet_types, certificates, promotion_count, own_brand_count}, result_categories "
+    "[{name, path, count, children}]"
+)
+_METRO_NOT_BUILT = (
+    "Not available: search suggestions, reviews (the shops have none), stock unit counts "
+    "(status only), leaflets and the METRO Markets marketplace."
+)
+
+_METRO_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="metro_search",
+        namespace="metro",
+        method="search",
+        http="POST",
+        path="/api/v1/metro/search",
+        summary=(
+            "Search " + _METRO_SHOP + " Returns query, " + _METRO_LIST + ". A search with no "
+            "match (or a store id the market does not have) answers 200 with total 0. "
+            + _METRO_NOT_BUILT + " " + _METRO_CREDITS
+        ),
+        params=(
+            _req(
+                "query",
+                "Search text (the market's language works best: koffie, café, kawa, kávé).",
+            ),
+            _METRO_COUNTRY,
+            _METRO_STORE_ID,
+            _METRO_PAGE,
+            _METRO_SORT,
+            _METRO_BRAND,
+            _METRO_PROMOTION,
+            _METRO_OWN_BRAND,
+            _str("category", "Limit to a category path (categories()[].path, e.g. vers/agf)."),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="metro_product",
+        namespace="metro",
+        method="product",
+        http="POST",
+        path="/api/v1/metro/product",
+        summary=(
+            "One METRO / Makro article in full at one store, by article id or link. "
+            + _METRO_SHOP + " Returns " + _METRO_MARKET_OUT + ", store_id, store_requested, "
+            "requested, article_id, name, brand, own_brand, food, url, categories, details (the "
+            "shop's spec bullets), features [{type, label, value, values [{label, value, unit, "
+            "qualifier}]}] (ingredients, allergens with qualifier, storage, manufacturer), "
+            "characteristics [{name, value, unit}], nutrition {columns, rows}, images, "
+            "documents [{title, url}], variant_count, variants [{variant_id, variant_number, "
+            "name, image, url, availability, categories, bundles (as in search, plus eans, "
+            "article_number, packaging_type, weight_article, net_content, base_content, "
+            "gross_weight, dimensions, deposit_article, warranty_months)}]. Where the market's "
+            "prices are login-only every price is null. An article id the shop does not have "
+            "at the store is a charged 404. " + _METRO_CREDITS
+        ),
+        params=(_METRO_COUNTRY, _METRO_ARTICLE_ID, _METRO_URL, _METRO_STORE_ID),
+        one_of=(("article_id", "url"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="metro_category",
+        namespace="metro",
+        method="category",
+        http="POST",
+        path="/api/v1/metro/category",
+        summary=(
+            "One METRO / Makro category's products by path or link, with filters, sort and "
+            "paging. " + _METRO_SHOP + " Returns url, " + _METRO_LIST + ". A path the shop "
+            "does not have is a charged 404. " + _METRO_CREDITS
+        ),
+        params=(
+            _req(
+                "category",
+                "A category path (categories()[].path, e.g. vers/agf or frescos/carne) or a "
+                "category link of the market's shop.",
+            ),
+            _METRO_COUNTRY,
+            _METRO_STORE_ID,
+            _METRO_PAGE,
+            _METRO_SORT,
+            _METRO_BRAND,
+            _METRO_PROMOTION,
+            _METRO_OWN_BRAND,
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="metro_categories",
+        namespace="metro",
+        method="categories",
+        http="POST",
+        path="/api/v1/metro/categories",
+        summary=(
+            "The METRO / Makro shop's category tree for one market and store. " + _METRO_SHOP
+            + " Returns " + _METRO_MARKET_OUT + ", store_id, depth, count, node_count, "
+            "categories [{id, name, path (the input of category), children}] (node_count "
+            "counts the levels returned). " + _METRO_CREDITS
+        ),
+        params=(
+            _METRO_COUNTRY,
+            _METRO_STORE_ID,
+            _int(
+                "depth",
+                "Levels to return, 1 to 6 (default 3; 6 is the whole tree, about 200 KB in nl).",
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="metro_deals",
+        namespace="metro",
+        method="deals",
+        http="POST",
+        path="/api/v1/metro/deals",
+        summary=(
+            "The METRO / Makro articles on promotion at one store, with the promotion detail "
+            "per pack (promotions, quantity_tiers, labels, strike-through prices). "
+            + _METRO_SHOP + " Returns " + _METRO_LIST + ". Where the market's prices are "
+            "login-only the list is returned with every price and promotion detail null. "
+            + _METRO_CREDITS
+        ),
+        params=(
+            _METRO_COUNTRY,
+            _METRO_STORE_ID,
+            _METRO_PAGE,
+            _METRO_SORT,
+            _METRO_BRAND,
+            _METRO_OWN_BRAND,
+            _str("category", "Limit to a category path (categories()[].path)."),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="metro_stores",
+        namespace="metro",
+        method="stores",
+        http="POST",
+        path="/api/v1/metro/stores",
+        summary=(
+            "Every store of one METRO / Makro market's shop (e.g. 102 in de, 37 in es). "
+            + _METRO_SHOP + " Returns " + _METRO_MARKET_OUT + ", count, stores [{store_id, "
+            "city, phone, email (the store's business contacts), hours [{day, open, close, "
+            "closed_from, closed_to}], store_page}]. The street address of a store is in "
+            "store. " + _METRO_CREDITS
+        ),
+        params=(_METRO_COUNTRY,),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="metro_store",
+        namespace="metro",
+        method="store",
+        http="POST",
+        path="/api/v1/metro/store",
+        summary=(
+            "One METRO / Makro store by number. " + _METRO_SHOP + " Returns "
+            + _METRO_MARKET_OUT + ", store_id, country_code, name, address {street, "
+            "house_number, postcode, city, district, province, country}, timezone, contact "
+            "{phone, email, website} (the store's business contact block), city, phone, email, "
+            "hours, store_page. A store number the market does not have is a charged 404. "
+            + _METRO_CREDITS
+        ),
+        params=(
+            _METRO_COUNTRY,
+            Param(
+                "store_id",
+                "Union[str, int]",
+                required=True,
+                doc="A store number of the market (stores()[].store_id, e.g. 00001).",
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="metro_recommendations",
+        namespace="metro",
+        method="recommendations",
+        http="POST",
+        path="/api/v1/metro/recommendations",
+        summary=(
+            "The METRO / Makro shop's \"frequently bought together\" articles for one article "
+            "at one store (up to 6). " + _METRO_SHOP + " Returns " + _METRO_MARKET_OUT
+            + ", store_id, store_requested, article_id, variant_number, bundle_number, count, "
+            "items [{article_id, variant_id, name, brand, own_brand, food, image, url, "
+            "categories, bundles [{bundle_id, bundle_number, label, name, article_number, "
+            "availability, price_visible, price_hidden_reason, price}]}]. " + _METRO_CREDITS
+        ),
+        params=(
+            _METRO_COUNTRY,
+            _METRO_ARTICLE_ID,
+            _METRO_URL,
+            _METRO_STORE_ID,
+            _str(
+                "bundle",
+                "A pack of the article (bundles[].bundle_number, e.g. 0021). Default: its "
+                "first pack.",
+            ),
+        ),
+        one_of=(("article_id", "url"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+)
+
+
+_ANKORSTORE_LANGUAGES = ("en", "fr", "de", "es", "it")
+_ANKORSTORE_LANGUAGE_DOC = (
+    "Storefront language: en (default), fr, de, es or it. Names, descriptions, tags and "
+    "category names come back in that language when the brand provides them."
+)
+_ANKORSTORE_LINK_LANGUAGE_DOC = (
+    "Storefront language: en, fr, de, es or it (default: the link's language, else en)."
+)
+_ANKORSTORE_COUNTRY = _lit(
+    "country",
+    ("GB", "FR", "DE", "ES", "IT"),
+    "Visitor country the listing is shown for: GB, FR, DE, ES or IT. Default: the language's "
+    "home market (GB for en, FR, DE, ES, IT). Ankorstore prices for the visitor country (GBP "
+    "for GB, EUR for FR, DE, ES and IT) and lists only brands that ship there; market.country "
+    "and market.currency are what the page itself states, and country_matches flags an answer "
+    "for another market.",
+)
+_ANKORSTORE_PAGE = _int(
+    "page",
+    "Page (1-100, default 1). Ankorstore lists up to 100 products a page (99 on category "
+    "pages, plus sponsored tiles) and at most 10,000 results.",
+)
+_ANKORSTORE_SITE = (
+    "Ankorstore (ankorstore.com, the European wholesale marketplace where independent "
+    "retailers buy from brands; storefronts in English, French, German, Spanish and Italian). "
+    "Scavio fetches the public Ankorstore page on request and returns what a visitor without "
+    "an account sees."
+)
+_ANKORSTORE_BILL = (
+    "Billed on what the request spent (credits_used). Failed upstream calls and refused inputs "
+    "are not charged; a not-found is charged."
+)
+_ANKORSTORE_ONE = "1 credit. " + _ANKORSTORE_BILL
+_ANKORSTORE_FIVE = (
+    "5 credits. " + _ANKORSTORE_BILL + " Typically 20-45 s: allow a client timeout of at "
+    "least 180 s."
+)
+_ANKORSTORE_PRICES = (
+    "retail_price {amount (major units), amount_cents (integer cents / pence, as Ankorstore "
+    "lists it), currency (ISO 4217, as stated)} is the MSRP Ankorstore lists. wholesale_price "
+    "is always null and wholesale_price_visible false: Ankorstore shows wholesale prices to "
+    "signed-in retailers only. margin {label, min, max} is Ankorstore's retail-to-wholesale "
+    "price ratio band, label as given (2.0_2.5: retail is 2.0 to 2.5 times wholesale; "
+    "below_1.5 and above_5.0 are open bands). pack_multiplier is Ankorstore's 'Sold by N' "
+    "order multiple (1: sold by the unit); the MSRP and the multiple are never multiplied."
+)
+_ANKORSTORE_ROW = (
+    "position (1-based on the page), id, name (in the asked language when the brand provides "
+    "it), original_name, url, images, description (trimmed), product_type, tags, "
+    "retail_price, wholesale_price, wholesale_price_visible, margin, pack_multiplier, "
+    "out_of_stock, is_new, sponsored (the site's sponsored tiles, in page order), variants "
+    "[{id, sku, gtin, options [{name, value}], retail_price, out_of_stock}], brand {id, name, "
+    "url, country_code, country, lead_time_days {min, max}, rating, reviews_count, "
+    "opened_countries (ISO codes of the countries the brand ships to), is_open}"
+)
+_ANKORSTORE_LISTING = (
+    "market {language, country_requested, country (as the page states it), country_matches, "
+    "currency (as the page states it)}, page, page_size, total (Ankorstore caps it at "
+    "10,000), total_pages, has_more, count, products [{" + _ANKORSTORE_ROW + "}], notes. "
+    + _ANKORSTORE_PRICES
+)
+_ANKORSTORE_BRAND = (
+    "id, name, url, active, coming_soon, founded (the year the brand gives), "
+    "on_ankorstore_since, minimum_order {first_order, reorder} ({amount, amount_cents, "
+    "currency} as the page states them), lead_time_days {min, max}, location {city, region, "
+    "country, country_code} (no street, postal code or coordinates), opened_countries, "
+    "made_in, main_category {id, name, url}, product_count, original_language, holiday_mode "
+    "{enabled, start_date, end_date}, images {logo, square, cover}"
+)
+
+_ANKORSTORE_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="ankorstore_search",
+        namespace="ankorstore",
+        method="search",
+        http="POST",
+        path="/api/v1/ankorstore/search",
+        summary=(
+            "Search the products of " + _ANKORSTORE_SITE + " Keywords, in one storefront "
+            "language, for one visitor country (prices and the brands shown follow it), paged "
+            "100 at a time. Returns query, " + _ANKORSTORE_LISTING + " " + _ANKORSTORE_FIVE
+        ),
+        params=(
+            _req("query", "Keywords, as typed in Ankorstore's search box, e.g. candle."),
+            _lit("language", _ANKORSTORE_LANGUAGES, _ANKORSTORE_LANGUAGE_DOC),
+            _ANKORSTORE_COUNTRY,
+            _ANKORSTORE_PAGE,
+        ),
+        credits=5,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="ankorstore_product",
+        namespace="ankorstore",
+        method="product",
+        http="POST",
+        path="/api/v1/ankorstore/product",
+        summary=(
+            "One Ankorstore product by link or brand + product slug-id. " + _ANKORSTORE_SITE
+            + " Returns language, requested, id, name, url, images, description (trimmed), "
+            "sku, gtin, retail_price, wholesale_price (null), wholesale_price_visible (false), "
+            "sold_by (the page's 'Sold by ...' line, as written), pack_multiplier, availability "
+            "(in_stock, out_of_stock, ...), country_of_origin, category, category_url, "
+            "attributes [{name, value}] (dimensions, weight, volume, ingredients, storage "
+            "temperature ... as the page lists them), tags (as the page shows them), "
+            "brand_name, brand {" + _ANKORSTORE_BRAND + "}, notes. " + _ANKORSTORE_PRICES
+            + " Product pages are priced for the storefront's default market (the currency is "
+            "stated). An unknown or removed product is a charged 404. " + _ANKORSTORE_ONE
+        ),
+        params=(
+            Param(
+                "url",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "An Ankorstore product link (www, fr, de, es or it), e.g. "
+                    "https://www.ankorstore.com/brand/small-foot-12652/"
+                    "wasserspielzeug-aufzieh-wal-1010892. Or send brand + product."
+                ),
+            ),
+            _str(
+                "brand",
+                "The brand's slug-id, as in /brand/<brand>/<product>, e.g. small-foot-12652 "
+                "(with product).",
+            ),
+            _str(
+                "product",
+                "The product's slug-id, as in /brand/<brand>/<product> (products[].url in "
+                "search), e.g. wasserspielzeug-aufzieh-wal-1010892 (with brand).",
+            ),
+            _lit("language", _ANKORSTORE_LANGUAGES, _ANKORSTORE_LINK_LANGUAGE_DOC),
+        ),
+        one_of=(("url", "product"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="ankorstore_brand",
+        namespace="ankorstore",
+        method="brand",
+        http="POST",
+        path="/api/v1/ankorstore/brand",
+        summary=(
+            "One Ankorstore brand's public profile by slug-id or link. " + _ANKORSTORE_SITE
+            + " Returns language, requested, " + _ANKORSTORE_BRAND + ", story (trimmed), "
+            "notes. The brand's product list is not part of the answer: search returns "
+            "products with their brand. An unknown brand is a charged 404. " + _ANKORSTORE_ONE
+        ),
+        params=(
+            Param(
+                "brand",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "The brand's slug-id (products[].brand.url ends with it), e.g. "
+                    "small-foot-12652, or its Ankorstore link."
+                ),
+            ),
+            _str("url", "An Ankorstore brand link, instead of brand."),
+            _lit("language", _ANKORSTORE_LANGUAGES, _ANKORSTORE_LINK_LANGUAGE_DOC),
+        ),
+        one_of=(("brand", "url"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="ankorstore_categories",
+        namespace="ankorstore",
+        method="categories",
+        http="POST",
+        path="/api/v1/ankorstore/categories",
+        summary=(
+            "The Ankorstore shop tree in one storefront language, up to 3 levels. "
+            + _ANKORSTORE_SITE + " Returns language, count, top_level_count, categories [{id, "
+            "name, path (the input of category), url, level, parent_id, children [...]}], "
+            "notes. " + _ANKORSTORE_ONE
+        ),
+        params=(_lit("language", _ANKORSTORE_LANGUAGES, _ANKORSTORE_LANGUAGE_DOC),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="ankorstore_category",
+        namespace="ankorstore",
+        method="category",
+        http="POST",
+        path="/api/v1/ankorstore/category",
+        summary=(
+            "The products of one Ankorstore category, as its page lists them for one visitor "
+            "country, paged 99 at a time (plus sponsored tiles). " + _ANKORSTORE_SITE
+            + " Returns category {id, path, url}, " + _ANKORSTORE_LISTING + " An unknown "
+            "category is a charged 404. " + _ANKORSTORE_FIVE
+        ),
+        params=(
+            _req(
+                "category",
+                "A category path from categories() in the same language (slugs are "
+                "localized), e.g. home-kitchen-1246/candles-home-fragrances-1769/"
+                "scented-candles-1785, a /shop/... path or an Ankorstore /shop link.",
+            ),
+            _lit(
+                "language",
+                _ANKORSTORE_LANGUAGES,
+                "Storefront language: en, fr, de, es or it (default: the link's language, "
+                "else en). Use the path categories() gives for that language.",
+            ),
+            _ANKORSTORE_COUNTRY,
+            _ANKORSTORE_PAGE,
+        ),
+        credits=5,
+        min_timeout=180.0,
+    ),
+)
+
+
+_VEEPEE_SITE = (
+    "the Veepee marketplace (France): the public catalogue of partner sellers on veepee.fr. "
+    "Scavio fetches the public veepee.fr page on request. French names and labels as the page "
+    "writes them, prices in EUR as shown to a visitor who is not signed in. Veepee's flash "
+    "sales and keyword search are reserved for signed-in members and are not available."
+)
+_VEEPEE_COST = (
+    "1 credit. A not-found is charged; failed upstream calls and refused inputs are not. "
+    "Usually 1-10 s; set a client timeout of at least 120 s."
+)
+_VEEPEE_PRICE = (
+    "price, price_from (the page shows a from-price), currency, lowest_price_30_days (the "
+    "struck-through price where the page notes it as the seller's lowest price of the last 30 "
+    "days), comparison_price (the struck-through price where the page notes it as a "
+    "comparison price: other sellers or the maker's list price), reference_price_note (the "
+    "page's note on it), discount_percent"
+)
+_VEEPEE_CARD = (
+    "position, item_id, name, brand, color, seller_id, category_path, url, image, "
+    + _VEEPEE_PRICE
+)
+_VEEPEE_FILTERS = (
+    "filters [{filter, name, input (the parameter that applies it, or null), options [{value, "
+    "label, count, selected, min, max}] (a tree for product types)}]"
+)
+_VEEPEE_MARKET = "store, marketplace, host, country (fr), language (fr-FR), currency (EUR)"
+_VEEPEE_SORT = _lit(
+    "sort",
+    ("relevance", "price_asc", "price_desc"),
+    "relevance (default), price_asc or price_desc (the page's 3 sorts). Veepee places an item "
+    "with a from-price (price_from) by one of its variants' prices, so a price sort is not "
+    "always strictly ordered by the price shown.",
+)
+
+_VEEPEE_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="veepee_categories",
+        namespace="veepee",
+        method="categories",
+        http="POST",
+        path="/api/v1/veepee/categories",
+        summary=(
+            "The category tree of " + _VEEPEE_SITE + " Returns " + _VEEPEE_MARKET + ", source, "
+            "notes and, without input: universe_count, count, universes [{universe, "
+            "category_count, categories [{category, path, url}]}], as the public catalogue "
+            "sitemap lists them (paths; the sitemap carries no names). With category: "
+            "requested, universe {universe, name}, category {category, name, path, url}, "
+            "subcategory_count, node_count, subcategories [{subcategory, name, path, url, "
+            "subcategory_count, subcategories [{subcategory, name, path, url}]}], as the "
+            "category's page lists them. A category that is not public is a charged 404. "
+            + _VEEPEE_COST
+        ),
+        params=(
+            _str(
+                "category",
+                "Optional. A category path (universe/category, as the no-input answer lists "
+                "them), e.g. maison/petit-electromenager-11228, for that category's name, its "
+                "universe's name and its current subcategories. Leave it out for every "
+                "universe and category of the public catalogue.",
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="veepee_category",
+        namespace="veepee",
+        method="category",
+        http="POST",
+        path="/api/v1/veepee/category",
+        summary=(
+            "One category's products on " + _VEEPEE_SITE + " By category path, 48 a page, in "
+            "the page's 3 sorts, filtered by brand, colour, gender, product type and price. "
+            "Returns " + _VEEPEE_MARKET + ", universe {universe, name}, category {category, "
+            "name, subcategory, subcategory_name, path, url}, page, page_size, total, "
+            "total_pages, has_more, count, items [{" + _VEEPEE_CARD + "}], " + _VEEPEE_FILTERS
+            + ", subcategories (as in categories), sort, filters_applied, redirected_to (the "
+            "page Veepee answered with when it rewrote the query, else null), notes. A "
+            "category Veepee does not show publicly, or a subcategory it has retired (the site "
+            "sends it to its parent), is a charged 404 with the reason. " + _VEEPEE_COST
+        ),
+        params=(
+            _req(
+                "category",
+                "A category path: universe/category, or universe/category/subcategory "
+                "(categories[].path, subcategories[].path, items[].category_path), e.g. "
+                "maison/petit-electromenager-11228. A veepee.fr category link works too.",
+            ),
+            _int(
+                "page",
+                "Results page, 1-200 (48 products a page); total_pages says how deep the "
+                "listing goes.",
+            ),
+            _VEEPEE_SORT,
+            _str(
+                "brand",
+                "A brand as the category's brand filter lists it (filters Brand "
+                "options[].value, e.g. Bosch).",
+            ),
+            _str(
+                "color",
+                "A colour as the colour filter lists it (filters Color options[].value, e.g. "
+                "Noir).",
+            ),
+            _str(
+                "gender",
+                "female or male (filters Gender), where the category has that filter.",
+            ),
+            _str(
+                "product_type",
+                "A product type (filters UnisexCategory options[].value), e.g. "
+                "#38:L3/3741/3759/3814/.",
+            ),
+            _float(
+                "price_min",
+                "Lowest price in EUR (any bound; the page's own bands are listed in filters).",
+            ),
+            _float(
+                "price_max",
+                "Highest price in EUR (any bound; the page's own bands are listed in filters).",
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="veepee_product",
+        namespace="veepee",
+        method="product",
+        http="POST",
+        path="/api/v1/veepee/product",
+        summary=(
+            "One item of " + _VEEPEE_SITE + " By item_id with its category, or by link. "
+            "Returns " + _VEEPEE_MARKET + ", requested_id, item_id, name, brand, brand_slug, "
+            "color, universe, category_path, url, images, " + _VEEPEE_PRICE + ", "
+            "variant_count, variants [{variant_id, name, price, lowest_price_30_days, "
+            "comparison_price, discount_percent, max_order_quantity (the most units one order "
+            "holds: not a stock count), stock_label}], seller {seller_id, name, legal_name, "
+            "delivery_conditions [{title, text}], return_conditions [{title, text}]} (a "
+            "business: no contact details), delivery {estimated_from, estimated_to, price, "
+            "free_from, text, offer_text}, eco_participation {amount, currency, "
+            "included_in_price}, repairability_index {score}, extra_discount {text, tiers "
+            "[{percent, min_order}]}, specs [{group, name, value}] (the seller's datasheet as "
+            "key / value pairs), related_count, related_products [{item_id, name, price, "
+            "price_from, currency, category_path, url, image}], notes. No reviews exist on the "
+            "page. An item Veepee no longer lists (the site sends it to the category page) is "
+            "a charged 404. " + _VEEPEE_COST
+        ),
+        params=(
+            Param(
+                "item_id",
+                "Optional[str]",
+                positional=True,
+                doc="A Veepee item id (items[].item_id), e.g. bppf98101260, with category.",
+            ),
+            _str(
+                "category",
+                "The item's universe/category (items[].category_path), e.g. "
+                "maison/art-de-la-table-11291, with item_id: Veepee serves an item under its "
+                "own category.",
+            ),
+            _str(
+                "url",
+                "Or a veepee.fr product link (/gr/p/...), instead of item_id and category.",
+            ),
+        ),
+        one_of=(("item_id", "url"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="veepee_brand",
+        namespace="veepee",
+        method="brand",
+        http="POST",
+        path="/api/v1/veepee/brand",
+        summary=(
+            "One brand's products on " + _VEEPEE_SITE + " By brand slug, 24 a page, in the "
+            "page's 3 sorts. Returns " + _VEEPEE_MARKET + ", brand {brand, name, url, logo}, "
+            "page, page_size, total, total_pages, has_more, count, items [{" + _VEEPEE_CARD
+            + "}], categories [{name, path, url}] (the brand's top categories), "
+            + _VEEPEE_FILTERS + " (counts; this endpoint applies sort), sort, redirected_to, "
+            "notes. A brand with no current offer (the site sends it to its members' home) is "
+            "a charged 404. " + _VEEPEE_COST
+        ),
+        params=(
+            _req(
+                "brand",
+                "A brand slug as Veepee's brand pages write it (brand_slug on a product, e.g. "
+                "dyson, bosch, garmin).",
+            ),
+            _int(
+                "page",
+                "Results page, 1-200 (24 products a page); total_pages says how deep the "
+                "listing goes.",
+            ),
+            _VEEPEE_SORT,
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -66248,6 +66977,10 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_MEIJER_ENDPOINTS,
     # ====== 2026-11-29: AliExpress catch-up ======
     *_ALIEXPRESS_ENDPOINTS,
+    # ====== batch 10 2026-11-30: METRO / Makro, Ankorstore, Veepee ======
+    *_METRO_ENDPOINTS,
+    *_ANKORSTORE_ENDPOINTS,
+    *_VEEPEE_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -73263,6 +73996,9 @@ NAMESPACES: tuple[str, ...] = (
     "rscomponents",
     "meijer",
     "aliexpress",
+    "metro",
+    "ankorstore",
+    "veepee",
 )
 
 

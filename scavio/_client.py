@@ -16,6 +16,7 @@ from ._namespaces_sync import (
     _AliExpressNamespace,
     _AllegroNamespace,
     _AmazonNamespace,
+    _AnkorstoreNamespace,
     _ApartmentlistNamespace,
     _AppStoreNamespace,
     _ArgosNamespace,
@@ -122,6 +123,7 @@ from ._namespaces_sync import (
     _MercadoLibreNamespace,
     _MercariNamespace,
     _MetaAdsNamespace,
+    _MetroNamespace,
     _MichaelsNamespace,
     _MicroCenterNamespace,
     _MouserNamespace,
@@ -192,6 +194,7 @@ from ._namespaces_sync import (
     _UhaulNamespace,
     _UltaNamespace,
     _UniqloNamespace,
+    _VeepeeNamespace,
     _VevorNamespace,
     _VintedNamespace,
     _VrboNamespace,
@@ -471,6 +474,9 @@ class ScavioClient:
         self.rscomponents = _RscomponentsNamespace(self)
         self.meijer = _MeijerNamespace(self)
         self.aliexpress = _AliExpressNamespace(self)
+        self.metro = _MetroNamespace(self)
+        self.ankorstore = _AnkorstoreNamespace(self)
+        self.veepee = _VeepeeNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

@@ -18,6 +18,7 @@ from ._namespaces_async import (
     _AsyncAliExpressNamespace,
     _AsyncAllegroNamespace,
     _AsyncAmazonNamespace,
+    _AsyncAnkorstoreNamespace,
     _AsyncApartmentlistNamespace,
     _AsyncAppStoreNamespace,
     _AsyncArgosNamespace,
@@ -124,6 +125,7 @@ from ._namespaces_async import (
     _AsyncMercadoLibreNamespace,
     _AsyncMercariNamespace,
     _AsyncMetaAdsNamespace,
+    _AsyncMetroNamespace,
     _AsyncMichaelsNamespace,
     _AsyncMicroCenterNamespace,
     _AsyncMouserNamespace,
@@ -194,6 +196,7 @@ from ._namespaces_async import (
     _AsyncUhaulNamespace,
     _AsyncUltaNamespace,
     _AsyncUniqloNamespace,
+    _AsyncVeepeeNamespace,
     _AsyncVevorNamespace,
     _AsyncVintedNamespace,
     _AsyncVrboNamespace,
@@ -466,6 +469,9 @@ class AsyncScavioClient:
         self.rscomponents = _AsyncRscomponentsNamespace(self)
         self.meijer = _AsyncMeijerNamespace(self)
         self.aliexpress = _AsyncAliExpressNamespace(self)
+        self.metro = _AsyncMetroNamespace(self)
+        self.ankorstore = _AsyncAnkorstoreNamespace(self)
+        self.veepee = _AsyncVeepeeNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

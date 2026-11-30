@@ -12662,3 +12662,205 @@ def test_costco_product_carries_the_storefront_status_param():
     params = {p.name for p in ENDPOINTS["costco_product"].params}
     assert "include_storefront_status" in params
     assert "2 credits" in ENDPOINTS["costco_product"].credits_note
+
+
+# --- batch 10 2026-11-30: METRO / Makro, Ankorstore, Veepee ---
+
+BATCH10_1130 = {
+    "metro": {
+        "search": ("search", 1, 120.0),
+        "product": ("product", 1, 120.0),
+        "category": ("category", 1, 120.0),
+        "categories": ("categories", 1, 120.0),
+        "deals": ("deals", 1, 120.0),
+        "stores": ("stores", 1, 120.0),
+        "store": ("store", 1, 120.0),
+        "recommendations": ("recommendations", 1, 120.0),
+    },
+    "ankorstore": {
+        "search": ("search", 5, 180.0),
+        "product": ("product", 1, 120.0),
+        "brand": ("brand", 1, 120.0),
+        "categories": ("categories", 1, 120.0),
+        "category": ("category", 5, 180.0),
+    },
+    "veepee": {
+        "categories": ("categories", 1, 120.0),
+        "category": ("category", 1, 120.0),
+        "product": ("product", 1, 120.0),
+        "brand": ("brand", 1, 120.0),
+    },
+}
+BATCH10_1130_ONE_OF = {
+    "metro_product": (("article_id", "url"),),
+    "metro_recommendations": (("article_id", "url"),),
+    "ankorstore_product": (("url", "product"),),
+    "ankorstore_brand": (("brand", "url"),),
+    "veepee_product": (("item_id", "url"),),
+}
+
+
+@pytest.mark.parametrize("namespace", sorted(BATCH10_1130))
+def test_batch10_1130_paths_credits_timeouts(namespace):
+    """Every endpoint: path, credits, timeout floor, one-of and copy rules."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == namespace}
+    assert sorted(eps) == sorted(BATCH10_1130[namespace])
+    for method, (segment, credits, floor) in BATCH10_1130[namespace].items():
+        ep = eps[method]
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/{namespace}/{segment}", ep.key
+        assert ep.credits == credits and ep.credits_note is None, ep.key
+        assert ep.min_timeout == floor, ep.key
+        assert tuple(tuple(g) for g in ep.one_of) == BATCH10_1130_ONE_OF.get(ep.key, ()), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding)\b"
+        assert not re.search(ai, text), ep.key
+        assert "real-time" not in text and "real time" not in text, ep.key
+
+
+def test_batch10_1130_required_params_and_notes():
+    metro = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "metro"}
+    assert [p.name for p in metro["search"].required_params] == ["query", "country"]
+    assert [p.name for p in metro["category"].required_params] == ["category", "country"]
+    assert [p.name for p in metro["store"].required_params] == ["country", "store_id"]
+    for method in ("product", "categories", "deals", "stores", "recommendations"):
+        assert [p.name for p in metro[method].required_params] == ["country"], method
+    countries = next(p for p in metro["search"].params if p.name == "country").annotation
+    assert countries.count('"') == 2 * 19
+    assert "login_required" in metro["product"].summary
+    assert "METRO Markets marketplace" in metro["search"].summary
+    ak = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "ankorstore"}
+    assert [p.name for p in ak["search"].required_params] == ["query"]
+    assert [p.name for p in ak["category"].required_params] == ["category"]
+    for method in ("search", "product", "category"):
+        assert "wholesale_price is always null" in ak[method].summary, method
+    vp = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "veepee"}
+    assert [p.name for p in vp["category"].required_params] == ["category"]
+    assert [p.name for p in vp["brand"].required_params] == ["brand"]
+    for ep in vp.values():
+        assert "flash sales and keyword search are reserved" in ep.summary.lower(), ep.key
+
+
+BATCH10_1130_WIRE = [
+    ("metro", "search", {"query": "koffie", "country": "nl", "store_id": "00001"}, "search"),
+    (
+        "metro",
+        "search",
+        {"query": "cafe", "country": "es", "page": 2, "sort": "price_asc", "promotion": True},
+        "search",
+    ),
+    ("metro", "product", {"country": "nl", "article_id": "BTY-X13731"}, "product"),
+    (
+        "metro",
+        "product",
+        {"country": "es", "url": "https://tienda.makro.es/shop/pv/BTY-X1/0001/0021"},
+        "product",
+    ),
+    (
+        "metro",
+        "category",
+        {"category": "frescos/carne", "country": "es", "store_id": 6, "own_brand": True},
+        "category",
+    ),
+    ("metro", "categories", {"country": "nl", "depth": 2}, "categories"),
+    ("metro", "deals", {"country": "pl", "store_id": "00095"}, "deals"),
+    ("metro", "stores", {"country": "es"}, "stores"),
+    ("metro", "store", {"country": "nl", "store_id": "00001"}, "store"),
+    (
+        "metro",
+        "recommendations",
+        {"country": "nl", "article_id": "BTY-X13731", "bundle": "0021"},
+        "recommendations",
+    ),
+    ("ankorstore", "search", {"query": "candle", "language": "en", "country": "GB"}, "search"),
+    (
+        "ankorstore",
+        "product",
+        {"brand": "koukee-6996", "product": "koukee-der-mandelsnack-1000580"},
+        "product",
+    ),
+    (
+        "ankorstore",
+        "product",
+        {"url": "https://www.ankorstore.com/brand/small-foot-12652/wal-1010892"},
+        "product",
+    ),
+    ("ankorstore", "brand", {"brand": "small-foot-12652", "language": "de"}, "brand"),
+    ("ankorstore", "categories", {}, "categories"),
+    ("ankorstore", "categories", {"language": "fr"}, "categories"),
+    (
+        "ankorstore",
+        "category",
+        {"category": "beauty-wellness-1279/fragrance-1281", "country": "GB", "page": 2},
+        "category",
+    ),
+    ("veepee", "categories", {}, "categories"),
+    ("veepee", "categories", {"category": "loisirs/high-tech-10491"}, "categories"),
+    (
+        "veepee",
+        "category",
+        {
+            "category": "maison/petit-electromenager-11228/aspirateur-11281",
+            "brand": "Dyson",
+            "price_min": 200,
+            "price_max": 600,
+        },
+        "category",
+    ),
+    (
+        "veepee",
+        "product",
+        {"item_id": "bppf98101260", "category": "maison/art-de-la-table-11291"},
+        "product",
+    ),
+    ("veepee", "brand", {"brand": "dyson", "sort": "price_asc"}, "brand"),
+]
+
+
+@pytest.mark.parametrize(("namespace", "method", "kwargs", "segment"), BATCH10_1130_WIRE)
+def test_batch10_1130_wire(namespace, method, kwargs, segment, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(getattr(client, namespace), method)(**kwargs)
+    floor = BATCH10_1130[namespace][method][2]
+    assert seen == [(f"/api/v1/{namespace}/{segment}", kwargs, floor)]
+
+
+def test_batch10_1130_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    client.metro.search("koffie", "nl")
+    client.metro.product("nl", "BTY-X13731")
+    client.metro.store("es", "00001")
+    client.ankorstore.brand("small-foot-12652")
+    client.veepee.brand("dyson")
+    assert seen == [
+        ("/api/v1/metro/search", {"query": "koffie", "country": "nl"}),
+        ("/api/v1/metro/product", {"country": "nl", "article_id": "BTY-X13731"}),
+        ("/api/v1/metro/store", {"country": "es", "store_id": "00001"}),
+        ("/api/v1/ankorstore/brand", {"brand": "small-foot-12652"}),
+        ("/api/v1/veepee/brand", {"brand": "dyson"}),
+    ]
+
+
+@pytest.mark.parametrize("key", sorted(BATCH10_1130_ONE_OF))
+def test_batch10_1130_one_of_is_enforced(key):
+    ep = ENDPOINTS[key]
+    client = ScavioClient(api_key="sk_test")
+    args = ("nl",) if ep.namespace == "metro" else ()
+    with pytest.raises(ScavioError):
+        getattr(getattr(client, ep.namespace), ep.method)(*args)

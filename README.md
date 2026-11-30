@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 201 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 204 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -145,6 +145,9 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | RS Components Component Prices, Pack Prices and Stock per Market (UK, Germany, Australia; 4 endpoints) | Yes | No | No | No |
 | Meijer Store Prices, Stock, Aisles, Weekly Ad and mPerks Coupons (US; 10 endpoints) | Yes | No | No | No |
 | AliExpress Product Search, Category, Product with SKU Variants, Translated Reviews, Seller and Catalogue (6 endpoints) | Yes | No | No | No |
+| METRO / Makro Cash-and-Carry Prices per Store, Packs, Promotions and Stores (19 markets; 8 endpoints) | Yes | No | No | No |
+| Ankorstore Wholesale Marketplace Products, Retail Prices, Margin Bands and Brands (5 endpoints) | Yes | No | No | No |
+| Veepee Marketplace (France) Categories, Products, Brands and Reference Prices (4 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -9271,6 +9274,143 @@ result (8 in 1 USB C Hub Adapter, product 1005007097276065) was 1.09 USD with
 "5K+ sold" from CN, and its product page listed 4 Color variants and 532
 reviews. Product 1005006677984952 had 4,629 reviews averaging 4.9, pooled
 across sellers (`reviews_pool` merged_similar_products).
+
+### 173. Cash-and-carry wholesale -- METRO / Makro prices per store, packs, promotions and stores in 19 markets
+
+METRO / Makro (METRO AG's cash-and-carry wholesale online shops across Europe;
+pick the national shop with `country`). Search, one article with its variants
+and packs, category listings, the category tree, the articles on promotion at
+a store, every store of a market, one store's address and hours, and the
+shop's "frequently bought together" articles. Prices are per store
+(`store_id` from `stores`; default: the shop's own default store) and come as
+numbers in the market's currency, net and gross with the VAT rate, per pack
+(`bundles`), with quantity tiers, promotions with start and end dates,
+strike-through prices, deposits and the shop's comparison price per kg or
+litre. Prices are shown in 10 markets (nl, es, bg, hu, kz, md, pl, ro, rs,
+ua), for non-food only in France (fr), and the other 8 shops (de, at, hr, cz,
+it, pt, sk, tr) show prices to logged-in business customers only: there every
+price is null (`price_visible` false, `price_hidden_reason` login_required)
+and the product data is returned. Stock is a status per pack (available,
+limited, unavailable), not a unit count. Not covered: reviews (the shops have
+none), search suggestions, leaflets and the METRO Markets marketplace.
+Namespace `metro`, 8 endpoints: `search`, `product`, `category`,
+`categories`, `deals`, `stores`, `store`, `recommendations`. Credits: 1 per
+call. The request timeout is raised to at least 120s. See the [METRO / Makro
+API page](https://scavio.dev/metro-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/metro-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+mt = client.metro
+res = mt.search("koffie", "nl", store_id="00001")["data"]
+print(res["store_brand"], res["currency"], res["total"], res["total_pages"])
+for it in res["items"][:5]:
+    for b in it["bundles"]:
+        p = b["price"] or {}
+        print(it["article_id"], b["label"], it["name"], p.get("net"), p.get("gross"))
+art = mt.product("nl", "BTY-X13731")["data"]
+pack = art["variants"][0]["bundles"][0]
+print(art["name"], pack["ean"], pack["availability"], pack["price"]["promotions"])
+stores = mt.stores("es")["data"]
+print(stores["count"], [(s["store_id"], s["city"]) for s in stores["stores"][:3]])
+deals = mt.deals("pl", store_id="00095")["data"]
+print(deals["total"], deals["items"][0]["name"])
+```
+
+Captured 2026-11-30: on Makro Netherlands (store 00001) "koffie" matched 806
+articles; Douwe EGBERTS Excellent Gold 500 g (BTY-X13731) was 8.47 EUR net /
+9.23 gross (9% VAT) under a 25% promotion ending 2026-12-01, list price 12.31
+gross, and the 4 PAK was 36.92 gross. Makro Spain lists 37 stores; Makro
+Poland had 1,246 articles on promotion at store 00095. Failed calls and
+refused inputs are not charged; a not-found is charged.
+
+### 174. Wholesale marketplace -- Ankorstore products, retail prices, margin bands and brands
+
+Ankorstore (ankorstore.com, the European wholesale marketplace where
+independent shops buy from brands; storefronts in English, French, German,
+Spanish and Italian). Keyword search and category listings for one visitor
+country (GB, FR, DE, ES, IT: prices and the brands shown follow it, up to 100
+products a page), one product with its attributes and its brand's terms, a
+brand's public profile (minimum first order and reorder, lead time, location,
+countries it ships to) and the category tree. This is the public view a
+visitor without an account sees: the retail price (MSRP), Ankorstore's
+retail-to-wholesale margin band, the pack multiple and a stock flag.
+Wholesale prices are not returned: Ankorstore shows them to signed-in
+retailers only, so `wholesale_price` is always null. Namespace `ankorstore`, 5
+endpoints: `search`, `product`, `brand`, `categories`, `category`. Credits:
+`search` and `category` 5, `product`, `brand` and `categories` 1. Listings
+typically take 20-45 s, so their request timeout is raised to at least 180s
+(120s for the others). See the [Ankorstore API
+page](https://scavio.dev/ankorstore-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/ankorstore-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+ak = client.ankorstore
+res = ak.search("candle", language="en", country="GB")["data"]
+print(res["market"]["currency"], res["total"], res["count"])
+for p in res["products"][:5]:
+    print(p["name"], p["retail_price"]["amount"], p["margin"]["label"], p["brand"]["name"])
+brand = ak.brand("small-foot-12652")["data"]
+print(brand["name"], brand["minimum_order"]["first_order"], brand["lead_time_days"])
+item = ak.product(brand="koukee-6996", product="koukee-der-mandelsnack-to-go-10er-box-winter-is-coming-1000580")["data"]
+print(item["name"], item["retail_price"], item["sold_by"], item["availability"])
+```
+
+Captured 2026-11-30: "candle" for a UK visitor hit Ankorstore's 10,000-result
+cap; the first product (LC Flower Bike, by Home Fashion) listed an MSRP of
+10.85 GBP in the 2.0_2.5 margin band. The brand small foot (Bremen, Germany)
+asked 150 EUR for a first order and 100 EUR for a reorder, with a 3-5 day lead
+time and 1,500 products. Failed calls and refused inputs are not charged; a
+not-found is charged.
+
+### 175. French marketplace -- Veepee marketplace categories, products, brands and reference prices
+
+Veepee marketplace (veepee.fr's public marketplace catalogue: home, leisure
+and beauty products from partner sellers; France only, EUR). The category
+tree, a category's products (48 a page, sorted by relevance or price,
+filtered by brand, colour, gender, product type and price), one product with
+its variants, seller, delivery and return terms, and a brand's products (24 a
+page). Prices are as a visitor who is not signed in sees them; the
+struck-through reference price comes back under the page's own label,
+`lowest_price_30_days` or `comparison_price`, with the page's note. Veepee's
+flash sales and keyword search are reserved for signed-in members and are not
+covered. Namespace `veepee`, 4 endpoints: `categories`, `category`, `product`,
+`brand`. Credits: 1 per call. The request timeout is raised to at least 120s.
+See the [Veepee API
+page](https://scavio.dev/veepee-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/veepee-category?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+vp = client.veepee
+tree = vp.categories()["data"]
+print(tree["universe_count"], [u["universe"] for u in tree["universes"]])
+res = vp.category(
+    "maison/petit-electromenager-11228/aspirateur-11281", brand="Dyson", price_min=200, price_max=600
+)["data"]
+for it in res["items"][:5]:
+    print(it["name"], it["price"], it["lowest_price_30_days"], it["comparison_price"])
+item = vp.product("bppf98101260", category="maison/art-de-la-table-11291")["data"]
+print(item["name"], item["price"], [(v["name"], v["price"]) for v in item["variants"]])
+print(item["seller"]["name"], item["delivery"]["price"], item["delivery"]["free_from"])
+```
+
+Captured 2026-11-30: Dyson vacuums between 200 and 600 EUR returned 28 items;
+the V15 Detect Absolute was 469 EUR against a 30-day lowest price of 799
+(-41%). Cuisinox's "Gourmet - Poêle" started at 59.90 EUR (24 cm; 28 cm
+69.90, 32 cm 79.90) against a comparison price of 85.60, with delivery at
+4.50 EUR, free from 70 EUR. Failed calls and refused inputs are not charged; a
+not-found is charged.
 
 ## Error Handling
 
