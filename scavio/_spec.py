@@ -4229,7 +4229,7 @@ _MICH_CATEGORY_NOTE = (
 )
 
 # Nike params shared across endpoints (nike.com, including Jordan Brand: 61 www.nike.com
-# storefronts plus www.nike.com.cn; markets in backend scrapedo-nike.ts MARKET_ROWS). 8
+# storefronts plus www.nike.com.cn; markets in the backend market table). 8
 # endpoints, 1 credit each. country (default us) + language (default the country's primary
 # language). releases / release are not offered on vn, cn or jp with language en; reviews not on
 # cn. Prices are per storefront. search / category / brand / deals return Nike's first page only.
