@@ -45,10 +45,10 @@ def test_nested_error_message_extracted():
 
 
 def test_scavio_api_error_positional_compat():
-    err = ScavioAPIError(503, "upstream")
+    err = ScavioAPIError(503, "unavailable")
     assert err.status_code == 503
     assert "503" in str(err)
-    assert "upstream" in str(err)
+    assert "unavailable" in str(err)
 
 
 def test_specific_errors_carry_defaults():

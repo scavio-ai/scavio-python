@@ -191,7 +191,7 @@ def test_amazon_domain_alias_still_accepted(monkeypatch):
 )
 def test_amazon_retired_params_are_not_typed_args(method, retired):
     """The Amazon provider swap removed these. They must not reappear as typed
-    arguments: `sort_by` in particular was verified to be a no-op upstream, and
+    arguments: `sort_by` in particular was verified to be a no-op on the source site, and
     a typed argument reads as a supported filter. Anything still sent lands in
     **extra and the API answers with a `warnings` array."""
     client = ScavioClient(api_key="sk_test")
@@ -329,7 +329,7 @@ def test_x_user_tweets_wire(monkeypatch):
 # The provider retired the `linkedin/web/*` namespace these were built on. The
 # live endpoints now run on `web_v2`, which is URL-native: public params are
 # unchanged, `url` is accepted everywhere, and the include_* flags / cursors that
-# web_v2 has no equivalent for are gone. Five endpoints are retired upstream and
+# web_v2 has no equivalent for are gone. Five endpoints are retired at the source and
 # answer 410; the SDK keeps them so old code fails loudly.
 
 
@@ -399,7 +399,7 @@ def test_linkedin_company_slug_wire(monkeypatch):
     "method", ["person_contact", "company_people", "company_jobs", "search_people", "search_posts"]
 )
 def test_linkedin_retired_endpoints_still_callable(method, monkeypatch):
-    """Retired upstream, but kept in the SDK so callers get the API's 410 rather
+    """Retired at the source, but kept in the SDK so callers get the API's 410 rather
     than an AttributeError. They must not impose one_of validation locally."""
     captured = patch_sync(monkeypatch)
     client = ScavioClient(api_key="sk_test")
@@ -450,7 +450,7 @@ def test_tiktok_shop_search_wire(monkeypatch):
 
 
 def test_tiktok_shop_search_has_no_typed_region():
-    # Search is US-only upstream, so region is deliberately not a typed argument
+    # Search is US-only on the source site, so region is deliberately not a typed argument
     # (it can still be forced through **extra, like any forward-compat param).
     assert [p.name for p in ENDPOINTS["tiktok_shop_search"].params] == ["search", "cursor"]
     assert [p.name for p in ENDPOINTS["tiktok_shop_categories"].params] == []

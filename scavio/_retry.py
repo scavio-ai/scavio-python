@@ -5,7 +5,7 @@ import random
 from dataclasses import dataclass, field
 from typing import Optional
 
-# Statuses that are safe to retry: rate limiting plus transient upstream errors.
+# Statuses that are safe to retry: rate limiting plus transient server errors.
 DEFAULT_RETRY_STATUSES = frozenset({429, 500, 502, 503, 504})
 
 

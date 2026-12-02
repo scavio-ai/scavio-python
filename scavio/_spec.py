@@ -151,7 +151,7 @@ def _str_or_int(name: str, doc: str) -> Param:
 
 
 def _lit_or_int(name: str, choices: Sequence[str], doc: str) -> Param:
-    """A named enum OR a raw numeric upstream id (Booking accommodation types)."""
+    """A named enum OR a raw numeric source id (Booking accommodation types)."""
     literal = "Literal[" + ", ".join(f'"{c}"' for c in choices) + "]"
     return Param(name=name, annotation=f"Optional[Union[{literal}, int]]", doc=doc)
 
@@ -169,7 +169,7 @@ _GOOGLE_DOMAIN = _str("google_domain", "Regional Google domain (e.g. 'google.co.
 _LOCATION = _str("location", "Canonical location name; auto-encoded to a UULE string.")
 _UULE = _str("uule", "Pre-encoded UULE location string (takes priority over location).")
 
-# TikTok Shop marketplace regions with full upstream coverage (category listings
+# TikTok Shop marketplace regions with full coverage (category listings
 # are US/GB only and are declared inline on that endpoint).
 _TIKTOK_SHOP_REGIONS = ("US", "GB", "SG", "MY", "PH", "TH", "VN", "ID")
 
@@ -917,7 +917,7 @@ _FOOTLOCKER_WHERE = (
     _int("limit", "Stores to return, nearest first, 1-50. Defaults to 10."),
     _FOOTLOCKER_US_ONLY,
 )
-_FOOTLOCKER_NOT_FOUND = " Failed upstream calls are not charged; a not-found is charged."
+_FOOTLOCKER_NOT_FOUND = " Failed calls are not charged; a not-found is charged."
 _FOOTLOCKER_SLOW = (
     " Slow: usually 25-90 s, up to about 3-4 minutes when a call is retried; failed calls are "
     "not charged. A product without an online page is a charged 404. US only."
@@ -984,7 +984,7 @@ _FANATICS_GRID_FIELDS = (
 )
 _FANATICS_WHERE = " Storefronts (country): " + _FANATICS_MARKETS + ". US league stores (site): " + _FANATICS_STORES + "."
 _FANATICS_CHARGE = (
-    " Failed upstream calls are not charged (they are retried automatically); a not-found is "
+    " Failed calls are not charged (they are retried automatically); a not-found is "
     "charged."
 )
 _FANATICS_PRODUCT_ID = _str(
@@ -1071,7 +1071,7 @@ _CARREFOUR_SCOPE = (
     "labels come in French on fr, as the site writes them."
 )
 _CARREFOUR_CHARGE = (
-    " Failed upstream calls are not charged (they are retried automatically); a not-found is "
+    " Failed calls are not charged (they are retried automatically); a not-found is "
     "charged."
 )
 _CARREFOUR_FR_NOTE = " fr only (carrefour.fr)."
@@ -1150,7 +1150,7 @@ _PUBLIX_GRID_FIELDS = (
     "diet, nutrition ranges)."
 )
 _PUBLIX_CHARGE = (
-    " Failed upstream calls are not charged (they are retried automatically); a not-found is "
+    " Failed calls are not charged (they are retried automatically); a not-found is "
     "charged."
 )
 
@@ -1267,7 +1267,7 @@ _IKEA_GRID_FIELDS = (
     "parameter is the key filters takes)."
 )
 _IKEA_CHARGE = (
-    " Failed upstream calls are not charged (they are retried automatically); a not-found is "
+    " Failed calls are not charged (they are retried automatically); a not-found is "
     "charged."
 )
 
@@ -1351,7 +1351,7 @@ _WAYFAIR_GRID_FIELDS = (
 )
 _WAYFAIR_NOTE = (
     " Markets: us, ca (language en or fr), gb, ie; every answer echoes country, language, site "
-    "and currency. Failed upstream calls are not charged; a not-found is charged."
+    "and currency. Failed calls are not charged; a not-found is charged."
 )
 
 
@@ -1418,10 +1418,10 @@ _ASHLEY_GRID_FIELDS = (
 _ASHLEY_MARKETS_NOTE = (
     " Markets: us, plus Ashley's licensed storefronts ca, mx, ph, sa and tr (search and "
     "product only); every answer carries country, language, currency and source_domain. "
-    "Failed upstream calls are not charged; a not-found is charged."
+    "Failed calls are not charged; a not-found is charged."
 )
 _ASHLEY_US_NOTE = (
-    " us only (ashleyfurniture.com). Failed upstream calls are not charged; a not-found is "
+    " us only (ashleyfurniture.com). Failed calls are not charged; a not-found is "
     "charged."
 )
 _ASHLEY_CREDITS_NOTE = "Costs 2 credits on us (the default) and mx, 1 credit on ca, ph, sa and tr."
@@ -1522,7 +1522,7 @@ _MDM_GRID_FIELDS = (
     "filters take)."
 )
 _MDM_NOTE = (
-    " Every answer carries country, language and currency. Failed upstream calls are not "
+    " Every answer carries country, language and currency. Failed calls are not "
     "charged; a not-found is charged."
 )
 
@@ -1660,7 +1660,7 @@ _TY_GRID_FIELDS = (
     "options with value, label and count: what filters takes)."
 )
 _TY_NOTE = (
-    " Every answer carries country, language and currency. Failed upstream calls are not "
+    " Every answer carries country, language and currency. Failed calls are not "
     "charged; a not-found is charged."
 )
 _TY_CONTENT_ID = _ty_id(
@@ -1761,7 +1761,7 @@ _ND_ITEM = (
 )
 _ND_NOTE = (
     " Every answer carries country, language, currency and region (americas, europe, japan or "
-    "asia). Failed upstream calls are not charged; a not-found is charged."
+    "asia). Failed calls are not charged; a not-found is charged."
 )
 
 
@@ -1871,7 +1871,7 @@ _HM_GRID = (
     "count; color values carry hex), on_sale_count and price_range."
 )
 _HM_NOTE = (
-    " Every answer carries country, language, currency, locale and store. Failed upstream "
+    " Every answer carries country, language, currency, locale and store. Failed "
     "calls are not charged; a not-found is charged."
 )
 
@@ -1996,7 +1996,7 @@ _ZARA_ITEM = (
     "tags), additional_colors, tags and image"
 )
 _ZARA_NOTE = (
-    " Every answer carries country, language and currency. Failed upstream calls are not "
+    " Every answer carries country, language and currency. Failed calls are not "
     "charged; a not-found is charged."
 )
 _ZARA_CN = " China (cn) costs 1 credit per call instead of 2."
@@ -2140,7 +2140,7 @@ _ASOS_ITEM = (
     "(the other colours' product ids), image, images and video"
 )
 _ASOS_NOTE = (
-    " Every answer carries country, currency, store and language. Failed upstream calls are not "
+    " Every answer carries country, currency, store and language. Failed calls are not "
     "charged; a not-found is charged."
 )
 
@@ -2243,7 +2243,7 @@ _MERCARI_IDS = (
     "not-found, charged)."
 )
 _MERCARI_NOTE = (
-    " Every answer carries country, currency and language. Failed upstream calls are not "
+    " Every answer carries country, currency and language. Failed calls are not "
     "charged; a not-found is charged."
 )
 _MERCARI_SELLER_ID = Param(
@@ -2352,7 +2352,7 @@ _BOLCOM_NOTE = (
     "same on every storefront; prices, offers and stock can differ between the Netherlands and "
     "Belgium. On be-fr bol's own texts are French, some partner titles stay Dutch, "
     "review_topics (topic and summary) come back in Dutch as bol serves them, and review "
-    "texts are bol's translation (is_translated). Failed upstream calls are not charged; a "
+    "texts are bol's translation (is_translated). Failed calls are not charged; a "
     "not-found is charged."
 )
 
@@ -2485,11 +2485,11 @@ _UNIQLO_ITEM = (
 _UNIQLO_LIST = "total, count, page, page_size, has_more, sort, facets"
 _UNIQLO_A_NOTE = (
     " us, jp and kr only; other markets answer 400 before anything is charged. Every answer "
-    "carries country, language and currency. Failed upstream calls are not charged; a not-found "
+    "carries country, language and currency. Failed calls are not charged; a not-found "
     "is charged."
 )
 _UNIQLO_NOTE = (
-    " Every answer carries country, language and currency. Failed upstream calls are not "
+    " Every answer carries country, language and currency. Failed calls are not "
     "charged; a not-found is charged."
 )
 
@@ -2587,7 +2587,7 @@ _ALLEGRO_OMNIBUS = (
 _ALLEGRO_NOTE = (
     " Titles, parameters and labels come back in the site's language (Polish on pl). Markets: "
     + _ALLEGRO_MARKETS
-    + ". sk and hu calls can take up to about a minute. Failed upstream calls are not charged "
+    + ". sk and hu calls can take up to about a minute. Failed calls are not charged "
     "(they are retried automatically); a not-found is charged."
 )
 
@@ -2725,7 +2725,7 @@ _OLX_LANG_NOTE = (
     "(Polish on pl; Russian by default on kz and uz)."
 )
 _OLX_CHARGE = (
-    " Failed upstream calls are not charged (they are retried automatically); a not-found is "
+    " Failed calls are not charged (they are retried automatically); a not-found is "
     "charged."
 )
 
@@ -2834,7 +2834,7 @@ _DEPOP_NOT_AVAILABLE = (
     "none: sold prices come per shop from shop_sold()), trending searches, views, join date, "
     "Top Seller badge, offers / bundles, price history."
 )
-_DEPOP_NOTE = " Failed upstream calls are not charged; a not-found is charged."
+_DEPOP_NOTE = " Failed calls are not charged; a not-found is charged."
 _DEPOP_LIST_CREDITS = (
     "Costs 1 credit on us, gb, au, ie, ca, de, fr and it, and 5 credits on nz. credits_used in "
     "the response is the exact charge."
@@ -2977,7 +2977,7 @@ _POSHMARK_NOT_AVAILABLE = (
     "the top 50; brand inputs take any name), Love Notes beyond the latest 100, sold results "
     "beyond 480 per query and filter combination, offers, bundles, price history."
 )
-_POSHMARK_NOTE = " Failed upstream calls are not charged; a not-found is charged."
+_POSHMARK_NOTE = " Failed calls are not charged; a not-found is charged."
 
 
 # thredUP params shared across endpoints. One US store (thredup.com, USD; it ships to the US and
@@ -3104,7 +3104,7 @@ _THREDUP_RETAIL = (
     "100), computed from the price and the estimated retail, None when there is no estimated "
     "retail or it is not above the price."
 )
-_THREDUP_NOTE = " Failed upstream calls are not charged; a not-found is charged."
+_THREDUP_NOTE = " Failed calls are not charged; a not-found is charged."
 
 
 # Fashion Nova params shared across endpoints (fashionnova.com: 104 countries in the site's own
@@ -3251,10 +3251,10 @@ _FASHIONNOVA_NOT_AVAILABLE = (
     "new-arrival dates."
 )
 _FASHIONNOVA_NOTE = (
-    " Every answer carries country, language and currency. Failed upstream calls are not "
+    " Every answer carries country, language and currency. Failed calls are not "
     "charged; a not-found is charged."
 )
-_FASHIONNOVA_CHARGE = " Failed upstream calls are not charged; a not-found is charged."
+_FASHIONNOVA_CHARGE = " Failed calls are not charged; a not-found is charged."
 
 # Argos params shared across endpoints (argos.co.uk: one UK store, GBP; Argos Ireland closed in
 # 2023, so there is no country input). 10 endpoints, 2 credits per call on every endpoint.
@@ -3368,10 +3368,10 @@ _ARGOS_NOT_AVAILABLE = (
     "(brand is a filter), Argos Ireland, card or checkout prices, Argos Pay terms."
 )
 _ARGOS_NOTE = (
-    " One store: argos.co.uk, GBP, no country input. Failed upstream calls are not charged; a "
+    " One store: argos.co.uk, GBP, no country input. Failed calls are not charged; a "
     "not-found is charged."
 )
-_ARGOS_CHARGE = " Failed upstream calls are not charged; a not-found is charged."
+_ARGOS_CHARGE = " Failed calls are not charged; a not-found is charged."
 
 # Media Expert params shared across endpoints (mediaexpert.pl: one Polish store, PLN, Polish; no
 # country input). 13 endpoints, billed on actual cost: 1 to 3 credits per call (credits_used).
@@ -3453,7 +3453,7 @@ _MEDIAEXPERT_NOT_AVAILABLE = (
     "and store the answers), unit counts, checkout prices, other countries or languages."
 )
 _MEDIAEXPERT_BILL = (
-    " Failed upstream calls are not charged; a not-found is charged; credits_used in the "
+    " Failed calls are not charged; a not-found is charged; credits_used in the "
     "response is the exact charge."
 )
 _MEDIAEXPERT_LIST_CREDITS = (
@@ -3562,7 +3562,7 @@ _ACTION_NOT_AVAILABLE = (
     "the answers), leaflets, checkout, other countries."
 )
 _ACTION_CHARGE = (
-    " Failed upstream calls and refused inputs are not charged; a not-found is charged."
+    " Failed calls and refused inputs are not charged; a not-found is charged."
 )
 _ACTION_CODE = Param(
     "product_code",
@@ -3677,7 +3677,7 @@ _HEMA_NOT_AVAILABLE = (
     "brand), checkout or ordering, the photo service and cake ordering, other countries (no UK "
     "or Spain)."
 )
-_HEMA_CHARGE = " Failed upstream calls and refused inputs are not charged; a not-found is charged."
+_HEMA_CHARGE = " Failed calls and refused inputs are not charged; a not-found is charged."
 _HEMA_SKU = Param(
     "sku",
     "Optional[Union[str, int]]",
@@ -3744,7 +3744,7 @@ _AZ_NOT_AVAILABLE = (
     "AutoZonePro / commercial pricing, Mexico prices, price history (poll and store the "
     "answers), checkout."
 )
-_AZ_CHARGE = " Failed upstream calls and refused inputs are not charged; a not-found is charged."
+_AZ_CHARGE = " Failed calls and refused inputs are not charged; a not-found is charged."
 _AZ_AVAIL = (
     "availability {store_pickup {available, quantity}, ship_to_home {available, quantity, "
     "estimated_delivery}, next_day {available, quantity, order_cutoff, estimated_delivery}, "
@@ -3833,7 +3833,7 @@ _IC_NOT_AVAILABLE = (
     "at checkout), coupons, Instacart+ member prices, account, order or cart data, price history "
     "(poll and store the answers)."
 )
-_IC_CHARGE = " Failed upstream calls and refused inputs are not charged; a not-found is charged."
+_IC_CHARGE = " Failed calls and refused inputs are not charged; a not-found is charged."
 _IC_ITEM = (
     "product_id (the input of product(), price_compare() and reviews(); the same at every store), "
     "item_id, name, brand, brand_id, size, price, price_text, currency, was_price (the regular "
@@ -3918,7 +3918,7 @@ _OR_NOT_AVAILABLE = (
     "repair guides or trouble codes, O'Reilly Pro / First Call Online commercial pricing, price "
     "history (poll and store the answers), checkout."
 )
-_OR_CHARGE = " Failed upstream calls and refused inputs are not charged; a not-found is charged."
+_OR_CHARGE = " Failed calls and refused inputs are not charged; a not-found is charged."
 _OR_AVAIL = (
     "availability {store_pickup, in_store_now, pickup_time (O'Reilly's words, e.g. 8:30 AM "
     "today), ship_to_home, two_day, three_day, special_order, free_shipping, "
@@ -3993,7 +3993,7 @@ _ACE_LIST_PARAMS = (
     _ACE_PAGE, _ACE_PAGE_SIZE, _ACE_SORT, _ACE_BRAND_FILTER, _ACE_OFFER, _ACE_ON_SALE,
     _ACE_FILTERS,
 )
-_ACE_CHARGE = " Failed upstream calls and refused inputs are not charged; a not-found is charged."
+_ACE_CHARGE = " Failed calls and refused inputs are not charged; a not-found is charged."
 _ACE_OCCASIONAL = " An occasional call costs 2 credits instead of 1; credits_used says what was charged."
 _ACE_LISTING_PRICES = (
     " Listing prices are the price Ace shows in its listing (price_list per item; CORP is Ace's "
@@ -4087,7 +4087,7 @@ _TSC_MULTI_PARAMS = (
     _str("zip", "A 5-digit US ZIP code: the stores nearest it (instead of stores)."),
     _int("limit", "With zip: how many of the nearest stores (1-10, default 5)."),
 )
-_TSC_CHARGE = " Failed upstream calls and refused inputs are not charged; a not-found is charged."
+_TSC_CHARGE = " Failed calls and refused inputs are not charged; a not-found is charged."
 _TSC_PRICED = (
     " Tractor Supply prices by store, so store (a store number) or zip (the nearest store "
     "Tractor Supply lists for it) is required: priced_for {store_id, zone (the store's price "
@@ -4196,7 +4196,7 @@ _MICH_LIST_PARAMS = (
 )
 _MICH_DEAL_FLAGS = ("on_sale", "new", "clearance", "great_buy")
 _MICH_DEALS_LIST_PARAMS = tuple(p for p in _MICH_LIST_PARAMS if p.name not in _MICH_DEAL_FLAGS)
-_MICH_CHARGE = " Failed upstream calls and refused inputs are not charged; a not-found is charged."
+_MICH_CHARGE = " Failed calls and refused inputs are not charged; a not-found is charged."
 _MICH_PRICES = (
     " Price and was price as Michaels shows them (was_price_text keeps its own Reg. label); "
     "discount_percent is computed by Scavio from the two. Prices are national per country (USD "
@@ -4305,7 +4305,7 @@ _NIKE_FILTER = _str_or_list(
     "there.",
 )
 _NIKE_LIST_PARAMS = (_NIKE_SORT, _NIKE_FILTER, *_NIKE_MARKET)
-_NIKE_CHARGE = " Failed upstream calls and refused inputs are not charged; a not-found is charged."
+_NIKE_CHARGE = " Failed calls and refused inputs are not charged; a not-found is charged."
 _NIKE_PRICES = (
     " Price and full price as Nike shows them; discount_percent as Nike gives it. Prices are per "
     "storefront, in its own currency, and differ between markets (also inside the euro zone); no "
@@ -4390,7 +4390,7 @@ _STP_LIST_PARAMS = (
     _float("min_price", "Lowest price (USD)."),
     _float("max_price", "Highest price (USD)."),
 )
-_STP_CHARGE = " Failed upstream calls and refused inputs are not charged; a not-found is charged."
+_STP_CHARGE = " Failed calls and refused inputs are not charged; a not-found is charged."
 _STP_PRICES = (
     " Price and was price as Staples shows them (was_price is Staples' Regular price, given only "
     "when above the price); discount_percent is computed by Scavio from the two. Prices are "
@@ -4465,7 +4465,7 @@ _DT_LIST_PARAMS = (
     _float("min_price", "Lowest unit price (USD)."),
     _float("max_price", "Highest unit price (USD)."),
 )
-_DT_CHARGE = " Failed upstream calls and refused inputs are not charged; a not-found is charged."
+_DT_CHARGE = " Failed calls and refused inputs are not charged; a not-found is charged."
 _DT_SLOW = " Slow: usually 10-35 s, up to about 2.5 minutes."
 _DT_PRICES = (
     " Prices are Dollar Tree's online unit prices (USD) from one national online price list (the "
@@ -4509,7 +4509,7 @@ _DT_STORE_TAIL = (
 # America's Tire in parts of CA, PA, NJ and NY: one catalog). 15 endpoints, 1 credit each. US only:
 # no country on any method. Prices, stock and promotions are per store: search, vehicle_tires,
 # product, model, wheels and browse need store or zip (not both; the server refuses both). Calls
-# can queue behind the backend's upstream limit: 240 s floor on every method.
+# can queue behind the backend's concurrency limit: 240 s floor on every method.
 _DTR_NAME = (
     "Discount Tire (discounttire.com, the US tire and wheel retailer, America's Tire in parts of "
     "CA, PA, NJ and NY)"
@@ -4599,7 +4599,7 @@ _DTR_REVIEW_FILTERS = (
     ),
     _ilit("rating", (1, 2, 3, 4, 5), "Only reviews with this star rating (1-5)."),
 )
-_DTR_CHARGE = " Failed upstream calls and refused inputs are not charged; a not-found is charged."
+_DTR_CHARGE = " Failed calls and refused inputs are not charged; a not-found is charged."
 _DTR_PER_STORE = (
     " Prices, stock and promotions are per store: send store (a store code) or zip (the nearest "
     "store is used), not both; the store used is echoed in store {store_code, brand (Discount "
@@ -4638,7 +4638,7 @@ _DTR_LIST = (
 # Vevor params shared across endpoints (VEVOR, vevor.com, the tools and equipment seller with
 # storefronts in 13 countries). 11 endpoints, 1 credit each except prices (3: the same SKU on all
 # 13 storefronts). country (default us) + language (default the storefront's first); prices takes
-# sku only. Calls can queue behind the backend's upstream limit: 240 s floor on every method.
+# sku only. Calls can queue behind the backend's concurrency limit: 240 s floor on every method.
 _VEV_FIRST = "VEVOR (vevor.com, the tools and equipment seller with storefronts in 13 countries)"
 _VEV_NAME = "Vevor"
 _VEV_MARKETS = (
@@ -4697,7 +4697,7 @@ _VEV_FILTERS = (
     ),
 )
 _VEV_CATEGORY_DOC = "categories[].id of categories() (e.g. 40035, Ice Makers) or a VEVOR category link"
-_VEV_CHARGE = " Failed upstream calls and refused inputs are not charged; a not-found is charged."
+_VEV_CHARGE = " Failed calls and refused inputs are not charged; a not-found is charged."
 _VEV_PRICES = (
     " Prices are VEVOR's prices on that storefront for a visitor without an account, in its own "
     "currency (no conversion). The same SKU has its own price on each storefront; price and stock "
@@ -4746,7 +4746,7 @@ _NEL_LOCATION_DOC = (
     "denver (Denver, CO) or dallas (Dallas, TX; run by Lots Of Auctions)."
 )
 _NEL_LOCATION = _lit("location", _NEL_LOCATIONS, _NEL_LOCATION_DOC)
-_NEL_CHARGE = " Failed upstream calls and refused inputs are not charged; a not-found is charged."
+_NEL_CHARGE = " Failed calls and refused inputs are not charged; a not-found is charged."
 _NEL_FEES = (
     " Fees as Nellis's FAQ and terms state them: a buyer's premium added to the winning bid "
     "(\"typically 15% but may vary based on the auction event\"; each item carries "
@@ -4787,7 +4787,7 @@ _DRM_COUNTRY = _lit(
     "The market (default 'us'): us (prices in USD, shipping to the US) or ca (Dermstore's own "
     "Canadian dollar prices, shipping to Canada; not converted).",
 )
-_DRM_CHARGE = " Failed upstream calls and refused inputs are not charged; a not-found is charged."
+_DRM_CHARGE = " Failed calls and refused inputs are not charged; a not-found is charged."
 _DRM_MARKETS = (
     " Every answer carries market {country, currency, shipping_destination}."
 )
@@ -4856,7 +4856,7 @@ _OFU_FIRST = (
     "trucks)"
 )
 _OFU_NAME = "OfferUp"
-_OFU_CHARGE = " Failed upstream calls and refused inputs are not charged; a not-found is charged."
+_OFU_CHARGE = " Failed calls and refused inputs are not charged; a not-found is charged."
 _OFU_PRIVATE = (
     " Private sellers: no seller names (a dealer or business account's name only), usernames, "
     "avatars, phone numbers, emails, street addresses, coordinates or VINs are returned; phone "
@@ -4923,7 +4923,7 @@ _OFU_FEED_PARAMS = (
 # categories. Answers take about 10-90 s: 240 s floor on every method.
 _CTC_FOOTNOTE = "Was price reflects the last national regular price this product was sold for."
 _CTC_SLOW = " Answers take about 10-90 seconds: allow up to 2 minutes."
-_CTC_CHARGE = " Failed upstream calls and refused inputs are not charged; a not-found is charged."
+_CTC_CHARGE = " Failed calls and refused inputs are not charged; a not-found is charged."
 _CTC_SORTS = ("relevance", "price_high", "price_low", "rating")
 _CTC_REVIEW_SORTS = ("newest", "relevance", "helpful", "rating_high", "rating_low")
 _CTC_ITEM = (
@@ -5333,7 +5333,7 @@ _RONA_FIRST = (
     "corporate and affiliated dealer stores per RONA inc.)"
 )
 _RONA_CHARGE = (
-    " Failed upstream calls and refused inputs are not charged; a not-found is charged "
+    " Failed calls and refused inputs are not charged; a not-found is charged "
     "(credits_used is what was charged)."
 )
 _RONA_SLOW = " Answers can take up to about a minute: allow up to 2 minutes."
@@ -5402,7 +5402,7 @@ _PCX_FIRST = (
     "Loblaw operates 2,504 stores per its 2025 annual report)"
 )
 _PCX_CHARGE = (
-    " Failed upstream calls and refused inputs are not charged; a not-found is charged "
+    " Failed calls and refused inputs are not charged; a not-found is charged "
     "(credits_used is what was charged)."
 )
 _PCX_SLOW = " Answers can take up to about a minute."
@@ -5511,7 +5511,7 @@ _SPACENK_ENDPOINTS: tuple[Endpoint, ...] = (
             "new shade), rating, review_count, in_stock, availability, stock_count (online "
             "stock of the shade / size shown)}], more_product_ids (the page's other products "
             "when full is false), notes. 1 credit; full: true up to 5 (one call per product "
-            "filled). Failed upstream calls and refused inputs are not charged; a not-found is "
+            "filled). Failed calls and refused inputs are not charged; a not-found is "
             "charged. Not offered: the US market (Space NK's US path shows UK prices), a price "
             "filter (the site ignores it), store stock counts, price history, cart or checkout."
         ),
@@ -5593,7 +5593,7 @@ _SPACENK_ENDPOINTS: tuple[Endpoint, ...] = (
             "availability, stock_count (online stock of the shade / size shown)}], "
             "more_product_ids (the page's other products when full is false), notes. 1 credit; "
             "full: true up to 5 (one call per product filled). An unknown category id is a "
-            "charged 404. Failed upstream calls and refused inputs are not charged; a "
+            "charged 404. Failed calls and refused inputs are not charged; a "
             "not-found is charged."
         ),
         params=(
@@ -5674,7 +5674,7 @@ _SPACENK_ENDPOINTS: tuple[Endpoint, ...] = (
             "review_count, in_stock, availability, stock_count (online stock of the shade / "
             "size shown)}], more_product_ids (the page's other products when full is false), "
             "notes. 1 credit; full: true up to 5 (one call per product filled). An unknown "
-            "brand id is a charged 404. Failed upstream calls and refused inputs are not "
+            "brand id is a charged 404. Failed calls and refused inputs are not "
             "charged; a not-found is charged."
         ),
         params=(
@@ -5739,7 +5739,7 @@ _SPACENK_ENDPOINTS: tuple[Endpoint, ...] = (
             "public API. Markets uk (GBP), ie (EUR), nl (EUR, Dutch copy), au (AUD), each in "
             "its own currency as Space NK prices it. lists A-Z. Returns market, letter, total, "
             "count, brands [{id (for the brand endpoint), name (for the brand filter), url, "
-            "letter}], notes. 1 credit. Failed upstream calls and refused inputs are not "
+            "letter}], notes. 1 credit. Failed calls and refused inputs are not "
             "charged; a not-found is charged."
         ),
         params=(
@@ -5784,7 +5784,7 @@ _SPACENK_ENDPOINTS: tuple[Endpoint, ...] = (
             "swatch_colour}], promotions [{id, name, callout, details, type, "
             "gift_product_id}], badges {offers, gift, trade}, category_path, skin_suitability, "
             "restricted_shipping, hazmat, coming_soon, notes. An id Space NK does not answer "
-            "for is an uncharged 502. 1 credit. Failed upstream calls and refused inputs are "
+            "for is an uncharged 502. 1 credit. Failed calls and refused inputs are "
             "not charged; a not-found is charged."
         ),
         params=(
@@ -5827,7 +5827,7 @@ _SPACENK_ENDPOINTS: tuple[Endpoint, ...] = (
             "text, submitted_at, recommended, syndicated, syndication_source {name, url}, "
             "helpful_votes, unhelpful_votes, context {skin_type, skin_tone, best_use, "
             "sensitive_skin}, tags}], notes. Reviewer names, locations and photos are not "
-            "returned. 1 credit. Failed upstream calls and refused inputs are not charged; a "
+            "returned. 1 credit. Failed calls and refused inputs are not charged; a "
             "not-found is charged."
         ),
         params=(
@@ -5905,7 +5905,7 @@ _SPACENK_ENDPOINTS: tuple[Endpoint, ...] = (
             "discount_badge (e.g. 25% OFF), promo_badges (e.g. FREE GIFT), badges (e.g. 351 "
             "sold today, Trending this week, new shade), rating, review_count, in_stock, "
             "availability, stock_count (online stock of the shade / size shown)}]. 1 credit. "
-            "Failed upstream calls and refused inputs are not charged; a not-found is charged."
+            "Failed calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -5945,7 +5945,7 @@ _SPACENK_ENDPOINTS: tuple[Endpoint, ...] = (
             "opening_hours [{day, hours}], distance_miles, in_store_available (Space NK's "
             "in-store flag for the product, not a count), click_collect_available, "
             "click_collect_label (e.g. Click & Collect from Monday 7th December), "
-            "express_available}], notes. UK only. 1 credit. Failed upstream calls and refused "
+            "express_available}], notes. UK only. 1 credit. Failed calls and refused "
             "inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -6012,7 +6012,7 @@ _SPACENK_ENDPOINTS: tuple[Endpoint, ...] = (
             "uk or ie. Returns market, title, validity (the page's own line, e.g. Ends 30th "
             "November at 11.45pm (GMT)), terms_url, count, offers [{brand, gift, condition, "
             "spend_threshold {amount, currency}, brand_url, image}], notes. 1 credit. Failed "
-            "upstream calls and refused inputs are not charged; a not-found is charged."
+            "fetches and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -6063,7 +6063,7 @@ _LOOKFANTASTIC_ENDPOINTS: tuple[Endpoint, ...] = (
             "price list; nothing converted by Scavio). rrp is Lookfantastic's RRP as given; "
             "discount_percent is computed by Scavio from price and rrp, only when the RRP is "
             "above the price. Cart-only code discounts are not included. 1 credit. Billed on "
-            "what the request spent (credits_used); failed upstream calls and refused inputs "
+            "what the request spent (credits_used); failed calls and refused inputs "
             "are not charged; a not-found is charged."
         ),
         params=(
@@ -6257,7 +6257,7 @@ _LOOKFANTASTIC_ENDPOINTS: tuple[Endpoint, ...] = (
             "discount_percent is computed by Scavio from price and rrp, only when the RRP is "
             "above the price. Cart-only code discounts are not included. An unknown path is a "
             "charged 404. 1 credit. Billed on what the request spent (credits_used); failed "
-            "upstream calls and refused inputs are not charged; a not-found is charged."
+            "fetches and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -6456,7 +6456,7 @@ _LOOKFANTASTIC_ENDPOINTS: tuple[Endpoint, ...] = (
             "Scavio from price and rrp, only when the RRP is above the price. Cart-only code "
             "discounts are not included. An unknown SKU is a charged 404. Full review paging "
             "is not offered. 1 credit. Billed on what the request spent (credits_used); failed "
-            "upstream calls and refused inputs are not charged; a not-found is charged."
+            "fetches and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -6519,7 +6519,7 @@ _LOOKFANTASTIC_ENDPOINTS: tuple[Endpoint, ...] = (
             "market, query, count, terms (suggested searches), corrections, products [{sku, "
             "name, url, image, price, rrp, discount_percent, currency, rating, review_count}] "
             "(up to 5 each), notes. 1 credit. Billed on what the request spent (credits_used); "
-            "failed upstream calls and refused inputs are not charged; a not-found is charged."
+            "failed calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -6573,7 +6573,7 @@ _LOOKFANTASTIC_ENDPOINTS: tuple[Endpoint, ...] = (
             "threshold (the spend the text states), ends (the end time Lookfantastic gives, "
             "ISO 8601 UTC), url, list_path (send to list for the products)}], notes. "
             "Lookfantastic gives no start date. 1 credit. Billed on what the request spent "
-            "(credits_used); failed upstream calls and refused inputs are not charged; a "
+            "(credits_used); failed calls and refused inputs are not charged; a "
             "not-found is charged."
         ),
         params=(
@@ -6617,7 +6617,7 @@ _LOOKFANTASTIC_ENDPOINTS: tuple[Endpoint, ...] = (
             "Lookfantastic's A-Z brand directory for the site asked: market, letter, "
             "total_brands, count, brands [{name, path, url, letter}], notes. path is the input "
             "of list for a brand's products. 1 credit. Billed on what the request spent "
-            "(credits_used); failed upstream calls and refused inputs are not charged; a "
+            "(credits_used); failed calls and refused inputs are not charged; a "
             "not-found is charged."
         ),
         params=(
@@ -6668,7 +6668,7 @@ _LOOKFANTASTIC_ENDPOINTS: tuple[Endpoint, ...] = (
             "Lookfantastic's category tree as the site navigation shows it, in the site's "
             "language: market, count, total_categories, categories [{name, path, url, children "
             "[...]}], notes. path is the input of list. 1 credit. Billed on what the request "
-            "spent (credits_used); failed upstream calls and refused inputs are not charged; a "
+            "spent (credits_used); failed calls and refused inputs are not charged; a "
             "not-found is charged."
         ),
         params=(
@@ -6736,7 +6736,7 @@ _CULTBEAUTY_ENDPOINTS: tuple[Endpoint, ...] = (
             "price list; nothing converted by Scavio). rrp is Cult Beauty's RRP as given; "
             "discount_percent is computed by Scavio from price and rrp, only when the RRP is "
             "above the price. Cart-only code discounts are not included. 1 credit. Billed on "
-            "what the request spent (credits_used); failed upstream calls and refused inputs "
+            "what the request spent (credits_used); failed calls and refused inputs "
             "are not charged; a not-found is charged."
         ),
         params=(
@@ -6932,7 +6932,7 @@ _CULTBEAUTY_ENDPOINTS: tuple[Endpoint, ...] = (
             "discount_percent is computed by Scavio from price and rrp, only when the RRP is "
             "above the price. Cart-only code discounts are not included. An unknown path is a "
             "charged 404. 1 credit. Billed on what the request spent (credits_used); failed "
-            "upstream calls and refused inputs are not charged; a not-found is charged."
+            "fetches and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -7132,7 +7132,7 @@ _CULTBEAUTY_ENDPOINTS: tuple[Endpoint, ...] = (
             "is Cult Beauty's RRP as given; discount_percent is computed by Scavio from price "
             "and rrp, only when the RRP is above the price. Cart-only code discounts are not "
             "included. An unknown SKU is a charged 404. Full review paging is not offered. 1 "
-            "credit. Billed on what the request spent (credits_used); failed upstream calls "
+            "credit. Billed on what the request spent (credits_used); failed calls "
             "and refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -7189,7 +7189,7 @@ _CULTBEAUTY_ENDPOINTS: tuple[Endpoint, ...] = (
             "market, query, count, terms (suggested searches), corrections, products [{sku, "
             "name, url, image, price, rrp, discount_percent, currency, rating, review_count}] "
             "(up to 5 each), notes. 1 credit. Billed on what the request spent (credits_used); "
-            "failed upstream calls and refused inputs are not charged; a not-found is charged."
+            "failed calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -7238,7 +7238,7 @@ _CULTBEAUTY_ENDPOINTS: tuple[Endpoint, ...] = (
             "8601 UTC), url, list_path (send to list for the products)}], notes. Cult Beauty "
             "gives no start date. Not available on www.cultbeauty.com (no voucher-codes page): "
             "a 400, not charged. 1 credit. Billed on what the request spent (credits_used); "
-            "failed upstream calls and refused inputs are not charged; a not-found is charged."
+            "failed calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -7275,7 +7275,7 @@ _CULTBEAUTY_ENDPOINTS: tuple[Endpoint, ...] = (
             "Cult Beauty's A-Z brand directory for the site asked: market, letter, "
             "total_brands, count, brands [{name, path, url, letter}], notes. path is the input "
             "of list for a brand's products. 1 credit. Billed on what the request spent "
-            "(credits_used); failed upstream calls and refused inputs are not charged; a "
+            "(credits_used); failed calls and refused inputs are not charged; a "
             "not-found is charged."
         ),
         params=(
@@ -7320,7 +7320,7 @@ _CULTBEAUTY_ENDPOINTS: tuple[Endpoint, ...] = (
             "Cult Beauty's category tree as the site navigation shows it, in the site's "
             "language: market, count, total_categories, categories [{name, path, url, children "
             "[...]}], notes. path is the input of list. 1 credit. Billed on what the request "
-            "spent (credits_used); failed upstream calls and refused inputs are not charged; a "
+            "spent (credits_used); failed calls and refused inputs are not charged; a "
             "not-found is charged."
         ),
         params=(
@@ -7380,7 +7380,7 @@ _YESSTYLE_ENDPOINTS: tuple[Endpoint, ...] = (
             "...), brand_region, pack_label, child_product_ids, has_videos}], heading, "
             "description, breadcrumbs, category (tree), facets / price_range / sorts "
             "(include_facets), coupon (YesStyle's site code: code, tiers, expires_at), market, "
-            "notes. 2 credits. Failed upstream calls, a page that came back for another "
+            "notes. 2 credits. Failed calls, a page that came back for another "
             "country, and refused inputs are not charged; a not-found is charged. Not offered: "
             "stores (YesStyle has none to look up), choosing a currency other than the "
             "country's, cart or checkout, price history, EAN / UPC (YesStyle shows none)."
@@ -7535,7 +7535,7 @@ _YESSTYLE_ENDPOINTS: tuple[Endpoint, ...] = (
             "trending_new, yesstyle_awards_2026 ...), brand_region, pack_label, "
             "child_product_ids, has_videos}], heading, description, breadcrumbs, category "
             "(tree), facets / price_range / sorts (include_facets), coupon (YesStyle's site "
-            "code: code, tiers, expires_at), market, notes. 2 credits. Failed upstream calls, "
+            "code: code, tiers, expires_at), market, notes. 2 credits. Failed calls, "
             "a page that came back for another country, and refused inputs are not charged; a "
             "not-found is charged."
         ),
@@ -7688,7 +7688,7 @@ _YESSTYLE_ENDPOINTS: tuple[Endpoint, ...] = (
             "pack_label, child_product_ids, has_videos}], heading, description, breadcrumbs, "
             "category (tree), facets / price_range / sorts (include_facets), coupon "
             "(YesStyle's site code: code, tiers, expires_at), market, notes. 2 credits. Failed "
-            "upstream calls, a page that came back for another country, and refused inputs are "
+            "fetches, a page that came back for another country, and refused inputs are "
             "not charged; a not-found is charged."
         ),
         params=(
@@ -7826,7 +7826,7 @@ _YESSTYLE_ENDPOINTS: tuple[Endpoint, ...] = (
             "2209). Scavio fetches the public page on request; YesStyle has no public API. "
             "(about 4,300): brand_id, slug (the brand's link name), url, last_modified, "
             "filtered by query and paged. Returns query, total, matched, page, page_size, "
-            "has_more, count, brands, notes. 1 credit. Failed upstream calls, a page that came "
+            "has_more, count, brands, notes. 1 credit. Failed calls, a page that came "
             "back for another country, and refused inputs are not charged; a not-found is "
             "charged."
         ),
@@ -7884,7 +7884,7 @@ _YESSTYLE_ENDPOINTS: tuple[Endpoint, ...] = (
             "breadcrumbs, category (tree), facets / price_range / sorts (include_facets), "
             "coupon (YesStyle's site code: code, tiers, expires_at), market, notes. The "
             "product endpoint adds sale_end_date and the deal's claimed share. 2 credits. "
-            "Failed upstream calls, a page that came back for another country, and refused "
+            "Failed calls, a page that came back for another country, and refused "
             "inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -8037,7 +8037,7 @@ _YESSTYLE_ENDPOINTS: tuple[Endpoint, ...] = (
             "in the US and US$14.86 in South Africa); which products ship differs by country. "
             "Every answer is checked for its country; market {country, country_name, currency, "
             "language} says which. An unknown product is a charged 404. 2 credits; 3 with "
-            "variants. Failed upstream calls, a page that came back for another country, and "
+            "variants. Failed calls, a page that came back for another country, and "
             "refused inputs are not charged; a not-found is charged. Not offered: stores "
             "(YesStyle has none to look up), choosing a currency other than the country's, "
             "cart or checkout, price history, EAN / UPC (YesStyle shows none)."
@@ -8119,7 +8119,7 @@ _YESSTYLE_ENDPOINTS: tuple[Endpoint, ...] = (
             "helpful_text, images [{url, thumbnail}], skin_type, skin_tone, reviewer_country, "
             "translatable, reviewer_group}], market, notes. Reviewer names, gender and age are "
             "left out. Any country YesStyle ships to; the language sets the labels and date "
-            "format. 1 credit. Failed upstream calls, a page that came back for another "
+            "format. 1 credit. Failed calls, a page that came back for another "
             "country, and refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -8208,7 +8208,7 @@ _YESSTYLE_ENDPOINTS: tuple[Endpoint, ...] = (
             "FLASH SALE, Black Friday), badges (flash_sale, black_friday, clearance, "
             "buy_one_get_one, trending_new, yesstyle_awards_2026 ...), brand_region, "
             "pack_label, child_product_ids, has_videos}], market, notes. 1 credit. Failed "
-            "upstream calls, a page that came back for another country, and refused inputs are "
+            "fetches, a page that came back for another country, and refused inputs are "
             "not charged; a not-found is charged."
         ),
         params=(
@@ -8255,7 +8255,7 @@ _YESSTYLE_ENDPOINTS: tuple[Endpoint, ...] = (
             "countries [{country (ISO-2), name, country_id, currency (the country's default), "
             "language, page_endpoints (served by search, category, brand, deals and product), "
             "held_back}], currencies [{code, name}], languages [{code, name, lang_id}], notes. "
-            "1 credit. Failed upstream calls, a page that came back for another country, and "
+            "1 credit. Failed calls, a page that came back for another country, and "
             "refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -8308,7 +8308,7 @@ _NOTINO_ENDPOINTS: tuple[Endpoint, ...] = (
             "any page, sort or filter; a search Notino answers with a brand or category page "
             "that does not keep the page, sort or filters reads that page with them: 3 credits "
             "(4 on gb). Billed on what the request actually costs: credits_used reports it. "
-            "Failed upstream calls are not charged; a not-found is charged."
+            "Failed calls are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -8395,7 +8395,7 @@ _NOTINO_ENDPOINTS: tuple[Endpoint, ...] = (
             "related_product_ids, reviews_url. Voucher codes show on listings (search, "
             "category, brand, promo: items[].deal). A product the storefront does not sell is "
             "a charged 404. 1 credit (2 on gb). Billed on what the request actually costs: "
-            "credits_used reports it. Failed upstream calls are not charged; a not-found is "
+            "credits_used reports it. Failed calls are not charged; a not-found is "
             "charged."
         ),
         params=(
@@ -8458,7 +8458,7 @@ _NOTINO_ENDPOINTS: tuple[Endpoint, ...] = (
             "what it shows: 1 credit on every storefront, slower (typically 10-45 s, up to "
             "about 4 minutes: set a client timeout of at least 250 s). Up to page 8 per view. "
             "Billed on what the request actually costs: credits_used reports it. Failed "
-            "upstream calls are not charged; a not-found is charged."
+            "fetches are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -8547,7 +8547,7 @@ _NOTINO_ENDPOINTS: tuple[Endpoint, ...] = (
             "unsorted and unfiltered: 1 credit (2 on gb). Any other page, sort or filter: 3 "
             "credits (4 on gb): Notino's page 1 is read for the list's own ids, then the "
             "wanted page; both are billed (no answer is cached). Billed on what the request "
-            "actually costs: credits_used reports it. Failed upstream calls are not charged; a "
+            "actually costs: credits_used reports it. Failed calls are not charged; a "
             "not-found is charged."
         ),
         params=(
@@ -8631,7 +8631,7 @@ _NOTINO_ENDPOINTS: tuple[Endpoint, ...] = (
             "unsorted and unfiltered: 1 credit (2 on gb). Any other page, sort or filter: 3 "
             "credits (4 on gb): Notino's page 1 is read for the list's own ids, then the "
             "wanted page; both are billed (no answer is cached). Billed on what the request "
-            "actually costs: credits_used reports it. Failed upstream calls are not charged; a "
+            "actually costs: credits_used reports it. Failed calls are not charged; a "
             "not-found is charged."
         ),
         params=(
@@ -8716,7 +8716,7 @@ _NOTINO_ENDPOINTS: tuple[Endpoint, ...] = (
             "1 unsorted and unfiltered: 1 credit (2 on gb). Any other page, sort or filter: 3 "
             "credits (4 on gb): Notino's page 1 is read for the list's own ids, then the "
             "wanted page; both are billed (no answer is cached). Billed on what the request "
-            "actually costs: credits_used reports it. Failed upstream calls are not charged; a "
+            "actually costs: credits_used reports it. Failed calls are not charged; a "
             "not-found is charged."
         ),
         params=(
@@ -8783,7 +8783,7 @@ _NOTINO_ENDPOINTS: tuple[Endpoint, ...] = (
             "shop, language, currency, query, letter, featured_only, total_brands, matches, "
             "page, limit, has_more, count, brands [{name, slug (the input of brand), url, "
             "featured, letter}]. 1 credit (2 on gb). Billed on what the request actually "
-            "costs: credits_used reports it. Failed upstream calls are not charged; a "
+            "costs: credits_used reports it. Failed calls are not charged; a "
             "not-found is charged."
         ),
         params=(
@@ -8852,7 +8852,7 @@ _NOTINO_ENDPOINTS: tuple[Endpoint, ...] = (
             "currency, query, count, sections [{section, items [{text, kind (collection, brand "
             "...), url}]}], products [{name, description, product_code, url, image}]. 1 credit "
             "(2 on gb). Billed on what the request actually costs: credits_used reports it. "
-            "Failed upstream calls are not charged; a not-found is charged."
+            "Failed calls are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -8895,7 +8895,7 @@ _NOTINO_ENDPOINTS: tuple[Endpoint, ...] = (
             "city, postcode, country}, latitude, longitude, opening_hours [{days, opens, "
             "closes}], open_now, status_changes_at, image}]. Stores are listed by city; there "
             "is no postcode search. 1 credit. Billed on what the request actually costs: "
-            "credits_used reports it. Failed upstream calls are not charged; a not-found is "
+            "credits_used reports it. Failed calls are not charged; a not-found is "
             "charged."
         ),
         params=(
@@ -8930,7 +8930,7 @@ _NOTINO_ENDPOINTS: tuple[Endpoint, ...] = (
             "direct_sale, order_pickup, dermo_shop}, opening_hours (7 days from today: [{day, "
             "open, today, public_holiday, times [{start, end}]}]), address, latitude, "
             "longitude, map_url, phone, email, images. 1 credit. Billed on what the request "
-            "actually costs: credits_used reports it. Failed upstream calls are not charged; a "
+            "actually costs: credits_used reports it. Failed calls are not charged; a "
             "not-found is charged."
         ),
         params=(
@@ -8986,7 +8986,7 @@ _DOUGLAS_ENDPOINTS: tuple[Endpoint, ...] = (
             "webPrice), marketplace {is_marketplace, vendor}. A price Douglas does not show is "
             "null.}], facets [{facet, name, multi_select, values [{value, name, count, "
             "selected}]}], sorts, breadcrumbs, notes. Sponsored placements are left out. Slow: "
-            "a listing page takes 5 to 210 seconds. 1 credit (2 on it). Failed upstream calls "
+            "a listing page takes 5 to 210 seconds. 1 credit (2 on it). Failed calls "
             "and refused inputs are not charged; a not-found is charged. Not offered: review "
             "texts, review paging or star filters, per-store stock, store reservation, price "
             "history, cart or checkout."
@@ -9090,7 +9090,7 @@ _DOUGLAS_ENDPOINTS: tuple[Endpoint, ...] = (
             "show is null.}], facets [{facet, name, multi_select, values [{value, name, count, "
             "selected}]}], sorts, breadcrumbs, notes. Sponsored placements are left out. An "
             "unknown category is a charged 404. Slow: a listing page takes 5 to 210 seconds. 1 "
-            "credit (2 on it). Failed upstream calls and refused inputs are not charged; a "
+            "credit (2 on it). Failed calls and refused inputs are not charged; a "
             "not-found is charged."
         ),
         params=(
@@ -9193,7 +9193,7 @@ _DOUGLAS_ENDPOINTS: tuple[Endpoint, ...] = (
             "vendor}. A price Douglas does not show is null.}], facets [{facet, name, "
             "multi_select, values [{value, name, count, selected}]}], sorts, breadcrumbs, "
             "notes. Sponsored placements are left out. An unknown brand is a charged 404. "
-            "Slow: a listing page takes 5 to 210 seconds. 1 credit (2 on it). Failed upstream "
+            "Slow: a listing page takes 5 to 210 seconds. 1 credit (2 on it). Failed "
             "calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -9300,7 +9300,7 @@ _DOUGLAS_ENDPOINTS: tuple[Endpoint, ...] = (
             "NEW, webPrice), marketplace {is_marketplace, vendor}. A price Douglas does not "
             "show is null.}], facets [{facet, name, multi_select, values [{value, name, count, "
             "selected}]}], sorts, breadcrumbs, notes. Sponsored placements are left out. Slow: "
-            "a listing page takes 5 to 210 seconds. 1 credit (2 on it). Failed upstream calls "
+            "a listing page takes 5 to 210 seconds. 1 credit (2 on it). Failed calls "
             "and refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -9415,7 +9415,7 @@ _DOUGLAS_ENDPOINTS: tuple[Endpoint, ...] = (
             "availability_text, in_stock, flags, image, ean (with variants_ean)}], "
             "variants_ean, notes. An unknown code is a charged 404. 1 credit (2 on it). "
             "variants_ean: +1 credit per variant looked up (2 on it), up to 10. Failed "
-            "upstream calls and refused inputs are not charged; a not-found is charged. Not "
+            "fetches and refused inputs are not charged; a not-found is charged. Not "
             "offered: review texts, review paging or star filters, per-store stock, store "
             "reservation, price history, cart or checkout."
         ),
@@ -9484,7 +9484,7 @@ _DOUGLAS_ENDPOINTS: tuple[Endpoint, ...] = (
             "longitude, distance_km, hours [{day, day_of_week, closed, open, close}], "
             "special_hours [{date, closed, open, close}] (dated holiday hours), features, "
             "images, temporarily_closed}], notes. A place the store finder cannot place is a "
-            "charged 404. 1 credit (also on it). Failed upstream calls and refused inputs are "
+            "charged 404. 1 credit (also on it). Failed calls and refused inputs are "
             "not charged; a not-found is charged."
         ),
         params=(
@@ -9540,7 +9540,7 @@ _DOUGLAS_ENDPOINTS: tuple[Endpoint, ...] = (
             "Names and texts come in the storefront's language; prices are numbers in its "
             "currency.): every stores field plus parking, public_transport, top_brands [{code, "
             "name, url}], events, service_booking. An unknown store is a charged 404. 1 credit "
-            "(also on it). Failed upstream calls and refused inputs are not charged; a "
+            "(also on it). Failed calls and refused inputs are not charged; a "
             "not-found is charged."
         ),
         params=(
@@ -9584,7 +9584,7 @@ _DOUGLAS_ENDPOINTS: tuple[Endpoint, ...] = (
             "storefront's language; prices are numbers in its currency.): market, code, "
             "summary (Douglas' text in the storefront's language, null when it shows none), "
             "summary_type (ai_generated), notes. Use the product's base code. 1 credit (2 on "
-            "it). Failed upstream calls and refused inputs are not charged; a not-found is "
+            "it). Failed calls and refused inputs are not charged; a not-found is "
             "charged. Review texts and review paging are not offered."
         ),
         params=(
@@ -9630,7 +9630,7 @@ _DOUGLAS_ENDPOINTS: tuple[Endpoint, ...] = (
             "prices are numbers in its currency.): market, query, count, products [{base_code, "
             "code, name, brand, brand_line, product_family, url, image}], trending_terms (the "
             "storefront's trending searches, the same for every query, not matches), notes. 1 "
-            "credit (2 on it). Failed upstream calls and refused inputs are not charged; a "
+            "credit (2 on it). Failed calls and refused inputs are not charged; a "
             "not-found is charged."
         ),
         params=(
@@ -9683,7 +9683,7 @@ _DOUGLAS_ENDPOINTS: tuple[Endpoint, ...] = (
             "prices are numbers in its currency.): market, query, letter, total, count, brands "
             "[{code (the input of brand), name, url, letter, logo}], notes. Very slow: the "
             "brand index page is about 4 MB and takes up to about 200 seconds. 1 credit (2 on "
-            "it). Failed upstream calls and refused inputs are not charged; a not-found is "
+            "it). Failed calls and refused inputs are not charged; a not-found is "
             "charged."
         ),
         params=(
@@ -9748,7 +9748,7 @@ _BOOTS_ENDPOINTS: tuple[Endpoint, ...] = (
             "shade or size, rating and reviews. A product not sold on the market's site is a "
             "charged 404. 1 credit. Boots search is not available yet: start from a Boots "
             "product link. Not offered: category, brand and deal lists, reviews, ratings, "
-            "type-ahead, stock counts and price history. Failed upstream calls are not "
+            "type-ahead, stock counts and price history. Failed calls are not "
             "charged; a not-found is charged. A request answered on its second attempt costs 2 "
             "credits (3 for two-step lookups)."
         ),
@@ -9812,7 +9812,7 @@ _BOOTS_ENDPOINTS: tuple[Endpoint, ...] = (
             "Boots shows no unit counts. boots.ie takes latitude and longitude (stores returns "
             "them for a town). 1 credit. Boots search is not available yet: start from a Boots "
             "product link. Not offered: category, brand and deal lists, reviews, ratings, "
-            "type-ahead, stock counts and price history. Failed upstream calls are not "
+            "type-ahead, stock counts and price history. Failed calls are not "
             "charged; a not-found is charged. A request answered on its second attempt costs 2 "
             "credits (3 for two-step lookups)."
         ),
@@ -9889,7 +9889,7 @@ _BOOTS_ENDPOINTS: tuple[Endpoint, ...] = (
             "category}]}] nearest first. Boots' internal staff-only sites are left out. 1 "
             "credit. Boots search is not available yet: start from a Boots product link. Not "
             "offered: category, brand and deal lists, reviews, ratings, type-ahead, stock "
-            "counts and price history. Failed upstream calls are not charged; a not-found is "
+            "counts and price history. Failed calls are not charged; a not-found is "
             "charged. A request answered on its second attempt costs 2 credits (3 for two-step "
             "lookups)."
         ),
@@ -9941,7 +9941,7 @@ _BOOTS_ENDPOINTS: tuple[Endpoint, ...] = (
             "open, close, closed}] (monday to sunday), pharmacy_hours, services [{category, "
             "name}]. Staff names are left out. 1 credit. Boots search is not available yet: "
             "start from a Boots product link. Not offered: category, brand and deal lists, "
-            "reviews, ratings, type-ahead, stock counts and price history. Failed upstream "
+            "reviews, ratings, type-ahead, stock counts and price history. Failed "
             "calls are not charged; a not-found is charged. A request answered on its second "
             "attempt costs 2 credits (3 for two-step lookups)."
         ),
@@ -10007,7 +10007,7 @@ _ROCKAUTO_ENDPOINTS: tuple[Endpoint, ...] = (
             "+ year + model = engines [{make, year, model, engine, carcode, markets, url}]. "
             "markets are the vehicle markets RockAuto lists (us, ca, mx). make, year, model, "
             "engine and carcode of an engine are the vehicle inputs of categories and parts. "
-            "An unknown make, year or model is a charged 404. 1 credit. Failed upstream calls "
+            "An unknown make, year or model is a charged 404. 1 credit. Failed calls "
             "and refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -10058,7 +10058,7 @@ _ROCKAUTO_ENDPOINTS: tuple[Endpoint, ...] = (
             "name, category, url}]. Returns language, vehicle {make, year, model, engine, "
             "carcode} (as RockAuto answered it), count. The vehicle is checked against "
             "carcode: a carcode that answers another vehicle is a 400, not charged; an unknown "
-            "category is a charged 404. 1 credit. Failed upstream calls and refused inputs are "
+            "category is a charged 404. 1 credit. Failed calls and refused inputs are "
             "not charged; a not-found is charged."
         ),
         params=(
@@ -10148,7 +10148,7 @@ _ROCKAUTO_ENDPOINTS: tuple[Endpoint, ...] = (
             "Prices are RockAuto's, in the requested currency as RockAuto converts them for "
             "display (currency is echoed); shipping is not included (RockAuto prices it per "
             "warehouse in the cart). Large part types (brake pads) can take 80-100 s. 1 "
-            "credit. Failed upstream calls and refused inputs are not charged; a not-found is "
+            "credit. Failed calls and refused inputs are not charged; a not-found is "
             "charged."
         ),
         params=(
@@ -10264,7 +10264,7 @@ _ROCKAUTO_ENDPOINTS: tuple[Endpoint, ...] = (
             "RockAuto's own order. No match is an empty list. Prices are RockAuto's, in the "
             "requested currency as RockAuto converts them for display (currency is echoed); "
             "shipping is not included (RockAuto prices it per warehouse in the cart). 1 "
-            "credit. Failed upstream calls and refused inputs are not charged; a not-found is "
+            "credit. Failed calls and refused inputs are not charged; a not-found is "
             "charged."
         ),
         params=(
@@ -10335,7 +10335,7 @@ _ROCKAUTO_ENDPOINTS: tuple[Endpoint, ...] = (
             "part)], notes. RockAuto lists at most 50 rows here, with no paging or sort. "
             "Prices are RockAuto's, in the requested currency as RockAuto converts them for "
             "display (currency is echoed); shipping is not included (RockAuto prices it per "
-            "warehouse in the cart). 1 credit. Failed upstream calls and refused inputs are "
+            "warehouse in the cart). 1 credit. Failed calls and refused inputs are "
             "not charged; a not-found is charged."
         ),
         params=(
@@ -10388,7 +10388,7 @@ _ROCKAUTO_ENDPOINTS: tuple[Endpoint, ...] = (
             "parts catalog based in Madison, Wisconsin). Scavio fetches the public RockAuto "
             "page on request.): language, count, brands (about 570 names, the input of brand "
             "and search), part_groups, part_type_count and, with include_part_types, "
-            "part_types [{part_type_id, name}]. 1 credit. Failed upstream calls and refused "
+            "part_types [{part_type_id, name}]. 1 credit. Failed calls and refused "
             "inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -10426,7 +10426,7 @@ _ROCKAUTO_ENDPOINTS: tuple[Endpoint, ...] = (
             "value}], oe_numbers (OEM / interchange numbers), alternate_numbers, warranty (as "
             "given), warranty_url, disclaimer, more_information (the manufacturer's text), "
             "images. RockAuto's part detail page is in English in every language; the price is "
-            "in the requested currency. 1 credit. Failed upstream calls and refused inputs are "
+            "in the requested currency. 1 credit. Failed calls and refused inputs are "
             "not charged; a not-found is charged."
         ),
         params=(
@@ -10480,7 +10480,7 @@ _ROCKAUTO_ENDPOINTS: tuple[Endpoint, ...] = (
             "[{part_type_id, name, category}] (need a vehicle), tools [{part_type_id, name, "
             "category, subcategory}] (tools and universal parts), help [{question, "
             "answer_preview, url}]. Part numbers are not suggested (use search). 1 credit. "
-            "Failed upstream calls and refused inputs are not charged; a not-found is charged."
+            "Failed calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -10509,7 +10509,7 @@ _ROCKAUTO_ENDPOINTS: tuple[Endpoint, ...] = (
             "Returns query, count, matches [{year, make, model, engine, carcode, markets, "
             "part_type_id, part_type, category, text, leftover (the words RockAuto did not "
             "interpret)}]. A match without carcode needs vehicles (make, year, model) for its "
-            "engines. 1 credit. Failed upstream calls and refused inputs are not charged; a "
+            "engines. 1 credit. Failed calls and refused inputs are not charged; a "
             "not-found is charged."
         ),
         params=(
@@ -10551,7 +10551,7 @@ _ROCKAUTO_ENDPOINTS: tuple[Endpoint, ...] = (
             "these lists: items are in RockAuto's own order. Prices are RockAuto's, in the "
             "requested currency as RockAuto converts them for display (currency is echoed); "
             "shipping is not included (RockAuto prices it per warehouse in the cart). 1 "
-            "credit. Failed upstream calls and refused inputs are not charged; a not-found is "
+            "credit. Failed calls and refused inputs are not charged; a not-found is "
             "charged."
         ),
         params=(
@@ -10614,7 +10614,7 @@ _ROCKAUTO_ENDPOINTS: tuple[Endpoint, ...] = (
             "(false when the page hides the offer), link_text, link_url (the rebate form)}], "
             "recently_expired (RockAuto's list), notes. The page can still carry offers whose "
             "printed date has passed: dates are as given, with the read date. RockAuto "
-            "publishes no coupon codes. 1 credit. Failed upstream calls and refused inputs are "
+            "publishes no coupon codes. 1 credit. Failed calls and refused inputs are "
             "not charged; a not-found is charged."
         ),
         params=(
@@ -10659,7 +10659,7 @@ _CARSCOM_ENDPOINTS: tuple[Endpoint, ...] = (
             "(include_facets), market, notes. No VINs, stock numbers, private-seller names or "
             "contact details, reviewer names or towns, or dealer employee names are returned; "
             "dealer business name, address, phone, website and hours are kept. 1 credit. "
-            "Billed on what the request spent (credits_used); failed upstream calls and "
+            "Billed on what the request spent (credits_used); failed calls and "
             "refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -10846,7 +10846,7 @@ _CARSCOM_ENDPOINTS: tuple[Endpoint, ...] = (
             "numbers, private-seller names or contact details, reviewer names or towns, or "
             "dealer employee names are returned; dealer business name, address, phone, website "
             "and hours are kept. 1 credit. Billed on what the request spent (credits_used); "
-            "failed upstream calls and refused inputs are not charged; a not-found is charged."
+            "failed calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -10887,7 +10887,7 @@ _CARSCOM_ENDPOINTS: tuple[Endpoint, ...] = (
             "stock numbers, private-seller names or contact details, reviewer names or towns, "
             "or dealer employee names are returned; dealer business name, address, phone, "
             "website and hours are kept. 1 credit. Billed on what the request spent "
-            "(credits_used); failed upstream calls and refused inputs are not charged; a "
+            "(credits_used); failed calls and refused inputs are not charged; a "
             "not-found is charged."
         ),
         params=(
@@ -10927,7 +10927,7 @@ _CARSCOM_ENDPOINTS: tuple[Endpoint, ...] = (
             "price, msrp (new only), mileage, body_style, drivetrain, colors, fuel_type, "
             "photo_count, deal_badge, cpo_package, sponsored}], market, notes. An unknown id "
             "is a charged 404. 1 credit. Billed on what the request spent (credits_used); "
-            "failed upstream calls and refused inputs are not charged; a not-found is charged."
+            "failed calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -10974,7 +10974,7 @@ _CARSCOM_ENDPOINTS: tuple[Endpoint, ...] = (
             "helpful_votes, total_votes}], market, notes. No star filter exists on the site. "
             "Reviewer names and towns and \"worked with\" employees are not returned. An unknown "
             "id is a charged 404. 1 credit. Billed on what the request spent (credits_used); "
-            "failed upstream calls and refused inputs are not charged; a not-found is charged."
+            "failed calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -11036,7 +11036,7 @@ _CARSCOM_ENDPOINTS: tuple[Endpoint, ...] = (
             "category_ratings, recommends, owns_this_car, purchased, used_for, helpful_votes, "
             "total_votes}], market, notes. No star filter exists on the site. Reviewer names "
             "and towns are not returned. An unknown model year is a charged 404. 1 credit. "
-            "Billed on what the request spent (credits_used); failed upstream calls and "
+            "Billed on what the request spent (credits_used); failed calls and "
             "refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -11105,7 +11105,7 @@ _CARSCOM_ENDPOINTS: tuple[Endpoint, ...] = (
             "distance: location, filters, sort, page, total, has_more, count, items "
             "[{dealer_id, name, url, rating, review_count, address, distance_miles, "
             "inventory_count, phones [{label, number}]}], market, notes. 1 credit. Billed on "
-            "what the request spent (credits_used); failed upstream calls and refused inputs "
+            "what the request spent (credits_used); failed calls and refused inputs "
             "are not charged; a not-found is charged."
         ),
         params=(
@@ -11182,7 +11182,7 @@ _CARSCOM_ENDPOINTS: tuple[Endpoint, ...] = (
             "drivetrain, transmission, seating), as Cars.com publishes them. Returns level, "
             "slug and the level's fields, market, notes. An unknown make, model or year is a "
             "charged 404. 1 credit. Billed on what the request spent (credits_used); failed "
-            "upstream calls and refused inputs are not charged; a not-found is charged."
+            "fetches and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -11260,7 +11260,7 @@ _AUTOTRADER_ENDPOINTS: tuple[Endpoint, ...] = (
             "sellers: seller is {type: private, city, state, distance_miles} only (no name, "
             "phone or street address). VINs and stock numbers are never returned; phone "
             "numbers, emails, stock numbers and VIN-like codes inside descriptions read "
-            "\"[removed]\". 2 credits. Failed upstream calls and refused inputs are not charged; "
+            "\"[removed]\". 2 credits. Failed calls and refused inputs are not charged; "
             "a not-found is charged. Answers can take up to 4 minutes: allow a client timeout "
             "of at least 240 s."
         ),
@@ -11516,7 +11516,7 @@ _AUTOTRADER_ENDPOINTS: tuple[Endpoint, ...] = (
             "state, distance_miles} only (no name, phone or street address). VINs and stock "
             "numbers are never returned; phone numbers, emails, stock numbers and VIN-like "
             "codes inside descriptions read \"[removed]\". A sold or removed listing is a "
-            "charged 404. 2 credits. Failed upstream calls and refused inputs are not charged; "
+            "charged 404. 2 credits. Failed calls and refused inputs are not charged; "
             "a not-found is charged. Answers can take up to 4 minutes: allow a client timeout "
             "of at least 240 s."
         ),
@@ -11567,7 +11567,7 @@ _AUTOTRADER_ENDPOINTS: tuple[Endpoint, ...] = (
             "street2, city, state, zip}, phone, website, url}] (the first 50, nearest first as "
             "Autotrader orders them; the dealer finder does not page, so narrow with radius or "
             "make), market, notes. Dealer details are the dealer's public business details. 2 "
-            "credits. Failed upstream calls and refused inputs are not charged; a not-found is "
+            "credits. Failed calls and refused inputs are not charged; a not-found is "
             "charged. Answers can take up to 4 minutes: allow a client timeout of at least 240 "
             "s."
         ),
@@ -11646,7 +11646,7 @@ _AUTOTRADER_ENDPOINTS: tuple[Endpoint, ...] = (
             "inventory_sort, inventory [{the search tile fields}] (the first page as the "
             "dealer page shows it, lowest price first), market, notes. Dealer reviews are not "
             "included (rating and rating_count only). An unknown id is a charged 404. 2 "
-            "credits. Failed upstream calls and refused inputs are not charged; a not-found is "
+            "credits. Failed calls and refused inputs are not charged; a not-found is "
             "charged. Answers can take up to 4 minutes: allow a client timeout of at least 240 "
             "s."
         ),
@@ -11687,7 +11687,7 @@ _AUTOTRADER_ENDPOINTS: tuple[Endpoint, ...] = (
             "popular_models (model codes), count, models [{code, name, years, price_by_year "
             "{year: price range label as the page gives it}, mpg_by_year {year: {city, "
             "highway}}, body_style, image, search_model (the model name to pass to search)}], "
-            "market, notes. 2 credits. Failed upstream calls and refused inputs are not "
+            "market, notes. 2 credits. Failed calls and refused inputs are not "
             "charged; a not-found is charged. Answers can take up to 4 minutes: allow a client "
             "timeout of at least 240 s."
         ),
@@ -11746,7 +11746,7 @@ _CARGURUS_ENDPOINTS: tuple[Endpoint, ...] = (
             "are CarGurus' public dealer details. There is no listing detail endpoint: "
             "CarGurus does not serve its listing pages to us, and each listing already carries "
             "the price, expected price, deal rating and specs. 1 credit per request (a name "
-            "resolved with a first page is still 1). Failed upstream calls and refused inputs "
+            "resolved with a first page is still 1). Failed calls and refused inputs "
             "are not charged; a not-found is charged. Pages can take up to two minutes: use a "
             "client timeout of at least 150 seconds."
         ),
@@ -11996,7 +11996,7 @@ _CARGURUS_ENDPOINTS: tuple[Endpoint, ...] = (
             "no reviewer names), inventory {total, page, page_count, has_more, count, "
             "listings} (the dealer's listings, paged, sorted and filtered like search), "
             "nearby_dealers, notes. An unknown dealer is a charged 404. 1 credit per request "
-            "(a name resolved with a first page is still 1). Failed upstream calls and refused "
+            "(a name resolved with a first page is still 1). Failed calls and refused "
             "inputs are not charged; a not-found is charged. Pages can take up to two minutes: "
             "use a client timeout of at least 150 seconds."
         ),
@@ -12230,7 +12230,7 @@ _CARGURUS_ENDPOINTS: tuple[Endpoint, ...] = (
             "[{dealer_id, name, rating, distance, city, region, listing_count, url}] (up to "
             "150, as CarGurus' own dealer filter lists them), location, notes. US site only "
             "(us, us-es): the Canadian and UK search pages carry no dealer list. 1 credit per "
-            "request (a name resolved with a first page is still 1). Failed upstream calls and "
+            "request (a name resolved with a first page is still 1). Failed calls and "
             "refused inputs are not charged; a not-found is charged. Pages can take up to two "
             "minutes: use a client timeout of at least 150 seconds."
         ),
@@ -12304,7 +12304,7 @@ _CARGURUS_ENDPOINTS: tuple[Endpoint, ...] = (
             "(model_years)}]}, series [{id, name, points [{date, price, price_with_fees}]}] "
             "(CarGurus' daily averages), market_movers {decrease, increase}, faqs (CarGurus' "
             "text), date_range, listings_url, notes. Markets us, ca, uk. 1 credit per request "
-            "(a name resolved with a first page is still 1). Failed upstream calls and refused "
+            "(a name resolved with a first page is still 1). Failed calls and refused "
             "inputs are not charged; a not-found is charged. Pages can take up to two minutes: "
             "use a client timeout of at least 150 seconds."
         ),
@@ -12361,7 +12361,7 @@ _CARGURUS_ENDPOINTS: tuple[Endpoint, ...] = (
             "ai_summary (CarGurus' own AI summary, as given), count, reviews [{review_id, "
             "rating, title, content, date}]} (no reviewer names), listings_url, url, notes. An "
             "unknown id is a charged 404. 1 credit per request (a name resolved with a first "
-            "page is still 1). Failed upstream calls and refused inputs are not charged; a "
+            "page is still 1). Failed calls and refused inputs are not charged; a "
             "not-found is charged. Pages can take up to two minutes: use a client timeout of "
             "at least 150 seconds."
         ),
@@ -12434,7 +12434,7 @@ _CARGURUS_ENDPOINTS: tuple[Endpoint, ...] = (
             "listings. 24 a page: page, page_size, total, page_count, has_more, count, reviews "
             "[{title, vehicle, rating, updated_at, summary, image, author: CarGurus editors, "
             "research_id, url}], notes. Markets us, ca, uk. 1 credit per request (a name "
-            "resolved with a first page is still 1). Failed upstream calls and refused inputs "
+            "resolved with a first page is still 1). Failed calls and refused inputs "
             "are not charged; a not-found is charged. Pages can take up to two minutes: use a "
             "client timeout of at least 150 seconds."
         ),
@@ -12472,7 +12472,7 @@ _CARGURUS_ENDPOINTS: tuple[Endpoint, ...] = (
             "CarGurus page on request; CarGurus has no public API for reading listings. lists "
             "in its search: count, makes [{make_id, name, popular}], notes. Ids are per site "
             "(the UK site's differ). 1 credit per request (a name resolved with a first page "
-            "is still 1). Failed upstream calls and refused inputs are not charged; a "
+            "is still 1). Failed calls and refused inputs are not charged; a "
             "not-found is charged. Pages can take up to two minutes: use a client timeout of "
             "at least 150 seconds."
         ),
@@ -12504,7 +12504,7 @@ _CARGURUS_ENDPOINTS: tuple[Endpoint, ...] = (
             "listing counts nationwide (or around a zip): make {id, name}, location, count, "
             "models [{model_id, name, count, popular}], notes. An unknown make id is a charged "
             "404. 1 credit per request (a name resolved with a first page is still 1). Failed "
-            "upstream calls and refused inputs are not charged; a not-found is charged. Pages "
+            "fetches and refused inputs are not charged; a not-found is charged. Pages "
             "can take up to two minutes: use a client timeout of at least 150 seconds."
         ),
         params=(
@@ -12579,7 +12579,7 @@ _CARMAX_ENDPOINTS: tuple[Endpoint, ...] = (
             "values [{value, url_segment (the input of body_type or filters), count, selected, "
             "children (models of a make)}]} | {name, label, type range: min, max, "
             "selected_min, selected_max, buckets [{min, max, count}]}], notes. No VIN is "
-            "returned. 1 credit. Failed upstream calls and refused inputs are not charged; a "
+            "returned. 1 credit. Failed calls and refused inputs are not charged; a "
             "not-found is charged."
         ),
         params=(
@@ -12752,7 +12752,7 @@ _CARMAX_ENDPOINTS: tuple[Endpoint, ...] = (
             "answer: use search with a zip. A stock number CarMax does not have (or a sold "
             "car) is a charged 404. No VIN is returned. CarMax (carmax.com, the largest US "
             "used-car retailer, with 263 stores in 42 states and no-haggle prices). Scavio "
-            "fetches the public CarMax page on request. 1 credit. Failed upstream calls and "
+            "fetches the public CarMax page on request. 1 credit. Failed calls and "
             "refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -12787,7 +12787,7 @@ _CARMAX_ENDPOINTS: tuple[Endpoint, ...] = (
             "photos [{type (image or 360-exterior), name, category (Exterior, Interior), shot, "
             "thumbnail_url, url (1600x1200), url_16x9}]. CarMax (carmax.com, the largest US "
             "used-car retailer, with 263 stores in 42 states and no-haggle prices). Scavio "
-            "fetches the public CarMax page on request. 1 credit. Failed upstream calls and "
+            "fetches the public CarMax page on request. 1 credit. Failed calls and "
             "refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -12825,7 +12825,7 @@ _CARMAX_ENDPOINTS: tuple[Endpoint, ...] = (
             "hours [{day, open, close, closed}], service_hours, holiday_hours [{date, open, "
             "close, closed}] (from today)}]. CarMax (carmax.com, the largest US used-car "
             "retailer, with 263 stores in 42 states and no-haggle prices). Scavio fetches the "
-            "public CarMax page on request. 1 credit. Failed upstream calls and refused inputs "
+            "public CarMax page on request. 1 credit. Failed calls and refused inputs "
             "are not charged; a not-found is charged."
         ),
         params=(
@@ -12877,7 +12877,7 @@ _CARMAX_ENDPOINTS: tuple[Endpoint, ...] = (
             "price and fee terms for that store's state). An unknown id is a charged 404. "
             "CarMax (carmax.com, the largest US used-car retailer, with 263 stores in 42 "
             "states and no-haggle prices). Scavio fetches the public CarMax page on request. 1 "
-            "credit. Failed upstream calls and refused inputs are not charged; a not-found is "
+            "credit. Failed calls and refused inputs are not charged; a not-found is "
             "charged."
         ),
         params=(
@@ -12920,7 +12920,7 @@ _CARMAX_ENDPOINTS: tuple[Endpoint, ...] = (
             "buckets [{min, max, count}]}], notes. total is that store's lot count for the "
             "filters. zip prices shipping. No VIN is returned. CarMax (carmax.com, the largest "
             "US used-car retailer, with 263 stores in 42 states and no-haggle prices). Scavio "
-            "fetches the public CarMax page on request. 1 credit. Failed upstream calls and "
+            "fetches the public CarMax page on request. 1 credit. Failed calls and "
             "refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -13076,7 +13076,7 @@ _CARMAX_ENDPOINTS: tuple[Endpoint, ...] = (
             "or any reviewer identity is returned. A model-year with no reviews is a charged "
             "404. CarMax (carmax.com, the largest US used-car retailer, with 263 stores in 42 "
             "states and no-haggle prices). Scavio fetches the public CarMax page on request. 1 "
-            "credit. Failed upstream calls and refused inputs are not charged; a not-found is "
+            "credit. Failed calls and refused inputs are not charged; a not-found is "
             "charged."
         ),
         params=(
@@ -13140,7 +13140,7 @@ _CARMAX_ENDPOINTS: tuple[Endpoint, ...] = (
             "average, rounded_average, top_likes, top_dislikes, distribution [{stars, count}]. "
             "A model-year with no reviews is a charged 404. CarMax (carmax.com, the largest US "
             "used-car retailer, with 263 stores in 42 states and no-haggle prices). Scavio "
-            "fetches the public CarMax page on request. 1 credit. Failed upstream calls and "
+            "fetches the public CarMax page on request. 1 credit. Failed calls and "
             "refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -13183,7 +13183,7 @@ _CARMAX_ENDPOINTS: tuple[Endpoint, ...] = (
             "suggestions [{name, type (make or model), slug (the make or model input of "
             "search)}]. CarMax (carmax.com, the largest US used-car retailer, with 263 stores "
             "in 42 states and no-haggle prices). Scavio fetches the public CarMax page on "
-            "request. 1 credit. Failed upstream calls and refused inputs are not charged; a "
+            "request. 1 credit. Failed calls and refused inputs are not charged; a "
             "not-found is charged."
         ),
         params=(
@@ -13208,7 +13208,7 @@ _CARMAX_ENDPOINTS: tuple[Endpoint, ...] = (
         summary=(
             "Every make CarMax lists: count, makes [{name, slug}]. CarMax (carmax.com, the "
             "largest US used-car retailer, with 263 stores in 42 states and no-haggle prices). "
-            "Scavio fetches the public CarMax page on request. 1 credit. Failed upstream calls "
+            "Scavio fetches the public CarMax page on request. 1 credit. Failed calls "
             "and refused inputs are not charged; a not-found is charged."
         ),
         credits=1,
@@ -13225,7 +13225,7 @@ _CARMAX_ENDPOINTS: tuple[Endpoint, ...] = (
             "model input of search and car-value)}]. An unknown make is a charged 404. CarMax "
             "(carmax.com, the largest US used-car retailer, with 263 stores in 42 states and "
             "no-haggle prices). Scavio fetches the public CarMax page on request. 1 credit. "
-            "Failed upstream calls and refused inputs are not charged; a not-found is charged."
+            "Failed calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -13257,7 +13257,7 @@ _CARMAX_ENDPOINTS: tuple[Endpoint, ...] = (
             "what CarMax offered for cars of that model-year, not an appraisal of any one car. "
             "An unknown make, model or year is a charged 404. CarMax (carmax.com, the largest "
             "US used-car retailer, with 263 stores in 42 states and no-haggle prices). Scavio "
-            "fetches the public CarMax page on request. 1 credit. Failed upstream calls and "
+            "fetches the public CarMax page on request. 1 credit. Failed calls and "
             "refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -13322,7 +13322,7 @@ _CARVANA_ENDPOINTS: tuple[Endpoint, ...] = (
             "pickup_available, out_of_market, miles_to_pickup, earliest_delivery_date, "
             "pickup_city, pickup_state}, facets (include_facets), market, notes. An unknown "
             "make or model is a charged 404 that lists Carvana's names. 1 credit. Failed "
-            "upstream calls and refused inputs are not charged; a not-found is charged. No ZIP "
+            "fetches and refused inputs are not charged; a not-found is charged. No ZIP "
             "targeting, no keyword search."
         ),
         params=(
@@ -13492,7 +13492,7 @@ _CARVANA_ENDPOINTS: tuple[Endpoint, ...] = (
             "ai_summary (Carvana's AI-written text, labelled), hub {city, state, zip}, "
             "sale_status, purchase_type, image, images, market, notes. Monthly payments, "
             "shipping, taxes, fees and delivery dates are not included. No VIN. An unknown or "
-            "sold vehicle is a charged 404. 1 credit. Failed upstream calls and refused inputs "
+            "sold vehicle is a charged 404. 1 credit. Failed calls and refused inputs "
             "are not charged; a not-found is charged."
         ),
         params=(
@@ -13534,7 +13534,7 @@ _CARVANA_ENDPOINTS: tuple[Endpoint, ...] = (
             "(the reviews the page shows; no names), next_year, faq [{question, answer}], "
             "sources, market, notes. Carvana says its owner ratings come from Strategic Vision "
             "owner surveys. An unknown year, make or model is a charged 404. 1 credit. Failed "
-            "upstream calls and refused inputs are not charged; a not-found is charged."
+            "fetches and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -13580,7 +13580,7 @@ _CARVANA_ENDPOINTS: tuple[Endpoint, ...] = (
             "url, summary, count, groups [{group, name, trims, description, best_for, "
             "highlights, attributes [{name, value}], in_stock, image}], faq [{question, "
             "answer}], sources, market, notes. An unknown make or model is a charged 404. 1 "
-            "credit. Failed upstream calls and refused inputs are not charged; a not-found is "
+            "credit. Failed calls and refused inputs are not charged; a not-found is "
             "charged."
         ),
         params=(
@@ -13618,7 +13618,7 @@ _CARVANA_ENDPOINTS: tuple[Endpoint, ...] = (
             "public API. US only, prices in USD. Returns make, name, url, summary, count, "
             "models [{model (the name search takes), make, slug, url, tagline, in_stock, "
             "body_types, image}], market, notes. An unknown make is a charged 404. 1 credit. "
-            "Failed upstream calls and refused inputs are not charged; a not-found is charged."
+            "Failed calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -13645,7 +13645,7 @@ _CARVANA_ENDPOINTS: tuple[Endpoint, ...] = (
             "retailer). Scavio fetches the public carvana.com page on request; Carvana has no "
             "public API. US only, prices in USD. with its in-stock count. Returns count, "
             "total_in_stock, makes [{make (the name search takes), in_stock}], location, "
-            "market, notes. 1 credit. Failed upstream calls and refused inputs are not "
+            "market, notes. 1 credit. Failed calls and refused inputs are not "
             "charged; a not-found is charged."
         ),
         credits=1,
@@ -13677,7 +13677,7 @@ _BRINGATRAILER_ENDPOINTS: tuple[Endpoint, ...] = (
             "ended_at, no_reserve, premium, bat_alumni, country_code, thumbnail, excerpt}], "
             "notes. View, watcher and comment counts are on listing. Amounts are in each lot's "
             "own currency (USD, EUR, GBP and others, as the site shows it). 1 credit. A "
-            "not-found is charged; refused inputs and failed upstream calls are not."
+            "not-found is charged; refused inputs and failed calls are not."
         ),
         params=(
             Param(
@@ -13847,7 +13847,7 @@ _BRINGATRAILER_ENDPOINTS: tuple[Endpoint, ...] = (
             "results [{id, title, url, slug, date, amount (sale price or high bid), currency, "
             "sold, status}] newest to oldest, notes. Optional recency and model-year range. "
             "Amounts are in each lot's own currency (USD, EUR, GBP and others, as the site "
-            "shows it). 1 credit. A not-found is charged; refused inputs and failed upstream "
+            "shows it). 1 credit. A not-found is charged; refused inputs and failed "
             "calls are not."
         ),
         params=(
@@ -13919,7 +13919,7 @@ _BRINGATRAILER_ENDPOINTS: tuple[Endpoint, ...] = (
             "page_size, total, total_pages, has_more, items [{time, text, is_seller, likes}]}, "
             "notes. No usernames, member profile links, chassis numbers / VINs or seller ZIP "
             "codes are returned. An unknown slug is a charged 404. 1 credit. A not-found is "
-            "charged; refused inputs and failed upstream calls are not."
+            "charged; refused inputs and failed calls are not."
         ),
         params=(
             Param(
@@ -13975,7 +13975,7 @@ _BRINGATRAILER_ENDPOINTS: tuple[Endpoint, ...] = (
             "no_reserve, premium, bat_alumni, country, country_code, thumbnail, excerpt, "
             "era}], notes. Amounts are in each lot's own currency (USD, EUR, GBP and others, "
             "as the site shows it). 1 credit. A not-found is charged; refused inputs and "
-            "failed upstream calls are not."
+            "failed calls are not."
         ),
         params=(
             Param(
@@ -14067,7 +14067,7 @@ _BRINGATRAILER_ENDPOINTS: tuple[Endpoint, ...] = (
             "under its reserve), currency, ended_at, no_reserve, premium, bat_alumni, "
             "country_code, thumbnail, excerpt}], notes. A make page can take up to a minute. "
             "An unknown make is a charged 404. 1 credit. A not-found is charged; refused "
-            "inputs and failed upstream calls are not."
+            "inputs and failed calls are not."
         ),
         params=(
             Param(
@@ -14102,7 +14102,7 @@ _BRINGATRAILER_ENDPOINTS: tuple[Endpoint, ...] = (
             "from the site's \"Sold for\" result, the high bid of a lot that ended under its "
             "reserve), currency, ended_at, no_reserve, premium, bat_alumni, country_code, "
             "thumbnail, excerpt}], notes. An unknown model is a charged 404. 1 credit. A "
-            "not-found is charged; refused inputs and failed upstream calls are not."
+            "not-found is charged; refused inputs and failed calls are not."
         ),
         params=(
             Param(
@@ -14136,7 +14136,7 @@ _BRINGATRAILER_ENDPOINTS: tuple[Endpoint, ...] = (
             "from the site's \"Sold for\" result, the high bid of a lot that ended under its "
             "reserve), currency, ended_at, no_reserve, premium, bat_alumni, country_code, "
             "thumbnail, excerpt}], notes. An unknown country is a charged 404. 1 credit. A "
-            "not-found is charged; refused inputs and failed upstream calls are not."
+            "not-found is charged; refused inputs and failed calls are not."
         ),
         params=(
             Param(
@@ -14165,7 +14165,7 @@ _BRINGATRAILER_ENDPOINTS: tuple[Endpoint, ...] = (
             "model or place: query, count, suggestions [{id (the page id results take as "
             "model_id or location_id), title, type (make, model, location, other), url, "
             "path}], notes. 1 credit. A not-found is charged; refused inputs and failed "
-            "upstream calls are not."
+            "fetches are not."
         ),
         params=(
             Param(
@@ -14221,7 +14221,7 @@ _RENTCOM_ENDPOINTS: tuple[Endpoint, ...] = (
             "updated_at], notes. A page past the last page is an empty page with a note "
             "(charged); an unknown city, ZIP or neighborhood is a charged 404. No phone "
             "number, email or agent / landlord name is returned; management_company is given "
-            "only for listings a property manager pays to list. 1 credit. Failed upstream "
+            "only for listings a property manager pays to list. 1 credit. Failed "
             "calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -14406,7 +14406,7 @@ _RENTCOM_ENDPOINTS: tuple[Endpoint, ...] = (
             "management_company is given only for listings a property manager pays to list. "
             "Rent.com (rent.com) and Apartment Guide (apartmentguide.com), US rental listing "
             "sites run by Redfin. Scavio fetches the public page on request. 1 credit. Failed "
-            "upstream calls and refused inputs are not charged; a not-found is charged."
+            "fetches and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -14464,7 +14464,7 @@ _RENTCOM_ENDPOINTS: tuple[Endpoint, ...] = (
             "name is returned; management_company is given only for listings a property "
             "manager pays to list. Rent.com (rent.com) and Apartment Guide "
             "(apartmentguide.com), US rental listing sites run by Redfin. Scavio fetches the "
-            "public page on request. 1 credit. Failed upstream calls and refused inputs are "
+            "public page on request. 1 credit. Failed calls and refused inputs are "
             "not charged; a not-found is charged."
         ),
         params=(
@@ -14514,7 +14514,7 @@ _RENTCOM_ENDPOINTS: tuple[Endpoint, ...] = (
             "nearby_neighborhoods [{name, url, listing_count, averages}], url, notes. An "
             "unknown city is a charged 404. Rent.com (rent.com) and Apartment Guide "
             "(apartmentguide.com), US rental listing sites run by Redfin. Scavio fetches the "
-            "public page on request. 1 credit. Failed upstream calls and refused inputs are "
+            "public page on request. 1 credit. Failed calls and refused inputs are "
             "not charged; a not-found is charged."
         ),
         params=(
@@ -14559,7 +14559,7 @@ _RENTCOM_ENDPOINTS: tuple[Endpoint, ...] = (
             "id, path, url}], listings [{id, name, address, address_full, city, state_code, "
             "property_type, url}], notes. Rent.com (rent.com) and Apartment Guide "
             "(apartmentguide.com), US rental listing sites run by Redfin. Scavio fetches the "
-            "public page on request. 1 credit. Failed upstream calls and refused inputs are "
+            "public page on request. 1 credit. Failed calls and refused inputs are "
             "not charged; a not-found is charged."
         ),
         params=(
@@ -14594,7 +14594,7 @@ _RENTCOM_ENDPOINTS: tuple[Endpoint, ...] = (
             "missing and still have a search page): state, state_code, count, cities [{name, "
             "city (the city input of search and rent-trends), url}], notes. Rent.com "
             "(rent.com) and Apartment Guide (apartmentguide.com), US rental listing sites run "
-            "by Redfin. Scavio fetches the public page on request. 1 credit. Failed upstream "
+            "by Redfin. Scavio fetches the public page on request. 1 credit. Failed "
             "calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -14653,7 +14653,7 @@ _TRULIA_ENDPOINTS: tuple[Endpoint, ...] = (
             "results, safety statements and market figures are Trulia's, as Trulia gives them. "
             "Crime data is no longer on Trulia. No listing-agent names, phones, emails or "
             "license numbers and no reviewer names are returned; brokerage company names are. "
-            "1 credit. Failed upstream calls and refused inputs are not charged; a not-found "
+            "1 credit. Failed calls and refused inputs are not charged; a not-found "
             "is charged."
         ),
         params=(
@@ -14720,7 +14720,7 @@ _TRULIA_ENDPOINTS: tuple[Endpoint, ...] = (
             "sold_date, open_houses, brokerage (company), has_3d_tour, has_video, image, "
             "images], notes. No listing-agent names, phones, emails or license numbers and no "
             "reviewer names are returned; brokerage company names are. 1 credit. Failed "
-            "upstream calls and refused inputs are not charged; a not-found is charged."
+            "fetches and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -14888,7 +14888,7 @@ _TRULIA_ENDPOINTS: tuple[Endpoint, ...] = (
             "ideal_income, units {total, available}, plus photo_count, images (up to 50). An "
             "id Trulia does not have is a charged 404. No listing-agent names, phones, emails "
             "or license numbers and no reviewer names are returned; brokerage company names "
-            "are. 1 credit. Failed upstream calls and refused inputs are not charged; a "
+            "are. 1 credit. Failed calls and refused inputs are not charged; a "
             "not-found is charged."
         ),
         params=(
@@ -14943,7 +14943,7 @@ _TRULIA_ENDPOINTS: tuple[Endpoint, ...] = (
             "student_counselor_ratio, certified_teachers_percent, parent_rating, review_count, "
             "reviews [{rating, rating_max, text, type, date}] (parent reviews, no names), "
             "nearby_schools, assigned_homes {for_sale, for_rent: {total, listings}}, notes. An "
-            "unknown school is a charged 404. 1 credit. Failed upstream calls and refused "
+            "unknown school is a charged 404. 1 credit. Failed calls and refused "
             "inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -14997,7 +14997,7 @@ _TRULIA_ENDPOINTS: tuple[Endpoint, ...] = (
             "the input of neighborhood), region_id, zpid (addresses: the input of property), "
             "url, search_location (the input of search), latitude, longitude}], schools "
             "[{title, subtitle, details, type, school_id, city, state, latitude, longitude}]. "
-            "1 credit. Failed upstream calls and refused inputs are not charged; a not-found "
+            "1 credit. Failed calls and refused inputs are not charged; a not-found "
             "is charged."
         ),
         params=(
@@ -15063,7 +15063,7 @@ _STREETEASY_ENDPOINTS: tuple[Endpoint, ...] = (
             "source_type, listed_by_owner, brokerage, open_house {start, end, "
             "appointment_only}, photo, photos], notes. No agent or private landlord names, "
             "emails, phones or photos are returned; the brokerage is. 1 credit. Failed "
-            "upstream calls and refused inputs are not charged; a not-found is charged."
+            "fetches and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -15247,7 +15247,7 @@ _STREETEASY_ENDPOINTS: tuple[Endpoint, ...] = (
             "license_address}]. No agent or private landlord names, emails, phones or photos "
             "are returned; the brokerage is. An unknown listing is a charged 404. StreetEasy "
             "covers NYC's five boroughs and North New Jersey. Scavio fetches the public "
-            "StreetEasy page on request. 1 credit. Failed upstream calls and refused inputs "
+            "StreetEasy page on request. 1 credit. Failed calls and refused inputs "
             "are not charged; a not-found is charged."
         ),
         params=(
@@ -15300,7 +15300,7 @@ _STREETEASY_ENDPOINTS: tuple[Endpoint, ...] = (
             "schools, transit, nearby {parks, colleges, museums}, similar_buildings, "
             "photo_count, photos. An unknown building is a charged 404. StreetEasy covers "
             "NYC's five boroughs and North New Jersey. Scavio fetches the public StreetEasy "
-            "page on request. 1 credit. Failed upstream calls and refused inputs are not "
+            "page on request. 1 credit. Failed calls and refused inputs are not "
             "charged; a not-found is charged."
         ),
         params=(
@@ -15338,7 +15338,7 @@ _STREETEASY_ENDPOINTS: tuple[Endpoint, ...] = (
             "address, active_sales, active_rentals, units, floors, year_built, status, "
             "buildings_in_complex, type, neighborhood, latitude, longitude, photo}]. "
             "StreetEasy covers NYC's five boroughs and North New Jersey. Scavio fetches the "
-            "public StreetEasy page on request. 1 credit. Failed upstream calls and refused "
+            "public StreetEasy page on request. 1 credit. Failed calls and refused "
             "inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -15387,7 +15387,7 @@ _STREETEASY_ENDPOINTS: tuple[Endpoint, ...] = (
             "[{area, area_id, area_slug, borough, area_type (neighborhood, borough or city), "
             "latest {month, value}, values (aligned with months; null where none is "
             "published)}], notes. An area StreetEasy publishes no series for is a charged 404. "
-            "Scavio fetches the public data file on request. 1 credit. Failed upstream calls "
+            "Scavio fetches the public data file on request. 1 credit. Failed calls "
             "and refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -15469,7 +15469,7 @@ _RENTCAFE_ENDPOINTS: tuple[Endpoint, ...] = (
             "review_count, pets_allowed, rent_specials, units_available, tags, badges, "
             "featured_type, management_company, image, image_count], notes. Rents are in the "
             "market's currency (USD or CAD); a rent RentCafe does not state is null. A "
-            "location RentCafe does not have is a charged 404. 1 credit. Failed upstream calls "
+            "location RentCafe does not have is a charged 404. 1 credit. Failed calls "
             "and refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -15642,7 +15642,7 @@ _RENTCAFE_ENDPOINTS: tuple[Endpoint, ...] = (
             "management_company, description, notes. French pages read the same, with "
             "RentCafe's French labels. A link RentCafe does not have is a charged 404. "
             "RentCafe (rentcafe.com, Yardi's US and Canada rental listing site). Scavio "
-            "fetches the public RentCafe page on request. 1 credit. Failed upstream calls and "
+            "fetches the public RentCafe page on request. 1 credit. Failed calls and "
             "refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -15690,7 +15690,7 @@ _RENTCAFE_ENDPOINTS: tuple[Endpoint, ...] = (
             "baths, size, rent, rent_text, specials}], amenities, photos [{url, alt}], "
             "specials, notes. An unknown floor plan is a charged 404. RentCafe (rentcafe.com, "
             "Yardi's US and Canada rental listing site). Scavio fetches the public RentCafe "
-            "page on request. 1 credit. Failed upstream calls and refused inputs are not "
+            "page on request. 1 credit. Failed calls and refused inputs are not "
             "charged; a not-found is charged."
         ),
         params=(
@@ -15752,7 +15752,7 @@ _RENTCAFE_ENDPOINTS: tuple[Endpoint, ...] = (
             "RentCafe offers no review sort or star filter. No reviewer name is returned. An "
             "unknown property id is a charged 404. RentCafe (rentcafe.com, Yardi's US and "
             "Canada rental listing site). Scavio fetches the public RentCafe page on request. "
-            "1 credit. Failed upstream calls and refused inputs are not charged; a not-found "
+            "1 credit. Failed calls and refused inputs are not charged; a not-found "
             "is charged."
         ),
         params=(
@@ -15796,7 +15796,7 @@ _RENTCAFE_ENDPOINTS: tuple[Endpoint, ...] = (
             "location input of search)}], properties [{id (the property_id of reviews and "
             "floorplan-units), name, address, city, state, zip, seo_url, location}], notes. "
             "RentCafe (rentcafe.com, Yardi's US and Canada rental listing site). Scavio "
-            "fetches the public RentCafe page on request. 1 credit. Failed upstream calls and "
+            "fetches the public RentCafe page on request. 1 credit. Failed calls and "
             "refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -15837,7 +15837,7 @@ _RENTCAFE_ENDPOINTS: tuple[Endpoint, ...] = (
             "(RentCafe has no Canada rent trends pages). A city with no rent trends page is a "
             "404 (not charged). RentCafe (rentcafe.com, Yardi's US and Canada rental listing "
             "site). Scavio fetches the public RentCafe page on request. 1 credit. Failed "
-            "upstream calls and refused inputs are not charged; a not-found is charged."
+            "fetches and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -15896,7 +15896,7 @@ _VRBO_ENDPOINTS: tuple[Endpoint, ...] = (
             "Vrbo gives, returns those 3 with partial: true. 2 credits per attempt (2 to 8; "
             "typically 2-6). Can take up to about 3 minutes: set a client timeout of at least "
             "240 s. Billed on what the request actually costs: credits_used reports it. Failed "
-            "upstream calls are not charged; a not-found is charged."
+            "fetches are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -16057,7 +16057,7 @@ _VRBO_ENDPOINTS: tuple[Endpoint, ...] = (
             "Reviews, the availability calendar and prices for chosen dates are not offered "
             "(use search for dated prices). An unknown property is a charged 404. 2 credits. "
             "Billed on what the request actually costs: credits_used reports it. Failed "
-            "upstream calls are not charged; a not-found is charged."
+            "fetches are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -16106,7 +16106,7 @@ _VRBO_ENDPOINTS: tuple[Endpoint, ...] = (
             "region_id (the input of search), name, display_name, full_name, primary_name, "
             "secondary_name, latitude, longitude, country, country_code}], notes. 2 credits. "
             "Billed on what the request actually costs: credits_used reports it. Failed "
-            "upstream calls are not charged; a not-found is charged."
+            "fetches are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -16171,7 +16171,7 @@ _TRUECAR_ENDPOINTS: tuple[Endpoint, ...] = (
             "market, notes. distance_miles is exposed because TrueCar also lists vehicles from "
             "dealers far outside the radius. No VIN, stock number, listing link or dealer "
             "photo is returned (TrueCar's listing links and photos carry the VIN). An unknown "
-            "make or model is a charged 404. 1 credit. Failed upstream calls and refused "
+            "make or model is a charged 404. 1 credit. Failed calls and refused "
             "inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -16342,7 +16342,7 @@ _TRUECAR_ENDPOINTS: tuple[Endpoint, ...] = (
             "days_on_market, photo_count, stock_image, dealer {id, name, address, city, state, "
             "zip, type, phone, timezone, hours}, market, notes. No delivery quote, payment "
             "estimate, stock number, listing link or photo link. A VIN TrueCar does not list "
-            "is a charged 404. 1 credit. Failed upstream calls and refused inputs are not "
+            "is a charged 404. 1 credit. Failed calls and refused inputs are not "
             "charged; a not-found is charged."
         ),
         params=(
@@ -16384,7 +16384,7 @@ _TRUECAR_ENDPOINTS: tuple[Endpoint, ...] = (
             "labelled)}], body_styles, engine_types, horsepower, combined_mpg, seating, "
             "cargo_cubic_feet, max_towing_lbs, warranty, segment_ranking, has_new_inventory, "
             "has_used_inventory, model_years, national_new, national_used, image, market, "
-            "notes. An unknown make, model or year is a charged 404. 1 credit. Failed upstream "
+            "notes. An unknown make, model or year is a charged 404. 1 credit. Failed "
             "calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -16434,7 +16434,7 @@ _TRUECAR_ENDPOINTS: tuple[Endpoint, ...] = (
             "total, total_pages, has_more, count, reviews [{rating, sub_ratings [{name, "
             "value}], pros, cons, other_text, date, purchase_date, vehicle}], market, notes. "
             "No reviewer names, initials or states. An unknown make or model is a charged 404. "
-            "1 credit. Failed upstream calls and refused inputs are not charged; a not-found "
+            "1 credit. Failed calls and refused inputs are not charged; a not-found "
             "is charged."
         ),
         params=(
@@ -16510,7 +16510,7 @@ _TRUECAR_ENDPOINTS: tuple[Endpoint, ...] = (
             "description, links [{type, url}] (website, social, inventory, service), services, "
             "online_dealer, hybrid_dealer, dealer_group, images, market, notes. No employees. "
             "TrueCar shows no dealer reviews. An unknown dealer is a charged 404. 1 credit. "
-            "Failed upstream calls and refused inputs are not charged; a not-found is charged."
+            "Failed calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -16554,7 +16554,7 @@ _TRUECAR_ENDPOINTS: tuple[Endpoint, ...] = (
             "days_on_market, distance_miles, nationwide_delivery, dealer {id, name, group, "
             "address, city, state, zip}, currency}], market, notes. No VIN, stock number, "
             "listing link or dealer photo is returned (TrueCar's listing links and photos "
-            "carry the VIN). An unknown dealer is a charged 404. 1 credit. Failed upstream "
+            "carry the VIN). An unknown dealer is a charged 404. 1 credit. Failed "
             "calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -16605,7 +16605,7 @@ _TRUECAR_ENDPOINTS: tuple[Endpoint, ...] = (
             "TrueCar has no public API. US only, prices in USD. Returns query, did_you_mean, "
             "hint, count, suggestions [{type (make, model, trim, body_style), make, make_slug, "
             "model, model_slug, trim, trim_slug, body_style, body_style_slug, year, pages}], "
-            "market, notes. 1 credit. Failed upstream calls and refused inputs are not "
+            "market, notes. 1 credit. Failed calls and refused inputs are not "
             "charged; a not-found is charged."
         ),
         params=(
@@ -16632,7 +16632,7 @@ _TRUECAR_ENDPOINTS: tuple[Endpoint, ...] = (
             "Every make with used inventory on TrueCar (truecar.com, the US car-buying "
             "marketplace). Scavio fetches the public truecar.com page on request; TrueCar has "
             "no public API. US only, prices in USD. Returns count, makes [{make, slug}], "
-            "national_new_count, national_used_count, market, notes. 1 credit. Failed upstream "
+            "national_new_count, national_used_count, market, notes. 1 credit. Failed "
             "calls and refused inputs are not charged; a not-found is charged."
         ),
         credits=1,
@@ -16649,7 +16649,7 @@ _TRUECAR_ENDPOINTS: tuple[Endpoint, ...] = (
             "fetches the public truecar.com page on request; TrueCar has no public API. US "
             "only, prices in USD. Returns make, make_slug, count, models [{model, slug, year, "
             "body_styles, engine_types, new_inventory, used_inventory, image}], market, notes. "
-            "An unknown make is a charged 404. 1 credit. Failed upstream calls and refused "
+            "An unknown make is a charged 404. 1 credit. Failed calls and refused "
             "inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -16701,7 +16701,7 @@ _EDMUNDS_ENDPOINTS: tuple[Endpoint, ...] = (
             "returned (listing photos are not returned: every Edmunds photo link carries the "
             "VIN); no stock numbers; private sellers city and state only; reviewer names are "
             "never returned. Dealer business name, address, phone, website, hours and ratings "
-            "are kept. 2 credits. Failed upstream calls and refused inputs are not charged; a "
+            "are kept. 2 credits. Failed calls and refused inputs are not charged; a "
             "not-found is charged."
         ),
         params=(
@@ -16891,7 +16891,7 @@ _EDMUNDS_ENDPOINTS: tuple[Endpoint, ...] = (
             "(listing photos are not returned: every Edmunds photo link carries the VIN); no "
             "stock numbers; private sellers city and state only; reviewer names are never "
             "returned. Dealer business name, address, phone, website, hours and ratings are "
-            "kept. 2 credits. Failed upstream calls and refused inputs are not charged; a "
+            "kept. 2 credits. Failed calls and refused inputs are not charged; a "
             "not-found is charged."
         ),
         params=(
@@ -16957,7 +16957,7 @@ _EDMUNDS_ENDPOINTS: tuple[Endpoint, ...] = (
             "style, style_id, created, updated, helpful_votes, unhelpful_votes, ratings "
             "{safety, technology, performance, interior, comfort, reliability, value}}], "
             "market, notes. Reviewer names are never returned. An unknown model year is a "
-            "charged 404. 2 credits. Failed upstream calls and refused inputs are not charged; "
+            "charged 404. 2 credits. Failed calls and refused inputs are not charged; "
             "a not-found is charged."
         ),
         params=(
@@ -17032,7 +17032,7 @@ _EDMUNDS_ENDPOINTS: tuple[Endpoint, ...] = (
             "[{text, date}]}], market, notes. 21 reviews a page, newest first. Edmunds serves "
             "its first review page twice, so our pages skip the repeat: each review appears "
             "once. Reviewer names are never returned and are taken out of the dealer's "
-            "replies. An unknown dealer is a charged 404. 2 credits. Failed upstream calls and "
+            "replies. An unknown dealer is a charged 404. 2 credits. Failed calls and "
             "refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -17083,7 +17083,7 @@ _EDMUNDS_ENDPOINTS: tuple[Endpoint, ...] = (
             "review), consumer_rating {average, count, star_counts}, inventory {near, new, "
             "used, certified, total, used_listings} (Edmunds' listing counts near its own "
             "location), market, notes. An unknown model or year is a charged 404. 2 credits. "
-            "Failed upstream calls and refused inputs are not charged; a not-found is charged."
+            "Failed calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -17131,7 +17131,7 @@ _EDMUNDS_ENDPOINTS: tuple[Endpoint, ...] = (
             "zip, text} (Edmunds computes its suggested price for its own location and states "
             "it; always shown with the price), sales_through, market, notes. Figures as "
             "Edmunds gives them. An unknown model year is a charged 404. 2 credits. Failed "
-            "upstream calls and refused inputs are not charged; a not-found is charged."
+            "fetches and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -17188,7 +17188,7 @@ _EDMUNDS_ENDPOINTS: tuple[Endpoint, ...] = (
             "[{style_id, style, base_msrp, base_invoice, values_updated, conditions "
             "{outstanding, clean, average, rough: {dealer_retail, private_party, trade_in, "
             "auction}}}], market, notes. Edmunds' estimates, not an offer. An unknown model "
-            "year is a charged 404. 2 credits. Failed upstream calls and refused inputs are "
+            "year is a charged 404. 2 credits. Failed calls and refused inputs are "
             "not charged; a not-found is charged."
         ),
         params=(
@@ -17243,7 +17243,7 @@ _EDMUNDS_ENDPOINTS: tuple[Endpoint, ...] = (
             "models: make, make_slug, models_count, models [{name, slug (the model input of "
             "the other endpoints), latest_year, vehicle_type, new, used, submodels}], "
             "makes_count, makes [{name, slug, new, used}], market, notes. 2 credits. Failed "
-            "upstream calls and refused inputs are not charged; a not-found is charged."
+            "fetches and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -17286,7 +17286,7 @@ _KBB_ENDPOINTS: tuple[Endpoint, ...] = (
             "value, base_value, region_adjustment, mileage_adjustment, option_adjustment, "
             "range_low, range_high}]), url, market, notes. Values are exactly as KBB gives "
             "them; without zip they are for KBB's default location. Credits: 1; with zip 2 (6 "
-            "when a second way of reading the page is needed). Not charged when the upstream "
+            "when a second way of reading the page is needed). Not charged when the source site "
             "fails; a car KBB has no page for is charged. Answers can take up to 4 minutes: "
             "allow a client timeout of at least 240 s."
         ),
@@ -17401,7 +17401,7 @@ _KBB_ENDPOINTS: tuple[Endpoint, ...] = (
             "fuel_type, horsepower, max_seating, cargo_space, maximum_towing, basic_warranty, "
             "additional [{category, specs [{name, value}]}]}, rankings [{metric, value, top "
             "[...]}], best_cars {list, rank, winner, url}, years, other_models, image, url, "
-            "market, notes. 1 credit. Failed upstream calls and refused inputs are not "
+            "market, notes. 1 credit. Failed calls and refused inputs are not "
             "charged; a not-found is charged. Answers can take up to 4 minutes: allow a client "
             "timeout of at least 240 s."
         ),
@@ -17477,7 +17477,7 @@ _KBB_ENDPOINTS: tuple[Endpoint, ...] = (
             "it)}. Private sellers: seller is {type: private, city, state, distance_miles} "
             "only (no name, phone or street address). VINs and stock numbers are never "
             "returned; phone numbers, emails, stock numbers and VIN-like codes inside "
-            "descriptions read \"[removed]\". 1 credit. Failed upstream calls and refused inputs "
+            "descriptions read \"[removed]\". 1 credit. Failed calls and refused inputs "
             "are not charged; a not-found is charged. Answers can take up to 4 minutes: allow "
             "a client timeout of at least 240 s."
         ),
@@ -17657,7 +17657,7 @@ _KBB_ENDPOINTS: tuple[Endpoint, ...] = (
             "{type: private, city, state, distance_miles} only (no name, phone or street "
             "address). VINs and stock numbers are never returned; phone numbers, emails, stock "
             "numbers and VIN-like codes inside descriptions read \"[removed]\". A sold or "
-            "removed listing is a charged 404. 1 credit. Failed upstream calls and refused "
+            "removed listing is a charged 404. 1 credit. Failed calls and refused "
             "inputs are not charged; a not-found is charged. Answers can take up to 4 minutes: "
             "allow a client timeout of at least 240 s."
         ),
@@ -17803,7 +17803,7 @@ _KBB_ENDPOINTS: tuple[Endpoint, ...] = (
             "rating_count, distance_miles, address {street, street2, city, state, zip}, phone, "
             "website, url}] (at most 50, nearest first as KBB orders them; the dealer finder "
             "does not page, so narrow with radius or make), market, notes. Dealer details are "
-            "the dealer's public business details. 1 credit. Failed upstream calls and refused "
+            "the dealer's public business details. 1 credit. Failed calls and refused "
             "inputs are not charged; a not-found is charged. Answers can take up to 4 minutes: "
             "allow a client timeout of at least 240 s."
         ),
@@ -17859,7 +17859,7 @@ _KBB_ENDPOINTS: tuple[Endpoint, ...] = (
             "makes [{make, make_code, count}], inventory_sort, inventory [the search tile "
             "fields] (the first page as the dealer page shows it; each listing_id opens with "
             "listing), market, notes. Dealer reviews are not included (rating and rating_count "
-            "only). An unknown id is a charged 404. 1 credit. Failed upstream calls and "
+            "only). An unknown id is a charged 404. 1 credit. Failed calls and "
             "refused inputs are not charged; a not-found is charged. Answers can take up to 4 "
             "minutes: allow a client timeout of at least 240 s."
         ),
@@ -17907,7 +17907,7 @@ _KBB_ENDPOINTS: tuple[Endpoint, ...] = (
             "or new: vehicle_class, make, make_count, count, makes [{make, make_slug, "
             "model_count}], models [{make, make_slug, model, model_slug, years}] (the slugs "
             "car_value, model_page and reviews take), market, notes. Optionally one make. 1 "
-            "credit. Failed upstream calls and refused inputs are not charged; a not-found is "
+            "credit. Failed calls and refused inputs are not charged; a not-found is "
             "charged. Answers can take up to 4 minutes: allow a client timeout of at least 240 "
             "s."
         ),
@@ -17980,7 +17980,7 @@ _MOVOTO_ENDPOINTS: tuple[Endpoint, ...] = (
             "facet_counts {beds, baths, price_ranges, amenities}, top_zips, top_neighborhoods, "
             "nearby_cities, notes. No listing-agent names, phones, emails or license numbers "
             "are returned; brokerage company names are (a brokerage label that is a person's "
-            "name is null). 1 credit. Failed upstream calls and refused inputs are not "
+            "name is null). 1 credit. Failed calls and refused inputs are not "
             "charged; a not-found is charged."
         ),
         params=(
@@ -18274,7 +18274,7 @@ _MOVOTO_ENDPOINTS: tuple[Endpoint, ...] = (
             "updated {last_updated, last_checked}, notes. No listing-agent names, phones, "
             "emails or license numbers are returned; brokerage company names are (a brokerage "
             "label that is a person's name is null). An unknown listing is a charged 404. 1 "
-            "credit. Failed upstream calls and refused inputs are not charged; a not-found is "
+            "credit. Failed calls and refused inputs are not charged; a not-found is "
             "charged."
         ),
         params=(
@@ -18317,7 +18317,7 @@ _MOVOTO_ENDPOINTS: tuple[Endpoint, ...] = (
             "[{label, count, url}], daily (ZIP codes: Movoto's daily statistics, same shape as "
             "snapshots), notes. Today, one month ago and one year ago only: Movoto publishes "
             "no monthly series. Scavio fetches the public Movoto page on request. 1 credit. "
-            "Failed upstream calls and refused inputs are not charged; a not-found is charged."
+            "Failed calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -18368,7 +18368,7 @@ _MOVOTO_ENDPOINTS: tuple[Endpoint, ...] = (
             "name, full_name, city, county, state, zip, neighborhood, school_id, listings, "
             "geo_id, latitude, longitude, search (the input of search for that place)}], "
             "notes. Places only: Movoto does not suggest street addresses. 1 credit. Failed "
-            "upstream calls and refused inputs are not charged; a not-found is charged."
+            "fetches and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -18406,7 +18406,7 @@ _MOVOTO_ENDPOINTS: tuple[Endpoint, ...] = (
             "percent}}]}]}], zone_homes [card], zone_search {school_id, city, state, url} (the "
             "search input for every home zoned for the school), nearby_schools, notes. Ratings "
             "and test scores are GreatSchools data as Movoto shows them; parent reviews are "
-            "not returned. An unknown school is a charged 404. 1 credit. Failed upstream calls "
+            "not returned. An unknown school is a charged 404. 1 credit. Failed calls "
             "and refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -18458,7 +18458,7 @@ _HOTPADS_ENDPOINTS: tuple[Endpoint, ...] = (
             "(e.g. trusted, specialOffers, paidMultifamily), total_monthly_price, room "
             "{furnished, private_bath, roommates, room_sqft}, photo_count, photos, activated, "
             "updated]}], notes. Rents are USD. A page past the last one is an empty page with "
-            "a note. An area HotPads does not have is a charged 404. 1 credit. Failed upstream "
+            "a note. An area HotPads does not have is a charged 404. 1 credit. Failed "
             "calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -18604,7 +18604,7 @@ _HOTPADS_ENDPOINTS: tuple[Endpoint, ...] = (
             "notes. Landlord and agent contact details are not returned. A listing HotPads "
             "does not have is a charged 404. HotPads (hotpads.com, Zillow Group's rental "
             "search site). Scavio fetches the public HotPads page on request. 1 credit. Failed "
-            "upstream calls and refused inputs are not charged; a not-found is charged."
+            "fetches and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -18643,7 +18643,7 @@ _HOTPADS_ENDPOINTS: tuple[Endpoint, ...] = (
             "(listing returns price_history null when HotPads publishes none). A wrong alias "
             "or model id is a charged 404. HotPads (hotpads.com, Zillow Group's rental search "
             "site). Scavio fetches the public HotPads page on request. 1 credit. Failed "
-            "upstream calls and refused inputs are not charged; a not-found is charged."
+            "fetches and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -18681,7 +18681,7 @@ _HOTPADS_ENDPOINTS: tuple[Endpoint, ...] = (
             "{min, max, text}, count {min, max}, notes}]}, usage_fees (late fees and others "
             "charged when they apply), unit_count, disclaimer, notes. An unknown alias is a "
             "charged 404. HotPads (hotpads.com, Zillow Group's rental search site). Scavio "
-            "fetches the public HotPads page on request. 1 credit. Failed upstream calls and "
+            "fetches the public HotPads page on request. 1 credit. Failed calls and "
             "refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -18710,7 +18710,7 @@ _HOTPADS_ENDPOINTS: tuple[Endpoint, ...] = (
             "region_id, city, county, state}], listings [{id (the id of listing), label, city, "
             "state}], count, notes. US only. HotPads (hotpads.com, Zillow Group's rental "
             "search site). Scavio fetches the public HotPads page on request. 1 credit. Failed "
-            "upstream calls and refused inputs are not charged; a not-found is charged."
+            "fetches and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -18751,7 +18751,7 @@ _APARTMENTLIST_ENDPOINTS: tuple[Endpoint, ...] = (
             "market-summary; a city's is the city_slug of rent-report and review-summaries), "
             "type (city, neighborhood, zip_code, county, state), name, display_name, "
             "long_name, metro_id, county_id, population, coordinates, bounds {ne, sw}, parents "
-            "{state, metro, city, ...}, searchable}], notes. 1 credit. Failed upstream calls "
+            "{state, metro, city, ...}, searchable}], notes. 1 credit. Failed calls "
             "and refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -18799,7 +18799,7 @@ _APARTMENTLIST_ENDPOINTS: tuple[Endpoint, ...] = (
             "pricing_date, trend}, listings_summary {average_price, median_price, "
             "average_sqft, median_sqft, property_count, unit_count, amenity_shares, "
             "price_histogram [{price, unit_count, property_count}]}}, notes. A place Apartment "
-            "List does not have is a charged 404. 1 credit. Failed upstream calls and refused "
+            "List does not have is a charged 404. 1 credit. Failed calls and refused "
             "inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -18939,7 +18939,7 @@ _APARTMENTLIST_ENDPOINTS: tuple[Endpoint, ...] = (
             "listing page shows them; no reviewer names), notes. A listing no longer on "
             "Apartment List is a charged 404. Apartment List (apartmentlist.com, the US rental "
             "search site). Scavio fetches the public Apartment List page on request. US only, "
-            "rents in USD. 1 credit. Failed upstream calls and refused inputs are not charged; "
+            "rents in USD. 1 credit. Failed calls and refused inputs are not charged; "
             "a not-found is charged."
         ),
         params=(
@@ -18979,7 +18979,7 @@ _APARTMENTLIST_ENDPOINTS: tuple[Endpoint, ...] = (
             "top_rent_growth and top_rent_levels [{location_id, name, value}], sections "
             "[{name, text}], notes. A city with no rent report is a charged 404. Apartment "
             "List (apartmentlist.com, the US rental search site). Scavio fetches the public "
-            "Apartment List page on request. US only, rents in USD. 1 credit. Failed upstream "
+            "Apartment List page on request. US only, rents in USD. 1 credit. Failed "
             "calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -19025,7 +19025,7 @@ _APARTMENTLIST_ENDPOINTS: tuple[Endpoint, ...] = (
             "unit_count, amenity_shares, price_histogram [{price, unit_count, "
             "property_count}]}, notes. Apartment List (apartmentlist.com, the US rental search "
             "site). Scavio fetches the public Apartment List page on request. US only, rents "
-            "in USD. 1 credit. Failed upstream calls and refused inputs are not charged; a "
+            "in USD. 1 credit. Failed calls and refused inputs are not charged; a "
             "not-found is charged."
         ),
         params=(
@@ -19100,7 +19100,7 @@ _APARTMENTLIST_ENDPOINTS: tuple[Endpoint, ...] = (
             "snippet_rating, snippet_date}] (most reviewed first; no reviewer names), notes. "
             "Apartment List (apartmentlist.com, the US rental search site). Scavio fetches the "
             "public Apartment List page on request. US only, rents in USD. 1 credit. Failed "
-            "upstream calls and refused inputs are not charged; a not-found is charged."
+            "fetches and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -19160,7 +19160,7 @@ _COMPASS_ENDPOINTS: tuple[Endpoint, ...] = (
             "license numbers or photos are returned; the listing brand (Compass, Corcoran, "
             "Coldwell Banker, Sotheby's International Realty) is. Compass lists homes across "
             "the US, in English and USD. Scavio fetches the public Compass page on request. 2 "
-            "credits. Failed upstream calls and refused inputs are not charged; a not-found is "
+            "credits. Failed calls and refused inputs are not charged; a not-found is "
             "charged."
         ),
         params=(
@@ -19284,7 +19284,7 @@ _COMPASS_ENDPOINTS: tuple[Endpoint, ...] = (
             "phones, license numbers or photos are returned; the listing brand (Compass, "
             "Corcoran, Coldwell Banker, Sotheby's International Realty) is. An unknown listing "
             "is a charged 404. Compass lists homes across the US, in English and USD. Scavio "
-            "fetches the public Compass page on request. 2 credits. Failed upstream calls and "
+            "fetches the public Compass page on request. 2 credits. Failed calls and "
             "refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -19323,7 +19323,7 @@ _COMPASS_ENDPOINTS: tuple[Endpoint, ...] = (
             "school_district or area), location_id, url}], listings [{id (the id input of "
             "listing), address, region, url}]. Agent suggestions are left out. Compass lists "
             "homes across the US, in English and USD. Scavio fetches the public Compass page "
-            "on request. 2 credits. Failed upstream calls and refused inputs are not charged; "
+            "on request. 2 credits. Failed calls and refused inputs are not charged; "
             "a not-found is charged."
         ),
         params=(
@@ -19366,7 +19366,7 @@ _AFFORDABLEHOUSING_ENDPOINTS: tuple[Endpoint, ...] = (
             "standard), availability, is_new, just_updated, url, photo, photo_count], notes. "
             "Premium and spotlight listings are placed first by the site; the sort applies "
             "within each tier. Phone numbers and email addresses are cut out of titles. 2 "
-            "credits. Failed upstream calls and refused inputs are not charged; a not-found is "
+            "credits. Failed calls and refused inputs are not charged; a not-found is "
             "charged."
         ),
         params=(
@@ -19517,7 +19517,7 @@ _AFFORDABLEHOUSING_ENDPOINTS: tuple[Endpoint, ...] = (
             "only; private landlords are never named), notes. An unknown id is a charged 404. "
             "AffordableHousing.com (affordablehousing.com, the US affordable and Section 8 "
             "rental site run by Affordable Housing Network). Scavio fetches the public "
-            "AffordableHousing.com page on request. 1 credit. Failed upstream calls and "
+            "AffordableHousing.com page on request. 1 credit. Failed calls and "
             "refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -19553,7 +19553,7 @@ _AFFORDABLEHOUSING_ENDPOINTS: tuple[Endpoint, ...] = (
             "zip, population, search (the location input of search)}], notes. "
             "AffordableHousing.com (affordablehousing.com, the US affordable and Section 8 "
             "rental site run by Affordable Housing Network). Scavio fetches the public "
-            "AffordableHousing.com page on request. 2 credits. Failed upstream calls and "
+            "AffordableHousing.com page on request. 2 credits. Failed calls and "
             "refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -19589,7 +19589,7 @@ _AFFORDABLEHOUSING_ENDPOINTS: tuple[Endpoint, ...] = (
             "opened_on (as the site gives it, MM/DD/YYYY)}], opening_soon_count, opening_soon, "
             "notes. AffordableHousing.com (affordablehousing.com, the US affordable and "
             "Section 8 rental site run by Affordable Housing Network). Scavio fetches the "
-            "public AffordableHousing.com page on request. 1 credit. Failed upstream calls and "
+            "public AffordableHousing.com page on request. 1 credit. Failed calls and "
             "refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -19621,7 +19621,7 @@ _AFFORDABLEHOUSING_ENDPOINTS: tuple[Endpoint, ...] = (
             "by the site. An unknown id is a charged 404. AffordableHousing.com "
             "(affordablehousing.com, the US affordable and Section 8 rental site run by "
             "Affordable Housing Network). Scavio fetches the public AffordableHousing.com page "
-            "on request. 1 credit. Failed upstream calls and refused inputs are not charged; a "
+            "on request. 1 credit. Failed calls and refused inputs are not charged; a "
             "not-found is charged."
         ),
         params=(
@@ -19666,7 +19666,7 @@ _AFFORDABLEHOUSING_ENDPOINTS: tuple[Endpoint, ...] = (
             "housing-authority)}], notes. The page shows its first 14 agencies (sorted by the "
             "site). AffordableHousing.com (affordablehousing.com, the US affordable and "
             "Section 8 rental site run by Affordable Housing Network). Scavio fetches the "
-            "public AffordableHousing.com page on request. 1 credit. Failed upstream calls and "
+            "public AffordableHousing.com page on request. 1 credit. Failed calls and "
             "refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -19713,7 +19713,7 @@ _LENNAR_ENDPOINTS: tuple[Endpoint, ...] = (
             "base_price, price_text, bed_range, bath_range, sqft_range, address, zip, "
             "latitude, longitude, city, market, url; type master_planned: mpc_id, name, "
             "status, price_text, search_price_text, ranges, city, market, url, communities "
-            "[{comnum, base_price}]], notes. 1 credit. Failed upstream calls and refused "
+            "[{comnum, base_price}]], notes. 1 credit. Failed calls and refused "
             "inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -19938,7 +19938,7 @@ _LENNAR_ENDPOINTS: tuple[Endpoint, ...] = (
             "garages, starting_price, available_homesites, url, homesites [{lot_id, status, "
             "address, price, was_price, est_move_in_date, hot_of_the_week, url}]}]. No sales "
             "consultant names. An unknown community is a charged 404. 1 credit. Failed "
-            "upstream calls and refused inputs are not charged; a not-found is charged."
+            "fetches and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -19968,7 +19968,7 @@ _LENNAR_ENDPOINTS: tuple[Endpoint, ...] = (
             "image}], included_features [{category, items}], homesites [{lot_id, status, "
             "address, sqft, price, was_price, url}], other_homes [{name, starting_price, "
             "available_homesites, url}], community, url. An unknown plan is a charged 404. 1 "
-            "credit. Failed upstream calls and refused inputs are not charged; a not-found is "
+            "credit. Failed calls and refused inputs are not charged; a not-found is "
             "charged."
         ),
         params=(
@@ -20007,7 +20007,7 @@ _LENNAR_ENDPOINTS: tuple[Endpoint, ...] = (
             "reserved, hot_of_the_week, badge, offer_available, offer_end_date, tourable, "
             "virtual_tour_url, overview, estimated_monthly_payment, image, url, plan, "
             "community {comnum, name, city, market, hoa_fee, tax_rate_percent, url}. An "
-            "unknown or sold homesite is a charged 404. 1 credit. Failed upstream calls and "
+            "unknown or sold homesite is a charged 404. 1 credit. Failed calls and "
             "refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -20036,7 +20036,7 @@ _LENNAR_ENDPOINTS: tuple[Endpoint, ...] = (
             "sqft_range, latitude, longitude, city, market, url, communities [{comnum, name, "
             "status, types, base_price, price_range, homesites_count, hoa_fee, "
             "tax_rate_percent, url}]. An unknown id is a charged 404. 1 credit. Failed "
-            "upstream calls and refused inputs are not charged; a not-found is charged."
+            "fetches and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -20062,7 +20062,7 @@ _LENNAR_ENDPOINTS: tuple[Endpoint, ...] = (
             "Every state and metro market Lennar (lennar.com, the US homebuilder; US only, "
             "USD) builds in: state_count, market_count, states [{code, name, markets [{code, "
             "name, plan_count, latitude, longitude, url}]}]. Market codes are the search and "
-            "market input. 1 credit. Failed upstream calls and refused inputs are not charged; "
+            "market input. 1 credit. Failed calls and refused inputs are not charged; "
             "a not-found is charged."
         ),
         credits=1,
@@ -20080,7 +20080,7 @@ _LENNAR_ENDPOINTS: tuple[Endpoint, ...] = (
             "state, plan_count, latitude, longitude, phone, promo_url, url, cities [{name, "
             "url}], features [{name, code}] and school_districts [{name, code}] (the search "
             "filter codes for the market). An unknown code is a charged 404. 1 credit. Failed "
-            "upstream calls and refused inputs are not charged; a not-found is charged."
+            "fetches and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -20106,7 +20106,7 @@ _LENNAR_ENDPOINTS: tuple[Endpoint, ...] = (
             "only, USD) suggests for a few letters: query, market, count, suggestions "
             "[{category, type, text, search (the search input the suggestion stands for: "
             "market, state, city, bounds, beds_min), path, url}], notes. 1 credit. Failed "
-            "upstream calls and refused inputs are not charged; a not-found is charged."
+            "fetches and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -20146,7 +20146,7 @@ _LENNAR_ENDPOINTS: tuple[Endpoint, ...] = (
             "USD). Scavio fetches the public Lennar page data on request.: path, type "
             "(community, plan, home or master_planned), page_type, ids {comnum, plan_number, "
             "lot_id, mpc_id} (the inputs of community, plan, home and master-planned). A link "
-            "that is no such page is a charged 404. 1 credit. Failed upstream calls and "
+            "that is no such page is a charged 404. 1 credit. Failed calls and "
             "refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -20183,7 +20183,7 @@ _LENNAR_ENDPOINTS: tuple[Endpoint, ...] = (
             "comnum, city, plan, plan_number, address, zip, beds, baths, sqft, price, "
             "was_price, status, est_move_in_date, url}]} (offers and legal copy exactly as "
             "Lennar shows them), or promotion null when none runs. Scavio fetches the public "
-            "promotion page on request. 1 credit. Failed upstream calls and refused inputs are "
+            "promotion page on request. 1 credit. Failed calls and refused inputs are "
             "not charged; a not-found is charged."
         ),
         params=(
@@ -20213,7 +20213,7 @@ _LENNAR_ENDPOINTS: tuple[Endpoint, ...] = (
             "property_tax, property_tax_rate, home_insurance, home_insurance_rate, "
             "mortgage_insurance, mortgage_insurance_rate, hoa_fee, community_development_fee, "
             "down_payment, down_payment_percent, interest_rate, legal_disclaimer}. A homesite "
-            "with no estimate is a charged 404. 1 credit. Failed upstream calls and refused "
+            "with no estimate is a charged 404. 1 credit. Failed calls and refused "
             "inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -20281,7 +20281,7 @@ _EXTRASPACE_ENDPOINTS: tuple[Endpoint, ...] = (
             "google_maps_url], notes. Prices are monthly and labelled as the facility pages "
             "label them: in_store_price (IN STORE) and web_rate (WEB RATE); a price Extra "
             "Space does not give is null. A place with no match is a charged 404. 1 credit. "
-            "Failed upstream calls and refused inputs are not charged; a not-found is charged."
+            "Failed calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -20392,7 +20392,7 @@ _EXTRASPACE_ENDPOINTS: tuple[Endpoint, ...] = (
             "price Extra Space does not give is null. An unknown id is a charged 404. Extra "
             "Space Storage (extraspace.com, the US self-storage REIT). Scavio fetches the "
             "public Extra Space page on request. US only, prices in USD. 1 credit. Failed "
-            "upstream calls and refused inputs are not charged; a not-found is charged."
+            "fetches and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -20442,7 +20442,7 @@ _EXTRASPACE_ENDPOINTS: tuple[Endpoint, ...] = (
             "reply_date}], notes. No reviewer name is returned. An unknown id is a charged "
             "404. Extra Space Storage (extraspace.com, the US self-storage REIT). Scavio "
             "fetches the public Extra Space page on request. US only, prices in USD. 1 credit. "
-            "Failed upstream calls and refused inputs are not charged; a not-found is charged."
+            "Failed calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -20519,7 +20519,7 @@ _EXTRASPACE_ENDPOINTS: tuple[Endpoint, ...] = (
             "in_store_price, web_rate}], image, google_maps_url], notes. City pages are large: "
             "allow up to 3 minutes. A city with no page is a charged 404. Extra Space Storage "
             "(extraspace.com, the US self-storage REIT). Scavio fetches the public Extra Space "
-            "page on request. US only, prices in USD. 1 credit. Failed upstream calls and "
+            "page on request. US only, prices in USD. 1 credit. Failed calls and "
             "refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -20555,7 +20555,7 @@ _EXTRASPACE_ENDPOINTS: tuple[Endpoint, ...] = (
             "query, total, states, count, cities [{city, state, state_name}], notes. city and "
             "state are the inputs of city-prices. Extra Space Storage (extraspace.com, the US "
             "self-storage REIT). Scavio fetches the public Extra Space page on request. US "
-            "only, prices in USD. 1 credit. Failed upstream calls and refused inputs are not "
+            "only, prices in USD. 1 credit. Failed calls and refused inputs are not "
             "charged; a not-found is charged."
         ),
         params=(
@@ -20608,7 +20608,7 @@ _PUBLICSTORAGE_ENDPOINTS: tuple[Endpoint, ...] = (
             "amount, length_months, promotion_months_label, in_store_months_label}, "
             "availability, units_left (only where the page says so)]], notes. 9-19 facilities "
             "a page; a ZIP search pages through its slug. A place Public Storage cannot find "
-            "is a charged 404. 1 credit. Failed upstream calls and refused inputs are not "
+            "is a charged 404. 1 credit. Failed calls and refused inputs are not "
             "charged; a not-found is charged."
         ),
         params=(
@@ -20743,7 +20743,7 @@ _PUBLICSTORAGE_ENDPOINTS: tuple[Endpoint, ...] = (
             "can vary between visits. Public Storage does not publish occupancy. An unknown "
             "store id is a charged 404. Public Storage (publicstorage.com, the largest US "
             "self-storage operator, now also in Canada). Scavio fetches the public Public "
-            "Storage page on request. 1 credit. Failed upstream calls and refused inputs are "
+            "Storage page on request. 1 credit. Failed calls and refused inputs are "
             "not charged; a not-found is charged."
         ),
         params=(
@@ -20796,7 +20796,7 @@ _PUBLICSTORAGE_ENDPOINTS: tuple[Endpoint, ...] = (
             "notes. No reviewer name is returned. US only (Canadian facility pages show none). "
             "Public Storage (publicstorage.com, the largest US self-storage operator, now also "
             "in Canada). Scavio fetches the public Public Storage page on request. 1 credit. "
-            "Failed upstream calls and refused inputs are not charged; a not-found is charged."
+            "Failed calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -20861,7 +20861,7 @@ _ESTATESALES_ENDPOINTS: tuple[Endpoint, ...] = (
             "area (nearest first); when, type and sort apply to those 20. Private sellers are "
             "never identified: a private sale gives its city, state and ZIP only (no name, "
             "phone, street address or coordinates). An unknown ZIP or city is a charged 404. 1 "
-            "credit. Failed upstream calls and refused inputs are not charged; a not-found is "
+            "credit. Failed calls and refused inputs are not charged; a not-found is "
             "charged."
         ),
         params=(
@@ -20941,7 +20941,7 @@ _ESTATESALES_ENDPOINTS: tuple[Endpoint, ...] = (
             "phone, street address or coordinates). An unknown sale id is a charged 404. "
             "EstateSales.net (estatesales.net, the US estate sale directory run by Vintage "
             "Software). Scavio fetches the public EstateSales.net page on request. 1 credit. "
-            "Failed upstream calls and refused inputs are not charged; a not-found is charged."
+            "Failed calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -20980,7 +20980,7 @@ _ESTATESALES_ENDPOINTS: tuple[Endpoint, ...] = (
             "city resolves to its metro area. An unknown metro is a charged 404. "
             "EstateSales.net (estatesales.net, the US estate sale directory run by Vintage "
             "Software). Scavio fetches the public EstateSales.net page on request. 1 credit. "
-            "Failed upstream calls and refused inputs are not charged; a not-found is charged."
+            "Failed calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -21027,7 +21027,7 @@ _ESTATESALES_ENDPOINTS: tuple[Endpoint, ...] = (
             "thumbnail_url, featured], note. 10-50 s: set a client timeout of at least 150 s. "
             "An unknown org id is a charged 404. EstateSales.net (estatesales.net, the US "
             "estate sale directory run by Vintage Software). Scavio fetches the public "
-            "EstateSales.net page on request. 1 credit. Failed upstream calls and refused "
+            "EstateSales.net page on request. 1 credit. Failed calls and refused "
             "inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -21073,7 +21073,7 @@ _ESTATESALES_ENDPOINTS: tuple[Endpoint, ...] = (
             "are never identified: a private sale gives its city, state and ZIP only (no name, "
             "phone, street address or coordinates). EstateSales.net (estatesales.net, the US "
             "estate sale directory run by Vintage Software). Scavio fetches the public "
-            "EstateSales.net page on request. 1 credit. Failed upstream calls and refused "
+            "EstateSales.net page on request. 1 credit. Failed calls and refused "
             "inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -21115,7 +21115,7 @@ _ESTATESALES_ENDPOINTS: tuple[Endpoint, ...] = (
             "phones, logo, trusted} (the company selling it), note. No bidder identity is "
             "returned. An unknown item id is a charged 404. EstateSales.net (estatesales.net, "
             "the US estate sale directory run by Vintage Software). Scavio fetches the public "
-            "EstateSales.net page on request. 1 credit. Failed upstream calls and refused "
+            "EstateSales.net page on request. 1 credit. Failed calls and refused "
             "inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -21163,7 +21163,7 @@ _GOODREADS_ENDPOINTS: tuple[Endpoint, ...] = (
             "book_title, likes (rounded as the search shows it), likes_text, url}]. Goodreads "
             "search has no sort and no title or author field filter. Scavio fetches the public "
             "Goodreads page on request. Goodreads retired its official API (no new developer "
-            "keys since 2020). 1 credit per call. Failed upstream calls are not charged; a "
+            "keys since 2020). 1 credit per call. Failed calls are not charged; a "
             "not-found is charged."
         ),
         params=(
@@ -21218,7 +21218,7 @@ _GOODREADS_ENDPOINTS: tuple[Endpoint, ...] = (
             "and profile links are never returned (profile links are cut out of review text). "
             "An unknown id or ISBN is a charged 404. Scavio fetches the public Goodreads page "
             "on request. Goodreads retired its official API (no new developer keys since "
-            "2020). 1 credit per call. Failed upstream calls are not charged; a not-found is "
+            "2020). 1 credit per call. Failed calls are not charged; a not-found is "
             "charged."
         ),
         params=(
@@ -21272,7 +21272,7 @@ _GOODREADS_ENDPOINTS: tuple[Endpoint, ...] = (
             "slower (typically 15-60 s, up to about 2 minutes; set a client timeout of at "
             "least 150 s). Scavio fetches the public Goodreads page on request. Goodreads "
             "retired its official API (no new developer keys since 2020). 1 credit per call. "
-            "Failed upstream calls are not charged; a not-found is charged."
+            "Failed calls are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -21344,7 +21344,7 @@ _GOODREADS_ENDPOINTS: tuple[Endpoint, ...] = (
             "types a title, author or ISBN (its search box): query, count, books [{book_id, "
             "work_id, title, url, cover_url, author {author_id, name, url, goodreads_author}, "
             "rating (0-5), ratings_count, title_bare, pages, description}]. An ISBN returns "
-            "that edition. 1 credit per call. Failed upstream calls are not charged; a "
+            "that edition. 1 credit per call. Failed calls are not charged; a "
             "not-found is charged."
         ),
         params=(
@@ -21375,7 +21375,7 @@ _GOODREADS_ENDPOINTS: tuple[Endpoint, ...] = (
             "rating (0-5), ratings_count, published_year, editions_count}], series "
             "[{series_id, title, url}]. An unknown id is a charged 404. Scavio fetches the "
             "public Goodreads page on request. Goodreads retired its official API (no new "
-            "developer keys since 2020). 1 credit per call. Failed upstream calls are not "
+            "developer keys since 2020). 1 credit per call. Failed calls are not "
             "charged; a not-found is charged."
         ),
         params=(
@@ -21412,7 +21412,7 @@ _GOODREADS_ENDPOINTS: tuple[Endpoint, ...] = (
             "has_more, count, books [{book_id, work_id, title, url, cover_url, author "
             "{author_id, name, url, goodreads_author}, rating (0-5), ratings_count, "
             "other_authors, published_year, editions_count}]. 1 credit per call. Failed "
-            "upstream calls are not charged; a not-found is charged."
+            "fetches are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -21462,7 +21462,7 @@ _GOODREADS_ENDPOINTS: tuple[Endpoint, ...] = (
             "description, count, books [{label (Book 1, Book 2.5 ...), position, book_id, "
             "work_id, title, url, cover_url, author {author_id, name, url, goodreads_author}, "
             "rating (0-5), ratings_count, title_bare, reviews_count, pages, published, "
-            "description}]. 1 credit per call. Failed upstream calls are not charged; a "
+            "description}]. 1 credit per call. Failed calls are not charged; a "
             "not-found is charged."
         ),
         params=(
@@ -21498,7 +21498,7 @@ _GOODREADS_ENDPOINTS: tuple[Endpoint, ...] = (
             "book_url, sort, page, page_size, total, has_more, count, editions [{book_id, "
             "title, url, cover_url, published, publisher, format, edition, pages, isbn13, "
             "isbn10, asin, language, authors, rating, ratings_count}]. 1 credit per call. "
-            "Failed upstream calls are not charged; a not-found is charged."
+            "Failed calls are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -21549,7 +21549,7 @@ _GOODREADS_ENDPOINTS: tuple[Endpoint, ...] = (
             "voters, created, tags, page, page_size, has_more, count, books [{rank, book_id, "
             "work_id, title, url, cover_url, author {author_id, name, url, goodreads_author}, "
             "rating (0-5), ratings_count, other_authors, score, votes}]. The list's creator is "
-            "not returned. 1 credit per call. Failed upstream calls are not charged; a "
+            "not returned. 1 credit per call. Failed calls are not charged; a "
             "not-found is charged."
         ),
         params=(
@@ -21590,7 +21590,7 @@ _GOODREADS_ENDPOINTS: tuple[Endpoint, ...] = (
             "The Listopia lists that contain one book on Goodreads (goodreads.com, Amazon's "
             "book community), 30 per page: book_id, title, page, page_size, has_more, count, "
             "lists [{list_id, title, url, rank (the book's place on the list), rank_text, "
-            "books_count, voters}]. 1 credit per call. Failed upstream calls are not charged; "
+            "books_count, voters}]. 1 credit per call. Failed calls are not charged; "
             "a not-found is charged."
         ),
         params=(
@@ -21632,7 +21632,7 @@ _GOODREADS_ENDPOINTS: tuple[Endpoint, ...] = (
             "matches, 20 per page: query, page, page_size, total_text, has_more, count, lists "
             "[{position, list_id, title, url, books_count, voters, sponsored, top_books "
             "[{book_id, title, author, url, cover_url, rating, ratings_count}]}]. 1 credit per "
-            "call. Failed upstream calls are not charged; a not-found is charged."
+            "call. Failed calls are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -21664,7 +21664,7 @@ _GOODREADS_ENDPOINTS: tuple[Endpoint, ...] = (
             "Quotes on Goodreads (goodreads.com, Amazon's book community) by search words, by "
             "tag or from one book (work_id): query, tag, work_id, title, page, page_size, "
             "total, has_more, count, quotes [{quote_id, text, author, book {title, work_id, "
-            "quotes_url}, tags, likes, url}]. 1 credit per call. Failed upstream calls are not "
+            "quotes_url}, tags, likes, url}]. 1 credit per call. Failed calls are not "
             "charged; a not-found is charged."
         ),
         params=(
@@ -21716,7 +21716,7 @@ _GOODREADS_ENDPOINTS: tuple[Endpoint, ...] = (
             "shelved_books is the shelf's size) or the books most read this week (most_read: "
             "position, book_id, title, url, cover_url): genre, list, title, count, books, "
             "notes. Goodreads shows visitors one page of a genre. An unknown genre is a "
-            "charged 404. 1 credit per call. Failed upstream calls are not charged; a "
+            "charged 404. 1 credit per call. Failed calls are not charged; a "
             "not-found is charged."
         ),
         params=(
@@ -21754,7 +21754,7 @@ _GOODREADS_ENDPOINTS: tuple[Endpoint, ...] = (
             "first 15 Goodreads shows on its page: rank, count (the number Goodreads ranks by, "
             "as given), book_id, work_id, title, url, cover_url, author {author_id, name, url, "
             "goodreads_author}, rating (0-5), ratings_count, reviews_count, description; "
-            "has_more says whether its list ranks more). 1 credit per call. Failed upstream "
+            "has_more says whether its list ranks more). 1 credit per call. Failed "
             "calls are not charged; a not-found is charged."
         ),
         params=(
@@ -21814,7 +21814,7 @@ _EXPEDIA_ENDPOINTS: tuple[Endpoint, ...] = (
             "shows them for the requested dates. 2 credits. Can take up to about 4 minutes "
             "when Expedia answers slowly: set a client timeout of at least 250 s. Billed on "
             "what the request actually costs: credits_used reports it (2 credits for most "
-            "pages, 1 on some New Zealand, Korea and Indonesia pages). Failed upstream calls "
+            "pages, 1 on some New Zealand, Korea and Indonesia pages). Failed calls "
             "and another market's page are not charged; a not-found is charged."
         ),
         params=(
@@ -21909,7 +21909,7 @@ _EXPEDIA_ENDPOINTS: tuple[Endpoint, ...] = (
         credits=2,
         credits_note=(
             "Costs 2 credits, billed on actual cost (1 on some New Zealand, Korea and "
-            "Indonesia pages); another market's page and failed upstream calls are not "
+            "Indonesia pages); another market's page and failed calls are not "
             "charged. credits_used in the response is the exact charge."
         ),
         min_timeout=250.0,
@@ -21937,7 +21937,7 @@ _EXPEDIA_ENDPOINTS: tuple[Endpoint, ...] = (
             "up to about 4 minutes when Expedia answers slowly: set a client timeout of at "
             "least 250 s. Billed on what the request actually costs: credits_used reports it "
             "(2 credits for most pages, 1 on some New Zealand, Korea and Indonesia pages). "
-            "Failed upstream calls and another market's page are not charged; a not-found is "
+            "Failed calls and another market's page are not charged; a not-found is "
             "charged."
         ),
         params=(
@@ -21978,7 +21978,7 @@ _EXPEDIA_ENDPOINTS: tuple[Endpoint, ...] = (
         credits=2,
         credits_note=(
             "Costs 2 credits, billed on actual cost (1 on some New Zealand, Korea and "
-            "Indonesia pages); another market's page and failed upstream calls are not "
+            "Indonesia pages); another market's page and failed calls are not "
             "charged. credits_used in the response is the exact charge."
         ),
         min_timeout=250.0,
@@ -22002,7 +22002,7 @@ _EXPEDIA_ENDPOINTS: tuple[Endpoint, ...] = (
             "404. 2 credits. Can take up to about 4 minutes when Expedia answers slowly: set a "
             "client timeout of at least 250 s. Billed on what the request actually costs: "
             "credits_used reports it (2 credits for most pages, 1 on some New Zealand, Korea "
-            "and Indonesia pages). Failed upstream calls and another market's page are not "
+            "and Indonesia pages). Failed calls and another market's page are not "
             "charged; a not-found is charged."
         ),
         params=(
@@ -22067,7 +22067,7 @@ _EXPEDIA_ENDPOINTS: tuple[Endpoint, ...] = (
         credits=2,
         credits_note=(
             "Costs 2 credits, billed on actual cost (1 on some New Zealand, Korea and "
-            "Indonesia pages); another market's page and failed upstream calls are not "
+            "Indonesia pages); another market's page and failed calls are not "
             "charged. credits_used in the response is the exact charge."
         ),
         min_timeout=250.0,
@@ -22085,7 +22085,7 @@ _EXPEDIA_ENDPOINTS: tuple[Endpoint, ...] = (
             "primary_name, secondary_name, latitude, longitude, country, country_code, "
             "airport_code}], notes. Hotel names often return no place. 2 credits. Billed on "
             "what the request actually costs: credits_used reports it (2 credits for most "
-            "pages, 1 on some New Zealand, Korea and Indonesia pages). Failed upstream calls "
+            "pages, 1 on some New Zealand, Korea and Indonesia pages). Failed calls "
             "and another market's page are not charged; a not-found is charged."
         ),
         params=(
@@ -22133,7 +22133,7 @@ _EXPEDIA_ENDPOINTS: tuple[Endpoint, ...] = (
         credits=2,
         credits_note=(
             "Costs 2 credits, billed on actual cost (1 on some New Zealand, Korea and "
-            "Indonesia pages); another market's page and failed upstream calls are not "
+            "Indonesia pages); another market's page and failed calls are not "
             "charged. credits_used in the response is the exact charge."
         ),
         min_timeout=250.0,
@@ -22172,7 +22172,7 @@ _ACADEMY_ENDPOINTS: tuple[Endpoint, ...] = (
             "from the organic items, with ad_position), facets [{id, label, values [{value, "
             "label, count, selected}]}] (any id and value works in facets), subcategories "
             "[{id, name, path, url, image}], title, filters_applied and notes. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "2-20 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -22255,7 +22255,7 @@ _ACADEMY_ENDPOINTS: tuple[Endpoint, ...] = (
             "ship_to_store_eligible, free_shipping, same_day_delivery, rebate, online_units, "
             "online_status, add_to_cart, special_order, online_message}]. Review text is not "
             "available (rating and count only). An unknown product is a charged 404. 1 credit. "
-            "A not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "A not-found is charged; failed calls and refused inputs are not. Usually "
             "2-20 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -22299,7 +22299,7 @@ _ACADEMY_ENDPOINTS: tuple[Endpoint, ...] = (
             "(in-store-only items), nearest_store_with_stock {store_id, units, inventory_type, "
             "status, as_of}, online_units, online_status, add_to_cart, special_order, "
             "is_clearance, online_message}]. Match variants to product by item_id. An unknown "
-            "part number is a charged 404. 1 credit. A not-found is charged; failed upstream "
+            "part number is a charged 404. 1 credit. A not-found is charged; failed "
             "calls and refused inputs are not. Usually 2-20 s; set a client timeout of at "
             "least 90 s."
         ),
@@ -22351,7 +22351,7 @@ _ACADEMY_ENDPOINTS: tuple[Endpoint, ...] = (
             "pickup_eligible, ship_to_store_eligible, special_order_eligible, "
             "doordash_eligible, temporarily_closed, future_store and nearby_store_ids. Academy "
             "has stores in 21 states; a place with none in range is an empty list. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "2-20 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -22401,7 +22401,7 @@ _ACADEMY_ENDPOINTS: tuple[Endpoint, ...] = (
             "public API. US storefront, prices in US dollars; prices are national (the same at "
             "every store). By id, in the order asked, with the same fields as stores (distance "
             "excepted) and not_found for ids Academy does not know. When none is found it is a "
-            "charged 404. 1 credit. A not-found is charged; failed upstream calls and refused "
+            "charged 404. 1 credit. A not-found is charged; failed calls and refused "
             "inputs are not. Usually 2-20 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -22442,7 +22442,7 @@ _ACADEMY_ENDPOINTS: tuple[Endpoint, ...] = (
             "label, values [{value, label, count, selected}]}] (any id and value works in "
             "facets), subcategories [{id, name, path, url, image}], title, filters_applied and "
             "notes. Also path and url. An unknown category is a charged 404. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "2-20 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -22524,7 +22524,7 @@ _ACADEMY_ENDPOINTS: tuple[Endpoint, ...] = (
             "national (the same at every store). As the site's header shows it: departments "
             "[{name, path, url, id, children (groups) [{..., children (links)}]}] with count, "
             "group_count and link_count. Any path works in category. 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Usually 2-20 s; set a "
+            "charged; failed calls and refused inputs are not. Usually 2-20 s; set a "
             "client timeout of at least 90 s."
         ),
         credits=1,
@@ -22558,7 +22558,7 @@ _ACADEMY_ENDPOINTS: tuple[Endpoint, ...] = (
             "url, sub_shops [{id, name, path, url, image, slug}] and site_banner [{starts_at, "
             "ends_at}] (the schedule of the banner the page shows, as the site gives it). "
             "Listings carry no end date per item; Academy has no weekly ad. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "2-20 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -22638,7 +22638,7 @@ _ACADEMY_ENDPOINTS: tuple[Endpoint, ...] = (
             "national (the same at every store). For a partial query: suggestions (keyword "
             "completions), products (the same item fields as search) and, with "
             "include_popular, popular_searches. 1 credit. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Usually 2-20 s; set a client timeout "
+            "fetches and refused inputs are not. Usually 2-20 s; set a client timeout "
             "of at least 90 s."
         ),
         params=(
@@ -22686,7 +22686,7 @@ _BATHANDBODYWORKS_ENDPOINTS: tuple[Endpoint, ...] = (
             "launch_date, image, url_path, us_product_id (ca: the matching US product id)], "
             "facets [{filter, label, values [{value, count}]}], redirect_path (where the site "
             "sends a search instead of listing results), notes. A search with no results is an "
-            "answer with count 0. 1 credit. Failed upstream calls and refused inputs are not "
+            "answer with count 0. 1 credit. Failed calls and refused inputs are not "
             "charged; a not-found is charged."
         ),
         params=(
@@ -22765,7 +22765,7 @@ _BATHANDBODYWORKS_ENDPOINTS: tuple[Endpoint, ...] = (
             "facets [{filter, label, values [{value, count}]}], notes. An unknown path is a "
             "charged 404. Bath & Body Works (bathandbodyworks.com, the US body care and home "
             "fragrance retailer; country ca reads bathandbodyworks.ca in English, CAD). Scavio "
-            "fetches the public Bath & Body Works page on request. 1 credit. Failed upstream "
+            "fetches the public Bath & Body Works page on request. 1 credit. Failed "
             "calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -22836,7 +22836,7 @@ _BATHANDBODYWORKS_ENDPOINTS: tuple[Endpoint, ...] = (
             "name, path (the input of category; null for a menu group), children}], notes. "
             "Bath & Body Works (bathandbodyworks.com, the US body care and home fragrance "
             "retailer; country ca reads bathandbodyworks.ca in English, CAD). Scavio fetches "
-            "the public Bath & Body Works page on request. 1 credit. Failed upstream calls and "
+            "the public Bath & Body Works page on request. 1 credit. Failed calls and "
             "refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -22871,7 +22871,7 @@ _BATHANDBODYWORKS_ENDPOINTS: tuple[Endpoint, ...] = (
             "site publishes none). An unknown id is a charged 404. Bath & Body Works "
             "(bathandbodyworks.com, the US body care and home fragrance retailer; country ca "
             "reads bathandbodyworks.ca in English, CAD). Scavio fetches the public Bath & Body "
-            "Works page on request. 1 credit. Failed upstream calls and refused inputs are not "
+            "Works page on request. 1 credit. Failed calls and refused inputs are not "
             "charged; a not-found is charged."
         ),
         params=(
@@ -22920,7 +22920,7 @@ _BATHANDBODYWORKS_ENDPOINTS: tuple[Endpoint, ...] = (
             "Slower than product (10-40 s). An unknown id is a charged 404. Bath & Body Works "
             "(bathandbodyworks.com, the US body care and home fragrance retailer; country ca "
             "reads bathandbodyworks.ca in English, CAD). Scavio fetches the public Bath & Body "
-            "Works page on request. 1 credit. Failed upstream calls and refused inputs are not "
+            "Works page on request. 1 credit. Failed calls and refused inputs are not "
             "charged; a not-found is charged."
         ),
         params=(
@@ -22972,7 +22972,7 @@ _BATHANDBODYWORKS_ENDPOINTS: tuple[Endpoint, ...] = (
             "link_path}], notes. Bath & Body Works (bathandbodyworks.com, the US body care and "
             "home fragrance retailer; country ca reads bathandbodyworks.ca in English, CAD). "
             "Scavio fetches the public Bath & Body Works page on request. 1 credit. Failed "
-            "upstream calls and refused inputs are not charged; a not-found is charged."
+            "fetches and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -23003,7 +23003,7 @@ _BATHANDBODYWORKS_ENDPOINTS: tuple[Endpoint, ...] = (
             "(10-40 s). An unknown product id or store id is a charged 404. Bath & Body Works "
             "(bathandbodyworks.com, the US body care and home fragrance retailer; country ca "
             "reads bathandbodyworks.ca in English, CAD). Scavio fetches the public Bath & Body "
-            "Works page on request. 1 credit. Failed upstream calls and refused inputs are not "
+            "Works page on request. 1 credit. Failed calls and refused inputs are not "
             "charged; a not-found is charged."
         ),
         params=(
@@ -23059,7 +23059,7 @@ _BATHANDBODYWORKS_ENDPOINTS: tuple[Endpoint, ...] = (
             "nearby_stores (where the page lists them), notes. An unknown store id is a "
             "charged 404. Bath & Body Works (bathandbodyworks.com, the US body care and home "
             "fragrance retailer; country ca reads bathandbodyworks.ca in English, CAD). Scavio "
-            "fetches the public Bath & Body Works page on request. 1 credit. Failed upstream "
+            "fetches the public Bath & Body Works page on request. 1 credit. Failed "
             "calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -23096,7 +23096,7 @@ _BATHANDBODYWORKS_ENDPOINTS: tuple[Endpoint, ...] = (
             "ids (store reads a store's address); there is no search by ZIP. Bath & Body Works "
             "(bathandbodyworks.com, the US body care and home fragrance retailer; country ca "
             "reads bathandbodyworks.ca in English, CAD). Scavio fetches the public Bath & Body "
-            "Works page on request. 1 credit. Failed upstream calls and refused inputs are not "
+            "Works page on request. 1 credit. Failed calls and refused inputs are not "
             "charged; a not-found is charged."
         ),
         params=(
@@ -23127,7 +23127,7 @@ _BATHANDBODYWORKS_ENDPOINTS: tuple[Endpoint, ...] = (
             "without a review summary answers rating null and no reviews. Bath & Body Works "
             "(bathandbodyworks.com, the US body care and home fragrance retailer; country ca "
             "reads bathandbodyworks.ca in English, CAD). Scavio fetches the public Bath & Body "
-            "Works page on request. 1 credit. Failed upstream calls and refused inputs are not "
+            "Works page on request. 1 credit. Failed calls and refused inputs are not "
             "charged; a not-found is charged."
         ),
         params=(
@@ -23191,7 +23191,7 @@ _GAP_ENDPOINTS: tuple[Endpoint, ...] = (
             "effective_price the price shown (price_type regular, promotion or markdown; "
             "percent_off); a checkout code discount is never applied to a price (it shows in "
             "flags). A query Gap cannot match answers its closest products. 1 credit. Failed "
-            "upstream calls and refused inputs are not charged; a not-found is charged."
+            "fetches and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -23330,7 +23330,7 @@ _GAP_ENDPOINTS: tuple[Endpoint, ...] = (
             "Navy, Banana Republic, Athleta and the factory stores). Scavio fetches the public "
             "Gap Inc. page on request; Gap Inc. has no public API. brand picks the banner; "
             "country us (USD) or ca (CAD, language en or fr). Ids are per banner and market. 1 "
-            "credit. Failed upstream calls and refused inputs are not charged; a not-found is "
+            "credit. Failed calls and refused inputs are not charged; a not-found is "
             "charged."
         ),
         params=(
@@ -23431,7 +23431,7 @@ _GAP_ENDPOINTS: tuple[Endpoint, ...] = (
             "Athleta and the factory stores). Scavio fetches the public Gap Inc. page on "
             "request; Gap Inc. has no public API. brand picks the banner; country us (USD) or "
             "ca (CAD, language en or fr). Ids are per banner and market. 1 credit. Failed "
-            "upstream calls and refused inputs are not charged; a not-found is charged."
+            "fetches and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -23484,7 +23484,7 @@ _GAP_ENDPOINTS: tuple[Endpoint, ...] = (
             "(gap.com: Gap, Old Navy, Banana Republic, Athleta and the factory stores). Scavio "
             "fetches the public Gap Inc. page on request; Gap Inc. has no public API. brand "
             "picks the banner; country us (USD) or ca (CAD, language en or fr). Ids are per "
-            "banner and market. 1 credit. Failed upstream calls and refused inputs are not "
+            "banner and market. 1 credit. Failed calls and refused inputs are not "
             "charged; a not-found is charged."
         ),
         params=(
@@ -23550,7 +23550,7 @@ _GAP_ENDPOINTS: tuple[Endpoint, ...] = (
             "flags). Gap Inc. (gap.com: Gap, Old Navy, Banana Republic, Athleta and the "
             "factory stores). Scavio fetches the public Gap Inc. page on request; Gap Inc. has "
             "no public API. brand picks the banner; country us (USD) or ca (CAD, language en "
-            "or fr). Ids are per banner and market. 1 credit. Failed upstream calls and "
+            "or fr). Ids are per banner and market. 1 credit. Failed calls and "
             "refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -23601,7 +23601,7 @@ _GAP_ENDPOINTS: tuple[Endpoint, ...] = (
             "Gap Inc. (gap.com: Gap, Old Navy, Banana Republic, Athleta and the factory "
             "stores). Scavio fetches the public Gap Inc. page on request; Gap Inc. has no "
             "public API. brand picks the banner; country us (USD) or ca (CAD, language en or "
-            "fr). Ids are per banner and market. 1 credit. Failed upstream calls and refused "
+            "fr). Ids are per banner and market. 1 credit. Failed calls and refused "
             "inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -23675,7 +23675,7 @@ _GAP_ENDPOINTS: tuple[Endpoint, ...] = (
             "Banana Republic, Athleta and the factory stores). Scavio fetches the public Gap "
             "Inc. page on request; Gap Inc. has no public API. brand picks the banner; country "
             "us (USD) or ca (CAD, language en or fr). Ids are per banner and market. 1 credit. "
-            "Failed upstream calls and refused inputs are not charged; a not-found is charged."
+            "Failed calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -23719,7 +23719,7 @@ _GAP_ENDPOINTS: tuple[Endpoint, ...] = (
             "Republic, Athleta and the factory stores). Scavio fetches the public Gap Inc. "
             "page on request; Gap Inc. has no public API. brand picks the banner; country us "
             "(USD) or ca (CAD, language en or fr). Ids are per banner and market. 1 credit. "
-            "Failed upstream calls and refused inputs are not charged; a not-found is charged."
+            "Failed calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -23778,7 +23778,7 @@ _GAP_ENDPOINTS: tuple[Endpoint, ...] = (
             "image}], notes. Gap Inc. (gap.com: Gap, Old Navy, Banana Republic, Athleta and "
             "the factory stores). Scavio fetches the public Gap Inc. page on request; Gap Inc. "
             "has no public API. brand picks the banner; country us (USD) or ca (CAD, language "
-            "en or fr). Ids are per banner and market. 1 credit. Failed upstream calls and "
+            "en or fr). Ids are per banner and market. 1 credit. Failed calls and "
             "refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -23827,7 +23827,7 @@ _GAP_ENDPOINTS: tuple[Endpoint, ...] = (
             "Inc. (gap.com: Gap, Old Navy, Banana Republic, Athleta and the factory stores). "
             "Scavio fetches the public Gap Inc. page on request; Gap Inc. has no public API. "
             "brand picks the banner; country us (USD) or ca (CAD, language en or fr). Ids are "
-            "per banner and market. 1 credit. Failed upstream calls and refused inputs are not "
+            "per banner and market. 1 credit. Failed calls and refused inputs are not "
             "charged; a not-found is charged."
         ),
         params=(
@@ -23872,7 +23872,7 @@ _GAP_ENDPOINTS: tuple[Endpoint, ...] = (
             "(gap.com: Gap, Old Navy, Banana Republic, Athleta and the factory stores). Scavio "
             "fetches the public Gap Inc. page on request; Gap Inc. has no public API. brand "
             "picks the banner; country us (USD) or ca (CAD, language en or fr). Ids are per "
-            "banner and market. 1 credit. Failed upstream calls and refused inputs are not "
+            "banner and market. 1 credit. Failed calls and refused inputs are not "
             "charged; a not-found is charged."
         ),
         params=(
@@ -23927,7 +23927,7 @@ _RAKUTEN_ENDPOINTS: tuple[Endpoint, ...] = (
             "page_path is the store's Rakuten page path as a plain identifier. Scavio fetches "
             "the public Rakuten page on request: rakuten.com (us, USD), rakuten.co.uk (gb, "
             "GBP), rakuten.ca (ca, CAD, English and French). Rakuten has no public API for "
-            "cashback rates. 1 credit. Failed upstream calls and refused inputs are not "
+            "cashback rates. 1 credit. Failed calls and refused inputs are not "
             "charged; a not-found is charged."
         ),
         params=(
@@ -24007,7 +24007,7 @@ _RAKUTEN_ENDPOINTS: tuple[Endpoint, ...] = (
             "Rakuten page path as a plain identifier. Scavio fetches the public Rakuten page "
             "on request: rakuten.com (us, USD), rakuten.co.uk (gb, GBP), rakuten.ca (ca, CAD, "
             "English and French). Rakuten has no public API for cashback rates. 1 credit. "
-            "Failed upstream calls and refused inputs are not charged; a not-found is charged."
+            "Failed calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -24056,7 +24056,7 @@ _RAKUTEN_ENDPOINTS: tuple[Endpoint, ...] = (
             "Rakuten page path as a plain identifier. Scavio fetches the public Rakuten page "
             "on request: rakuten.com (us, USD), rakuten.co.uk (gb, GBP), rakuten.ca (ca, CAD, "
             "English and French). Rakuten has no public API for cashback rates. 1 credit. "
-            "Failed upstream calls and refused inputs are not charged; a not-found is charged."
+            "Failed calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -24105,7 +24105,7 @@ _RAKUTEN_ENDPOINTS: tuple[Endpoint, ...] = (
             "Rakuten page path as a plain identifier. Scavio fetches the public Rakuten page "
             "on request: rakuten.com (us, USD), rakuten.co.uk (gb, GBP), rakuten.ca (ca, CAD, "
             "English and French). Rakuten has no public API for cashback rates. 1 credit. "
-            "Failed upstream calls and refused inputs are not charged; a not-found is charged."
+            "Failed calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -24150,7 +24150,7 @@ _RAKUTEN_ENDPOINTS: tuple[Endpoint, ...] = (
             "Rakuten page path as a plain identifier. Scavio fetches the public Rakuten page "
             "on request: rakuten.com (us, USD), rakuten.co.uk (gb, GBP), rakuten.ca (ca, CAD, "
             "English and French). Rakuten has no public API for cashback rates. 1 credit. "
-            "Failed upstream calls and refused inputs are not charged; a not-found is charged."
+            "Failed calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -24207,7 +24207,7 @@ _RAKUTEN_ENDPOINTS: tuple[Endpoint, ...] = (
             "name, slug, page_path, rate_text, amount, type, up_to, in_store_text, logo}]} and "
             "products [{term, categories}]. Scavio fetches the public Rakuten page on request: "
             "rakuten.com (us, USD), rakuten.co.uk (gb, GBP), rakuten.ca (ca, CAD, English and "
-            "French). Rakuten has no public API for cashback rates. 1 credit. Failed upstream "
+            "French). Rakuten has no public API for cashback rates. 1 credit. Failed "
             "calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -24250,7 +24250,7 @@ _RAKUTEN_ENDPOINTS: tuple[Endpoint, ...] = (
             "shopping-trip links are never returned: page_path is the store's Rakuten page "
             "path as a plain identifier. Scavio fetches the public Rakuten page on request: "
             "rakuten.com (us, USD), rakuten.co.uk (gb, GBP), rakuten.ca (ca, CAD, English and "
-            "French). Rakuten has no public API for cashback rates. 1 credit. Failed upstream "
+            "French). Rakuten has no public API for cashback rates. 1 credit. Failed "
             "calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -24306,7 +24306,7 @@ _RAKUTEN_ENDPOINTS: tuple[Endpoint, ...] = (
             "is the store's Rakuten page path as a plain identifier. Scavio fetches the public "
             "Rakuten page on request: rakuten.com (us, USD), rakuten.co.uk (gb, GBP), "
             "rakuten.ca (ca, CAD, English and French). Rakuten has no public API for cashback "
-            "rates. 1 credit. Failed upstream calls and refused inputs are not charged; a "
+            "rates. 1 credit. Failed calls and refused inputs are not charged; a "
             "not-found is charged."
         ),
         params=(
@@ -24351,7 +24351,7 @@ _RAKUTEN_ENDPOINTS: tuple[Endpoint, ...] = (
             "spend as given), image}]. The public list only: Scavio never adds an offer to an "
             "account. Scavio fetches the public Rakuten page on request: rakuten.com (us, "
             "USD), rakuten.co.uk (gb, GBP), rakuten.ca (ca, CAD, English and French). Rakuten "
-            "has no public API for cashback rates. 1 credit. Failed upstream calls and refused "
+            "has no public API for cashback rates. 1 credit. Failed calls and refused "
             "inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -24402,7 +24402,7 @@ _BJS_ENDPOINTS: tuple[Endpoint, ...] = (
             "sale price or sale dates). A club-only item (sold in clubs, no online price) has "
             "price null and club_only true. An unknown product id is a charged 404. BJ's "
             "Wholesale Club (bjs.com, the US warehouse club). Scavio fetches the public BJ's "
-            "page on request. United States, prices in USD. 1 credit. Failed upstream calls "
+            "page on request. United States, prices in USD. 1 credit. Failed calls "
             "and refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -24454,7 +24454,7 @@ _BJS_ENDPOINTS: tuple[Endpoint, ...] = (
             "club_only true. Set a client timeout of at least 240 s (the page takes 15-100 s; "
             "a second attempt is on us). BJ's Wholesale Club (bjs.com, the US warehouse club). "
             "Scavio fetches the public BJ's page on request. United States, prices in USD. 1 "
-            "credit. Failed upstream calls and refused inputs are not charged; a not-found is "
+            "credit. Failed calls and refused inputs are not charged; a not-found is "
             "charged."
         ),
         params=(
@@ -24497,7 +24497,7 @@ _BJS_ENDPOINTS: tuple[Endpoint, ...] = (
             "price (no member price, sale price or sale dates). Set a client timeout of at "
             "least 240 s (the page takes 15-100 s; a second attempt is on us). BJ's Wholesale "
             "Club (bjs.com, the US warehouse club). Scavio fetches the public BJ's page on "
-            "request. United States, prices in USD. 1 credit. Failed upstream calls and "
+            "request. United States, prices in USD. 1 credit. Failed calls and "
             "refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -24525,7 +24525,7 @@ _BJS_ENDPOINTS: tuple[Endpoint, ...] = (
             "product_count, count, categories [{category_id (the input of category), name, "
             "count (products), url, level, hidden (kept out of BJ's menus), children}], note. "
             "BJ's Wholesale Club (bjs.com, the US warehouse club). Scavio fetches the public "
-            "BJ's page on request. United States, prices in USD. 1 credit. Failed upstream "
+            "BJ's page on request. United States, prices in USD. 1 credit. Failed "
             "calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -24559,7 +24559,7 @@ _BJS_ENDPOINTS: tuple[Endpoint, ...] = (
             "answerer names or locations. Set a client timeout of at least 240 s (the page "
             "takes 15-100 s; a second attempt is on us). BJ's Wholesale Club (bjs.com, the US "
             "warehouse club). Scavio fetches the public BJ's page on request. United States, "
-            "prices in USD. 1 credit. Failed upstream calls and refused inputs are not "
+            "prices in USD. 1 credit. Failed calls and refused inputs are not "
             "charged; a not-found is charged."
         ),
         params=(
@@ -24607,7 +24607,7 @@ _BJS_ENDPOINTS: tuple[Endpoint, ...] = (
             "gtins, image_url, disclaimer], note. Set a client timeout of at least 240 s (the "
             "page takes 15-100 s; a second attempt is on us). BJ's Wholesale Club (bjs.com, "
             "the US warehouse club). Scavio fetches the public BJ's page on request. United "
-            "States, prices in USD. 1 credit. Failed upstream calls and refused inputs are not "
+            "States, prices in USD. 1 credit. Failed calls and refused inputs are not "
             "charged; a not-found is charged."
         ),
         credits=1,
@@ -24624,7 +24624,7 @@ _BJS_ENDPOINTS: tuple[Endpoint, ...] = (
             "all or one state: state, state_count, count, states [{state, state_name, count}], "
             "clubs [{club_id, name, state, url}], note. BJ's Wholesale Club (bjs.com, the US "
             "warehouse club). Scavio fetches the public BJ's page on request. United States, "
-            "prices in USD. 1 credit. Failed upstream calls and refused inputs are not "
+            "prices in USD. 1 credit. Failed calls and refused inputs are not "
             "charged; a not-found is charged."
         ),
         params=(
@@ -24665,7 +24665,7 @@ _ZAPPOS_ENDPOINTS: tuple[Endpoint, ...] = (
             "(send back in facets), name, group, values [{value, name, count, selected}]}]. "
             "Every answer carries site, host, country (us), currency (USD) and language (en). "
             "Prices are the site's own in USD. 1 credit. A not-found is charged; refused "
-            "inputs and upstream failures are not."
+            "inputs and failed calls are not."
         ),
         params=(
             Param(
@@ -24765,7 +24765,7 @@ _ZAPPOS_ENDPOINTS: tuple[Endpoint, ...] = (
             "price is null with a price_note. on_hand is the store's warehouse stock (Zappos "
             "sells online; there is no store stock). Every answer carries site, host, country "
             "(us), currency (USD) and language (en). An unknown id is a charged 404. 1 credit. "
-            "A not-found is charged; refused inputs and upstream failures are not."
+            "A not-found is charged; refused inputs and failed calls are not."
         ),
         params=(
             Param(
@@ -24829,7 +24829,7 @@ _ZAPPOS_ENDPOINTS: tuple[Endpoint, ...] = (
             "other_shoes, media [{type, url}]}]. No reviewer names, locations or bylines. "
             "Every answer carries site, host, country (us), currency (USD) and language (en). "
             "A product without a reviews page is a charged 404. 1 credit. A not-found is "
-            "charged; refused inputs and upstream failures are not."
+            "charged; refused inputs and failed calls are not."
         ),
         params=(
             Param(
@@ -24880,7 +24880,7 @@ _ZAPPOS_ENDPOINTS: tuple[Endpoint, ...] = (
             "{text, date, upvotes, best, is_staff (an answer by Zappos staff)}. No asker or "
             "answerer names. Every answer carries site, host, country (us), currency (USD) and "
             "language (en). An unknown product is a charged 404. 1 credit. A not-found is "
-            "charged; refused inputs and upstream failures are not."
+            "charged; refused inputs and failed calls are not."
         ),
         params=(
             Param(
@@ -24916,7 +24916,7 @@ _ZAPPOS_ENDPOINTS: tuple[Endpoint, ...] = (
             "note. Zappos does not state the period these prices cover, and they can include "
             "colors out of stock now. Every answer carries site, host, country (us), currency "
             "(USD) and language (en). A product with no lowest prices is a charged 404. 1 "
-            "credit. A not-found is charged; refused inputs and upstream failures are not."
+            "credit. A not-found is charged; refused inputs and failed calls are not."
         ),
         params=(
             Param(
@@ -24955,8 +24955,8 @@ _ZAPPOS_ENDPOINTS: tuple[Endpoint, ...] = (
             "category, total (items in the level asked), count, categories [{name, count, "
             "level, facets (send to search as facets)}]. Every answer carries site, host, "
             "country (us), currency (USD) and language (en). An unknown department or category "
-            "is a charged 404. 1 credit. A not-found is charged; refused inputs and upstream "
-            "failures are not."
+            "is a charged 404. 1 credit. A not-found is charged; refused inputs and failed "
+            "calls are not."
         ),
         params=(
             Param(
@@ -24999,7 +24999,7 @@ _ZAPPOS_ENDPOINTS: tuple[Endpoint, ...] = (
             "Scavio fetches the public page on request; Zappos has no public API. Up to 10 "
             "keyword completions for a partial query: query, count, suggestions. Every answer "
             "carries site, host, country (us), currency (USD) and language (en). 1 credit. A "
-            "not-found is charged; refused inputs and upstream failures are not."
+            "not-found is charged; refused inputs and failed calls are not."
         ),
         params=(
             Param(
@@ -25053,7 +25053,7 @@ _NEWEGG_ENDPOINTS: tuple[Endpoint, ...] = (
             "category ids), breadcrumbs, notes. list_price is the struck-through price, price "
             "the price shown after instant_rebate; a promo code's discount is given apart "
             "(promo.code_discount) and never taken off price. Markets: us, ca and the Global "
-            "storefronts. 2 credits. Failed upstream calls and refused inputs are not charged; "
+            "storefronts. 2 credits. Failed calls and refused inputs are not charged; "
             "a not-found is charged."
         ),
         params=(
@@ -25126,7 +25126,7 @@ _NEWEGG_ENDPOINTS: tuple[Endpoint, ...] = (
             "never taken off price. Markets: us, ca and the Global storefronts. Newegg "
             "(newegg.com, the US computer and electronics store). Scavio fetches the public "
             "Newegg page on request; Newegg has no public product API (its developer API is "
-            "for marketplace sellers). 2 credits. Failed upstream calls and refused inputs are "
+            "for marketplace sellers). 2 credits. Failed calls and refused inputs are "
             "not charged; a not-found is charged."
         ),
         params=(
@@ -25197,7 +25197,7 @@ _NEWEGG_ENDPOINTS: tuple[Endpoint, ...] = (
             "category_id, link, children}], notes. category_id is the id category takes. "
             "Market: us. Newegg (newegg.com, the US computer and electronics store). Scavio "
             "fetches the public Newegg page on request; Newegg has no public product API (its "
-            "developer API is for marketplace sellers). 2 credits. Failed upstream calls and "
+            "developer API is for marketplace sellers). 2 credits. Failed calls and "
             "refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -25239,7 +25239,7 @@ _NEWEGG_ENDPOINTS: tuple[Endpoint, ...] = (
             "and the Global storefronts. Newegg (newegg.com, the US computer and electronics "
             "store). Scavio fetches the public Newegg page on request; Newegg has no public "
             "product API (its developer API is for marketplace sellers). 2 credits. Failed "
-            "upstream calls and refused inputs are not charged; a not-found is charged."
+            "fetches and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -25282,7 +25282,7 @@ _NEWEGG_ENDPOINTS: tuple[Endpoint, ...] = (
             "instant rebate. Markets: us, ca (the Global storefronts list no other sellers). "
             "Newegg (newegg.com, the US computer and electronics store). Scavio fetches the "
             "public Newegg page on request; Newegg has no public product API (its developer "
-            "API is for marketplace sellers). 2 credits. Failed upstream calls and refused "
+            "API is for marketplace sellers). 2 credits. Failed calls and refused "
             "inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -25351,7 +25351,7 @@ _NEWEGG_ENDPOINTS: tuple[Endpoint, ...] = (
             "pool across Newegg's storefronts. Newegg (newegg.com, the US computer and "
             "electronics store). Scavio fetches the public Newegg page on request; Newegg has "
             "no public product API (its developer API is for marketplace sellers). 2 credits. "
-            "Failed upstream calls and refused inputs are not charged; a not-found is charged."
+            "Failed calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -25444,7 +25444,7 @@ _NEWEGG_ENDPOINTS: tuple[Endpoint, ...] = (
             "never taken off price. Markets: us, ca. Newegg (newegg.com, the US computer and "
             "electronics store). Scavio fetches the public Newegg page on request; Newegg has "
             "no public product API (its developer API is for marketplace sellers). 2 credits. "
-            "Failed upstream calls and refused inputs are not charged; a not-found is charged."
+            "Failed calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -25494,7 +25494,7 @@ _NEWEGG_ENDPOINTS: tuple[Endpoint, ...] = (
             "input of seller-products. Markets: us, ca. Newegg (newegg.com, the US computer "
             "and electronics store). Scavio fetches the public Newegg page on request; Newegg "
             "has no public product API (its developer API is for marketplace sellers). 2 "
-            "credits. Failed upstream calls and refused inputs are not charged; a not-found is "
+            "credits. Failed calls and refused inputs are not charged; a not-found is "
             "charged."
         ),
         params=(
@@ -25538,7 +25538,7 @@ _NEWEGG_ENDPOINTS: tuple[Endpoint, ...] = (
             "combo_discount, price, items], facets, notes. Markets: us, ca. Newegg "
             "(newegg.com, the US computer and electronics store). Scavio fetches the public "
             "Newegg page on request; Newegg has no public product API (its developer API is "
-            "for marketplace sellers). 2 credits. Failed upstream calls and refused inputs are "
+            "for marketplace sellers). 2 credits. Failed calls and refused inputs are "
             "not charged; a not-found is charged."
         ),
         params=(
@@ -25606,7 +25606,7 @@ _NEWEGG_ENDPOINTS: tuple[Endpoint, ...] = (
             "review_count, image}], notes. Markets: us, ca. Newegg (newegg.com, the US "
             "computer and electronics store). Scavio fetches the public Newegg page on "
             "request; Newegg has no public product API (its developer API is for marketplace "
-            "sellers). 2 credits. Failed upstream calls and refused inputs are not charged; a "
+            "sellers). 2 credits. Failed calls and refused inputs are not charged; a "
             "not-found is charged."
         ),
         params=(
@@ -25659,7 +25659,7 @@ _REI_ENDPOINTS: tuple[Endpoint, ...] = (
             "selected}]}] (any key and value works in facets), categories [{slug, label, "
             "count, value, selected, children}], breadcrumbs, store_filter, filters_applied, "
             "store and notes. Used gear is not listed: REI does not sell it online (Re/Supply "
-            "is in its stores). 2 credits. A not-found is charged; failed upstream calls and "
+            "is in its stores). 2 credits. A not-found is charged; failed calls and "
             "refused inputs are not. Usually 3-20 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -25743,7 +25743,7 @@ _REI_ENDPOINTS: tuple[Endpoint, ...] = (
             "in facets), categories [{slug, label, count, value, selected, children}], "
             "breadcrumbs, store_filter, filters_applied, store and notes. Also slug and url. "
             "categories holds the child categories with counts. An unknown category is a "
-            "charged 404. 2 credits. A not-found is charged; failed upstream calls and refused "
+            "charged 404. 2 credits. A not-found is charged; failed calls and refused "
             "inputs are not. Usually 3-20 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -25838,7 +25838,7 @@ _REI_ENDPOINTS: tuple[Endpoint, ...] = (
             "count, value, selected, children}], breadcrumbs, store_filter, filters_applied, "
             "store and notes. Also type, category and url. Per-item end dates come as flair "
             "text as REI gives it (Sale Ends Dec 1). REI has no Black Friday page (its stores "
-            "close that day). 2 credits. A not-found is charged; failed upstream calls and "
+            "close that day). 2 credits. A not-found is charged; failed calls and "
             "refused inputs are not. Usually 3-20 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -25924,7 +25924,7 @@ _REI_ENDPOINTS: tuple[Endpoint, ...] = (
             "ratings_only_count, fit [{id, label, average, range, min_label, max_label}]} and "
             "questions [{question, submitted_at, answer_count, answers [{answer, "
             "is_brand_answer, submitted_at}]}] (no author names). An unknown product is a "
-            "charged 404. 2 credits. A not-found is charged; failed upstream calls and refused "
+            "charged 404. 2 credits. A not-found is charged; failed calls and refused "
             "inputs are not. Usually 3-20 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -25966,7 +25966,7 @@ _REI_ENDPOINTS: tuple[Endpoint, ...] = (
             "height, weight bands), purchased_size, date_of_use, photo_count, brand_responses "
             "[{department, response, date, source}], original_product_name}]. No reviewer "
             "names or locations; staff and reviewer names are taken out of brand responses. 2 "
-            "credits. A not-found is charged; failed upstream calls and refused inputs are "
+            "credits. A not-found is charged; failed calls and refused inputs are "
             "not. Usually 3-20 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -26030,7 +26030,7 @@ _REI_ENDPOINTS: tuple[Endpoint, ...] = (
             "longitude, distance_miles, hours, holidays, services, rentals, departments...}}]. "
             "Pickup flags: REI publishes no unit counts. A charged 404 is billed; a location "
             "REI cannot place is an unbilled 400. 2 credits. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Usually 3-20 s; set a client timeout "
+            "fetches and refused inputs are not. Usually 3-20 s; set a client timeout "
             "of at least 90 s."
         ),
         params=(
@@ -26097,7 +26097,7 @@ _REI_ENDPOINTS: tuple[Endpoint, ...] = (
             "open_for_shopping, curbside_pickup, product_count and events (upcoming special "
             "hours as given, e.g. Thanksgiving and #OptOutside closures). A place with no "
             "store in range is an empty list. 2 credits. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Usually 3-20 s; set a client timeout "
+            "fetches and refused inputs are not. Usually 3-20 s; set a client timeout "
             "of at least 90 s."
         ),
         params=(
@@ -26157,7 +26157,7 @@ _REI_ENDPOINTS: tuple[Endpoint, ...] = (
             "services, rentals, rentals_reservation_url, departments, hours (normal, curbside "
             "and dated special hours as given) and holidays (dates the store is closed). An "
             "unknown store is a charged 404. 2 credits. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Usually 3-20 s; set a client timeout "
+            "fetches and refused inputs are not. Usually 3-20 s; set a client timeout "
             "of at least 90 s."
         ),
         params=(
@@ -26185,7 +26185,7 @@ _REI_ENDPOINTS: tuple[Endpoint, ...] = (
             "prices in US dollars, as shown to a visitor who is not signed in. For a partial "
             "query: suggestions [{term, top_products_available}]: terms that start with the "
             "query, then terms that contain it. 2 credits. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Usually 3-20 s; set a client timeout "
+            "fetches and refused inputs are not. Usually 3-20 s; set a client timeout "
             "of at least 90 s."
         ),
         params=(
@@ -26247,7 +26247,7 @@ _QVC_ENDPOINTS: tuple[Endpoint, ...] = (
             "original_price, percent_off, flexpay {payments, amount}, shipping_charge, note "
             "(Free Shipping...), flag (Customer Pick, Clearance, Today's Special...), "
             "todays_special {today, presale, post_sale}, badge, on_air_today, available and "
-            "categories}]. 1 credit. A not-found is charged; failed upstream calls and refused "
+            "categories}]. 1 credit. A not-found is charged; failed calls and refused "
             "inputs are not. Usually 2-20 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -26344,7 +26344,7 @@ _QVC_ENDPOINTS: tuple[Endpoint, ...] = (
             "description, images and variants [{item_number, sku, color_code, color, "
             "size_code, size, plus_size, stock (available, low_inventory, sold_out), "
             "units_left (when HSN shows it)}]. An unknown item is a charged 404. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "2-20 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -26401,7 +26401,7 @@ _QVC_ENDPOINTS: tuple[Endpoint, ...] = (
             "picks qvc (default) or hsn; market picks the QVC storefront: us (qvc.com, USD), "
             "uk (qvcuk.com, GBP), de (qvc.de, EUR), it (qvc.it, EUR) or jp (qvc.jp, JPY; QVC "
             "Japan is a joint venture). HSN is US only. Data comes in each storefront's "
-            "language and currency. 1 credit. A not-found is charged; failed upstream calls "
+            "language and currency. 1 credit. A not-found is charged; failed calls "
             "and refused inputs are not. Usually 2-20 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -26455,7 +26455,7 @@ _QVC_ENDPOINTS: tuple[Endpoint, ...] = (
             "Special...), todays_special {today, presale, post_sale}, badge, on_air_today, "
             "available and categories}] (about 9, each flagged today, presale or post_sale) "
             "and list_complete (false when the list could not be read this time). 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "2-20 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -26492,7 +26492,7 @@ _QVC_ENDPOINTS: tuple[Endpoint, ...] = (
             "picks the QVC storefront: us (qvc.com, USD), uk (qvcuk.com, GBP), de (qvc.de, "
             "EUR), it (qvc.it, EUR) or jp (qvc.jp, JPY; QVC Japan is a joint venture). HSN is "
             "US only. Data comes in each storefront's language and currency. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "2-20 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -26533,7 +26533,7 @@ _QVC_ENDPOINTS: tuple[Endpoint, ...] = (
             "shows [{time, start, hour, show_name, network, items_aired {date, hour, "
             "network}}] (items_aired is the input for recently-aired). Show names are kept as "
             "given; on-air host and guest names are not included. 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Usually 2-20 s; set a "
+            "charged; failed calls and refused inputs are not. Usually 2-20 s; set a "
             "client timeout of at least 90 s."
         ),
         params=(
@@ -26604,7 +26604,7 @@ _QVC_ENDPOINTS: tuple[Endpoint, ...] = (
             "the QVC storefront: us (qvc.com, USD), uk (qvcuk.com, GBP), de (qvc.de, EUR), it "
             "(qvc.it, EUR) or jp (qvc.jp, JPY; QVC Japan is a joint venture). HSN is US only. "
             "Data comes in each storefront's language and currency. 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Usually 2-20 s; set a "
+            "charged; failed calls and refused inputs are not. Usually 2-20 s; set a "
             "client timeout of at least 90 s."
         ),
         params=(
@@ -26668,7 +26668,7 @@ _QVC_ENDPOINTS: tuple[Endpoint, ...] = (
             "picks qvc (default) or hsn; market picks the QVC storefront: us (qvc.com, USD), "
             "uk (qvcuk.com, GBP), de (qvc.de, EUR), it (qvc.it, EUR) or jp (qvc.jp, JPY; QVC "
             "Japan is a joint venture). HSN is US only. Data comes in each storefront's "
-            "language and currency. 1 credit. A not-found is charged; failed upstream calls "
+            "language and currency. 1 credit. A not-found is charged; failed calls "
             "and refused inputs are not. Usually 2-20 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -26737,7 +26737,7 @@ _QVC_ENDPOINTS: tuple[Endpoint, ...] = (
             "the QVC storefront: us (qvc.com, USD), uk (qvcuk.com, GBP), de (qvc.de, EUR), it "
             "(qvc.it, EUR) or jp (qvc.jp, JPY; QVC Japan is a joint venture). HSN is US only. "
             "Data comes in each storefront's language and currency. 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Usually 2-20 s; set a "
+            "charged; failed calls and refused inputs are not. Usually 2-20 s; set a "
             "client timeout of at least 90 s."
         ),
         params=(
@@ -26788,7 +26788,7 @@ _QVC_ENDPOINTS: tuple[Endpoint, ...] = (
             "language, photo_count}] and the product's questions [{question, submitted_at, "
             "answer_count, answers [{answer, submitted_at, is_brand_answer}]}]. No paging, "
             "sort or star filter; no reviewer names. Takes 20-60 s. 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Usually 2-20 s; set a "
+            "charged; failed calls and refused inputs are not. Usually 2-20 s; set a "
             "client timeout of at least 90 s."
         ),
         params=(
@@ -26855,7 +26855,7 @@ _BARNESANDNOBLE_ENDPOINTS: tuple[Endpoint, ...] = (
             "...), image, url}], facets [{filter, title, values [{value, label, count}]}] and "
             "notes. Barnes & Noble shows 24 results per page and this answer holds that first "
             "page: narrow with sort and filters. Member prices are not shown to visitors and "
-            "are not returned. 1 credit. A not-found is charged; failed upstream calls and "
+            "are not returned. 1 credit. A not-found is charged; failed calls and "
             "refused inputs are not. Usually 2-15 s; set a client timeout of at least 60 s."
         ),
         params=(
@@ -26921,7 +26921,7 @@ _BARNESANDNOBLE_ENDPOINTS: tuple[Endpoint, ...] = (
             "price, original_price, on_sale, available_for_sale, requested}] (one EAN per "
             "format the page links: hardcover, paperback, eBook, audiobook, B&N Exclusive "
             "...). Review text is not available. An unknown EAN is a charged 404. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "2-15 s; set a client timeout of at least 60 s."
         ),
         params=(
@@ -26969,7 +26969,7 @@ _BARNESANDNOBLE_ENDPOINTS: tuple[Endpoint, ...] = (
             "city, state, zip}, phone, hours, distance_miles, ean, eligible, available}]. "
             "eligible and available are the site's own pickup flags, not unit counts; prices "
             "are national (the product price). 1 credit. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Usually 2-15 s; set a client timeout "
+            "fetches and refused inputs are not. Usually 2-15 s; set a client timeout "
             "of at least 60 s."
         ),
         params=(
@@ -27025,7 +27025,7 @@ _BARNESANDNOBLE_ENDPOINTS: tuple[Endpoint, ...] = (
             "[{day, open, close, text}], holiday_hours [{name, date, open, close, text}], "
             "services {cafe, toys_games, vinyl, used_books, electronics}, open_date, "
             "events_count, url}]. Each store's public listing. 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Usually 2-15 s; set a "
+            "charged; failed calls and refused inputs are not. Usually 2-15 s; set a "
             "client timeout of at least 60 s."
         ),
         params=(
@@ -27074,7 +27074,7 @@ _BARNESANDNOBLE_ENDPOINTS: tuple[Endpoint, ...] = (
             "One Barnes & Noble store by id: the stores fields plus corp_name and "
             "holiday_hours_text (the store's holiday hours line, e.g. Thanksgiving: Closed). "
             "An unknown store is a charged 404. 1 credit. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Usually 2-15 s; set a client timeout "
+            "fetches and refused inputs are not. Usually 2-15 s; set a client timeout "
             "of at least 60 s."
         ),
         params=(
@@ -27110,7 +27110,7 @@ _BARNESANDNOBLE_ENDPOINTS: tuple[Endpoint, ...] = (
             "& Noble has no public API. US storefront, prices in US dollars. For a partial "
             "query: total, count, products (up to 10, the search item fields) and topics "
             "[{label, path, url}] (subjects; send path to category). The answer carries no "
-            "keyword completions. 1 credit. A not-found is charged; failed upstream calls and "
+            "keyword completions. 1 credit. A not-found is charged; failed calls and "
             "refused inputs are not. Usually 2-15 s; set a client timeout of at least 60 s."
         ),
         params=(
@@ -27151,7 +27151,7 @@ _BARNESANDNOBLE_ENDPOINTS: tuple[Endpoint, ...] = (
             "on_sale, available_for_sale, image}]}] for a list page that shows its titles as "
             "separate lists (The New York Times Best Sellers: Hardcover Fiction, Paperback "
             "Nonfiction ...; items is then empty). 1 credit. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Collection pages are large: usually "
+            "fetches and refused inputs are not. Collection pages are large: usually "
             "8-35 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -27201,7 +27201,7 @@ _BARNESANDNOBLE_ENDPOINTS: tuple[Endpoint, ...] = (
             "are not returned. A collection page that shows shelves instead of a product list "
             "answers items [] and shelves [{heading, group, link, link_path, count, items}] as "
             "the page shows them. An unknown collection is a charged 404. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. "
+            "not-found is charged; failed calls and refused inputs are not. "
             "Collection pages are large: usually 8-35 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -27265,7 +27265,7 @@ _BARNESANDNOBLE_ENDPOINTS: tuple[Endpoint, ...] = (
             "no public API. US storefront, prices in US dollars. As the site shows it: count, "
             "group_count, link_count and departments [{name, url, path, groups [{name, url, "
             "path, links [{name, url, path}]}]}]. path is the input of category. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. "
+            "not-found is charged; failed calls and refused inputs are not. "
             "Collection pages are large: usually 8-35 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -27297,7 +27297,7 @@ _BARNESANDNOBLE_ENDPOINTS: tuple[Endpoint, ...] = (
             "contributors, price, original_price, on_sale, available_for_sale, image}]}] as "
             "the page shows its deal shelves. The page gives no end date per deal. A deals "
             "page the site does not run is a charged 404. 1 credit. A not-found is charged; "
-            "failed upstream calls and refused inputs are not. Collection pages are large: "
+            "failed calls and refused inputs are not. Collection pages are large: "
             "usually 8-35 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -27350,8 +27350,8 @@ _THRIFTBOOKS_ENDPOINTS: tuple[Endpoint, ...] = (
             "languages [{id, name, selected}]} (ids to send back as filters), notes. Every "
             "answer carries store (thriftbooks), host, country (us), currency (USD) and "
             "language (en). Prices are ThriftBooks' own in USD as a visitor who is not signed "
-            "in sees them. 1 credit. A not-found is charged; refused inputs and upstream "
-            "failures are not."
+            "in sees them. 1 credit. A not-found is charged; refused inputs and failed "
+            "calls are not."
         ),
         params=(
             Param(
@@ -27521,7 +27521,7 @@ _THRIFTBOOKS_ENDPOINTS: tuple[Endpoint, ...] = (
             "host, country (us), currency (USD) and language (en). Prices are ThriftBooks' own "
             "in USD as a visitor who is not signed in sees them. An ISBN ThriftBooks does not "
             "carry is a charged 404. 1 credit. A not-found is charged; refused inputs and "
-            "upstream failures are not."
+            "failed calls are not."
         ),
         params=(
             Param(
@@ -27559,7 +27559,7 @@ _THRIFTBOOKS_ENDPOINTS: tuple[Endpoint, ...] = (
             "Every answer carries store (thriftbooks), host, country (us), currency (USD) and "
             "language (en). Prices are ThriftBooks' own in USD as a visitor who is not signed "
             "in sees them. An unknown work is a charged 404. 1 credit. A not-found is charged; "
-            "refused inputs and upstream failures are not."
+            "refused inputs and failed calls are not."
         ),
         params=(
             Param(
@@ -27594,7 +27594,7 @@ _THRIFTBOOKS_ENDPOINTS: tuple[Endpoint, ...] = (
             "no_cd, backorder}], notes. Every answer carries store (thriftbooks), host, "
             "country (us), currency (USD) and language (en). Prices are ThriftBooks' own in "
             "USD as a visitor who is not signed in sees them. An unknown edition is a charged "
-            "404. 1 credit. A not-found is charged; refused inputs and upstream failures are "
+            "404. 1 credit. A not-found is charged; refused inputs and failed calls are "
             "not."
         ),
         params=(
@@ -27627,7 +27627,7 @@ _THRIFTBOOKS_ENDPOINTS: tuple[Endpoint, ...] = (
             "id). Every answer carries store (thriftbooks), host, country (us), currency (USD) "
             "and language (en). Prices are ThriftBooks' own in USD as a visitor who is not "
             "signed in sees them. 1 credit. A not-found is charged; refused inputs and "
-            "upstream failures are not."
+            "failed calls are not."
         ),
         params=(
             Param(
@@ -27663,7 +27663,7 @@ _THRIFTBOOKS_ENDPOINTS: tuple[Endpoint, ...] = (
             "[{format, format_id}], notes. Every answer carries store (thriftbooks), host, "
             "country (us), currency (USD) and language (en). Prices are ThriftBooks' own in "
             "USD as a visitor who is not signed in sees them. 1 credit. A not-found is "
-            "charged; refused inputs and upstream failures are not."
+            "charged; refused inputs and failed calls are not."
         ),
         params=(
             Param(
@@ -27733,7 +27733,7 @@ _THRIFTBOOKS_ENDPOINTS: tuple[Endpoint, ...] = (
             "verified_purchase, likes, dislikes}], notes. No reviewer names. Every answer "
             "carries store (thriftbooks), host, country (us), currency (USD) and language "
             "(en). Prices are ThriftBooks' own in USD as a visitor who is not signed in sees "
-            "them. 1 credit. A not-found is charged; refused inputs and upstream failures are "
+            "them. 1 credit. A not-found is charged; refused inputs and failed calls are "
             "not."
         ),
         params=(
@@ -27770,7 +27770,7 @@ _THRIFTBOOKS_ENDPOINTS: tuple[Endpoint, ...] = (
             "count, suggestions. Every answer carries store (thriftbooks), host, country (us), "
             "currency (USD) and language (en). Prices are ThriftBooks' own in USD as a visitor "
             "who is not signed in sees them. 1 credit. A not-found is charged; refused inputs "
-            "and upstream failures are not."
+            "and failed calls are not."
         ),
         params=(
             Param(
@@ -27810,7 +27810,7 @@ _UHAUL_ENDPOINTS: tuple[Endpoint, ...] = (
             "notes. No pickup location (U-Haul picks it in its reservation step, which Scavio "
             "does not open); nothing is reserved. Trailer, towing and U-Box quotes are not "
             "covered. Takes about 25 s. A move U-Haul will not quote is a charged 404 with "
-            "U-Haul's own message. 1 credit. Failed upstream calls and refused inputs are not "
+            "U-Haul's own message. 1 credit. Failed calls and refused inputs are not "
             "charged; a not-found is charged."
         ),
         params=(
@@ -27871,7 +27871,7 @@ _UHAUL_ENDPOINTS: tuple[Endpoint, ...] = (
             "country}, phone (paged layout), rating, review_count, distance, distance_text, "
             "open_today, hours [{days, hours}], special_hours [{date, hours}], services, flags "
             "(24 hour customer return, habla espanol, ...), latitude, longitude], notes. A "
-            "place U-Haul cannot find is a charged 404. 1 credit. Failed upstream calls and "
+            "place U-Haul cannot find is a charged 404. 1 credit. Failed calls and "
             "refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -27926,7 +27926,7 @@ _UHAUL_ENDPOINTS: tuple[Endpoint, ...] = (
             "(Canadian locations: per truck the weekday and weekend day and per-km rates and "
             "the daily / weekly / monthly plans with kilometers included, in CAD), "
             "listed_from_prices (US dealers: the page's own 'from' prices, which are not "
-            "quotes), notes. An unknown id is a charged 404. 1 credit. Failed upstream calls "
+            "quotes), notes. An unknown id is a charged 404. 1 credit. Failed calls "
             "and refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -27976,7 +27976,7 @@ _UHAUL_ENDPOINTS: tuple[Endpoint, ...] = (
             "Self-Storage Affiliate), address, distance, distance_text, starting_rate, rating, "
             "review_count, price_lock, features (as given), feature_keys, office_hours_today, "
             "access_hours_today, special_hours], notes. A place U-Haul cannot find is a "
-            "charged 404. 1 credit. Failed upstream calls and refused inputs are not charged; "
+            "charged 404. 1 credit. Failed calls and refused inputs are not charged; "
             "a not-found is charged."
         ),
         params=(
@@ -28034,7 +28034,7 @@ _UHAUL_ENDPOINTS: tuple[Endpoint, ...] = (
             "width_ft, length_ft, use, attributes, monthly_rate, rent_now, reserve_only, "
             "vacant_units, reserve_from, reserve_until, free_lock_with_rent_now], sections, "
             "promotions [{name, text}], office_hours, access_hours, special_hours, features, "
-            "amenities, notes. An unknown id is a charged 404. 1 credit. Failed upstream calls "
+            "amenities, notes. An unknown id is a charged 404. 1 credit. Failed calls "
             "and refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -28082,7 +28082,7 @@ _UHAUL_ENDPOINTS: tuple[Endpoint, ...] = (
             "location_id, location_name, overall_rating, counts {all, trucks, storage, ubox}, "
             "service, stars, sort, total, page, page_size, pages, has_more, count, reviews "
             "[{rating, date, review_type, service, text}], notes. No reviewer name is "
-            "returned. An unknown id is a charged 404. 1 credit. Failed upstream calls and "
+            "returned. An unknown id is a charged 404. 1 credit. Failed calls and "
             "refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -28152,7 +28152,7 @@ _UHAUL_ENDPOINTS: tuple[Endpoint, ...] = (
             "and Canada) on U-Haul (uhaul.com, the US and Canada truck rental and self-storage "
             "company). Scavio fetches U-Haul's public page on request. Returns term, count, "
             "suggestions [{label, value, kind (place or postal_code)}], notes. value is the "
-            "input for pickup, dropoff and near. 1 credit. Failed upstream calls and refused "
+            "input for pickup, dropoff and near. 1 credit. Failed calls and refused "
             "inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -28184,7 +28184,7 @@ _UHAUL_ENDPOINTS: tuple[Endpoint, ...] = (
             "url, category, description, brand, image, sku, price, as_low_as_price, bundle "
             "{quantity, price, unit_price, text}, availability, rating, review_count, "
             "dimensions, sizes, notes. An unknown category or product is a charged 404. 1 "
-            "credit. Failed upstream calls and refused inputs are not charged; a not-found is "
+            "credit. Failed calls and refused inputs are not charged; a not-found is "
             "charged."
         ),
         params=(
@@ -28245,7 +28245,7 @@ _WILLIAMSSONOMA_ENDPOINTS: tuple[Endpoint, ...] = (
             "white_glove, doorstep, room_of_choice), white_glove, pickup_services, furniture, "
             "direct_ship, special_order, materials, width_in, height_in, depth_in}] (up to "
             "500). No UPC. An unknown product is a charged 404. 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Usually 1-20 s "
+            "charged; failed calls and refused inputs are not. Usually 1-20 s "
             "(product pages up to 50 s); set a client timeout of at least 150 s."
         ),
         params=(
@@ -28307,7 +28307,7 @@ _WILLIAMSSONOMA_ENDPOINTS: tuple[Endpoint, ...] = (
             "production_lead_time {min, max} as given, dimensions_in {width, depth, height} "
             "and fabrics [{id, name, color, fabric, features, content (fiber content), "
             "rub_count, price_tier}]. A product with no configurator is a charged 404. 1 "
-            "credit. A not-found is charged; failed upstream calls and refused inputs are not. "
+            "credit. A not-found is charged; failed calls and refused inputs are not. "
             "Usually 1-20 s (product pages up to 50 s); set a client timeout of at least 150 s."
         ),
         params=(
@@ -28373,7 +28373,7 @@ _WILLIAMSSONOMA_ENDPOINTS: tuple[Endpoint, ...] = (
             "(in_stock_ready_to_ship, special_order, coming_soon, ...), special_order, "
             "service_level, earliest_date, latest_date, min_days, max_days, message, holiday "
             "{name, order_cutoff, delivery_dates} when the brand publishes a holiday cutoff}]. "
-            "1 credit. A not-found is charged; failed upstream calls and refused inputs are "
+            "1 credit. A not-found is charged; failed calls and refused inputs are "
             "not. Usually 1-20 s (product pages up to 50 s); set a client timeout of at least "
             "150 s."
         ),
@@ -28446,7 +28446,7 @@ _WILLIAMSSONOMA_ENDPOINTS: tuple[Endpoint, ...] = (
             "[{sku, available_now (a unit range as given, e.g. 1-10 or 401+), "
             "available_now_min, available_now_max, within_2_weeks, regional (in_stock, "
             "quick_ship, not_available)}]. Ranges are national. 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Usually 1-20 s "
+            "charged; failed calls and refused inputs are not. Usually 1-20 s "
             "(product pages up to 50 s); set a client timeout of at least 150 s."
         ),
         params=(
@@ -28518,7 +28518,7 @@ _WILLIAMSSONOMA_ENDPOINTS: tuple[Endpoint, ...] = (
             "codes from stores): skus [{sku, ship_mode, stores [{pickup_location_code, "
             "available_for_pickup (yes / no, no unit counts), ship_to_store {earliest_date, "
             "latest_date, min_days, max_days}}]}]. Prices are national (the same at every "
-            "store). 1 credit. A not-found is charged; failed upstream calls and refused "
+            "store). 1 credit. A not-found is charged; failed calls and refused "
             "inputs are not. Usually 1-20 s (product pages up to 50 s); set a client timeout "
             "of at least 150 s."
         ),
@@ -28578,7 +28578,7 @@ _WILLIAMSSONOMA_ENDPOINTS: tuple[Endpoint, ...] = (
             "distance: store_number, pickup_location_code (for store-pickup), name, brand, "
             "store_type, address, latitude, longitude, phone, distance_miles, pickup, "
             "ship_to_store and hours (this week's hours per day, holiday closures as given). 1 "
-            "credit. A not-found is charged; failed upstream calls and refused inputs are not. "
+            "credit. A not-found is charged; failed calls and refused inputs are not. "
             "Usually 1-20 s (product pages up to 50 s); set a client timeout of at least 150 s."
         ),
         params=(
@@ -28647,7 +28647,7 @@ _WILLIAMSSONOMA_ENDPOINTS: tuple[Endpoint, ...] = (
             "brand_name, market, currency, language and host. By product or SKU near a US ZIP "
             "code or a point: radius_miles, radius_extended and stores [{store_number, brand, "
             "name, address, phone, latitude, longitude, distance_miles, hours}]. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "1-20 s (product pages up to 50 s); set a client timeout of at least 150 s."
         ),
         params=(
@@ -28742,7 +28742,7 @@ _WILLIAMSSONOMA_ENDPOINTS: tuple[Endpoint, ...] = (
             "listings. Without category: the top-level categories [{id, name, type, path, "
             "child_count}]; with category (an id): category and children [{id, name, type "
             "(topcat, subcat, header, linkcat, ...), path (use it in category), children}]. 1 "
-            "credit. A not-found is charged; failed upstream calls and refused inputs are not. "
+            "credit. A not-found is charged; failed calls and refused inputs are not. "
             "Usually 1-20 s (product pages up to 50 s); set a client timeout of at least 150 s."
         ),
         params=(
@@ -28796,7 +28796,7 @@ _WILLIAMSSONOMA_ENDPOINTS: tuple[Endpoint, ...] = (
             "more_swatches}], facets [{name, label, type, options [{value, label, count}], min "
             "/ max on a price range}], sort_options and related_searches. Page 1 (20 products) "
             "as the site shows it. Also path and sort. An unknown category is a charged 404 (5 "
-            "credits). 5 credits. A not-found is charged; failed upstream calls and refused "
+            "credits). 5 credits. A not-found is charged; failed calls and refused "
             "inputs are not. Usually 15-60 s; set a client timeout of at least 150 s."
         ),
         params=(
@@ -28864,7 +28864,7 @@ _WILLIAMSSONOMA_ENDPOINTS: tuple[Endpoint, ...] = (
             "more_swatches}], facets [{name, label, type, options [{value, label, count}], min "
             "/ max on a price range}], sort_options and related_searches. Page 1 (20 products) "
             "as the site shows it. Also query. Results come in the site's relevance order. 5 "
-            "credits. A not-found is charged; failed upstream calls and refused inputs are "
+            "credits. A not-found is charged; failed calls and refused inputs are "
             "not. Usually 15-60 s; set a client timeout of at least 150 s."
         ),
         params=(
@@ -28912,7 +28912,7 @@ _WILLIAMSSONOMA_ENDPOINTS: tuple[Endpoint, ...] = (
             "request; the brands have no public API. Every answer carries brand, brand_name, "
             "market, currency, language and host. The list the brand's own search box shows: "
             "date, count and terms [{rank, term, count}] (counts as given). The newest "
-            "published list is returned. 1 credit. A not-found is charged; failed upstream "
+            "published list is returned. 1 credit. A not-found is charged; failed "
             "calls and refused inputs are not. Usually 1-20 s (product pages up to 50 s); set "
             "a client timeout of at least 150 s."
         ),
@@ -28954,7 +28954,7 @@ _WILLIAMSSONOMA_ENDPOINTS: tuple[Endpoint, ...] = (
             "syndication_source, helpful_votes, unhelpful_votes, secondary_ratings, "
             "product_name}]. Page 1 holds 8 reviews, pages 2-5 30 each; no sort or star "
             "filter. No reviewer names, locations or photos. 1 credit. A not-found is charged; "
-            "failed upstream calls and refused inputs are not. Usually 25-60 s; set a client "
+            "failed calls and refused inputs are not. Usually 25-60 s; set a client "
             "timeout of at least 150 s."
         ),
         params=(
@@ -29038,7 +29038,7 @@ _BELK_ENDPOINTS: tuple[Endpoint, ...] = (
             "promo_price (Belk's own price with the code), ends (as Belk writes it), "
             "requirement}] and promotions [{id, type, message}]. Belk answers a query it "
             "cannot match with its closest matches. 2 credits. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Usually 2-15 s; set a client timeout "
+            "fetches and refused inputs are not. Usually 2-15 s; set a client timeout "
             "of at least 90 s."
         ),
         params=(
@@ -29173,7 +29173,7 @@ _BELK_ENDPOINTS: tuple[Endpoint, ...] = (
             "insider / premier / elite prices as shown there, when Belk lists them), coupons "
             "[{code, discount_percent, promo_price (Belk's own price with the code), ends (as "
             "Belk writes it), requirement}] and promotions [{id, type, message}]. An unknown "
-            "category is a charged 404. 2 credits. A not-found is charged; failed upstream "
+            "category is a charged 404. 2 credits. A not-found is charged; failed "
             "calls and refused inputs are not. Usually 2-15 s; set a client timeout of at "
             "least 90 s."
         ),
@@ -29311,7 +29311,7 @@ _BELK_ENDPOINTS: tuple[Endpoint, ...] = (
             "requirement}] and promotions [{id, type, message}]. End dates: a variant's sale "
             "end date is on /belk/variant (sale_ends), a coupon's in coupons[].ends. Belk's "
             "weekly ad and coupon pages are not available. 2 credits. A not-found is charged; "
-            "failed upstream calls and refused inputs are not. Usually 2-15 s; set a client "
+            "failed calls and refused inputs are not. Usually 2-15 s; set a client "
             "timeout of at least 90 s."
         ),
         params=(
@@ -29430,7 +29430,7 @@ _BELK_ENDPOINTS: tuple[Endpoint, ...] = (
         summary=(
             "Belk's department menu (15 departments, about 700 nodes): count, node_count, "
             "categories [{name, path (the input of category), url, cgid, children [...]}]. 2 "
-            "credits. A not-found is charged; failed upstream calls and refused inputs are "
+            "credits. A not-found is charged; failed calls and refused inputs are "
             "not. Usually 2-15 s; set a client timeout of at least 90 s."
         ),
         credits=2,
@@ -29455,7 +29455,7 @@ _BELK_ENDPOINTS: tuple[Endpoint, ...] = (
             "name}], variant_count and variants [{variant_id, color_id, color, size_id, size, "
             "online_units (Belk's online stock), out_of_stock}]. Per-variant UPC, orin and "
             "sale end date: /belk/variant. An unknown id is a charged 404. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Usually 2-15 s; set a "
+            "charged; failed calls and refused inputs are not. Usually 2-15 s; set a "
             "client timeout of at least 90 s."
         ),
         params=(
@@ -29500,7 +29500,7 @@ _BELK_ENDPOINTS: tuple[Endpoint, ...] = (
             "price_type, out_of_stock, all_sizes_on_sale}] for every colour at this size (Belk "
             "can price colours of one product differently; 4 credits). An unknown variant is a "
             "charged 404. 2 credits (4 with include_color_prices). A not-found is charged; "
-            "failed upstream calls and refused inputs are not. Usually 2-15 s; set a client "
+            "failed calls and refused inputs are not. Usually 2-15 s; set a client "
             "timeout of at least 90 s."
         ),
         params=(
@@ -29543,7 +29543,7 @@ _BELK_ENDPOINTS: tuple[Endpoint, ...] = (
             "every store. Credits: 1 per call when every orin is given (from /belk/variant), "
             "plus 2 per variant whose orin is looked up (one variant: 3). A wrong orin answers "
             "0 at every store, so the orin is never guessed. An unknown variant is a charged "
-            "404. A not-found is charged; failed upstream calls and refused inputs are not. "
+            "404. A not-found is charged; failed calls and refused inputs are not. "
             "Usually 2-15 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -29600,7 +29600,7 @@ _BELK_ENDPOINTS: tuple[Endpoint, ...] = (
             "answers an empty list): zip, count, stores [{store_id, name, address {line1, "
             "city, state, zip}, distance_miles, phone, regular_hours, this_week_hours [{day, "
             "hours, differs_from_regular (holiday hours Belk flags)}], pickup, closed_today}]. "
-            "2 credits. A not-found is charged; failed upstream calls and refused inputs are "
+            "2 credits. A not-found is charged; failed calls and refused inputs are "
             "not. Usually 2-15 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -29626,7 +29626,7 @@ _BELK_ENDPOINTS: tuple[Endpoint, ...] = (
             "One Belk store by id: store_id, name, address, phone, latitude, longitude, "
             "this_week_hours [{day, hours, differs_from_regular}], pickup_location (where in "
             "the store orders are picked up) and events. An unknown store is a charged 404. 2 "
-            "credits. A not-found is charged; failed upstream calls and refused inputs are "
+            "credits. A not-found is charged; failed calls and refused inputs are "
             "not. Usually 2-15 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -29654,7 +29654,7 @@ _BELK_ENDPOINTS: tuple[Endpoint, ...] = (
             "review block; it can differ from the product's review_count), count, reviews "
             "[{review_id, rating, title, text, date, incentivized}]. No reviewer names. A "
             "product without reviews answers an empty list. 2 credits. A not-found is charged; "
-            "failed upstream calls and refused inputs are not. Usually 2-15 s; set a client "
+            "failed calls and refused inputs are not. Usually 2-15 s; set a client "
             "timeout of at least 90 s."
         ),
         params=(
@@ -29705,7 +29705,7 @@ _ABERCROMBIE_ENDPOINTS: tuple[Endpoint, ...] = (
             "wd_es prices are the site's conversion from USD into the ship-to country's "
             "currency (converted_currency true) and usd_price carries the USD price. Held: "
             "franchise-partner countries (Mexico, Saudi Arabia, Qatar, Indonesia, Taiwan) and "
-            "local currencies on eu (EUR only). 1 credit. Failed upstream calls and refused "
+            "local currencies on eu (EUR only). 1 credit. Failed calls and refused "
             "inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -29794,7 +29794,7 @@ _ABERCROMBIE_ENDPOINTS: tuple[Endpoint, ...] = (
             "No UPC. A sold-out or unpublished product answers is_sold_out true; an unknown "
             "product id is a charged 404. On wd and wd_es prices are the site's conversion "
             "from USD into the ship-to country's currency (converted_currency true) and "
-            "usd_price carries the USD price. 1 credit. Failed upstream calls and refused "
+            "usd_price carries the USD price. 1 credit. Failed calls and refused "
             "inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -29860,7 +29860,7 @@ _ABERCROMBIE_ENDPOINTS: tuple[Endpoint, ...] = (
             "fetches the public store data on request. Returns brand, country, zip, latitude, "
             "longitude, radius, unit, skus, total, count, stores [{store_number, name, brand, "
             "address, distance, phone, latitude, longitude, hours, stock [{sku, units, status, "
-            "available_date, available_label}]}]. 1 credit. Failed upstream calls and refused "
+            "available_date, available_label}]}]. 1 credit. Failed calls and refused "
             "inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -29948,7 +29948,7 @@ _ABERCROMBIE_ENDPOINTS: tuple[Endpoint, ...] = (
             "(brand anf: Abercrombie & Fitch and abercrombie kids; hol: Hollister and Gilly "
             "Hicks), nearest first: store_number, name, brand, address, distance, phone, "
             "latitude, longitude, hours (this week, holiday hours included). Scavio fetches "
-            "the public store data on request. 1 credit. Failed upstream calls and refused "
+            "the public store data on request. 1 credit. Failed calls and refused "
             "inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -30027,7 +30027,7 @@ _ABERCROMBIE_ENDPOINTS: tuple[Endpoint, ...] = (
             "One Abercrombie & Fitch Co. (abercrombie.com and hollisterco.com: Abercrombie & "
             "Fitch, abercrombie kids, Hollister, Gilly Hicks) store by store number: name, "
             "address, phone, latitude, longitude, hours dated for the next 7 days (holiday "
-            "hours included). An unknown store is a charged 404. 1 credit. Failed upstream "
+            "hours included). An unknown store is a charged 404. 1 credit. Failed "
             "calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
@@ -30083,7 +30083,7 @@ _ABERCROMBIE_ENDPOINTS: tuple[Endpoint, ...] = (
             "clearance category). An unknown category on the storefront is a charged 404. On "
             "wd and wd_es prices are the site's conversion from USD into the ship-to country's "
             "currency (converted_currency true) and usd_price carries the USD price. 1 credit. "
-            "Failed upstream calls and refused inputs are not charged; a not-found is charged."
+            "Failed calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -30168,7 +30168,7 @@ _ABERCROMBIE_ENDPOINTS: tuple[Endpoint, ...] = (
             "am_zh, am_ja, wd, wd_es (country picks the ship-to country on eu and wd "
             "storefronts): departments, their categories (type regular, clearance or featured) "
             "and sub-categories [{category_id, name, url, type, children}]. 1 credit. Failed "
-            "upstream calls and refused inputs are not charged; a not-found is charged."
+            "fetches and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -30216,7 +30216,7 @@ _ABERCROMBIE_ENDPOINTS: tuple[Endpoint, ...] = (
             "storefronts) shows now, in its own language: offers [{text, markers, valid_from, "
             "valid_to, terms}] and terms [{marker, text, dates, valid_from, valid_to}] "
             "(footnote text as given; dates read from it where it states full dates). 1 "
-            "credit. Failed upstream calls and refused inputs are not charged; a not-found is "
+            "credit. Failed calls and refused inputs are not charged; a not-found is "
             "charged."
         ),
         params=(
@@ -30332,7 +30332,7 @@ _ABERCROMBIE_ENDPOINTS: tuple[Endpoint, ...] = (
             "storefront us, us_es, ca, ca_fr, uk, eu, eu_de, eu_fr, eu_es, eu_it, eu_nl, am, "
             "am_zh, am_ja, wd, wd_es (country picks the ship-to country on eu and wd "
             "storefronts) gives for a few letters: query, count, suggestions. 1 credit. Failed "
-            "upstream calls and refused inputs are not charged; a not-found is charged."
+            "fetches and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -30401,7 +30401,7 @@ _LLBEAN_ENDPOINTS: tuple[Endpoint, ...] = (
             "range), list_price (the was price, when higher), currency, price_text, on_sale, "
             "promotion (offer text as given), rating, review_count, colors], facets [{key, "
             "label, values [{value, count}]}] (send to filters), filters_applied and notes. 1 "
-            "credit. A not-found is charged; failed upstream calls and refused inputs are not. "
+            "credit. A not-found is charged; failed calls and refused inputs are not. "
             "Usually 2-15 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -30482,7 +30482,7 @@ _LLBEAN_ENDPOINTS: tuple[Endpoint, ...] = (
             "list_price (the was price, when higher), currency, price_text, on_sale, promotion "
             "(offer text as given), rating, review_count, colors], facets [{key, label, values "
             "[{value, count}]}] (send to filters), filters_applied and notes. An unknown "
-            "category is a charged 404. 1 credit. A not-found is charged; failed upstream "
+            "category is a charged 404. 1 credit. A not-found is charged; failed "
             "calls and refused inputs are not. Usually 2-15 s; set a client timeout of at "
             "least 90 s."
         ),
@@ -30554,7 +30554,7 @@ _LLBEAN_ENDPOINTS: tuple[Endpoint, ...] = (
             "retailer). Scavio fetches the public L.L.Bean page on request; L.L.Bean has no "
             "public API. US storefront (www.llbean.com, USD). categories [{category_id, name, "
             "slug, url, children}] (11 departments, about 570 nodes), or one department with "
-            "category_id. 1 credit. A not-found is charged; failed upstream calls and refused "
+            "category_id. 1 credit. A not-found is charged; failed calls and refused "
             "inputs are not. Usually 2-15 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -30595,7 +30595,7 @@ _LLBEAN_ENDPOINTS: tuple[Endpoint, ...] = (
             "availability, promotions (offer text as given), colors [{id, name, price, "
             "price_text, selectable}], items and attributes (sizes, widths) for the variant "
             "shown; no unit counts. An unknown product is a charged 404. 1 credit. A not-found "
-            "is charged; failed upstream calls and refused inputs are not. Usually 2-15 s; set "
+            "is charged; failed calls and refused inputs are not. Usually 2-15 s; set "
             "a client timeout of at least 90 s."
         ),
         params=(
@@ -30641,7 +30641,7 @@ _LLBEAN_ENDPOINTS: tuple[Endpoint, ...] = (
             "store: stores [{store_id, units, skus_in_stock}] and skus [{sku, status, units, "
             "stores [{store_id, units, status}]}]; with product_id each SKU also carries item, "
             "color, size, width and its national price. An unknown item is a charged 404. 1 "
-            "credit. A not-found is charged; failed upstream calls and refused inputs are not. "
+            "credit. A not-found is charged; failed calls and refused inputs are not. "
             "Usually 2-15 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -30666,7 +30666,7 @@ _LLBEAN_ENDPOINTS: tuple[Endpoint, ...] = (
                 "Optional[Union[str, int]]",
                 doc=(
                     "Optional, the item's product: labels each SKU with its color, size and "
-                    "price (one more upstream call, same 1 credit)."
+                    "price (one more fetch, same 1 credit)."
                 ),
             ),
             Param(
@@ -30701,7 +30701,7 @@ _LLBEAN_ENDPOINTS: tuple[Endpoint, ...] = (
             "state, by store ids, or all: store_id, name, shopping_center, type (Retail, "
             "Outlet), address, phone, latitude, longitude, distance_miles, time_zone, opened, "
             "open, inventory_online, store_pickup, curbside_pickup, url and hours (7 dated "
-            "days). 1 credit. A not-found is charged; failed upstream calls and refused inputs "
+            "days). 1 credit. A not-found is charged; failed calls and refused inputs "
             "are not. Usually 2-15 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -30798,7 +30798,7 @@ _LLBEAN_ENDPOINTS: tuple[Endpoint, ...] = (
             "used_for, brand_responses}], stats {average_rating, total_reviews, "
             "ratings_only_count, rating_distribution, fit averages, context (size purchased, "
             "height and weight histograms)} and upcs [{item_id, upcs}]. No reviewer names, "
-            "nicknames or locations. 1 credit. A not-found is charged; failed upstream calls "
+            "nicknames or locations. 1 credit. A not-found is charged; failed calls "
             "and refused inputs are not. Usually 2-15 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -30861,7 +30861,7 @@ _LLBEAN_ENDPOINTS: tuple[Endpoint, ...] = (
             "US outdoor apparel and gear retailer). Scavio fetches the public L.L.Bean page on "
             "request; L.L.Bean has no public API. US storefront (www.llbean.com, USD). "
             "summary, disclaimer and created_at as given. A product without one is a charged "
-            "404. 1 credit. A not-found is charged; failed upstream calls and refused inputs "
+            "404. 1 credit. A not-found is charged; failed calls and refused inputs "
             "are not. Usually 2-15 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -30895,7 +30895,7 @@ _LLBEAN_ENDPOINTS: tuple[Endpoint, ...] = (
             "apparel and gear retailer). Scavio fetches the public L.L.Bean page on request; "
             "L.L.Bean has no public API. US storefront (www.llbean.com, USD). To a US ZIP: "
             "standard_delivery_date as given (e.g. Sat, November 28). An invalid ZIP is an "
-            "unbilled 400. 1 credit. A not-found is charged; failed upstream calls and refused "
+            "unbilled 400. 1 credit. A not-found is charged; failed calls and refused "
             "inputs are not. Usually 2-15 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -30937,7 +30937,7 @@ _LLBEAN_ENDPOINTS: tuple[Endpoint, ...] = (
             "gear retailer). Scavio fetches the public L.L.Bean page on request; L.L.Bean has "
             "no public API. On us: up to 10 keyword suggestions. On ca: suggestions (Do you "
             "mean terms), popular_searches, products [{product_id, name}] and categories "
-            "[{category_id, name, parent}]. 1 credit. A not-found is charged; failed upstream "
+            "[{category_id, name, parent}]. 1 credit. A not-found is charged; failed "
             "calls and refused inputs are not. Usually 2-15 s; set a client timeout of at "
             "least 90 s."
         ),
@@ -30984,7 +30984,7 @@ _LLBEAN_ENDPOINTS: tuple[Endpoint, ...] = (
             "list_price (the was price, when higher), currency, price_text, on_sale, promotion "
             "(offer text as given), rating, review_count, colors], facets [{key, label, values "
             "[{value, count}]}] (send to filters), filters_applied and notes. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "2-15 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -31073,7 +31073,7 @@ _SWEETWATER_ENDPOINTS: tuple[Endpoint, ...] = (
             "landed_on (search, category, product or page), category {id, name, url}, sort, "
             "page, total, total_pages, per_page, count, items, facets, note. Every answer "
             "carries store, host, country (us), currency (USD) and language (en). 1 credit. A "
-            "not-found is charged; refused inputs and upstream failures are not."
+            "not-found is charged; refused inputs and failed calls are not."
         ),
         params=(
             Param(
@@ -31125,7 +31125,7 @@ _SWEETWATER_ENDPOINTS: tuple[Endpoint, ...] = (
             "bundle_savings_available], facets [{name, values [{value, count, selected}]}] "
             "(send back in facets). Every answer carries store, host, country (us), currency "
             "(USD) and language (en). An unknown category is a charged 404. 1 credit. A "
-            "not-found is charged; refused inputs and upstream failures are not."
+            "not-found is charged; refused inputs and failed calls are not."
         ),
         params=(
             Param(
@@ -31191,7 +31191,7 @@ _SWEETWATER_ENDPOINTS: tuple[Endpoint, ...] = (
             "review_count, dimensions {height_in, width_in, depth_in, weight_lbs}, images (the "
             "page's main image), specs [{name, value}]. Every answer carries store, host, "
             "country (us), currency (USD) and language (en). An unknown id is a charged 404. 1 "
-            "credit. A not-found is charged; refused inputs and upstream failures are not."
+            "credit. A not-found is charged; refused inputs and failed calls are not."
         ),
         params=(
             Param(
@@ -31233,7 +31233,7 @@ _SWEETWATER_ENDPOINTS: tuple[Endpoint, ...] = (
             "weight), url, photos [{view, url}]}], note. An item sold without serial numbers "
             "has an empty units list. Every answer carries store, host, country (us), currency "
             "(USD) and language (en). An unknown id is a charged 404. 1 credit. A not-found is "
-            "charged; refused inputs and upstream failures are not."
+            "charged; refused inputs and failed calls are not."
         ),
         params=(
             Param(
@@ -31274,7 +31274,7 @@ _SWEETWATER_ENDPOINTS: tuple[Endpoint, ...] = (
             "[{rating, title, text, date}]. No reviewer names, locations or backgrounds. Every "
             "answer carries store, host, country (us), currency (USD) and language (en). An "
             "unknown id is a charged 404. 1 credit. A not-found is charged; refused inputs and "
-            "upstream failures are not."
+            "failed calls are not."
         ),
         params=(
             Param(
@@ -31350,8 +31350,8 @@ _SWEETWATER_ENDPOINTS: tuple[Endpoint, ...] = (
             "special_order, free_shipping, open_box [{item_id, condition (Demo), price}], "
             "rating, review_count], deal_pages [{slug, name}]. Every answer carries store, "
             "host, country (us), currency (USD) and language (en). An unknown deal page is a "
-            "charged 404. 1 credit. A not-found is charged; refused inputs and upstream "
-            "failures are not."
+            "charged 404. 1 credit. A not-found is charged; refused inputs and failed "
+            "calls are not."
         ),
         params=(
             Param(
@@ -31414,7 +31414,7 @@ _BEDBATHBEYOND_ENDPOINTS: tuple[Endpoint, ...] = (
             "answers that category's list (redirected_to {type category, category_id, slug, "
             "name, url}); one it sends to a product page answers redirected_to {type product, "
             "product_id}. The price filter is left out of keyword facets (its tiles lose their "
-            "prices: use category). 2 credits. Failed upstream calls and refused inputs are "
+            "prices: use category). 2 credits. Failed calls and refused inputs are "
             "not charged; a not-found is charged. Usually 2-25 s; set a client timeout of at "
             "least 90 s."
         ),
@@ -31489,7 +31489,7 @@ _BEDBATHBEYOND_ENDPOINTS: tuple[Endpoint, ...] = (
             "url}]}] and related_searches. Also category {id, slug, name, url}, "
             "requested_filters, selected_facets [{group, name, id, remove_url}] (what the site "
             "applied), breadcrumbs and child_categories [{id, name, count, slug, url}]. An "
-            "unknown category is a charged 404. 2 credits. Failed upstream calls and refused "
+            "unknown category is a charged 404. 2 credits. Failed calls and refused "
             "inputs are not charged; a not-found is charged. Usually 2-25 s; set a client "
             "timeout of at least 90 s."
         ),
@@ -31621,7 +31621,7 @@ _BEDBATHBEYOND_ENDPOINTS: tuple[Endpoint, ...] = (
             "category_id, slug, filtered, groups [{name, url, category_id, slug, filtered, "
             "links [{name, url, category_id, slug, filtered}]}]}]: slug and category_id go "
             "into category; filtered marks a link with a filter on top of its category (e.g. "
-            "Best Sellers). 1 credit. Failed upstream calls and refused inputs are not "
+            "Best Sellers). 1 credit. Failed calls and refused inputs are not "
             "charged; a not-found is charged. Usually 2-25 s; set a client timeout of at least "
             "90 s."
         ),
@@ -31652,7 +31652,7 @@ _BEDBATHBEYOND_ENDPOINTS: tuple[Endpoint, ...] = (
             "options out (original_option_count counts them all). A product no longer sold "
             "answers in_stock false with no options (not a 404). No UPC or GTIN; no store "
             "stock. 1 credit (occasionally 2 when the page takes a second read). Failed "
-            "upstream calls and refused inputs are not charged; a not-found is charged. "
+            "fetches and refused inputs are not charged; a not-found is charged. "
             "Usually 2-25 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -31697,7 +31697,7 @@ _BEDBATHBEYOND_ENDPOINTS: tuple[Endpoint, ...] = (
             "ship_charge_total, ground_days, one_day, two_day, holiday, options [{level, name, "
             "charge, charge_text, estimated_date, estimate_type, estimate_text, freight}] and "
             "errors [{type, message}] (e.g. \"This item cannot be shipped to your address.\" as "
-            "the site gives it). 1 credit. Failed upstream calls and refused inputs are not "
+            "the site gives it). 1 credit. Failed calls and refused inputs are not "
             "charged; a not-found is charged. Usually 2-25 s; set a client timeout of at least "
             "90 s."
         ),
@@ -31745,7 +31745,7 @@ _BEDBATHBEYOND_ENDPOINTS: tuple[Endpoint, ...] = (
             "media_count, rating_histogram, has_more, count and reviews [{review_id, rating, "
             "title, text, submitted_at, helpful_votes, unhelpful_votes, verified_purchase, "
             "rewards_received, recommended, locale, variation_id, media [{type, url, "
-            "thumbnail}]}]. No reviewer names or locations. 1 credit. Failed upstream calls "
+            "thumbnail}]}]. No reviewer names or locations. 1 credit. Failed calls "
             "and refused inputs are not charged; a not-found is charged. Usually 2-25 s; set a "
             "client timeout of at least 90 s."
         ),
@@ -31820,7 +31820,7 @@ _BEDBATHBEYOND_ENDPOINTS: tuple[Endpoint, ...] = (
             "product_id, page, page_size, total_pages, total_questions, total_answers, "
             "has_more, count and questions [{question_id, text, asked_at, type, answer_count, "
             "answers [{answer_id, text, answered_at}]}]. No screen names. 1 credit. Failed "
-            "upstream calls and refused inputs are not charged; a not-found is charged. "
+            "fetches and refused inputs are not charged; a not-found is charged. "
             "Usually 2-25 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -31869,7 +31869,7 @@ _BEDBATHBEYOND_ENDPOINTS: tuple[Endpoint, ...] = (
             "{street, city, state, zip, full}, phone, latitude, longitude, time_zone, hours "
             "{monday_thursday, friday, saturday, sunday}, services, service_callout, "
             "distance_miles}]. Bed Bath & Beyond publishes no store stock or store prices. 1 "
-            "credit. Failed upstream calls and refused inputs are not charged; a not-found is "
+            "credit. Failed calls and refused inputs are not charged; a not-found is "
             "charged. Usually 2-25 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -31946,7 +31946,7 @@ _BEDBATHBEYOND_ENDPOINTS: tuple[Endpoint, ...] = (
             "(as the site gives it), promo (the promo badge the page shows, e.g. a code), "
             "label (e.g. Best Seller), rating, review_count, option_count, fast_delivery, "
             "club_o_rewards, sponsored}], facets [{id, name, multi_select, values [{name, id, "
-            "count, selected, url}]}] and related_searches. Failed upstream calls and refused "
+            "count, selected, url}]}] and related_searches. Failed calls and refused "
             "inputs are not charged; a not-found is charged. Usually 2-25 s; set a client "
             "timeout of at least 90 s."
         ),
@@ -32023,7 +32023,7 @@ _KABUM_ENDPOINTS: tuple[Endpoint, ...] = (
             "pre_order}], facets [{key, label, type (list, boolean, range), values}] (send to "
             "filters) and filters_applied. site_category names the category KaBuM!'s search "
             "page sends the keyword to. A keyword with no products returns total 0. 1 credit. "
-            "A not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "A not-found is charged; failed calls and refused inputs are not. Usually "
             "2-15 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -32107,7 +32107,7 @@ _KABUM_ENDPOINTS: tuple[Endpoint, ...] = (
             "{sold_by, is_marketplace, seller_id, company, cnpj, state}, rating, review_count, "
             "stamps, free_shipping, open_box, pre_order}], facets [{key, label, type (list, "
             "boolean, range), values}] (send to filters) and filters_applied. An unknown "
-            "category is a charged 404. 1 credit. A not-found is charged; failed upstream "
+            "category is a charged 404. 1 credit. A not-found is charged; failed "
             "calls and refused inputs are not. Usually 2-15 s; set a client timeout of at "
             "least 90 s."
         ),
@@ -32184,7 +32184,7 @@ _KABUM_ENDPOINTS: tuple[Endpoint, ...] = (
             "KaBuM! has no public product API. departments [{slug, path, url}] (about 30), or "
             "with department its category tree categories [{slug, path, url, children}]. Paths "
             "go to the category endpoint. An unknown department is a charged 404. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "2-15 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -32221,7 +32221,7 @@ _KABUM_ENDPOINTS: tuple[Endpoint, ...] = (
             "state, score {rating, nps, delivery_rating, orders, period_start, period_end}}, "
             "specs [{section, items [{name, value}], lines}], anatel_code and inmetro_code. A "
             "discontinued product returns available false and stock 0. An unknown product is a "
-            "charged 404. 1 credit. A not-found is charged; failed upstream calls and refused "
+            "charged 404. 1 credit. A not-found is charged; failed calls and refused "
             "inputs are not. Usually 2-15 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -32261,7 +32261,7 @@ _KABUM_ENDPOINTS: tuple[Endpoint, ...] = (
             "arrival_text, arrives_tomorrow, carrier, flash, seller}]. Marketplace sellers "
             "quote their own options. A product KaBuM! does not sell now returns available "
             "false and no options. An invalid CEP is an unbilled 400; an unknown product a "
-            "charged 404. 1 credit. A not-found is charged; failed upstream calls and refused "
+            "charged 404. 1 credit. A not-found is charged; failed calls and refused "
             "inputs are not. Usually 2-15 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -32306,7 +32306,7 @@ _KABUM_ENDPOINTS: tuple[Endpoint, ...] = (
             "per page, filtered by stars: average_rating, total_reviews, total (matching), "
             "total_pages, summary (KaBuM!'s own summary of the reviews, as given) and reviews "
             "[{review_id, rating, title, text, date, likes, media [{type, url}]}]. No reviewer "
-            "names. 1 credit. A not-found is charged; failed upstream calls and refused inputs "
+            "names. 1 credit. A not-found is charged; failed calls and refused inputs "
             "are not. Usually 2-15 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -32377,7 +32377,7 @@ _KABUM_ENDPOINTS: tuple[Endpoint, ...] = (
             "offer_units_left, offer_units_sold, stock, starts_at, ends_at, available, seller "
             "{sold_by, is_marketplace, seller_id}, stamp, free_shipping, open_box, rating, "
             "review_count}], up to 100 per page. A campaign that is not running is a charged "
-            "404. 1 credit. A not-found is charged; failed upstream calls and refused inputs "
+            "404. 1 credit. A not-found is charged; failed calls and refused inputs "
             "are not. Usually 2-15 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -32436,7 +32436,7 @@ _MAGALU_ENDPOINTS: tuple[Endpoint, ...] = (
             "options [{value, variation_id, available, url}]}]}], facets [{slug, label, param, "
             "values [{value, label, count, selected}]}] with the site's counts, price_range, "
             "rating_range, filters_applied and notes. Also query, term and url. No results is "
-            "an empty 200. 2 credits. A not-found is charged; failed upstream calls and "
+            "an empty 200. 2 credits. A not-found is charged; failed calls and "
             "refused inputs are not. Usually 10-60 s; deal pages took 127-161 s on Black "
             "Friday 2026. Set a client timeout of at least 180 s."
         ),
@@ -32555,7 +32555,7 @@ _MAGALU_ENDPOINTS: tuple[Endpoint, ...] = (
             "selected}]}] with the site's counts, price_range, rating_range, filters_applied "
             "and notes. Also path, url and category {name, canonical_url, breadcrumbs}. An "
             "unknown category is a charged 404. 2 credits. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Usually 10-60 s; deal pages took "
+            "fetches and refused inputs are not. Usually 10-60 s; deal pages took "
             "127-161 s on Black Friday 2026. Set a client timeout of at least 180 s."
         ),
         params=(
@@ -32677,7 +32677,7 @@ _MAGALU_ENDPOINTS: tuple[Endpoint, ...] = (
             "values [{value, label, count, selected}]}] with the site's counts, price_range, "
             "rating_range, filters_applied and notes. Also selection, url and selection_info "
             "{label, description, ends_at}. An unknown selection is a charged 404. 2 credits. "
-            "A not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "A not-found is charged; failed calls and refused inputs are not. Usually "
             "10-60 s; deal pages took 127-161 s on Black Friday 2026. Set a client timeout of "
             "at least 180 s."
         ),
@@ -32794,7 +32794,7 @@ _MAGALU_ENDPOINTS: tuple[Endpoint, ...] = (
             "name, value}] and questions {total, count, items [{question_id, question, answer, "
             "asked_at, answered_at}]} (no names). No GTIN, no marketing description. Shipping "
             "by CEP and store pickup are not available. An unknown product is a charged 404. 2 "
-            "credits. A not-found is charged; failed upstream calls and refused inputs are "
+            "credits. A not-found is charged; failed calls and refused inputs are "
             "not. Usually 10-60 s; deal pages took 127-161 s on Black Friday 2026. Set a "
             "client timeout of at least 180 s."
         ),
@@ -32837,7 +32837,7 @@ _MAGALU_ENDPOINTS: tuple[Endpoint, ...] = (
             "page, page_size, total, total_pages, count, sort and reviews [{review_id, rating, "
             "title, text, submitted_at, variant [{label, value}], aspects, sku, images, "
             "videos}]. No reviewer names; a star filter is not available. An unknown product "
-            "is a charged 404. 2 credits. A not-found is charged; failed upstream calls and "
+            "is a charged 404. 2 credits. A not-found is charged; failed calls and "
             "refused inputs are not. Usually 3-15 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -32896,7 +32896,7 @@ _MAGALU_ENDPOINTS: tuple[Endpoint, ...] = (
             "Brazil: Portuguese (pt-BR) text and prices in BRL, as shown to a visitor who is "
             "not signed in. For the start of a search: query, count and suggestions "
             "[{position, term}] (up to 10, as the site asks for them). 2 credits. A not-found "
-            "is charged; failed upstream calls and refused inputs are not. Usually 3-15 s; set "
+            "is charged; failed calls and refused inputs are not. Usually 3-15 s; set "
             "a client timeout of at least 90 s."
         ),
         params=(
@@ -32927,7 +32927,7 @@ _MAGALU_ENDPOINTS: tuple[Endpoint, ...] = (
             "city_count, count and stores [{store_id, name, city, neighborhood, state, url}] "
             "in the site's order. Address, CEP and phone come from the store endpoint; store "
             "hours, coordinates, search by CEP, store pickup and store stock are not "
-            "published. 2 credits. A not-found is charged; failed upstream calls and refused "
+            "published. 2 credits. A not-found is charged; failed calls and refused "
             "inputs are not. Usually 3-15 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -32965,7 +32965,7 @@ _MAGALU_ENDPOINTS: tuple[Endpoint, ...] = (
             "signed in. By store number or link: store_id, name, street_address, city, state, "
             "cep, phone, url and opening_hours (empty on the store pages: null). No "
             "coordinates. An unknown store is a charged 404. 2 credits. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Usually 3-15 s; set a "
+            "charged; failed calls and refused inputs are not. Usually 3-15 s; set a "
             "client timeout of at least 90 s."
         ),
         params=(
@@ -33016,7 +33016,7 @@ _CASASBAHIA_ENDPOINTS: tuple[Endpoint, ...] = (
             "their position on the page], facets [{id, name, type, values [{label, count, "
             "filter (the input of filters), selected, min, max, children}]}], notes. List "
             "items carry no prices: read /casasbahia/product with an item's sku for its "
-            "prices. 2 credits. A not-found is charged; failed upstream calls and refused "
+            "prices. 2 credits. A not-found is charged; failed calls and refused "
             "inputs are not. Usually 10-60 s; set a client timeout of at least 120 s."
         ),
         params=(
@@ -33111,7 +33111,7 @@ _CASASBAHIA_ENDPOINTS: tuple[Endpoint, ...] = (
             "min, max, children}]}], notes. Collections carry no start or end dates. List "
             "items carry no prices: read /casasbahia/product with an item's sku for its "
             "prices. An unknown category is a charged 404. 2 credits. A not-found is charged; "
-            "failed upstream calls and refused inputs are not. Usually 10-60 s; set a client "
+            "failed calls and refused inputs are not. Usually 10-60 s; set a client "
             "timeout of at least 120 s."
         ),
         params=(
@@ -33214,7 +33214,7 @@ _CASASBAHIA_ENDPOINTS: tuple[Endpoint, ...] = (
             "past the page's 3, freight by CEP, store lists. The storefront gives no answer "
             "for an unknown sku: an uncharged 502 after about 80 s that says to check the sku "
             "(a charged 404 when the storefront answers with its not-found page). 2 credits. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "10-60 s; set a client timeout of at least 120 s."
         ),
         params=(
@@ -33259,7 +33259,7 @@ _CASASBAHIA_ENDPOINTS: tuple[Endpoint, ...] = (
             "[{name, categories [{name, path (the input of category; null for a landing page "
             "that is not a product list), url, category_id, collection_id, seller_id}]}], "
             "featured (the department shortcuts) and menu (the top bar links, a deal "
-            "collection included). 2 credits. A not-found is charged; failed upstream calls "
+            "collection included). 2 credits. A not-found is charged; failed calls "
             "and refused inputs are not. Usually 10-60 s; set a client timeout of at least 120 "
             "s."
         ),
@@ -33306,7 +33306,7 @@ _BUSCAPE_ENDPOINTS: tuple[Endpoint, ...] = (
             "price_range {min, max, buckets} and filters_applied. Some pages hold fewer items "
             "than page_size, with gaps in position, as on the site. category_suggestion {id, "
             "name, applied} is the category the site narrows the keyword to. Store links are "
-            "not returned. 1 credit. A not-found is charged; failed upstream calls and refused "
+            "not returned. 1 credit. A not-found is charged; failed calls and refused "
             "inputs are not. Usually 1-9 s; set a client timeout of at least 120 s."
         ),
         params=(
@@ -33420,7 +33420,7 @@ _BUSCAPE_ENDPOINTS: tuple[Endpoint, ...] = (
             "count, selected}]}] (send to filters), categories [{id, name, count, selected}], "
             "price_range {min, max, buckets} and filters_applied. Some pages hold fewer items "
             "than page_size, with gaps in position, as on the site. An unknown category is a "
-            "charged 404. 1 credit. A not-found is charged; failed upstream calls and refused "
+            "charged 404. 1 credit. A not-found is charged; failed calls and refused "
             "inputs are not. Usually 1-9 s; set a client timeout of at least 120 s."
         ),
         params=(
@@ -33534,7 +33534,7 @@ _BUSCAPE_ENDPOINTS: tuple[Endpoint, ...] = (
             "same ids. branches [{slug, url}] (the site's top-level branches), or with branch "
             "the branch {id, name, slug, url} and its categories [{id, name, slug, type "
             "(product_leaf, offer_leaf), url}]. Ids go to category. An unknown branch is a "
-            "charged 404. 1 credit. A not-found is charged; failed upstream calls and refused "
+            "charged 404. 1 credit. A not-found is charged; failed calls and refused "
             "inputs are not. Usually 5-30 s, up to about 80 s when busy; set a client timeout "
             "of at least 180 s."
         ),
@@ -33581,7 +33581,7 @@ _BUSCAPE_ENDPOINTS: tuple[Endpoint, ...] = (
             "editors' pros and cons as given) and reviews [{rating, title, text, date, "
             "positive, likes, dislikes, source}] (up to 10 store reviews as the page shows "
             "them, no reviewer names). An unknown product is a charged 404. Store links are "
-            "not returned. 1 credit. A not-found is charged; failed upstream calls and refused "
+            "not returned. 1 credit. A not-found is charged; failed calls and refused "
             "inputs are not. Usually 5-30 s, up to about 80 s when busy; set a client timeout "
             "of at least 180 s."
         ),
@@ -33635,7 +33635,7 @@ _BUSCAPE_ENDPOINTS: tuple[Endpoint, ...] = (
             "cross_border, variants [{name, value}]}], best_offer, priciest_offer and "
             "variant_filters [{id, label, values [{variant_id, label, selected, count}]}]. A "
             "product with no offers (or unknown) is a charged 404. Store links are not "
-            "returned. 1 credit. A not-found is charged; failed upstream calls and refused "
+            "returned. 1 credit. A not-found is charged; failed calls and refused "
             "inputs are not. Usually 1-9 s; set a client timeout of at least 120 s."
         ),
         params=(
@@ -33704,7 +33704,7 @@ _BUSCAPE_ENDPOINTS: tuple[Endpoint, ...] = (
             "days (period days) or 3 to 12 months (period months): product_id, period, months, "
             "count, lowest, highest, latest and points [{date, price, store_id}]. A product "
             "without history (or unknown) is a charged 404. 1 credit. A not-found is charged; "
-            "failed upstream calls and refused inputs are not. Usually 1-9 s; set a client "
+            "failed calls and refused inputs are not. Usually 1-9 s; set a client "
             "timeout of at least 120 s."
         ),
         params=(
@@ -33754,7 +33754,7 @@ _BUSCAPE_ENDPOINTS: tuple[Endpoint, ...] = (
             "request; the sites have no public API. site picks buscape (the default) or zoom: "
             "one catalog, the same ids. product_id, offer_id, store_id, price, list_price (as "
             "given), price_drop_percent, stock, active, updated_at. An unknown product is a "
-            "charged 404. 1 credit. A not-found is charged; failed upstream calls and refused "
+            "charged 404. 1 credit. A not-found is charged; failed calls and refused "
             "inputs are not. Usually 1-9 s; set a client timeout of at least 120 s."
         ),
         params=(
@@ -33802,7 +33802,7 @@ _BUSCAPE_ENDPOINTS: tuple[Endpoint, ...] = (
             "categories [{id, name, count, selected}], price_range {min, max, buckets} and "
             "filters_applied. Some pages hold fewer items than page_size, with gaps in "
             "position, as on the site. Store links are not returned. 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Usually 1-9 s; set a "
+            "charged; failed calls and refused inputs are not. Usually 1-9 s; set a "
             "client timeout of at least 120 s."
         ),
         params=(
@@ -33907,7 +33907,7 @@ _BUSCAPE_ENDPOINTS: tuple[Endpoint, ...] = (
             "product_highlight), title, subtitle, from, to, count, items}] as the site's "
             "editors arrange them; featured offers carry from / to dates as given. An unknown "
             "landing is a charged 404. Store links are not returned. 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Usually 5-30 s, up to "
+            "charged; failed calls and refused inputs are not. Usually 5-30 s, up to "
             "about 80 s when busy; set a client timeout of at least 180 s."
         ),
         params=(
@@ -33947,7 +33947,7 @@ _BUSCAPE_ENDPOINTS: tuple[Endpoint, ...] = (
             "description, starts_at, expires_at, status, product_id, category_id, devices, "
             "brands}] as the store page lists them. The sites publish no store ratings. An "
             "unknown store is a charged 404. Coupon links are not returned. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "5-30 s, up to about 80 s when busy; set a client timeout of at least 180 s."
         ),
         params=(
@@ -33994,7 +33994,7 @@ _BUSCAPE_ENDPOINTS: tuple[Endpoint, ...] = (
             "have no public API. site picks buscape (the default) or zoom: one catalog, the "
             "same ids. as its search box shows them: query, count, suggestions [{query, "
             "position, category {id, name}}]. 1 credit. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Usually 1-9 s; set a client timeout of "
+            "fetches and refused inputs are not. Usually 1-9 s; set a client timeout of "
             "at least 120 s."
         ),
         params=(
@@ -34040,7 +34040,7 @@ _BUSCAPE_ENDPOINTS: tuple[Endpoint, ...] = (
             "promotions [{code, description, starts_at, ends_at}], as the product page shows "
             "them. Send the CEP's state and city. Stores that publish no estimate have an "
             "empty freight list. A product with no offers (or unknown) is a charged 404. 1 "
-            "credit. A not-found is charged; failed upstream calls and refused inputs are not. "
+            "credit. A not-found is charged; failed calls and refused inputs are not. "
             "Usually 1-9 s; set a client timeout of at least 120 s."
         ),
         params=(
@@ -34140,7 +34140,7 @@ _RDSAUDE_ENDPOINTS: tuple[Endpoint, ...] = (
             "is_controlled, is_antibiotic, is_psychotropic, is_thermolabile} exactly as the "
             "site gives them. The site's search reaches about 2016 results by relevance and "
             "about 1008 sorted by price; the price sort and range use the index price. 1 "
-            "credit. A not-found is charged; failed upstream calls and refused inputs are not. "
+            "credit. A not-found is charged; failed calls and refused inputs are not. "
             "Usually 2-15 s; set a client timeout of at least 120 s."
         ),
         params=(
@@ -34269,7 +34269,7 @@ _RDSAUDE_ENDPOINTS: tuple[Endpoint, ...] = (
             "{anvisa_registration, tarja, tarja_code, is_controlled, is_antibiotic, "
             "is_psychotropic, is_thermolabile} exactly as the site gives them. An unknown or "
             "empty category is a charged 404. 1 credit. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Usually 2-15 s; set a client timeout "
+            "fetches and refused inputs are not. Usually 2-15 s; set a client timeout "
             "of at least 120 s."
         ),
         params=(
@@ -34390,7 +34390,7 @@ _RDSAUDE_ENDPOINTS: tuple[Endpoint, ...] = (
             "page on request; neither has a public API. site picks the banner. "
             "department_count, category_count, categories [{id, name, url, level, children}], "
             "three levels. Ids go to category. Category ids differ per banner. Usually 10-30 "
-            "s. 1 credit. A not-found is charged; failed upstream calls and refused inputs are "
+            "s. 1 credit. A not-found is charged; failed calls and refused inputs are "
             "not. Usually 2-15 s; set a client timeout of at least 120 s."
         ),
         params=(
@@ -34429,7 +34429,7 @@ _RDSAUDE_ENDPOINTS: tuple[Endpoint, ...] = (
             "seller {is_partner, seller_id, name} (the marketplace business name), variants "
             "[{sku, name, url, ean, attributes, price, discount_percent, in_stock}], kit "
             "{products, available_in_kits}. No descriptions or package-insert text. An unknown "
-            "product is a charged 404. 1 credit. A not-found is charged; failed upstream calls "
+            "product is a charged 404. 1 credit. A not-found is charged; failed calls "
             "and refused inputs are not. Usually 2-15 s; set a client timeout of at least 120 "
             "s."
         ),
@@ -34477,7 +34477,7 @@ _RDSAUDE_ENDPOINTS: tuple[Endpoint, ...] = (
             "list_price, discount_percent, price_type, quantity_discount, variant_count, "
             "variant_attributes}]. Brazil: Portuguese text, prices in BRL as the site's "
             "default online price (a reference price, not a per-store price). 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "2-15 s; set a client timeout of at least 120 s."
         ),
         params=(
@@ -34515,7 +34515,7 @@ _RDSAUDE_ENDPOINTS: tuple[Endpoint, ...] = (
             "banner. for products (codes or EANs) at stores, up to 5 product x store checks: "
             "skus [{code, code_type, sku, name, stores [{store_id, pickup_available}]}]. A yes "
             "/ no from the site's own store-pickup filter: no unit counts, and the price is "
-            "the same at every store. 1 credit. A not-found is charged; failed upstream calls "
+            "the same at every store. 1 credit. A not-found is charged; failed calls "
             "and refused inputs are not. Usually 2-15 s; set a client timeout of at least 120 "
             "s."
         ),
@@ -34563,7 +34563,7 @@ _RDSAUDE_ENDPOINTS: tuple[Endpoint, ...] = (
             "number, district, city, state, cep}, latitude, longitude, distance_km, phone, "
             "open_24h, parking, farmacia_popular, hours {weekdays, saturday, sunday}, "
             "active}]. An empty list: no store of that banner near the CEP. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "2-15 s; set a client timeout of at least 120 s."
         ),
         params=(
@@ -34601,7 +34601,7 @@ _RDSAUDE_ENDPOINTS: tuple[Endpoint, ...] = (
             "neighborhood or free text, filtered by open 24 hours, parking and Farmacia "
             "Popular, up to 50 per page: total, total_pages, stores [{store_id, banner, name, "
             "address, latitude, longitude, phone, open_24h, parking, farmacia_popular, "
-            "hours}]. Usually 10-35 s. 1 credit. A not-found is charged; failed upstream calls "
+            "hours}]. Usually 10-35 s. 1 credit. A not-found is charged; failed calls "
             "and refused inputs are not. Usually 2-15 s; set a client timeout of at least 120 "
             "s."
         ),
@@ -34697,7 +34697,7 @@ _RDSAUDE_ENDPOINTS: tuple[Endpoint, ...] = (
             "as given), reviews [{review_id, rating, text, date, verified, incentivized, "
             "likely_incentivized, helpful, unhelpful, replies}], next_cursor. No reviewer "
             "names. Each banner has its own reviews; medicines show none. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "2-15 s; set a client timeout of at least 120 s."
         ),
         params=(
@@ -34766,7 +34766,7 @@ _RDSAUDE_ENDPOINTS: tuple[Endpoint, ...] = (
             "filters_applied. regulatory {anvisa_registration, tarja, tarja_code, "
             "is_controlled, is_antibiotic, is_psychotropic, is_thermolabile} exactly as the "
             "site gives them. The site gives no start or end dates for deals. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "2-15 s; set a client timeout of at least 120 s."
         ),
         params=(
@@ -34847,7 +34847,7 @@ _RDSAUDE_ENDPOINTS: tuple[Endpoint, ...] = (
             "drogaraia.com.br, the pharmacy chains of RD Saude). Scavio fetches the public "
             "Drogasil / Droga Raia page on request; neither has a public API. site picks the "
             "banner. for what has been typed: suggestions, quick_filters [{name, query}], "
-            "product_count. 1 credit. A not-found is charged; failed upstream calls and "
+            "product_count. 1 credit. A not-found is charged; failed calls and "
             "refused inputs are not. Usually 2-15 s; set a client timeout of at least 120 s."
         ),
         params=(
@@ -34892,7 +34892,7 @@ _RECLAMEAQUI_ENDPOINTS: tuple[Endpoint, ...] = (
             "solved_percent, complaints_6_months, cnpj, documents, city, state, website, logo, "
             "main_segment, segment, verified, previous_names, sub_brands]. Every answer "
             "carries site, host, country (br) and language (pt-BR); text is in Portuguese as "
-            "published. 1 credit. A not-found is charged; refused inputs and upstream failures "
+            "published. 1 credit. A not-found is charged; refused inputs and failed calls "
             "are not."
         ),
         params=(
@@ -34933,7 +34933,7 @@ _RECLAMEAQUI_ENDPOINTS: tuple[Endpoint, ...] = (
             "[{month, status}] (6 months), notice {title, text} (a notice the company posted), "
             "related_companies. Every answer carries site, host, country (br) and language "
             "(pt-BR); text is in Portuguese as published. An unknown shortname is a charged "
-            "404. 1 credit. A not-found is charged; refused inputs and upstream failures are "
+            "404. 1 credit. A not-found is charged; refused inputs and failed calls are "
             "not."
         ),
         params=(
@@ -34985,7 +34985,7 @@ _RECLAMEAQUI_ENDPOINTS: tuple[Endpoint, ...] = (
             "text is as the consumer published it; Scavio removes names it can detect. Every "
             "answer carries site, host, country (br) and language (pt-BR); text is in "
             "Portuguese as published. 1 credit by company_id, 2 by shortname (the id is looked "
-            "up first). A not-found is charged; refused inputs and upstream failures are not."
+            "up first). A not-found is charged; refused inputs and failed calls are not."
         ),
         params=(
             Param(
@@ -35098,7 +35098,7 @@ _RECLAMEAQUI_ENDPOINTS: tuple[Endpoint, ...] = (
             "consumer published it; Scavio removes names it can detect. Every answer carries "
             "site, host, country (br) and language (pt-BR); text is in Portuguese as "
             "published. An unknown complaint is a charged 404. 1 credit. A not-found is "
-            "charged; refused inputs and upstream failures are not."
+            "charged; refused inputs and failed calls are not."
         ),
         params=(
             Param(
@@ -35151,7 +35151,7 @@ _RECLAMEAQUI_ENDPOINTS: tuple[Endpoint, ...] = (
             "with [nome]. Every answer carries note: text is as the consumer published it; "
             "Scavio removes names it can detect. Every answer carries site, host, country (br) "
             "and language (pt-BR); text is in Portuguese as published. 1 credit. A not-found "
-            "is charged; refused inputs and upstream failures are not."
+            "is charged; refused inputs and failed calls are not."
         ),
         params=(
             Param(
@@ -35200,7 +35200,7 @@ _RECLAMEAQUI_ENDPOINTS: tuple[Endpoint, ...] = (
             "shortname, url, logo, reputation_label, value (the list's measure: percent, score "
             "or complaints), value_text}]}]. Every answer carries site, host, country (br) and "
             "language (pt-BR); text is in Portuguese as published. 1 credit. A not-found is "
-            "charged; refused inputs and upstream failures are not."
+            "charged; refused inputs and failed calls are not."
         ),
         params=(
             Param(
@@ -35230,7 +35230,7 @@ _RECLAMEAQUI_ENDPOINTS: tuple[Endpoint, ...] = (
             "for segment_ranking: main_segments, count, segments [{main_segment, "
             "main_segment_name, segment, name, url}]. Every answer carries site, host, country "
             "(br) and language (pt-BR); text is in Portuguese as published. 1 credit. A "
-            "not-found is charged; refused inputs and upstream failures are not."
+            "not-found is charged; refused inputs and failed calls are not."
         ),
         credits=1,
         min_timeout=240.0,
@@ -35252,7 +35252,7 @@ _RECLAMEAQUI_ENDPOINTS: tuple[Endpoint, ...] = (
             "solved_complaints, unsolved_complaints, balance}]. Every answer carries site, "
             "host, country (br) and language (pt-BR); text is in Portuguese as published. An "
             "unknown segment is a charged 404. 1 credit. A not-found is charged; refused "
-            "inputs and upstream failures are not."
+            "inputs and failed calls are not."
         ),
         params=(
             Param(
@@ -35324,7 +35324,7 @@ _LEROYMERLIN_ENDPOINTS: tuple[Endpoint, ...] = (
             "[{code, label, type, values [{value, count, applied}]}], notes Billed on what the "
             "request spent in its market (credits_used): Brazil 1; Italy 1 (product and "
             "category pages 2); Romania 1; Spain, Portugal and Poland 2; France 5. Refused "
-            "inputs and upstream failures are not charged; a not-found is charged. Set a "
+            "inputs and failed calls are not charged; a not-found is charged. Set a "
             "client timeout of at least 120 s (240 s for Brazil search and category)."
         ),
         params=(
@@ -35421,7 +35421,7 @@ _LEROYMERLIN_ENDPOINTS: tuple[Endpoint, ...] = (
             "product list answers its subcategories). A wrong path is a charged 404. Billed on "
             "what the request spent in its market (credits_used): Brazil 1; Italy 1 (product "
             "and category pages 2); Romania 1; Spain, Portugal and Poland 2; France 5. Refused "
-            "inputs and upstream failures are not charged; a not-found is charged. Set a "
+            "inputs and failed calls are not charged; a not-found is charged. Set a "
             "client timeout of at least 120 s (240 s for Brazil search and category)."
         ),
         params=(
@@ -35516,7 +35516,7 @@ _LEROYMERLIN_ENDPOINTS: tuple[Endpoint, ...] = (
             "deliveries}], marketing_tags, breadcrumbs, images, specifications. An unknown "
             "product is a charged 404. Billed on what the request spent in its market "
             "(credits_used): Brazil 1; Italy 1 (product and category pages 2); Romania 1; "
-            "Spain, Portugal and Poland 2; France 5. Refused inputs and upstream failures are "
+            "Spain, Portugal and Poland 2; France 5. Refused inputs and failed calls are "
             "not charged; a not-found is charged. Set a client timeout of at least 120 s (240 "
             "s for Brazil search and category)."
         ),
@@ -35584,7 +35584,7 @@ _LEROYMERLIN_ENDPOINTS: tuple[Endpoint, ...] = (
             "reported; Scavio makes no promise of its accuracy. 1 credit. Billed on what the "
             "request spent in its market (credits_used): Brazil 1; Italy 1 (product and "
             "category pages 2); Romania 1; Spain, Portugal and Poland 2; France 5. Refused "
-            "inputs and upstream failures are not charged; a not-found is charged."
+            "inputs and failed calls are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -35646,8 +35646,8 @@ _LEROYMERLIN_ENDPOINTS: tuple[Endpoint, ...] = (
             "stores [{position, store_id, name, city, distance_km, open_now_text, hours_text, "
             "address_lines, url (the input of store)}]. Billed on what the request spent in "
             "its market (credits_used): Brazil 1; Italy 1 (product and category pages 2); "
-            "Romania 1; Spain, Portugal and Poland 2; France 5. Refused inputs and upstream "
-            "failures are not charged; a not-found is charged."
+            "Romania 1; Spain, Portugal and Poland 2; France 5. Refused inputs and failed "
+            "calls are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -35719,7 +35719,7 @@ _LEROYMERLIN_ENDPOINTS: tuple[Endpoint, ...] = (
             "open, close}], special_hours [{from, to, open, close}]. An unknown store is a "
             "charged 404. Billed on what the request spent in its market (credits_used): "
             "Brazil 1; Italy 1 (product and category pages 2); Romania 1; Spain, Portugal and "
-            "Poland 2; France 5. Refused inputs and upstream failures are not charged; a "
+            "Poland 2; France 5. Refused inputs and failed calls are not charged; a "
             "not-found is charged."
         ),
         params=(
@@ -35776,7 +35776,7 @@ _LEROYMERLIN_ENDPOINTS: tuple[Endpoint, ...] = (
             "usage, helpful_count, not_helpful_count, syndicated, source_site}]. Reviewer "
             "names are never returned. Billed on what the request spent in its market "
             "(credits_used): Brazil 1; Italy 1 (product and category pages 2); Romania 1; "
-            "Spain, Portugal and Poland 2; France 5. Refused inputs and upstream failures are "
+            "Spain, Portugal and Poland 2; France 5. Refused inputs and failed calls are "
             "not charged; a not-found is charged."
         ),
         params=(
@@ -35850,7 +35850,7 @@ _LEROYMERLIN_ENDPOINTS: tuple[Endpoint, ...] = (
             "deadline_days}, pickup_in_store {cost, ready_in_hours, store_id}. 1 credit. "
             "Billed on what the request spent in its market (credits_used): Brazil 1; Italy 1 "
             "(product and category pages 2); Romania 1; Spain, Portugal and Poland 2; France "
-            "5. Refused inputs and upstream failures are not charged; a not-found is charged."
+            "5. Refused inputs and failed calls are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -35905,7 +35905,7 @@ _LEROYMERLIN_ENDPOINTS: tuple[Endpoint, ...] = (
             "currency, cep, street, district, city, state, ibge_code. 1 credit. Billed on what "
             "the request spent in its market (credits_used): Brazil 1; Italy 1 (product and "
             "category pages 2); Romania 1; Spain, Portugal and Poland 2; France 5. Refused "
-            "inputs and upstream failures are not charged; a not-found is charged."
+            "inputs and failed calls are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -35999,7 +35999,7 @@ _LEROYMERLIN_ENDPOINTS: tuple[Endpoint, ...] = (
             "[{type (category, standard ...), type_label, label, url}]. Billed on what the "
             "request spent in its market (credits_used): Brazil 1; Italy 1 (product and "
             "category pages 2); Romania 1; Spain, Portugal and Poland 2; France 5. Refused "
-            "inputs and upstream failures are not charged; a not-found is charged."
+            "inputs and failed calls are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -36046,8 +36046,8 @@ _LEROYMERLIN_ENDPOINTS: tuple[Endpoint, ...] = (
             "product), sorts, applied_filters, filters_available [{code, label, type, values "
             "[{value, count, applied}]}], notes 1 credit. Billed on what the request spent in "
             "its market (credits_used): Brazil 1; Italy 1 (product and category pages 2); "
-            "Romania 1; Spain, Portugal and Poland 2; France 5. Refused inputs and upstream "
-            "failures are not charged; a not-found is charged."
+            "Romania 1; Spain, Portugal and Poland 2; France 5. Refused inputs and failed "
+            "calls are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -36120,7 +36120,7 @@ _NATURA_ENDPOINTS: tuple[Endpoint, ...] = (
             "value in filters), sort_options [{sort, label, selected}] and notes. A card "
             "carries no review count, stock flag or promotion text (read the product). Also "
             "query. No results is an empty 200. 1 credit. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Usually 2-30 s, up to a minute for "
+            "fetches and refused inputs are not. Usually 2-30 s, up to a minute for "
             "pages of 100; set a client timeout of at least 120 s."
         ),
         params=(
@@ -36227,7 +36227,7 @@ _NATURA_ENDPOINTS: tuple[Endpoint, ...] = (
             "product). Also category_id, category_name and url. An unknown category is a "
             "charged 404; in ar the top-level departments (maquillaje, perfumeria, "
             "cabello...) have no listing page and answer that 404 too: use a subcategory. 1 "
-            "credit. A not-found is charged; failed upstream calls and refused inputs are "
+            "credit. A not-found is charged; failed calls and refused inputs are "
             "not. Usually 2-30 s, up to a minute for pages of 100; set a client timeout of at "
             "least 120 s."
         ),
@@ -36325,7 +36325,7 @@ _NATURA_ENDPOINTS: tuple[Endpoint, ...] = (
             "catalog lists no products). Returns count, node_count and categories "
             "[{category_id, name, menu_count, url, subcategories [...]}]. menu_count is the "
             "menu's own count and can differ from a listing's total. 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Usually 2-30 s, up to "
+            "charged; failed calls and refused inputs are not. Usually 2-30 s, up to "
             "a minute for pages of 100; set a client timeout of at least 120 s."
         ),
         params=(
@@ -36370,7 +36370,7 @@ _NATURA_ENDPOINTS: tuple[Endpoint, ...] = (
             "carries, no names). No marketing description. Stock is a flag, not a unit count; "
             "refills are their own products with no link to the product they refill; full "
             "review paging, store stock and regional prices are not available. An unknown "
-            "product is a charged 404. 1 credit. A not-found is charged; failed upstream "
+            "product is a charged 404. 1 credit. A not-found is charged; failed "
             "calls and refused inputs are not. Usually 2-30 s, up to a minute for pages of "
             "100; set a client timeout of at least 120 s."
         ),
@@ -36425,7 +36425,7 @@ _NATURA_ENDPOINTS: tuple[Endpoint, ...] = (
             "count, did_you_mean, products [{product_id, name, image, url}] (up to 3), "
             "brands, popular_searches and categories, as the site's suggestion box shows "
             "them. Nothing to suggest is an empty 200. 1 credit. A not-found is charged; "
-            "failed upstream calls and refused inputs are not. Usually 2-30 s, up to a minute "
+            "failed calls and refused inputs are not. Usually 2-30 s, up to a minute "
             "for pages of 100; set a client timeout of at least 120 s."
         ),
         params=(
@@ -36464,7 +36464,7 @@ _NATURA_ENDPOINTS: tuple[Endpoint, ...] = (
             "[{store_code, name, type (own, franchise, athena, kiosk), site_type, address, "
             "neighborhood, city, state, cep, phone, email, delivery}]. email is the store's "
             "@natura.net mailbox, null otherwise. No coordinates, no opening hours, no store "
-            "stock. 1 credit. A not-found is charged; failed upstream calls and refused "
+            "stock. 1 credit. A not-found is charged; failed calls and refused "
             "inputs are not. Usually 2-30 s, up to a minute for pages of 100; set a client "
             "timeout of at least 120 s."
         ),
@@ -36554,7 +36554,7 @@ _NATURA_ENDPOINTS: tuple[Endpoint, ...] = (
             "state its dates, as written, e.g. \"A Natura Friday 2026 acontece de 16 a 27 de "
             "novembro ... estendidos ate 30/11\"; [] when the page states none, null when it "
             "could not be read). An unknown category is a charged 404. 1 credit. A not-found "
-            "is charged; failed upstream calls and refused inputs are not. Usually 2-30 s, up "
+            "is charged; failed calls and refused inputs are not. Usually 2-30 s, up "
             "to a minute for pages of 100; set a client timeout of at least 120 s."
         ),
         params=(
@@ -36662,7 +36662,7 @@ _BOTICARIO_ENDPOINTS: tuple[Endpoint, ...] = (
             "the site does it (redirected_to), with the sort, filters and page applied there. "
             "1 credit, 2 when the page needs a second route (credits_used says which). Pages "
             "come from the site's own cache: prices can be up to about 15 minutes old. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. The "
+            "not-found is charged; failed calls and refused inputs are not. The "
             "site's pages are slow: usually 10-130 s; set a client timeout of at least 240 s."
         ),
         params=(
@@ -36780,7 +36780,7 @@ _BOTICARIO_ENDPOINTS: tuple[Endpoint, ...] = (
             "path and url. An unknown path is a charged 404. 1 credit, 2 when the page needs "
             "a second route (credits_used says which). Pages come from the site's own cache: "
             "prices can be up to about 15 minutes old. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. The site's pages are slow: usually "
+            "fetches and refused inputs are not. The site's pages are slow: usually "
             "10-130 s; set a client timeout of at least 240 s."
         ),
         params=(
@@ -36891,7 +36891,7 @@ _BOTICARIO_ENDPOINTS: tuple[Endpoint, ...] = (
             "[{name, path, links [{name, path}]}]}] (every path works in category). 1 credit, "
             "2 when the page needs a second route (credits_used says which). Pages come from "
             "the site's own cache: prices can be up to about 15 minutes old. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. The site's pages are "
+            "charged; failed calls and refused inputs are not. The site's pages are "
             "slow: usually 10-130 s; set a client timeout of at least 240 s."
         ),
         params=(
@@ -36937,7 +36937,7 @@ _BOTICARIO_ENDPOINTS: tuple[Endpoint, ...] = (
             "price_ranges [{range, count}], filters_applied and notes. Also type, section, "
             "path and url. 1 credit, 2 when the page needs a second route (credits_used says "
             "which). Pages come from the site's own cache: prices can be up to about 15 "
-            "minutes old. A not-found is charged; failed upstream calls and refused inputs "
+            "minutes old. A not-found is charged; failed calls and refused inputs "
             "are not. The site's pages are slow: usually 10-130 s; set a client timeout of at "
             "least 240 s."
         ),
@@ -37057,7 +37057,7 @@ _BOTICARIO_ENDPOINTS: tuple[Endpoint, ...] = (
             "validity dates and coupon codes as written on the page. 1 credit, 2 when the "
             "page needs a second route (credits_used says which). Pages come from the site's "
             "own cache: prices can be up to about 15 minutes old. A not-found is charged; "
-            "failed upstream calls and refused inputs are not. The site's pages are slow: "
+            "failed calls and refused inputs are not. The site's pages are slow: "
             "usually 10-130 s; set a client timeout of at least 240 s."
         ),
         params=(
@@ -37102,7 +37102,7 @@ _BOTICARIO_ENDPOINTS: tuple[Endpoint, ...] = (
             "reviews, as given)}. Per-store stock and loyalty prices are not published. An "
             "unknown product is a charged 404. 1 credit, 2 when the page needs a second route "
             "(credits_used says which). Pages come from the site's own cache: prices can be "
-            "up to about 15 minutes old. A not-found is charged; failed upstream calls and "
+            "up to about 15 minutes old. A not-found is charged; failed calls and "
             "refused inputs are not. The site's pages are slow: usually 10-130 s; set a "
             "client timeout of at least 240 s."
         ),
@@ -37209,7 +37209,7 @@ _BOTICARIO_ENDPOINTS: tuple[Endpoint, ...] = (
             "upvotes, downvotes, reviewer_state, reviewer_type, sku, product_name, variant, "
             "photo_count}]. Up to 50 per page, sorted most_recent, most_useful or oldest, "
             "filtered by stars. No reviewer names, cities or gender. 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Usually 2-25 s; set a "
+            "charged; failed calls and refused inputs are not. Usually 2-25 s; set a "
             "client timeout of at least 90 s."
         ),
         params=(
@@ -37278,7 +37278,7 @@ _BOTICARIO_ENDPOINTS: tuple[Endpoint, ...] = (
             "and stores [{store_id, name, pickup_time, distance_m, distance_km, hours "
             "{weekday, weekend}, address {street, number, district, postal_code, city, "
             "state}}]. Store stock and prices are not published. 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Usually 2-25 s; set a "
+            "charged; failed calls and refused inputs are not. Usually 2-25 s; set a "
             "client timeout of at least 90 s."
         ),
         params=(
@@ -37338,7 +37338,7 @@ _BOTICARIO_ENDPOINTS: tuple[Endpoint, ...] = (
             "seller_id, delivery [{type, description, expected_days, shipping_cost}] (the "
             "delivery time as the site words it) and click_and_collect (whether the site "
             "offers pickup at a store near the CEP: yes / no). Which store and per-store "
-            "stock are not published. 1 credit. A not-found is charged; failed upstream calls "
+            "stock are not published. 1 credit. A not-found is charged; failed calls "
             "and refused inputs are not. Usually 2-25 s; set a client timeout of at least 90 "
             "s. By SKU it is a lookup and the quote (2 calls, still 1 credit)."
         ),
@@ -37401,7 +37401,7 @@ _BOTICARIO_ENDPOINTS: tuple[Endpoint, ...] = (
             "Portuguese, as shown to a visitor who is not signed in. query, terms [{term, "
             "departments}] and up to 5 products [{sku, name, slug, url, product_brand, "
             "department, price, was_price, discount_percent, pix_price, installments, shade, "
-            "presentation, image, seller}]. 1 credit. A not-found is charged; failed upstream "
+            "presentation, image, seller}]. 1 credit. A not-found is charged; failed "
             "calls and refused inputs are not. Usually 2-25 s; set a client timeout of at "
             "least 90 s."
         ),
@@ -37456,7 +37456,7 @@ _CENTAURO_ENDPOINTS: tuple[Endpoint, ...] = (
             "discount_percent, pix_price, installment}] (the other colours)}], facets [{name, "
             "key, values [{label, filter, count, selected}]}] with the site's counts, "
             "breadcrumbs, sort, filters_applied and notes. Also query. No results is an empty "
-            "200 (charged). 1 credit. A not-found is charged; failed upstream calls and "
+            "200 (charged). 1 credit. A not-found is charged; failed calls and "
             "refused inputs are not. Usually 10-45 s; set a client timeout of at least 150 s."
         ),
         params=(
@@ -37548,7 +37548,7 @@ _CENTAURO_ENDPOINTS: tuple[Endpoint, ...] = (
             "[{label, filter, count, selected}]}] with the site's counts, breadcrumbs, sort, "
             "filters_applied and notes. Also path, url and category_filters. An unknown "
             "category, or one with no products for the filters, is a charged 404. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "10-45 s; set a client timeout of at least 150 s."
         ),
         params=(
@@ -37642,7 +37642,7 @@ _CENTAURO_ENDPOINTS: tuple[Endpoint, ...] = (
             "colours)}], facets [{name, key, values [{label, filter, count, selected}]}] with "
             "the site's counts, breadcrumbs, sort, filters_applied and notes. Also deal and "
             "url. An unknown deal list is a charged 404. 1 credit. A not-found is charged; "
-            "failed upstream calls and refused inputs are not. Usually 10-45 s; set a client "
+            "failed calls and refused inputs are not. Usually 10-45 s; set a client "
             "timeout of at least 150 s."
         ),
         params=(
@@ -37729,7 +37729,7 @@ _CENTAURO_ENDPOINTS: tuple[Endpoint, ...] = (
             "[{rating, date, text, highlights}] (up to 3, as the product page carries them; "
             "no reviewer names). Stock is a flag per size, not a unit count. No marketing "
             "description, no full review list, no Q&A. An unknown product is a charged 404. 1 "
-            "credit. A not-found is charged; failed upstream calls and refused inputs are "
+            "credit. A not-found is charged; failed calls and refused inputs are "
             "not. Usually 2-20 s; set a client timeout of at least 120 s."
         ),
         params=(
@@ -37790,7 +37790,7 @@ _CENTAURO_ENDPOINTS: tuple[Endpoint, ...] = (
             "day or in 1 business day), pickup_days, transfer_days (otherwise: business days "
             "to send it to the store), pickup_text, pickup_cost, estimated_date, same_day, "
             "filter}]. Stock flags, not unit counts. An unknown or out-of-stock sku is a "
-            "charged 404. 1 credit. A not-found is charged; failed upstream calls and refused "
+            "charged 404. 1 credit. A not-found is charged; failed calls and refused "
             "inputs are not. Usually 2-20 s; set a client timeout of at least 120 s."
         ),
         params=(
@@ -37828,7 +37828,7 @@ _CENTAURO_ENDPOINTS: tuple[Endpoint, ...] = (
             "stores [{store_code, name, city, state, label, distance_km, latitude, longitude, "
             "filter (send it to search as store)}]. Hours, street address and per-store stock "
             "flags for one product come from the freight endpoint. 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Usually 2-20 s; set a "
+            "charged; failed calls and refused inputs are not. Usually 2-20 s; set a "
             "client timeout of at least 120 s."
         ),
         params=(
@@ -37857,7 +37857,7 @@ _CENTAURO_ENDPOINTS: tuple[Endpoint, ...] = (
             "in BRL, as shown to a visitor who is not signed in. For the start of a search: "
             "query, count, suggestions [{position, term}] and top_searches [{position, term}] "
             "(the site's most searched terms). 1 credit. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Usually 2-20 s; set a client timeout "
+            "fetches and refused inputs are not. Usually 2-20 s; set a client timeout "
             "of at least 120 s."
         ),
         params=(
@@ -37908,7 +37908,7 @@ _ENJOEI_ENDPOINTS: tuple[Endpoint, ...] = (
             "Listings cover sellers who ship to all of Brazil. There is no color filter (put "
             "the colour in the query). Next pages: send next_cursor. No results is an empty "
             "200. Seller names, avatars and cities are never returned (the @handle is "
-            "returned instead). 1 credit. A not-found is charged; failed upstream calls and "
+            "returned instead). 1 credit. A not-found is charged; failed calls and "
             "refused inputs are not. Usually 10-40 s, up to about two minutes; set a client "
             "timeout of at least 180 s."
         ),
@@ -38050,7 +38050,7 @@ _ENJOEI_ENDPOINTS: tuple[Endpoint, ...] = (
             "Brazil. There is no color filter (put the colour in the query). A category slug "
             "outside its department is a 400 before anything is charged. Seller names, "
             "avatars and cities are never returned (the @handle is returned instead). 1 "
-            "credit. A not-found is charged; failed upstream calls and refused inputs are "
+            "credit. A not-found is charged; failed calls and refused inputs are "
             "not. Usually 10-40 s, up to about two minutes; set a client timeout of at least "
             "180 s."
         ),
@@ -38201,7 +38201,7 @@ _ENJOEI_ENDPOINTS: tuple[Endpoint, ...] = (
             "departments [{name, slug, url, params {department, category, subcategory} (the "
             "category inputs; null on navigation nodes without a listing of their own), "
             "children [...]}] three levels deep. 1 credit. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Usually 2-10 s; set a client timeout "
+            "fetches and refused inputs are not. Usually 2-10 s; set a client timeout "
             "of at least 60 s."
         ),
         credits=1,
@@ -38232,7 +38232,7 @@ _ENJOEI_ENDPOINTS: tuple[Endpoint, ...] = (
             "and cities are never returned (the @handle is returned instead). Not available: "
             "shipping quotes by CEP (they need a signed-in buyer), product comments (not "
             "shown to visitors), a site-wide sold search, coupons and Black Friday dates. 1 "
-            "credit. A not-found is charged; failed upstream calls and refused inputs are "
+            "credit. A not-found is charged; failed calls and refused inputs are "
             "not. Usually 2-10 s; set a client timeout of at least 60 s."
         ),
         params=(
@@ -38273,7 +38273,7 @@ _ENJOEI_ENDPOINTS: tuple[Endpoint, ...] = (
             "on_time, delayed, cancelled), average_shipping_time (e.g. 1 dia; shown after 5 "
             "sales) and notes. An unknown handle is a charged 404. Names, avatars, header "
             "images, cities and the shop's own description are never returned. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "2-10 s; set a client timeout of at least 60 s."
         ),
         params=(
@@ -38310,7 +38310,7 @@ _ENJOEI_ENDPOINTS: tuple[Endpoint, ...] = (
             "seller_handle}] (20 on page 1, 30 on later pages), facets and notes. Next pages: "
             "send next_cursor. An unknown handle is a charged 404. Seller names, avatars and "
             "cities are never returned (the @handle is returned instead). 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "10-40 s, up to about two minutes; set a client timeout of at least 180 s."
         ),
         params=(
@@ -38349,7 +38349,7 @@ _ENJOEI_ENDPOINTS: tuple[Endpoint, ...] = (
             "(40), total, total_pages, has_more, count, items [{id, url, title, price (the "
             "listed price), currency, image, status}] and notes. Enjoei shows no sold date, "
             "and at most 50 pages (2,000 sold listings) per shop. An unknown handle is a "
-            "charged 404. 1 credit. A not-found is charged; failed upstream calls and refused "
+            "charged 404. 1 credit. A not-found is charged; failed calls and refused "
             "inputs are not. Usually 2-10 s; set a client timeout of at least 60 s."
         ),
         params=(
@@ -38389,7 +38389,7 @@ _ENJOEI_ENDPOINTS: tuple[Endpoint, ...] = (
             "feedback_tags (e.g. envio rapido, otima embalagem)}], summary {score, total, "
             "stars [{stars, total}], feedbacks [{label, total}]} and notes. Reviewer names "
             "and photos are never returned. An unknown handle is a charged 404. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "2-10 s; set a client timeout of at least 60 s."
         ),
         params=(
@@ -38440,7 +38440,7 @@ _ENJOEI_ENDPOINTS: tuple[Endpoint, ...] = (
             "public API. One market, Brazil: text in Portuguese, prices in BRL as shown to a "
             "visitor who is not signed in. For what a shopper has typed: query, count, "
             "suggestions [{text, query, department (the department slug a suggestion narrows "
-            "to, null for all of Enjoei)}]. 1 credit. A not-found is charged; failed upstream "
+            "to, null for all of Enjoei)}]. 1 credit. A not-found is charged; failed "
             "calls and refused inputs are not. Usually 10-40 s, up to about two minutes; set "
             "a client timeout of at least 180 s."
         ),
@@ -38485,7 +38485,7 @@ _ATACADAO_ENDPOINTS: tuple[Endpoint, ...] = (
             "left out. There is no was-price: the quantity tiers are the deal. The price "
             "sorts follow the site's own order, which does not always follow the chosen "
             "store's price. Also query. No results is an empty 200. 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Usually 2-20 s; set a "
+            "charged; failed calls and refused inputs are not. Usually 2-20 s; set a "
             "client timeout of at least 90 s."
         ),
         params=(
@@ -38603,7 +38603,7 @@ _ATACADAO_ENDPOINTS: tuple[Endpoint, ...] = (
             "sorts follow the site's own order, which does not always follow the chosen "
             "store's price. Also category, category_id and url. An unknown category_id is a "
             "charged 404; an unknown path is an empty 200. 1 credit. A not-found is charged; "
-            "failed upstream calls and refused inputs are not. Usually 2-20 s; set a client "
+            "failed calls and refused inputs are not. Usually 2-20 s; set a client "
             "timeout of at least 90 s."
         ),
         params=(
@@ -38716,7 +38716,7 @@ _ATACADAO_ENDPOINTS: tuple[Endpoint, ...] = (
             "online_exclusive_price, priced_store_id and collections. No marketing "
             "description, no stock units, reviews or price history. An unknown product is a "
             "charged 404; a product the store does not sell is a 200 with available_at_store "
-            "false and no price. 1 credit. A not-found is charged; failed upstream calls and "
+            "false and no price. 1 credit. A not-found is charged; failed calls and "
             "refused inputs are not. Usually 2-20 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -38782,7 +38782,7 @@ _ATACADAO_ENDPOINTS: tuple[Endpoint, ...] = (
             "distance_km, address {street, number, neighborhood, city, state, cep}, latitude, "
             "longitude, hours [{day, opens, closes}]}]; for a CEP also serving_stores "
             "[{store_id, store_number, name}] (the stores the site offers for that CEP). 1 "
-            "credit. A not-found is charged; failed upstream calls and refused inputs are "
+            "credit. A not-found is charged; failed calls and refused inputs are "
             "not. Usually 2-20 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -38826,7 +38826,7 @@ _ATACADAO_ENDPOINTS: tuple[Endpoint, ...] = (
             "url, format, address, phone, latitude, longitude, hours [{day, opens, closes}], "
             "holiday_hours [{date, description, hours}], online_services, flyer_count}]. A "
             "city with no store is a charged 404 that lists the state's cities. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "2-20 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -38875,7 +38875,7 @@ _ATACADAO_ENDPOINTS: tuple[Endpoint, ...] = (
             "cafe, fuel station...), recycling_points, payment_methods, credit_cards, "
             "meal_vouchers and flyers [{flyer_id, name, valid_from, valid_to, pdf_url, "
             "thumbnail_url, priority}]. An unknown store is a charged 404. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "2-20 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -38903,7 +38903,7 @@ _ATACADAO_ENDPOINTS: tuple[Endpoint, ...] = (
             "name, slug, url, count and flyers [{flyer_id, name, valid_from, valid_to, "
             "pdf_url (the flyer document, PDF), thumbnail_url, priority}]. The PDF is linked, "
             "not opened. An unknown store is a charged 404. 1 credit. A not-found is charged; "
-            "failed upstream calls and refused inputs are not. Usually 2-20 s; set a client "
+            "failed calls and refused inputs are not. Usually 2-20 s; set a client "
             "timeout of at least 90 s."
         ),
         params=(
@@ -38934,7 +38934,7 @@ _ATACADAO_ENDPOINTS: tuple[Endpoint, ...] = (
             "category, brand or collection at one store: total and facets [{key, label, "
             "param, values [{value, label, count, selected}] or min / max}] with the store's "
             "own counts; param names the request field each one goes back into. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "2-20 s; set a client timeout of at least 90 s."
         ),
         params=(
@@ -39040,7 +39040,7 @@ _ATACADAO_ENDPOINTS: tuple[Endpoint, ...] = (
             "the online prices of the store you choose (store_id). For the start of a search: "
             "suggestions [{term, count, attributes}] and top_searches [{term, count}] "
             "(without query: the top searches alone). 1 credit. A not-found is charged; "
-            "failed upstream calls and refused inputs are not. Usually 2-20 s; set a client "
+            "failed calls and refused inputs are not. Usually 2-20 s; set a client "
             "timeout of at least 90 s."
         ),
         params=(
@@ -39068,7 +39068,7 @@ _ATACADAO_ENDPOINTS: tuple[Endpoint, ...] = (
             "the online prices of the store you choose (store_id). count, node_count and "
             "categories [{category_id, name, path, url, children [...]}]: use path as "
             "category or category_id in category. 1 credit. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Usually 2-20 s; set a client timeout "
+            "fetches and refused inputs are not. Usually 2-20 s; set a client timeout "
             "of at least 90 s."
         ),
         credits=1,
@@ -39105,7 +39105,7 @@ _CARREFOURBR_ENDPOINTS: tuple[Endpoint, ...] = (
             "placement, their place on the page], facets [{key, name, type, values [{name, "
             "value, count, selected, filter (the input of filters)}] or ranges [{from, to, "
             "count}] for price}], region, price_scope, notes. 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Usually 2-25 s on "
+            "charged; failed calls and refused inputs are not. Usually 2-25 s on "
             "mercado, up to about 50 s on www; set a client timeout of at least 120 s."
         ),
         params=(
@@ -39210,7 +39210,7 @@ _CARREFOURBR_ENDPOINTS: tuple[Endpoint, ...] = (
             "placement, their place on the page], facets [{key, name, type, values [{name, "
             "value, count, selected, filter (the input of filters)}] or ranges [{from, to, "
             "count}] for price}], region, price_scope, notes. An unknown category is a "
-            "charged 404. 1 credit. A not-found is charged; failed upstream calls and refused "
+            "charged 404. 1 credit. A not-found is charged; failed calls and refused "
             "inputs are not. Usually 2-25 s on mercado, up to about 50 s on www; set a client "
             "timeout of at least 120 s."
         ),
@@ -39317,7 +39317,7 @@ _CARREFOURBR_ENDPOINTS: tuple[Endpoint, ...] = (
             "fields plus placement, their place on the page], facets [{key, name, type, "
             "values [{name, value, count, selected, filter (the input of filters)}] or ranges "
             "[{from, to, count}] for price}], region, price_scope, notes. An unknown or empty "
-            "collection is a charged 404. 1 credit. A not-found is charged; failed upstream "
+            "collection is a charged 404. 1 credit. A not-found is charged; failed "
             "calls and refused inputs are not. Usually 2-25 s on mercado, up to about 50 s on "
             "www; set a client timeout of at least 120 s."
         ),
@@ -39426,7 +39426,7 @@ _CARREFOURBR_ENDPOINTS: tuple[Endpoint, ...] = (
             "[{attribute, values [{name, item_id, selected, image}]}] (each variant is its "
             "own item id), images, international. An unknown item, or one the chosen region "
             "does not sell, is a charged 404. No reviews or questions (the site has none). 1 "
-            "credit. A not-found is charged; failed upstream calls and refused inputs are "
+            "credit. A not-found is charged; failed calls and refused inputs are "
             "not. Usually 2-25 s on mercado, up to about 50 s on www; set a client timeout of "
             "at least 120 s."
         ),
@@ -39492,7 +39492,7 @@ _CARREFOURBR_ENDPOINTS: tuple[Endpoint, ...] = (
             "estimate (e.g. 2h, 8bd), estimate_date, earliest_date {day_of_week, day, month, "
             "month_name}, scheduled, pickup_store}], pickup_stores [{name, pickup_point_id, "
             "distance_km, opening_hours, address}] (the pickup stores near the CEP, with "
-            "their hours). 1 credit. A not-found is charged; failed upstream calls and "
+            "their hours). 1 credit. A not-found is charged; failed calls and "
             "refused inputs are not. Usually 2-25 s on mercado, up to about 50 s on www; set "
             "a client timeout of at least 120 s."
         ),
@@ -39544,7 +39544,7 @@ _CARREFOURBR_ENDPOINTS: tuple[Endpoint, ...] = (
             "(the input of store), name, street, neighborhood, city, state, cep}], filtered "
             "by state and city. No opening hours here: /carrefourbr/delivery lists the pickup "
             "stores near a CEP with their hours. 1 credit. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Usually 2-25 s on mercado, up to "
+            "fetches and refused inputs are not. Usually 2-25 s on mercado, up to "
             "about 50 s on www; set a client timeout of at least 120 s."
         ),
         params=(
@@ -39577,7 +39577,7 @@ _CARREFOURBR_ENDPOINTS: tuple[Endpoint, ...] = (
             "attributes [{key, label, value, value_label}]}], products (the suggested "
             "products, list item fields), and top_searches [{term, count}] (the site's most "
             "searched terms with their counts; alone when query is omitted). 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "2-25 s on mercado, up to about 50 s on www; set a client timeout of at least 120 "
             "s."
         ),
@@ -39611,7 +39611,7 @@ _CARREFOURBR_ENDPOINTS: tuple[Endpoint, ...] = (
             "The site's coupon page: title, count, coupons [{code, value, name, category, "
             "active, expires (as given), expiration_date, link, collection_id (the list a "
             "coupon applies to, the input of collection), rules}], categories and terms. 1 "
-            "credit. A not-found is charged; failed upstream calls and refused inputs are "
+            "credit. A not-found is charged; failed calls and refused inputs are "
             "not. Usually 2-25 s on mercado, up to about 50 s on www; set a client timeout of "
             "at least 120 s."
         ),
@@ -39638,7 +39638,7 @@ _CARREFOURBR_ENDPOINTS: tuple[Endpoint, ...] = (
             "The site's department menu as its header lists it, 3 levels: count, node_count, "
             "departments [{name, url, site, path (the input of category), filters (the facet "
             "filters the link applies, the input of filters), collection_id (the input of "
-            "collection), children [...]}]. 1 credit. A not-found is charged; failed upstream "
+            "collection), children [...]}]. 1 credit. A not-found is charged; failed "
             "calls and refused inputs are not. Usually 2-25 s on mercado, up to about 50 s on "
             "www; set a client timeout of at least 120 s."
         ),
@@ -39685,7 +39685,7 @@ _TERABYTE_ENDPOINTS: tuple[Endpoint, ...] = (
             "page and a note says so. A keyword that matches nothing returns total 0 (the "
             "site itself answers it with unrelated products, which are dropped). When the "
             "fast search answer fails, the search page is read instead: up to 300 results, "
-            "total null, slower. 1 credit. A not-found is charged; failed upstream calls and "
+            "total null, slower. 1 credit. A not-found is charged; failed calls and "
             "refused inputs are not. Usually 5-30 s, up to about 90 s; set a client timeout "
             "of at least 180 s."
         ),
@@ -39749,7 +39749,7 @@ _TERABYTE_ENDPOINTS: tuple[Endpoint, ...] = (
             "shipping by CEP (Terabyteshop quotes it in the cart), stores (it has none) and "
             "stock unit counts (it publishes availability flags, units sold and a deal's "
             "units left). An unknown product is a charged 404. 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Usually 5-30 s, up to "
+            "charged; failed calls and refused inputs are not. Usually 5-30 s, up to "
             "about 90 s; set a client timeout of at least 180 s."
         ),
         params=(
@@ -39788,7 +39788,7 @@ _TERABYTE_ENDPOINTS: tuple[Endpoint, ...] = (
             "reviews [{rating, date, verified_buyer, text}]; sent with product_id alone it "
             "also returns average_rating, total_reviews and total_pages. No reviewer names or "
             "places. With url it is fastest. 1 credit. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Usually 2-6 s; set a client timeout "
+            "fetches and refused inputs are not. Usually 2-6 s; set a client timeout "
             "of at least 60 s."
         ),
         params=(
@@ -39844,7 +39844,7 @@ _TERABYTE_ENDPOINTS: tuple[Endpoint, ...] = (
             "facets {total, price_range, subcategories [{name, count}], brands [{brand_id, "
             "name, count}], attributes [{key, label, unit, numeric, values [{value, "
             "count}]}], attribute_category} and filters_applied. An unknown category is a "
-            "charged 404. 1 credit. A not-found is charged; failed upstream calls and refused "
+            "charged 404. 1 credit. A not-found is charged; failed calls and refused "
             "inputs are not. Usually 5-30 s, up to about 90 s; set a client timeout of at "
             "least 180 s."
         ),
@@ -39920,7 +39920,7 @@ _TERABYTE_ENDPOINTS: tuple[Endpoint, ...] = (
             "name, count}], attributes [{key, label, unit, numeric, values [{value, "
             "count}]}], attribute_category} and filters_applied. A brand with no products in "
             "the category is a charged 404 listing the brands there. 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Usually 5-30 s, up to "
+            "charged; failed calls and refused inputs are not. Usually 5-30 s, up to "
             "about 90 s; set a client timeout of at least 180 s."
         ),
         params=(
@@ -40011,7 +40011,7 @@ _TERABYTE_ENDPOINTS: tuple[Endpoint, ...] = (
             "name, count}], attributes [{key, label, unit, numeric, values [{value, "
             "count}]}], attribute_category} and filters_applied. items[].offer.ends_at is "
             "each deal's end; the product endpoint adds its units left. 1 credit. A not-found "
-            "is charged; failed upstream calls and refused inputs are not. Usually 5-30 s, up "
+            "is charged; failed calls and refused inputs are not. Usually 5-30 s, up "
             "to about 90 s; set a client timeout of at least 180 s."
         ),
         params=(
@@ -40072,7 +40072,7 @@ _TERABYTE_ENDPOINTS: tuple[Endpoint, ...] = (
             "coupon_categories [{slug, name, coupon_count}]; with code, coupon {... "
             "used_percent} and products [{product_id, name, url, image, brand, "
             "product_type}]. An unknown code or category is a charged 404. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "2-6 s; set a client timeout of at least 60 s."
         ),
         params=(
@@ -40107,7 +40107,7 @@ _TERABYTE_ENDPOINTS: tuple[Endpoint, ...] = (
             "store). Scavio fetches the public Terabyteshop page on request. terms "
             "[{position, term, search_count, top_product {product_id, name, url, image, "
             "brand, category, price, pix_price, currency, available}}], up to 48, as the site "
-            "ranks them. 1 credit. A not-found is charged; failed upstream calls and refused "
+            "ranks them. 1 credit. A not-found is charged; failed calls and refused "
             "inputs are not. Usually 2-6 s; set a client timeout of at least 60 s."
         ),
         params=(
@@ -40140,7 +40140,7 @@ _TERABYTE_ENDPOINTS: tuple[Endpoint, ...] = (
             "availability_by_distribution_center [{distribution_center (SC, ES), "
             "available}]}]. Builder prices are the builder's own and can differ from the "
             "product page. Nothing is added to a cart or saved. An unknown platform is a "
-            "charged 404. 1 credit. A not-found is charged; failed upstream calls and refused "
+            "charged 404. 1 credit. A not-found is charged; failed calls and refused "
             "inputs are not. Usually 2-6 s; set a client timeout of at least 60 s."
         ),
         params=(
@@ -40186,7 +40186,7 @@ _COBASI_ENDPOINTS: tuple[Endpoint, ...] = (
             "list_price, discount_percent, available, best_choice}]}]. facets [{key, label, "
             "values [{value, label, count, selected}]}] (send values to filters) and "
             "filters_applied. A keyword with no products returns total 0. Subscription prices "
-            "are on the product endpoint. 1 credit. A not-found is charged; failed upstream "
+            "are on the product endpoint. 1 credit. A not-found is charged; failed "
             "calls and refused inputs are not. Pages take 10-90 s (deals up to about 90 s); "
             "set a client timeout of at least 240 s."
         ),
@@ -40247,7 +40247,7 @@ _COBASI_ENDPOINTS: tuple[Endpoint, ...] = (
             "lower price applies), discount_percent, currency, available, rating, skus "
             "[{sku_id, name, price, list_price, discount_percent, available, best_choice}]}]. "
             "total is null when the category page does not count its products. An unknown "
-            "category is a charged 404. 1 credit. A not-found is charged; failed upstream "
+            "category is a charged 404. 1 credit. A not-found is charged; failed "
             "calls and refused inputs are not. Pages take 10-90 s (deals up to about 90 s); "
             "set a client timeout of at least 240 s."
         ),
@@ -40298,7 +40298,7 @@ _COBASI_ENDPOINTS: tuple[Endpoint, ...] = (
             "brand, price, list_price (the regular price when a lower price applies), "
             "discount_percent, currency, available, rating, skus [{sku_id, name, price, "
             "list_price, discount_percent, available, best_choice}]}]. An unknown brand is a "
-            "charged 404. 1 credit. A not-found is charged; failed upstream calls and refused "
+            "charged 404. 1 credit. A not-found is charged; failed calls and refused "
             "inputs are not. Pages take 10-90 s (deals up to about 90 s); set a client "
             "timeout of at least 240 s."
         ),
@@ -40350,7 +40350,7 @@ _COBASI_ENDPOINTS: tuple[Endpoint, ...] = (
             "lower price applies), discount_percent, currency, available, rating, skus "
             "[{sku_id, name, price, list_price, discount_percent, available, best_choice}]}]. "
             "Cobasi publishes no validity dates for these deals. 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Pages take 10-90 s "
+            "charged; failed calls and refused inputs are not. Pages take 10-90 s "
             "(deals up to about 90 s); set a client timeout of at least 240 s."
         ),
         params=(
@@ -40395,7 +40395,7 @@ _COBASI_ENDPOINTS: tuple[Endpoint, ...] = (
             "latest_reviews (4 recent reviews, without reviewer names). available is a flag, "
             "not a unit count. Pix prices, per-store prices or units and marketplace sellers "
             "are not returned. An unknown product is a charged 404. 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Pages take 10-90 s "
+            "charged; failed calls and refused inputs are not. Pages take 10-90 s "
             "(deals up to about 90 s); set a client timeout of at least 240 s."
         ),
         params=(
@@ -40433,7 +40433,7 @@ _COBASI_ENDPOINTS: tuple[Endpoint, ...] = (
             "In Cobasi's own recent-review order, 4 per page: total, total_pages, "
             "average_rating, stars {1-5 counts}, recommend_percent and reviews [{date, "
             "purchase_date, rating, recommends, text}]. No reviewer names. 1 credit. Failed "
-            "upstream calls and refused inputs are not charged. Usually 2-6 s; set a client "
+            "fetches and refused inputs are not charged. Usually 2-6 s; set a client "
             "timeout of at least 60 s."
         ),
         params=(
@@ -40477,7 +40477,7 @@ _COBASI_ENDPOINTS: tuple[Endpoint, ...] = (
             "store of Grupo Petz Cobasi). Scavio fetches the public Cobasi page on request. "
             "with Cobasi's answers, 4 per page: total, total_pages and questions "
             "[{question_id, question, answer, answered_at}]. The answer's opening greeting, "
-            "which names the asker, is removed; no asker names. 1 credit. Failed upstream "
+            "which names the asker, is removed; no asker names. 1 credit. Failed "
             "calls and refused inputs are not charged. Usually 2-6 s; set a client timeout of "
             "at least 60 s."
         ),
@@ -40526,7 +40526,7 @@ _COBASI_ENDPOINTS: tuple[Endpoint, ...] = (
             "[{option_id, name, price (BRL), free, estimate}] (e.g. Econômica, Cobasi Já), "
             "for the quantity asked. Flags, not unit counts: Cobasi publishes no per-store "
             "stock or per-store prices. No options for the CEP returns empty lists. 1 credit. "
-            "Failed upstream calls and refused inputs are not charged. Usually 2-6 s; set a "
+            "Failed calls and refused inputs are not charged. Usually 2-6 s; set a "
             "client timeout of at least 60 s."
         ),
         params=(
@@ -40568,7 +40568,7 @@ _COBASI_ENDPOINTS: tuple[Endpoint, ...] = (
             "The search suggestions of Cobasi (cobasi.com.br, the Brazilian pet store of "
             "Grupo Petz Cobasi). Scavio fetches the public Cobasi page on request. for the "
             "start of a search: suggestions (up to 5 terms) and misspelled (Cobasi corrected "
-            "the spelling, e.g. racao for ração). 1 credit. Failed upstream calls and refused "
+            "the spelling, e.g. racao for ração). 1 credit. Failed calls and refused "
             "inputs are not charged. Usually 2-6 s; set a client timeout of at least 60 s."
         ),
         params=(
@@ -40596,7 +40596,7 @@ _COBASI_ENDPOINTS: tuple[Endpoint, ...] = (
             "stores (about 250) with store_id, slug, name, url, address {street, number, "
             "neighborhood, city, state, cep}, latitude, longitude and services (e.g. pickup "
             "in 45 minutes, vet pharmacy, grooming), narrowed by state and city. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Pages "
+            "not-found is charged; failed calls and refused inputs are not. Pages "
             "take 10-90 s (deals up to about 90 s); set a client timeout of at least 240 s."
         ),
         params=(
@@ -40630,7 +40630,7 @@ _COBASI_ENDPOINTS: tuple[Endpoint, ...] = (
             "address, latitude, longitude, phone, whatsapp (the store's WhatsApp link), hours "
             "[{day, opens, closes}] per weekday, holiday_hours, grooming_hours and vet_hours "
             "where offered, services, pet_services and online_scheduling. An unknown store is "
-            "a charged 404. 1 credit. A not-found is charged; failed upstream calls and "
+            "a charged 404. 1 credit. A not-found is charged; failed calls and "
             "refused inputs are not. Pages take 10-90 s (deals up to about 90 s); set a "
             "client timeout of at least 240 s."
         ),
@@ -40681,7 +40681,7 @@ _NETSHOES_ENDPOINTS: tuple[Endpoint, ...] = (
             "count}], min, max}], quick_filters, sort, filters_applied and notes. Also query "
             "and landing_page (a keyword the site sends to a landing page returns that page's "
             "products, and says so). No results is an empty 200 (charged). 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "2-30 s (slower when the site is busy); set a client timeout of at least 180 s."
         ),
         params=(
@@ -40788,7 +40788,7 @@ _NETSHOES_ENDPOINTS: tuple[Endpoint, ...] = (
             "review_count, badges, colors, flavors, sizes and other_colors [{product_id, "
             "image}]}], facets [{key, name, values [{value, label, count}], min, max}], "
             "quick_filters, sort, filters_applied and notes. Also slug and url. An unknown "
-            "list is a charged 404. 1 credit. A not-found is charged; failed upstream calls "
+            "list is a charged 404. 1 credit. A not-found is charged; failed calls "
             "and refused inputs are not. Usually 2-30 s (slower when the site is busy); set a "
             "client timeout of at least 180 s."
         ),
@@ -40895,7 +40895,7 @@ _NETSHOES_ENDPOINTS: tuple[Endpoint, ...] = (
             "breadcrumbs, specs [{name, value}], ncm, rating, review_count, "
             "percent_recommended and question_count. price is the card price; pix_price the "
             "Pix price where a Pix promotion applies. No marketing description. An unknown "
-            "product is a charged 404. 1 credit. A not-found is charged; failed upstream "
+            "product is a charged 404. 1 credit. A not-found is charged; failed "
             "calls and refused inputs are not. Usually 2-10 s; set a client timeout of at "
             "least 120 s."
         ),
@@ -40936,7 +40936,7 @@ _NETSHOES_ENDPOINTS: tuple[Endpoint, ...] = (
             "offer_count and offers [{seller {id, name, is_store, international}, available, "
             "price, pix_price, pix_promotion, list_price, discount_percent, installment, "
             "installments [{count, amount, total, interest_free}], free_shipping}]. An "
-            "unknown sku is a charged 404. 1 credit. A not-found is charged; failed upstream "
+            "unknown sku is a charged 404. 1 credit. A not-found is charged; failed "
             "calls and refused inputs are not. Usually 2-10 s; set a client timeout of at "
             "least 120 s."
         ),
@@ -40967,7 +40967,7 @@ _NETSHOES_ENDPOINTS: tuple[Endpoint, ...] = (
             "and, optionally, seller: sku, seller {id, name, is_store}, quantity (as the site "
             "gives it; it may be capped) and in_stock. Without seller_id the size's buy-box "
             "seller is used. Not a store count. 1 credit. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Usually 2-10 s; set a client timeout "
+            "fetches and refused inputs are not. Usually 2-10 s; set a client timeout "
             "of at least 120 s."
         ),
         params=(
@@ -41005,7 +41005,7 @@ _NETSHOES_ENDPOINTS: tuple[Endpoint, ...] = (
             "and CEP: sku, cep, seller, price, pix_price, currency, count, options [{type "
             "(NORMAL, COLLECT_MAGALU pickup ...), service, seller_id, cost, free, min_days, "
             "max_days, min_date, max_date}], lowest_cost, fastest and free_shipping_threshold "
-            "{min_order, missing, reached}. 1 credit. A not-found is charged; failed upstream "
+            "{min_order, missing, reached}. 1 credit. A not-found is charged; failed "
             "calls and refused inputs are not. Usually 2-10 s; set a client timeout of at "
             "least 120 s."
         ),
@@ -41052,7 +41052,7 @@ _NETSHOES_ENDPOINTS: tuple[Endpoint, ...] = (
             "values) and photos: product_code, page, page_size, total_pages, has_more, "
             "total_reviews, total_filtered, count and reviews [{review_id, rating, text, "
             "date, recommends, photo_count}]. No reviewer names. 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Usually 2-10 s; set a "
+            "charged; failed calls and refused inputs are not. Usually 2-10 s; set a "
             "client timeout of at least 120 s."
         ),
         params=(
@@ -41114,7 +41114,7 @@ _NETSHOES_ENDPOINTS: tuple[Endpoint, ...] = (
             "total_pages, has_more, total_questions, count and questions [{question, "
             "asked_at, answer, answered_at, answered_by (the seller, or the site's automated "
             "assistant), answered_by_ai}]. No asker names or emails. 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Usually 2-10 s; set a "
+            "charged; failed calls and refused inputs are not. Usually 2-10 s; set a "
             "client timeout of at least 120 s."
         ),
         params=(
@@ -41158,7 +41158,7 @@ _NETSHOES_ENDPOINTS: tuple[Endpoint, ...] = (
             "text and prices in BRL, as shown to a visitor who is not signed in. title, "
             "starts_at, ends_at, count and items [{position, product_id, name, url, image, "
             "available, seller_ids}]. The answer carries no prices: send a product_id to "
-            "product. 1 credit. A not-found is charged; failed upstream calls and refused "
+            "product. 1 credit. A not-found is charged; failed calls and refused "
             "inputs are not. Usually 2-10 s; set a client timeout of at least 120 s."
         ),
         credits=1,
@@ -41181,7 +41181,7 @@ _NETSHOES_ENDPOINTS: tuple[Endpoint, ...] = (
             "percent_recommended, product_quality_stamp, histogram, likert and the newest "
             "reviews [{rating, text, date, recommends}] without reviewer names. Contacts are "
             "not returned. An unknown seller is a charged 404. 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Usually 5-15 s; set a "
+            "charged; failed calls and refused inputs are not. Usually 5-15 s; set a "
             "client timeout of at least 120 s."
         ),
         params=(
@@ -41217,7 +41217,7 @@ _NETSHOES_ENDPOINTS: tuple[Endpoint, ...] = (
             "request; Netshoes has no public product API. Brazil: Portuguese (pt-BR) text and "
             "prices in BRL, as shown to a visitor who is not signed in. count and searches "
             "[{position, term}], as the site's search box lists them. 1 credit. A not-found "
-            "is charged; failed upstream calls and refused inputs are not. Usually 2-10 s; "
+            "is charged; failed calls and refused inputs are not. Usually 2-10 s; "
             "set a client timeout of at least 120 s."
         ),
         credits=1,
@@ -41249,7 +41249,7 @@ _ESTANTEVIRTUAL_ENDPOINTS: tuple[Endpoint, ...] = (
             "every copy of one ISBN; a one-copy listing without an ISBN group is kind listing "
             "with a copy_id. There is no work level: other editions are separate books. Also "
             "query. No results is an empty 200 (charged). 1 credit. A not-found is charged; "
-            "failed upstream calls and refused inputs are not. Usually 3-30 s (up to 70 s "
+            "failed calls and refused inputs are not. Usually 3-30 s (up to 70 s "
             "when the site is busy); set a client timeout of at least 180 s."
         ),
         params=(
@@ -41357,7 +41357,7 @@ _ESTANTEVIRTUAL_ENDPOINTS: tuple[Endpoint, ...] = (
             "review_count} (the copies grouped under the ISBN), listing_count and listings "
             "(single copies with the ISBN that the site did not group). The check digit is "
             "verified first. An ISBN with no copy on sale is a charged 404. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "3-30 s (up to 70 s when the site is busy); set a client timeout of at least 180 "
             "s."
         ),
@@ -41395,7 +41395,7 @@ _ESTANTEVIRTUAL_ENDPOINTS: tuple[Endpoint, ...] = (
             "names). No synopsis. A book (kind book, book_id ...-BK) is every copy of one "
             "ISBN; a one-copy listing without an ISBN group is kind listing with a copy_id. "
             "There is no work level: other editions are separate books. An unknown book is a "
-            "charged 404. 1 credit. A not-found is charged; failed upstream calls and refused "
+            "charged 404. 1 credit. A not-found is charged; failed calls and refused "
             "inputs are not. Usually 4-25 s; set a client timeout of at least 180 s."
         ),
         params=(
@@ -41441,7 +41441,7 @@ _ESTANTEVIRTUAL_ENDPOINTS: tuple[Endpoint, ...] = (
             "sellers: true, weight_grams}], facets and notes. The list carries no seller per "
             "copy: sellers: true adds each copy's seller with one extra call per copy, billed "
             "ceil((1 + copies) / 5) credits (10 copies = 3). Otherwise 1 credit. A not-found "
-            "is charged; failed upstream calls and refused inputs are not. Usually 2-10 s, "
+            "is charged; failed calls and refused inputs are not. Usually 2-10 s, "
             "10-60 s with sellers: true; set a client timeout of at least 180 s."
         ),
         params=(
@@ -41552,7 +41552,7 @@ _ESTANTEVIRTUAL_ENDPOINTS: tuple[Endpoint, ...] = (
             "installment, department, image, available, url, badges, seller {id, name, "
             "name_slug}, free_shipping, weight_grams, dimensions_cm and quantity (always 1: "
             "used copies are unique). An unknown copy is a charged 404. 1 credit. A not-found "
-            "is charged; failed upstream calls and refused inputs are not. Usually 4-25 s; "
+            "is charged; failed calls and refused inputs are not. Usually 4-25 s; "
             "set a client timeout of at least 180 s."
         ),
         params=(
@@ -41592,7 +41592,7 @@ _ESTANTEVIRTUAL_ENDPOINTS: tuple[Endpoint, ...] = (
             "cep, seller, price, currency, count, options [{type, service, seller_id, cost, "
             "free, min_days, max_days, min_date, max_date}] (the lowest-cost option the "
             "seller offers there) and free_shipping_threshold {min_order, missing, reached}. "
-            "1 credit. A not-found is charged; failed upstream calls and refused inputs are "
+            "1 credit. A not-found is charged; failed calls and refused inputs are "
             "not. Usually 2-10 s; set a client timeout of at least 120 s."
         ),
         params=(
@@ -41642,7 +41642,7 @@ _ESTANTEVIRTUAL_ENDPOINTS: tuple[Endpoint, ...] = (
             "percent_recommended, histogram, reviews (the newest, no reviewer names), "
             "catalogue_total and books (a page of 40 from its catalogue). No street address, "
             "ZIP, document number or contact is returned. An unknown seller is a charged 404. "
-            "1 credit. A not-found is charged; failed upstream calls and refused inputs are "
+            "1 credit. A not-found is charged; failed calls and refused inputs are "
             "not. Usually 4-25 s; set a client timeout of at least 180 s."
         ),
         params=(
@@ -41682,7 +41682,7 @@ _ESTANTEVIRTUAL_ENDPOINTS: tuple[Endpoint, ...] = (
             "publisher, year, isbn, book_language, condition (used / new), has_invoice, "
             "condition_notes (the seller's own notes on a used copy), price, installment, "
             "department, image, available, url, badges}]. 1 credit. A not-found is charged; "
-            "failed upstream calls and refused inputs are not. Usually 3-30 s (up to 70 s "
+            "failed calls and refused inputs are not. Usually 3-30 s (up to 70 s "
             "when the site is busy); set a client timeout of at least 180 s."
         ),
         params=(
@@ -41733,7 +41733,7 @@ _ESTANTEVIRTUAL_ENDPOINTS: tuple[Endpoint, ...] = (
             "to a visitor who is not signed in. By seller id, 10 per page, newest to oldest, "
             "optionally positive or negative: seller_id, page, total_pages, has_more, "
             "total_filtered, count and reviews [{rating, text, date, recommends}]. No "
-            "reviewer names. 1 credit. A not-found is charged; failed upstream calls and "
+            "reviewer names. 1 credit. A not-found is charged; failed calls and "
             "refused inputs are not. Usually 2-10 s; set a client timeout of at least 120 s."
         ),
         params=(
@@ -41779,7 +41779,7 @@ _ESTANTEVIRTUAL_ENDPOINTS: tuple[Endpoint, ...] = (
             "page: state, city, page, total, total_pages, has_more, count, sellers "
             "[{seller_id, name, active, member_since, city, state, free_shipping, rating, "
             "percent_recommended, url}], cities and states (the site's counts). City and "
-            "state; no address or contact. 1 credit. A not-found is charged; failed upstream "
+            "state; no address or contact. 1 credit. A not-found is charged; failed "
             "calls and refused inputs are not. Usually 4-25 s; set a client timeout of at "
             "least 180 s."
         ),
@@ -41833,7 +41833,7 @@ _ESTANTEVIRTUAL_ENDPOINTS: tuple[Endpoint, ...] = (
             "copy of one ISBN; a one-copy listing without an ISBN group is kind listing with "
             "a copy_id. There is no work level: other editions are separate books. Also "
             "category_slug and url. An unknown category is a charged 404. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "3-30 s (up to 70 s when the site is busy); set a client timeout of at least 180 "
             "s."
         ),
@@ -41948,7 +41948,7 @@ _ESTANTEVIRTUAL_ENDPOINTS: tuple[Endpoint, ...] = (
             "listing), book_id, copy_id, title, author, publisher, year, isbn, book_language, "
             "url, image, lowest_price, copies {used, new}, department, badges, rating, "
             "review_count}]. An unknown list is a charged 404. 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Usually 3-30 s (up to "
+            "charged; failed calls and refused inputs are not. Usually 3-30 s (up to "
             "70 s when the site is busy); set a client timeout of at least 180 s."
         ),
         params=(
@@ -42000,7 +42000,7 @@ _CEA_ENDPOINTS: tuple[Endpoint, ...] = (
             "figure: a round 100, 10000 or 99999 = plenty, 0 = none), price, list_price, "
             "discount_percent, pix_price}], categories, collection_ids (promotion collections "
             "by id) and release_date}] and notes. No results is an empty 200. Also query. 1 "
-            "credit. A not-found is charged; failed upstream calls and refused inputs are "
+            "credit. A not-found is charged; failed calls and refused inputs are "
             "not. Listings are large: usually 5-100 s; set a client timeout of at least 240 "
             "s."
         ),
@@ -42062,7 +42062,7 @@ _CEA_ENDPOINTS: tuple[Endpoint, ...] = (
             "plenty, 0 = none), price, list_price, discount_percent, pix_price}], categories, "
             "collection_ids (promotion collections by id) and release_date}] and notes. No "
             "results is an empty 200. Also category and url. 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Listings are large: "
+            "charged; failed calls and refused inputs are not. Listings are large: "
             "usually 5-100 s; set a client timeout of at least 240 s."
         ),
         params=(
@@ -42125,7 +42125,7 @@ _CEA_ENDPOINTS: tuple[Endpoint, ...] = (
             "(the site's capped figure: a round 100, 10000 or 99999 = plenty, 0 = none), "
             "price, list_price, discount_percent, pix_price}], categories, collection_ids "
             "(promotion collections by id) and release_date}] and notes. No results is an "
-            "empty 200. Also brand. 1 credit. A not-found is charged; failed upstream calls "
+            "empty 200. Also brand. 1 credit. A not-found is charged; failed calls "
             "and refused inputs are not. Listings are large: usually 5-100 s; set a client "
             "timeout of at least 240 s."
         ),
@@ -42190,7 +42190,7 @@ _CEA_ENDPOINTS: tuple[Endpoint, ...] = (
             "pix_price}], categories, collection_ids (promotion collections by id) and "
             "release_date}] and notes. No results is an empty 200. Also collection_id. "
             "Collections are given by id only. 1 credit. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Listings are large: usually 5-100 s; "
+            "fetches and refused inputs are not. Listings are large: usually 5-100 s; "
             "set a client timeout of at least 240 s."
         ),
         params=(
@@ -42244,7 +42244,7 @@ _CEA_ENDPOINTS: tuple[Endpoint, ...] = (
             "or ranges [{from, to, count}]}] (department, category, subcategory, type, "
             "gender, size, color, Marcas, material, price range and more, with product "
             "counts); param names the request field a value goes back into (category, brand). "
-            "1 credit. A not-found is charged; failed upstream calls and refused inputs are "
+            "1 credit. A not-found is charged; failed calls and refused inputs are "
             "not. Usually 2-15 s; set a client timeout of at least 120 s."
         ),
         params=(
@@ -42297,7 +42297,7 @@ _CEA_ENDPOINTS: tuple[Endpoint, ...] = (
             "Brasil page on request. For the start of a search: suggestions [{term, count, "
             "attributes [{key, value, label, value_label}]}] and top_searches [{term, count}] "
             "(without query: the top searches alone). 1 credit. A not-found is charged; "
-            "failed upstream calls and refused inputs are not. Usually 2-15 s; set a client "
+            "failed calls and refused inputs are not. Usually 2-15 s; set a client "
             "timeout of at least 120 s."
         ),
         params=(
@@ -42323,7 +42323,7 @@ _CEA_ENDPOINTS: tuple[Endpoint, ...] = (
             "fashion chain), Brazil only, pt-BR text, BRL prices. Scavio fetches the public "
             "C&A Brasil page on request. Returns count, node_count and categories "
             "[{category_id, name, path, url, children [...]}] over three levels: use path as "
-            "category. 1 credit. A not-found is charged; failed upstream calls and refused "
+            "category. 1 credit. A not-found is charged; failed calls and refused "
             "inputs are not. Usually 2-15 s; set a client timeout of at least 120 s."
         ),
         credits=1,
@@ -42348,7 +42348,7 @@ _CEA_ENDPOINTS: tuple[Endpoint, ...] = (
             "(material, fit, sleeve, made in...), collection_ids and release_date. No "
             "marketing description, EAN (empty on the site), Q&A, store units or price "
             "history; the reviews come from reviews. An unknown product is a charged 404. 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Usually 2-15 s; set a "
+            "charged; failed calls and refused inputs are not. Usually 2-15 s; set a "
             "client timeout of at least 120 s."
         ),
         params=(
@@ -42403,7 +42403,7 @@ _CEA_ENDPOINTS: tuple[Endpoint, ...] = (
             "stores near the CEP that can hand this size over) and messages [{code, text, "
             "status}] (e.g. the site's cannot-be-delivered notice). Read-only: nothing is "
             "added to a cart or ordered. An unknown sku is a charged 404. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "2-15 s; set a client timeout of at least 120 s."
         ),
         params=(
@@ -42442,7 +42442,7 @@ _CEA_ENDPOINTS: tuple[Endpoint, ...] = (
             "city, state, cep}, latitude, longitude, phone, hours [{day, opens, closes}]}]. "
             "Includes third-party pickup lockers and counters (Clique Retire, type "
             "partner_point) next to the C&A stores. 1 credit. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Usually 2-15 s; set a client timeout "
+            "fetches and refused inputs are not. Usually 2-15 s; set a client timeout "
             "of at least 120 s."
         ),
         params=(
@@ -42482,7 +42482,7 @@ _CEA_ENDPOINTS: tuple[Endpoint, ...] = (
             "can lag the page by up to 4 hours. Review text is the customer's own; reviewer "
             "names are never returned. No questions and answers. A product id the reviews do "
             "not know answers with no reviews (count 0, charged), or a charged 404. 1 credit. "
-            "A not-found is charged; failed upstream calls and refused inputs are not. "
+            "A not-found is charged; failed calls and refused inputs are not. "
             "Usually 2-20 s; set a client timeout of at least 180 s."
         ),
         params=(
@@ -42562,7 +42562,7 @@ _RENNER_ENDPOINTS: tuple[Endpoint, ...] = (
             "the site's counts, applied (the refinements in force), search_terms, sort, "
             "filters_applied and notes. Also query. No results is an empty 200 (charged). "
             "Search suggestions are not offered. 1 credit. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Listings are slow at the source: "
+            "fetches and refused inputs are not. Listings are slow at the source: "
             "usually 30-200 s; set a client timeout of at least 300 s."
         ),
         params=(
@@ -42625,7 +42625,7 @@ _RENNER_ENDPOINTS: tuple[Endpoint, ...] = (
             "refinements [{name, label, multi_select, values [{label, count, filter}]}] with "
             "the site's counts, applied (the refinements in force), search_terms, sort, "
             "filters_applied and notes. Also category. An unknown category is a charged 404. "
-            "1 credit. A not-found is charged; failed upstream calls and refused inputs are "
+            "1 credit. A not-found is charged; failed calls and refused inputs are "
             "not. Listings are slow at the source: usually 30-200 s; set a client timeout of "
             "at least 300 s."
         ),
@@ -42693,7 +42693,7 @@ _RENNER_ENDPOINTS: tuple[Endpoint, ...] = (
             "label, multi_select, values [{label, count, filter}]}] with the site's counts, "
             "applied (the refinements in force), search_terms, sort, filters_applied and "
             "notes. Also list. An unknown list is a charged 404. 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Listings are slow at "
+            "charged; failed calls and refused inputs are not. Listings are slow at "
             "the source: usually 30-200 s; set a client timeout of at least 300 s."
         ),
         params=(
@@ -42756,7 +42756,7 @@ _RENNER_ENDPOINTS: tuple[Endpoint, ...] = (
             "The rating is the aggregate (average and count); the reviews themselves come "
             "from reviews. Shipping quotes by CEP and the marketing description are not "
             "included. An unknown product is a "
-            "charged 404. 1 credit. A not-found is charged; failed upstream calls and refused "
+            "charged 404. 1 credit. A not-found is charged; failed calls and refused "
             "inputs are not. Usually 5-30 s; set a client timeout of at least 180 s."
         ),
         params=(
@@ -42803,7 +42803,7 @@ _RENNER_ENDPOINTS: tuple[Endpoint, ...] = (
             "discount_percent, installments {store_card, credit_card}, available, "
             "purchasable, out_of_stock, omni_stock, back_order, pre_order, pre_launch, "
             "discontinued, max_quantity and image. An unknown sku is a charged 404. 1 credit. "
-            "A not-found is charged; failed upstream calls and refused inputs are not. "
+            "A not-found is charged; failed calls and refused inputs are not. "
             "Usually 5-30 s; set a client timeout of at least 180 s."
         ),
         params=(
@@ -42850,7 +42850,7 @@ _RENNER_ENDPOINTS: tuple[Endpoint, ...] = (
             "complement, city, state}, phone (the chain's shared number: dial it and enter "
             "the store_number), hours}], excluded_count and notes. Stores outside the CEP's "
             "state that the site returns are left out and reported in a note. No coordinates "
-            "or distances. 1 credit. A not-found is charged; failed upstream calls and "
+            "or distances. 1 credit. A not-found is charged; failed calls and "
             "refused inputs are not. Usually 5-30 s; set a client timeout of at least 180 s."
         ),
         params=(
@@ -42889,7 +42889,7 @@ _RENNER_ENDPOINTS: tuple[Endpoint, ...] = (
             "lag the page by up to 4 hours. Review text is the customer's own; reviewer names "
             "are never returned. No questions and answers. A product id the reviews do not "
             "know is a charged 404, or answers with no reviews (count 0, charged). 1 credit. "
-            "A not-found is charged; failed upstream calls and refused inputs are not. "
+            "A not-found is charged; failed calls and refused inputs are not. "
             "Usually 2-20 s; set a client timeout of at least 180 s."
         ),
         params=(
@@ -42975,7 +42975,7 @@ _PICHAU_ENDPOINTS: tuple[Endpoint, ...] = (
             "label, count}]}] and filters_applied. Some keywords are sent by the site to one "
             "of its categories (e.g. cadeira gamer to cadeiras/gamer): the answer is then "
             "that category's grid, as the site shows it, with redirected_to {category, url}. "
-            "1 credit. A not-found is charged; failed upstream calls and refused inputs are "
+            "1 credit. A not-found is charged; failed calls and refused inputs are "
             "not. Listing pages took 5-170 s in Black Friday week (2026-11-27); set a client "
             "timeout of at least 240 s."
         ),
@@ -43039,7 +43039,7 @@ _PICHAU_ENDPOINTS: tuple[Endpoint, ...] = (
             "(simple, bundle), rating (0-5), rating_percent (0-100), review_count}], facets "
             "[{key, label, values [{value, label, count}]}] and filters_applied. Adds "
             "category_info {category_id, name, path, product_count, breadcrumbs}. An unknown "
-            "category is a charged 404. 1 credit. A not-found is charged; failed upstream "
+            "category is a charged 404. 1 credit. A not-found is charged; failed "
             "calls and refused inputs are not. Listing pages took 5-170 s in Black Friday "
             "week (2026-11-27); set a client timeout of at least 240 s."
         ),
@@ -43105,7 +43105,7 @@ _PICHAU_ENDPOINTS: tuple[Endpoint, ...] = (
             "(simple, bundle), rating (0-5), rating_percent (0-100), review_count}], facets "
             "[{key, label, values [{value, label, count}]}] and filters_applied. Adds "
             "brand_info {brand_id, name, slug}. An unknown brand is a charged 404. 1 credit. "
-            "A not-found is charged; failed upstream calls and refused inputs are not. "
+            "A not-found is charged; failed calls and refused inputs are not. "
             "Listing pages took 5-170 s in Black Friday week (2026-11-27); set a client "
             "timeout of at least 240 s."
         ),
@@ -43173,7 +43173,7 @@ _PICHAU_ENDPOINTS: tuple[Endpoint, ...] = (
             "campaign_info {campaign_id, slug, title, state, starts_at, ends_at} on a "
             "campaign; items[].offer is each product's countdown (ends_at, units_left, "
             "units_sold). An unknown campaign is a charged 404. 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Listing pages took "
+            "charged; failed calls and refused inputs are not. Listing pages took "
             "5-170 s in Black Friday week (2026-11-27); set a client timeout of at least 240 "
             "s."
         ),
@@ -43245,7 +43245,7 @@ _PICHAU_ENDPOINTS: tuple[Endpoint, ...] = (
             "shipping by CEP (Pichau quotes it in the cart), stores (one physical store, no "
             "per-store data), stock unit counts (not published) and the PC builder (Monte seu "
             "PC saves a draft build on each visit, so it is not used). An unknown product is "
-            "a charged 404. 1 credit. A not-found is charged; failed upstream calls and "
+            "a charged 404. 1 credit. A not-found is charged; failed calls and "
             "refused inputs are not. Usually 5-60 s; set a client timeout of at least 240 s."
         ),
         params=(
@@ -43289,7 +43289,7 @@ _PICHAU_ENDPOINTS: tuple[Endpoint, ...] = (
             "choice_count, choices [{product_id, sku, name, url_key, url, quantity, "
             "is_default, available, image}]}] (a prebuilt PC's or kit's parts), rating and "
             "review_count. An unknown product is a charged 404. 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Usually 30-160 s; set a client timeout of at least 240 s."
+            "charged; failed calls and refused inputs are not. Usually 30-160 s; set a client timeout of at least 240 s."
         ),
         params=(
             Param(
@@ -43326,7 +43326,7 @@ _PICHAU_ENDPOINTS: tuple[Endpoint, ...] = (
             "rating_percent (0-100), total_reviews, breakdown {5, 4, 3, 2, 1}, page, "
             "total_pages, has_more, count and reviews [{title, text, rating, date, "
             "verified_purchase, media [{type, url}]}]. No reviewer names. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "2-8 s; set a client timeout of at least 60 s."
         ),
         params=(
@@ -43377,9 +43377,9 @@ _PICHAU_ENDPOINTS: tuple[Endpoint, ...] = (
             "and price (fast) or by url_key / link (the product page is read first for its id "
             "and price): installments [{count, amount, total, discount_percent, "
             "discount_value, interest_free, label}] (Pichau discounts short card plans too), "
-            "price and product. 1 credit. A not-found is charged; failed upstream calls and "
+            "price and product. 1 credit. A not-found is charged; failed calls and "
             "refused inputs are not. Usually 2-8 s; set a client timeout of at least 60 s. By "
-            "url_key: 1 credit. A not-found is charged; failed upstream calls and refused "
+            "url_key: 1 credit. A not-found is charged; failed calls and refused "
             "inputs are not. Usually 5-60 s; set a client timeout of at least 240 s."
         ),
         params=(
@@ -43430,7 +43430,7 @@ _PICHAU_ENDPOINTS: tuple[Endpoint, ...] = (
             "the public Pichau page on request. As the coupons page lists them: coupons "
             "[{code, percent, kind, applies_to (product, category), valid_until, status, "
             "image}] and upcoming (announced, not active yet). 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Usually 5-60 s; set a "
+            "charged; failed calls and refused inputs are not. Usually 5-60 s; set a "
             "client timeout of at least 240 s."
         ),
         credits=1,
@@ -43447,7 +43447,7 @@ _PICHAU_ENDPOINTS: tuple[Endpoint, ...] = (
             "fetches the public Pichau page on request. Returns categories [{category_id, "
             "name, path, level, children}] as the site's menu shows them (all true: every "
             "node), with count and departments. Send a path to category. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "5-60 s; set a client timeout of at least 240 s."
         ),
         params=(
@@ -43475,7 +43475,7 @@ _PICHAU_ENDPOINTS: tuple[Endpoint, ...] = (
             "Returns terms [{term, count}] (how many products match), categories [{name, "
             "path, url}] and products [{name, url_key, url, image, price, available, "
             "pre_order}] (up to 10, as the box lists them). 1 credit. A not-found is charged; "
-            "failed upstream calls and refused inputs are not. Usually 30-160 s; set a client timeout of at least 240 s."
+            "failed calls and refused inputs are not. Usually 30-160 s; set a client timeout of at least 240 s."
         ),
         params=(
             Param(
@@ -43513,7 +43513,7 @@ _DAFITI_ENDPOINTS: tuple[Endpoint, ...] = (
             "marketplace (a partner store sells it; the store name comes from product or "
             "sizes)}] and notes. Also query. The site matches loosely, so a search with no "
             "close match can still list related products. 1 credit. A not-found is charged; "
-            "failed upstream calls and refused inputs are not. Listing pages are slow at the "
+            "failed calls and refused inputs are not. Listing pages are slow at the "
             "source: usually 15-160 s; set a client timeout of at least 240 s."
         ),
         params=(
@@ -43564,7 +43564,7 @@ _DAFITI_ENDPOINTS: tuple[Endpoint, ...] = (
             "categories, sponsored and marketplace (a partner store sells it; the store name "
             "comes from product or sizes)}] and notes. Also category, url and breadcrumbs. An "
             "unknown category is a charged 404. 1 credit. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Listing pages are slow at the source: "
+            "fetches and refused inputs are not. Listing pages are slow at the source: "
             "usually 15-160 s; set a client timeout of at least 240 s."
         ),
         params=(
@@ -43616,7 +43616,7 @@ _DAFITI_ENDPOINTS: tuple[Endpoint, ...] = (
             "site shows a Pix price), card_price, max_installments, categories, sponsored and "
             "marketplace (a partner store sells it; the store name comes from product or "
             "sizes)}] and notes. Also brand, url and breadcrumbs. An unknown brand is a "
-            "charged 404. 1 credit. A not-found is charged; failed upstream calls and refused "
+            "charged 404. 1 credit. A not-found is charged; failed calls and refused "
             "inputs are not. Listing pages are slow at the source: usually 15-160 s; set a "
             "client timeout of at least 240 s."
         ),
@@ -43669,7 +43669,7 @@ _DAFITI_ENDPOINTS: tuple[Endpoint, ...] = (
             "a Pix price), card_price, max_installments, categories, sponsored and "
             "marketplace (a partner store sells it; the store name comes from product or "
             "sizes)}] and notes. Also deal and url. 1 credit. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Listing pages are slow at the source: "
+            "fetches and refused inputs are not. Listing pages are slow at the source: "
             "usually 15-160 s; set a client timeout of at least 240 s."
         ),
         params=(
@@ -43716,7 +43716,7 @@ _DAFITI_ENDPOINTS: tuple[Endpoint, ...] = (
             "value}] (the short facts at the start of the description: composition, measures) "
             "and images. No marketing description, shipping quote or price history; the "
             "reviews come from reviews. An unknown product is a charged 404. 1 credit. A not-found is charged; "
-            "failed upstream calls and refused inputs are not. Usually 6-35 s; set a client "
+            "failed calls and refused inputs are not. Usually 6-35 s; set a client "
             "timeout of at least 240 s."
         ),
         params=(
@@ -43766,7 +43766,7 @@ _DAFITI_ENDPOINTS: tuple[Endpoint, ...] = (
             "delivered by Dafiti, drop_shipping: sent by the partner store), sold_by_dafiti, "
             "delivered_by_dafiti, store_name}], colors, categories and campaigns. A size sku "
             "also returns requested_size. Faster than product, for a stock check. An unknown "
-            "sku is a charged 404. 1 credit. A not-found is charged; failed upstream calls "
+            "sku is a charged 404. 1 credit. A not-found is charged; failed calls "
             "and refused inputs are not. Usually 2-15 s; set a client timeout of at least 120 "
             "s."
         ),
@@ -43807,7 +43807,7 @@ _DAFITI_ENDPOINTS: tuple[Endpoint, ...] = (
             "4 hours. Review text is the customer's own; reviewer names are never returned. "
             "No questions and answers. An unknown sku or product is a charged 404, or answers "
             "with no reviews (count 0, charged). 1 credit. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. By sku usually 2-20 s; by product_id "
+            "fetches and refused inputs are not. By sku usually 2-20 s; by product_id "
             "or link 10-70 s; set a client timeout of at least 240 s."
         ),
         params=(
@@ -43904,7 +43904,7 @@ _RIACHUELO_ENDPOINTS: tuple[Endpoint, ...] = (
             "[{id, label, multi_select, options [{label, value, count}]}] with the site's "
             "counts, price_range {min, max}, sort, filters_applied and notes. Also query. No "
             "results is an empty 200 (charged). Search suggestions are not offered. 1 credit. "
-            "A not-found is charged; failed upstream calls and refused inputs are not. "
+            "A not-found is charged; failed calls and refused inputs are not. "
             "Keyword searches are slow at the source: usually 5-90 s; set a client timeout of "
             "at least 300 s."
         ),
@@ -43969,7 +43969,7 @@ _RIACHUELO_ENDPOINTS: tuple[Endpoint, ...] = (
             "[{id, label, multi_select, options [{label, value, count}]}] with the site's "
             "counts, price_range {min, max}, sort, filters_applied and notes. Also category, "
             "title and breadcrumbs. An unknown category is a charged 404. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "3-35 s; set a client timeout of at least 180 s."
         ),
         params=(
@@ -44037,7 +44037,7 @@ _RIACHUELO_ENDPOINTS: tuple[Endpoint, ...] = (
             "price_range {min, max}, sort, filters_applied and notes. Also campaign, "
             "department, title and breadcrumbs. Campaign pages are seasonal and carry no "
             "start or end dates; an unknown or ended campaign is a charged 404. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "3-35 s; set a client timeout of at least 180 s."
         ),
         params=(
@@ -44106,7 +44106,7 @@ _RIACHUELO_ENDPOINTS: tuple[Endpoint, ...] = (
             "product page lists no stock per size (listing cards carry the per-size flags and "
             "units); more review pages, shipping quotes by CEP, store stock and the marketing "
             "description are not included. An unknown product is a charged 404. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "3-35 s; set a client timeout of at least 180 s."
         ),
         params=(
@@ -44156,7 +44156,7 @@ _PETZ_ENDPOINTS: tuple[Endpoint, ...] = (
             "variations [{product_id, sku, ean, name, url, price, list_price, "
             "discount_percent, subscription_price, available, selected}]}]. A keyword with no "
             "products returns total 0. Search suggestions are not offered. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Petz "
+            "not-found is charged; failed calls and refused inputs are not. Petz "
             "listing pages are slow: usually 50-150 s, up to about 245 s; set a client "
             "timeout of at least 300 s."
         ),
@@ -44210,7 +44210,7 @@ _PETZ_ENDPOINTS: tuple[Endpoint, ...] = (
             "(capped at 100), stock_capped, has_variations, variations [{product_id, sku, "
             "ean, name, url, price, list_price, discount_percent, subscription_price, "
             "available, selected}]}]. An unknown category is a charged 404. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Petz "
+            "not-found is charged; failed calls and refused inputs are not. Petz "
             "listing pages are slow: usually 50-150 s, up to about 245 s; set a client "
             "timeout of at least 300 s."
         ),
@@ -44263,7 +44263,7 @@ _PETZ_ENDPOINTS: tuple[Endpoint, ...] = (
             "stock_capped, has_variations, variations [{product_id, sku, ean, name, url, "
             "price, list_price, discount_percent, subscription_price, available, "
             "selected}]}]. An unknown brand is a charged 404. 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Petz listing pages "
+            "charged; failed calls and refused inputs are not. Petz listing pages "
             "are slow: usually 50-150 s, up to about 245 s; set a client timeout of at least "
             "300 s."
         ),
@@ -44318,7 +44318,7 @@ _PETZ_ENDPOINTS: tuple[Endpoint, ...] = (
             "variations [{product_id, sku, ean, name, url, price, list_price, "
             "discount_percent, subscription_price, available, selected}]}]. Petz publishes no "
             "validity dates for these deals. An unknown collection is a charged 404. 1 "
-            "credit. A not-found is charged; failed upstream calls and refused inputs are "
+            "credit. A not-found is charged; failed calls and refused inputs are "
             "not. Petz listing pages are slow: usually 50-150 s, up to about 245 s; set a "
             "client timeout of at least 300 s."
         ),
@@ -44369,7 +44369,7 @@ _PETZ_ENDPOINTS: tuple[Endpoint, ...] = (
             "stock_capped, on_promotion, is_combo, current, image}], each size or variant "
             "with its own prices and stock. Per-store stock and prices, the full review "
             "history, Pix prices, installments and shipping are not returned. An unknown "
-            "product is a charged 404. 1 credit. A not-found is charged; failed upstream "
+            "product is a charged 404. 1 credit. A not-found is charged; failed "
             "calls and refused inputs are not. Usually 30-95 s; set a client timeout of at "
             "least 300 s."
         ),
@@ -44409,7 +44409,7 @@ _PETZ_ENDPOINTS: tuple[Endpoint, ...] = (
             "state, cep}, phone, hours [{days, opens, closes, closed, open_24h}], pickup "
             "(online orders can be picked up there), service_codes and pet_codes (Petz's own "
             "codes), narrowed by state and city. 1 credit. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Usually 30-95 s; set a client timeout "
+            "fetches and refused inputs are not. Usually 30-95 s; set a client timeout "
             "of at least 300 s."
         ),
         params=(
@@ -44443,7 +44443,7 @@ _PETZ_ENDPOINTS: tuple[Endpoint, ...] = (
             "image, google_place_id, address {street, neighborhood, city, state, cep}, phone, "
             "hours [{days, opens, closes, closed, open_24h}], service_codes and pet_codes. An "
             "unknown store is a charged 404. 1 credit. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Usually 30-95 s; set a client timeout "
+            "fetches and refused inputs are not. Usually 30-95 s; set a client timeout "
             "of at least 300 s."
         ),
         params=(
@@ -44508,7 +44508,7 @@ _GLOBALINDUSTRIAL_ENDPOINTS: tuple[Endpoint, ...] = (
             "products), category, facets [{key, name, type (field, range, category), values}] "
             "and notes. Up to 42 products of a search listing; total is the full count. A "
             "keyword with no products returns total 0. 1 credit. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Usually 5-60 s; set a client timeout of "
+            "fetches and refused inputs are not. Usually 5-60 s; set a client timeout of "
             "at least 180 s."
         ),
         params=(
@@ -44572,7 +44572,7 @@ _GLOBALINDUSTRIAL_ENDPOINTS: tuple[Endpoint, ...] = (
             "category {name, path, url, leaf, breadcrumbs}, total, facets [{key, name, type "
             "(field, range, category), values}], filters_selected and notes. Results come in "
             "the site's default order. An unknown category is a charged 404. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "5-60 s; set a client timeout of at least 180 s."
         ),
         params=(
@@ -44642,7 +44642,7 @@ _GLOBALINDUSTRIAL_ENDPOINTS: tuple[Endpoint, ...] = (
             "top-level category). Brand names are matched as Global Industrial writes them; an "
             "all-lowercase or all-uppercase name is also tried with the usual capitalisation. A "
             "brand with no products is a charged 404. 1 credit. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Usually 5-60 s; set a client timeout of "
+            "fetches and refused inputs are not. Usually 5-60 s; set a client timeout of "
             "at least 180 s."
         ),
         params=(
@@ -44697,7 +44697,7 @@ _GLOBALINDUSTRIAL_ENDPOINTS: tuple[Endpoint, ...] = (
             "count selling units, unit_price is per piece and package_price per selling unit. A "
             "MAP-priced item shows \"See price in cart\" instead of a price: its price fields are "
             "null and map_pricing is true. Reviews and questions are not included. An unknown "
-            "product is a charged 404. 1 credit. A not-found is charged; failed upstream calls "
+            "product is a charged 404. 1 credit. A not-found is charged; failed calls "
             "and refused inputs are not. Usually 5-60 s; set a client timeout of at least 180 "
             "s."
         ),
@@ -44762,7 +44762,7 @@ _GLOBALINDUSTRIAL_ENDPOINTS: tuple[Endpoint, ...] = (
             "sub-category counts in categories and facets [{key, name, type (field, range, "
             "category), values}]. Clearance items carry price_type clearance, clearance_price, "
             "was_price and, where the site limits it, max_order_quantity. 1 credit. A not-found "
-            "is charged; failed upstream calls and refused inputs are not. Usually 5-60 s; set "
+            "is charged; failed calls and refused inputs are not. Usually 5-60 s; set "
             "a client timeout of at least 180 s."
         ),
         params=(
@@ -44825,7 +44825,7 @@ _MSC_ENDPOINTS: tuple[Endpoint, ...] = (
             "value_count, values [{value, count}]}] (up to 50 values each), note. Also query "
             "and redirected_to ({type: product, msc_number, url} when MSC answers an MSC# "
             "search with the product page; then items holds that product). A keyword with no "
-            "products returns total 0. 5 credits. A not-found is charged; failed upstream calls "
+            "products returns total 0. 5 credits. A not-found is charged; failed calls "
             "and refused inputs are not. Usually 4-30 s, up to about 120 s; set a client timeout of at least 150 s."
         ),
         params=(
@@ -44884,7 +44884,7 @@ _MSC_ENDPOINTS: tuple[Endpoint, ...] = (
             "counts), ratings [{stars, count}], attributes [{name, value_count, values [{value, "
             "count}]}] (up to 50 values each), note. Also navid, category {name, navid, url} "
             "and breadcrumbs [{name, navid, url}] (from the top level down). An unknown navid "
-            "is a charged 404. 5 credits. A not-found is charged; failed upstream calls and "
+            "is a charged 404. 5 credits. A not-found is charged; failed calls and "
             "refused inputs are not. Usually 4-30 s, up to about 120 s; set a client timeout of at least 150 s."
         ),
         params=(
@@ -44949,7 +44949,7 @@ _MSC_ENDPOINTS: tuple[Endpoint, ...] = (
             "sheets), compliance {prop65, prop65_warning, notices}, alternative_msc_numbers "
             "(the alternates MSC lists), note. Review text, account pricing, delivery estimates "
             "and per-branch stock (MSC does not publish it) are not returned. An unknown MSC# "
-            "is a charged 404. 5 credits. A not-found is charged; failed upstream calls and "
+            "is a charged 404. 5 credits. A not-found is charged; failed calls and "
             "refused inputs are not. Usually 4-30 s, up to about 120 s; set a client timeout of at least 150 s."
         ),
         params=(
@@ -44988,7 +44988,7 @@ _MSC_ENDPOINTS: tuple[Endpoint, ...] = (
             "Returns country, currency, list, name, url, heading, count, items [{position, "
             "msc_number, order_number (MSC's order number for the offer), name, label, "
             "sale_price, currency, image, url}], note. MSC publishes no end dates on these "
-            "lists. 5 credits. A not-found is charged; failed upstream calls and refused inputs "
+            "lists. 5 credits. A not-found is charged; failed calls and refused inputs "
             "are not. Usually about 4 s, up to about 120 s; set a client timeout of at least 150 s."
         ),
         params=(
@@ -45021,7 +45021,7 @@ _MSC_ENDPOINTS: tuple[Endpoint, ...] = (
             "location_types [{type, count}], locations [{name, types, affiliate, address "
             "{line1, line2, city, state, zip, country}, phones {toll_free, local, fax, other "
             "[{label, number}]}, website}], note. 5 credits. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Usually about 4 s, up to about 120 s; set a client timeout of at least 150 s."
+            "fetches and refused inputs are not. Usually about 4 s, up to about 120 s; set a client timeout of at least 150 s."
         ),
         params=(
             Param(
@@ -45085,7 +45085,7 @@ _ZORO_ENDPOINTS: tuple[Endpoint, ...] = (
             "order_multiple_price the price of one such multiple (order_multiple_price_source: "
             "page, as the product page gives it, or computed, unit_price x order_multiple). A "
             "keyword without products returns total 0. 1 credit. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Usually 5-60 s; set a client timeout of "
+            "fetches and refused inputs are not. Usually 5-60 s; set a client timeout of "
             "at least 180 s."
         ),
         params=(
@@ -45133,7 +45133,7 @@ _ZORO_ENDPOINTS: tuple[Endpoint, ...] = (
             "order_multiple_price the price of one such multiple (order_multiple_price_source: "
             "page, as the product page gives it, or computed, unit_price x order_multiple). An "
             "unknown category is a charged 404. 1 credit. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Usually 5-60 s; set a client timeout of "
+            "fetches and refused inputs are not. Usually 5-60 s; set a client timeout of "
             "at least 180 s."
         ),
         params=(
@@ -45198,7 +45198,7 @@ _ZORO_ENDPOINTS: tuple[Endpoint, ...] = (
             "Zoro sells the item in multiples of, order_multiple_price the price of one such "
             "multiple (order_multiple_price_source: page, as the product page gives it, or "
             "computed, unit_price x order_multiple). A brand without products is a charged 404. "
-            "1 credit. A not-found is charged; failed upstream calls and refused inputs are "
+            "1 credit. A not-found is charged; failed calls and refused inputs are "
             "not. Usually 5-60 s; set a client timeout of at least 180 s."
         ),
         params=(
@@ -45250,7 +45250,7 @@ _ZORO_ENDPOINTS: tuple[Endpoint, ...] = (
             "selling units Zoro sells the item in multiples of, order_multiple_price the price "
             "of one such multiple (order_multiple_price_source: page, as the product page gives "
             "it, or computed, unit_price x order_multiple). An unknown Zoro number is a charged "
-            "404. 1 credit. A not-found is charged; failed upstream calls and refused inputs "
+            "404. 1 credit. A not-found is charged; failed calls and refused inputs "
             "are not. Usually 5-60 s; set a client timeout of at least 180 s."
         ),
         params=(
@@ -45289,7 +45289,7 @@ _ZORO_ENDPOINTS: tuple[Endpoint, ...] = (
             "can_back_order, orderable, min_order_qty, inventory_units (Zoro does not show unit "
             "counts: null), price {unit_price, price_unit, package_qty, order_multiple, "
             "order_multiple_price, currency}. An unknown Zoro number is a charged 404. 1 "
-            "credit. A not-found is charged; failed upstream calls and refused inputs are not. "
+            "credit. A not-found is charged; failed calls and refused inputs are not. "
             "Usually 60-120 s, up to about 230 s when Zoro is slow; set a client timeout of at "
             "least 240 s."
         ),
@@ -45332,7 +45332,7 @@ _ZORO_ENDPOINTS: tuple[Endpoint, ...] = (
             "bottom_line, created_at, updated_at, verified_buyer, verified_reviewer, "
             "staff_reviewer, disclosure, helpful_votes, not_helpful_votes, media_count}]. "
             "Deeper pages are not offered. No reviewer names or locations. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "60-120 s, up to about 230 s when Zoro is slow; set a client timeout of at least "
             "240 s."
         ),
@@ -45392,7 +45392,7 @@ _BSTOCK_ENDPOINTS: tuple[Endpoint, ...] = (
             "badge), location {city, state, country, region}, image}] and notes. Amounts are "
             "in each listing's currency. Open listings: closed and sold lots and their final "
             "prices are not available. Search suggestions are not offered. No results is an "
-            "empty 200 (charged). 1 credit. A not-found is charged; failed upstream calls and "
+            "empty 200 (charged). 1 credit. A not-found is charged; failed calls and "
             "refused inputs are not. Usually 1-10 s; set a client timeout of at least 180 s."
         ),
         params=(
@@ -45539,7 +45539,7 @@ _BSTOCK_ENDPOINTS: tuple[Endpoint, ...] = (
             "needs a buyer account. Make-an-offer listings (pricing_strategy MAKE_AN_OFFER) "
             "show their details to signed-in buyers: lot answers them, like an unknown id, "
             "with a charged 404 (their search listing carries the summary). An unknown lot is "
-            "a charged 404. 1 credit. A not-found is charged; failed upstream calls and "
+            "a charged 404. 1 credit. A not-found is charged; failed calls and "
             "refused inputs are not. Usually 3-45 s; set a client timeout of at least 180 s."
         ),
         params=(
@@ -45578,7 +45578,7 @@ _BSTOCK_ENDPOINTS: tuple[Endpoint, ...] = (
             "is not signed in sees them. The storefronts with open listings right now: count, "
             "total_open_listings, storefronts [{id, name, value, open_listings, lot_source}] "
             "and notes. id, value or name is search's storefront input. 1 credit. A not-found "
-            "is charged; failed upstream calls and refused inputs are not. Usually 1-10 s; "
+            "is charged; failed calls and refused inputs are not. Usually 1-10 s; "
             "set a client timeout of at least 180 s."
         ),
         credits=1,
@@ -45600,7 +45600,7 @@ _BSTOCK_ENDPOINTS: tuple[Endpoint, ...] = (
             "shipment_types, regions [{value, path, count}], manufacturers, listing_types and "
             "deals ([{value, count}] each), storefront_count and notes. Each value is the "
             "input of the search field of the same name. 1 credit. A not-found is charged; "
-            "failed upstream calls and refused inputs are not. Usually 1-10 s; set a client "
+            "failed calls and refused inputs are not. Usually 1-10 s; set a client "
             "timeout of at least 180 s."
         ),
         credits=1,
@@ -45637,7 +45637,7 @@ _MCMASTER_ENDPOINTS: tuple[Endpoint, ...] = (
             "compliance are null and the note says so. McMaster-Carr sells under its own part "
             "numbers: no manufacturer part numbers or UPCs are shown, and it has no reviews, "
             "stores, store stock or deals. CAD and PDF files are not returned. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "8-30 s; a part number the site does not know is not answered (an unbilled 502 "
             "after about 2 minutes); set a client timeout of at least 180 s."
         ),
@@ -45692,7 +45692,7 @@ _MCMASTER_ENDPOINTS: tuple[Endpoint, ...] = (
             "time limit: narrow them with a family tile or facet slug. McMaster-Carr sells "
             "under its own part numbers: no manufacturer part numbers or UPCs are shown, and "
             "it has no reviews, stores, store stock or deals. CAD and PDF files are not "
-            "returned. 1 credit. A not-found is charged; failed upstream calls and refused "
+            "returned. 1 credit. A not-found is charged; failed calls and refused "
             "inputs are not. Listing pages are large and slow: usually 10-80 s, up to about "
             "240 s; set a client timeout of at least 300 s."
         ),
@@ -45748,7 +45748,7 @@ _MCMASTER_ENDPOINTS: tuple[Endpoint, ...] = (
             "request. As the home page lists it: count, categories [{name, slug, url}]; slug "
             "is the category input of the search endpoint, which returns the deeper levels "
             "(product families with product counts). 1 credit. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Usually 3-40 s; set a client timeout "
+            "fetches and refused inputs are not. Usually 3-40 s; set a client timeout "
             "of at least 180 s."
         ),
         credits=1,
@@ -45784,7 +45784,7 @@ _SALLYBEAUTY_ENDPOINTS: tuple[Endpoint, ...] = (
             "price_ranges [{label, min, max, count}] and filters_applied. When the site sends "
             "a keyword to one of its categories or straight to a product, redirected_to "
             "{type, category or product_id, url} says so (a category is then listed with your "
-            "paging and sort). 1 credit. A not-found is charged; failed upstream calls and "
+            "paging and sort). 1 credit. A not-found is charged; failed calls and "
             "refused inputs are not. Usually 3-20 s; set a client timeout of at least 180 s."
         ),
         params=(
@@ -45880,7 +45880,7 @@ _SALLYBEAUTY_ENDPOINTS: tuple[Endpoint, ...] = (
             "pickup_eligible, same_day_delivery_eligible (CosmoProf)}], facets [{name, "
             "attribute_id, values [{value, count, selected}]}] (send to filters), "
             "price_ranges [{label, min, max, count}] and filters_applied. An unknown category "
-            "id is a charged 404. 1 credit. A not-found is charged; failed upstream calls and "
+            "id is a charged 404. 1 credit. A not-found is charged; failed calls and "
             "refused inputs are not. Usually 3-20 s; set a client timeout of at least 180 s."
         ),
         params=(
@@ -45979,7 +45979,7 @@ _SALLYBEAUTY_ENDPOINTS: tuple[Endpoint, ...] = (
             "pickup_eligible, same_day_delivery_eligible (CosmoProf)}], facets [{name, "
             "attribute_id, values [{value, count, selected}]}] (send to filters), "
             "price_ranges [{label, min, max, count}] and filters_applied. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. Usually "
+            "not-found is charged; failed calls and refused inputs are not. Usually "
             "3-20 s; set a client timeout of at least 180 s."
         ),
         params=(
@@ -46079,7 +46079,7 @@ _SALLYBEAUTY_ENDPOINTS: tuple[Endpoint, ...] = (
             "the catalogue facts (name, brand_url, upc, manufacturer, rating, variations with "
             "each size's sku and upc, ingredients, prop65_warning, badges) with price and "
             "availability null. An unknown product is a charged 404. 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Usually 3-20 s; set a "
+            "charged; failed calls and refused inputs are not. Usually 3-20 s; set a "
             "client timeout of at least 180 s."
         ),
         params=(
@@ -46129,7 +46129,7 @@ _SALLYBEAUTY_ENDPOINTS: tuple[Endpoint, ...] = (
             "ZIP / postal code or a point, within 15, 30, 50 or 100 miles, ordered by "
             "distance: store_id, name, address {line1, line2, city, state, postal_code, "
             "country}, latitude, longitude, distance_miles, phone, hours [{day, hours}], "
-            "pickup_eligible and url. 1 credit. A not-found is charged; failed upstream calls "
+            "pickup_eligible and url. 1 credit. A not-found is charged; failed calls "
             "and refused inputs are not. Usually 3-20 s; set a client timeout of at least 180 "
             "s."
         ),
@@ -46193,7 +46193,7 @@ _SALLYBEAUTY_ENDPOINTS: tuple[Endpoint, ...] = (
             "with sizes is stocked per size: send a size's sku (a product with sizes is an "
             "unbilled 400 listing them). CosmoProf sites are refused (400): their store stock "
             "is for signed-in professionals. 1 credit. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Usually 3-20 s; set a client timeout "
+            "fetches and refused inputs are not. Usually 3-20 s; set a client timeout "
             "of at least 180 s."
         ),
         params=(
@@ -46273,7 +46273,7 @@ _SALLYBEAUTY_ENDPOINTS: tuple[Endpoint, ...] = (
             "is not covered. for what a shopper has typed: phrases, products [{product_id, "
             "name, brand, category, url, image, price, currency, rating, review_count, "
             "in_stock}], brands and popular_searches. 1 credit. A not-found is charged; "
-            "failed upstream calls and refused inputs are not. Usually 3-20 s; set a client "
+            "failed calls and refused inputs are not. Usually 3-20 s; set a client "
             "timeout of at least 180 s."
         ),
         params=(
@@ -46313,7 +46313,7 @@ _SALLYBEAUTY_ENDPOINTS: tuple[Endpoint, ...] = (
             "is not covered. brands [{name, slug, url}] (about 370 on Sally Beauty, 140 on "
             "CosmoProf). List a brand's products with search filters (ValueBrand on Sally "
             "Beauty, brandcustom on CosmoProf). 1 credit. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Usually 3-20 s; set a client timeout "
+            "fetches and refused inputs are not. Usually 3-20 s; set a client timeout "
             "of at least 180 s."
         ),
         params=(
@@ -46412,7 +46412,7 @@ _LIQUIDATION_ENDPOINTS: tuple[Endpoint, ...] = (
             "number_of_bids, shipping, auction_type and lot_price) and notes. Amounts in USD, "
             "or CAD for lots in Canadian warehouses. Search suggestions are not offered. No "
             "results is an empty 200 (charged). 1 credit. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Usually 3-60 s; set a client timeout "
+            "fetches and refused inputs are not. Usually 3-60 s; set a client timeout "
             "of at least 180 s."
         ),
         params=(
@@ -46537,7 +46537,7 @@ _LIQUIDATION_ENDPOINTS: tuple[Endpoint, ...] = (
             "has_manifest, images, description (plain text), attributes and notes. Bidder "
             "identities are not returned. A closed or unknown auction is a charged 404 "
             "(closed lists a seller's closed lots). 1 credit. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Usually 3-60 s; set a client timeout "
+            "fetches and refused inputs are not. Usually 3-60 s; set a client timeout "
             "of at least 180 s."
         ),
         params=(
@@ -46578,7 +46578,7 @@ _LIQUIDATION_ENDPOINTS: tuple[Endpoint, ...] = (
             "model, category, upc, asin, lpn and the seller's price columns such as "
             "retail_price, ext_retail_price, total_retail_price) and notes. Columns differ by "
             "seller. A lot without a manifest is a charged 404. 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Usually 1-10 s; set a "
+            "charged; failed calls and refused inputs are not. Usually 1-10 s; set a "
             "client timeout of at least 180 s."
         ),
         params=(
@@ -46619,7 +46619,7 @@ _LIQUIDATION_ENDPOINTS: tuple[Endpoint, ...] = (
             "seller, location_state, condition, packages, items, currency, final_bid, "
             "sealed_bid, bids, views, est_retail}], facets and notes. The site shows no close "
             "date for closed lots and does not apply keywords to them. 1 credit. A not-found "
-            "is charged; failed upstream calls and refused inputs are not. Usually 3-60 s; "
+            "is charged; failed calls and refused inputs are not. Usually 3-60 s; "
             "set a client timeout of at least 180 s."
         ),
         params=(
@@ -46701,7 +46701,7 @@ _FERGUSON_ENDPOINTS: tuple[Endpoint, ...] = (
             "keyword Ferguson sends straight to a category answers that category's "
             "products with redirected_to {category_path, name, url}. A keyword with no "
             "products returns total 0. A not-found is charged (2 credits); failed "
-            "upstream calls and refused inputs are not. Usually 30-60 s (Ferguson's "
+            "fetches and refused inputs are not. Usually 30-60 s (Ferguson's "
             "results pages are large); set a client timeout of at least 240 s."
         ),
         params=(
@@ -46763,7 +46763,7 @@ _FERGUSON_ENDPOINTS: tuple[Endpoint, ...] = (
             "(Ferguson adds them after its page loads): use the product endpoint for "
             "an item's price. Store pickup counts depend on the store Ferguson picks "
             "for the visitor and are not returned. An unknown category is a charged "
-            "404. A not-found is charged (2 credits); failed upstream calls and "
+            "404. A not-found is charged (2 credits); failed calls and "
             "refused inputs are not. Usually 30-60 s (Ferguson's results pages are "
             "large); set a client timeout of at least 240 s."
         ),
@@ -46825,7 +46825,7 @@ _FERGUSON_ENDPOINTS: tuple[Endpoint, ...] = (
             "Items Ferguson prices for signed-in customers only answer price null with "
             "a note. Reviews, questions and store pickup counts are not returned. An "
             "unknown item is a charged 404 (2 credits). A not-found is charged (2 "
-            "credits); failed upstream calls and refused inputs are not. Usually 10-25 "
+            "credits); failed calls and refused inputs are not. Usually 10-25 "
             "s; set a client timeout of at least 180 s."
         ),
         params=(
@@ -46894,7 +46894,7 @@ _SUPPLYHOUSE_ENDPOINTS: tuple[Endpoint, ...] = (
             "price, special_price}] SupplyHouse's quantity-break prices as given; "
             "price_hidden true when SupplyHouse does not show the price on the page "
             "(no price returned). A keyword without products returns total 0. 1 "
-            "credit. A not-found is charged; failed upstream calls and refused inputs "
+            "credit. A not-found is charged; failed calls and refused inputs "
             "are not. SupplyHouse pages are slow: usually 20-120 s, up to about 240 s. "
             "Set a client timeout of at least 250 s."
         ),
@@ -46956,7 +46956,7 @@ _SUPPLYHOUSE_ENDPOINTS: tuple[Endpoint, ...] = (
             "price_tiers [{tier, quantity_break, price, special_price}] SupplyHouse's "
             "quantity-break prices as given; price_hidden true when SupplyHouse does "
             "not show the price on the page (no price returned). An unknown category "
-            "is a charged 404. 1 credit. A not-found is charged; failed upstream calls "
+            "is a charged 404. 1 credit. A not-found is charged; failed calls "
             "and refused inputs are not. SupplyHouse pages are slow: usually 20-120 s, "
             "up to about 240 s. Set a client timeout of at least 250 s."
         ),
@@ -47014,7 +47014,7 @@ _SUPPLYHOUSE_ENDPOINTS: tuple[Endpoint, ...] = (
             "price_tiers [{tier, quantity_break, price, special_price}] SupplyHouse's "
             "quantity-break prices as given; price_hidden true when SupplyHouse does "
             "not show the price on the page (no price returned). An unknown brand is a "
-            "charged 404. 1 credit. A not-found is charged; failed upstream calls and "
+            "charged 404. 1 credit. A not-found is charged; failed calls and "
             "refused inputs are not. SupplyHouse pages are slow: usually 20-120 s, up "
             "to about 240 s. Set a client timeout of at least 250 s."
         ),
@@ -47077,7 +47077,7 @@ _SUPPLYHOUSE_ENDPOINTS: tuple[Endpoint, ...] = (
             "quantity-break prices as given; price_hidden true when SupplyHouse does "
             "not show the price on the page (no price returned). Delivery dates for a "
             "ZIP code are not returned. An unknown SKU is a charged 404. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. "
+            "not-found is charged; failed calls and refused inputs are not. "
             "SupplyHouse pages are slow: usually 20-120 s, up to about 240 s. Set a "
             "client timeout of at least 250 s."
         ),
@@ -47120,7 +47120,7 @@ _SUPPLYHOUSE_ENDPOINTS: tuple[Endpoint, ...] = (
             "comments, created_at, verified_buyer, helpful_votes, not_helpful_votes, "
             "photos, merchant_response, merchant_response_date}], notes. No reviewer "
             "names or locations. An unknown SKU is a charged 404. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. "
+            "not-found is charged; failed calls and refused inputs are not. "
             "SupplyHouse pages are slow: usually 20-120 s, up to about 240 s. Set a "
             "client timeout of at least 250 s."
         ),
@@ -47171,7 +47171,7 @@ _SUPPLYHOUSE_ENDPOINTS: tuple[Endpoint, ...] = (
             "answer, created_at, is_expert (SupplyHouse staff), verified_buyer, "
             "helpful_votes, not_helpful_votes}]}], notes. No asker or answerer names "
             "or locations. An unknown SKU is a charged 404. 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. SupplyHouse "
+            "charged; failed calls and refused inputs are not. SupplyHouse "
             "pages are slow: usually 20-120 s, up to about 240 s. Set a client timeout "
             "of at least 250 s."
         ),
@@ -47219,7 +47219,7 @@ _SUPPLYHOUSE_ENDPOINTS: tuple[Endpoint, ...] = (
             "total_nodes, categories [{id, name, menu_name, path, url, image, "
             "documents, children}], notes. Ask category with a path for a department's "
             "subcategories and products. 1 credit. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Usually 5-30 s; set a client "
+            "fetches and refused inputs are not. Usually 5-30 s; set a client "
             "timeout of at least 180 s."
         ),
         credits=1,
@@ -47268,7 +47268,7 @@ _DIGIKEY_ENDPOINTS: tuple[Endpoint, ...] = (
             "(the values filters takes), category, breadcrumbs, applied and "
             "filter_check ({<filter id>: applied | not_applied | unknown}). Also "
             "country, currency, language, query, category_id, filters, note. 2 "
-            "credits. A not-found is charged what it spent; failed upstream calls and "
+            "credits. A not-found is charged what it spent; failed calls and "
             "refused inputs are not. Usually 10-40 s, up to about 200 s when DigiKey "
             "is slow; set a client timeout of at least 300 s."
         ),
@@ -47344,7 +47344,7 @@ _DIGIKEY_ENDPOINTS: tuple[Endpoint, ...] = (
             "(DigiKey's \"You May Also Be Interested In\" list) and substitutes (when "
             "DigiKey's page lists them, with DigiKey's substitute type), note. An "
             "unknown product is a charged 404. A not-found is charged what it spent; "
-            "failed upstream calls and refused inputs are not. Usually 10-40 s, up to "
+            "failed calls and refused inputs are not. Usually 10-40 s, up to "
             "about 200 s when DigiKey is slow; set a client timeout of at least 300 s."
         ),
         params=(
@@ -47406,7 +47406,7 @@ _DIGIKEY_ENDPOINTS: tuple[Endpoint, ...] = (
             "(category, categories, breadcrumbs). leaf true marks a category whose "
             "rows search returns (search with category_id). Also country, currency, "
             "language, note. An unknown category id is a charged 404. 2 credits. A "
-            "not-found is charged what it spent; failed upstream calls and refused "
+            "not-found is charged what it spent; failed calls and refused "
             "inputs are not. Usually 10-40 s, up to about 200 s when DigiKey is slow; "
             "set a client timeout of at least 300 s."
         ),
@@ -47468,7 +47468,7 @@ _MOUSER_ENDPOINTS: tuple[Endpoint, ...] = (
             "(keyword searches), facets [{name, values}] (category listings), "
             "breadcrumbs, note. A keyword with no parts returns total 0; an unknown "
             "category is a charged 404. 2 credits. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Mouser pages are slow: usually "
+            "fetches and refused inputs are not. Mouser pages are slow: usually "
             "30-160 s, up to about 240 s; set a client timeout of at least 300 s."
         ),
         params=(
@@ -47538,7 +47538,7 @@ _MOUSER_ENDPOINTS: tuple[Endpoint, ...] = (
             "change notices), compliance {ushts, mxhts, eccn}, country_of_origin, "
             "assembly_country_of_origin, country_of_diffusion, breadcrumbs, category, "
             "note. An unknown part number is a charged 404. 2 credits. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Mouser pages "
+            "charged; failed calls and refused inputs are not. Mouser pages "
             "are slow: usually 30-160 s, up to about 240 s; set a client timeout of at "
             "least 300 s."
         ),
@@ -47586,7 +47586,7 @@ _MOUSER_ENDPOINTS: tuple[Endpoint, ...] = (
             "subcategory_count, categories [{name, category, url, groups [{name, "
             "category, url, subcategories [{name, category, url, product_count}]}]}], "
             "note. Any category value is the input of search, in either market. 2 "
-            "credits. A not-found is charged; failed upstream calls and refused inputs "
+            "credits. A not-found is charged; failed calls and refused inputs "
             "are not. Mouser pages are slow: usually 30-160 s, up to about 240 s; set "
             "a client timeout of at least 300 s."
         ),
@@ -47617,7 +47617,7 @@ _MOUSER_ENDPOINTS: tuple[Endpoint, ...] = (
             "slug, url, logo, ecia_authorized, sections [{name, url}], products_url, "
             "newest_products_url, categories [{name, category (the input of search), "
             "url}], note. An unknown slug is a charged 404. 2 credits. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Mouser pages "
+            "charged; failed calls and refused inputs are not. Mouser pages "
             "are slow: usually 30-160 s, up to about 240 s; set a client timeout of at "
             "least 300 s."
         ),
@@ -47685,7 +47685,7 @@ _RSCOMPONENTS_ENDPOINTS: tuple[Endpoint, ...] = (
             "Also query, spell_corrected_to and redirected_to (a search the site sends "
             "straight to a product, category or brand page returns that page's rows). "
             "No results is an empty 200 (charged). 2 credits. A not-found is charged; "
-            "failed upstream calls and refused inputs are not. Usually 15-120 s; set a "
+            "failed calls and refused inputs are not. Usually 15-120 s; set a "
             "client timeout of at least 240 s."
         ),
         params=(
@@ -47747,7 +47747,7 @@ _RSCOMPONENTS_ENDPOINTS: tuple[Endpoint, ...] = (
             "datasheet_url, specs [{name, value}], categories [{name, level, path, "
             "url}] and images. Alternative products are not on the page and are not "
             "returned. An unknown stock number is a charged 404. 2 credits. A "
-            "not-found is charged; failed upstream calls and refused inputs are not. "
+            "not-found is charged; failed calls and refused inputs are not. "
             "Usually 15-120 s; set a client timeout of at least 240 s."
         ),
         params=(
@@ -47812,7 +47812,7 @@ _RSCOMPONENTS_ENDPOINTS: tuple[Endpoint, ...] = (
             "type, values [{value, count}]}] (the site's filters with counts: listed, "
             "not applicable as filters, since RS applies them in the browser). No "
             "sort. An unknown category is a charged 404. 2 credits. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Usually 15-120 "
+            "charged; failed calls and refused inputs are not. Usually 15-120 "
             "s; set a client timeout of at least 240 s."
         ),
         params=(
@@ -47875,7 +47875,7 @@ _RSCOMPONENTS_ENDPOINTS: tuple[Endpoint, ...] = (
             "[{value, count}]}] (the site's filters with counts: listed, not "
             "applicable as filters, since RS applies them in the browser). No sort. An "
             "unknown brand is a charged 404. 2 credits. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Usually 15-120 s; set a client "
+            "fetches and refused inputs are not. Usually 15-120 s; set a client "
             "timeout of at least 240 s."
         ),
         params=(
@@ -47959,7 +47959,7 @@ _MEIJER_ENDPOINTS: tuple[Endpoint, ...] = (
             "EBT-SNAP and WIC, fulfillment, sold by), notes. No sort. "
             "departments [{group_id, name, count}]. Page 1 lists 52 items, "
             "page 2 the next 48 (page 2 is slower; max_page 2). 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs "
+            "not-found is charged; failed calls and refused inputs "
             "are not. Set a client timeout of at least 180 s."
         ),
         params=(
@@ -48035,7 +48035,7 @@ _MEIJER_ENDPOINTS: tuple[Endpoint, ...] = (
             "regular_price_per_sold_by_unit, stock_status}]}] (each size or "
             "kind with its own price at the store), notes. An unknown item "
             "or store number is a charged 404. 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not."
+            "charged; failed calls and refused inputs are not."
         ),
         params=(
             Param(
@@ -48114,7 +48114,7 @@ _MEIJER_ENDPOINTS: tuple[Endpoint, ...] = (
             "shows: send a path as category). The first 52 items of the "
             "department (total counts them all; narrow with a subcategory "
             "path). An unknown department is a charged 404. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs "
+            "not-found is charged; failed calls and refused inputs "
             "are not. Set a client timeout of at least 180 s."
         ),
         params=(
@@ -48160,7 +48160,7 @@ _MEIJER_ENDPOINTS: tuple[Endpoint, ...] = (
             "department path): that department's subcategories [{group_id, "
             "name, count, path}] and subcategory_links [{name, path}]. An "
             "unknown department is a charged 404. 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not."
+            "charged; failed calls and refused inputs are not."
         ),
         params=(
             Param(
@@ -48220,7 +48220,7 @@ _MEIJER_ENDPOINTS: tuple[Endpoint, ...] = (
             "departments [{group_id, name, count}]. The first 52 items of "
             "the collection (total counts them all). An unknown collection "
             "is a charged 404. 1 credit. A not-found is charged; failed "
-            "upstream calls and refused inputs are not. Set a client "
+            "fetches and refused inputs are not. Set a client "
             "timeout of at least 180 s."
         ),
         params=(
@@ -48266,7 +48266,7 @@ _MEIJER_ENDPOINTS: tuple[Endpoint, ...] = (
             "format, pickup, delivery, url}], notes. Meijer Express gas "
             "stations are not listed. A ZIP with no store within 50 miles "
             "is a charged 404. 1 credit. A not-found is charged; failed "
-            "upstream calls and refused inputs are not."
+            "fetches and refused inputs are not."
         ),
         params=(
             Param(
@@ -48298,7 +48298,7 @@ _MEIJER_ENDPOINTS: tuple[Endpoint, ...] = (
             "hours}], amenities}} as the store's page shows them, "
             "other_sections, services, nearby_stores, url, notes. No fuel "
             "prices are shown on store pages. An unknown store number is a "
-            "charged 404. 1 credit. A not-found is charged; failed upstream "
+            "charged 404. 1 credit. A not-found is charged; failed "
             "calls and refused inputs are not."
         ),
         params=(
@@ -48338,7 +48338,7 @@ _MEIJER_ENDPOINTS: tuple[Endpoint, ...] = (
             "written (2/$6, $3.99); null when the label has no single price "
             "(discounts, BOGO, mPerks, ranges). multi_buy {quantity, total} "
             "is filled for an N/$X price. 1 credit. A not-found is charged; "
-            "failed upstream calls and refused inputs are not."
+            "failed calls and refused inputs are not."
         ),
         params=(
             Param(
@@ -48377,7 +48377,7 @@ _MEIJER_ENDPOINTS: tuple[Endpoint, ...] = (
             "terms, new_this_week, expiring_soon, clippable}], departments "
             "[{department_id, name, count, special, subcategories "
             "[{subcategory_id, name, count}]}], notes. 1 credit. A "
-            "not-found is charged; failed upstream calls and refused inputs "
+            "not-found is charged; failed calls and refused inputs "
             "are not. Set a client timeout of at least 180 s."
         ),
         params=(
@@ -48434,7 +48434,7 @@ _MEIJER_ENDPOINTS: tuple[Endpoint, ...] = (
             "[{department, date, response}]}], notes. First page only. "
             "Reviewer nicknames, locations and ids are not returned. An "
             "unknown item is a charged 404. 1 credit. A not-found is "
-            "charged; failed upstream calls and refused inputs are not. Set "
+            "charged; failed calls and refused inputs are not. Set "
             "a client timeout of at least 180 s."
         ),
         params=(
@@ -48716,7 +48716,7 @@ _METRO_SHOP = (
     "(EUR, HUF, KZT, MDL, PLN, RON, RSD, UAH), net and gross (VAT), for the store asked for."
 )
 _METRO_CREDITS = (
-    "1 credit. Failed upstream calls and refused inputs are not charged; a not-found is charged."
+    "1 credit. Failed calls and refused inputs are not charged; a not-found is charged."
 )
 _METRO_MARKET_OUT = (
     "country, store_brand (METRO or Makro), locale, currency, prices (shown, non_food_only or "
@@ -48990,7 +48990,7 @@ _ANKORSTORE_SITE = (
     "an account sees."
 )
 _ANKORSTORE_BILL = (
-    "Billed on what the request spent (credits_used). Failed upstream calls and refused inputs "
+    "Billed on what the request spent (credits_used). Failed calls and refused inputs "
     "are not charged; a not-found is charged."
 )
 _ANKORSTORE_ONE = "1 credit. " + _ANKORSTORE_BILL
@@ -49183,7 +49183,7 @@ _VEEPEE_SITE = (
     "sales and keyword search are reserved for signed-in members and are not available."
 )
 _VEEPEE_COST = (
-    "1 credit. A not-found is charged; failed upstream calls and refused inputs are not. "
+    "1 credit. A not-found is charged; failed calls and refused inputs are not. "
     "Usually 1-10 s; set a client timeout of at least 120 s."
 )
 _VEEPEE_PRICE = (
@@ -51250,11 +51250,11 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
         method="music_videos",
         http="POST",
         path="/api/v1/tiktok/music/videos",
-        summary="Videos that use a TikTok sound, about 14 per page (count is ignored upstream).",
+        summary="Videos that use a TikTok sound, about 14 per page (count is ignored by the source site).",
         params=(
             _req("music_id", "The sound's numeric id (as a string)."),
             _str("cursor", "Pagination cursor (default '0')."),
-            _int("count", "Videos per page (1-30); ignored upstream."),
+            _int("count", "Videos per page (1-30); ignored by the source site."),
         ),
     ),
     Endpoint(
@@ -52110,7 +52110,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
         path="/api/v1/linkedin/job",
         summary=(
             "Full details for a single job listing, including the hiring company. Provide job_id "
-            "or url. Costs 30 credits. A listing with no detail record upstream returns an "
+            "or url. Costs 30 credits. A listing with no detail record on the source site returns an "
             "unbilled 404, which happens for roughly one job id in five returned by search_jobs."
         ),
         params=(
@@ -52199,10 +52199,10 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
         path="/api/v1/tiktok-shop/product",
         summary=(
             "Full product detail: description, images, variants with stock, shipping, shop profile, "
-            "category path and top reviews. This endpoint does NOT return a price -- upstream masks it "
+            "category path and top reviews. This endpoint does NOT return a price -- the source site masks it "
             "on the product page -- so read exact prices from search(), shop_products() or "
             "category_products() instead. It also resolves only about 44% of the product ids returned "
-            "by search(): upstream has no detail data for the rest, so an HTTP 404 is a normal outcome "
+            "by search(): the source site has no detail data for the rest, so an HTTP 404 is a normal outcome "
             "rather than an error and must not be retried.\n"
             "\n"
             "        The SDK raises NotFoundError on that 404 -- there is no data field in the response "
@@ -52214,7 +52214,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
             "                try:\n"
             "                    detail = client.tiktok_shop.product(product_id)\n"
             "                except NotFoundError:\n"
-            "                    continue  # no detail upstream; skip it, do not retry\n"
+            "                    continue  # no detail on the source site; skip it, do not retry\n"
             "\n"
             "        product_reviews() often works for ids product() cannot resolve: of 8 such ids "
             "tested, 8 returned HTTP 200 and 7 carried at least one review, so it is a useful "
@@ -52251,7 +52251,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
             ),
             _int("rating", "Only reviews with this star rating (1-5)."),
             _bool("has_media", "Only reviews with a photo or video."),
-            _bool("verified_only", "Only verified purchases. Ignored when has_media is True (upstream allows one filter at a time)."),
+            _bool("verified_only", "Only verified purchases. Ignored when has_media is True (the source site allows one filter at a time)."),
             _lit(
                 "region",
                 _TIKTOK_SHOP_REGIONS,
@@ -52278,7 +52278,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
         path="/api/v1/tiktok-shop/category/products",
         summary=(
             "Products listed under a category id from categories(), with exact prices. Page size is "
-            "inconsistent upstream (15 to 20 per page), so always paginate with next_cursor rather than "
+            "inconsistent on the source site (15 to 20 per page), so always paginate with next_cursor rather than "
             "assuming a fixed size. Category listings are shallow: after a few pages the source stops "
             "returning new products and has_more turns false, which is the end of the listing rather "
             "than an error."
@@ -52882,7 +52882,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
         path="/api/v1/kuaishou/user/resolve",
         summary=(
             "Turns a Kuaishou share link into a user id. Only kuaishou.com and v.kuaishou.com "
-            "links are accepted; Kwai international (kwai.com) is not served upstream."
+            "links are accepted; Kwai international (kwai.com) is not served by the source site."
         ),
         params=(
             _req(
@@ -52957,7 +52957,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
                 "cursor",
                 "Opaque next_cursor from a prior response; omit for the first page.",
             ),
-            _int("count", "Replies per page, 1-50. Omit to use the upstream default."),
+            _int("count", "Replies per page, 1-50. Omit to use the site's default."),
         ),
         credits=1,
         credits_note=(
@@ -53913,7 +53913,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
             _lit(
                 "min_review_score",
                 ("6", "7", "8", "9"),
-                "Minimum guest review score. Only '6', '7', '8' and '9' exist upstream; any other threshold is silently dropped.",
+                "Minimum guest review score. Only '6', '7', '8' and '9' exist on the source site; any other threshold is silently dropped.",
             ),
             _lit_or_int(
                 "property_type",
@@ -54122,7 +54122,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
                 "radius",
                 (0, 5, 10, 15, 25, 35, 50, 100),
                 "Search radius in miles around location. Closed set: Indeed IGNORES any other "
-                "value and returns the unfiltered set. Upstream default 50.",
+                "value and returns the unfiltered set. the site's default 50.",
             ),
             _ilit(
                 "max_age_days",
@@ -54287,7 +54287,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
         params=(
             _req("listing_id", "Airbnb listing id or a full /rooms/ URL (1-500 characters)."),
             _str("currency", "ISO 4217 currency, 3 letters (default 'USD')."),
-            _int("limit", "Reviews to return, 1-50 (default 30). Upstream returns a fixed 7 when no explicit limit is sent."),
+            _int("limit", "Reviews to return, 1-50 (default 30). The source site returns a fixed 7 when no explicit limit is sent."),
             _int("offset", "Reviews to skip before this page, >= 0 (default 0)."),
         ),
         credits=1,
@@ -54462,7 +54462,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
             _lit(
                 "sort",
                 ("recommended", "rating", "review_count"),
-                "Result ordering (upstream default 'recommended'). Closed enum: Yelp IGNORES an "
+                "Result ordering (the site's default 'recommended'). Closed enum: Yelp IGNORES an "
                 "unrecognised sortby and serves default ranking under a 200, billing a premium scrape "
                 "for a sort that never ran.",
             ),
@@ -54478,7 +54478,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
                 "Raw Yelp filter aliases, max 20, each 1-100 characters ('RestaurantsDelivery', "
                 "'GoodForKids', 'WheelchairAccessible'). A deliberate PASSTHROUGH, not an enum - "
                 "Yelp's vocabulary runs to ~117 values per vertical and an alias it does not know "
-                "is ignored upstream, returning unfiltered results.",
+                "is ignored by the source site, returning unfiltered results.",
             ),
             _str(
                 "url",
@@ -54547,7 +54547,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
             _lit(
                 "sort",
                 ("relevance", "newest", "oldest", "rating_high", "rating_low", "elites"),
-                "Review ordering (upstream default 'relevance'). Closed enum: Yelp IGNORES an "
+                "Review ordering (the site's default 'relevance'). Closed enum: Yelp IGNORES an "
                 "unrecognised value and serves default ranking under a billed 200.",
             ),
             _ilit(
@@ -54894,7 +54894,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
             _req(
                 "concept",
                 "XBRL concept tag, CASE-SENSITIVE (1-120 characters, ^[A-Za-z][A-Za-z0-9]*$): "
-                "'NetIncomeLoss' matches, 'netincomeloss' is a 404 upstream. Use facts() to list "
+                "'NetIncomeLoss' matches, 'netincomeloss' is a 404 on the source site. Use facts() to list "
                 "what a filer actually reports.",
             ),
             _str("cik", "Filer CIK, zero-padded or bare (1-20 characters). A ticker is accepted here too."),
@@ -55309,7 +55309,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
             _str(
                 "product_id",
                 "G2 product slug ('notion') or the numeric G2 id ('82623') as a string "
-                "(1-200 characters); both resolve on the same upstream path.",
+                "(1-200 characters); both resolve on the same source page.",
             ),
             _str(
                 "url",
@@ -55347,7 +55347,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
                 "sort",
                 ("relevance", "newest", "most_helpful", "rating_high", "rating_low"),
                 "Review sort order (server default 'relevance'). Closed enum: an unknown sort is "
-                "silently accepted upstream and never runs.",
+                "silently accepted by the source site and never runs.",
             ),
             _ilit(
                 "rating",
@@ -55483,7 +55483,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
             _str(
                 "slug",
                 "Product slug (1-200 characters). LOAD-BEARING here: it is case-sensitive "
-                "upstream and a wrong one silently serves page one under a billed 200. Pass back "
+                "on the source site and a wrong one silently serves page one under a billed 200. Pass back "
                 "the slug from search() or product().",
             ),
             _str(
@@ -55584,7 +55584,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
             ),
             _int(
                 "limit",
-                "Ads per page (1-100; server default 40). 100 is a hard upstream ceiling, not our "
+                "Ads per page (1-100; server default 40). 100 is a hard ceiling on the source site, not our "
                 "policy: Google answers a larger request with zero rows rather than an error.",
             ),
             _str(
@@ -57120,7 +57120,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     # 6 endpoints on /api/v1/ashley. search + product serve us and the licensee storefronts
     # (ca, mx, ph, sa, tr): 2 credits on us and mx, 1 on the rest (credits_note; credits is
     # the floor). category, deals, stores and store are us only, 2 credits. Each call can
-    # retry once upstream: 120 s timeout floor.
+    # retry once: 120 s timeout floor.
     Endpoint(
         key="ashley_search",
         namespace="ashley",
@@ -57305,7 +57305,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     # ========================== Maisons du Monde ==========================
     # 9 endpoints on /api/v1/maisonsdumonde, 1 credit each. search, product, category, deals
     # and reviews serve all 9 markets; stores, store and availability fr, be, de, es, it, pt,
-    # ch; seller fr, de, es, it. Some calls make two upstream requests: 120 s timeout floor.
+    # ch; seller fr, de, es, it. Some calls make two fetches: 120 s timeout floor.
     Endpoint(
         key="maisonsdumonde_search",
         namespace="maisonsdumonde",
@@ -57582,7 +57582,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================= Trendyol =============================
     # 12 endpoints on /api/v1/trendyol, 1 credit each. 35 markets (country + language);
     # deals and coupons tr only; delivery city_id / district_id tr only. Some calls make two
-    # upstream requests (description, facets, coupons, delivery): 120 s timeout floor.
+    # fetches (description, facets, coupons, delivery): 120 s timeout floor.
     Endpoint(
         key="trendyol_search",
         namespace="trendyol",
@@ -57982,7 +57982,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     # 6 endpoints on /api/v1/nintendo, 1 credit each. 46 countries (country + language):
     # search, product, deals, releases and dlc on the 42 catalog markets; prices also on kr,
     # hk, tw and il. Americas searches take about 8 to 13 s and some calls make several
-    # upstream requests: 120 s timeout floor.
+    # fetches: 120 s timeout floor.
     Endpoint(
         key="nintendo_search",
         namespace="nintendo",
@@ -59069,7 +59069,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
             "de, es, it, au, dk, nl, pl, se, europe, international), language, currencies (the "
             "first is ASOS's default for the country), default_currency, size_schema and served "
             "(false for Russia and Belarus, with the reason); selected carries the requested "
-            "country's live currencies (default gb). Failed upstream calls are not charged."
+            "country's live currencies (default gb). Failed calls are not charged."
         ),
         params=(_ASOS_COUNTRY, _ASOS_CURRENCY),
         credits=1,
@@ -61164,7 +61164,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     ),
     # =============================== Argos ===============================
     # 10 endpoints on /api/v1/argos, 2 credits each, one UK store (GBP), no country input.
-    # Store stock and review pages can queue behind the backend's upstream limit: 240 s floor.
+    # Store stock and review pages can queue behind the backend's concurrency limit: 240 s floor.
     Endpoint(
         key="argos_search",
         namespace="argos",
@@ -61449,7 +61449,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Media Expert ============================
     # 13 endpoints on /api/v1/mediaexpert, one Polish store (PLN), no country input. Billed on
     # actual cost, 1 to 3 credits per call: credits is the floor, credits_note the range.
-    # Lists can queue behind the backend's upstream limit: 240 s floor.
+    # Lists can queue behind the backend's concurrency limit: 240 s floor.
     Endpoint(
         key="mediaexpert_search",
         namespace="mediaexpert",
@@ -61835,7 +61835,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     # =============================== Action ===============================
     # 16 endpoints on /api/v1/action, 1 credit each (store by store_id and reviews scope all read
     # two sources, still 1 credit). 19 storefronts: country + language. Lists can queue behind
-    # the backend's upstream limit: 240 s floor.
+    # the backend's concurrency limit: 240 s floor.
     Endpoint(
         key="action_search",
         namespace="action",
@@ -62248,7 +62248,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     # ================================ HEMA ================================
     # 13 endpoints on /api/v1/hema, 1 credit each. Webshops nl, be (nl / fr), fr, de; stores,
     # store and store_stock also lu and at. Reviews take 15 to 70 s and lists can queue behind
-    # the backend's upstream limit: 240 s floor.
+    # the backend's concurrency limit: 240 s floor.
     Endpoint(
         key="hema_search",
         namespace="hema",
@@ -62583,7 +62583,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================== AutoZone ==============================
     # 12 endpoints on /api/v1/autozone. 1 credit each; br search and br product 2
     # (credits_note; credits is the floor); store_stock (Brazil only) 2. Calls can queue
-    # behind the backend's upstream limit and br pages are slow: 240 s floor.
+    # behind the backend's concurrency limit and br pages are slow: 240 s floor.
     Endpoint(
         key="autozone_search",
         namespace="autozone",
@@ -62925,7 +62925,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================== Instacart ==============================
     # 11 endpoints on /api/v1/instacart. 1 credit each; search 3 (2 when the page fits in
     # Instacart's first answer) and cross_search 3-4 by max_retailers (credits_note; credits is
-    # the floor). Calls can queue behind the backend's upstream limit: 240 s floor.
+    # the floor). Calls can queue behind the backend's concurrency limit: 240 s floor.
     Endpoint(
         key="instacart_retailers",
         namespace="instacart",
@@ -62960,7 +62960,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
             "Returns query, sort, on_sale, brand_id, page, limit, " + _IC_LIST + ", "
             "brand_filters [{brand_id, name}]. A retailer that does not serve the ZIP (or not in "
             "that service type) is a charged 404." + _IC_PRICES + _IC_NOT_AVAILABLE
-            + " Failed upstream calls and refused inputs are not charged."
+            + " Failed calls and refused inputs are not charged."
         ),
         params=(
             _req("query", "Search keywords, e.g. 'yogurt' (French keywords with language='fr', e.g. 'lait')."),
@@ -63000,7 +63000,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
             "[{retailer_id, retailer_slug, retailer_name, shop_id, retailer_location_id, "
             "no_markups, matches, count, items [{" + _IC_ITEM + "}]}], note. Stores come in "
             "Instacart's order." + _IC_PRICES
-            + " Failed upstream calls and refused inputs are not charged."
+            + " Failed calls and refused inputs are not charged."
         ),
         params=(
             _req("query", "Search keywords, e.g. 'milk'."),
@@ -63209,8 +63209,8 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     # ========================= O'Reilly Auto Parts =========================
     # 14 endpoints on /api/v1/oreilly. 2 credits each; product by line_code + part_number 4,
     # cross_reference 2-6 by inputs, brand index 4, store_stock / stores by zip 4
-    # (credits_note; credits is the floor); deals 4. Cross-reference chains up to 3 upstream
-    # calls and calls can queue behind the backend's upstream limit: 240 s floor.
+    # (credits_note; credits is the floor); deals 4. Cross-reference chains up to 3
+    # fetches and calls can queue behind the backend's concurrency limit: 240 s floor.
     Endpoint(
         key="oreilly_search",
         namespace="oreilly",
@@ -63585,7 +63585,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
             "count, offers [{section, title, code (a promo code the offer text names), "
             "validity_text, details, url, image, image_text}], highlights [{title, description, "
             "url}], by_category [{title, url}]. Titles, details and validity are O'Reilly's free "
-            "text. Failed upstream calls and refused inputs are not charged."
+            "text. Failed calls and refused inputs are not charged."
         ),
         params=(),
         credits=4,
@@ -63595,7 +63595,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     # 11 endpoints on /api/v1/acehardware, US only (no country). search 2 (3 on a category
     # redirect), product 2, store_stock 1 per 5 stores (nearby 6), stores 1 (details 1 lookup
     # per store) (credits_note; credits is the floor); the rest 1. Nearby stock and stores with
-    # details chain up to 27 upstream calls and calls can queue behind the backend's upstream
+    # details chain up to 27 fetches and calls can queue behind the backend's concurrency
     # limit: 240 s floor.
     Endpoint(
         key="acehardware_search",
@@ -63908,8 +63908,8 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     # =========================== Tractor Supply ===========================
     # 12 endpoints on /api/v1/tractorsupply, US only (no country). 1 credit each; product 2 on
     # the first call for a store not yet looked up, store_prices 1 per 5 lookups (credits_note;
-    # credits is the floor). store_prices chains up to 51 upstream calls and calls can queue
-    # behind the backend's upstream limit: 240 s floor.
+    # credits is the floor). store_prices chains up to 51 fetches and calls can queue
+    # behind the backend's concurrency limit: 240 s floor.
     Endpoint(
         key="tractorsupply_search",
         namespace="tractorsupply",
@@ -64194,7 +64194,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     # 11 endpoints on /api/v1/michaels: country us | ca, language en | fr (ca only); stores,
     # categories and suggestions US only (no country there). 2 credits each; category and deals 4
     # with a /shop/ category (credits_note; credits is the floor). Calls can queue behind the
-    # backend's upstream limit: 240 s floor.
+    # backend's concurrency limit: 240 s floor.
     Endpoint(
         key="michaels_search",
         namespace="michaels",
@@ -64489,7 +64489,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     # ================================ Nike ================================
     # 8 endpoints on /api/v1/nike: country (default us, 62 storefronts in 42 countries) +
     # language where a country has several. releases / release not on vn, cn or jp in English;
-    # reviews not on cn. 1 credit each. Calls can queue behind the backend's upstream limit:
+    # reviews not on cn. 1 credit each. Calls can queue behind the backend's concurrency limit:
     # 240 s floor.
     Endpoint(
         key="nike_search",
@@ -64743,7 +64743,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     # =============================== Staples ===============================
     # 12 endpoints on /api/v1/staples: country us | ca + language en | fr on search and product
     # only; the rest US only (no country there). 1 credit each. Calls can queue behind the
-    # backend's upstream limit: 240 s floor.
+    # backend's concurrency limit: 240 s floor.
     Endpoint(
         key="staples_search",
         namespace="staples",
@@ -65095,7 +65095,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================= Dollar Tree ============================
     # 10 endpoints on /api/v1/dollartree, 1 credit each, stores 5. us only (no country) on every
     # method but store(), which takes country us | ca. Calls can queue behind the backend's
-    # upstream limit: 240 s floor; store_stock, stores and reviews are slow pages: 300 s.
+    # source limit: 240 s floor; store_stock, stores and reviews are slow pages: 300 s.
     Endpoint(
         key="dollartree_search",
         namespace="dollartree",
@@ -65330,7 +65330,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
             "lists them (20 per answer, in its order): market, location, total, count, stores "
             "[{position, " + _DT_STORE_HEAD + ", distance_miles, " + _DT_STORE_TAIL + "}], "
             "notes. Services include EBT, frozen foods and More Choices as Dollar Tree lists "
-            "them. Send zip or city." + _DT_SLOW + " Failed upstream calls and refused inputs "
+            "them. Send zip or city." + _DT_SLOW + " Failed calls and refused inputs "
             "are not charged."
         ),
         params=(
@@ -65899,7 +65899,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     # ================================ Vevor ================================
     # 11 endpoints on /api/v1/vevor: country (default us, 13 storefronts) + language where a
     # storefront has several. 1 credit each; prices (every storefront in one call) 3 and takes sku
-    # only. Calls can queue behind the backend's upstream limit: 240 s floor.
+    # only. Calls can queue behind the backend's concurrency limit: 240 s floor.
     Endpoint(
         key="vevor_search",
         namespace="vevor",
@@ -66207,7 +66207,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     ),
     # =========================== Nellis Auction ===========================
     # 4 endpoints on /api/v1/nellis: location (default las-vegas, 6 shopping locations) on search,
-    # locations and categories. 1 credit each. Calls can queue behind the backend's upstream
+    # locations and categories. 1 credit each. Calls can queue behind the backend's concurrency
     # limit: 240 s floor.
     Endpoint(
         key="nellis_search",
@@ -66368,7 +66368,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     ),
     # ============================== Dermstore ==============================
     # 7 endpoints on /api/v1/dermstore: country (us or ca) on every method. 1 credit each. Calls
-    # can queue behind the backend's upstream limit: 240 s floor.
+    # can queue behind the backend's concurrency limit: 240 s floor.
     Endpoint(
         key="dermstore_search",
         namespace="dermstore",
@@ -66543,7 +66543,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     # =============================== OfferUp ===============================
     # 5 endpoints on /api/v1/offerup: US only (no country); search and category need zip. 1
     # credit each; listing 1, or 2 when it needs a second, costlier fetch. Calls can queue behind
-    # the backend's upstream limit: 240 s floor.
+    # the backend's concurrency limit: 240 s floor.
     Endpoint(
         key="offerup_search",
         namespace="offerup",
@@ -69297,7 +69297,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     # the store lookup) and reviews (10: one browser render). nordstrom.com
     # (US). product() quantity is units available to ship; availability() adds
     # the pickup stores per sku (yes/no per store, quantities are chain-wide).
-    # The upstream page can take ~15 s and is retried once on a block page.
+    # The source page can take ~15 s and is retried once on a block page.
     # reviews() takes 20-60 s, up to ~100 s at max_reviews 200, so its floor is
     # 150 s rather than the namespace's 120 s.
     Endpoint(

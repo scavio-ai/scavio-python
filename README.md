@@ -1481,7 +1481,7 @@ print(client.nordstrom.suggestions("nike air")["data"]["suggestions"])
 `product` reviews are the ones shown on the product page (up to about 13),
 alongside the total `review_count` and `rating_histogram`; `reviews()` returns
 the rest. Rating-only reviews come back with `title` and `text` null. If the
-upstream page still fails after the API's own retries, the call is an unbilled
+source page still fails after the API's own retries, the call is an unbilled
 502. `quantity` and `ship_quantity` are units available to ship online;
 `in_stock` is true when a sku can be shipped or picked up, so a store-only sku
 reads in stock with quantity 0. `pick_quantity` is chain-wide: per store
@@ -10866,7 +10866,7 @@ words = client.tiktok.video_transcript("7609177768793787679")
 - **19 new methods across TikTok, YouTube, Reddit and X, 1 credit each.**
   - `tiktok`: `trending_searches()`, `trending_videos()` (about 6 videos per
     call whatever `count` says), `search_suggestions(keyword)`,
-    `music(music_id)`, `music_videos(music_id)` (`count` is ignored upstream,
+    `music(music_id)`, `music_videos(music_id)` (`count` is ignored by the source site,
     about 14 per page), `search_music(keyword)`, `music_chart()` (Top 50 or
     Viral 50, one global chart), `user_similar(sec_user_id)`,
     `user_playlists(sec_user_id)`, `playlist_videos(playlist_id)`,
