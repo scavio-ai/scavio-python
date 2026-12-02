@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 204 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 207 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -148,6 +148,9 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | METRO / Makro Cash-and-Carry Prices per Store, Packs, Promotions and Stores (19 markets; 8 endpoints) | Yes | No | No | No |
 | Ankorstore Wholesale Marketplace Products, Retail Prices, Margin Bands and Brands (5 endpoints) | Yes | No | No | No |
 | Veepee Marketplace (France) Categories, Products, Brands and Reference Prices (4 endpoints) | Yes | No | No | No |
+| Alibaba.com B2B Products, Quantity Price Tiers, MOQ, Lead Times and Suppliers (7 endpoints) | Yes | No | No | No |
+| 1688.com China Wholesale Offers, Price Breaks, SKU Stock and Reviews (3 endpoints) | Yes | No | No | No |
+| Mercato US Specialty Grocery Store Prices, Deals and Delivery Windows by ZIP (11 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -9412,6 +9415,160 @@ the V15 Detect Absolute was 469 EUR against a 30-day lowest price of 799
 4.50 EUR, free from 70 EUR. Failed calls and refused inputs are not charged; a
 not-found is charged.
 
+### 176. B2B wholesale -- Alibaba.com products, quantity price tiers, MOQ and suppliers
+
+Alibaba.com (the global B2B marketplace where buyers source from manufacturers
+and wholesale suppliers). Product search with the site's filters (supplier
+country, Trade Assurance, Verified Supplier, price range, highest MOQ,
+category, store rating, sample orders), one product in full, supplier search,
+one supplier's company profile and product list, category listings with their
+subcategories, and search suggestions. A product carries its quantity price
+tiers (unit price per quantity band), MOQ and order multiple, lead time per
+quantity band, sample price, variants with stock per ships-from location,
+specs, certifications and the supplier's business metrics (years, response
+time, on-time delivery, revenue band, main markets). `language` picks one of
+16 display languages over the same catalogue and `currency` one of 10 display
+currencies; suppliers set prices in USD and every `*_usd` field keeps that
+price. `category` is shown in USD only (use `search` with `category_id` for
+another currency). Not covered: review text, top-ranking and deals pages, and
+image search. Namespace `alibaba`, 7 endpoints: `search`, `product`,
+`suppliers`, `supplier`, `supplier_products`, `category`, `suggestions`.
+Credits: 1 per call. The request timeout is raised to at least 180s. See the
+[Alibaba.com API page](https://scavio.dev/alibaba-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/alibaba-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+ab = client.alibaba
+res = ab.search("led strip lights")["data"]
+print(res["total"], res["total_pages"])
+for it in res["items"][:5]:
+    print(it["product_id"], it["title"][:60], it["price"]["text"], it["moq"]["text"])
+item = ab.product("11000028381310")["data"]
+print(item["trade_price_type"], item["unit"], item["moq"], item["order_multiple"])
+for tier in item["price"]["tiers"]:
+    print(tier["min_quantity"], tier["max_quantity"], tier["unit_price"])
+print(item["lead_times"], item["supplier"]["company_name"])
+shop = ab.supplier(item["supplier"]["shop_host"])["data"]
+print(shop["years_on_platform"], shop["performance"]["on_time_dispatch_rate"])
+print(ab.suggestions("led str")["data"]["suggestions"])
+```
+
+Captured 2026-12-02: "led strip lights" matched 311,878 products (48 a
+page). An IP67 COB LED strip (product 11000028381310) was quoted FOB per meter
+at 1.80 USD for 5-495 meters, 1.60 for 500-995 and 1.45 from 1,000, MOQ 5 in
+multiples of 5, with a 25-day lead time up to 5,000 meters and 38,319 sold.
+Its supplier, on Alibaba.com for 15 years with a 4.8 store rating, showed a
+100.0% on-time dispatch rate against an industry average of 93.6%. Failed
+calls and refused inputs are not charged; a not-found is charged.
+
+### 177. China wholesale -- 1688.com offers, price breaks, SKU stock and reviews
+
+1688.com (Alibaba's China domestic wholesale marketplace, where factories sell
+in bulk in CNY). Keyword search with paging, five sorts and the site's own
+filters (price range, minimum order quantity, supplier province and city),
+one offer in full and the reviews shown on an offer page. `language` zh
+(default) and zh-tw return the domestic catalogue in CNY; en, ru, th, pt, es,
+tr, ja, ko, vi, km and id return the site's overseas view with
+machine-translated titles and prices in USD (search only; the answer's
+`currency` says which). An offer carries its price breaks by order quantity,
+MOQ, total stock, the SKU table with each SKU's stock, pack sizes and weights,
+shipping promise and the supplier's business card. Reviews are the first page
+the offer shows (usually 3 to 7) with the offer's review summary; there is no
+star per review, only the offer's average. When 1688.com asks for a
+verification step, the call fails with a 502 and is not charged. Not covered:
+shop pages, full review history, Taobao and Tmall, search suggestions and the
+category tree. Namespace `alibaba1688` (a Python name cannot start with a
+digit; the API path stays `/api/v1/1688/...`), 3 endpoints: `search`,
+`product`, `product_reviews`. Credits: 1 per call. The request timeout is
+raised to at least 180s. See the [1688.com API
+page](https://scavio.dev/1688-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/1688-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+cn = client.alibaba1688
+res = cn.search("保温杯", sort="sales")["data"]
+print(res["currency"], res["total"], res["total_pages"])
+for it in res["items"][:5]:
+    print(it["product_id"], it["title"][:30], it["price_min"], it["moq"], it["unit"])
+en = cn.search("thermos cup", language="en")["data"]
+print(en["currency"], en["items"][0]["price_min"])
+offer = cn.product("844959449618")["data"]
+print(offer["price_type"], offer["price_breaks"], offer["moq"], offer["total_stock"])
+for sku in offer["skus"][:3]:
+    print(sku["spec_text"], sku["stock"])
+rv = cn.product_reviews("821623781953")["data"]
+print(rv["review_summary"]["average_star"], rv["count"], rv["supplier"]["years_on_platform"])
+```
+
+Captured 2026-12-02: 保温杯 (vacuum flask) sorted by sales hit 1688.com's
+2,000-offer cap (34 pages of 60), the top offer at 9.50 CNY with an MOQ of 1;
+"thermos cup" in the English view led with an offer at 1.37 USD. Offer
+844959449618 priced 17 CNY for 1-99 pieces, 16 for 100-199 and 15 from 200,
+with 4,872 units in stock across 6 SKUs, from a factory with a 47.7%
+three-month repeat rate.
+
+### 178. US specialty grocery -- Mercato store prices, deals and delivery windows by ZIP
+
+Mercato (the US online marketplace for independent grocers, butchers,
+bakeries and specialty food shops). Search the stores near a ZIP for a
+product (each store with up to 15 matching products at its own price), list
+the stores serving a ZIP, read one store's page, its products (keywords,
+category, sort, paging), its discounted items, its category tree, its reviews
+(no reviewer names) and its published business details, one store's listing
+of a product (price, price per pound for weighed items, sale price and end
+time, ingredients, nutrition), one product across the stores near a ZIP, and
+a store's delivery and pickup windows for the next 30 days (nothing is
+booked). Prices are set per store, in USD. `search`, `stores`,
+`product_global` and `delivery_slots` need a 5-digit `zip`. Mercato shows no
+UPC or SKU: `store_product_id` (one store's listing) and `product_id` (the
+product across stores) are the ids. US only. Namespace `mercato`, 11
+endpoints: `search`, `stores`, `store`, `store_products`, `deals`, `product`,
+`product_global`, `categories`, `store_reviews`, `store_info`,
+`delivery_slots`. Credits: 1 per call. The request timeout is raised to at
+least 120s (180s on `product_global`). See the [Mercato API
+page](https://scavio.dev/mercato-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/mercato-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+mc = client.mercato
+res = mc.search("olive oil", "11201")["data"]
+print(res["total_stores"])
+for store in res["stores"][:3]:
+    print(store["name"], store["distance_miles"], store["matching_products_total"])
+    for p in store["products"][:2]:
+        print("  ", p["name"], p["price_text"], p["store_product_id"])
+item = mc.product(2898940)["data"]
+print(item["name"], item["price"], item["price_unit"], item["estimated"], item["seller"]["name"])
+across = mc.product_global("11201", 55043)["data"]
+print(across["store_used"]["name"], across["offer"]["price_text"], across["other_stores_count"])
+deals = mc.deals("dumbo-market-66-front-st")["data"]
+print(deals["total"], [(d["name"], d["original_price"], d["sale_price"]) for d in deals["products"][:3]])
+slots = mc.delivery_slots(782, "02481")["data"]
+print(slots["delivery_slots_available"], slots["pickup_slots_available"])
+```
+
+Captured 2026-12-02: "olive oil" near ZIP 11201 (Brooklyn) found 166 stores;
+the nearest, Sahadi's in Brooklyn Heights, had 53 matching products, Graza
+Sizzle Extra Virgin Olive Oil (25.3 fl oz) at 19.75 USD. Its roasted unsalted
+almonds (store product 2898940) were 9.00 USD each at 9.00 USD per lb, a
+weighed item whose final price depends on its weight. Filippo Berio Extra
+Virgin Olive Oil (50.7 fl oz, product 55043) was 15.99 USD at the store the
+site showed first for that ZIP, with 6 other stores listing it. Dumbo Market
+(66 Front St) had 78 discounted items, yellow bananas at 0.49 USD instead of
+0.99. Failed calls and refused inputs are not charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -9674,6 +9831,9 @@ Scavio works with popular AI/LLM frameworks:
 | Global Industrial (`globalindustrial`) | `search`, `category`, `brand`, `product`, `clearance`; `market` us (USD) or ca (CAD); listings up to 42 products with the full total, in the site's order; `search` by keyword, item or part number, optional `brand`; `category` by `path`, optional `brand` or `group`; `product` by `item` or `url`; `clearance` by `category` and / or `brand` | 1 each |
 | MSC Industrial Supply (`msc`) | `search`, `category`, `product`, `clearance`, `locations`; US; listings 24 a page, up to page 400, in MSC's 6 sorts; `category` by `navid` or `url`; `product` by `msc_number` or `url`; `clearance` by `list` (clearance or web_specials); `locations` by `type`, `state` and `location_country` | 1 each |
 | Zoro (`zoro`) | `search`, `category`, `brand`, `product`, `availability`, `reviews`; US; listings 36 a page, up to page 100, in Zoro's order; `category` by link, path or `slug` + `code`; `brand` by name or link; `product`, `availability` and `reviews` by `zoro_no` or `url` | 1 each |
+| Alibaba.com (`alibaba`) | `search`, `product`, `suppliers`, `supplier`, `supplier_products`, `category`, `suggestions`; `language` (16 display languages) and `currency` (10) on `search` and `product`; `category` in USD only; listings 48 (`search`), 20 (`suppliers`), 16 (`supplier_products`) and 40 (`category`) a page, up to page 100 | 1 each |
+| 1688.com (`alibaba1688`, path `/api/v1/1688/`) | `search`, `product`, `product_reviews`; `search` 60 offers a page, up to 2,000 per search, `language` zh / zh-tw (CNY) or 11 overseas views (USD); `product` and `product_reviews` by `offer_id` or `url`; a verification step answers 502, not charged | 1 each |
+| Mercato (`mercato`) | `search`, `stores`, `store`, `store_products`, `deals`, `product`, `product_global`, `categories`, `store_reviews`, `store_info`, `delivery_slots`; US only, USD; `zip` on `search`, `stores`, `product_global` and `delivery_slots`; prices per store; no UPC or SKU | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -9682,6 +9842,20 @@ Scavio works with popular AI/LLM frameworks:
 Every method's full parameter list is available inline in your editor (typed
 keyword arguments with docstrings). See the [API docs](https://scavio.dev/docs?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
 for field-level details.
+
+### Changed in 0.117.0
+
+- **3 new namespaces** (sync and async), 21 endpoints, 1 credit each:
+  `alibaba` (Alibaba.com, the global B2B marketplace: product search, product
+  with quantity price tiers, MOQ, lead times and variants, supplier search,
+  supplier profile and products, category, suggestions; 7), `alibaba1688`
+  (1688.com, Alibaba's China domestic wholesale marketplace: search, product
+  with price breaks and SKU stock, product reviews; 3; the API path stays
+  `/api/v1/1688/`) and `mercato` (Mercato, the US marketplace for independent
+  grocers and specialty food shops: store prices by ZIP, deals, reviews,
+  delivery and pickup windows; 11). The request timeout is raised to at least
+  180s on `alibaba` and `alibaba1688`, 120s on `mercato` (180s on
+  `product_global`). No other method changed.
 
 ### Changed in 0.111.0
 

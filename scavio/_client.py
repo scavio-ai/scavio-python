@@ -13,6 +13,8 @@ from ._namespaces_sync import (
     _AffordablehousingNamespace,
     _AirbnbNamespace,
     _AldiNamespace,
+    _Alibaba1688Namespace,
+    _AlibabaNamespace,
     _AliExpressNamespace,
     _AllegroNamespace,
     _AmazonNamespace,
@@ -122,6 +124,7 @@ from ._namespaces_sync import (
     _MenardsNamespace,
     _MercadoLibreNamespace,
     _MercariNamespace,
+    _MercatoNamespace,
     _MetaAdsNamespace,
     _MetroNamespace,
     _MichaelsNamespace,
@@ -477,6 +480,9 @@ class ScavioClient:
         self.metro = _MetroNamespace(self)
         self.ankorstore = _AnkorstoreNamespace(self)
         self.veepee = _VeepeeNamespace(self)
+        self.alibaba = _AlibabaNamespace(self)
+        self.alibaba1688 = _Alibaba1688Namespace(self)
+        self.mercato = _MercatoNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

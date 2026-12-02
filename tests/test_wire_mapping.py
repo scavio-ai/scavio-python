@@ -12864,3 +12864,241 @@ def test_batch10_1130_one_of_is_enforced(key):
     args = ("nl",) if ep.namespace == "metro" else ()
     with pytest.raises(ScavioError):
         getattr(getattr(client, ep.namespace), ep.method)(*args)
+
+
+# --- batch 11 2026-12-02: Alibaba.com, 1688.com (namespace alibaba1688), Mercato ---
+
+BATCH11_1202 = {
+    "alibaba": {
+        "search": ("alibaba", "search", 180.0),
+        "product": ("alibaba", "product", 180.0),
+        "suppliers": ("alibaba", "suppliers", 180.0),
+        "supplier": ("alibaba", "supplier", 180.0),
+        "supplier_products": ("alibaba", "supplier-products", 180.0),
+        "category": ("alibaba", "category", 180.0),
+        "suggestions": ("alibaba", "suggestions", 180.0),
+    },
+    "alibaba1688": {
+        "search": ("1688", "search", 180.0),
+        "product": ("1688", "product", 180.0),
+        "product_reviews": ("1688", "product-reviews", 180.0),
+    },
+    "mercato": {
+        "search": ("mercato", "search", 120.0),
+        "stores": ("mercato", "stores", 120.0),
+        "store": ("mercato", "store", 120.0),
+        "store_products": ("mercato", "store-products", 120.0),
+        "deals": ("mercato", "deals", 120.0),
+        "product": ("mercato", "product", 120.0),
+        "product_global": ("mercato", "product-global", 180.0),
+        "categories": ("mercato", "categories", 120.0),
+        "store_reviews": ("mercato", "store-reviews", 120.0),
+        "store_info": ("mercato", "store-info", 120.0),
+        "delivery_slots": ("mercato", "delivery-slots", 120.0),
+    },
+}
+BATCH11_1202_ONE_OF = {
+    "alibaba_product": (("product_id", "url"),),
+    "alibaba1688_product": (("offer_id", "url"),),
+    "alibaba1688_product_reviews": (("offer_id", "url"),),
+    "mercato_product_global": (("product_id", "url"),),
+}
+
+
+@pytest.mark.parametrize("namespace", sorted(BATCH11_1202))
+def test_batch11_1202_paths_credits_timeouts(namespace):
+    """Every endpoint: path, 1 credit, timeout floor, one-of and copy rules."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == namespace}
+    assert sorted(eps) == sorted(BATCH11_1202[namespace])
+    for method, (base, segment, floor) in BATCH11_1202[namespace].items():
+        ep = eps[method]
+        assert ep.key == f"{namespace}_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/{base}/{segment}", ep.key
+        assert ep.credits == 1 and ep.credits_note is None, ep.key
+        assert ep.min_timeout == floor, ep.key
+        assert tuple(tuple(g) for g in ep.one_of) == BATCH11_1202_ONE_OF.get(ep.key, ()), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database)\b"
+        assert not re.search(ai, text), ep.key
+        assert "real-time" not in text and "real time" not in text, ep.key
+        assert "upstream" not in text, ep.key
+
+
+def test_batch11_1202_required_params_and_notes():
+    ab = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "alibaba"}
+    for method in ("search", "suppliers", "suggestions"):
+        assert [p.name for p in ab[method].required_params] == ["query"], method
+    assert [p.name for p in ab["supplier"].required_params] == ["supplier"]
+    assert [p.name for p in ab["supplier_products"].required_params] == ["supplier"]
+    assert [p.name for p in ab["category"].required_params] == ["category"]
+    assert ab["product"].required_params == []
+    langs = next(p for p in ab["search"].params if p.name == "language").annotation
+    assert langs.count('"') == 2 * 16
+    currencies = next(p for p in ab["product"].params if p.name == "currency").annotation
+    assert currencies.count('"') == 2 * 10
+    assert "currency" not in {p.name for p in ab["category"].params}
+    assert "always USD" in ab["category"].summary
+    assert "image search" in ab["search"].summary
+    cn = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "alibaba1688"}
+    assert [p.name for p in cn["search"].required_params] == ["query"]
+    for ep in cn.values():
+        assert "verification step" in ep.summary and "not charged" in ep.summary, ep.key
+    assert "no star per review" in cn["product_reviews"].summary
+    assert "Taobao" in cn["search"].summary
+    mc = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "mercato"}
+    assert [p.name for p in mc["search"].required_params] == ["query", "zip"]
+    assert [p.name for p in mc["stores"].required_params] == ["zip"]
+    assert [p.name for p in mc["product_global"].required_params] == ["zip"]
+    assert [p.name for p in mc["delivery_slots"].required_params] == ["store_id", "zip"]
+    for method in ("store", "store_products", "deals", "store_info"):
+        assert [p.name for p in mc[method].required_params] == ["store"], method
+    for method in ("categories", "store_reviews"):
+        assert [p.name for p in mc[method].required_params] == ["store_id"], method
+    assert [p.name for p in mc["product"].required_params] == ["store_product_id"]
+    for method in ("search", "store_products", "product"):
+        assert "no UPC or SKU" in mc[method].summary, method
+    for ep in mc.values():
+        assert "US only, USD" in ep.summary, ep.key
+
+
+BATCH11_1202_WIRE = [
+    ("alibaba", "search", {"query": "led strip lights"}, "/api/v1/alibaba/search"),
+    (
+        "alibaba",
+        "search",
+        {
+            "query": "led strip lights",
+            "language": "de",
+            "currency": "EUR",
+            "page": 2,
+            "sort": "orders",
+            "supplier_country": "CN",
+            "trade_assurance": True,
+            "verified_supplier": True,
+            "price_min": 0.5,
+            "price_max": 3,
+            "moq_max": 100,
+            "category_id": "39",
+            "min_review_score": 4.5,
+            "sample_available": True,
+            "delivery_by": 12,
+        },
+        "/api/v1/alibaba/search",
+    ),
+    ("alibaba", "product", {"product_id": "11000028381310"}, "/api/v1/alibaba/product"),
+    (
+        "alibaba",
+        "product",
+        {"url": "https://www.alibaba.com/product-detail/_11000028381310.html", "currency": "GBP"},
+        "/api/v1/alibaba/product",
+    ),
+    ("alibaba", "suppliers", {"query": "led strip lights", "page": 2}, "/api/v1/alibaba/suppliers"),
+    ("alibaba", "supplier", {"supplier": "coxo"}, "/api/v1/alibaba/supplier"),
+    (
+        "alibaba",
+        "supplier_products",
+        {"supplier": "chishuo.en.alibaba.com", "page": 2},
+        "/api/v1/alibaba/supplier-products",
+    ),
+    ("alibaba", "category", {"category": "Lights-Lighting_39"}, "/api/v1/alibaba/category"),
+    ("alibaba", "category", {"category": 39, "page": 3}, "/api/v1/alibaba/category"),
+    ("alibaba", "suggestions", {"query": "led str"}, "/api/v1/alibaba/suggestions"),
+    ("alibaba1688", "search", {"query": "保温杯", "sort": "sales"}, "/api/v1/1688/search"),
+    (
+        "alibaba1688",
+        "search",
+        {"query": "thermos cup", "language": "en", "moq_min": 10, "city": "义乌市"},
+        "/api/v1/1688/search",
+    ),
+    ("alibaba1688", "product", {"offer_id": "844959449618"}, "/api/v1/1688/product"),
+    (
+        "alibaba1688",
+        "product",
+        {"url": "https://detail.1688.com/offer/844959449618.html"},
+        "/api/v1/1688/product",
+    ),
+    (
+        "alibaba1688",
+        "product_reviews",
+        {"offer_id": 821623781953},
+        "/api/v1/1688/product-reviews",
+    ),
+    ("mercato", "search", {"query": "olive oil", "zip": "11201"}, "/api/v1/mercato/search"),
+    ("mercato", "stores", {"zip": "94110", "page": 2}, "/api/v1/mercato/stores"),
+    ("mercato", "store", {"store": "sahadis"}, "/api/v1/mercato/store"),
+    (
+        "mercato",
+        "store_products",
+        {"store": "captain-mardens-seafoods", "query": "salmon", "sort": "price", "order": "asc"},
+        "/api/v1/mercato/store-products",
+    ),
+    ("mercato", "deals", {"store": "dumbo-market-66-front-st"}, "/api/v1/mercato/deals"),
+    ("mercato", "product", {"store_product_id": 2898940}, "/api/v1/mercato/product"),
+    (
+        "mercato",
+        "product_global",
+        {"zip": "11201", "product_id": 55043},
+        "/api/v1/mercato/product-global",
+    ),
+    ("mercato", "categories", {"store_id": 59}, "/api/v1/mercato/categories"),
+    ("mercato", "store_reviews", {"store_id": "59", "page": 2}, "/api/v1/mercato/store-reviews"),
+    ("mercato", "store_info", {"store": 59}, "/api/v1/mercato/store-info"),
+    (
+        "mercato",
+        "delivery_slots",
+        {"store_id": 782, "zip": "02481"},
+        "/api/v1/mercato/delivery-slots",
+    ),
+]
+
+
+@pytest.mark.parametrize(("namespace", "method", "kwargs", "path"), BATCH11_1202_WIRE)
+def test_batch11_1202_wire(namespace, method, kwargs, path, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(getattr(client, namespace), method)(**kwargs)
+    floor = BATCH11_1202[namespace][method][2]
+    assert seen == [(path, kwargs, floor)]
+
+
+def test_batch11_1202_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    client.alibaba.product("11000028381310")
+    client.alibaba.supplier_products("chishuo", page=2)
+    client.alibaba1688.product("844959449618")
+    client.mercato.search("olive oil", "11201")
+    client.mercato.product_global("11201", 55043)
+    client.mercato.delivery_slots(782, "02481")
+    assert seen == [
+        ("/api/v1/alibaba/product", {"product_id": "11000028381310"}),
+        ("/api/v1/alibaba/supplier-products", {"supplier": "chishuo", "page": 2}),
+        ("/api/v1/1688/product", {"offer_id": "844959449618"}),
+        ("/api/v1/mercato/search", {"query": "olive oil", "zip": "11201"}),
+        ("/api/v1/mercato/product-global", {"zip": "11201", "product_id": 55043}),
+        ("/api/v1/mercato/delivery-slots", {"store_id": 782, "zip": "02481"}),
+    ]
+
+
+@pytest.mark.parametrize("key", sorted(BATCH11_1202_ONE_OF))
+def test_batch11_1202_one_of_is_enforced(key):
+    ep = ENDPOINTS[key]
+    client = ScavioClient(api_key="sk_test")
+    args = ("11201",) if ep.namespace == "mercato" else ()
+    with pytest.raises(ScavioError):
+        getattr(getattr(client, ep.namespace), ep.method)(*args)

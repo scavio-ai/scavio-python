@@ -49380,6 +49380,762 @@ _VEEPEE_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== batch 11 2026-12-02: Alibaba.com, 1688.com, Mercato ======
+# From backend src/routes/{alibaba,1688,mercato}.ts (OpenAPI descriptions are the source of every
+# summary and param doc). Alibaba.com: 7 endpoints, 1 credit each, 180 s floor. 1688.com: 3
+# endpoints, 1 credit each, 180 s floor; namespace alibaba1688 (an identifier cannot start with a
+# digit), path /api/v1/1688/<endpoint>. Mercato: 11 endpoints, 1 credit each, 120 s floor (180 s
+# on product_global, which can take two page loads).
+
+_ALIBABA_LANGUAGES = (
+    "en", "es", "fr", "de", "pt", "it", "ru", "ja", "ko", "ar", "tr", "vi", "th", "id", "he", "nl",
+)
+_ALIBABA_CURRENCIES = ("USD", "EUR", "GBP", "CAD", "AUD", "BRL", "INR", "JPY", "KRW", "MXN")
+_ALIBABA_LANGUAGE = _lit(
+    "language",
+    _ALIBABA_LANGUAGES,
+    "Display language (default en): " + ", ".join(_ALIBABA_LANGUAGES) + ". The same listings, "
+    "translated by Alibaba.com (titles, spec names, units).",
+)
+_ALIBABA_CURRENCY = _lit(
+    "currency",
+    _ALIBABA_CURRENCIES,
+    "Display currency (default USD): " + ", ".join(_ALIBABA_CURRENCIES) + ". Suppliers set "
+    "prices in USD; the site converts them for display.",
+)
+_ALIBABA_PAGE = _int("page", "Page (1 to 100); total_pages says how deep the list goes.")
+_ALIBABA_SUPPLIER_COUNTRY = _str(
+    "supplier_country",
+    "Supplier location, a two-letter country code (CN, IN, VN, US, ...; "
+    "facets.supplier_countries lists them with counts).",
+)
+_ALIBABA_SUPPLIER = _req(
+    "supplier",
+    "The supplier's shop: its shop_host (supplier.shop_host from search, product, category or "
+    "suppliers, e.g. chishuo.en.alibaba.com or rtexports.trustpass.alibaba.com), its shop name "
+    "(supplier.subdomain, e.g. chishuo) or a link on the shop.",
+)
+_ALIBABA_SITE = (
+    "Alibaba.com, the global B2B marketplace where buyers source from manufacturers and "
+    "wholesale suppliers. Scavio fetches the public page on request; prices are wholesale quotes "
+    "by suppliers (unit prices, FOB unless stated), set in USD and shown in the display currency."
+)
+_ALIBABA_CREDITS = (
+    "1 credit. Failed calls and refused inputs are not charged; a not-found is charged."
+)
+_ALIBABA_SUPPLIER_BRIEF = (
+    "supplier {company_name, company_id, country, years, verified, verified_pro, verified_by, "
+    "certifications, rating (the supplier's store rating), review_count, subdomain, shop_host, "
+    "url}"
+)
+_ALIBABA_NOT_BUILT = "Not available: review text, top-ranking and deals pages, and image search."
+
+_ALIBABA_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="alibaba_search",
+        namespace="alibaba",
+        method="search",
+        http="POST",
+        path="/api/v1/alibaba/search",
+        summary=(
+            "Search products on " + _ALIBABA_SITE + " Returns query, language, currency, sort, "
+            "filters, page, page_size (48), total, total_pages, has_more, count, items "
+            "[{product_id, title, url, image, price {min, max, text} (the unit price or range as "
+            "shown), price_text, promo_price, discount, moq {quantity, unit, text}, sponsored (an "
+            "advertised result), sold {count, text}, delivery_estimate, customizable, "
+            "certifications, " + _ALIBABA_SUPPLIER_BRIEF + "}], facets {categories [{id, name, "
+            "count}], supplier_countries [{code, name, count}], delivery_by [{id, label}]}. A "
+            "search with no match answers 200 with total 0. " + _ALIBABA_NOT_BUILT + " "
+            + _ALIBABA_CREDITS
+        ),
+        params=(
+            _req(
+                "query",
+                "Search words (letters, digits, spaces and - ' & + .), e.g. led strip lights.",
+            ),
+            _ALIBABA_LANGUAGE,
+            _ALIBABA_CURRENCY,
+            _ALIBABA_PAGE,
+            _lit(
+                "sort",
+                ("relevance", "orders", "response_rate"),
+                "relevance (default), orders (most ordered in the last 180 days) or "
+                "response_rate (the supplier's response rate).",
+            ),
+            _ALIBABA_SUPPLIER_COUNTRY,
+            _bool("trade_assurance", "True: limit to suppliers offering Trade Assurance."),
+            _bool(
+                "verified_supplier",
+                "True: limit to Verified Suppliers (credentials inspected by a third-party "
+                "company).",
+            ),
+            _float("price_min", "Lowest unit price, in the display currency."),
+            _float("price_max", "Highest unit price, in the display currency."),
+            _int("moq_max", "Highest minimum order quantity."),
+            _str_or_int(
+                "category_id",
+                "Limit to a category (facets.categories[].id or a category's category_id).",
+            ),
+            _float("min_review_score", "Lowest supplier store rating: 4, 4.5 or 5."),
+            _bool(
+                "sample_available",
+                "True: limit to products offered as a sample order (paid samples).",
+            ),
+            _int(
+                "delivery_by",
+                "Guaranteed delivery by a date: an id from facets.delivery_by (the day of the "
+                "month in its label).",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="alibaba_product",
+        namespace="alibaba",
+        method="product",
+        http="POST",
+        path="/api/v1/alibaba/product",
+        summary=(
+            "One Alibaba.com product in full, by id or link. " + _ALIBABA_SITE + " Returns "
+            "language, currency, url, product_id, title, category_id, category_path [{name, "
+            "category_id}], trade_price_type (e.g. FOB), unit, unit_plural, moq, order_multiple "
+            "(the quantity must be a multiple of it; 1 = any), price {type (tiers or range), "
+            "tiers [{min_quantity, max_quantity (null = and above), unit_price, unit_price_usd, "
+            "promo_unit_price, promo_unit_price_usd, text, promo_text}], range {min, max, "
+            "min_usd, max_usd, text}}, lead_times [{min_quantity, max_quantity, days}], sample "
+            "{price_min, price_max, text, max_quantity, unit, free}, variants {attributes "
+            "[{name, values [{name, image}]}], sku_count, skus [{sku_id, attributes, stock "
+            "[{ships_from, units, unlimited}], sample_price, sample_price_usd}]}, key_specs, "
+            "specs [{name, value}], media {images, videos}, ships_from [{code, name}], sold "
+            "{count, text}, rating {scope (product or store), average, review_count}, "
+            "certifications [{name, type, valid, holder}], logistics {unit_size, unit_weight}, "
+            "supplier {company_name, company_id, country, years, business_type, "
+            "business_type_verified, verified, trade_assurance, gold_plus, employees, "
+            "response_time, on_time_delivery_rate, online_revenue, main_markets, "
+            "orders_6_months, order_amount_6_months, rating {average, review_count, dimensions "
+            "[{type, average}]}, subdomain, shop_host, url}. Every *_usd field is the supplier's "
+            "USD price whatever the display currency. A product id the site does not have (or no "
+            "longer lists) is a charged 404. " + _ALIBABA_CREDITS
+        ),
+        params=(
+            Param(
+                "product_id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="The product's numeric id (items[].product_id, e.g. 1601315292887). Send "
+                "product_id or url.",
+            ),
+            _str("url", "Or a product link on alibaba.com (any language host)."),
+            _ALIBABA_LANGUAGE,
+            _ALIBABA_CURRENCY,
+        ),
+        one_of=(("product_id", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="alibaba_suppliers",
+        namespace="alibaba",
+        method="suppliers",
+        http="POST",
+        path="/api/v1/alibaba/suppliers",
+        summary=(
+            "Search suppliers (manufacturers and trading companies) on " + _ALIBABA_SITE
+            + " Returns query, supplier_country, currency, page, page_size (20), total, "
+            "total_pages, has_more, count, suppliers [{company_name, company_id, subdomain, "
+            "shop_host, url, years, verified, verified_pro, rating, review_count, "
+            "response_time, online_revenue, main_products, floor_area, staff, capabilities, "
+            "products [{product_id, url, image, price {min, max, text}, price_text, moq, "
+            "unit}]}]. " + _ALIBABA_CREDITS
+        ),
+        params=(
+            _req("query", "Search words (letters, digits, spaces and - ' & + .)."),
+            _ALIBABA_PAGE,
+            _ALIBABA_SUPPLIER_COUNTRY,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="alibaba_supplier",
+        namespace="alibaba",
+        method="supplier",
+        http="POST",
+        path="/api/v1/alibaba/supplier",
+        summary=(
+            "One Alibaba.com supplier's company profile, by shop name or link. Returns "
+            "subdomain, shop_host, url, company_name, company_id, country, location, "
+            "business_type, business_type_verified, years_on_platform, verified, verified_by, "
+            "onsite_checked, trade_assurance, gold_supplier, rating, review_count, "
+            "main_products, ranking, highlights, verified_staff, performance (the last 12 "
+            "months against the industry average: rating, years, top_buyers_served, "
+            "online_revenue, response_time, on_time_dispatch_rate, average_dispatch_time, "
+            "dispute_rate, reorder_rate; each {value, industry_average}), main_markets [{name, "
+            "share}], trade [{label, value}], capabilities [{group, items [{label, value}]}], "
+            "facts [{label, value}], certifications [{name, type, valid}], company "
+            "{established_year, employees, annual_revenue, response_rate, response_time, "
+            "orders_6_months, rating {average, dimensions}} (shops show either the performance "
+            "block or the company block; the other is empty). Business data; no contact person "
+            "is returned. An unknown shop name is a charged 404. " + _ALIBABA_NOT_BUILT + " "
+            + _ALIBABA_CREDITS
+        ),
+        params=(_ALIBABA_SUPPLIER,),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="alibaba_supplier_products",
+        namespace="alibaba",
+        method="supplier_products",
+        http="POST",
+        path="/api/v1/alibaba/supplier-products",
+        summary=(
+            "One Alibaba.com supplier's product list (most recently updated at the top), by "
+            "shop name or link. Returns supplier {subdomain, shop_host, url, company_name, "
+            "country, verified, trade_assurance}, currency (as the shop page shows it; null "
+            "when its mark is ambiguous), page, page_size (16), total, total_pages, has_more, "
+            "count, items [{product_id, title, url, image, price {min, max, text}, price_text, "
+            "unit, moq {quantity, unit, text}, sold_180_days, orders, ready_to_ship, "
+            "certifications}], groups [{id, name, children}] (the shop's own product groups). "
+            "An unknown shop name is a charged 404. " + _ALIBABA_CREDITS
+        ),
+        params=(_ALIBABA_SUPPLIER, _ALIBABA_PAGE),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="alibaba_category",
+        namespace="alibaba",
+        method="category",
+        http="POST",
+        path="/api/v1/alibaba/category",
+        summary=(
+            "One Alibaba.com category's products, with its subcategories and breadcrumb. "
+            "Returns category_id, category (slug_id), name, url, breadcrumb [{name, category, "
+            "category_id, url}], subcategories [{name, category, category_id, url}] (walk them "
+            "for the tree), currency (always USD: category pages are shown in USD; use search "
+            "with category_id for another currency), page, page_size (40), total, total_pages, "
+            "has_more, count, items [{product_id, title, url, image, price {min, max, text}, "
+            "promo_price, discount_percent, moq {quantity, unit, text}, sold {count, text}, "
+            "supplier {company_name, country, years, trade_assurance, rating, review_count, "
+            "subdomain, shop_host, url}}]. A category id the site does not have is a charged "
+            "404. " + _ALIBABA_CREDITS
+        ),
+        params=(
+            Param(
+                "category",
+                "Union[str, int]",
+                required=True,
+                doc="A category: its slug_id (Lights-Lighting_39, as subcategories[].category "
+                "and breadcrumb[].category give it), its numeric id (39), or a category link.",
+            ),
+            _ALIBABA_PAGE,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="alibaba_suggestions",
+        namespace="alibaba",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/alibaba/suggestions",
+        summary=(
+            "Alibaba.com's search suggestions for the start of a query. Returns query, count, "
+            "suggestions (up to 10 search phrases). " + _ALIBABA_CREDITS
+        ),
+        params=(_req("query", "The start of a search (a word or two), e.g. led str."),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
+
+_CN1688_LANGUAGES = (
+    "zh", "zh-tw", "en", "ru", "th", "pt", "es", "tr", "ja", "ko", "vi", "km", "id",
+)
+_CN1688_SITE = (
+    "1688.com, Alibaba's China domestic wholesale marketplace, where factories sell in bulk in "
+    "CNY. Scavio fetches the public page on request."
+)
+_CN1688_CREDITS = (
+    "1 credit. When 1688.com asks for a verification step the call fails with a 502 and is not "
+    "charged (try again later); failed calls and refused inputs are not charged either; a "
+    "not-found is charged."
+)
+_CN1688_NOT_BUILT = (
+    "Not available: supplier shop pages and shop product lists, review pages beyond the ones "
+    "the offer page shows, search suggestions, the category tree, Taobao and Tmall."
+)
+_CN1688_ITEM = (
+    "rank, product_id (the input of product), title, url, image, images, price_min, price_max, "
+    "price_text, currency, moq (minimum order quantity), unit, monthly_sales_text, sales_text, "
+    "repeat_rate (percent of repeat buyers, when shown), service_tags (the site's service "
+    "labels), guarantees (codes such as SHIP_IN_48_HOURS, SEVEN_DAY_NO_REASON_RETURN), "
+    "ships_from_city, is_new, is_ad (a sponsored placement), supplier {name (business name), "
+    "membership_years, trade_assurance, badges (e.g. super_factory, powerful_merchants, "
+    "tp_member)}"
+)
+_CN1688_OFFER_ID = Param(
+    "offer_id",
+    "Optional[Union[str, int]]",
+    positional=True,
+    doc="1688.com offer id (items[].product_id from search, 6 to 15 digits, e.g. 844959449618). "
+    "Send offer_id or url.",
+)
+_CN1688_URL = _str(
+    "url", "Or a 1688.com offer link (https://detail.1688.com/offer/<id>.html)."
+)
+
+_CN1688_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="alibaba1688_search",
+        namespace="alibaba1688",
+        method="search",
+        http="POST",
+        path="/api/v1/1688/search",
+        summary=(
+            "Search " + _CN1688_SITE + " By keyword, with paging, sort and the site's own "
+            "filters (price range, minimum order quantity, supplier province / city). Returns "
+            "query, language, currency (CNY for zh / zh-tw, USD for the overseas language "
+            "views), page, page_size, sort, filters (as the site applied them), total (1688.com "
+            "counts up to 2000), total_pages, has_more, count, ad_count, items (" + _CN1688_ITEM
+            + "). A filter value the site does not take is a 400 (not charged). "
+            + _CN1688_NOT_BUILT + " " + _CN1688_CREDITS
+        ),
+        params=(
+            _req(
+                "query",
+                "Search keyword (e.g. 保温杯). Chinese keywords match the domestic catalogue "
+                "best; other languages work with their own language view.",
+            ),
+            _lit(
+                "language",
+                _CN1688_LANGUAGES,
+                "Language view: zh (default, the domestic site, prices in CNY), zh-tw "
+                "(Traditional Chinese, CNY), or en, ru, th, pt, es, tr, ja, ko, vi, km, id (the "
+                "site's overseas view: machine-translated titles, prices converted to USD). The "
+                "answer's currency field says which.",
+            ),
+            _int(
+                "page",
+                "Page (60 offers a page). 1688.com lists up to 2000 offers per search (34 "
+                "pages).",
+            ),
+            _lit(
+                "sort",
+                ("relevance", "sales", "sales_90_days", "price_asc", "price_desc"),
+                "relevance (default), sales (most sold), sales_90_days (most sold in the last 90 "
+                "days), price_asc or price_desc.",
+            ),
+            _float("price_min", "Lowest unit price, in the answer's currency."),
+            _float("price_max", "Highest unit price, in the answer's currency."),
+            _int(
+                "moq_min",
+                "Keeps offers whose minimum order quantity is at least this many units (the "
+                "site's minimum-order filter).",
+            ),
+            _str(
+                "province",
+                "Supplier province as 1688.com writes it, in Chinese (e.g. 浙江, 广东).",
+            ),
+            _str(
+                "city",
+                "Supplier city as 1688.com writes it, in Chinese with its 市 suffix (e.g. "
+                "义乌市, 深圳市).",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="alibaba1688_product",
+        namespace="alibaba1688",
+        method="product",
+        http="POST",
+        path="/api/v1/1688/product",
+        summary=(
+            "One 1688.com offer by id or link, in Chinese with prices in CNY. " + _CN1688_SITE
+            + " Returns offer_id, url, title, category_id, currency, unit, price_visible, "
+            "price_hidden_reason (private_price when the supplier shows prices to approved "
+            "buyers; every price is then null), price_type (quantity_breaks or per_sku), "
+            "price_min, price_max, price_breaks [{min_quantity, max_quantity, price}] (the unit "
+            "price per order-quantity band), moq, total_stock, sold {text, period, count}, "
+            "rating {good_rate, goods_grade, tags [{name, count}], impressions [{name, "
+            "count}]}, sku_dimensions [{name, values [{name, image}]}], sku_count, skus "
+            "[{sku_id, spec [{name, value}], spec_text, price, discount_price (null where the "
+            "offer prices by quantity breaks), stock, sold}], specs [{name, value}], pack "
+            "{unit_weight_kg, per_sku [{sku_id, spec_values, weight_g, length_cm, width_cm, "
+            "height_cm, volume_cm3}]}, shipping {ships_from, ships_from_division_code, "
+            "delivery_promise, delivery_days, free_shipping, fee_rule}, services [{name, "
+            "description}], promotions, images, video, supplier {company_name, type (factory or "
+            "default), factory, service_score, repeat_rate_3m}. An offer id 1688.com does not "
+            "have is a charged 404. " + _CN1688_CREDITS
+        ),
+        params=(_CN1688_OFFER_ID, _CN1688_URL),
+        one_of=(("offer_id", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="alibaba1688_product_reviews",
+        namespace="alibaba1688",
+        method="product_reviews",
+        http="POST",
+        path="/api/v1/1688/product-reviews",
+        summary=(
+            "The reviews shown on one 1688.com offer page (usually 3 to 7: the first page "
+            "only), the offer's review summary and the supplier's business card. Returns "
+            "offer_id, url, review_summary {good_rate, goods_grade, average_star, "
+            "review_count_text, tags [{name, count}], impressions [{name, count}], fulfillment "
+            "[{name, value}]}, count, reviews [{review_id, content, quantity, unit, spec [{name, "
+            "value}], images, published_at}] (no star per review: the offer's average rating "
+            "is in review_summary; no reviewer names, buyer levels or locations), supplier "
+            "{company_name, business_type (e.g. 生产厂家 manufacturer, 经销批发 wholesaler), "
+            "label, location, established, years_on_platform, repeat_rate, super_factory, "
+            "powerful_merchant, customer_star, service_scores [{key, score}], factory {facts "
+            "[{name, value}], tags} (factory facts and certifications where the supplier is a "
+            "factory)}. Slower than product (12 to 21 s measured). An offer id 1688.com does "
+            "not have is a charged 404. " + _CN1688_NOT_BUILT + " " + _CN1688_CREDITS
+        ),
+        params=(_CN1688_OFFER_ID, _CN1688_URL),
+        one_of=(("offer_id", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
+
+_MERCATO_SITE = (
+    "Mercato (mercato.com, the US online marketplace for independent grocers, butchers, "
+    "bakeries and specialty food shops; US only, USD). Scavio fetches the public Mercato page "
+    "on request. Prices are set per store."
+)
+_MERCATO_CREDITS = (
+    "1 credit. Failed calls and refused inputs are not charged; a not-found is charged."
+)
+_MERCATO_NO_CODES = "Mercato shows no UPC or SKU: store_product_id and product_id are the ids."
+_MERCATO_ZIP = Param(
+    "zip",
+    "Union[str, int]",
+    required=True,
+    doc="A 5-digit US ZIP code (e.g. 11201): the answer lists what Mercato shows a visitor in "
+    "that ZIP.",
+)
+_MERCATO_STORE = _req(
+    "store",
+    "A Mercato store slug (stores[].slug, e.g. sahadis) or a mercato.com/shop/... store link.",
+)
+_MERCATO_STORE_ID = Param(
+    "store_id",
+    "Union[str, int]",
+    required=True,
+    doc="A Mercato store id (stores[].store_id or store_info store_id, e.g. 59).",
+)
+_MERCATO_CATEGORY_ID = _str_or_int(
+    "category_id",
+    "A Mercato category id (categories[].category_id, e.g. 120 Pantry, 111 Meat). The ids are "
+    "the same at every store.",
+)
+_MERCATO_PRICE = (
+    "price (US dollars as a number, per price_unit: each, or lb for items sold by the pound), "
+    "price_text (as the page writes it), price_unit, pricing_type (unit, pound, unitPound), "
+    "price_per_lb (the store's price per pound for an item sold each by weight), estimated (a "
+    "weighed item: the final price depends on its weight), on_sale, original_price, "
+    "sale_price, original_price_text, sale_price_text, sale_offer, sale_limit, sale_ends_at"
+)
+_MERCATO_ITEM = (
+    "position, store_product_id (the input of product), product_id (the input of "
+    "product_global), name, brand, url, image, " + _MERCATO_PRICE + ", net_weight, "
+    "packaging_type, packaging_size, quantity_increment, minimum_quantity, quantity_unit, "
+    "in_stock, not_available, organic, snap_eligible, national_shipping, claims, ingredients, "
+    "store_id, store_slug, store_name"
+)
+_MERCATO_STORE_ROW = (
+    "position, store_id, slug, name, type, neighborhood, address, phone, description, "
+    "distance_text, distance_miles, order_minimum, order_minimum_text, delivery_fee (to the "
+    "ZIP), delivery_fee_text, delivery_fee_with_mercato_green_text, shipping_fee_text, "
+    "next_delivery, next_pickup, same_day_delivery, national_shipping, accepts_snap, rating, "
+    "review_count, favorites, listings_count, url"
+)
+
+
+def _mercato_page(max_page: int, per: str) -> Param:
+    return _int("page", f"Page (1-{max_page}), {per} per page.")
+
+
+_MERCATO_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="mercato_search",
+        namespace="mercato",
+        method="search",
+        http="POST",
+        path="/api/v1/mercato/search",
+        summary=(
+            "Search the stores on " + _MERCATO_SITE + " Finds the stores near a US ZIP that "
+            "list a product, nearest first, each with up to 15 of its matching products priced "
+            "at that store. Returns zip, query, category_id, page, total_stores, count, "
+            "has_more, stores [{" + _MERCATO_STORE_ROW + ", matching_products_total, products "
+            "[{" + _MERCATO_ITEM + "}]}], aisles [{category_id, name}], notes. 9 stores per "
+            "page. " + _MERCATO_NO_CODES + " " + _MERCATO_CREDITS
+        ),
+        params=(
+            _req("query", "What to look for across the stores near the ZIP, e.g. olive oil."),
+            _MERCATO_ZIP,
+            _MERCATO_CATEGORY_ID,
+            _mercato_page(40, "9 stores"),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="mercato_stores",
+        namespace="mercato",
+        method="stores",
+        http="POST",
+        path="/api/v1/mercato/stores",
+        summary=(
+            "The stores on " + _MERCATO_SITE + " Lists the stores that serve a US ZIP, "
+            "nearest first. Returns zip, page, total_stores, count, has_more, stores [{"
+            + _MERCATO_STORE_ROW + "}], notes. 9 stores per page. Store phone numbers and "
+            "addresses are the stores' published business contacts. " + _MERCATO_CREDITS
+        ),
+        params=(_MERCATO_ZIP, _mercato_page(40, "9 stores")),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="mercato_store",
+        namespace="mercato",
+        method="store",
+        http="POST",
+        path="/api/v1/mercato/store",
+        summary=(
+            "One store on " + _MERCATO_SITE + " By slug, as its page shows it. Returns "
+            "store_requested, store_matches, store_id, slug, name, type, neighborhood, address, "
+            "phone, url, story_header, joined_mercato, hours, about [{name, entries}], "
+            "order_minimum, order_minimum_text, delivery_fee_text, offer_text, listings_count, "
+            "rating, review_count, favorites, next_pickup, same_day_delivery, accepts_snap, "
+            "contains_discounted_products, temporarily_unavailable, aisles [{category_id, name, "
+            "selected}], filters, products_total, products (the first 20: " + _MERCATO_ITEM
+            + "), groupings [{grouping_type, name, total, products}] (Featured, Popular in My "
+            "Area, New Items...), delivery_zips, notes. An unknown store is a charged 404. "
+            + _MERCATO_CREDITS
+        ),
+        params=(_MERCATO_STORE,),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="mercato_store_products",
+        namespace="mercato",
+        method="store_products",
+        http="POST",
+        path="/api/v1/mercato/store-products",
+        summary=(
+            "One store's products on " + _MERCATO_SITE + " With keywords, a category, a sort "
+            "(featured, popularity, price, name; asc or desc) and paging. Returns "
+            "store_requested, store_used {store_id, slug, name}, store_matches, query, "
+            "category_id, category, sort, order, page, total, count, has_more, products [{"
+            + _MERCATO_ITEM + "}], subcategories [{category_id, name}], aisles, notes. 20 per "
+            "page. An unknown store is a charged 404. " + _MERCATO_NO_CODES + " "
+            + _MERCATO_CREDITS
+        ),
+        params=(
+            _MERCATO_STORE,
+            _str(
+                "query",
+                "Keywords within the store, e.g. olive oil. Without it: the store's catalogue "
+                "(or the category's).",
+            ),
+            _MERCATO_CATEGORY_ID,
+            _lit(
+                "sort",
+                ("featured", "popularity", "price", "name"),
+                "featured, popularity, price or name. Without it: the site's own order "
+                "(relevance for a query).",
+            ),
+            _lit(
+                "order",
+                ("asc", "desc"),
+                "asc or desc, with sort only (default: desc for featured and popularity, asc for "
+                "price and name).",
+            ),
+            _mercato_page(250, "20 products"),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="mercato_deals",
+        namespace="mercato",
+        method="deals",
+        http="POST",
+        path="/api/v1/mercato/deals",
+        summary=(
+            "One store's discounted items on " + _MERCATO_SITE + " As its Discounted Items "
+            "list shows them. Returns store_requested, store_used, store_matches, grouping, "
+            "page, total, count, has_more, products [{" + _MERCATO_ITEM + "}] (original_price "
+            "and sale_price as the page states them, the offer, its limit and end time), notes. "
+            "20 per page. An unknown store is a charged 404. " + _MERCATO_CREDITS
+        ),
+        params=(_MERCATO_STORE, _mercato_page(250, "20 products")),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="mercato_product",
+        namespace="mercato",
+        method="product",
+        http="POST",
+        path="/api/v1/mercato/product",
+        summary=(
+            "One store's listing of a product on " + _MERCATO_SITE + " By store product id. "
+            "Returns store_product_id_requested, store_product_id, product_id, name, brand, "
+            "url, image, images, " + _MERCATO_PRICE + ", net_weight, quantity_increment, "
+            "minimum_quantity, quantity_unit, in_stock, not_available, not_available_in_area, "
+            "organic, snap_eligible, national_shipping, claims, description (its first "
+            "sentences, at most 280 characters), description_truncated, ingredients, nutrition "
+            "{servings_per_container, serving_size, calories, nutrients [{name, amount, "
+            "daily_value}]} (null when the listing has none), favorites, seller {store_id, "
+            "slug, name, type, neighborhood, address, phone, rating, review_count, url} (the "
+            "store this listing belongs to), same_day_delivery, next_day_delivery, pickup, "
+            "notes. An unknown id is a charged 404. " + _MERCATO_NO_CODES + " "
+            + _MERCATO_CREDITS
+        ),
+        params=(
+            Param(
+                "store_product_id",
+                "Union[str, int]",
+                required=True,
+                doc="A store product id (products[].store_product_id, e.g. 2898940): one "
+                "store's listing of a product.",
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="mercato_product_global",
+        namespace="mercato",
+        method="product_global",
+        http="POST",
+        path="/api/v1/mercato/product-global",
+        summary=(
+            "One product on " + _MERCATO_SITE + " As a visitor in a US ZIP sees it, by "
+            "product id or link. Returns zip, product_id_requested, product_id, name, brand, "
+            "url, category, breadcrumbs [{name, category_id}], store_used (the store the site "
+            "shows first for the ZIP), offer (that store's listing and price, as product "
+            "returns it), other_stores_count, other_stores [{position, store_slug, store_name, "
+            "store_product_id, rating, review_count, store_url}] (the other stores the page "
+            "lists; send a store_product_id to product for that store's price), "
+            "related_products [{" + _MERCATO_ITEM + "}], notes. Other stores are listed, not "
+            "priced here. A product no store near the ZIP lists is a charged 404. "
+            + _MERCATO_CREDITS
+        ),
+        params=(
+            _MERCATO_ZIP,
+            Param(
+                "product_id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="A Mercato product id (products[].product_id, e.g. 55043): the product "
+                "across stores. Send product_id or url.",
+            ),
+            _str(
+                "url",
+                "A mercato.com/item/<name>/<id> product link, instead of product_id.",
+            ),
+        ),
+        one_of=(("product_id", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="mercato_categories",
+        namespace="mercato",
+        method="categories",
+        http="POST",
+        path="/api/v1/mercato/categories",
+        summary=(
+            "One store's categories on " + _MERCATO_SITE + " In three levels, with the "
+            "store's item count in each. Returns store_id, total_items, count, node_count, "
+            "categories [{category_id, name, count, subcategories [...]}], filters [{name, "
+            "count, options [{filter_id, name, description, count}]}], snap_eligible, notes. "
+            "category_id is the input of store_products and search. " + _MERCATO_CREDITS
+        ),
+        params=(_MERCATO_STORE_ID,),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="mercato_store_reviews",
+        namespace="mercato",
+        method="store_reviews",
+        http="POST",
+        path="/api/v1/mercato/store-reviews",
+        summary=(
+            "One store's reviews on " + _MERCATO_SITE + " Newest first. Returns store_id, "
+            "store_matches, total, page, count, has_more, reviews [{position, review_id, rating "
+            "(1-5), comment, posted_at, posted_ago, likes, reply_count}], notes. 20 per page. "
+            "Reviewer names, initials, photos and home towns are not returned. An unknown store "
+            "is a charged 404. " + _MERCATO_CREDITS
+        ),
+        params=(_MERCATO_STORE_ID, _mercato_page(250, "20 reviews")),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="mercato_store_info",
+        namespace="mercato",
+        method="store_info",
+        http="POST",
+        path="/api/v1/mercato/store-info",
+        summary=(
+            "One store's published business details on " + _MERCATO_SITE + " By slug or id. "
+            "Returns store_requested, store_matches, store_id, slug, name, type, status, "
+            "description, story_header, address {line1, city, state, zip, country, full}, "
+            "phone, phone_international, rating, review_count, favorites, logo, url, "
+            "delivery_zips, featured_products [{name, product_id, url}], notes. An unknown "
+            "store is a charged 404. " + _MERCATO_CREDITS
+        ),
+        params=(
+            Param(
+                "store",
+                "Union[str, int]",
+                required=True,
+                doc="A Mercato store slug (e.g. sahadis), its store id (e.g. 59) or a "
+                "mercato.com/shop/... store link.",
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="mercato_delivery_slots",
+        namespace="mercato",
+        method="delivery_slots",
+        http="POST",
+        path="/api/v1/mercato/delivery-slots",
+        summary=(
+            "One store's delivery and pickup windows on " + _MERCATO_SITE + " For the next 30 "
+            "days as offered to a visitor in a US ZIP (nothing is booked). Returns zip, "
+            "store_id, store_requested, store_matches, store_name, store_address, time_zone, "
+            "start_date, end_date, max_days, order_minimum, delivery_in_range, pickup_in_range, "
+            "shipping_in_range, delivery_available, pickup_available, shipping_available, "
+            "curbside_pickup, delivery_slots_available, pickup_slots_available, delivery "
+            "[{date, windows [{start_hour, slots, delivery_fee, delivery_fee_text, "
+            "original_delivery_fee_text, fee_discounted}]}], pickup [{date, windows "
+            "[{start_hour, slots}]}], notes. " + _MERCATO_CREDITS
+        ),
+        params=(_MERCATO_STORE_ID, _MERCATO_ZIP),
+        credits=1,
+        min_timeout=120.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -66981,6 +67737,10 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_METRO_ENDPOINTS,
     *_ANKORSTORE_ENDPOINTS,
     *_VEEPEE_ENDPOINTS,
+    # ====== batch 11 2026-12-02: Alibaba.com, 1688.com, Mercato ======
+    *_ALIBABA_ENDPOINTS,
+    *_CN1688_ENDPOINTS,
+    *_MERCATO_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -73999,6 +74759,9 @@ NAMESPACES: tuple[str, ...] = (
     "metro",
     "ankorstore",
     "veepee",
+    "alibaba",
+    "alibaba1688",
+    "mercato",
 )
 
 

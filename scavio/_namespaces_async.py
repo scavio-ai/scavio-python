@@ -213,6 +213,9 @@ __all__ = [
     "_AsyncMetroNamespace",
     "_AsyncAnkorstoreNamespace",
     "_AsyncVeepeeNamespace",
+    "_AsyncAlibabaNamespace",
+    "_AsyncAlibaba1688Namespace",
+    "_AsyncMercatoNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -39432,3 +39435,440 @@ class _AsyncVeepeeNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("veepee_brand", {"brand": brand, "page": page, "sort": sort}, extra)
+
+class _AsyncAlibabaNamespace:
+    """Alibaba.com (the global B2B marketplace where buyers source from manufacturers and wholesale suppliers) search, product, suppliers, supplier, supplier_products, category and suggestions endpoints; quantity price tiers, MOQ, lead time per quantity band, sample price, variants with stock, ships-from and supplier business metrics, in 16 display languages and 10 currencies. 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: str,
+        *,
+        language: Optional[Literal["en", "es", "fr", "de", "pt", "it", "ru", "ja", "ko", "ar", "tr", "vi", "th", "id", "he", "nl"]] = None,
+        currency: Optional[Literal["USD", "EUR", "GBP", "CAD", "AUD", "BRL", "INR", "JPY", "KRW", "MXN"]] = None,
+        page: Optional[int] = None,
+        sort: Optional[Literal["relevance", "orders", "response_rate"]] = None,
+        supplier_country: Optional[str] = None,
+        trade_assurance: Optional[bool] = None,
+        verified_supplier: Optional[bool] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        moq_max: Optional[int] = None,
+        category_id: Optional[Union[str, int]] = None,
+        min_review_score: Optional[float] = None,
+        sample_available: Optional[bool] = None,
+        delivery_by: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search products on Alibaba.com, the global B2B marketplace where buyers source from manufacturers and wholesale suppliers. Scavio fetches the public page on request; prices are wholesale quotes by suppliers (unit prices, FOB unless stated), set in USD and shown in the display currency. Returns query, language, currency, sort, filters, page, page_size (48), total, total_pages, has_more, count, items [{product_id, title, url, image, price {min, max, text} (the unit price or range as shown), price_text, promo_price, discount, moq {quantity, unit, text}, sponsored (an advertised result), sold {count, text}, delivery_estimate, customizable, certifications, supplier {company_name, company_id, country, years, verified, verified_pro, verified_by, certifications, rating (the supplier's store rating), review_count, subdomain, shop_host, url}}], facets {categories [{id, name, count}], supplier_countries [{code, name, count}], delivery_by [{id, label}]}. A search with no match answers 200 with total 0. Not available: review text, top-ranking and deals pages, and image search. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search words (letters, digits, spaces and - ' & + .), e.g. led strip lights.
+            language: Display language (default en): en, es, fr, de, pt, it, ru, ja, ko, ar, tr, vi, th, id, he, nl. The same listings, translated by Alibaba.com (titles, spec names, units).
+            currency: Display currency (default USD): USD, EUR, GBP, CAD, AUD, BRL, INR, JPY, KRW, MXN. Suppliers set prices in USD; the site converts them for display.
+            page: Page (1 to 100); total_pages says how deep the list goes.
+            sort: relevance (default), orders (most ordered in the last 180 days) or response_rate (the supplier's response rate).
+            supplier_country: Supplier location, a two-letter country code (CN, IN, VN, US, ...; facets.supplier_countries lists them with counts).
+            trade_assurance: True: limit to suppliers offering Trade Assurance.
+            verified_supplier: True: limit to Verified Suppliers (credentials inspected by a third-party company).
+            price_min: Lowest unit price, in the display currency.
+            price_max: Highest unit price, in the display currency.
+            moq_max: Highest minimum order quantity.
+            category_id: Limit to a category (facets.categories[].id or a category's category_id).
+            min_review_score: Lowest supplier store rating: 4, 4.5 or 5.
+            sample_available: True: limit to products offered as a sample order (paid samples).
+            delivery_by: Guaranteed delivery by a date: an id from facets.delivery_by (the day of the month in its label).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("alibaba_search", {"query": query, "language": language, "currency": currency, "page": page, "sort": sort, "supplier_country": supplier_country, "trade_assurance": trade_assurance, "verified_supplier": verified_supplier, "price_min": price_min, "price_max": price_max, "moq_max": moq_max, "category_id": category_id, "min_review_score": min_review_score, "sample_available": sample_available, "delivery_by": delivery_by}, extra)
+
+    async def product(
+        self,
+        product_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        language: Optional[Literal["en", "es", "fr", "de", "pt", "it", "ru", "ja", "ko", "ar", "tr", "vi", "th", "id", "he", "nl"]] = None,
+        currency: Optional[Literal["USD", "EUR", "GBP", "CAD", "AUD", "BRL", "INR", "JPY", "KRW", "MXN"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Alibaba.com product in full, by id or link. Alibaba.com, the global B2B marketplace where buyers source from manufacturers and wholesale suppliers. Scavio fetches the public page on request; prices are wholesale quotes by suppliers (unit prices, FOB unless stated), set in USD and shown in the display currency. Returns language, currency, url, product_id, title, category_id, category_path [{name, category_id}], trade_price_type (e.g. FOB), unit, unit_plural, moq, order_multiple (the quantity must be a multiple of it; 1 = any), price {type (tiers or range), tiers [{min_quantity, max_quantity (null = and above), unit_price, unit_price_usd, promo_unit_price, promo_unit_price_usd, text, promo_text}], range {min, max, min_usd, max_usd, text}}, lead_times [{min_quantity, max_quantity, days}], sample {price_min, price_max, text, max_quantity, unit, free}, variants {attributes [{name, values [{name, image}]}], sku_count, skus [{sku_id, attributes, stock [{ships_from, units, unlimited}], sample_price, sample_price_usd}]}, key_specs, specs [{name, value}], media {images, videos}, ships_from [{code, name}], sold {count, text}, rating {scope (product or store), average, review_count}, certifications [{name, type, valid, holder}], logistics {unit_size, unit_weight}, supplier {company_name, company_id, country, years, business_type, business_type_verified, verified, trade_assurance, gold_plus, employees, response_time, on_time_delivery_rate, online_revenue, main_markets, orders_6_months, order_amount_6_months, rating {average, review_count, dimensions [{type, average}]}, subdomain, shop_host, url}. Every *_usd field is the supplier's USD price whatever the display currency. A product id the site does not have (or no longer lists) is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            product_id: The product's numeric id (items[].product_id, e.g. 1601315292887). Send product_id or url.
+            url: Or a product link on alibaba.com (any language host).
+            language: Display language (default en): en, es, fr, de, pt, it, ru, ja, ko, ar, tr, vi, th, id, he, nl. The same listings, translated by Alibaba.com (titles, spec names, units).
+            currency: Display currency (default USD): USD, EUR, GBP, CAD, AUD, BRL, INR, JPY, KRW, MXN. Suppliers set prices in USD; the site converts them for display.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("alibaba_product", {"product_id": product_id, "url": url, "language": language, "currency": currency}, extra)
+
+    async def suppliers(
+        self,
+        query: str,
+        *,
+        page: Optional[int] = None,
+        supplier_country: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search suppliers (manufacturers and trading companies) on Alibaba.com, the global B2B marketplace where buyers source from manufacturers and wholesale suppliers. Scavio fetches the public page on request; prices are wholesale quotes by suppliers (unit prices, FOB unless stated), set in USD and shown in the display currency. Returns query, supplier_country, currency, page, page_size (20), total, total_pages, has_more, count, suppliers [{company_name, company_id, subdomain, shop_host, url, years, verified, verified_pro, rating, review_count, response_time, online_revenue, main_products, floor_area, staff, capabilities, products [{product_id, url, image, price {min, max, text}, price_text, moq, unit}]}]. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search words (letters, digits, spaces and - ' & + .).
+            page: Page (1 to 100); total_pages says how deep the list goes.
+            supplier_country: Supplier location, a two-letter country code (CN, IN, VN, US, ...; facets.supplier_countries lists them with counts).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("alibaba_suppliers", {"query": query, "page": page, "supplier_country": supplier_country}, extra)
+
+    async def supplier(
+        self,
+        supplier: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Alibaba.com supplier's company profile, by shop name or link. Returns subdomain, shop_host, url, company_name, company_id, country, location, business_type, business_type_verified, years_on_platform, verified, verified_by, onsite_checked, trade_assurance, gold_supplier, rating, review_count, main_products, ranking, highlights, verified_staff, performance (the last 12 months against the industry average: rating, years, top_buyers_served, online_revenue, response_time, on_time_dispatch_rate, average_dispatch_time, dispute_rate, reorder_rate; each {value, industry_average}), main_markets [{name, share}], trade [{label, value}], capabilities [{group, items [{label, value}]}], facts [{label, value}], certifications [{name, type, valid}], company {established_year, employees, annual_revenue, response_rate, response_time, orders_6_months, rating {average, dimensions}} (shops show either the performance block or the company block; the other is empty). Business data; no contact person is returned. An unknown shop name is a charged 404. Not available: review text, top-ranking and deals pages, and image search. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            supplier: The supplier's shop: its shop_host (supplier.shop_host from search, product, category or suppliers, e.g. chishuo.en.alibaba.com or rtexports.trustpass.alibaba.com), its shop name (supplier.subdomain, e.g. chishuo) or a link on the shop.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("alibaba_supplier", {"supplier": supplier}, extra)
+
+    async def supplier_products(
+        self,
+        supplier: str,
+        *,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Alibaba.com supplier's product list (most recently updated at the top), by shop name or link. Returns supplier {subdomain, shop_host, url, company_name, country, verified, trade_assurance}, currency (as the shop page shows it; null when its mark is ambiguous), page, page_size (16), total, total_pages, has_more, count, items [{product_id, title, url, image, price {min, max, text}, price_text, unit, moq {quantity, unit, text}, sold_180_days, orders, ready_to_ship, certifications}], groups [{id, name, children}] (the shop's own product groups). An unknown shop name is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            supplier: The supplier's shop: its shop_host (supplier.shop_host from search, product, category or suppliers, e.g. chishuo.en.alibaba.com or rtexports.trustpass.alibaba.com), its shop name (supplier.subdomain, e.g. chishuo) or a link on the shop.
+            page: Page (1 to 100); total_pages says how deep the list goes.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("alibaba_supplier_products", {"supplier": supplier, "page": page}, extra)
+
+    async def category(
+        self,
+        category: Union[str, int],
+        *,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Alibaba.com category's products, with its subcategories and breadcrumb. Returns category_id, category (slug_id), name, url, breadcrumb [{name, category, category_id, url}], subcategories [{name, category, category_id, url}] (walk them for the tree), currency (always USD: category pages are shown in USD; use search with category_id for another currency), page, page_size (40), total, total_pages, has_more, count, items [{product_id, title, url, image, price {min, max, text}, promo_price, discount_percent, moq {quantity, unit, text}, sold {count, text}, supplier {company_name, country, years, trade_assurance, rating, review_count, subdomain, shop_host, url}}]. A category id the site does not have is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A category: its slug_id (Lights-Lighting_39, as subcategories[].category and breadcrumb[].category give it), its numeric id (39), or a category link.
+            page: Page (1 to 100); total_pages says how deep the list goes.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("alibaba_category", {"category": category, "page": page}, extra)
+
+    async def suggestions(
+        self,
+        query: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Alibaba.com's search suggestions for the start of a query. Returns query, count, suggestions (up to 10 search phrases). 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: The start of a search (a word or two), e.g. led str.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("alibaba_suggestions", {"query": query}, extra)
+
+class _AsyncAlibaba1688Namespace:
+    """1688.com (Alibaba's China domestic wholesale marketplace, where factories sell in bulk in CNY) search, product and product_reviews endpoints; price breaks by quantity, MOQ, SKU table with stock and the supplier's business card. Path /api/v1/1688/. 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: str,
+        *,
+        language: Optional[Literal["zh", "zh-tw", "en", "ru", "th", "pt", "es", "tr", "ja", "ko", "vi", "km", "id"]] = None,
+        page: Optional[int] = None,
+        sort: Optional[Literal["relevance", "sales", "sales_90_days", "price_asc", "price_desc"]] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        moq_min: Optional[int] = None,
+        province: Optional[str] = None,
+        city: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search 1688.com, Alibaba's China domestic wholesale marketplace, where factories sell in bulk in CNY. Scavio fetches the public page on request. By keyword, with paging, sort and the site's own filters (price range, minimum order quantity, supplier province / city). Returns query, language, currency (CNY for zh / zh-tw, USD for the overseas language views), page, page_size, sort, filters (as the site applied them), total (1688.com counts up to 2000), total_pages, has_more, count, ad_count, items (rank, product_id (the input of product), title, url, image, images, price_min, price_max, price_text, currency, moq (minimum order quantity), unit, monthly_sales_text, sales_text, repeat_rate (percent of repeat buyers, when shown), service_tags (the site's service labels), guarantees (codes such as SHIP_IN_48_HOURS, SEVEN_DAY_NO_REASON_RETURN), ships_from_city, is_new, is_ad (a sponsored placement), supplier {name (business name), membership_years, trade_assurance, badges (e.g. super_factory, powerful_merchants, tp_member)}). A filter value the site does not take is a 400 (not charged). Not available: supplier shop pages and shop product lists, review pages beyond the ones the offer page shows, search suggestions, the category tree, Taobao and Tmall. 1 credit. When 1688.com asks for a verification step the call fails with a 502 and is not charged (try again later); failed calls and refused inputs are not charged either; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search keyword (e.g. 保温杯). Chinese keywords match the domestic catalogue best; other languages work with their own language view.
+            language: Language view: zh (default, the domestic site, prices in CNY), zh-tw (Traditional Chinese, CNY), or en, ru, th, pt, es, tr, ja, ko, vi, km, id (the site's overseas view: machine-translated titles, prices converted to USD). The answer's currency field says which.
+            page: Page (60 offers a page). 1688.com lists up to 2000 offers per search (34 pages).
+            sort: relevance (default), sales (most sold), sales_90_days (most sold in the last 90 days), price_asc or price_desc.
+            price_min: Lowest unit price, in the answer's currency.
+            price_max: Highest unit price, in the answer's currency.
+            moq_min: Keeps offers whose minimum order quantity is at least this many units (the site's minimum-order filter).
+            province: Supplier province as 1688.com writes it, in Chinese (e.g. 浙江, 广东).
+            city: Supplier city as 1688.com writes it, in Chinese with its 市 suffix (e.g. 义乌市, 深圳市).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("alibaba1688_search", {"query": query, "language": language, "page": page, "sort": sort, "price_min": price_min, "price_max": price_max, "moq_min": moq_min, "province": province, "city": city}, extra)
+
+    async def product(
+        self,
+        offer_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One 1688.com offer by id or link, in Chinese with prices in CNY. 1688.com, Alibaba's China domestic wholesale marketplace, where factories sell in bulk in CNY. Scavio fetches the public page on request. Returns offer_id, url, title, category_id, currency, unit, price_visible, price_hidden_reason (private_price when the supplier shows prices to approved buyers; every price is then null), price_type (quantity_breaks or per_sku), price_min, price_max, price_breaks [{min_quantity, max_quantity, price}] (the unit price per order-quantity band), moq, total_stock, sold {text, period, count}, rating {good_rate, goods_grade, tags [{name, count}], impressions [{name, count}]}, sku_dimensions [{name, values [{name, image}]}], sku_count, skus [{sku_id, spec [{name, value}], spec_text, price, discount_price (null where the offer prices by quantity breaks), stock, sold}], specs [{name, value}], pack {unit_weight_kg, per_sku [{sku_id, spec_values, weight_g, length_cm, width_cm, height_cm, volume_cm3}]}, shipping {ships_from, ships_from_division_code, delivery_promise, delivery_days, free_shipping, fee_rule}, services [{name, description}], promotions, images, video, supplier {company_name, type (factory or default), factory, service_score, repeat_rate_3m}. An offer id 1688.com does not have is a charged 404. 1 credit. When 1688.com asks for a verification step the call fails with a 502 and is not charged (try again later); failed calls and refused inputs are not charged either; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            offer_id: 1688.com offer id (items[].product_id from search, 6 to 15 digits, e.g. 844959449618). Send offer_id or url.
+            url: Or a 1688.com offer link (https://detail.1688.com/offer/<id>.html).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("alibaba1688_product", {"offer_id": offer_id, "url": url}, extra)
+
+    async def product_reviews(
+        self,
+        offer_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The reviews shown on one 1688.com offer page (usually 3 to 7: the first page only), the offer's review summary and the supplier's business card. Returns offer_id, url, review_summary {good_rate, goods_grade, average_star, review_count_text, tags [{name, count}], impressions [{name, count}], fulfillment [{name, value}]}, count, reviews [{review_id, content, quantity, unit, spec [{name, value}], images, published_at}] (no star per review: the offer's average rating is in review_summary; no reviewer names, buyer levels or locations), supplier {company_name, business_type (e.g. 生产厂家 manufacturer, 经销批发 wholesaler), label, location, established, years_on_platform, repeat_rate, super_factory, powerful_merchant, customer_star, service_scores [{key, score}], factory {facts [{name, value}], tags} (factory facts and certifications where the supplier is a factory)}. Slower than product (12 to 21 s measured). An offer id 1688.com does not have is a charged 404. Not available: supplier shop pages and shop product lists, review pages beyond the ones the offer page shows, search suggestions, the category tree, Taobao and Tmall. 1 credit. When 1688.com asks for a verification step the call fails with a 502 and is not charged (try again later); failed calls and refused inputs are not charged either; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            offer_id: 1688.com offer id (items[].product_id from search, 6 to 15 digits, e.g. 844959449618). Send offer_id or url.
+            url: Or a 1688.com offer link (https://detail.1688.com/offer/<id>.html).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("alibaba1688_product_reviews", {"offer_id": offer_id, "url": url}, extra)
+
+class _AsyncMercatoNamespace:
+    """Mercato (the US online marketplace for independent grocers, butchers, bakeries and specialty food shops) search, stores, store, store_products, deals, product, product_global, categories, store_reviews, store_info and delivery_slots endpoints; prices set per store, deals, delivery and pickup windows by ZIP. US only, USD. 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: str,
+        zip: Union[str, int],
+        *,
+        category_id: Optional[Union[str, int]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search the stores on Mercato (mercato.com, the US online marketplace for independent grocers, butchers, bakeries and specialty food shops; US only, USD). Scavio fetches the public Mercato page on request. Prices are set per store. Finds the stores near a US ZIP that list a product, nearest first, each with up to 15 of its matching products priced at that store. Returns zip, query, category_id, page, total_stores, count, has_more, stores [{position, store_id, slug, name, type, neighborhood, address, phone, description, distance_text, distance_miles, order_minimum, order_minimum_text, delivery_fee (to the ZIP), delivery_fee_text, delivery_fee_with_mercato_green_text, shipping_fee_text, next_delivery, next_pickup, same_day_delivery, national_shipping, accepts_snap, rating, review_count, favorites, listings_count, url, matching_products_total, products [{position, store_product_id (the input of product), product_id (the input of product_global), name, brand, url, image, price (US dollars as a number, per price_unit: each, or lb for items sold by the pound), price_text (as the page writes it), price_unit, pricing_type (unit, pound, unitPound), price_per_lb (the store's price per pound for an item sold each by weight), estimated (a weighed item: the final price depends on its weight), on_sale, original_price, sale_price, original_price_text, sale_price_text, sale_offer, sale_limit, sale_ends_at, net_weight, packaging_type, packaging_size, quantity_increment, minimum_quantity, quantity_unit, in_stock, not_available, organic, snap_eligible, national_shipping, claims, ingredients, store_id, store_slug, store_name}]}], aisles [{category_id, name}], notes. 9 stores per page. Mercato shows no UPC or SKU: store_product_id and product_id are the ids. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: What to look for across the stores near the ZIP, e.g. olive oil.
+            zip: A 5-digit US ZIP code (e.g. 11201): the answer lists what Mercato shows a visitor in that ZIP.
+            category_id: A Mercato category id (categories[].category_id, e.g. 120 Pantry, 111 Meat). The ids are the same at every store.
+            page: Page (1-40), 9 stores per page.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("mercato_search", {"query": query, "zip": zip, "category_id": category_id, "page": page}, extra)
+
+    async def stores(
+        self,
+        zip: Union[str, int],
+        *,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The stores on Mercato (mercato.com, the US online marketplace for independent grocers, butchers, bakeries and specialty food shops; US only, USD). Scavio fetches the public Mercato page on request. Prices are set per store. Lists the stores that serve a US ZIP, nearest first. Returns zip, page, total_stores, count, has_more, stores [{position, store_id, slug, name, type, neighborhood, address, phone, description, distance_text, distance_miles, order_minimum, order_minimum_text, delivery_fee (to the ZIP), delivery_fee_text, delivery_fee_with_mercato_green_text, shipping_fee_text, next_delivery, next_pickup, same_day_delivery, national_shipping, accepts_snap, rating, review_count, favorites, listings_count, url}], notes. 9 stores per page. Store phone numbers and addresses are the stores' published business contacts. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            zip: A 5-digit US ZIP code (e.g. 11201): the answer lists what Mercato shows a visitor in that ZIP.
+            page: Page (1-40), 9 stores per page.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("mercato_stores", {"zip": zip, "page": page}, extra)
+
+    async def store(
+        self,
+        store: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One store on Mercato (mercato.com, the US online marketplace for independent grocers, butchers, bakeries and specialty food shops; US only, USD). Scavio fetches the public Mercato page on request. Prices are set per store. By slug, as its page shows it. Returns store_requested, store_matches, store_id, slug, name, type, neighborhood, address, phone, url, story_header, joined_mercato, hours, about [{name, entries}], order_minimum, order_minimum_text, delivery_fee_text, offer_text, listings_count, rating, review_count, favorites, next_pickup, same_day_delivery, accepts_snap, contains_discounted_products, temporarily_unavailable, aisles [{category_id, name, selected}], filters, products_total, products (the first 20: position, store_product_id (the input of product), product_id (the input of product_global), name, brand, url, image, price (US dollars as a number, per price_unit: each, or lb for items sold by the pound), price_text (as the page writes it), price_unit, pricing_type (unit, pound, unitPound), price_per_lb (the store's price per pound for an item sold each by weight), estimated (a weighed item: the final price depends on its weight), on_sale, original_price, sale_price, original_price_text, sale_price_text, sale_offer, sale_limit, sale_ends_at, net_weight, packaging_type, packaging_size, quantity_increment, minimum_quantity, quantity_unit, in_stock, not_available, organic, snap_eligible, national_shipping, claims, ingredients, store_id, store_slug, store_name), groupings [{grouping_type, name, total, products}] (Featured, Popular in My Area, New Items...), delivery_zips, notes. An unknown store is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            store: A Mercato store slug (stores[].slug, e.g. sahadis) or a mercato.com/shop/... store link.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("mercato_store", {"store": store}, extra)
+
+    async def store_products(
+        self,
+        store: str,
+        *,
+        query: Optional[str] = None,
+        category_id: Optional[Union[str, int]] = None,
+        sort: Optional[Literal["featured", "popularity", "price", "name"]] = None,
+        order: Optional[Literal["asc", "desc"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One store's products on Mercato (mercato.com, the US online marketplace for independent grocers, butchers, bakeries and specialty food shops; US only, USD). Scavio fetches the public Mercato page on request. Prices are set per store. With keywords, a category, a sort (featured, popularity, price, name; asc or desc) and paging. Returns store_requested, store_used {store_id, slug, name}, store_matches, query, category_id, category, sort, order, page, total, count, has_more, products [{position, store_product_id (the input of product), product_id (the input of product_global), name, brand, url, image, price (US dollars as a number, per price_unit: each, or lb for items sold by the pound), price_text (as the page writes it), price_unit, pricing_type (unit, pound, unitPound), price_per_lb (the store's price per pound for an item sold each by weight), estimated (a weighed item: the final price depends on its weight), on_sale, original_price, sale_price, original_price_text, sale_price_text, sale_offer, sale_limit, sale_ends_at, net_weight, packaging_type, packaging_size, quantity_increment, minimum_quantity, quantity_unit, in_stock, not_available, organic, snap_eligible, national_shipping, claims, ingredients, store_id, store_slug, store_name}], subcategories [{category_id, name}], aisles, notes. 20 per page. An unknown store is a charged 404. Mercato shows no UPC or SKU: store_product_id and product_id are the ids. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            store: A Mercato store slug (stores[].slug, e.g. sahadis) or a mercato.com/shop/... store link.
+            query: Keywords within the store, e.g. olive oil. Without it: the store's catalogue (or the category's).
+            category_id: A Mercato category id (categories[].category_id, e.g. 120 Pantry, 111 Meat). The ids are the same at every store.
+            sort: featured, popularity, price or name. Without it: the site's own order (relevance for a query).
+            order: asc or desc, with sort only (default: desc for featured and popularity, asc for price and name).
+            page: Page (1-250), 20 products per page.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("mercato_store_products", {"store": store, "query": query, "category_id": category_id, "sort": sort, "order": order, "page": page}, extra)
+
+    async def deals(
+        self,
+        store: str,
+        *,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One store's discounted items on Mercato (mercato.com, the US online marketplace for independent grocers, butchers, bakeries and specialty food shops; US only, USD). Scavio fetches the public Mercato page on request. Prices are set per store. As its Discounted Items list shows them. Returns store_requested, store_used, store_matches, grouping, page, total, count, has_more, products [{position, store_product_id (the input of product), product_id (the input of product_global), name, brand, url, image, price (US dollars as a number, per price_unit: each, or lb for items sold by the pound), price_text (as the page writes it), price_unit, pricing_type (unit, pound, unitPound), price_per_lb (the store's price per pound for an item sold each by weight), estimated (a weighed item: the final price depends on its weight), on_sale, original_price, sale_price, original_price_text, sale_price_text, sale_offer, sale_limit, sale_ends_at, net_weight, packaging_type, packaging_size, quantity_increment, minimum_quantity, quantity_unit, in_stock, not_available, organic, snap_eligible, national_shipping, claims, ingredients, store_id, store_slug, store_name}] (original_price and sale_price as the page states them, the offer, its limit and end time), notes. 20 per page. An unknown store is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            store: A Mercato store slug (stores[].slug, e.g. sahadis) or a mercato.com/shop/... store link.
+            page: Page (1-250), 20 products per page.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("mercato_deals", {"store": store, "page": page}, extra)
+
+    async def product(
+        self,
+        store_product_id: Union[str, int],
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One store's listing of a product on Mercato (mercato.com, the US online marketplace for independent grocers, butchers, bakeries and specialty food shops; US only, USD). Scavio fetches the public Mercato page on request. Prices are set per store. By store product id. Returns store_product_id_requested, store_product_id, product_id, name, brand, url, image, images, price (US dollars as a number, per price_unit: each, or lb for items sold by the pound), price_text (as the page writes it), price_unit, pricing_type (unit, pound, unitPound), price_per_lb (the store's price per pound for an item sold each by weight), estimated (a weighed item: the final price depends on its weight), on_sale, original_price, sale_price, original_price_text, sale_price_text, sale_offer, sale_limit, sale_ends_at, net_weight, quantity_increment, minimum_quantity, quantity_unit, in_stock, not_available, not_available_in_area, organic, snap_eligible, national_shipping, claims, description (its first sentences, at most 280 characters), description_truncated, ingredients, nutrition {servings_per_container, serving_size, calories, nutrients [{name, amount, daily_value}]} (null when the listing has none), favorites, seller {store_id, slug, name, type, neighborhood, address, phone, rating, review_count, url} (the store this listing belongs to), same_day_delivery, next_day_delivery, pickup, notes. An unknown id is a charged 404. Mercato shows no UPC or SKU: store_product_id and product_id are the ids. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            store_product_id: A store product id (products[].store_product_id, e.g. 2898940): one store's listing of a product.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("mercato_product", {"store_product_id": store_product_id}, extra)
+
+    async def product_global(
+        self,
+        zip: Union[str, int],
+        product_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product on Mercato (mercato.com, the US online marketplace for independent grocers, butchers, bakeries and specialty food shops; US only, USD). Scavio fetches the public Mercato page on request. Prices are set per store. As a visitor in a US ZIP sees it, by product id or link. Returns zip, product_id_requested, product_id, name, brand, url, category, breadcrumbs [{name, category_id}], store_used (the store the site shows first for the ZIP), offer (that store's listing and price, as product returns it), other_stores_count, other_stores [{position, store_slug, store_name, store_product_id, rating, review_count, store_url}] (the other stores the page lists; send a store_product_id to product for that store's price), related_products [{position, store_product_id (the input of product), product_id (the input of product_global), name, brand, url, image, price (US dollars as a number, per price_unit: each, or lb for items sold by the pound), price_text (as the page writes it), price_unit, pricing_type (unit, pound, unitPound), price_per_lb (the store's price per pound for an item sold each by weight), estimated (a weighed item: the final price depends on its weight), on_sale, original_price, sale_price, original_price_text, sale_price_text, sale_offer, sale_limit, sale_ends_at, net_weight, packaging_type, packaging_size, quantity_increment, minimum_quantity, quantity_unit, in_stock, not_available, organic, snap_eligible, national_shipping, claims, ingredients, store_id, store_slug, store_name}], notes. Other stores are listed, not priced here. A product no store near the ZIP lists is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            zip: A 5-digit US ZIP code (e.g. 11201): the answer lists what Mercato shows a visitor in that ZIP.
+            product_id: A Mercato product id (products[].product_id, e.g. 55043): the product across stores. Send product_id or url.
+            url: A mercato.com/item/<name>/<id> product link, instead of product_id.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("mercato_product_global", {"zip": zip, "product_id": product_id, "url": url}, extra)
+
+    async def categories(
+        self,
+        store_id: Union[str, int],
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One store's categories on Mercato (mercato.com, the US online marketplace for independent grocers, butchers, bakeries and specialty food shops; US only, USD). Scavio fetches the public Mercato page on request. Prices are set per store. In three levels, with the store's item count in each. Returns store_id, total_items, count, node_count, categories [{category_id, name, count, subcategories [...]}], filters [{name, count, options [{filter_id, name, description, count}]}], snap_eligible, notes. category_id is the input of store_products and search. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            store_id: A Mercato store id (stores[].store_id or store_info store_id, e.g. 59).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("mercato_categories", {"store_id": store_id}, extra)
+
+    async def store_reviews(
+        self,
+        store_id: Union[str, int],
+        *,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One store's reviews on Mercato (mercato.com, the US online marketplace for independent grocers, butchers, bakeries and specialty food shops; US only, USD). Scavio fetches the public Mercato page on request. Prices are set per store. Newest first. Returns store_id, store_matches, total, page, count, has_more, reviews [{position, review_id, rating (1-5), comment, posted_at, posted_ago, likes, reply_count}], notes. 20 per page. Reviewer names, initials, photos and home towns are not returned. An unknown store is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            store_id: A Mercato store id (stores[].store_id or store_info store_id, e.g. 59).
+            page: Page (1-250), 20 reviews per page.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("mercato_store_reviews", {"store_id": store_id, "page": page}, extra)
+
+    async def store_info(
+        self,
+        store: Union[str, int],
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One store's published business details on Mercato (mercato.com, the US online marketplace for independent grocers, butchers, bakeries and specialty food shops; US only, USD). Scavio fetches the public Mercato page on request. Prices are set per store. By slug or id. Returns store_requested, store_matches, store_id, slug, name, type, status, description, story_header, address {line1, city, state, zip, country, full}, phone, phone_international, rating, review_count, favorites, logo, url, delivery_zips, featured_products [{name, product_id, url}], notes. An unknown store is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            store: A Mercato store slug (e.g. sahadis), its store id (e.g. 59) or a mercato.com/shop/... store link.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("mercato_store_info", {"store": store}, extra)
+
+    async def delivery_slots(
+        self,
+        store_id: Union[str, int],
+        zip: Union[str, int],
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One store's delivery and pickup windows on Mercato (mercato.com, the US online marketplace for independent grocers, butchers, bakeries and specialty food shops; US only, USD). Scavio fetches the public Mercato page on request. Prices are set per store. For the next 30 days as offered to a visitor in a US ZIP (nothing is booked). Returns zip, store_id, store_requested, store_matches, store_name, store_address, time_zone, start_date, end_date, max_days, order_minimum, delivery_in_range, pickup_in_range, shipping_in_range, delivery_available, pickup_available, shipping_available, curbside_pickup, delivery_slots_available, pickup_slots_available, delivery [{date, windows [{start_hour, slots, delivery_fee, delivery_fee_text, original_delivery_fee_text, fee_discounted}]}], pickup [{date, windows [{start_hour, slots}]}], notes. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            store_id: A Mercato store id (stores[].store_id or store_info store_id, e.g. 59).
+            zip: A 5-digit US ZIP code (e.g. 11201): the answer lists what Mercato shows a visitor in that ZIP.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("mercato_delivery_slots", {"store_id": store_id, "zip": zip}, extra)
