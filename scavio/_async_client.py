@@ -549,10 +549,9 @@ class AsyncScavioClient:
         endpoint = ENDPOINTS[key]
         if endpoint.http == "GET":
             return await self._get(endpoint.path)
-        timeout = None
-        if endpoint.min_timeout is not None and endpoint.min_timeout > self._timeout:
-            timeout = endpoint.min_timeout
-        return await self._post(endpoint.path, build_body(endpoint, values, extra), timeout)
+        body = build_body(endpoint, values, extra)
+        timeout = endpoint.timeout_for(body, self._timeout)
+        return await self._post(endpoint.path, body, timeout)
 
     # -- convenience -------------------------------------------------------
 

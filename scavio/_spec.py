@@ -11,7 +11,7 @@ re-run the generator.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Mapping, Optional, Sequence
+from typing import Any, Mapping, Optional, Sequence
 
 
 @dataclass(frozen=True)
@@ -56,6 +56,9 @@ class Endpoint:
         min_timeout: Seconds this endpoint's request timeout is raised to when
             the client's own timeout is shorter. For endpoints that routinely
             answer slower than the 30s default (chatgpt, gemini).
+        slow_params: Body fields that make one request slow, with the timeout
+            (seconds) to raise to when the field is truthy. google.search's
+            resolve_goto waits about 2 minutes, at most about 4.
     """
 
     key: str
@@ -69,6 +72,15 @@ class Endpoint:
     credits: int = 1
     credits_note: Optional[str] = None
     min_timeout: Optional[float] = None
+    slow_params: Sequence[tuple[str, float]] = ()
+
+    def timeout_for(self, body: Mapping[str, Any], client_timeout: float) -> Optional[float]:
+        """The raised timeout for this request, or None to keep the client's own."""
+        floor = self.min_timeout or 0.0
+        for name, seconds in self.slow_params:
+            if body.get(name):
+                floor = max(floor, seconds)
+        return floor if floor > client_timeout else None
 
     @property
     def required_params(self) -> list[Param]:
@@ -50177,7 +50189,15 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
                 "tracking), with no local pack, ads, related questions, knowledge graph or AI "
                 "Overview. Call again without it for local_results.",
             ),
+            _bool(
+                "resolve_goto",
+                "Replace each organic google.com/goto redirect with the real page URL (the redirect "
+                "moves to goto_link). The request waits for Google to release the redirects, about "
+                "2 minutes and at most about 4, so the timeout is raised to 300s for it. 1 credit per "
+                "link resolved, on top of the search.",
+            ),
         ),
+        slow_params=(("resolve_goto", 300.0),),
     ),
     Endpoint(
         key="google_custom_search",

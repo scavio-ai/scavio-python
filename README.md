@@ -240,6 +240,13 @@ results = client.google.search(
 # call again without web_only when you also need local_results.
 local = client.google.search("emergency plumber", location="Austin,Texas,United States", web_only=True)
 
+# Real result URLs: Google serves most organic links as google.com/goto redirects.
+# resolve_goto=True swaps them for the real page URLs (the redirect moves to goto_link).
+# It waits about 2 minutes (the SDK raises this request's timeout to 300s) and
+# costs 1 credit per link resolved, on top of the search.
+exact = client.google.search("python asyncio tutorial", resolve_goto=True)
+print(exact["goto_resolution"])  # {"resolved": 6, "unresolved": 0}
+
 # YouTube filters. The digit-named API fields (4k, 360, 3d) are exposed as
 # valid Python identifiers: four_k, video_360, video_3d.
 client.youtube.search("drone footage", four_k=True, hdr=True, duration="long")

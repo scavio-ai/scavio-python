@@ -244,6 +244,7 @@ class _AsyncGoogleNamespace:
         time_period: Optional[Literal["last_hour", "last_day", "last_week", "last_month", "last_year"]] = None,
         resolve_ai_overview: Optional[bool] = None,
         web_only: Optional[bool] = None,
+        resolve_goto: Optional[bool] = None,
         **extra: Any,
     ) -> dict[str, Any]:
         """Google SERP search (organic results, ads, and the AI Overview when present).
@@ -268,9 +269,10 @@ class _AsyncGoogleNamespace:
             time_period: Restrict results to a recent time window.
             resolve_ai_overview: Resolve a deferred AI Overview (server default True).
             web_only: Return Google's Web results only: organic results ranked for location (local rank tracking), with no local pack, ads, related questions, knowledge graph or AI Overview. Call again without it for local_results.
+            resolve_goto: Replace each organic google.com/goto redirect with the real page URL (the redirect moves to goto_link). The request waits for Google to release the redirects, about 2 minutes and at most about 4, so the timeout is raised to 300s for it. 1 credit per link resolved, on top of the search.
             extra: Additional wire parameters passed through verbatim.
         """
-        return await self._client._call("google_search", {"query": query, "device": device, "start": start, "include_html": include_html, "hl": hl, "gl": gl, "google_domain": google_domain, "location": location, "uule": uule, "lr": lr, "cr": cr, "safe": safe, "nfpr": nfpr, "filter": filter, "time_period": time_period, "resolve_ai_overview": resolve_ai_overview, "web_only": web_only}, extra)
+        return await self._client._call("google_search", {"query": query, "device": device, "start": start, "include_html": include_html, "hl": hl, "gl": gl, "google_domain": google_domain, "location": location, "uule": uule, "lr": lr, "cr": cr, "safe": safe, "nfpr": nfpr, "filter": filter, "time_period": time_period, "resolve_ai_overview": resolve_ai_overview, "web_only": web_only, "resolve_goto": resolve_goto}, extra)
 
     async def custom_search(
         self,
