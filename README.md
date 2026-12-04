@@ -9686,7 +9686,7 @@ Scavio works with popular AI/LLM frameworks:
 | Extra Space Storage (`extraspace`) | `search`, `facility`, `reviews`, `city_prices`, `locations`; US; `search` by `term` (ZIP, city or place) or a point; `facility` and `reviews` by `store_id` or `url` | 1 each |
 | Public Storage (`publicstorage`) | `search`, `facility`, `reviews`; `market` us or ca, `language` en or fr; `search` by `location` or `slug`; `reviews` US facilities | 1 each |
 | U-Haul (`uhaul`) | `truck_quote`, `locations`, `location`, `storage_search`, `storage_facility`, `reviews`, `suggestions`, `supplies`; US and Canada, `language` en, es or fr; `truck_quote` takes `pickup`, `date` and an optional `dropoff` (never a reservation); `location`, `storage_facility` and `reviews` by id or `url`; `supplies` by `category` or `url`, `country` us or ca | 1 each |
-| Booking.com | `search`, `hotel`, `reviews` | 1 each |
+| Booking.com (`booking`) | `search`, `hotel`, `reviews`; optional `market` on all three, the visitor country Booking prices for (two-letter code, default us, 44 countries); rates and tax display can differ by visitor country | 1 each |
 | Tripadvisor | `locations` (start here), `search`, `location`, `reviews` | 2 each |
 | Airbnb | `search`, `listing`, `reviews` | 1 each |
 | Vrbo (`vrbo`) | `search`, `property`, `suggestions`; 20 market-languages (`market`); `search` needs dates, the first 50 results; `property` without dates | `search` 2 per attempt (2 to 8); the rest 2 |

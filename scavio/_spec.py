@@ -53965,6 +53965,15 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
             ),
             _int("rooms", "Rooms required, >= 1 (default 1)."),
             _str("currency", "ISO 4217 currency for prices, 3 letters (default 'USD'). Without it Booking picks a currency itself and identical requests can disagree."),
+            _str(
+                "market",
+                "Visitor country Booking prices for, two-letter code, case-insensitive (default 'us'). "
+                "Booking can show different rates, and shows taxes differently, by visitor country: 'fr' "
+                "returns what a visitor in France sees. The us default lists VAT and city tax separately in "
+                "excluded_charges; price_with_charges is all-in either way. Supported: ar, at, au, be, br, ca, "
+                "ch, cl, cr, cy, cz, de, dk, ee, es, fi, fr, gb, gr, hr, hu, id, ie, in, it, jp, lt, lv, mt, "
+                "mx, nl, no, pl, pt, ro, rs, se, sg, si, sk, th, tr, us, za; others are a 400.",
+            ),
         ),
         one_of=(("destination", "dest_id"),),
         credits=1,
@@ -53992,6 +54001,15 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
             ),
             _int("rooms", "Rooms required, >= 1 (default 1)."),
             _str("currency", "ISO 4217 currency for prices, 3 letters (default 'USD'). Without it Booking picks a currency itself and identical requests can disagree."),
+            _str(
+                "market",
+                "Visitor country Booking prices for, two-letter code, case-insensitive (default 'us'). "
+                "Booking can show different rates, and shows taxes differently, by visitor country: 'fr' "
+                "returns what a visitor in France sees. The us default lists VAT and city tax separately in "
+                "excluded_charges; price_with_charges is all-in either way. Supported: ar, at, au, be, br, ca, "
+                "ch, cl, cr, cy, cz, de, dk, ee, es, fi, fr, gb, gr, hr, hu, id, ie, in, it, jp, lt, lv, mt, "
+                "mx, nl, no, pl, pt, ro, rs, se, sg, si, sk, th, tr, us, za; others are a 400.",
+            ),
         ),
         credits=1,
     ),
@@ -54018,6 +54036,15 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
             ),
             _int("rooms", "Rooms required, >= 1 (default 1)."),
             _str("currency", "ISO 4217 currency for prices, 3 letters (default 'USD')."),
+            _str(
+                "market",
+                "Visitor country Booking prices for, two-letter code, case-insensitive (default 'us'). "
+                "Booking can show different rates, and shows taxes differently, by visitor country: 'fr' "
+                "returns what a visitor in France sees. The us default lists VAT and city tax separately in "
+                "excluded_charges; price_with_charges is all-in either way. Supported: ar, at, au, be, br, ca, "
+                "ch, cl, cr, cy, cz, de, dk, ee, es, fi, fr, gb, gr, hr, hu, id, ie, in, it, jp, lt, lv, mt, "
+                "mx, nl, no, pl, pt, ro, rs, se, sg, si, sk, th, tr, us, za; others are a 400.",
+            ),
         ),
         credits=1,
     ),

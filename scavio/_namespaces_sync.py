@@ -4181,6 +4181,7 @@ class _BookingNamespace:
         children_ages: Optional[list[int]] = None,
         rooms: Optional[int] = None,
         currency: Optional[str] = None,
+        market: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
         """Booking.com properties for a destination and stay: live nightly price, review score, star rating, location, room type, deal badges. 25 properties per page. Provide destination or dest_id.
@@ -4207,9 +4208,10 @@ class _BookingNamespace:
             children_ages: AGES of accompanying children, each 0-17, max 10 entries. Ages, not a count.
             rooms: Rooms required, >= 1 (default 1).
             currency: ISO 4217 currency for prices, 3 letters (default 'USD'). Without it Booking picks a currency itself and identical requests can disagree.
+            market: Visitor country Booking prices for, two-letter code, case-insensitive (default 'us'). Booking can show different rates, and shows taxes differently, by visitor country: 'fr' returns what a visitor in France sees. The us default lists VAT and city tax separately in excluded_charges; price_with_charges is all-in either way. Supported: ar, at, au, be, br, ca, ch, cl, cr, cy, cz, de, dk, ee, es, fi, fr, gb, gr, hr, hu, id, ie, in, it, jp, lt, lv, mt, mx, nl, no, pl, pt, ro, rs, se, sg, si, sk, th, tr, us, za; others are a 400.
             extra: Additional wire parameters passed through verbatim.
         """
-        return self._client._call("booking_search", {"destination": destination, "dest_id": dest_id, "dest_type": dest_type, "page": page, "sort_by": sort_by, "min_price": min_price, "max_price": max_price, "stars": stars, "min_review_score": min_review_score, "property_type": property_type, "free_cancellation": free_cancellation, "no_prepayment": no_prepayment, "breakfast_included": breakfast_included, "checkin": checkin, "checkout": checkout, "adults": adults, "children_ages": children_ages, "rooms": rooms, "currency": currency}, extra)
+        return self._client._call("booking_search", {"destination": destination, "dest_id": dest_id, "dest_type": dest_type, "page": page, "sort_by": sort_by, "min_price": min_price, "max_price": max_price, "stars": stars, "min_review_score": min_review_score, "property_type": property_type, "free_cancellation": free_cancellation, "no_prepayment": no_prepayment, "breakfast_included": breakfast_included, "checkin": checkin, "checkout": checkout, "adults": adults, "children_ages": children_ages, "rooms": rooms, "currency": currency, "market": market}, extra)
 
     def hotel(
         self,
@@ -4222,6 +4224,7 @@ class _BookingNamespace:
         children_ages: Optional[list[int]] = None,
         rooms: Optional[int] = None,
         currency: Optional[str] = None,
+        market: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
         """One Booking.com property in full: rooms and rate plans, facilities, house rules, check-in windows, policies, images, location and review scores, priced for the stay asked for. Chaining the `url` a search row returns is cheaper than a bare slug.
@@ -4237,9 +4240,10 @@ class _BookingNamespace:
             children_ages: AGES of accompanying children, each 0-17, max 10 entries. Ages, not a count.
             rooms: Rooms required, >= 1 (default 1).
             currency: ISO 4217 currency for prices, 3 letters (default 'USD'). Without it Booking picks a currency itself and identical requests can disagree.
+            market: Visitor country Booking prices for, two-letter code, case-insensitive (default 'us'). Booking can show different rates, and shows taxes differently, by visitor country: 'fr' returns what a visitor in France sees. The us default lists VAT and city tax separately in excluded_charges; price_with_charges is all-in either way. Supported: ar, at, au, be, br, ca, ch, cl, cr, cy, cz, de, dk, ee, es, fi, fr, gb, gr, hr, hu, id, ie, in, it, jp, lt, lv, mt, mx, nl, no, pl, pt, ro, rs, se, sg, si, sk, th, tr, us, za; others are a 400.
             extra: Additional wire parameters passed through verbatim.
         """
-        return self._client._call("booking_hotel", {"hotel": hotel, "country_code": country_code, "checkin": checkin, "checkout": checkout, "adults": adults, "children_ages": children_ages, "rooms": rooms, "currency": currency}, extra)
+        return self._client._call("booking_hotel", {"hotel": hotel, "country_code": country_code, "checkin": checkin, "checkout": checkout, "adults": adults, "children_ages": children_ages, "rooms": rooms, "currency": currency, "market": market}, extra)
 
     def reviews(
         self,
@@ -4252,6 +4256,7 @@ class _BookingNamespace:
         children_ages: Optional[list[int]] = None,
         rooms: Optional[int] = None,
         currency: Optional[str] = None,
+        market: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
         """Booking.com guest reviews for a property with the score breakdown by category and Booking's own praise/complaint summary. No page param: total_count is the whole review history, count is what this response holds.
@@ -4267,9 +4272,10 @@ class _BookingNamespace:
             children_ages: AGES of accompanying children, each 0-17, max 10 entries. Ages, not a count.
             rooms: Rooms required, >= 1 (default 1).
             currency: ISO 4217 currency for prices, 3 letters (default 'USD').
+            market: Visitor country Booking prices for, two-letter code, case-insensitive (default 'us'). Booking can show different rates, and shows taxes differently, by visitor country: 'fr' returns what a visitor in France sees. The us default lists VAT and city tax separately in excluded_charges; price_with_charges is all-in either way. Supported: ar, at, au, be, br, ca, ch, cl, cr, cy, cz, de, dk, ee, es, fi, fr, gb, gr, hr, hu, id, ie, in, it, jp, lt, lv, mt, mx, nl, no, pl, pt, ro, rs, se, sg, si, sk, th, tr, us, za; others are a 400.
             extra: Additional wire parameters passed through verbatim.
         """
-        return self._client._call("booking_reviews", {"hotel": hotel, "country_code": country_code, "checkin": checkin, "checkout": checkout, "adults": adults, "children_ages": children_ages, "rooms": rooms, "currency": currency}, extra)
+        return self._client._call("booking_reviews", {"hotel": hotel, "country_code": country_code, "checkin": checkin, "checkout": checkout, "adults": adults, "children_ages": children_ages, "rooms": rooms, "currency": currency, "market": market}, extra)
 
 class _TripadvisorNamespace:
     """Tripadvisor location lookup, listing search, location detail, and review endpoints."""
