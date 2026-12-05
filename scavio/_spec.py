@@ -60118,6 +60118,1223 @@ _SSENSE_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== gap batch 14 2026-12-05: Vestiaire Collective ======
+# From backend src/routes/vestiaire.ts (each OpenAPI description is the summary, prefixed with the site line where
+# the route leaves it out, and each schema field description the param doc, verbatim) and src/lib/credit-costs.ts
+# (1 credit; category by path 2, carried as credits_note). Timeout floor 120 s (the route names none; the longest
+# server budget, category by path, is about 95 s).
+
+_VESTIAIRE_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="vestiaire_search",
+        namespace="vestiaire",
+        method="search",
+        http="POST",
+        path="/api/v1/vestiaire/search",
+        summary=(
+            "Search Vestiaire Collective (vestiairecollective.com, the pre-owned luxury fashion "
+            "marketplace). Scavio fetches the public Vestiaire Collective page on request. Keywords "
+            "with sort (relevance, newest, price_asc, price_desc) and availability (for_sale default,"
+            " sold, all). Filters: brand_id, model_id, universe (women, men, kids), top_category_id, "
+            "category_id, subcategory_id, condition (never_worn_with_tag, never_worn, very_good, "
+            "good, fair), color_id, material_id, seller_id, size, item_country, seller_badge "
+            "(trusted, expert), vintage, direct_shipping, price_range (0-100, 100-500, 500+ in the "
+            "market currency; exact minimum / maximum prices are not offered), price_drop_min (20, "
+            "30, 40, 50) and feed (vintage, we_love, new_items_for_you, trendy_items). Market: "
+            "country (the buyer country: US, GB, FR, DE, IT, ES, NL, SE, DK, CH, KR, HK, JP, SG, AU, "
+            "CA; default US), currency (USD, EUR, GBP, HKD, KRW, CHF, SEK, AUD, JPY, CAD, SGD, DKK) "
+            "and language (en, us, fr, de, es, it, nl, sv, ko, zh-HK), echoed as market. Returns "
+            "query, market, sort, availability, filters, total (capped at 10,000: total_capped), "
+            "page, limit, offset, has_more, count, items [{position, id (the input of product), name,"
+            " brand {id, name}, model {id, name}, url, price {amount, currency, formatted}, "
+            "original_price, price_drop_percent, sold, size, colors, item_country (where the item "
+            "is), likes, universe, listed_at, image, images, vintage, we_love, exceptional_piece, "
+            "direct_shipping_eligible, seller {id, rating_badge (Trusted / Expert as the site shows),"
+            " official_store, shop_name for official stores only}}], price_stats {min, max}, facets "
+            "[{filter (the input it feeds), field, values [{value, name, count, parent_id}]}], "
+            "refinements [{label, query}], notes. Results are served up to offset 1000 (about 1,050 "
+            "per query). Prices are as shown by Vestiaire Collective; original_price is the seller's "
+            "own earlier price (never a retail price). Not available: campaign pages (use "
+            "price_drop_min), similar items, price history (not shown), seller reviews (none public)."
+            " 1 credit. Failed calls and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "Optional[str]",
+                positional=True,
+                doc="Keywords, as typed in the search box. Required unless a filter or feed is set.",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "newest", "price_asc", "price_desc"]]',
+                doc="relevance (default), newest (listing date), price_asc or price_desc.",
+            ),
+            Param(
+                "availability",
+                'Optional[Literal["for_sale", "sold", "all"]]',
+                doc="for_sale (default), sold or all.",
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc=(
+                    "Page (1-based). (page - 1) x limit must be at most 1000: Vestiaire Collective "
+                    "serves results up to offset 1000."
+                ),
+            ),
+            Param(
+                "limit",
+                "Optional[int]",
+                doc="Results per page (1-60, default 48).",
+            ),
+            Param(
+                "country",
+                "Optional[str]",
+                doc=(
+                    "The buyer country (US, GB, FR, DE, IT, ES, NL, SE, DK, CH, KR, HK, JP, SG, AU, "
+                    "CA; default US). Item page prices depend on it; listings rank local items first."
+                ),
+            ),
+            Param(
+                "currency",
+                "Optional[str]",
+                doc=(
+                    "Price currency (USD, EUR, GBP, HKD, KRW, CHF, SEK, AUD, JPY, CAD, SGD, DKK); "
+                    "default: the buyer country's."
+                ),
+            ),
+            Param(
+                "language",
+                "Optional[str]",
+                doc=(
+                    "Language of names, conditions and categories (en, us, fr, de, es, it, nl, sv, "
+                    "ko, zh-HK; us = English for the United States, en = English elsewhere); default:"
+                    " the buyer country's."
+                ),
+            ),
+            Param(
+                "brand_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Designer ids (brands[].id, e.g. 50 Chanel), up to 10.",
+            ),
+            Param(
+                "model_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Model ids (items[].model.id, e.g. 7597), up to 10.",
+            ),
+            Param(
+                "universe",
+                "Optional[Union[str, int]]",
+                doc="women, men, kids (or 1, 2, 3).",
+            ),
+            Param(
+                "top_category_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Top category ids (categories: top_category_id, e.g. 5 women's bags).",
+            ),
+            Param(
+                "category_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Category ids (categories: category_id, e.g. 59 handbags).",
+            ),
+            Param(
+                "subcategory_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Subcategory ids (categories: subcategory_id, e.g. 203 crossbody bags).",
+            ),
+            Param(
+                "condition",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "never_worn_with_tag, never_worn, very_good, good, fair (Vestiaire Collective's "
+                    "own condition grades)."
+                ),
+            ),
+            Param(
+                "color_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Color ids (facets: color_id, e.g. 14 black).",
+            ),
+            Param(
+                "material_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Material ids (facets: material_id, e.g. 3 leather).",
+            ),
+            Param(
+                "seller_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Seller ids (items[].seller.id).",
+            ),
+            Param(
+                "size",
+                "Optional[Union[str, list[str]]]",
+                doc="Size values from the size facets, \"<group>:<id>\" (e.g. \"size3:6#33\").",
+            ),
+            Param(
+                "item_country",
+                "Optional[Union[str, list[str]]]",
+                doc="Where the item is located (2-letter codes, e.g. FR).",
+            ),
+            Param(
+                "seller_badge",
+                "Optional[Union[str, list[str]]]",
+                doc="trusted, expert (the site's seller badges).",
+            ),
+            Param(
+                "vintage",
+                "Optional[bool]",
+                doc="true: items Vestiaire Collective marks as vintage.",
+            ),
+            Param(
+                "direct_shipping",
+                "Optional[bool]",
+                doc="true: items eligible for direct shipping from the seller.",
+            ),
+            Param(
+                "price_range",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "The site's price buckets in the market currency: 0-100, 100-500, 500+ (an exact "
+                    "minimum / maximum is not offered: Vestiaire Collective ignores it)."
+                ),
+            ),
+            Param(
+                "price_drop_min",
+                "Optional[int]",
+                doc=(
+                    "20, 30, 40, 50: the price is at least this % below the seller's own original "
+                    "price (the site's price-drop filter)."
+                ),
+            ),
+            Param(
+                "feed",
+                "Optional[str]",
+                doc=(
+                    "A curated feed the home page lists: vintage, we_love, new_items_for_you, "
+                    "trendy_items."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="vestiaire_sold",
+        namespace="vestiaire",
+        method="sold",
+        http="POST",
+        path="/api/v1/vestiaire/sold",
+        summary=(
+            "Vestiaire Collective (vestiairecollective.com, the pre-owned luxury fashion "
+            "marketplace). Scavio fetches the public Vestiaire Collective page on request. Sold "
+            "listings Vestiaire Collective still shows for a query and / or filters (a partial "
+            "record: a seller can count more sales than are listed): the price is the listing's last "
+            "price as shown; the sale date is on product (sold_at). Same filters and market as "
+            "search. Returns query, market, sort, filters, total (capped at 10,000: total_capped), "
+            "page, limit, offset, has_more, count, items [{position, id (the input of product), name,"
+            " brand {id, name}, model {id, name}, url, price {amount, currency, formatted}, "
+            "original_price, price_drop_percent, sold, size, colors, item_country (where the item "
+            "is), likes, universe, listed_at, image, images, vintage, we_love, exceptional_piece, "
+            "direct_shipping_eligible, seller {id, rating_badge (Trusted / Expert as the site shows),"
+            " official_store, shop_name for official stores only}}], price_stats {min, max}, facets "
+            "[{filter (the input it feeds), field, values [{value, name, count, parent_id}]}], "
+            "refinements [{label, query}], notes. Results are served up to offset 1000 (about 1,050 "
+            "per query). 1 credit. Failed calls and refused inputs are not charged; a not-found is "
+            "charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "Optional[str]",
+                positional=True,
+                doc="Keywords. Required unless a filter is set.",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "newest", "price_asc", "price_desc"]]',
+                doc="relevance (default), newest (listing date), price_asc or price_desc.",
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc=(
+                    "Page (1-based). (page - 1) x limit must be at most 1000: Vestiaire Collective "
+                    "serves results up to offset 1000."
+                ),
+            ),
+            Param(
+                "limit",
+                "Optional[int]",
+                doc="Results per page (1-60, default 48).",
+            ),
+            Param(
+                "country",
+                "Optional[str]",
+                doc=(
+                    "The buyer country (US, GB, FR, DE, IT, ES, NL, SE, DK, CH, KR, HK, JP, SG, AU, "
+                    "CA; default US). Item page prices depend on it; listings rank local items first."
+                ),
+            ),
+            Param(
+                "currency",
+                "Optional[str]",
+                doc=(
+                    "Price currency (USD, EUR, GBP, HKD, KRW, CHF, SEK, AUD, JPY, CAD, SGD, DKK); "
+                    "default: the buyer country's."
+                ),
+            ),
+            Param(
+                "language",
+                "Optional[str]",
+                doc=(
+                    "Language of names, conditions and categories (en, us, fr, de, es, it, nl, sv, "
+                    "ko, zh-HK; us = English for the United States, en = English elsewhere); default:"
+                    " the buyer country's."
+                ),
+            ),
+            Param(
+                "brand_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Designer ids (brands[].id, e.g. 50 Chanel), up to 10.",
+            ),
+            Param(
+                "model_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Model ids (items[].model.id, e.g. 7597), up to 10.",
+            ),
+            Param(
+                "universe",
+                "Optional[Union[str, int]]",
+                doc="women, men, kids (or 1, 2, 3).",
+            ),
+            Param(
+                "top_category_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Top category ids (categories: top_category_id, e.g. 5 women's bags).",
+            ),
+            Param(
+                "category_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Category ids (categories: category_id, e.g. 59 handbags).",
+            ),
+            Param(
+                "subcategory_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Subcategory ids (categories: subcategory_id, e.g. 203 crossbody bags).",
+            ),
+            Param(
+                "condition",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "never_worn_with_tag, never_worn, very_good, good, fair (Vestiaire Collective's "
+                    "own condition grades)."
+                ),
+            ),
+            Param(
+                "color_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Color ids (facets: color_id, e.g. 14 black).",
+            ),
+            Param(
+                "material_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Material ids (facets: material_id, e.g. 3 leather).",
+            ),
+            Param(
+                "seller_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Seller ids (items[].seller.id).",
+            ),
+            Param(
+                "size",
+                "Optional[Union[str, list[str]]]",
+                doc="Size values from the size facets, \"<group>:<id>\" (e.g. \"size3:6#33\").",
+            ),
+            Param(
+                "item_country",
+                "Optional[Union[str, list[str]]]",
+                doc="Where the item is located (2-letter codes, e.g. FR).",
+            ),
+            Param(
+                "seller_badge",
+                "Optional[Union[str, list[str]]]",
+                doc="trusted, expert (the site's seller badges).",
+            ),
+            Param(
+                "vintage",
+                "Optional[bool]",
+                doc="true: items Vestiaire Collective marks as vintage.",
+            ),
+            Param(
+                "direct_shipping",
+                "Optional[bool]",
+                doc="true: items eligible for direct shipping from the seller.",
+            ),
+            Param(
+                "price_range",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "The site's price buckets in the market currency: 0-100, 100-500, 500+ (an exact "
+                    "minimum / maximum is not offered: Vestiaire Collective ignores it)."
+                ),
+            ),
+            Param(
+                "price_drop_min",
+                "Optional[int]",
+                doc=(
+                    "20, 30, 40, 50: the price is at least this % below the seller's own original "
+                    "price (the site's price-drop filter)."
+                ),
+            ),
+            Param(
+                "feed",
+                "Optional[str]",
+                doc=(
+                    "A curated feed the home page lists: vintage, we_love, new_items_for_you, "
+                    "trendy_items."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="vestiaire_product",
+        namespace="vestiaire",
+        method="product",
+        http="POST",
+        path="/api/v1/vestiaire/product",
+        summary=(
+            "Vestiaire Collective (vestiairecollective.com, the pre-owned luxury fashion "
+            "marketplace). Scavio fetches the public Vestiaire Collective page on request. One item "
+            "by id or link, priced for the buyer country: requested_id, market, id, name, url, price,"
+            " original_price (the seller's own earlier price, struck through on the page), sold, "
+            "sold_at, reserved, available, make_an_offer, likes, condition {id, key, name}, size "
+            "{size, standard}, measurements [{name, value}], measurements_text, unit, brand, model, "
+            "color, material, universe, top_category, category, subcategory (each {id, name}), "
+            "description (the seller's text as shown, up to 2,000 characters), description_language, "
+            "description_translated, images, flags (e.g. direct-shipping), listed_at, ships_from, "
+            "buyable, authentication {included, title, text, tag, status} (the authentication block "
+            "and line as the page shows them, e.g. included inspection, or an option at checkout), "
+            "seller {id, profile_url, country_iso, segment (C2C / B2C), business, badges, "
+            "rating_badge, products_sold, products_listed, sales_history {sold, shipped, cancelled, "
+            "from, to} (the last 6 months as shown), ships_within, on_vacation; shop_name and "
+            "username for business sellers}, notes. Private sellers are returned without name, "
+            "username or picture; business sellers (B2C, pro or official store) with their shop name "
+            "and username. An unknown id is a charged 404. Market: country (the buyer country: US, "
+            "GB, FR, DE, IT, ES, NL, SE, DK, CH, KR, HK, JP, SG, AU, CA; default US), currency (USD, "
+            "EUR, GBP, HKD, KRW, CHF, SEK, AUD, JPY, CAD, SGD, DKK) and language (en, us, fr, de, es,"
+            " it, nl, sv, ko, zh-HK), echoed as market. 1 credit. Failed calls and refused inputs are"
+            " not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="A Vestiaire Collective item id (items[].id).",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc=(
+                    "An item link (https://<language>.vestiairecollective.com/.../<name>-<id>.shtml),"
+                    " instead of id."
+                ),
+            ),
+            Param(
+                "country",
+                "Optional[str]",
+                doc=(
+                    "The buyer country (US, GB, FR, DE, IT, ES, NL, SE, DK, CH, KR, HK, JP, SG, AU, "
+                    "CA; default US). Item page prices depend on it; listings rank local items first."
+                ),
+            ),
+            Param(
+                "currency",
+                "Optional[str]",
+                doc=(
+                    "Price currency (USD, EUR, GBP, HKD, KRW, CHF, SEK, AUD, JPY, CAD, SGD, DKK); "
+                    "default: the buyer country's."
+                ),
+            ),
+            Param(
+                "language",
+                "Optional[str]",
+                doc=(
+                    "Language of names, conditions and categories (en, us, fr, de, es, it, nl, sv, "
+                    "ko, zh-HK; us = English for the United States, en = English elsewhere); default:"
+                    " the buyer country's."
+                ),
+            ),
+        ),
+        one_of=(("id", "url"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="vestiaire_seller",
+        namespace="vestiaire",
+        method="seller",
+        http="POST",
+        path="/api/v1/vestiaire/seller",
+        summary=(
+            "Vestiaire Collective (vestiairecollective.com, the pre-owned luxury fashion "
+            "marketplace). Scavio fetches the public Vestiaire Collective page on request. A seller's"
+            " public profile: market, id, profile_url, country_iso, segment (C2C / B2C), business, "
+            "badges (e.g. pro, direct-shipping), products_sold, products_listed, followers, "
+            "ships_within, on_vacation (shop_name and username for business sellers). Private sellers"
+            " are returned without name, username or picture; business sellers (B2C, pro or official "
+            "store) with their shop name and username. No public seller reviews exist. An unknown id "
+            "is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found"
+            " is charged."
+        ),
+        params=(
+            Param(
+                "seller_id",
+                "Union[str, int]",
+                required=True,
+                doc="A seller id (items[].seller.id) or a vestiairecollective.com/profile/<id>/ link.",
+            ),
+            Param(
+                "country",
+                "Optional[str]",
+                doc=(
+                    "The buyer country (US, GB, FR, DE, IT, ES, NL, SE, DK, CH, KR, HK, JP, SG, AU, "
+                    "CA; default US). Item page prices depend on it; listings rank local items first."
+                ),
+            ),
+            Param(
+                "currency",
+                "Optional[str]",
+                doc=(
+                    "Price currency (USD, EUR, GBP, HKD, KRW, CHF, SEK, AUD, JPY, CAD, SGD, DKK); "
+                    "default: the buyer country's."
+                ),
+            ),
+            Param(
+                "language",
+                "Optional[str]",
+                doc=(
+                    "Language of names, conditions and categories (en, us, fr, de, es, it, nl, sv, "
+                    "ko, zh-HK; us = English for the United States, en = English elsewhere); default:"
+                    " the buyer country's."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="vestiaire_seller_listings",
+        namespace="vestiaire",
+        method="seller_listings",
+        http="POST",
+        path="/api/v1/vestiaire/seller-listings",
+        summary=(
+            "Vestiaire Collective (vestiairecollective.com, the pre-owned luxury fashion "
+            "marketplace). Scavio fetches the public Vestiaire Collective page on request. A seller's"
+            " listings, for_sale (default) or sold (the sold listings Vestiaire Collective still "
+            "shows), newest first by default: seller_id, status, market, sort, filters, total (capped"
+            " at 10,000: total_capped), page, limit, offset, has_more, count, items [{position, id "
+            "(the input of product), name, brand {id, name}, model {id, name}, url, price {amount, "
+            "currency, formatted}, original_price, price_drop_percent, sold, size, colors, "
+            "item_country (where the item is), likes, universe, listed_at, image, images, vintage, "
+            "we_love, exceptional_piece, direct_shipping_eligible, seller {id, rating_badge (Trusted "
+            "/ Expert as the site shows), official_store, shop_name for official stores only}}], "
+            "price_stats {min, max}, facets [{filter (the input it feeds), field, values [{value, "
+            "name, count, parent_id}]}], refinements [{label, query}], notes. Results are served up "
+            "to offset 1000 (about 1,050 per query). Other filters as search. 1 credit. Failed calls "
+            "and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "seller_id",
+                "Union[str, int]",
+                required=True,
+                doc="A seller id (items[].seller.id) or a vestiairecollective.com/profile/<id>/ link.",
+            ),
+            Param(
+                "status",
+                'Optional[Literal["for_sale", "sold"]]',
+                doc="for_sale (default) or sold.",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "newest", "price_asc", "price_desc"]]',
+                doc="relevance (default), newest (listing date), price_asc or price_desc.",
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc=(
+                    "Page (1-based). (page - 1) x limit must be at most 1000: Vestiaire Collective "
+                    "serves results up to offset 1000."
+                ),
+            ),
+            Param(
+                "limit",
+                "Optional[int]",
+                doc="Results per page (1-60, default 48).",
+            ),
+            Param(
+                "country",
+                "Optional[str]",
+                doc=(
+                    "The buyer country (US, GB, FR, DE, IT, ES, NL, SE, DK, CH, KR, HK, JP, SG, AU, "
+                    "CA; default US). Item page prices depend on it; listings rank local items first."
+                ),
+            ),
+            Param(
+                "currency",
+                "Optional[str]",
+                doc=(
+                    "Price currency (USD, EUR, GBP, HKD, KRW, CHF, SEK, AUD, JPY, CAD, SGD, DKK); "
+                    "default: the buyer country's."
+                ),
+            ),
+            Param(
+                "language",
+                "Optional[str]",
+                doc=(
+                    "Language of names, conditions and categories (en, us, fr, de, es, it, nl, sv, "
+                    "ko, zh-HK; us = English for the United States, en = English elsewhere); default:"
+                    " the buyer country's."
+                ),
+            ),
+            Param(
+                "brand_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Designer ids (brands[].id, e.g. 50 Chanel), up to 10.",
+            ),
+            Param(
+                "model_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Model ids (items[].model.id, e.g. 7597), up to 10.",
+            ),
+            Param(
+                "universe",
+                "Optional[Union[str, int]]",
+                doc="women, men, kids (or 1, 2, 3).",
+            ),
+            Param(
+                "top_category_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Top category ids (categories: top_category_id, e.g. 5 women's bags).",
+            ),
+            Param(
+                "category_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Category ids (categories: category_id, e.g. 59 handbags).",
+            ),
+            Param(
+                "subcategory_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Subcategory ids (categories: subcategory_id, e.g. 203 crossbody bags).",
+            ),
+            Param(
+                "condition",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "never_worn_with_tag, never_worn, very_good, good, fair (Vestiaire Collective's "
+                    "own condition grades)."
+                ),
+            ),
+            Param(
+                "color_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Color ids (facets: color_id, e.g. 14 black).",
+            ),
+            Param(
+                "material_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Material ids (facets: material_id, e.g. 3 leather).",
+            ),
+            Param(
+                "size",
+                "Optional[Union[str, list[str]]]",
+                doc="Size values from the size facets, \"<group>:<id>\" (e.g. \"size3:6#33\").",
+            ),
+            Param(
+                "item_country",
+                "Optional[Union[str, list[str]]]",
+                doc="Where the item is located (2-letter codes, e.g. FR).",
+            ),
+            Param(
+                "seller_badge",
+                "Optional[Union[str, list[str]]]",
+                doc="trusted, expert (the site's seller badges).",
+            ),
+            Param(
+                "vintage",
+                "Optional[bool]",
+                doc="true: items Vestiaire Collective marks as vintage.",
+            ),
+            Param(
+                "direct_shipping",
+                "Optional[bool]",
+                doc="true: items eligible for direct shipping from the seller.",
+            ),
+            Param(
+                "price_range",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "The site's price buckets in the market currency: 0-100, 100-500, 500+ (an exact "
+                    "minimum / maximum is not offered: Vestiaire Collective ignores it)."
+                ),
+            ),
+            Param(
+                "price_drop_min",
+                "Optional[int]",
+                doc=(
+                    "20, 30, 40, 50: the price is at least this % below the seller's own original "
+                    "price (the site's price-drop filter)."
+                ),
+            ),
+            Param(
+                "feed",
+                "Optional[str]",
+                doc=(
+                    "A curated feed the home page lists: vintage, we_love, new_items_for_you, "
+                    "trendy_items."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="vestiaire_brands",
+        namespace="vestiaire",
+        method="brands",
+        http="POST",
+        path="/api/v1/vestiaire/brands",
+        summary=(
+            "Vestiaire Collective (vestiairecollective.com, the pre-owned luxury fashion "
+            "marketplace). Scavio fetches the public Vestiaire Collective page on request. The "
+            "designer directory (about 13,700 designers): market, query, total, count, brands [{id "
+            "(the input of brand and brand_id), name, slug, url}]. Optionally filtered by name. Large"
+            " answer (several seconds). 1 credit. Failed calls and refused inputs are not charged; a "
+            "not-found is charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "Optional[str]",
+                positional=True,
+                doc="Optional: keep designers whose name contains this text (any case).",
+            ),
+            Param(
+                "country",
+                "Optional[str]",
+                doc=(
+                    "The buyer country (US, GB, FR, DE, IT, ES, NL, SE, DK, CH, KR, HK, JP, SG, AU, "
+                    "CA; default US). Item page prices depend on it; listings rank local items first."
+                ),
+            ),
+            Param(
+                "currency",
+                "Optional[str]",
+                doc=(
+                    "Price currency (USD, EUR, GBP, HKD, KRW, CHF, SEK, AUD, JPY, CAD, SGD, DKK); "
+                    "default: the buyer country's."
+                ),
+            ),
+            Param(
+                "language",
+                "Optional[str]",
+                doc=(
+                    "Language of names, conditions and categories (en, us, fr, de, es, it, nl, sv, "
+                    "ko, zh-HK; us = English for the United States, en = English elsewhere); default:"
+                    " the buyer country's."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="vestiaire_brand",
+        namespace="vestiaire",
+        method="brand",
+        http="POST",
+        path="/api/v1/vestiaire/brand",
+        summary=(
+            "Vestiaire Collective (vestiairecollective.com, the pre-owned luxury fashion "
+            "marketplace). Scavio fetches the public Vestiaire Collective page on request. One "
+            "designer's listings by brand_id, with sort, availability, filters and market as search: "
+            "brand {id, name}, market, sort, availability, filters, total (capped at 10,000: "
+            "total_capped), page, limit, offset, has_more, count, items [{position, id (the input of "
+            "product), name, brand {id, name}, model {id, name}, url, price {amount, currency, "
+            "formatted}, original_price, price_drop_percent, sold, size, colors, item_country (where "
+            "the item is), likes, universe, listed_at, image, images, vintage, we_love, "
+            "exceptional_piece, direct_shipping_eligible, seller {id, rating_badge (Trusted / Expert "
+            "as the site shows), official_store, shop_name for official stores only}}], price_stats "
+            "{min, max}, facets [{filter (the input it feeds), field, values [{value, name, count, "
+            "parent_id}]}], refinements [{label, query}], notes. Results are served up to offset 1000"
+            " (about 1,050 per query). No listings is a charged 404. 1 credit. Failed calls and "
+            "refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "brand_id",
+                "Union[str, int]",
+                required=True,
+                doc="One designer id (brands[].id, e.g. 50 Chanel).",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "newest", "price_asc", "price_desc"]]',
+                doc="relevance (default), newest (listing date), price_asc or price_desc.",
+            ),
+            Param(
+                "availability",
+                'Optional[Literal["for_sale", "sold", "all"]]',
+                doc="for_sale (default), sold or all.",
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc=(
+                    "Page (1-based). (page - 1) x limit must be at most 1000: Vestiaire Collective "
+                    "serves results up to offset 1000."
+                ),
+            ),
+            Param(
+                "limit",
+                "Optional[int]",
+                doc="Results per page (1-60, default 48).",
+            ),
+            Param(
+                "country",
+                "Optional[str]",
+                doc=(
+                    "The buyer country (US, GB, FR, DE, IT, ES, NL, SE, DK, CH, KR, HK, JP, SG, AU, "
+                    "CA; default US). Item page prices depend on it; listings rank local items first."
+                ),
+            ),
+            Param(
+                "currency",
+                "Optional[str]",
+                doc=(
+                    "Price currency (USD, EUR, GBP, HKD, KRW, CHF, SEK, AUD, JPY, CAD, SGD, DKK); "
+                    "default: the buyer country's."
+                ),
+            ),
+            Param(
+                "language",
+                "Optional[str]",
+                doc=(
+                    "Language of names, conditions and categories (en, us, fr, de, es, it, nl, sv, "
+                    "ko, zh-HK; us = English for the United States, en = English elsewhere); default:"
+                    " the buyer country's."
+                ),
+            ),
+            Param(
+                "model_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Model ids (items[].model.id, e.g. 7597), up to 10.",
+            ),
+            Param(
+                "universe",
+                "Optional[Union[str, int]]",
+                doc="women, men, kids (or 1, 2, 3).",
+            ),
+            Param(
+                "top_category_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Top category ids (categories: top_category_id, e.g. 5 women's bags).",
+            ),
+            Param(
+                "category_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Category ids (categories: category_id, e.g. 59 handbags).",
+            ),
+            Param(
+                "subcategory_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Subcategory ids (categories: subcategory_id, e.g. 203 crossbody bags).",
+            ),
+            Param(
+                "condition",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "never_worn_with_tag, never_worn, very_good, good, fair (Vestiaire Collective's "
+                    "own condition grades)."
+                ),
+            ),
+            Param(
+                "color_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Color ids (facets: color_id, e.g. 14 black).",
+            ),
+            Param(
+                "material_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Material ids (facets: material_id, e.g. 3 leather).",
+            ),
+            Param(
+                "seller_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Seller ids (items[].seller.id).",
+            ),
+            Param(
+                "size",
+                "Optional[Union[str, list[str]]]",
+                doc="Size values from the size facets, \"<group>:<id>\" (e.g. \"size3:6#33\").",
+            ),
+            Param(
+                "item_country",
+                "Optional[Union[str, list[str]]]",
+                doc="Where the item is located (2-letter codes, e.g. FR).",
+            ),
+            Param(
+                "seller_badge",
+                "Optional[Union[str, list[str]]]",
+                doc="trusted, expert (the site's seller badges).",
+            ),
+            Param(
+                "vintage",
+                "Optional[bool]",
+                doc="true: items Vestiaire Collective marks as vintage.",
+            ),
+            Param(
+                "direct_shipping",
+                "Optional[bool]",
+                doc="true: items eligible for direct shipping from the seller.",
+            ),
+            Param(
+                "price_range",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "The site's price buckets in the market currency: 0-100, 100-500, 500+ (an exact "
+                    "minimum / maximum is not offered: Vestiaire Collective ignores it)."
+                ),
+            ),
+            Param(
+                "price_drop_min",
+                "Optional[int]",
+                doc=(
+                    "20, 30, 40, 50: the price is at least this % below the seller's own original "
+                    "price (the site's price-drop filter)."
+                ),
+            ),
+            Param(
+                "feed",
+                "Optional[str]",
+                doc=(
+                    "A curated feed the home page lists: vintage, we_love, new_items_for_you, "
+                    "trendy_items."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="vestiaire_categories",
+        namespace="vestiaire",
+        method="categories",
+        http="POST",
+        path="/api/v1/vestiaire/categories",
+        summary=(
+            "Vestiaire Collective (vestiairecollective.com, the pre-owned luxury fashion "
+            "marketplace). Scavio fetches the public Vestiaire Collective page on request. The "
+            "category tree in the market language: market, universe, universes [{universe, "
+            "universe_id, name, count, top_categories [{top_category_id, name, count, categories "
+            "[{category_id, name, count, subcategories [{subcategory_id, name, count}]}]}]}], "
+            "top_category_count, category_count, subcategory_count. Optionally one universe (women, "
+            "men, kids). 1 credit. Failed calls and refused inputs are not charged; a not-found is "
+            "charged."
+        ),
+        params=(
+            Param(
+                "universe",
+                "Optional[str]",
+                positional=True,
+                doc="Optional: women, men or kids.",
+            ),
+            Param(
+                "country",
+                "Optional[str]",
+                doc=(
+                    "The buyer country (US, GB, FR, DE, IT, ES, NL, SE, DK, CH, KR, HK, JP, SG, AU, "
+                    "CA; default US). Item page prices depend on it; listings rank local items first."
+                ),
+            ),
+            Param(
+                "currency",
+                "Optional[str]",
+                doc=(
+                    "Price currency (USD, EUR, GBP, HKD, KRW, CHF, SEK, AUD, JPY, CAD, SGD, DKK); "
+                    "default: the buyer country's."
+                ),
+            ),
+            Param(
+                "language",
+                "Optional[str]",
+                doc=(
+                    "Language of names, conditions and categories (en, us, fr, de, es, it, nl, sv, "
+                    "ko, zh-HK; us = English for the United States, en = English elsewhere); default:"
+                    " the buyer country's."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="vestiaire_category",
+        namespace="vestiaire",
+        method="category",
+        http="POST",
+        path="/api/v1/vestiaire/category",
+        summary=(
+            "Vestiaire Collective (vestiairecollective.com, the pre-owned luxury fashion "
+            "marketplace). Scavio fetches the public Vestiaire Collective page on request. One "
+            "category's listings by top_category_id / category_id / subcategory_id (1 credit), or by "
+            "a catalog page path such as /women-bags/chanel/ (2 credits: the page is read for the ids"
+            " it stands for, returned as resolved_filters, then its listings). Sort, availability, "
+            "filters and market as search. Returns path, resolved_filters, market, sort, "
+            "availability, filters, total (capped at 10,000: total_capped), page, limit, offset, "
+            "has_more, count, items [{position, id (the input of product), name, brand {id, name}, "
+            "model {id, name}, url, price {amount, currency, formatted}, original_price, "
+            "price_drop_percent, sold, size, colors, item_country (where the item is), likes, "
+            "universe, listed_at, image, images, vintage, we_love, exceptional_piece, "
+            "direct_shipping_eligible, seller {id, rating_badge (Trusted / Expert as the site shows),"
+            " official_store, shop_name for official stores only}}], price_stats {min, max}, facets "
+            "[{filter (the input it feeds), field, values [{value, name, count, parent_id}]}], "
+            "refinements [{label, query}], notes. Results are served up to offset 1000 (about 1,050 "
+            "per query). An unknown path or no listings is a charged 404. Failed calls and refused "
+            "inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "path",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A catalog page path or link (category and / or designer pages, e.g. "
+                    "/women-bags/chanel/, /men-shoes/), instead of ids: 2 credits."
+                ),
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "newest", "price_asc", "price_desc"]]',
+                doc="relevance (default), newest (listing date), price_asc or price_desc.",
+            ),
+            Param(
+                "availability",
+                'Optional[Literal["for_sale", "sold", "all"]]',
+                doc="for_sale (default), sold or all.",
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc=(
+                    "Page (1-based). (page - 1) x limit must be at most 1000: Vestiaire Collective "
+                    "serves results up to offset 1000."
+                ),
+            ),
+            Param(
+                "limit",
+                "Optional[int]",
+                doc="Results per page (1-60, default 48).",
+            ),
+            Param(
+                "country",
+                "Optional[str]",
+                doc=(
+                    "The buyer country (US, GB, FR, DE, IT, ES, NL, SE, DK, CH, KR, HK, JP, SG, AU, "
+                    "CA; default US). Item page prices depend on it; listings rank local items first."
+                ),
+            ),
+            Param(
+                "currency",
+                "Optional[str]",
+                doc=(
+                    "Price currency (USD, EUR, GBP, HKD, KRW, CHF, SEK, AUD, JPY, CAD, SGD, DKK); "
+                    "default: the buyer country's."
+                ),
+            ),
+            Param(
+                "language",
+                "Optional[str]",
+                doc=(
+                    "Language of names, conditions and categories (en, us, fr, de, es, it, nl, sv, "
+                    "ko, zh-HK; us = English for the United States, en = English elsewhere); default:"
+                    " the buyer country's."
+                ),
+            ),
+            Param(
+                "brand_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Designer ids (brands[].id, e.g. 50 Chanel), up to 10.",
+            ),
+            Param(
+                "model_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Model ids (items[].model.id, e.g. 7597), up to 10.",
+            ),
+            Param(
+                "universe",
+                "Optional[Union[str, int]]",
+                doc="women, men, kids (or 1, 2, 3).",
+            ),
+            Param(
+                "top_category_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Top category ids (categories: top_category_id, e.g. 5 women's bags).",
+            ),
+            Param(
+                "category_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Category ids (categories: category_id, e.g. 59 handbags).",
+            ),
+            Param(
+                "subcategory_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Subcategory ids (categories: subcategory_id, e.g. 203 crossbody bags).",
+            ),
+            Param(
+                "condition",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "never_worn_with_tag, never_worn, very_good, good, fair (Vestiaire Collective's "
+                    "own condition grades)."
+                ),
+            ),
+            Param(
+                "color_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Color ids (facets: color_id, e.g. 14 black).",
+            ),
+            Param(
+                "material_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Material ids (facets: material_id, e.g. 3 leather).",
+            ),
+            Param(
+                "seller_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc="Seller ids (items[].seller.id).",
+            ),
+            Param(
+                "size",
+                "Optional[Union[str, list[str]]]",
+                doc="Size values from the size facets, \"<group>:<id>\" (e.g. \"size3:6#33\").",
+            ),
+            Param(
+                "item_country",
+                "Optional[Union[str, list[str]]]",
+                doc="Where the item is located (2-letter codes, e.g. FR).",
+            ),
+            Param(
+                "seller_badge",
+                "Optional[Union[str, list[str]]]",
+                doc="trusted, expert (the site's seller badges).",
+            ),
+            Param(
+                "vintage",
+                "Optional[bool]",
+                doc="true: items Vestiaire Collective marks as vintage.",
+            ),
+            Param(
+                "direct_shipping",
+                "Optional[bool]",
+                doc="true: items eligible for direct shipping from the seller.",
+            ),
+            Param(
+                "price_range",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "The site's price buckets in the market currency: 0-100, 100-500, 500+ (an exact "
+                    "minimum / maximum is not offered: Vestiaire Collective ignores it)."
+                ),
+            ),
+            Param(
+                "price_drop_min",
+                "Optional[int]",
+                doc=(
+                    "20, 30, 40, 50: the price is at least this % below the seller's own original "
+                    "price (the site's price-drop filter)."
+                ),
+            ),
+            Param(
+                "feed",
+                "Optional[str]",
+                doc=(
+                    "A curated feed the home page lists: vintage, we_love, new_items_for_you, "
+                    "trendy_items."
+                ),
+            ),
+        ),
+        credits=1,
+        credits_note=(
+            "Costs 1 credit by top_category_id, category_id or subcategory_id; 2 with path (the "
+            "catalog page is read first for the ids it stands for, then its listings; 1 when the page"
+            " is not found). credits_used in the response is the exact charge."
+        ),
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="vestiaire_suggestions",
+        namespace="vestiaire",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/vestiaire/suggestions",
+        summary=(
+            "Vestiaire Collective (vestiairecollective.com, the pre-owned luxury fashion "
+            "marketplace). Scavio fetches the public Vestiaire Collective page on request. The search"
+            " suggestions Vestiaire Collective shows for the start of a search: market, query, "
+            "universe, count, suggestions [{text, type}], brands. 1 credit. Failed calls and refused "
+            "inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="The start of a search, as typed.",
+            ),
+            Param(
+                "universe",
+                "Optional[str]",
+                doc="women (default), men or kids.",
+            ),
+            Param(
+                "country",
+                "Optional[str]",
+                doc=(
+                    "The buyer country (US, GB, FR, DE, IT, ES, NL, SE, DK, CH, KR, HK, JP, SG, AU, "
+                    "CA; default US). Item page prices depend on it; listings rank local items first."
+                ),
+            ),
+            Param(
+                "currency",
+                "Optional[str]",
+                doc=(
+                    "Price currency (USD, EUR, GBP, HKD, KRW, CHF, SEK, AUD, JPY, CAD, SGD, DKK); "
+                    "default: the buyer country's."
+                ),
+            ),
+            Param(
+                "language",
+                "Optional[str]",
+                doc=(
+                    "Language of names, conditions and categories (en, us, fr, de, es, it, nl, sv, "
+                    "ko, zh-HK; us = English for the United States, en = English elsewhere); default:"
+                    " the buyer country's."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -77782,6 +78999,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_GOAT_ENDPOINTS,
     *_STOCKX_ENDPOINTS,
     *_SSENSE_ENDPOINTS,
+    *_VESTIAIRE_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -84825,6 +86043,7 @@ NAMESPACES: tuple[str, ...] = (
     "goat",
     "stockx",
     "ssense",
+    "vestiaire",
 )
 
 

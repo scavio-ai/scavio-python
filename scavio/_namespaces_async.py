@@ -238,6 +238,7 @@ __all__ = [
     "_AsyncGoatNamespace",
     "_AsyncStockXNamespace",
     "_AsyncSsenseNamespace",
+    "_AsyncVestiaireNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -44318,3 +44319,450 @@ class _AsyncSsenseNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("ssense_categories", {"gender": gender, "country": country, "language": language}, extra)
+
+class _AsyncVestiaireNamespace:
+    """Vestiaire Collective (vestiairecollective.com, the pre-owned luxury fashion marketplace; buyer country, currency and language chosen per call) search, sold, product, seller, seller_listings, brands, brand, categories, category and suggestions endpoints; prices as shown by Vestiaire Collective, original_price as the seller's own earlier price, sold listings as a partial record, public seller profiles (no name, username or picture for private sellers), the designer directory and the category tree. 1 credit each; category by path 2."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: Optional[str] = None,
+        *,
+        sort: Optional[Literal["relevance", "newest", "price_asc", "price_desc"]] = None,
+        availability: Optional[Literal["for_sale", "sold", "all"]] = None,
+        page: Optional[int] = None,
+        limit: Optional[int] = None,
+        country: Optional[str] = None,
+        currency: Optional[str] = None,
+        language: Optional[str] = None,
+        brand_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        model_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        universe: Optional[Union[str, int]] = None,
+        top_category_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        category_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        subcategory_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        condition: Optional[Union[str, list[str]]] = None,
+        color_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        material_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        seller_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        size: Optional[Union[str, list[str]]] = None,
+        item_country: Optional[Union[str, list[str]]] = None,
+        seller_badge: Optional[Union[str, list[str]]] = None,
+        vintage: Optional[bool] = None,
+        direct_shipping: Optional[bool] = None,
+        price_range: Optional[Union[str, list[str]]] = None,
+        price_drop_min: Optional[int] = None,
+        feed: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search Vestiaire Collective (vestiairecollective.com, the pre-owned luxury fashion marketplace). Scavio fetches the public Vestiaire Collective page on request. Keywords with sort (relevance, newest, price_asc, price_desc) and availability (for_sale default, sold, all). Filters: brand_id, model_id, universe (women, men, kids), top_category_id, category_id, subcategory_id, condition (never_worn_with_tag, never_worn, very_good, good, fair), color_id, material_id, seller_id, size, item_country, seller_badge (trusted, expert), vintage, direct_shipping, price_range (0-100, 100-500, 500+ in the market currency; exact minimum / maximum prices are not offered), price_drop_min (20, 30, 40, 50) and feed (vintage, we_love, new_items_for_you, trendy_items). Market: country (the buyer country: US, GB, FR, DE, IT, ES, NL, SE, DK, CH, KR, HK, JP, SG, AU, CA; default US), currency (USD, EUR, GBP, HKD, KRW, CHF, SEK, AUD, JPY, CAD, SGD, DKK) and language (en, us, fr, de, es, it, nl, sv, ko, zh-HK), echoed as market. Returns query, market, sort, availability, filters, total (capped at 10,000: total_capped), page, limit, offset, has_more, count, items [{position, id (the input of product), name, brand {id, name}, model {id, name}, url, price {amount, currency, formatted}, original_price, price_drop_percent, sold, size, colors, item_country (where the item is), likes, universe, listed_at, image, images, vintage, we_love, exceptional_piece, direct_shipping_eligible, seller {id, rating_badge (Trusted / Expert as the site shows), official_store, shop_name for official stores only}}], price_stats {min, max}, facets [{filter (the input it feeds), field, values [{value, name, count, parent_id}]}], refinements [{label, query}], notes. Results are served up to offset 1000 (about 1,050 per query). Prices are as shown by Vestiaire Collective; original_price is the seller's own earlier price (never a retail price). Not available: campaign pages (use price_drop_min), similar items, price history (not shown), seller reviews (none public). 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, as typed in the search box. Required unless a filter or feed is set.
+            sort: relevance (default), newest (listing date), price_asc or price_desc.
+            availability: for_sale (default), sold or all.
+            page: Page (1-based). (page - 1) x limit must be at most 1000: Vestiaire Collective serves results up to offset 1000.
+            limit: Results per page (1-60, default 48).
+            country: The buyer country (US, GB, FR, DE, IT, ES, NL, SE, DK, CH, KR, HK, JP, SG, AU, CA; default US). Item page prices depend on it; listings rank local items first.
+            currency: Price currency (USD, EUR, GBP, HKD, KRW, CHF, SEK, AUD, JPY, CAD, SGD, DKK); default: the buyer country's.
+            language: Language of names, conditions and categories (en, us, fr, de, es, it, nl, sv, ko, zh-HK; us = English for the United States, en = English elsewhere); default: the buyer country's.
+            brand_id: Designer ids (brands[].id, e.g. 50 Chanel), up to 10.
+            model_id: Model ids (items[].model.id, e.g. 7597), up to 10.
+            universe: women, men, kids (or 1, 2, 3).
+            top_category_id: Top category ids (categories: top_category_id, e.g. 5 women's bags).
+            category_id: Category ids (categories: category_id, e.g. 59 handbags).
+            subcategory_id: Subcategory ids (categories: subcategory_id, e.g. 203 crossbody bags).
+            condition: never_worn_with_tag, never_worn, very_good, good, fair (Vestiaire Collective's own condition grades).
+            color_id: Color ids (facets: color_id, e.g. 14 black).
+            material_id: Material ids (facets: material_id, e.g. 3 leather).
+            seller_id: Seller ids (items[].seller.id).
+            size: Size values from the size facets, "<group>:<id>" (e.g. "size3:6#33").
+            item_country: Where the item is located (2-letter codes, e.g. FR).
+            seller_badge: trusted, expert (the site's seller badges).
+            vintage: true: items Vestiaire Collective marks as vintage.
+            direct_shipping: true: items eligible for direct shipping from the seller.
+            price_range: The site's price buckets in the market currency: 0-100, 100-500, 500+ (an exact minimum / maximum is not offered: Vestiaire Collective ignores it).
+            price_drop_min: 20, 30, 40, 50: the price is at least this % below the seller's own original price (the site's price-drop filter).
+            feed: A curated feed the home page lists: vintage, we_love, new_items_for_you, trendy_items.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("vestiaire_search", {"query": query, "sort": sort, "availability": availability, "page": page, "limit": limit, "country": country, "currency": currency, "language": language, "brand_id": brand_id, "model_id": model_id, "universe": universe, "top_category_id": top_category_id, "category_id": category_id, "subcategory_id": subcategory_id, "condition": condition, "color_id": color_id, "material_id": material_id, "seller_id": seller_id, "size": size, "item_country": item_country, "seller_badge": seller_badge, "vintage": vintage, "direct_shipping": direct_shipping, "price_range": price_range, "price_drop_min": price_drop_min, "feed": feed}, extra)
+
+    async def sold(
+        self,
+        query: Optional[str] = None,
+        *,
+        sort: Optional[Literal["relevance", "newest", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        limit: Optional[int] = None,
+        country: Optional[str] = None,
+        currency: Optional[str] = None,
+        language: Optional[str] = None,
+        brand_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        model_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        universe: Optional[Union[str, int]] = None,
+        top_category_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        category_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        subcategory_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        condition: Optional[Union[str, list[str]]] = None,
+        color_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        material_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        seller_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        size: Optional[Union[str, list[str]]] = None,
+        item_country: Optional[Union[str, list[str]]] = None,
+        seller_badge: Optional[Union[str, list[str]]] = None,
+        vintage: Optional[bool] = None,
+        direct_shipping: Optional[bool] = None,
+        price_range: Optional[Union[str, list[str]]] = None,
+        price_drop_min: Optional[int] = None,
+        feed: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Vestiaire Collective (vestiairecollective.com, the pre-owned luxury fashion marketplace). Scavio fetches the public Vestiaire Collective page on request. Sold listings Vestiaire Collective still shows for a query and / or filters (a partial record: a seller can count more sales than are listed): the price is the listing's last price as shown; the sale date is on product (sold_at). Same filters and market as search. Returns query, market, sort, filters, total (capped at 10,000: total_capped), page, limit, offset, has_more, count, items [{position, id (the input of product), name, brand {id, name}, model {id, name}, url, price {amount, currency, formatted}, original_price, price_drop_percent, sold, size, colors, item_country (where the item is), likes, universe, listed_at, image, images, vintage, we_love, exceptional_piece, direct_shipping_eligible, seller {id, rating_badge (Trusted / Expert as the site shows), official_store, shop_name for official stores only}}], price_stats {min, max}, facets [{filter (the input it feeds), field, values [{value, name, count, parent_id}]}], refinements [{label, query}], notes. Results are served up to offset 1000 (about 1,050 per query). 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords. Required unless a filter is set.
+            sort: relevance (default), newest (listing date), price_asc or price_desc.
+            page: Page (1-based). (page - 1) x limit must be at most 1000: Vestiaire Collective serves results up to offset 1000.
+            limit: Results per page (1-60, default 48).
+            country: The buyer country (US, GB, FR, DE, IT, ES, NL, SE, DK, CH, KR, HK, JP, SG, AU, CA; default US). Item page prices depend on it; listings rank local items first.
+            currency: Price currency (USD, EUR, GBP, HKD, KRW, CHF, SEK, AUD, JPY, CAD, SGD, DKK); default: the buyer country's.
+            language: Language of names, conditions and categories (en, us, fr, de, es, it, nl, sv, ko, zh-HK; us = English for the United States, en = English elsewhere); default: the buyer country's.
+            brand_id: Designer ids (brands[].id, e.g. 50 Chanel), up to 10.
+            model_id: Model ids (items[].model.id, e.g. 7597), up to 10.
+            universe: women, men, kids (or 1, 2, 3).
+            top_category_id: Top category ids (categories: top_category_id, e.g. 5 women's bags).
+            category_id: Category ids (categories: category_id, e.g. 59 handbags).
+            subcategory_id: Subcategory ids (categories: subcategory_id, e.g. 203 crossbody bags).
+            condition: never_worn_with_tag, never_worn, very_good, good, fair (Vestiaire Collective's own condition grades).
+            color_id: Color ids (facets: color_id, e.g. 14 black).
+            material_id: Material ids (facets: material_id, e.g. 3 leather).
+            seller_id: Seller ids (items[].seller.id).
+            size: Size values from the size facets, "<group>:<id>" (e.g. "size3:6#33").
+            item_country: Where the item is located (2-letter codes, e.g. FR).
+            seller_badge: trusted, expert (the site's seller badges).
+            vintage: true: items Vestiaire Collective marks as vintage.
+            direct_shipping: true: items eligible for direct shipping from the seller.
+            price_range: The site's price buckets in the market currency: 0-100, 100-500, 500+ (an exact minimum / maximum is not offered: Vestiaire Collective ignores it).
+            price_drop_min: 20, 30, 40, 50: the price is at least this % below the seller's own original price (the site's price-drop filter).
+            feed: A curated feed the home page lists: vintage, we_love, new_items_for_you, trendy_items.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("vestiaire_sold", {"query": query, "sort": sort, "page": page, "limit": limit, "country": country, "currency": currency, "language": language, "brand_id": brand_id, "model_id": model_id, "universe": universe, "top_category_id": top_category_id, "category_id": category_id, "subcategory_id": subcategory_id, "condition": condition, "color_id": color_id, "material_id": material_id, "seller_id": seller_id, "size": size, "item_country": item_country, "seller_badge": seller_badge, "vintage": vintage, "direct_shipping": direct_shipping, "price_range": price_range, "price_drop_min": price_drop_min, "feed": feed}, extra)
+
+    async def product(
+        self,
+        id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[str] = None,
+        currency: Optional[str] = None,
+        language: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Vestiaire Collective (vestiairecollective.com, the pre-owned luxury fashion marketplace). Scavio fetches the public Vestiaire Collective page on request. One item by id or link, priced for the buyer country: requested_id, market, id, name, url, price, original_price (the seller's own earlier price, struck through on the page), sold, sold_at, reserved, available, make_an_offer, likes, condition {id, key, name}, size {size, standard}, measurements [{name, value}], measurements_text, unit, brand, model, color, material, universe, top_category, category, subcategory (each {id, name}), description (the seller's text as shown, up to 2,000 characters), description_language, description_translated, images, flags (e.g. direct-shipping), listed_at, ships_from, buyable, authentication {included, title, text, tag, status} (the authentication block and line as the page shows them, e.g. included inspection, or an option at checkout), seller {id, profile_url, country_iso, segment (C2C / B2C), business, badges, rating_badge, products_sold, products_listed, sales_history {sold, shipped, cancelled, from, to} (the last 6 months as shown), ships_within, on_vacation; shop_name and username for business sellers}, notes. Private sellers are returned without name, username or picture; business sellers (B2C, pro or official store) with their shop name and username. An unknown id is a charged 404. Market: country (the buyer country: US, GB, FR, DE, IT, ES, NL, SE, DK, CH, KR, HK, JP, SG, AU, CA; default US), currency (USD, EUR, GBP, HKD, KRW, CHF, SEK, AUD, JPY, CAD, SGD, DKK) and language (en, us, fr, de, es, it, nl, sv, ko, zh-HK), echoed as market. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: A Vestiaire Collective item id (items[].id).
+            url: An item link (https://<language>.vestiairecollective.com/.../<name>-<id>.shtml), instead of id.
+            country: The buyer country (US, GB, FR, DE, IT, ES, NL, SE, DK, CH, KR, HK, JP, SG, AU, CA; default US). Item page prices depend on it; listings rank local items first.
+            currency: Price currency (USD, EUR, GBP, HKD, KRW, CHF, SEK, AUD, JPY, CAD, SGD, DKK); default: the buyer country's.
+            language: Language of names, conditions and categories (en, us, fr, de, es, it, nl, sv, ko, zh-HK; us = English for the United States, en = English elsewhere); default: the buyer country's.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("vestiaire_product", {"id": id, "url": url, "country": country, "currency": currency, "language": language}, extra)
+
+    async def seller(
+        self,
+        seller_id: Union[str, int],
+        *,
+        country: Optional[str] = None,
+        currency: Optional[str] = None,
+        language: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Vestiaire Collective (vestiairecollective.com, the pre-owned luxury fashion marketplace). Scavio fetches the public Vestiaire Collective page on request. A seller's public profile: market, id, profile_url, country_iso, segment (C2C / B2C), business, badges (e.g. pro, direct-shipping), products_sold, products_listed, followers, ships_within, on_vacation (shop_name and username for business sellers). Private sellers are returned without name, username or picture; business sellers (B2C, pro or official store) with their shop name and username. No public seller reviews exist. An unknown id is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            seller_id: A seller id (items[].seller.id) or a vestiairecollective.com/profile/<id>/ link.
+            country: The buyer country (US, GB, FR, DE, IT, ES, NL, SE, DK, CH, KR, HK, JP, SG, AU, CA; default US). Item page prices depend on it; listings rank local items first.
+            currency: Price currency (USD, EUR, GBP, HKD, KRW, CHF, SEK, AUD, JPY, CAD, SGD, DKK); default: the buyer country's.
+            language: Language of names, conditions and categories (en, us, fr, de, es, it, nl, sv, ko, zh-HK; us = English for the United States, en = English elsewhere); default: the buyer country's.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("vestiaire_seller", {"seller_id": seller_id, "country": country, "currency": currency, "language": language}, extra)
+
+    async def seller_listings(
+        self,
+        seller_id: Union[str, int],
+        *,
+        status: Optional[Literal["for_sale", "sold"]] = None,
+        sort: Optional[Literal["relevance", "newest", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        limit: Optional[int] = None,
+        country: Optional[str] = None,
+        currency: Optional[str] = None,
+        language: Optional[str] = None,
+        brand_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        model_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        universe: Optional[Union[str, int]] = None,
+        top_category_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        category_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        subcategory_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        condition: Optional[Union[str, list[str]]] = None,
+        color_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        material_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        size: Optional[Union[str, list[str]]] = None,
+        item_country: Optional[Union[str, list[str]]] = None,
+        seller_badge: Optional[Union[str, list[str]]] = None,
+        vintage: Optional[bool] = None,
+        direct_shipping: Optional[bool] = None,
+        price_range: Optional[Union[str, list[str]]] = None,
+        price_drop_min: Optional[int] = None,
+        feed: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Vestiaire Collective (vestiairecollective.com, the pre-owned luxury fashion marketplace). Scavio fetches the public Vestiaire Collective page on request. A seller's listings, for_sale (default) or sold (the sold listings Vestiaire Collective still shows), newest first by default: seller_id, status, market, sort, filters, total (capped at 10,000: total_capped), page, limit, offset, has_more, count, items [{position, id (the input of product), name, brand {id, name}, model {id, name}, url, price {amount, currency, formatted}, original_price, price_drop_percent, sold, size, colors, item_country (where the item is), likes, universe, listed_at, image, images, vintage, we_love, exceptional_piece, direct_shipping_eligible, seller {id, rating_badge (Trusted / Expert as the site shows), official_store, shop_name for official stores only}}], price_stats {min, max}, facets [{filter (the input it feeds), field, values [{value, name, count, parent_id}]}], refinements [{label, query}], notes. Results are served up to offset 1000 (about 1,050 per query). Other filters as search. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            seller_id: A seller id (items[].seller.id) or a vestiairecollective.com/profile/<id>/ link.
+            status: for_sale (default) or sold.
+            sort: relevance (default), newest (listing date), price_asc or price_desc.
+            page: Page (1-based). (page - 1) x limit must be at most 1000: Vestiaire Collective serves results up to offset 1000.
+            limit: Results per page (1-60, default 48).
+            country: The buyer country (US, GB, FR, DE, IT, ES, NL, SE, DK, CH, KR, HK, JP, SG, AU, CA; default US). Item page prices depend on it; listings rank local items first.
+            currency: Price currency (USD, EUR, GBP, HKD, KRW, CHF, SEK, AUD, JPY, CAD, SGD, DKK); default: the buyer country's.
+            language: Language of names, conditions and categories (en, us, fr, de, es, it, nl, sv, ko, zh-HK; us = English for the United States, en = English elsewhere); default: the buyer country's.
+            brand_id: Designer ids (brands[].id, e.g. 50 Chanel), up to 10.
+            model_id: Model ids (items[].model.id, e.g. 7597), up to 10.
+            universe: women, men, kids (or 1, 2, 3).
+            top_category_id: Top category ids (categories: top_category_id, e.g. 5 women's bags).
+            category_id: Category ids (categories: category_id, e.g. 59 handbags).
+            subcategory_id: Subcategory ids (categories: subcategory_id, e.g. 203 crossbody bags).
+            condition: never_worn_with_tag, never_worn, very_good, good, fair (Vestiaire Collective's own condition grades).
+            color_id: Color ids (facets: color_id, e.g. 14 black).
+            material_id: Material ids (facets: material_id, e.g. 3 leather).
+            size: Size values from the size facets, "<group>:<id>" (e.g. "size3:6#33").
+            item_country: Where the item is located (2-letter codes, e.g. FR).
+            seller_badge: trusted, expert (the site's seller badges).
+            vintage: true: items Vestiaire Collective marks as vintage.
+            direct_shipping: true: items eligible for direct shipping from the seller.
+            price_range: The site's price buckets in the market currency: 0-100, 100-500, 500+ (an exact minimum / maximum is not offered: Vestiaire Collective ignores it).
+            price_drop_min: 20, 30, 40, 50: the price is at least this % below the seller's own original price (the site's price-drop filter).
+            feed: A curated feed the home page lists: vintage, we_love, new_items_for_you, trendy_items.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("vestiaire_seller_listings", {"seller_id": seller_id, "status": status, "sort": sort, "page": page, "limit": limit, "country": country, "currency": currency, "language": language, "brand_id": brand_id, "model_id": model_id, "universe": universe, "top_category_id": top_category_id, "category_id": category_id, "subcategory_id": subcategory_id, "condition": condition, "color_id": color_id, "material_id": material_id, "size": size, "item_country": item_country, "seller_badge": seller_badge, "vintage": vintage, "direct_shipping": direct_shipping, "price_range": price_range, "price_drop_min": price_drop_min, "feed": feed}, extra)
+
+    async def brands(
+        self,
+        query: Optional[str] = None,
+        *,
+        country: Optional[str] = None,
+        currency: Optional[str] = None,
+        language: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Vestiaire Collective (vestiairecollective.com, the pre-owned luxury fashion marketplace). Scavio fetches the public Vestiaire Collective page on request. The designer directory (about 13,700 designers): market, query, total, count, brands [{id (the input of brand and brand_id), name, slug, url}]. Optionally filtered by name. Large answer (several seconds). 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Optional: keep designers whose name contains this text (any case).
+            country: The buyer country (US, GB, FR, DE, IT, ES, NL, SE, DK, CH, KR, HK, JP, SG, AU, CA; default US). Item page prices depend on it; listings rank local items first.
+            currency: Price currency (USD, EUR, GBP, HKD, KRW, CHF, SEK, AUD, JPY, CAD, SGD, DKK); default: the buyer country's.
+            language: Language of names, conditions and categories (en, us, fr, de, es, it, nl, sv, ko, zh-HK; us = English for the United States, en = English elsewhere); default: the buyer country's.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("vestiaire_brands", {"query": query, "country": country, "currency": currency, "language": language}, extra)
+
+    async def brand(
+        self,
+        brand_id: Union[str, int],
+        *,
+        sort: Optional[Literal["relevance", "newest", "price_asc", "price_desc"]] = None,
+        availability: Optional[Literal["for_sale", "sold", "all"]] = None,
+        page: Optional[int] = None,
+        limit: Optional[int] = None,
+        country: Optional[str] = None,
+        currency: Optional[str] = None,
+        language: Optional[str] = None,
+        model_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        universe: Optional[Union[str, int]] = None,
+        top_category_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        category_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        subcategory_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        condition: Optional[Union[str, list[str]]] = None,
+        color_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        material_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        seller_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        size: Optional[Union[str, list[str]]] = None,
+        item_country: Optional[Union[str, list[str]]] = None,
+        seller_badge: Optional[Union[str, list[str]]] = None,
+        vintage: Optional[bool] = None,
+        direct_shipping: Optional[bool] = None,
+        price_range: Optional[Union[str, list[str]]] = None,
+        price_drop_min: Optional[int] = None,
+        feed: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Vestiaire Collective (vestiairecollective.com, the pre-owned luxury fashion marketplace). Scavio fetches the public Vestiaire Collective page on request. One designer's listings by brand_id, with sort, availability, filters and market as search: brand {id, name}, market, sort, availability, filters, total (capped at 10,000: total_capped), page, limit, offset, has_more, count, items [{position, id (the input of product), name, brand {id, name}, model {id, name}, url, price {amount, currency, formatted}, original_price, price_drop_percent, sold, size, colors, item_country (where the item is), likes, universe, listed_at, image, images, vintage, we_love, exceptional_piece, direct_shipping_eligible, seller {id, rating_badge (Trusted / Expert as the site shows), official_store, shop_name for official stores only}}], price_stats {min, max}, facets [{filter (the input it feeds), field, values [{value, name, count, parent_id}]}], refinements [{label, query}], notes. Results are served up to offset 1000 (about 1,050 per query). No listings is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            brand_id: One designer id (brands[].id, e.g. 50 Chanel).
+            sort: relevance (default), newest (listing date), price_asc or price_desc.
+            availability: for_sale (default), sold or all.
+            page: Page (1-based). (page - 1) x limit must be at most 1000: Vestiaire Collective serves results up to offset 1000.
+            limit: Results per page (1-60, default 48).
+            country: The buyer country (US, GB, FR, DE, IT, ES, NL, SE, DK, CH, KR, HK, JP, SG, AU, CA; default US). Item page prices depend on it; listings rank local items first.
+            currency: Price currency (USD, EUR, GBP, HKD, KRW, CHF, SEK, AUD, JPY, CAD, SGD, DKK); default: the buyer country's.
+            language: Language of names, conditions and categories (en, us, fr, de, es, it, nl, sv, ko, zh-HK; us = English for the United States, en = English elsewhere); default: the buyer country's.
+            model_id: Model ids (items[].model.id, e.g. 7597), up to 10.
+            universe: women, men, kids (or 1, 2, 3).
+            top_category_id: Top category ids (categories: top_category_id, e.g. 5 women's bags).
+            category_id: Category ids (categories: category_id, e.g. 59 handbags).
+            subcategory_id: Subcategory ids (categories: subcategory_id, e.g. 203 crossbody bags).
+            condition: never_worn_with_tag, never_worn, very_good, good, fair (Vestiaire Collective's own condition grades).
+            color_id: Color ids (facets: color_id, e.g. 14 black).
+            material_id: Material ids (facets: material_id, e.g. 3 leather).
+            seller_id: Seller ids (items[].seller.id).
+            size: Size values from the size facets, "<group>:<id>" (e.g. "size3:6#33").
+            item_country: Where the item is located (2-letter codes, e.g. FR).
+            seller_badge: trusted, expert (the site's seller badges).
+            vintage: true: items Vestiaire Collective marks as vintage.
+            direct_shipping: true: items eligible for direct shipping from the seller.
+            price_range: The site's price buckets in the market currency: 0-100, 100-500, 500+ (an exact minimum / maximum is not offered: Vestiaire Collective ignores it).
+            price_drop_min: 20, 30, 40, 50: the price is at least this % below the seller's own original price (the site's price-drop filter).
+            feed: A curated feed the home page lists: vintage, we_love, new_items_for_you, trendy_items.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("vestiaire_brand", {"brand_id": brand_id, "sort": sort, "availability": availability, "page": page, "limit": limit, "country": country, "currency": currency, "language": language, "model_id": model_id, "universe": universe, "top_category_id": top_category_id, "category_id": category_id, "subcategory_id": subcategory_id, "condition": condition, "color_id": color_id, "material_id": material_id, "seller_id": seller_id, "size": size, "item_country": item_country, "seller_badge": seller_badge, "vintage": vintage, "direct_shipping": direct_shipping, "price_range": price_range, "price_drop_min": price_drop_min, "feed": feed}, extra)
+
+    async def categories(
+        self,
+        universe: Optional[str] = None,
+        *,
+        country: Optional[str] = None,
+        currency: Optional[str] = None,
+        language: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Vestiaire Collective (vestiairecollective.com, the pre-owned luxury fashion marketplace). Scavio fetches the public Vestiaire Collective page on request. The category tree in the market language: market, universe, universes [{universe, universe_id, name, count, top_categories [{top_category_id, name, count, categories [{category_id, name, count, subcategories [{subcategory_id, name, count}]}]}]}], top_category_count, category_count, subcategory_count. Optionally one universe (women, men, kids). 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            universe: Optional: women, men or kids.
+            country: The buyer country (US, GB, FR, DE, IT, ES, NL, SE, DK, CH, KR, HK, JP, SG, AU, CA; default US). Item page prices depend on it; listings rank local items first.
+            currency: Price currency (USD, EUR, GBP, HKD, KRW, CHF, SEK, AUD, JPY, CAD, SGD, DKK); default: the buyer country's.
+            language: Language of names, conditions and categories (en, us, fr, de, es, it, nl, sv, ko, zh-HK; us = English for the United States, en = English elsewhere); default: the buyer country's.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("vestiaire_categories", {"universe": universe, "country": country, "currency": currency, "language": language}, extra)
+
+    async def category(
+        self,
+        path: Optional[str] = None,
+        *,
+        sort: Optional[Literal["relevance", "newest", "price_asc", "price_desc"]] = None,
+        availability: Optional[Literal["for_sale", "sold", "all"]] = None,
+        page: Optional[int] = None,
+        limit: Optional[int] = None,
+        country: Optional[str] = None,
+        currency: Optional[str] = None,
+        language: Optional[str] = None,
+        brand_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        model_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        universe: Optional[Union[str, int]] = None,
+        top_category_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        category_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        subcategory_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        condition: Optional[Union[str, list[str]]] = None,
+        color_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        material_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        seller_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        size: Optional[Union[str, list[str]]] = None,
+        item_country: Optional[Union[str, list[str]]] = None,
+        seller_badge: Optional[Union[str, list[str]]] = None,
+        vintage: Optional[bool] = None,
+        direct_shipping: Optional[bool] = None,
+        price_range: Optional[Union[str, list[str]]] = None,
+        price_drop_min: Optional[int] = None,
+        feed: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Vestiaire Collective (vestiairecollective.com, the pre-owned luxury fashion marketplace). Scavio fetches the public Vestiaire Collective page on request. One category's listings by top_category_id / category_id / subcategory_id (1 credit), or by a catalog page path such as /women-bags/chanel/ (2 credits: the page is read for the ids it stands for, returned as resolved_filters, then its listings). Sort, availability, filters and market as search. Returns path, resolved_filters, market, sort, availability, filters, total (capped at 10,000: total_capped), page, limit, offset, has_more, count, items [{position, id (the input of product), name, brand {id, name}, model {id, name}, url, price {amount, currency, formatted}, original_price, price_drop_percent, sold, size, colors, item_country (where the item is), likes, universe, listed_at, image, images, vintage, we_love, exceptional_piece, direct_shipping_eligible, seller {id, rating_badge (Trusted / Expert as the site shows), official_store, shop_name for official stores only}}], price_stats {min, max}, facets [{filter (the input it feeds), field, values [{value, name, count, parent_id}]}], refinements [{label, query}], notes. Results are served up to offset 1000 (about 1,050 per query). An unknown path or no listings is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit by top_category_id, category_id or subcategory_id; 2 with path (the
+        catalog page is read first for the ids it stands for, then its listings; 1 when the page
+        is not found). credits_used in the response is the exact charge. Returns the API
+        response as a dict.
+
+        Args:
+            path: A catalog page path or link (category and / or designer pages, e.g. /women-bags/chanel/, /men-shoes/), instead of ids: 2 credits.
+            sort: relevance (default), newest (listing date), price_asc or price_desc.
+            availability: for_sale (default), sold or all.
+            page: Page (1-based). (page - 1) x limit must be at most 1000: Vestiaire Collective serves results up to offset 1000.
+            limit: Results per page (1-60, default 48).
+            country: The buyer country (US, GB, FR, DE, IT, ES, NL, SE, DK, CH, KR, HK, JP, SG, AU, CA; default US). Item page prices depend on it; listings rank local items first.
+            currency: Price currency (USD, EUR, GBP, HKD, KRW, CHF, SEK, AUD, JPY, CAD, SGD, DKK); default: the buyer country's.
+            language: Language of names, conditions and categories (en, us, fr, de, es, it, nl, sv, ko, zh-HK; us = English for the United States, en = English elsewhere); default: the buyer country's.
+            brand_id: Designer ids (brands[].id, e.g. 50 Chanel), up to 10.
+            model_id: Model ids (items[].model.id, e.g. 7597), up to 10.
+            universe: women, men, kids (or 1, 2, 3).
+            top_category_id: Top category ids (categories: top_category_id, e.g. 5 women's bags).
+            category_id: Category ids (categories: category_id, e.g. 59 handbags).
+            subcategory_id: Subcategory ids (categories: subcategory_id, e.g. 203 crossbody bags).
+            condition: never_worn_with_tag, never_worn, very_good, good, fair (Vestiaire Collective's own condition grades).
+            color_id: Color ids (facets: color_id, e.g. 14 black).
+            material_id: Material ids (facets: material_id, e.g. 3 leather).
+            seller_id: Seller ids (items[].seller.id).
+            size: Size values from the size facets, "<group>:<id>" (e.g. "size3:6#33").
+            item_country: Where the item is located (2-letter codes, e.g. FR).
+            seller_badge: trusted, expert (the site's seller badges).
+            vintage: true: items Vestiaire Collective marks as vintage.
+            direct_shipping: true: items eligible for direct shipping from the seller.
+            price_range: The site's price buckets in the market currency: 0-100, 100-500, 500+ (an exact minimum / maximum is not offered: Vestiaire Collective ignores it).
+            price_drop_min: 20, 30, 40, 50: the price is at least this % below the seller's own original price (the site's price-drop filter).
+            feed: A curated feed the home page lists: vintage, we_love, new_items_for_you, trendy_items.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("vestiaire_category", {"path": path, "sort": sort, "availability": availability, "page": page, "limit": limit, "country": country, "currency": currency, "language": language, "brand_id": brand_id, "model_id": model_id, "universe": universe, "top_category_id": top_category_id, "category_id": category_id, "subcategory_id": subcategory_id, "condition": condition, "color_id": color_id, "material_id": material_id, "seller_id": seller_id, "size": size, "item_country": item_country, "seller_badge": seller_badge, "vintage": vintage, "direct_shipping": direct_shipping, "price_range": price_range, "price_drop_min": price_drop_min, "feed": feed}, extra)
+
+    async def suggestions(
+        self,
+        query: str,
+        *,
+        universe: Optional[str] = None,
+        country: Optional[str] = None,
+        currency: Optional[str] = None,
+        language: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Vestiaire Collective (vestiairecollective.com, the pre-owned luxury fashion marketplace). Scavio fetches the public Vestiaire Collective page on request. The search suggestions Vestiaire Collective shows for the start of a search: market, query, universe, count, suggestions [{text, type}], brands. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: The start of a search, as typed.
+            universe: women (default), men or kids.
+            country: The buyer country (US, GB, FR, DE, IT, ES, NL, SE, DK, CH, KR, HK, JP, SG, AU, CA; default US). Item page prices depend on it; listings rank local items first.
+            currency: Price currency (USD, EUR, GBP, HKD, KRW, CHF, SEK, AUD, JPY, CAD, SGD, DKK); default: the buyer country's.
+            language: Language of names, conditions and categories (en, us, fr, de, es, it, nl, sv, ko, zh-HK; us = English for the United States, en = English elsewhere); default: the buyer country's.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("vestiaire_suggestions", {"query": query, "universe": universe, "country": country, "currency": currency, "language": language}, extra)

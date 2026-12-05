@@ -755,6 +755,7 @@ BODY_PRICED_KEYS = {
     "goat_product",
     "goat_countries",
     "stockx_market",
+    "vestiaire_category",
 }
 
 
@@ -14759,3 +14760,320 @@ def test_gap14_ssense_docstrings_state_the_credits(module):
     cls = getattr(mod, "_SsenseNamespace", None) or mod._AsyncSsenseNamespace
     for method in GAP14_SSENSE:
         assert "Costs 1 credit. Returns" in getattr(cls, method).__doc__, method
+
+
+# --- gap batch 14 2026-12-05: Vestiaire Collective ---
+
+GAP14_VESTIAIRE = {
+    "search": ("search", 1, 120.0),
+    "sold": ("sold", 1, 120.0),
+    "product": ("product", 1, 120.0),
+    "seller": ("seller", 1, 120.0),
+    "seller_listings": ("seller-listings", 1, 120.0),
+    "brands": ("brands", 1, 120.0),
+    "brand": ("brand", 1, 120.0),
+    "categories": ("categories", 1, 120.0),
+    "category": ("category", 1, 120.0),
+    "suggestions": ("suggestions", 1, 120.0),
+}
+GAP14_VESTIAIRE_ONE_OF = {"vestiaire_product": (("id", "url"),)}
+GAP14_VESTIAIRE_SORT = 'Optional[Literal["relevance", "newest", "price_asc", "price_desc"]]'
+GAP14_VESTIAIRE_IDS = "Optional[Union[str, int, list[Union[str, int]]]]"
+GAP14_VESTIAIRE_FILTERS = {
+    "brand_id",
+    "model_id",
+    "universe",
+    "top_category_id",
+    "category_id",
+    "subcategory_id",
+    "condition",
+    "color_id",
+    "material_id",
+    "seller_id",
+    "size",
+    "item_country",
+    "seller_badge",
+    "vintage",
+    "direct_shipping",
+    "price_range",
+    "price_drop_min",
+    "feed",
+}
+GAP14_VESTIAIRE_MARKET = {"country", "currency", "language"}
+GAP14_VESTIAIRE_PAGING = {"sort", "page", "limit"}
+
+
+def test_gap14_vestiaire_paths_credits_timeouts():
+    """Every endpoint: path, credits, timeout floor, one-of and copy rules."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "vestiaire"}
+    assert sorted(eps) == sorted(GAP14_VESTIAIRE)
+    for method, (segment, credits, floor) in GAP14_VESTIAIRE.items():
+        ep = eps[method]
+        assert ep.key == f"vestiaire_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/vestiaire/{segment}", ep.key
+        assert ep.credits == credits, ep.key
+        assert (ep.credits_note is not None) == (method == "category"), ep.key
+        assert ep.min_timeout == floor, ep.key
+        assert tuple(tuple(g) for g in ep.one_of) == GAP14_VESTIAIRE_ONE_OF.get(ep.key, ()), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        banned_words = (
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "next.js",
+            "scrape.do",
+            "retail price.",
+        )
+        for word in banned_words:
+            assert word not in text, (ep.key, word)
+        # authentication is the site's own field name; the claim itself is never made.
+        claims = (
+            r"\bauthentic\b",
+            r"\bverified\b",
+            "market value",
+            "resale value",
+            "real price",
+            "cheapest",
+        )
+        for claim in claims:
+            assert not re.search(claim, text), (ep.key, claim)
+        assert "fetches the public vestiaire collective page" in text, ep.key
+        assert "https://www.vestiairecollective.com" not in text, ep.key
+        if method != "category":
+            assert "1 credit." in text, ep.key
+
+
+def test_gap14_vestiaire_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "vestiaire"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    def first_positional(ep):
+        return ep.positional_optional_params[0].name
+
+    assert req(eps["seller"]) == ["seller_id"]
+    assert req(eps["seller_listings"]) == ["seller_id"]
+    assert req(eps["brand"]) == ["brand_id"]
+    assert req(eps["suggestions"]) == ["query"]
+    for method in ("search", "sold", "product", "brands", "categories", "category"):
+        assert req(eps[method]) == [], method
+    assert first_positional(eps["search"]) == "query"
+    assert first_positional(eps["sold"]) == "query"
+    assert first_positional(eps["product"]) == "id"
+    assert first_positional(eps["brands"]) == "query"
+    assert first_positional(eps["categories"]) == "universe"
+    assert first_positional(eps["category"]) == "path"
+    paged = GAP14_VESTIAIRE_PAGING | GAP14_VESTIAIRE_MARKET
+    assert names(eps["search"]) == {"query", "availability"} | paged | GAP14_VESTIAIRE_FILTERS
+    assert names(eps["sold"]) == {"query"} | paged | GAP14_VESTIAIRE_FILTERS
+    assert names(eps["category"]) == {"path", "availability"} | paged | GAP14_VESTIAIRE_FILTERS
+    no_brand = GAP14_VESTIAIRE_FILTERS - {"brand_id"}
+    assert names(eps["brand"]) == {"brand_id", "availability"} | paged | no_brand
+    assert names(eps["seller_listings"]) == {"seller_id", "status"} | paged | (
+        GAP14_VESTIAIRE_FILTERS - {"seller_id"}
+    )
+    assert names(eps["product"]) == {"id", "url"} | GAP14_VESTIAIRE_MARKET
+    assert names(eps["seller"]) == {"seller_id"} | GAP14_VESTIAIRE_MARKET
+    assert names(eps["brands"]) == {"query"} | GAP14_VESTIAIRE_MARKET
+    assert names(eps["categories"]) == {"universe"} | GAP14_VESTIAIRE_MARKET
+    assert names(eps["suggestions"]) == {"query", "universe"} | GAP14_VESTIAIRE_MARKET
+    for method in ("search", "sold", "brand", "category", "seller_listings"):
+        assert ann(eps[method], "sort") == GAP14_VESTIAIRE_SORT, method
+        assert ann(eps[method], "page") == "Optional[int]", method
+        assert ann(eps[method], "limit") == "Optional[int]", method
+        assert ann(eps[method], "category_id") == GAP14_VESTIAIRE_IDS, method
+        assert ann(eps[method], "price_range") == "Optional[Union[str, list[str]]]", method
+        assert ann(eps[method], "vintage") == "Optional[bool]", method
+        assert ann(eps[method], "universe") == "Optional[Union[str, int]]", method
+    for method in ("search", "brand", "category"):
+        availability = 'Optional[Literal["for_sale", "sold", "all"]]'
+        assert ann(eps[method], "availability") == availability, method
+    assert ann(eps["seller_listings"], "status") == 'Optional[Literal["for_sale", "sold"]]'
+    assert ann(eps["product"], "id") == "Optional[Union[str, int]]"
+    assert ann(eps["seller"], "seller_id") == "Union[str, int]"
+    assert ann(eps["brand"], "brand_id") == "Union[str, int]"
+    for method in GAP14_VESTIAIRE:
+        for name in GAP14_VESTIAIRE_MARKET:
+            assert ann(eps[method], name) == "Optional[str]", (method, name)
+    assert "seller's own earlier price" in eps["search"].summary
+    assert "partial record" in eps["sold"].summary
+    assert "capped at 10,000" in eps["search"].summary
+    assert "Private sellers are returned without name, username or picture" in eps["seller"].summary
+    assert "; 2 with path" in eps["category"].credits_note
+
+
+GAP14_VESTIAIRE_WIRE = [
+    ("search", {"query": "chanel bag"}),
+    ("search", {"query": "chanel bag", "limit": 12, "sort": "price_asc", "availability": "all"}),
+    (
+        "search",
+        {
+            "brand_id": [50, "14"],
+            "category_id": 59,
+            "condition": ["very_good", "good"],
+            "price_range": "500+",
+            "price_drop_min": 30,
+            "vintage": True,
+            "direct_shipping": True,
+            "seller_badge": "expert",
+            "size": "size3:6#33",
+            "item_country": ["FR", "IT"],
+            "universe": "women",
+            "page": 2,
+            "country": "GB",
+            "currency": "GBP",
+            "language": "en",
+        },
+    ),
+    ("search", {"feed": "we_love"}),
+    ("sold", {"query": "hermes birkin"}),
+    ("sold", {"query": "hermes birkin", "limit": 12, "model_id": "7597", "country": "FR"}),
+    ("product", {"id": "74535422"}),
+    ("product", {"id": 74535422, "country": "DE", "currency": "EUR", "language": "de"}),
+    (
+        "product",
+        {"url": "https://us.vestiairecollective.com/women-bags/handbags/chanel/x-74535422.shtml"},
+    ),
+    ("seller", {"seller_id": "19199976"}),
+    ("seller", {"seller_id": 19199976, "country": "GB"}),
+    ("seller_listings", {"seller_id": "19199976"}),
+    (
+        "seller_listings",
+        {"seller_id": "19199976", "status": "sold", "sort": "newest", "brand_id": 50},
+    ),
+    ("brands", {}),
+    ("brands", {"query": "chanel"}),
+    ("brand", {"brand_id": "50"}),
+    ("brand", {"brand_id": 50, "availability": "sold", "category_id": 59, "limit": 60}),
+    ("categories", {}),
+    ("categories", {"universe": "women", "language": "fr", "country": "FR"}),
+    ("category", {"category_id": 59}),
+    ("category", {"path": "/women-bags/chanel/", "sort": "newest"}),
+    ("suggestions", {"query": "birk"}),
+    ("suggestions", {"query": "birk", "universe": "men"}),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs"), GAP14_VESTIAIRE_WIRE)
+def test_gap14_vestiaire_wire(method, kwargs, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.vestiaire, method)(**kwargs)
+    segment, _credits, floor = GAP14_VESTIAIRE[method]
+    assert seen == [(f"/api/v1/vestiaire/{segment}", kwargs, floor)]
+
+
+def test_gap14_vestiaire_every_endpoint_has_a_wire_case():
+    assert {m for m, _ in GAP14_VESTIAIRE_WIRE} == set(GAP14_VESTIAIRE)
+
+
+def test_gap14_vestiaire_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    vc = client.vestiaire
+    vc.search("chanel bag", limit=12)
+    vc.sold("hermes birkin")
+    vc.product("74535422")
+    vc.seller("19199976")
+    vc.seller_listings("19199976", status="sold")
+    vc.brands("chanel")
+    vc.brand("50", page=2)
+    vc.categories("women")
+    vc.category("/women-bags/chanel/")
+    vc.suggestions("birk")
+    assert seen == [
+        ("/api/v1/vestiaire/search", {"query": "chanel bag", "limit": 12}),
+        ("/api/v1/vestiaire/sold", {"query": "hermes birkin"}),
+        ("/api/v1/vestiaire/product", {"id": "74535422"}),
+        ("/api/v1/vestiaire/seller", {"seller_id": "19199976"}),
+        ("/api/v1/vestiaire/seller-listings", {"seller_id": "19199976", "status": "sold"}),
+        ("/api/v1/vestiaire/brands", {"query": "chanel"}),
+        ("/api/v1/vestiaire/brand", {"brand_id": "50", "page": 2}),
+        ("/api/v1/vestiaire/categories", {"universe": "women"}),
+        ("/api/v1/vestiaire/category", {"path": "/women-bags/chanel/"}),
+        ("/api/v1/vestiaire/suggestions", {"query": "birk"}),
+    ]
+
+
+def test_gap14_vestiaire_one_of_is_enforced():
+    client = ScavioClient(api_key="sk_test")
+    with pytest.raises(ScavioError):
+        client.vestiaire.product()
+    with pytest.raises(ScavioError):
+        client.vestiaire.product(country="GB")
+
+
+def test_gap14_vestiaire_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    client = AsyncScavioClient(api_key="sk_test")
+    asyncio.run(client.vestiaire.product("74535422"))
+    asyncio.run(client.vestiaire.seller_listings("19199976"))
+    asyncio.run(client.vestiaire.category(path="/men-shoes/"))
+    assert seen == [
+        ("/api/v1/vestiaire/product", {"id": "74535422"}, 120.0),
+        ("/api/v1/vestiaire/seller-listings", {"seller_id": "19199976"}, 120.0),
+        ("/api/v1/vestiaire/category", {"path": "/men-shoes/"}, 120.0),
+    ]
+
+
+def test_gap14_vestiaire_keeps_a_longer_client_timeout(monkeypatch):
+    seen: list[float] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(timeout)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ScavioClient(api_key="sk_test", timeout=300.0).vestiaire.brands()
+    assert seen == [300.0]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap14_vestiaire_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_VestiaireNamespace", None) or mod._AsyncVestiaireNamespace
+    by_ids = "Costs 1 credit by top_category_id, category_id or subcategory_id; 2 with path"
+    assert by_ids in cls.category.__doc__
+    for method in GAP14_VESTIAIRE:
+        if method != "category":
+            assert "Costs 1 credit. Returns" in getattr(cls, method).__doc__, method

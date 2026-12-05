@@ -221,6 +221,7 @@ from ._namespaces_async import (
     _AsyncUltaNamespace,
     _AsyncUniqloNamespace,
     _AsyncVeepeeNamespace,
+    _AsyncVestiaireNamespace,
     _AsyncVevorNamespace,
     _AsyncVintedNamespace,
     _AsyncVrboNamespace,
@@ -522,6 +523,7 @@ class AsyncScavioClient:
         self.goat = _AsyncGoatNamespace(self)
         self.stockx = _AsyncStockXNamespace(self)
         self.ssense = _AsyncSsenseNamespace(self)
+        self.vestiaire = _AsyncVestiaireNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

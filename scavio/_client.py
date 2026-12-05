@@ -219,6 +219,7 @@ from ._namespaces_sync import (
     _UltaNamespace,
     _UniqloNamespace,
     _VeepeeNamespace,
+    _VestiaireNamespace,
     _VevorNamespace,
     _VintedNamespace,
     _VrboNamespace,
@@ -527,6 +528,7 @@ class ScavioClient:
         self.goat = _GoatNamespace(self)
         self.stockx = _StockXNamespace(self)
         self.ssense = _SsenseNamespace(self)
+        self.vestiaire = _VestiaireNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

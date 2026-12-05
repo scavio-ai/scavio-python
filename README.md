@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -173,6 +173,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | GOAT Sneaker and Apparel Size Prices by Condition, Recent Sales and Catalogue (8 endpoints) | Yes | No | No | No |
 | StockX Sneaker, Apparel and Collectibles Lowest Ask, Highest Bid and Last Sale by Size (6 endpoints) | Yes | No | No | No |
 | SSENSE Designer Fashion Prices, Sale Prices and Stock per Size in 36 Countries (7 endpoints) | Yes | No | No | No |
+| Vestiaire Collective Pre-Owned Luxury Listings, Sold Listings, Sellers and Designers (10 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -10572,6 +10573,84 @@ listed clothing (13,973 products), accessories (4,268), shoes (4,249) and bags
 (2,676); the men's designer filter listed 342 designers. Failed calls and
 refused inputs are not charged; a not-found is charged.
 
+### 201. Pre-owned luxury fashion marketplace -- Vestiaire Collective listings, sold listings and sellers
+
+Vestiaire Collective (vestiairecollective.com, the pre-owned luxury fashion
+marketplace). One catalogue for every market: the buyer `country` (US, GB,
+FR, DE, IT, ES, NL, SE, DK, CH, KR, HK, JP, SG, AU, CA; default US),
+`currency` (12) and `language` (10) are chosen per call and echoed as
+`market`. Item page prices depend on the buyer country, listings rank local
+items first, and names, conditions and categories come back in the market
+language as the site shows them. Search by keywords with four sorts and
+`availability` (for sale, sold or all), filtered by designer, model,
+universe, category, condition (the site's own grades), colour, material,
+seller, size, where the item is, seller badge, vintage, direct shipping,
+price bucket (0-100, 100-500 or 500+ in the market currency; the site offers
+no exact minimum or maximum) and price drop; sold listings; one item; a
+seller's public profile and listings; the designer directory and one
+designer's listings; the category tree; one category's listings by id or by
+catalog page path; and search suggestions. Prices are returned as shown by
+Vestiaire Collective; `original_price` is the seller's own earlier price for
+the item, never a retail price, and `price_drop_percent` is the site's own
+figure. Sold listings are the ones Vestiaire Collective still shows, a
+partial record. Vestiaire Collective counts at most 10,000 results
+(`total_capped`) and serves results up to offset 1,000, so about 1,050
+results are reachable per query: narrow with filters for more. Private
+sellers are returned without name, username or picture; business sellers
+with their shop name and username. There are no public seller reviews, price
+history or fee breakdown, so none are returned. Vestiaire Collective offers
+no public API. Namespace `vestiaire`, 10 endpoints: `search`, `sold`,
+`product`, `seller`, `seller_listings`, `brands`, `brand`, `categories`,
+`category`, `suggestions`. Credits: 1 per call; `category` by `path` 2 (the
+catalog page is read first). The request timeout is raised to at least 120s.
+See the [Vestiaire Collective API
+page](https://scavio.dev/vestiaire-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/vestiaire-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+vc = client.vestiaire
+res = vc.search("chanel bag", limit=12)["data"]
+print(res["market"], res["total"], res["total_capped"], res["count"], res["price_stats"])
+for it in res["items"][:3]:
+    was = it["original_price"]
+    print(it["id"], it["brand"]["name"], it["name"], it["price"]["formatted"], was and was["formatted"], it["price_drop_percent"])
+item = vc.product("74535422")["data"]
+print(item["name"], item["price"]["formatted"], item["original_price"]["formatted"], item["condition"]["name"])
+print(item["measurements_text"], item["authentication"]["included"])
+s = item["seller"]
+print(s["segment"], s["country_iso"], s["products_sold"], s["products_listed"], s["sales_history"])
+sold = vc.sold("hermes birkin", limit=12)["data"]
+print(sold["total"], [(i["name"], i["price"]["formatted"]) for i in sold["items"][:2]])
+seller = vc.seller("19199976")["data"]
+print(seller["segment"], seller["badges"], seller["products_sold"], seller["products_listed"], seller["followers"])
+cats = vc.categories("women")["data"]
+print([(t["top_category_id"], t["name"], t["count"]) for t in cats["universes"][0]["top_categories"][:3]])
+print([s["text"] for s in vc.suggestions("birk")["data"]["suggestions"][:3]])
+```
+
+Captured in December 2026 on the US market (USD): "chanel bag" reached
+Vestiaire Collective's count of 10,000 results (`total_capped` true) with
+listed prices from 105 to 95,300 USD. Its second row, a Chanel
+Timeless/Classique leather crossbody bag (item 74535422), showed 987 USD
+against the seller's own earlier price of 1,313 USD, a price drop of 25% as
+shown. That item was graded "Good condition", measured width 7.3 in, height
+4 in and depth 1.2 in, and `authentication.included` was false (the page
+offered it as an option at checkout). Its seller was a private (C2C) seller
+in the US, returned by id only, with 149 products sold and 45 listed, and a
+six-month record of 163 sold, 156 shipped and 7 cancelled. "hermes birkin"
+returned 689 sold listings still shown, led by a Birkin 25 leather bag at
+16,903 USD (the listing's last price as shown). Seller 19199976, a business
+(B2C) seller in Germany with the pro and direct-shipping badges, showed
+14,231 products sold, 7,277 listed and 25,235 followers. The women's category
+tree had 5 top categories, 52 categories and 144 subcategories, led by
+clothing (209,937 listings counted, for sale and sold) and bags (96,955);
+"birk" suggested birkin, birkin 25 and birkenstock. Failed calls and refused
+inputs are not charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -10859,6 +10938,7 @@ Scavio works with popular AI/LLM frameworks:
 | GOAT (`goat`) | `search`, `product`, `prices`, `sales`, `brands`, `categories`, `related`, `countries`; one global catalogue, English product text; `country` (GOAT's codes, UK for Britain) and `currency` (14); 12 a page, up to page 100; `product` by `product_id`, `slug` or `url`; `sales` in USD in every market, by `slug` with `cursor` | 1; `product` 2; `countries` 0 |
 | StockX (`stockx`) | `search`, `product`, `market`, `category`, `brand`, `filters`; US market only, USD; 40 a page, up to page 25 (StockX caps a listing at 1,000); `product` and `market` by `url_key` or `url`, `market` also by `style_id` + `size_type`; `sizes` as StockX labels them | 2; `market` 4 by `url_key` or `url` alone, +2 for a second size page |
 | SSENSE (`ssense`) | `search`, `product`, `designer`, `category`, `sale`, `designers`, `categories`; 36 countries (`country`, default us) in the currency SSENSE shows, `language` where a country has two; `gender` men, women or everything-else; 120 a page, up to page 500; `product` by `id` or `url`; `color` and `size` from the listing's own filter | 1 each |
+| Vestiaire Collective (`vestiaire`) | `search`, `sold`, `product`, `seller`, `seller_listings`, `brands`, `brand`, `categories`, `category`, `suggestions`; one catalogue, buyer `country` (16), `currency` (12) and `language` (10) per call; up to 60 a page (default 48), results up to offset 1,000; `product` by `id` or `url`; `category` by ids or catalog `path`; `price_range` buckets only | 1; `category` by `path` 2 |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -10889,6 +10969,14 @@ for field-level details.
   `price_source` and `final_sale` as shown by SSENSE in the market currency,
   stock per size and garment measurements. The request timeout is raised to
   at least 180s on every `ssense` endpoint. No other method changed.
+- **New namespace** (sync and async), 10 endpoints: `vestiaire`
+  (Vestiaire Collective, the pre-owned luxury fashion marketplace: search,
+  sold, product, seller, seller_listings, brands, brand, categories,
+  category, suggestions; 1 credit, `category` by `path` 2). Prices as shown
+  by Vestiaire Collective for the buyer country, currency and language
+  chosen per call; `original_price` is the seller's own earlier price. The
+  request timeout is raised to at least 120s on every `vestiaire` endpoint.
+  No other method changed.
 
 ### Changed in 0.121.0
 
