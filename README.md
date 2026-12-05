@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -174,6 +174,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | StockX Sneaker, Apparel and Collectibles Lowest Ask, Highest Bid and Last Sale by Size (6 endpoints) | Yes | No | No | No |
 | SSENSE Designer Fashion Prices, Sale Prices and Stock per Size in 36 Countries (7 endpoints) | Yes | No | No | No |
 | Vestiaire Collective Pre-Owned Luxury Listings, Sold Listings, Sellers and Designers (10 endpoints) | Yes | No | No | No |
+| eBid Online Auction Listings, Ended Listings, Sellers, Feedback and Stores on 23 Country Sites (10 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -10651,6 +10652,88 @@ clothing (209,937 listings counted, for sale and sold) and bags (96,955);
 "birk" suggested birkin, birkin 25 and birkenstock. Failed calls and refused
 inputs are not charged; a not-found is charged.
 
+### 202. Online auction marketplace -- eBid listings, ended listings, sellers and stores
+
+eBid (ebid.net, the online auction and fixed-price marketplace, founded in
+the UK). One shared listing pool served through 23 country sites and the
+`eu` hub, chosen per call with `country` (default `uk`); translated sites
+answer in their own language, and every answer echoes `country` and `site`
+(code, name, currency, language). Prices are returned as shown by eBid in
+the seller's currency, with eBid's own estimate in the site currency when
+the seller lists in another one (`converted`, `price_estimate`). Search
+live listings (59 a page, eBid's own `total`, 9 sorts) filtered by category,
+condition, price range in the site currency, buy-now only, item location,
+postcode and distance, seller feedback score and description match; ended
+listings (`completed`); one listing, live, ended or sold, with its bid
+history (time and amount only) and the sale outcome as shown (method, date
+and amount); the category tree with live listing counts; a member's public
+profile, feedback (50 a page) and live listings; one store with its
+listings; store search by name or owner and the store directory; and a
+site's home page (featured, closing soon, new listings, and recently sold
+on the uk and us sites only). Ended is not sold: eBid's ended list includes
+listings that closed unsold, and a listing that ended with 0 bids did not
+sell; open it with `listing` for its bids and the sale outcome. Bidder,
+buyer and asker usernames are never returned, feedback never names the
+other party, and profiles carry no town or profile text. eBid runs a
+developer portal that needs registration and a token. Namespace `ebid`, 10
+endpoints: `search`, `completed`, `listing`, `categories`, `seller`,
+`seller_feedback`, `seller_listings`, `store`, `stores`, `home`. Credits: 1
+per call. The request timeout is raised to at least 180s. See the [eBid API
+page](https://scavio.dev/ebid-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/ebid-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+eb = client.ebid
+res = eb.search("lego", sort="price_asc")["data"]
+print(res["site"]["currency"], res["total"], res["page_size"], res["pages"])
+print([(c["name"], c["category_id"], c["count"]) for c in res["categories"][:3]])
+for it in res["items"][:2]:
+    price = it["buy_now_price"] or it["bid_price"]
+    print(it["listing_id"], it["title"], price["text"], price["converted"], it["shipping"]["text"])
+ended = eb.completed("lego")["data"]
+print(ended["total"], ended["sort"])
+for it in ended["items"][:2]:
+    print(it["title"], it["price"]["text"], it["price_estimate"]["text"], it["closed_at"])
+item = eb.listing("230666573")["data"]
+print(item["status"], item["title"], item["bid_price"]["text"], item["bid_price"]["estimate"]["text"])
+print(item["bids"], item["reserve_text"], item["condition_text"], item["item_location"], item["views"])
+print(item["shipping"]["services"][0]["text"], item["bid_history"], item["sale"])
+seller = eb.seller("gusfirefly", country="us")["data"]
+print(seller["feedback_score"], seller["positive_percent"], seller["positive"], seller["neutral"], seller["negative"])
+print(seller["account_status"], seller["member_since"], seller["listings_running"], seller["seller_country"])
+fb = eb.seller_feedback("gusfirefly", country="us")["data"]
+print(fb["page_size"], fb["has_more"], [(f["rating"], f["role"], f["comment"]) for f in fb["items"][:2]])
+store = eb.store("CoinOtter")["data"]
+print(store["name"], store["total"], [(c["name"], c["count"]) for c in store["store_categories"][:2]])
+cats = eb.categories("coins-banknotes")["data"]
+print(cats["name"], cats["category_id"], cats["total_listings"], [(c["name"], c["count"]) for c in cats["subcategories"][:2]])
+```
+
+Captured in December 2026: on the uk site (GBP) "lego" counted 1,276 live
+listings (59 a page, 22 pages), with Toys & Hobbies (category 17, 680
+listings) leading the category counts. A Star Wars AT-AT building guide
+showed a buy-now price of £14.65, eBid's estimate converted from the
+seller's currency (`converted` true), with free shipping. "lego" ended
+listings numbered 375, newest closed first; the first two, closed on 5
+December 2026, were priced US$29.00 and US$45.00 by their seller with eBid's
+estimates of £22.36 and £34.69 (ended, not necessarily sold). Listing
+230666573, an Australian 1935 one penny coin, was live at a bid price of
+A$0.45 (about £0.23) with 0 bids, No Reserve, Used, located in Australia,
+104 views and Economy Air shipping to the United Kingdom at A$6.50 (£3.32);
+its bid history was empty and it had no sale. On the us site, member
+gusfirefly showed a feedback score of 27,718 at 100% positive (27,763
+positive, 43 neutral, 45 negative), the PLATINUM tier, member since 8
+November 2010, 266 listings running and the United States as country; the
+newest feedback rows were positive with the member as SELLER. Store
+CoinOtter listed 322 items under its own categories (Farthing 78, Penny
+97), and the Coins & Banknotes category (642) counted 31,871 live listings,
+Banknotes 1,720 of them. Failed calls and refused inputs are not charged; a
+not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -10939,6 +11022,7 @@ Scavio works with popular AI/LLM frameworks:
 | StockX (`stockx`) | `search`, `product`, `market`, `category`, `brand`, `filters`; US market only, USD; 40 a page, up to page 25 (StockX caps a listing at 1,000); `product` and `market` by `url_key` or `url`, `market` also by `style_id` + `size_type`; `sizes` as StockX labels them | 2; `market` 4 by `url_key` or `url` alone, +2 for a second size page |
 | SSENSE (`ssense`) | `search`, `product`, `designer`, `category`, `sale`, `designers`, `categories`; 36 countries (`country`, default us) in the currency SSENSE shows, `language` where a country has two; `gender` men, women or everything-else; 120 a page, up to page 500; `product` by `id` or `url`; `color` and `size` from the listing's own filter | 1 each |
 | Vestiaire Collective (`vestiaire`) | `search`, `sold`, `product`, `seller`, `seller_listings`, `brands`, `brand`, `categories`, `category`, `suggestions`; one catalogue, buyer `country` (16), `currency` (12) and `language` (10) per call; up to 60 a page (default 48), results up to offset 1,000; `product` by `id` or `url`; `category` by ids or catalog `path`; `price_range` buckets only | 1; `category` by `path` 2 |
+| eBid (`ebid`) | `search`, `completed`, `listing`, `categories`, `seller`, `seller_feedback`, `seller_listings`, `store`, `stores`, `home`; 23 country sites + `eu` hub (`country`, default uk); 59 listings a page, up to page 500; `search` and `completed` by `query` or `category`; `listing` by `id` or `url`; `completed` = ended listings, not sales | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -10977,6 +11061,14 @@ for field-level details.
   chosen per call; `original_price` is the seller's own earlier price. The
   request timeout is raised to at least 120s on every `vestiaire` endpoint.
   No other method changed.
+- **New namespace** (sync and async), 10 endpoints: `ebid` (eBid, the online
+  auction and fixed-price marketplace on 23 country sites and the eu hub:
+  search, completed, listing, categories, seller, seller_feedback,
+  seller_listings, store, stores, home; 1 credit each). Prices as shown by
+  eBid in the seller's currency with eBid's own estimate in the site
+  currency; `completed` returns ended listings, which are not necessarily
+  sold. The request timeout is raised to at least 180s on every `ebid`
+  endpoint. No other method changed.
 
 ### Changed in 0.121.0
 

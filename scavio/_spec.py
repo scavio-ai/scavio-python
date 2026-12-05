@@ -61335,6 +61335,617 @@ _VESTIAIRE_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== gap batch 14 2026-12-05: eBid ======
+# From backend src/routes/ebid.ts (each OpenAPI description is the summary, prefixed with the site line where the
+# route leaves it out, and each schema field description the param doc, verbatim) and src/lib/credit-costs.ts
+# (1 credit on every endpoint). Timeout floor 180 s, the client timeout the route text asks for. search and
+# completed need query or category (one_of); listing takes id or url (one_of; the server rejects both).
+
+_EBID_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="ebid_search",
+        namespace="ebid",
+        method="search",
+        http="POST",
+        path="/api/v1/ebid/search",
+        summary=(
+            "Search live listings on eBid (ebid.net, the online auction and fixed-price marketplace; "
+            "23 country sites and the eu hub, chosen with country, uk by default). Scavio fetches the"
+            " public eBid page on request; values are returned as shown by eBid. Filters: category, "
+            "condition, min_price / max_price (site currency), buy_now_only, located_in, postcode + "
+            "distance, min_feedback, search_descriptions; sort: ending_soonest, ending_latest, "
+            "title_asc, title_desc, price_asc, price_desc, newest, used_first, new_first. Returns "
+            "query, sort, filters, total (the site's own count), page, page_size (59), pages, from, "
+            "to, count, has_more, items [{position, listing_id (the input of listing), title, url, "
+            "image, buy_now_price, bid_price (the current bid, or the starting bid before any bid) "
+            "{amount, currency, text, converted (eBid's estimate converted from the seller's "
+            "currency)}, make_offer, shipping {amount, currency, converted, text (e.g. Free), "
+            "calculate (eBid asks for a destination)}, seller {username, feedback_score, "
+            "address_verified, new_member, registered_business, has_store} (eBid's own badges), "
+            "quantity, views, time_left, time_left_seconds, run_until_sold, listed_ago (newest sort),"
+            " distance (postcode search)}], categories [{name, count, category_id, children}] (the "
+            "category counts for this search), notes. Every answer carries country and site {code, "
+            "name, currency, language}. 1 credit. Failed calls and refused inputs are not charged; a "
+            "not-found is charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "Optional[str]",
+                positional=True,
+                doc="Keywords, as typed in the eBid search box (required unless category is given).",
+            ),
+            Param(
+                "country",
+                'Optional[Literal["uk", "us", "au", "ca", "ie", "nz", "in", "hk", "my", "sg", "za", "eu", "de", "at", "fr", "es", "it", "nl", "be", "dk", "se", "no", "pt", "br"]]',
+                doc=(
+                    "The eBid country site: uk, us, au, ca, ie, nz, in, hk, my, sg, za, eu, de, at, "
+                    "fr, es, it, nl, be, dk, se, no, pt, br (uk is the default; eu is eBid's Europe "
+                    "hub). The site sets the language, the currency prices are estimated in and the "
+                    "listings offered to that market."
+                ),
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["ending_soonest", "ending_latest", "title_asc", "title_desc", "price_asc", "price_desc", "newest", "used_first", "new_first"]]',
+                doc=(
+                    "ending_soonest (default), ending_latest, title_asc, title_desc, price_asc, "
+                    "price_desc, newest, used_first or new_first."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-500), 59 listings per page.",
+            ),
+            Param(
+                "category",
+                "Optional[Union[str, int]]",
+                doc=(
+                    "An eBid category id (categories[].category_id or the categories endpoint's "
+                    "category_id, e.g. 642 Coins & Banknotes)."
+                ),
+            ),
+            Param(
+                "condition",
+                'Optional[Literal["new", "used", "refurbished", "unused", "parts"]]',
+                doc="new, used, refurbished, unused or parts (eBid's condition filter).",
+            ),
+            Param(
+                "min_price",
+                "Optional[float]",
+                doc="Lowest price, in the site's currency.",
+            ),
+            Param(
+                "max_price",
+                "Optional[float]",
+                doc="Highest price, in the site's currency.",
+            ),
+            Param(
+                "buy_now_only",
+                "Optional[bool]",
+                doc="true: only listings with a buy-now price.",
+            ),
+            Param(
+                "located_in",
+                'Optional[Literal["uk", "us", "au", "ca", "ie", "nz", "in", "hk", "my", "sg", "za", "de", "at", "fr", "es", "it", "nl", "be", "dk", "se", "no", "pt", "br"]]',
+                doc="Only items located in this country (a country site code, e.g. us).",
+            ),
+            Param(
+                "postcode",
+                "Optional[str]",
+                doc="With distance: only items within that distance of this postcode / ZIP.",
+            ),
+            Param(
+                "distance",
+                "Optional[int]",
+                doc=(
+                    "With postcode: 5, 10, 25, 100, 200, 500, 1000 (miles on the English sites, as "
+                    "eBid offers them)."
+                ),
+            ),
+            Param(
+                "min_feedback",
+                "Optional[int]",
+                doc="Only sellers with at least this feedback score.",
+            ),
+            Param(
+                "search_descriptions",
+                "Optional[bool]",
+                doc="true: match the query in listing descriptions too.",
+            ),
+        ),
+        one_of=(("query", "category"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="ebid_completed",
+        namespace="ebid",
+        method="completed",
+        http="POST",
+        path="/api/v1/ebid/completed",
+        summary=(
+            "Ended listings on eBid (ebid.net, the online auction and fixed-price marketplace; 23 "
+            "country sites and the eu hub, chosen with country, uk by default). Scavio fetches the "
+            "public eBid page on request; values are returned as shown by eBid. Same filters as "
+            "search; sort: closed_newest (default), closed_oldest, title_asc, title_desc, price_asc, "
+            "price_desc, newest_start, used_first, new_first. Ended is not sold: eBid's ended list "
+            "includes listings that closed unsold, and a listing that ended with 0 bids did not sell "
+            "(open it with listing for bids and the sale outcome). Returns query, sort, filters, "
+            "total (the site's own count), page, page_size (59), pages, from, to, count, has_more, "
+            "items [{position, listing_id, title, url, image, price (the seller's currency), "
+            "price_estimate (eBid's estimate in the site currency), seller, quantity, views, "
+            "closed_at, closed_at_text, run_until_sold}], notes. Every answer carries country and "
+            "site {code, name, currency, language}. 1 credit. Failed calls and refused inputs are not"
+            " charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "Optional[str]",
+                positional=True,
+                doc="Keywords (required unless category is given).",
+            ),
+            Param(
+                "country",
+                'Optional[Literal["uk", "us", "au", "ca", "ie", "nz", "in", "hk", "my", "sg", "za", "eu", "de", "at", "fr", "es", "it", "nl", "be", "dk", "se", "no", "pt", "br"]]',
+                doc=(
+                    "The eBid country site: uk, us, au, ca, ie, nz, in, hk, my, sg, za, eu, de, at, "
+                    "fr, es, it, nl, be, dk, se, no, pt, br (uk is the default; eu is eBid's Europe "
+                    "hub). The site sets the language, the currency prices are estimated in and the "
+                    "listings offered to that market."
+                ),
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["closed_newest", "closed_oldest", "title_asc", "title_desc", "price_asc", "price_desc", "newest_start", "used_first", "new_first"]]',
+                doc=(
+                    "closed_newest (default), closed_oldest, title_asc, title_desc, price_asc, "
+                    "price_desc, newest_start, used_first or new_first."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-500), 59 listings per page.",
+            ),
+            Param(
+                "category",
+                "Optional[Union[str, int]]",
+                doc=(
+                    "An eBid category id (categories[].category_id or the categories endpoint's "
+                    "category_id, e.g. 642 Coins & Banknotes)."
+                ),
+            ),
+            Param(
+                "condition",
+                'Optional[Literal["new", "used", "refurbished", "unused", "parts"]]',
+                doc="new, used, refurbished, unused or parts (eBid's condition filter).",
+            ),
+            Param(
+                "min_price",
+                "Optional[float]",
+                doc="Lowest price, in the site's currency.",
+            ),
+            Param(
+                "max_price",
+                "Optional[float]",
+                doc="Highest price, in the site's currency.",
+            ),
+            Param(
+                "buy_now_only",
+                "Optional[bool]",
+                doc="true: only listings with a buy-now price.",
+            ),
+            Param(
+                "located_in",
+                'Optional[Literal["uk", "us", "au", "ca", "ie", "nz", "in", "hk", "my", "sg", "za", "de", "at", "fr", "es", "it", "nl", "be", "dk", "se", "no", "pt", "br"]]',
+                doc="Only items located in this country (a country site code, e.g. us).",
+            ),
+            Param(
+                "postcode",
+                "Optional[str]",
+                doc="With distance: only items within that distance of this postcode / ZIP.",
+            ),
+            Param(
+                "distance",
+                "Optional[int]",
+                doc=(
+                    "With postcode: 5, 10, 25, 100, 200, 500, 1000 (miles on the English sites, as "
+                    "eBid offers them)."
+                ),
+            ),
+            Param(
+                "min_feedback",
+                "Optional[int]",
+                doc="Only sellers with at least this feedback score.",
+            ),
+            Param(
+                "search_descriptions",
+                "Optional[bool]",
+                doc="true: match the query in listing descriptions too.",
+            ),
+        ),
+        one_of=(("query", "category"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="ebid_listing",
+        namespace="ebid",
+        method="listing",
+        http="POST",
+        path="/api/v1/ebid/listing",
+        summary=(
+            "eBid (ebid.net, the online auction and fixed-price marketplace; 23 country sites and the"
+            " eu hub, chosen with country, uk by default). Scavio fetches the public eBid page on "
+            "request; values are returned as shown by eBid. One eBid listing by id or link, live, "
+            "ended or sold: listing_id, title, url, status (live, ended or sold), availability, "
+            "ended_at, price {amount, currency} (the listing's own currency), buy_now_price, "
+            "bid_price, starting_bid (each with eBid's estimate in the site currency), fixed_price, "
+            "reserve_text (e.g. No Reserve), bids, auto_extend, listing_type, condition, "
+            "condition_text, dispatch_time, brand, barcode, quantity, views, item_location, start_at,"
+            " close_at, run_until_sold, time_left_seconds, shipping {to, cost, total_buy_now, "
+            "total_bid, services [{service, price}]}, payment_methods, returns, seller_notice, "
+            "category [{name, path}], store {name, slug}, seller {username, feedback_score, badges, "
+            "member_for, recent_activity, country, country_code}, bid_history [{time, amount, "
+            "reserve_met, proxy_bid}] (no bidder names), sale {method, method_text, date, amount} "
+            "(how it sold, as shown; never the buyer), questions [{question, answer}] (never the "
+            "asker), description, images, notes. An unknown id is a charged 404. Every answer carries"
+            " country and site {code, name, currency, language}. 1 credit. Failed calls and refused "
+            "inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="An eBid listing id (items[].listing_id).",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="An ebid.net listing link, instead of id (any country site).",
+            ),
+            Param(
+                "country",
+                'Optional[Literal["uk", "us", "au", "ca", "ie", "nz", "in", "hk", "my", "sg", "za", "eu", "de", "at", "fr", "es", "it", "nl", "be", "dk", "se", "no", "pt", "br"]]',
+                doc=(
+                    "The eBid country site: uk, us, au, ca, ie, nz, in, hk, my, sg, za, eu, de, at, "
+                    "fr, es, it, nl, be, dk, se, no, pt, br (uk is the default; eu is eBid's Europe "
+                    "hub). The site sets the language, the currency prices are estimated in and the "
+                    "listings offered to that market."
+                ),
+            ),
+        ),
+        one_of=(("id", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="ebid_categories",
+        namespace="ebid",
+        method="categories",
+        http="POST",
+        path="/api/v1/ebid/categories",
+        summary=(
+            "eBid (ebid.net, the online auction and fixed-price marketplace; 23 country sites and the"
+            " eu hub, chosen with country, uk by default). Scavio fetches the public eBid page on "
+            "request; values are returned as shown by eBid. eBid's category tree with live listing "
+            "counts: without path, the top-level categories and their subcategories; with path, that "
+            "category (name, category_id, total_listings, ancestors) with its subcategories and the "
+            "eBid stores featured there [{name, slug, owner}]. An unknown path is a charged 404. "
+            "Every answer carries country and site {code, name, currency, language}. 1 credit. Failed"
+            " calls and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "path",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A category path as the site's links give it (subcategories[].path, e.g. "
+                    "coins-banknotes/banknotes; paths follow the site's language). Without it: the "
+                    "top-level tree."
+                ),
+            ),
+            Param(
+                "country",
+                'Optional[Literal["uk", "us", "au", "ca", "ie", "nz", "in", "hk", "my", "sg", "za", "eu", "de", "at", "fr", "es", "it", "nl", "be", "dk", "se", "no", "pt", "br"]]',
+                doc=(
+                    "The eBid country site: uk, us, au, ca, ie, nz, in, hk, my, sg, za, eu, de, at, "
+                    "fr, es, it, nl, be, dk, se, no, pt, br (uk is the default; eu is eBid's Europe "
+                    "hub). The site sets the language, the currency prices are estimated in and the "
+                    "listings offered to that market."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="ebid_seller",
+        namespace="ebid",
+        method="seller",
+        http="POST",
+        path="/api/v1/ebid/seller",
+        summary=(
+            "eBid (ebid.net, the online auction and fixed-price marketplace; 23 country sites and the"
+            " eu hub, chosen with country, uk by default). Scavio fetches the public eBid page on "
+            "request; values are returned as shown by eBid. One eBid member's public profile: "
+            "username, feedback_score, positive_percent, total_comments, positive, neutral, negative,"
+            " account_status (eBid's tier, e.g. PLATINUM), member_since, listings_running, "
+            "seller_country, seller_country_code, address_verified, new_member, registered_business, "
+            "stores [{name, slug, listing_count}], listing_categories, notes. last_active is null: "
+            "eBid shows it on the member's listings and stores, not on the profile. Never the town or"
+            " the profile text. An unknown username is a charged 404. Every answer carries country "
+            "and site {code, name, currency, language}. 1 credit. Failed calls and refused inputs are"
+            " not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "username",
+                "str",
+                required=True,
+                doc="An eBid username (items[].seller.username), or an ebid.net member link.",
+            ),
+            Param(
+                "country",
+                'Optional[Literal["uk", "us", "au", "ca", "ie", "nz", "in", "hk", "my", "sg", "za", "eu", "de", "at", "fr", "es", "it", "nl", "be", "dk", "se", "no", "pt", "br"]]',
+                doc=(
+                    "The eBid country site: uk, us, au, ca, ie, nz, in, hk, my, sg, za, eu, de, at, "
+                    "fr, es, it, nl, be, dk, se, no, pt, br (uk is the default; eu is eBid's Europe "
+                    "hub). The site sets the language, the currency prices are estimated in and the "
+                    "listings offered to that market."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="ebid_seller_feedback",
+        namespace="ebid",
+        method="seller_feedback",
+        http="POST",
+        path="/api/v1/ebid/seller-feedback",
+        summary=(
+            "eBid (ebid.net, the online auction and fixed-price marketplace; 23 country sites and the"
+            " eu hub, chosen with country, uk by default). Scavio fetches the public eBid page on "
+            "request; values are returned as shown by eBid. One eBid member's feedback, newest first,"
+            " 50 per page: username, summary {feedback_score, positive_percent, total_comments, "
+            "positive, neutral, negative}, page, page_size, count, has_more, items [{id, rating "
+            "(positive, neutral or negative), rating_label, role (the member's role in the trade, as "
+            "eBid labels it), listing {listing_id, title, url}, date, date_text, comment, reply}], "
+            "notes. The other party's username is never returned. An unknown username is a charged "
+            "404. Every answer carries country and site {code, name, currency, language}. 1 credit. "
+            "Failed calls and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "username",
+                "str",
+                required=True,
+                doc="An eBid username (items[].seller.username), or an ebid.net member link.",
+            ),
+            Param(
+                "country",
+                'Optional[Literal["uk", "us", "au", "ca", "ie", "nz", "in", "hk", "my", "sg", "za", "eu", "de", "at", "fr", "es", "it", "nl", "be", "dk", "se", "no", "pt", "br"]]',
+                doc=(
+                    "The eBid country site: uk, us, au, ca, ie, nz, in, hk, my, sg, za, eu, de, at, "
+                    "fr, es, it, nl, be, dk, se, no, pt, br (uk is the default; eu is eBid's Europe "
+                    "hub). The site sets the language, the currency prices are estimated in and the "
+                    "listings offered to that market."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-500).",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="ebid_seller_listings",
+        namespace="ebid",
+        method="seller_listings",
+        http="POST",
+        path="/api/v1/ebid/seller-listings",
+        summary=(
+            "eBid (ebid.net, the online auction and fixed-price marketplace; 23 country sites and the"
+            " eu hub, chosen with country, uk by default). Scavio fetches the public eBid page on "
+            "request; values are returned as shown by eBid. One eBid member's live listings offered "
+            "to the site's market, with search's sorts: username, sort, total (the site's own count),"
+            " page, page_size (59), pages, from, to, count, has_more, items [{position, listing_id "
+            "(the input of listing), title, url, image, buy_now_price, bid_price (the current bid, or"
+            " the starting bid before any bid) {amount, currency, text, converted (eBid's estimate "
+            "converted from the seller's currency)}, make_offer, shipping {amount, currency, "
+            "converted, text (e.g. Free), calculate (eBid asks for a destination)}, seller {username,"
+            " feedback_score, address_verified, new_member, registered_business, has_store} (eBid's "
+            "own badges), quantity, views, time_left, time_left_seconds, run_until_sold, listed_ago "
+            "(newest sort), distance (postcode search)}], categories, notes. No live listing (or an "
+            "unknown username) is a charged 404. Every answer carries country and site {code, name, "
+            "currency, language}. 1 credit. Failed calls and refused inputs are not charged; a "
+            "not-found is charged."
+        ),
+        params=(
+            Param(
+                "username",
+                "str",
+                required=True,
+                doc="An eBid username (items[].seller.username), or an ebid.net member link.",
+            ),
+            Param(
+                "country",
+                'Optional[Literal["uk", "us", "au", "ca", "ie", "nz", "in", "hk", "my", "sg", "za", "eu", "de", "at", "fr", "es", "it", "nl", "be", "dk", "se", "no", "pt", "br"]]',
+                doc=(
+                    "The eBid country site: uk, us, au, ca, ie, nz, in, hk, my, sg, za, eu, de, at, "
+                    "fr, es, it, nl, be, dk, se, no, pt, br (uk is the default; eu is eBid's Europe "
+                    "hub). The site sets the language, the currency prices are estimated in and the "
+                    "listings offered to that market."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-500), 59 listings per page.",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["ending_soonest", "ending_latest", "title_asc", "title_desc", "price_asc", "price_desc", "newest", "used_first", "new_first"]]',
+                doc="Same sorts as search.",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="ebid_store",
+        namespace="ebid",
+        method="store",
+        http="POST",
+        path="/api/v1/ebid/store",
+        summary=(
+            "eBid (ebid.net, the online auction and fixed-price marketplace; 23 country sites and the"
+            " eu hub, chosen with country, uk by default). Scavio fetches the public eBid page on "
+            "request; values are returned as shown by eBid. One eBid store by slug or link: name, "
+            "slug, url, owner {username, feedback_score, badges}, recent_activity, description, "
+            "store_categories [{name, count, path, children}], more_stores_by_owner, total (the "
+            "site's own count), page, page_size (59), pages, from, to, count, has_more, items "
+            "[{position, listing_id (the input of listing), title, url, image, buy_now_price, "
+            "bid_price (the current bid, or the starting bid before any bid) {amount, currency, text,"
+            " converted (eBid's estimate converted from the seller's currency)}, make_offer, shipping"
+            " {amount, currency, converted, text (e.g. Free), calculate (eBid asks for a "
+            "destination)}, seller {username, feedback_score, address_verified, new_member, "
+            "registered_business, has_store} (eBid's own badges), quantity, views, time_left, "
+            "time_left_seconds, run_until_sold, listed_ago (newest sort), distance (postcode "
+            "search)}], notes. An unknown store is a charged 404. Every answer carries country and "
+            "site {code, name, currency, language}. 1 credit. Failed calls and refused inputs are not"
+            " charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "store",
+                "str",
+                required=True,
+                doc=(
+                    "An eBid store slug as in its link (stores[].slug, e.g. CoinOtter, Stevos-Coins),"
+                    " or an ebid.net store link."
+                ),
+            ),
+            Param(
+                "country",
+                'Optional[Literal["uk", "us", "au", "ca", "ie", "nz", "in", "hk", "my", "sg", "za", "eu", "de", "at", "fr", "es", "it", "nl", "be", "dk", "se", "no", "pt", "br"]]',
+                doc=(
+                    "The eBid country site: uk, us, au, ca, ie, nz, in, hk, my, sg, za, eu, de, at, "
+                    "fr, es, it, nl, be, dk, se, no, pt, br (uk is the default; eu is eBid's Europe "
+                    "hub). The site sets the language, the currency prices are estimated in and the "
+                    "listings offered to that market."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-500), 59 listings per page.",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="ebid_stores",
+        namespace="ebid",
+        method="stores",
+        http="POST",
+        path="/api/v1/ebid/stores",
+        summary=(
+            "eBid (ebid.net, the online auction and fixed-price marketplace; 23 country sites and the"
+            " eu hub, chosen with country, uk by default). Scavio fetches the public eBid page on "
+            "request; values are returned as shown by eBid. Find eBid stores: by title (default), "
+            "stores whose name matches the query, 20 per page with sort (title_asc, title_desc, "
+            "listings_asc, listings_desc): total, page, count, has_more, stores [{name, slug (the "
+            "input of store), url, banner, owner {username, feedback_score, badges}, listing_count, "
+            "description}]; by owner, the stores of one username; without a query, the store "
+            "directory (total_stores, categories [{name, store_count, path, children}]). Every answer"
+            " carries country and site {code, name, currency, language}. 1 credit. Failed calls and "
+            "refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "Store name words (by title), or a username (by owner). Without it: the store "
+                    "directory."
+                ),
+            ),
+            Param(
+                "by",
+                'Optional[Literal["title", "owner"]]',
+                doc="title (default): stores whose name matches; owner: the stores of one username.",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["title_asc", "title_desc", "listings_asc", "listings_desc"]]',
+                doc="title_asc, title_desc, listings_asc or listings_desc (by title only).",
+            ),
+            Param(
+                "country",
+                'Optional[Literal["uk", "us", "au", "ca", "ie", "nz", "in", "hk", "my", "sg", "za", "eu", "de", "at", "fr", "es", "it", "nl", "be", "dk", "se", "no", "pt", "br"]]',
+                doc=(
+                    "The eBid country site: uk, us, au, ca, ie, nz, in, hk, my, sg, za, eu, de, at, "
+                    "fr, es, it, nl, be, dk, se, no, pt, br (uk is the default; eu is eBid's Europe "
+                    "hub). The site sets the language, the currency prices are estimated in and the "
+                    "listings offered to that market."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-500), 20 stores per page (by title only).",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="ebid_home",
+        namespace="ebid",
+        method="home",
+        http="POST",
+        path="/api/v1/ebid/home",
+        summary=(
+            "eBid (ebid.net, the online auction and fixed-price marketplace; 23 country sites and the"
+            " eu hub, chosen with country, uk by default). Scavio fetches the public eBid page on "
+            "request; values are returned as shown by eBid. The listings on an eBid site's home page:"
+            " featured, closing_soon, new_listings [{position, listing_id, title, url, image, price, "
+            "seller}], recently_sold (the uk and us sites only; null elsewhere; the seller, never the"
+            " buyer) and featured_stores [{name, slug, owner, description}], notes. Every answer "
+            "carries country and site {code, name, currency, language}. 1 credit. Failed calls and "
+            "refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "country",
+                'Optional[Literal["uk", "us", "au", "ca", "ie", "nz", "in", "hk", "my", "sg", "za", "eu", "de", "at", "fr", "es", "it", "nl", "be", "dk", "se", "no", "pt", "br"]]',
+                doc=(
+                    "The eBid country site: uk, us, au, ca, ie, nz, in, hk, my, sg, za, eu, de, at, "
+                    "fr, es, it, nl, be, dk, se, no, pt, br (uk is the default; eu is eBid's Europe "
+                    "hub). The site sets the language, the currency prices are estimated in and the "
+                    "listings offered to that market."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -79000,6 +79611,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_STOCKX_ENDPOINTS,
     *_SSENSE_ENDPOINTS,
     *_VESTIAIRE_ENDPOINTS,
+    *_EBID_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -86044,6 +86656,7 @@ NAMESPACES: tuple[str, ...] = (
     "stockx",
     "ssense",
     "vestiaire",
+    "ebid",
 )
 
 

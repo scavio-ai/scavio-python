@@ -15077,3 +15077,286 @@ def test_gap14_vestiaire_docstrings_state_the_credits(module):
     for method in GAP14_VESTIAIRE:
         if method != "category":
             assert "Costs 1 credit. Returns" in getattr(cls, method).__doc__, method
+
+
+# --- gap batch 14 2026-12-05: eBid ---
+
+GAP14_EBID = {
+    "search": ("search", 1, 180.0),
+    "completed": ("completed", 1, 180.0),
+    "listing": ("listing", 1, 180.0),
+    "categories": ("categories", 1, 180.0),
+    "seller": ("seller", 1, 180.0),
+    "seller_feedback": ("seller-feedback", 1, 180.0),
+    "seller_listings": ("seller-listings", 1, 180.0),
+    "store": ("store", 1, 180.0),
+    "stores": ("stores", 1, 180.0),
+    "home": ("home", 1, 180.0),
+}
+GAP14_EBID_ONE_OF = {
+    "ebid_search": (("query", "category"),),
+    "ebid_completed": (("query", "category"),),
+    "ebid_listing": (("id", "url"),),
+}
+GAP14_EBID_FILTERS = {
+    "category",
+    "condition",
+    "min_price",
+    "max_price",
+    "buy_now_only",
+    "located_in",
+    "postcode",
+    "distance",
+    "min_feedback",
+    "search_descriptions",
+}
+GAP14_EBID_SITES = "uk us au ca ie nz in hk my sg za eu de at fr es it nl be dk se no pt br".split()
+
+
+def test_gap14_ebid_paths_credits_timeouts():
+    """Every endpoint: path, credits, timeout floor, one-of and copy rules."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "ebid"}
+    assert sorted(eps) == sorted(GAP14_EBID)
+    for method, (segment, credits, floor) in GAP14_EBID.items():
+        ep = eps[method]
+        assert ep.key == f"ebid_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/ebid/{segment}", ep.key
+        assert ep.credits == credits, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.min_timeout == floor, ep.key
+        assert tuple(tuple(g) for g in ep.one_of) == GAP14_EBID_ONE_OF.get(ep.key, ()), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        banned_words = (
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "scrape.do",
+            ".cgi",
+            "sold price",
+            "market value",
+            "cheapest",
+        )
+        for word in banned_words:
+            assert word not in text, (ep.key, word)
+        assert "fetches the public ebid page" in text, ep.key
+        assert "1 credit." in text, ep.key
+
+
+def test_gap14_ebid_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "ebid"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    def first_positional(ep):
+        return ep.positional_optional_params[0].name
+
+    for method in ("seller", "seller_feedback", "seller_listings"):
+        assert req(eps[method]) == ["username"], method
+        assert ann(eps[method], "username") == "str", method
+    assert req(eps["store"]) == ["store"]
+    for method in ("search", "completed", "listing", "categories", "stores", "home"):
+        assert req(eps[method]) == [], method
+    assert first_positional(eps["search"]) == "query"
+    assert first_positional(eps["completed"]) == "query"
+    assert first_positional(eps["listing"]) == "id"
+    assert first_positional(eps["categories"]) == "path"
+    assert first_positional(eps["stores"]) == "query"
+    paged = {"country", "sort", "page"}
+    assert names(eps["search"]) == {"query"} | paged | GAP14_EBID_FILTERS
+    assert names(eps["completed"]) == {"query"} | paged | GAP14_EBID_FILTERS
+    assert names(eps["listing"]) == {"id", "url", "country"}
+    assert names(eps["categories"]) == {"path", "country"}
+    assert names(eps["seller"]) == {"username", "country"}
+    assert names(eps["seller_feedback"]) == {"username", "country", "page"}
+    assert names(eps["seller_listings"]) == {"username"} | paged
+    assert names(eps["store"]) == {"store", "country", "page"}
+    assert names(eps["stores"]) == {"query", "by"} | paged
+    assert names(eps["home"]) == {"country"}
+    sites = "Optional[Literal[" + ", ".join(f'"{c}"' for c in GAP14_EBID_SITES) + "]]"
+    for method in GAP14_EBID:
+        assert ann(eps[method], "country") == sites, method
+    located = [c for c in GAP14_EBID_SITES if c != "eu"]
+    for method in ("search", "completed"):
+        assert ann(eps[method], "located_in") == (
+            "Optional[Literal[" + ", ".join(f'"{c}"' for c in located) + "]]"
+        ), method
+        assert ann(eps[method], "category") == "Optional[Union[str, int]]", method
+        assert ann(eps[method], "min_price") == "Optional[float]", method
+        assert ann(eps[method], "distance") == "Optional[int]", method
+        assert ann(eps[method], "buy_now_only") == "Optional[bool]", method
+    assert "closed_newest" in ann(eps["completed"], "sort")
+    assert "ending_soonest" in ann(eps["search"], "sort")
+    assert ann(eps["seller_listings"], "sort") == ann(eps["search"], "sort")
+    assert ann(eps["stores"], "by") == 'Optional[Literal["title", "owner"]]'
+    assert ann(eps["listing"], "id") == "Optional[Union[str, int]]"
+    assert "Ended is not sold" in eps["completed"].summary
+    assert "a listing that ended with 0 bids did not sell" in eps["completed"].summary
+    assert "(no bidder names)" in eps["listing"].summary
+    assert "never the buyer" in eps["listing"].summary
+    assert "The other party's username is never returned" in eps["seller_feedback"].summary
+    assert "Never the town or the profile text" in eps["seller"].summary
+
+
+GAP14_EBID_WIRE = [
+    ("search", {"query": "lego"}),
+    ("search", {"query": "lego", "sort": "price_asc", "page": 2, "country": "us"}),
+    (
+        "search",
+        {
+            "category": 642,
+            "condition": "used",
+            "min_price": 1,
+            "max_price": 50.5,
+            "buy_now_only": True,
+            "located_in": "au",
+            "postcode": "SW1A 1AA",
+            "distance": 25,
+            "min_feedback": 10,
+            "search_descriptions": True,
+        },
+    ),
+    ("completed", {"query": "lego"}),
+    ("completed", {"category": "642", "sort": "price_desc", "country": "de"}),
+    ("listing", {"id": "230666573"}),
+    ("listing", {"id": 230666573, "country": "au"}),
+    ("listing", {"url": "https://www.ebid.net/uk/for-sale/item-224996915.htm"}),
+    ("categories", {}),
+    ("categories", {"path": "coins-banknotes/banknotes", "country": "uk"}),
+    ("seller", {"username": "gusfirefly"}),
+    ("seller", {"username": "gusfirefly", "country": "us"}),
+    ("seller_feedback", {"username": "gusfirefly", "page": 2}),
+    ("seller_listings", {"username": "gusfirefly", "sort": "newest", "country": "us"}),
+    ("store", {"store": "CoinOtter"}),
+    ("store", {"store": "CoinOtter", "page": 2, "country": "uk"}),
+    ("stores", {}),
+    ("stores", {"query": "coins", "sort": "listings_desc", "page": 2}),
+    ("stores", {"query": "amcoins", "by": "owner"}),
+    ("home", {}),
+    ("home", {"country": "us"}),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs"), GAP14_EBID_WIRE)
+def test_gap14_ebid_wire(method, kwargs, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.ebid, method)(**kwargs)
+    segment, _credits, floor = GAP14_EBID[method]
+    assert seen == [(f"/api/v1/ebid/{segment}", kwargs, floor)]
+
+
+def test_gap14_ebid_every_endpoint_has_a_wire_case():
+    assert {m for m, _ in GAP14_EBID_WIRE} == set(GAP14_EBID)
+
+
+def test_gap14_ebid_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    eb = client.ebid
+    eb.search("lego", sort="price_asc")
+    eb.completed("lego")
+    eb.listing("230666573")
+    eb.categories("coins-banknotes")
+    eb.seller("gusfirefly")
+    eb.seller_feedback("gusfirefly", page=2)
+    eb.seller_listings("gusfirefly")
+    eb.store("CoinOtter")
+    eb.stores("coins")
+    eb.home(country="us")
+    assert seen == [
+        ("/api/v1/ebid/search", {"query": "lego", "sort": "price_asc"}),
+        ("/api/v1/ebid/completed", {"query": "lego"}),
+        ("/api/v1/ebid/listing", {"id": "230666573"}),
+        ("/api/v1/ebid/categories", {"path": "coins-banknotes"}),
+        ("/api/v1/ebid/seller", {"username": "gusfirefly"}),
+        ("/api/v1/ebid/seller-feedback", {"username": "gusfirefly", "page": 2}),
+        ("/api/v1/ebid/seller-listings", {"username": "gusfirefly"}),
+        ("/api/v1/ebid/store", {"store": "CoinOtter"}),
+        ("/api/v1/ebid/stores", {"query": "coins"}),
+        ("/api/v1/ebid/home", {"country": "us"}),
+    ]
+
+
+def test_gap14_ebid_one_of_is_enforced():
+    client = ScavioClient(api_key="sk_test")
+    with pytest.raises(ScavioError):
+        client.ebid.listing()
+    with pytest.raises(ScavioError):
+        client.ebid.listing(country="uk")
+    with pytest.raises(ScavioError):
+        client.ebid.search()
+    with pytest.raises(ScavioError):
+        client.ebid.completed(sort="price_asc")
+
+
+def test_gap14_ebid_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    client = AsyncScavioClient(api_key="sk_test")
+    asyncio.run(client.ebid.listing("230666573"))
+    asyncio.run(client.ebid.seller_feedback("gusfirefly"))
+    asyncio.run(client.ebid.completed(category=642))
+    assert seen == [
+        ("/api/v1/ebid/listing", {"id": "230666573"}, 180.0),
+        ("/api/v1/ebid/seller-feedback", {"username": "gusfirefly"}, 180.0),
+        ("/api/v1/ebid/completed", {"category": 642}, 180.0),
+    ]
+
+
+def test_gap14_ebid_keeps_a_longer_client_timeout(monkeypatch):
+    seen: list[float] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(timeout)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ScavioClient(api_key="sk_test", timeout=300.0).ebid.home()
+    assert seen == [300.0]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap14_ebid_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_EbidNamespace", None) or mod._AsyncEbidNamespace
+    for method in GAP14_EBID:
+        assert "Costs 1 credit. Returns" in getattr(cls, method).__doc__, method
