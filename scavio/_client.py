@@ -37,6 +37,7 @@ from ._namespaces_sync import (
     _BigWNamespace,
     _BjsNamespace,
     _BolcomNamespace,
+    _BonanzaNamespace,
     _BookingNamespace,
     _BootsNamespace,
     _BoticarioNamespace,
@@ -531,6 +532,7 @@ class ScavioClient:
         self.ssense = _SsenseNamespace(self)
         self.vestiaire = _VestiaireNamespace(self)
         self.ebid = _EbidNamespace(self)
+        self.bonanza = _BonanzaNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

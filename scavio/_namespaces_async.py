@@ -240,6 +240,7 @@ __all__ = [
     "_AsyncSsenseNamespace",
     "_AsyncVestiaireNamespace",
     "_AsyncEbidNamespace",
+    "_AsyncBonanzaNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -45015,3 +45016,249 @@ class _AsyncEbidNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("ebid_home", {"country": country}, extra)
+
+class _AsyncBonanzaNamespace:
+    """Bonanza (bonanza.com, the US fixed-price marketplace; no auctions; prices in USD) search, sold, filters, listing, categories, category, booth, seller_feedback, suggestions and deals endpoints; values as shown by Bonanza, with an optional display currency converted by Bonanza at its own stated rate, listings sold within the last year (no sale dates), one listing with the price the seller states on eBay labelled as the seller's, seller booths, feedback without buyer names, search suggestions and coupons. 1 credit each; listing with include_description and booth with include_profile 2."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: Optional[str] = None,
+        *,
+        category_id: Optional[str] = None,
+        sort: Optional[Literal["relevance", "price_desc", "price_asc", "newest", "seller_rating"]] = None,
+        page: Optional[int] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        free_shipping: Optional[bool] = None,
+        traits: Optional[list[Union[str, dict[str, str]]]] = None,
+        currency: Optional[Literal["USD", "CAD", "GBP", "EUR", "MXN", "AUD", "BRL", "INR"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Bonanza (bonanza.com, the US fixed-price marketplace; no auctions; prices in USD). Scavio fetches the public Bonanza page on request; values are returned as shown by Bonanza. Search Bonanza listings (bonanza.com, US marketplace, prices in USD as shown by Bonanza) by keyword and / or category: query, category_id, sort, currency {code, converted, rate_usd, note}, page, page_size, total, total_pages, first_page_only, has_more, count, featured_count, items (listing_id, url, title, price (USD as shown by Bonanza; null when another currency was asked; Bonanza shows $0.00 on a few cards, such as listings priced per variation, and 0 is returned as shown), converted_price {amount, currency} (Bonanza's conversion, when a currency other than USD was asked), shipping {text, cost, free, calculated} (as the card shows it: a flat amount, free, calc ship or unknown ship), featured (a Featured row Bonanza places on top; it can repeat an organic row, merged into one), has_variations (the card shows one variation's price), position, seller_user_id, bcredits_price (the price Bonanza says is possible with bCredits; USD pages only), image). Sorts: relevance, price_desc, price_asc, newest, seller_rating. Filters: min_price / max_price, free_shipping, traits (item specifics from filters). 60 listings a page plus Featured rows on top; total is Bonanza's count of matches; Bonanza serves at most 167 pages (10,000 listings). With a price range, free_shipping or traits Bonanza serves only page 1 (first_page_only true, has_more false, note says so; page 2+ answers 400 before anything is charged). Bonanza also serves only page 1 for some categories (139973 Video Games): a later page then comes back with count 0, has_more false and a note, as Bonanza serves it. Not available: sale dates and price history (Bonanza shows none), auctions (Bonanza has none), offers, cart and alerts. Costs 1 credit. Failed calls are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search keywords. Send query, category_id or both.
+            category_id: Category id from categories (e.g. 1249 Video Games & Consoles).
+            sort: relevance (default), price_desc, price_asc, newest, seller_rating (Bonanza's five search sorts).
+            page: Page, 1 to 167, 60 listings each. With min_price, max_price, free_shipping or traits only page 1 exists on Bonanza (page 2+ answers 400 before anything is charged).
+            min_price: Lowest price, USD.
+            max_price: Highest price, USD.
+            free_shipping: Only listings with free shipping.
+            traits: Item-specific filters from filters.traits (trait_id + value_id, or "trait_id:value_id"), up to 10.
+            currency: Display currency (default USD): USD, CAD, GBP, EUR, MXN, AUD, BRL, INR. Bonanza lists in USD; another currency is Bonanza's own display conversion at the rate it states (currency.rate_usd). Search cards then show only the converted price (items[].converted_price, price null); listing returns both.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("bonanza_search", {"query": query, "category_id": category_id, "sort": sort, "page": page, "min_price": min_price, "max_price": max_price, "free_shipping": free_shipping, "traits": traits, "currency": currency}, extra)
+
+    async def sold(
+        self,
+        query: Optional[str] = None,
+        *,
+        category_id: Optional[str] = None,
+        sort: Optional[Literal["relevance", "price_desc", "price_asc", "newest", "seller_rating"]] = None,
+        page: Optional[int] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        free_shipping: Optional[bool] = None,
+        traits: Optional[list[Union[str, dict[str, str]]]] = None,
+        currency: Optional[Literal["USD", "CAD", "GBP", "EUR", "MXN", "AUD", "BRL", "INR"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Bonanza (bonanza.com, the US fixed-price marketplace; no auctions; prices in USD). Scavio fetches the public Bonanza page on request; values are returned as shown by Bonanza. Bonanza listings that sold within the last year (Bonanza's "Sold in last year" filter) by keyword and / or category: sold, sold_note, query, category_id, sort, currency {code, converted, rate_usd, note}, page, page_size, total, total_pages, first_page_only, has_more, count, featured_count, items (listing_id, url, title, price (USD as shown by Bonanza; null when another currency was asked; Bonanza shows $0.00 on a few cards, such as listings priced per variation, and 0 is returned as shown), converted_price {amount, currency} (Bonanza's conversion, when a currency other than USD was asked), shipping {text, cost, free, calculated} (as the card shows it: a flat amount, free, calc ship or unknown ship), featured (a Featured row Bonanza places on top; it can repeat an organic row, merged into one), has_variations (the card shows one variation's price), position, seller_user_id, bcredits_price (the price Bonanza says is possible with bCredits; USD pages only), image). price is the price shown on the sold result (the listing page reads "Sold for $X"); Bonanza shows no sale date, so none is returned. Same sorts, filters and paging as search. Costs 1 credit. Failed calls are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search keywords. Send query, category_id or both.
+            category_id: Category id from categories (e.g. 1249 Video Games & Consoles).
+            sort: relevance (default), price_desc, price_asc, newest, seller_rating (Bonanza's five search sorts).
+            page: Page, 1 to 167, 60 listings each. With min_price, max_price, free_shipping or traits only page 1 exists on Bonanza (page 2+ answers 400 before anything is charged).
+            min_price: Lowest price, USD.
+            max_price: Highest price, USD.
+            free_shipping: Only listings with free shipping.
+            traits: Item-specific filters from filters.traits (trait_id + value_id, or "trait_id:value_id"), up to 10.
+            currency: Display currency (default USD): USD, CAD, GBP, EUR, MXN, AUD, BRL, INR. Bonanza lists in USD; another currency is Bonanza's own display conversion at the rate it states (currency.rate_usd). Search cards then show only the converted price (items[].converted_price, price null); listing returns both.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("bonanza_sold", {"query": query, "category_id": category_id, "sort": sort, "page": page, "min_price": min_price, "max_price": max_price, "free_shipping": free_shipping, "traits": traits, "currency": currency}, extra)
+
+    async def filters(
+        self,
+        query: Optional[str] = None,
+        *,
+        category_id: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Bonanza (bonanza.com, the US fixed-price marketplace; no auctions; prices in USD). Scavio fetches the public Bonanza page on request; values are returned as shown by Bonanza. The refinements Bonanza shows for a keyword and / or category, with listing counts: query, category_id, categories [{id, name, count, children [{id, name, count}]}], traits [{trait_id, name, values [{value_id, name, count}]}] (item specifics such as Condition, Brand, Platform, Color; the top values Bonanza lists), price_ranges [{label, min, max, count}] (USD). trait_id + value_id are the traits filter of search, sold and deals. Costs 1 credit. Failed calls are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search keywords. Send query, category_id or both.
+            category_id: Category id from categories (e.g. 1249 Video Games & Consoles).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("bonanza_filters", {"query": query, "category_id": category_id}, extra)
+
+    async def listing(
+        self,
+        listing_id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        include_description: Optional[bool] = None,
+        currency: Optional[Literal["USD", "CAD", "GBP", "EUR", "MXN", "AUD", "BRL", "INR"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Bonanza (bonanza.com, the US fixed-price marketplace; no auctions; prices in USD). Scavio fetches the public Bonanza page on request; values are returned as shown by Bonanza. One Bonanza listing by item number or link: listing_id, url, title, status (available, sold), price (USD as shown by Bonanza), sold_price (a sold listing: "Sold for"), price_range (listings with variations), converted_price (when a currency other than USD was asked), condition, brand, quantity, stock_text, upc, mpn (null when the seller wrote "Does not apply" or similar), category {id, name, path}, item_specifics, shipping {text, cost, currency, free, calculated, estimated_arrival, handling_time, handling_days_max, ships_from (the country Bonanza shows; null when it shows none)}, best_offer (the seller accepts offers), offer_policy, return_policy, posted (as shown: a date or "More than a week ago"), ebay_price_stated_by_seller (the price the seller states the item sells for on eBay, as Bonanza shows it; not checked by Bonanza), bcredits_price, variations [{variation_id, name, price, was_price, quantity, discounted}], images, recent_views, catalog_product {id, name}, seller {booth, booth_url, booth_title, user_id, rating, transactions (Bonanza transactions), badges}, currency. include_description adds description (plain text, emails and phones replaced by [removed], at most 5,000 characters), description_truncated, description_status (ok, none, unavailable: a failed description read is not charged). Sold listings stay readable. Sellers are returned by booth name and user id with Bonanza's own ratings, counts, badges and dates; booth titles only when they are a custom store name. Avatars, contact links, buyer and reviewer names or ids are never returned; emails and phone numbers in free text are replaced by [removed]. Costs 1 credit, 2 with include_description. Failed calls are not charged; a not-found is charged.
+
+        Costs 1 credit; 2 with include_description (the seller's description is one more page; a
+        failed description read is not charged). credits_used in the response is the exact
+        charge. Returns the API response as a dict.
+
+        Args:
+            listing_id: Bonanza item number (items[].listing_id).
+            url: A bonanza.com listing link.
+            include_description: Also read the seller's description as plain text (one more page: 2 credits).
+            currency: Display currency (default USD): USD, CAD, GBP, EUR, MXN, AUD, BRL, INR. Bonanza lists in USD; another currency is Bonanza's own display conversion at the rate it states (currency.rate_usd). Search cards then show only the converted price (items[].converted_price, price null); listing returns both.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("bonanza_listing", {"listing_id": listing_id, "url": url, "include_description": include_description, "currency": currency}, extra)
+
+    async def categories(
+        self,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Bonanza (bonanza.com, the US fixed-price marketplace; no auctions; prices in USD). Scavio fetches the public Bonanza page on request; values are returned as shown by Bonanza. Bonanza's category list: count (top-level categories), child_count, categories [{id, name, children [{id, name}]}]. ids are the category_id input of search, sold, filters, category and deals; filters gives counts and deeper levels. Costs 1 credit. Failed calls are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("bonanza_categories", {}, extra)
+
+    async def category(
+        self,
+        category_id: str,
+        *,
+        sort: Optional[Literal["relevance", "price_desc", "price_asc", "newest", "seller_rating"]] = None,
+        page: Optional[int] = None,
+        currency: Optional[Literal["USD", "CAD", "GBP", "EUR", "MXN", "AUD", "BRL", "INR"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Bonanza (bonanza.com, the US fixed-price marketplace; no auctions; prices in USD). Scavio fetches the public Bonanza page on request; values are returned as shown by Bonanza. Listings in one Bonanza category (id from categories) with sort and paging: query, category_id, sort, currency {code, converted, rate_usd, note}, page, page_size, total, total_pages, first_page_only, has_more, count, featured_count, items (listing_id, url, title, price (USD as shown by Bonanza; null when another currency was asked; Bonanza shows $0.00 on a few cards, such as listings priced per variation, and 0 is returned as shown), converted_price {amount, currency} (Bonanza's conversion, when a currency other than USD was asked), shipping {text, cost, free, calculated} (as the card shows it: a flat amount, free, calc ship or unknown ship), featured (a Featured row Bonanza places on top; it can repeat an organic row, merged into one), has_variations (the card shows one variation's price), position, seller_user_id, bcredits_price (the price Bonanza says is possible with bCredits; USD pages only), image). 60 listings a page plus Featured rows on top; total is Bonanza's count of matches; Bonanza serves at most 167 pages (10,000 listings). With a price range, free_shipping or traits Bonanza serves only page 1 (first_page_only true, has_more false, note says so; page 2+ answers 400 before anything is charged). Bonanza also serves only page 1 for some categories (139973 Video Games): a later page then comes back with count 0, has_more false and a note, as Bonanza serves it. Costs 1 credit. Failed calls are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category_id: Category id from categories.
+            sort: relevance (default), price_desc, price_asc, newest, seller_rating (Bonanza's five search sorts).
+            page: Page, 1 to 167, 60 listings each.
+            currency: Display currency (default USD): USD, CAD, GBP, EUR, MXN, AUD, BRL, INR. Bonanza lists in USD; another currency is Bonanza's own display conversion at the rate it states (currency.rate_usd). Search cards then show only the converted price (items[].converted_price, price null); listing returns both.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("bonanza_category", {"category_id": category_id, "sort": sort, "page": page, "currency": currency}, extra)
+
+    async def booth(
+        self,
+        booth: str,
+        *,
+        sort: Optional[Literal["popularity", "price_desc", "price_asc", "newest", "title", "sku"]] = None,
+        query: Optional[str] = None,
+        category_id: Optional[str] = None,
+        page: Optional[int] = None,
+        include_profile: Optional[bool] = None,
+        currency: Optional[Literal["USD", "CAD", "GBP", "EUR", "MXN", "AUD", "BRL", "INR"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Bonanza (bonanza.com, the US fixed-price marketplace; no auctions; prices in USD). Scavio fetches the public Bonanza page on request; values are returned as shown by Bonanza. A Bonanza seller's booth (store) and its listings, 24 a page: booth, booth_url, booth_title (custom store names only), user_id, rating, feedback_count (the booth's feedback figure as Bonanza shows it; it includes ratings imported from other marketplaces: see seller-feedback), top_rated, membership, sort, query, category_id, currency, page, page_size, total (listings matching), total_pages, has_more, count, categories [{id, name}] (the booth's categories), items (listing_id, url, title, price, converted_price, position, image). Search inside the booth with query, narrow with category_id, sort with popularity, price_desc, price_asc, newest, title, sku. include_profile adds profile {joined, last_active, rating, feedback_count, top_rated, membership, profile_badges, about (emails and phones replaced by [removed]), booth_item_count} and profile_status. An unknown booth is a charged 404. Sellers are returned by booth name and user id with Bonanza's own ratings, counts, badges and dates; booth titles only when they are a custom store name. Avatars, contact links, buyer and reviewer names or ids are never returned; emails and phone numbers in free text are replaced by [removed]. Costs 1 credit, 2 with include_profile. Failed calls are not charged.
+
+        Costs 1 credit; 2 with include_profile (the seller's profile is one more page; a failed
+        profile read is not charged). credits_used in the response is the exact charge. Returns
+        the API response as a dict.
+
+        Args:
+            booth: Booth name as in bonanza.com/booths/<booth> (seller.booth), or that link.
+            sort: popularity (default), price_desc, price_asc, newest, title, sku (the booth's own sorts).
+            query: Search inside the booth.
+            category_id: Only this category inside the booth (categories[].id of the booth answer).
+            page: Page, 24 listings each.
+            include_profile: Also read the seller's profile: joined, last active, badges, about text (one more page: 2 credits).
+            currency: Display currency (default USD): USD, CAD, GBP, EUR, MXN, AUD, BRL, INR. Bonanza lists in USD; another currency is Bonanza's own display conversion at the rate it states (currency.rate_usd). Search cards then show only the converted price (items[].converted_price, price null); listing returns both.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("bonanza_booth", {"booth": booth, "sort": sort, "query": query, "category_id": category_id, "page": page, "include_profile": include_profile, "currency": currency}, extra)
+
+    async def seller_feedback(
+        self,
+        user_id: str,
+        *,
+        page: Optional[int] = None,
+        rating: Optional[int] = None,
+        role: Optional[Literal["all", "as_seller", "as_buyer"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Bonanza (bonanza.com, the US fixed-price marketplace; no auctions; prices in USD). Scavio fetches the public Bonanza page on request; values are returned as shown by Bonanza. A Bonanza user's feedback as Bonanza shows it: user_id, role, rating_filter, member_since, rating, feedback {all, on_bonanza, imported_from_other_sites} (Bonanza lets sellers import ratings from other marketplaces; the booth's feedback figure is "all"), stars {5..1} (counts; on a rating-filtered page the filtered star shows Bonanza's "shown" count), bonanza_transactions ("All Bonanza Transactions", the figure listings show), badges, page, last_page, has_more, count, rows [{rating, text, left_by (buyer, seller), listing_id, item_title, date, seller_response}]. Filter with rating (1-5) and role (all, as_seller, as_buyer). Buyer and reviewer names and ids are never returned; emails and phones in text are replaced by [removed]. An unknown user is a charged 404. Costs 1 credit. Failed calls are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            user_id: Bonanza user id (seller.user_id of listing, user_id of booth).
+            page: Page (about 20 rows each).
+            rating: Only rows with this many stars.
+            role: all (default), as_seller (feedback received from buyers), as_buyer (received from sellers).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("bonanza_seller_feedback", {"user_id": user_id, "page": page, "rating": rating, "role": role}, extra)
+
+    async def suggestions(
+        self,
+        term: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Bonanza (bonanza.com, the US fixed-price marketplace; no auctions; prices in USD). Scavio fetches the public Bonanza page on request; values are returned as shown by Bonanza. What Bonanza's search box suggests for a partial term: term, count, terms (search suggestions), listings [{listing_id, title, price (USD), url}] (listings Bonanza suggests). Costs 1 credit. Failed calls are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            term: What the shopper has typed so far.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("bonanza_suggestions", {"term": term}, extra)
+
+    async def deals(
+        self,
+        query: Optional[str] = None,
+        *,
+        category_id: Optional[str] = None,
+        sort: Optional[Literal["relevance", "price_desc", "price_asc", "newest", "seller_rating"]] = None,
+        page: Optional[int] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        free_shipping: Optional[bool] = None,
+        traits: Optional[list[Union[str, dict[str, str]]]] = None,
+        currency: Optional[Literal["USD", "CAD", "GBP", "EUR", "MXN", "AUD", "BRL", "INR"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Bonanza (bonanza.com, the US fixed-price marketplace; no auctions; prices in USD). Scavio fetches the public Bonanza page on request; values are returned as shown by Bonanza. Bonanza coupons. Without query or category_id: the coupons page (mode coupons): category_count, coupon_count, categories [{name, offer ("Save up to 20%"), coupon_count}], coupons [{coupon_id, discount ("10% off", "$1 off"), categories [{id, name}], booth, booth_url, booth_title, sample_listings [{listing_id, title, price}], more_listings}] (the coupons Bonanza features). With query and / or category_id: listings that have a seller coupon (mode coupon_listings), query, category_id, sort, currency {code, converted, rate_usd, note}, page, page_size, total, total_pages, first_page_only, has_more, count, featured_count, items (listing_id, url, title, price (USD as shown by Bonanza; null when another currency was asked; Bonanza shows $0.00 on a few cards, such as listings priced per variation, and 0 is returned as shown), converted_price {amount, currency} (Bonanza's conversion, when a currency other than USD was asked), shipping {text, cost, free, calculated} (as the card shows it: a flat amount, free, calc ship or unknown ship), featured (a Featured row Bonanza places on top; it can repeat an organic row, merged into one), has_variations (the card shows one variation's price), position, seller_user_id, bcredits_price (the price Bonanza says is possible with bCredits; USD pages only), image); same sorts, filters and paging as search. Costs 1 credit. Failed calls are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search keywords. Send query, category_id or both.
+            category_id: Category id from categories (e.g. 1249 Video Games & Consoles).
+            sort: relevance (default), price_desc, price_asc, newest, seller_rating (Bonanza's five search sorts).
+            page: Page, 1 to 167, 60 listings each. With min_price, max_price, free_shipping or traits only page 1 exists on Bonanza (page 2+ answers 400 before anything is charged).
+            min_price: Lowest price, USD.
+            max_price: Highest price, USD.
+            free_shipping: Only listings with free shipping.
+            traits: Item-specific filters from filters.traits (trait_id + value_id, or "trait_id:value_id"), up to 10.
+            currency: Display currency (default USD): USD, CAD, GBP, EUR, MXN, AUD, BRL, INR. Bonanza lists in USD; another currency is Bonanza's own display conversion at the rate it states (currency.rate_usd). Search cards then show only the converted price (items[].converted_price, price null); listing returns both.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("bonanza_deals", {"query": query, "category_id": category_id, "sort": sort, "page": page, "min_price": min_price, "max_price": max_price, "free_shipping": free_shipping, "traits": traits, "currency": currency}, extra)

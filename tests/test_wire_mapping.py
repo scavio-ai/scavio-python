@@ -756,6 +756,8 @@ BODY_PRICED_KEYS = {
     "goat_countries",
     "stockx_market",
     "vestiaire_category",
+    "bonanza_listing",
+    "bonanza_booth",
 }
 
 
@@ -15360,3 +15362,309 @@ def test_gap14_ebid_docstrings_state_the_credits(module):
     cls = getattr(mod, "_EbidNamespace", None) or mod._AsyncEbidNamespace
     for method in GAP14_EBID:
         assert "Costs 1 credit. Returns" in getattr(cls, method).__doc__, method
+
+
+# --- gap batch 14 2026-12-05: Bonanza ---
+
+GAP14_BONANZA = {
+    "search": ("search", 1, 180.0),
+    "sold": ("sold", 1, 180.0),
+    "filters": ("filters", 1, 180.0),
+    "listing": ("listing", 1, 180.0),
+    "categories": ("categories", 1, 180.0),
+    "category": ("category", 1, 180.0),
+    "booth": ("booth", 1, 180.0),
+    "seller_feedback": ("seller-feedback", 1, 180.0),
+    "suggestions": ("suggestions", 1, 180.0),
+    "deals": ("deals", 1, 180.0),
+}
+GAP14_BONANZA_ONE_OF = {
+    "bonanza_search": (("query", "category_id"),),
+    "bonanza_sold": (("query", "category_id"),),
+    "bonanza_filters": (("query", "category_id"),),
+    "bonanza_listing": (("listing_id", "url"),),
+}
+GAP14_BONANZA_LIST = {
+    "query",
+    "category_id",
+    "sort",
+    "page",
+    "min_price",
+    "max_price",
+    "free_shipping",
+    "traits",
+    "currency",
+}
+GAP14_BONANZA_CURRENCIES = (
+    'Optional[Literal["USD", "CAD", "GBP", "EUR", "MXN", "AUD", "BRL", "INR"]]'
+)
+
+
+def test_gap14_bonanza_paths_credits_timeouts():
+    """Every endpoint: path, credits, timeout floor, one-of and copy rules."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "bonanza"}
+    assert sorted(eps) == sorted(GAP14_BONANZA)
+    for method, (segment, credits, floor) in GAP14_BONANZA.items():
+        ep = eps[method]
+        assert ep.key == f"bonanza_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/bonanza/{segment}", ep.key
+        assert ep.credits == credits, ep.key
+        assert (ep.credits_note is not None) == (method in ("listing", "booth")), ep.key
+        assert ep.min_timeout == floor, ep.key
+        assert tuple(tuple(g) for g in ep.one_of) == GAP14_BONANZA_ONE_OF.get(ep.key, ()), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        banned_words = (
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "scrape.do",
+            "market value",
+            "resale value",
+            "authentic",
+            "verified",
+            "real price",
+            "cheapest",
+        )
+        for word in banned_words:
+            assert word not in text, (ep.key, word)
+        assert "fetches the public bonanza page" in text, ep.key
+        assert "costs 1 credit" in text, ep.key
+    assert "2 with include_description" in eps["listing"].credits_note
+    assert "2 with include_profile" in eps["booth"].credits_note
+
+
+def test_gap14_bonanza_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "bonanza"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    def first_positional(ep):
+        return ep.positional_optional_params[0].name
+
+    assert req(eps["category"]) == ["category_id"]
+    assert req(eps["booth"]) == ["booth"]
+    assert req(eps["seller_feedback"]) == ["user_id"]
+    assert req(eps["suggestions"]) == ["term"]
+    for method in ("search", "sold", "filters", "listing", "categories", "deals"):
+        assert req(eps[method]) == [], method
+    for method in ("search", "sold", "filters", "deals"):
+        assert first_positional(eps[method]) == "query", method
+    assert first_positional(eps["listing"]) == "listing_id"
+    for method in ("search", "sold", "deals"):
+        assert names(eps[method]) == GAP14_BONANZA_LIST, method
+        assert ann(eps[method], "traits") == "Optional[list[Union[str, dict[str, str]]]]"
+        assert ann(eps[method], "min_price") == "Optional[float]", method
+        assert ann(eps[method], "free_shipping") == "Optional[bool]", method
+    assert names(eps["filters"]) == {"query", "category_id"}
+    assert names(eps["listing"]) == {"listing_id", "url", "include_description", "currency"}
+    assert names(eps["categories"]) == set()
+    assert names(eps["category"]) == {"category_id", "sort", "page", "currency"}
+    assert names(eps["booth"]) == {
+        "booth",
+        "sort",
+        "query",
+        "category_id",
+        "page",
+        "include_profile",
+        "currency",
+    }
+    assert names(eps["seller_feedback"]) == {"user_id", "page", "rating", "role"}
+    assert names(eps["suggestions"]) == {"term"}
+    for method in ("search", "sold", "listing", "category", "booth", "deals"):
+        assert ann(eps[method], "currency") == GAP14_BONANZA_CURRENCIES, method
+    sorts = 'Optional[Literal["relevance", "price_desc", "price_asc", "newest", "seller_rating"]]'
+    for method in ("search", "sold", "category", "deals"):
+        assert ann(eps[method], "sort") == sorts, method
+    assert ann(eps["booth"], "sort") == (
+        'Optional[Literal["popularity", "price_desc", "price_asc", "newest", "title", "sku"]]'
+    )
+    roles = 'Optional[Literal["all", "as_seller", "as_buyer"]]'
+    assert ann(eps["seller_feedback"], "role") == roles
+    assert ann(eps["seller_feedback"], "rating") == "Optional[int]"
+    assert "Bonanza shows no sale date, so none is returned" in eps["sold"].summary
+    assert "ebay_price_stated_by_seller" in eps["listing"].summary
+    assert "not checked by Bonanza" in eps["listing"].summary
+    assert "imported from other marketplaces" in eps["booth"].summary
+    assert "Buyer and reviewer names and ids are never returned" in eps["seller_feedback"].summary
+    assert "only page 1" in eps["search"].summary
+
+
+GAP14_BONANZA_WIRE = [
+    ("search", {"query": "nintendo switch"}),
+    ("search", {"query": "nintendo switch", "sort": "price_asc", "page": 2, "currency": "GBP"}),
+    (
+        "search",
+        {
+            "category_id": "1249",
+            "min_price": 5,
+            "max_price": 50.5,
+            "free_shipping": True,
+            "traits": [{"trait_id": "96625", "value_id": "104750044"}, "106211:1"],
+        },
+    ),
+    ("sold", {"query": "pokemon"}),
+    ("sold", {"category_id": "139973", "sort": "newest", "page": 2}),
+    ("filters", {"query": "nintendo switch"}),
+    ("filters", {"category_id": "1249"}),
+    ("listing", {"listing_id": "776539556"}),
+    ("listing", {"listing_id": "776539556", "include_description": True, "currency": "CAD"}),
+    ("listing", {"url": "https://www.bonanza.com/listings/776539556"}),
+    ("categories", {}),
+    ("category", {"category_id": "139973"}),
+    ("category", {"category_id": "139973", "sort": "newest", "page": 3, "currency": "EUR"}),
+    ("booth", {"booth": "RetroGamersUS"}),
+    (
+        "booth",
+        {
+            "booth": "RetroGamersUS",
+            "query": "zelda",
+            "sort": "price_asc",
+            "category_id": "139973",
+            "page": 2,
+            "include_profile": True,
+            "currency": "AUD",
+        },
+    ),
+    ("seller_feedback", {"user_id": "32059770"}),
+    ("seller_feedback", {"user_id": "32059770", "page": 2, "rating": 1, "role": "as_seller"}),
+    ("suggestions", {"term": "kitchenaid"}),
+    ("deals", {}),
+    ("deals", {"query": "nintendo switch", "sort": "price_desc", "free_shipping": True}),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs"), GAP14_BONANZA_WIRE)
+def test_gap14_bonanza_wire(method, kwargs, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.bonanza, method)(**kwargs)
+    segment, _credits, floor = GAP14_BONANZA[method]
+    assert seen == [(f"/api/v1/bonanza/{segment}", kwargs, floor)]
+
+
+def test_gap14_bonanza_every_endpoint_has_a_wire_case():
+    assert {m for m, _ in GAP14_BONANZA_WIRE} == set(GAP14_BONANZA)
+
+
+def test_gap14_bonanza_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    bz = client.bonanza
+    bz.search("nintendo switch", sort="price_asc")
+    bz.sold("pokemon")
+    bz.filters("nintendo switch")
+    bz.listing("776539556", include_description=True)
+    bz.categories()
+    bz.category("139973", sort="newest")
+    bz.booth("RetroGamersUS", query="zelda", include_profile=True)
+    bz.seller_feedback("32059770")
+    bz.suggestions("kitchenaid")
+    bz.deals()
+    assert seen == [
+        ("/api/v1/bonanza/search", {"query": "nintendo switch", "sort": "price_asc"}),
+        ("/api/v1/bonanza/sold", {"query": "pokemon"}),
+        ("/api/v1/bonanza/filters", {"query": "nintendo switch"}),
+        ("/api/v1/bonanza/listing", {"listing_id": "776539556", "include_description": True}),
+        ("/api/v1/bonanza/categories", {}),
+        ("/api/v1/bonanza/category", {"category_id": "139973", "sort": "newest"}),
+        (
+            "/api/v1/bonanza/booth",
+            {"booth": "RetroGamersUS", "query": "zelda", "include_profile": True},
+        ),
+        ("/api/v1/bonanza/seller-feedback", {"user_id": "32059770"}),
+        ("/api/v1/bonanza/suggestions", {"term": "kitchenaid"}),
+        ("/api/v1/bonanza/deals", {}),
+    ]
+
+
+def test_gap14_bonanza_one_of_is_enforced():
+    client = ScavioClient(api_key="sk_test")
+    with pytest.raises(ScavioError):
+        client.bonanza.listing()
+    with pytest.raises(ScavioError):
+        client.bonanza.listing(include_description=True)
+    with pytest.raises(ScavioError):
+        client.bonanza.search()
+    with pytest.raises(ScavioError):
+        client.bonanza.sold(sort="price_asc")
+    with pytest.raises(ScavioError):
+        client.bonanza.filters()
+
+
+def test_gap14_bonanza_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    client = AsyncScavioClient(api_key="sk_test")
+    asyncio.run(client.bonanza.listing("776539556"))
+    asyncio.run(client.bonanza.seller_feedback("32059770"))
+    asyncio.run(client.bonanza.sold(category_id="139973"))
+    assert seen == [
+        ("/api/v1/bonanza/listing", {"listing_id": "776539556"}, 180.0),
+        ("/api/v1/bonanza/seller-feedback", {"user_id": "32059770"}, 180.0),
+        ("/api/v1/bonanza/sold", {"category_id": "139973"}, 180.0),
+    ]
+
+
+def test_gap14_bonanza_keeps_a_longer_client_timeout(monkeypatch):
+    seen: list[float] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(timeout)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ScavioClient(api_key="sk_test", timeout=300.0).bonanza.deals()
+    assert seen == [300.0]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap14_bonanza_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_BonanzaNamespace", None) or mod._AsyncBonanzaNamespace
+    for method in GAP14_BONANZA:
+        doc = getattr(cls, method).__doc__
+        if method == "listing":
+            assert "Costs 1 credit; 2 with include_description" in doc, method
+        elif method == "booth":
+            assert "Costs 1 credit; 2 with include_profile" in doc, method
+        else:
+            assert "Costs 1 credit. Returns" in doc, method

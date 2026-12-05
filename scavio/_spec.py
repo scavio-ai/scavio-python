@@ -61946,6 +61946,635 @@ _EBID_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+
+# ====== gap batch 14 2026-12-05: Bonanza ======
+# From backend src/routes/bonanza.ts (each OpenAPI description is the summary, prefixed with the site line, and
+# each schema field description the param doc, verbatim) and src/lib/credit-costs.ts bonanzaCreditCost (1 credit;
+# listing with include_description and booth with include_profile 2, carried as credits_note). Timeout floor
+# 180 s, the client timeout the route text asks for. search, sold and filters need query or category_id (one_of;
+# deals without either answers the coupons page); listing takes listing_id or url (one_of; the server rejects both).
+
+_BONANZA_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="bonanza_search",
+        namespace="bonanza",
+        method="search",
+        http="POST",
+        path="/api/v1/bonanza/search",
+        summary=(
+            "Bonanza (bonanza.com, the US fixed-price marketplace; no auctions; prices in USD). "
+            "Scavio fetches the public Bonanza page on request; values are returned as shown by "
+            "Bonanza. Search Bonanza listings (bonanza.com, US marketplace, prices in USD as shown by"
+            " Bonanza) by keyword and / or category: query, category_id, sort, currency {code, "
+            "converted, rate_usd, note}, page, page_size, total, total_pages, first_page_only, "
+            "has_more, count, featured_count, items (listing_id, url, title, price (USD as shown by "
+            "Bonanza; null when another currency was asked; Bonanza shows $0.00 on a few cards, such "
+            "as listings priced per variation, and 0 is returned as shown), converted_price {amount, "
+            "currency} (Bonanza's conversion, when a currency other than USD was asked), shipping "
+            "{text, cost, free, calculated} (as the card shows it: a flat amount, free, calc ship or "
+            "unknown ship), featured (a Featured row Bonanza places on top; it can repeat an organic "
+            "row, merged into one), has_variations (the card shows one variation's price), position, "
+            "seller_user_id, bcredits_price (the price Bonanza says is possible with bCredits; USD "
+            "pages only), image). Sorts: relevance, price_desc, price_asc, newest, seller_rating. "
+            "Filters: min_price / max_price, free_shipping, traits (item specifics from filters). 60 "
+            "listings a page plus Featured rows on top; total is Bonanza's count of matches; Bonanza "
+            "serves at most 167 pages (10,000 listings). With a price range, free_shipping or traits "
+            "Bonanza serves only page 1 (first_page_only true, has_more false, note says so; page 2+ "
+            "answers 400 before anything is charged). Bonanza also serves only page 1 for some "
+            "categories (139973 Video Games): a later page then comes back with count 0, has_more "
+            "false and a note, as Bonanza serves it. Not available: sale dates and price history "
+            "(Bonanza shows none), auctions (Bonanza has none), offers, cart and alerts. Costs 1 "
+            "credit. Failed calls are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "Optional[str]",
+                positional=True,
+                doc="Search keywords. Send query, category_id or both.",
+            ),
+            Param(
+                "category_id",
+                "Optional[str]",
+                doc="Category id from categories (e.g. 1249 Video Games & Consoles).",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "price_desc", "price_asc", "newest", "seller_rating"]]',
+                doc=(
+                    "relevance (default), price_desc, price_asc, newest, seller_rating (Bonanza's "
+                    "five search sorts)."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc=(
+                    "Page, 1 to 167, 60 listings each. With min_price, max_price, free_shipping or "
+                    "traits only page 1 exists on Bonanza (page 2+ answers 400 before anything is "
+                    "charged)."
+                ),
+            ),
+            Param(
+                "min_price",
+                "Optional[float]",
+                doc="Lowest price, USD.",
+            ),
+            Param(
+                "max_price",
+                "Optional[float]",
+                doc="Highest price, USD.",
+            ),
+            Param(
+                "free_shipping",
+                "Optional[bool]",
+                doc="Only listings with free shipping.",
+            ),
+            Param(
+                "traits",
+                "Optional[list[Union[str, dict[str, str]]]]",
+                doc=(
+                    "Item-specific filters from filters.traits (trait_id + value_id, or "
+                    "\"trait_id:value_id\"), up to 10."
+                ),
+            ),
+            Param(
+                "currency",
+                'Optional[Literal["USD", "CAD", "GBP", "EUR", "MXN", "AUD", "BRL", "INR"]]',
+                doc=(
+                    "Display currency (default USD): USD, CAD, GBP, EUR, MXN, AUD, BRL, INR. Bonanza "
+                    "lists in USD; another currency is Bonanza's own display conversion at the rate "
+                    "it states (currency.rate_usd). Search cards then show only the converted price "
+                    "(items[].converted_price, price null); listing returns both."
+                ),
+            ),
+        ),
+        one_of=(("query", "category_id"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="bonanza_sold",
+        namespace="bonanza",
+        method="sold",
+        http="POST",
+        path="/api/v1/bonanza/sold",
+        summary=(
+            "Bonanza (bonanza.com, the US fixed-price marketplace; no auctions; prices in USD). "
+            "Scavio fetches the public Bonanza page on request; values are returned as shown by "
+            "Bonanza. Bonanza listings that sold within the last year (Bonanza's \"Sold in last year\" "
+            "filter) by keyword and / or category: sold, sold_note, query, category_id, sort, "
+            "currency {code, converted, rate_usd, note}, page, page_size, total, total_pages, "
+            "first_page_only, has_more, count, featured_count, items (listing_id, url, title, price "
+            "(USD as shown by Bonanza; null when another currency was asked; Bonanza shows $0.00 on a"
+            " few cards, such as listings priced per variation, and 0 is returned as shown), "
+            "converted_price {amount, currency} (Bonanza's conversion, when a currency other than USD"
+            " was asked), shipping {text, cost, free, calculated} (as the card shows it: a flat "
+            "amount, free, calc ship or unknown ship), featured (a Featured row Bonanza places on "
+            "top; it can repeat an organic row, merged into one), has_variations (the card shows one "
+            "variation's price), position, seller_user_id, bcredits_price (the price Bonanza says is "
+            "possible with bCredits; USD pages only), image). price is the price shown on the sold "
+            "result (the listing page reads \"Sold for $X\"); Bonanza shows no sale date, so none is "
+            "returned. Same sorts, filters and paging as search. Costs 1 credit. Failed calls are not"
+            " charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "Optional[str]",
+                positional=True,
+                doc="Search keywords. Send query, category_id or both.",
+            ),
+            Param(
+                "category_id",
+                "Optional[str]",
+                doc="Category id from categories (e.g. 1249 Video Games & Consoles).",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "price_desc", "price_asc", "newest", "seller_rating"]]',
+                doc=(
+                    "relevance (default), price_desc, price_asc, newest, seller_rating (Bonanza's "
+                    "five search sorts)."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc=(
+                    "Page, 1 to 167, 60 listings each. With min_price, max_price, free_shipping or "
+                    "traits only page 1 exists on Bonanza (page 2+ answers 400 before anything is "
+                    "charged)."
+                ),
+            ),
+            Param(
+                "min_price",
+                "Optional[float]",
+                doc="Lowest price, USD.",
+            ),
+            Param(
+                "max_price",
+                "Optional[float]",
+                doc="Highest price, USD.",
+            ),
+            Param(
+                "free_shipping",
+                "Optional[bool]",
+                doc="Only listings with free shipping.",
+            ),
+            Param(
+                "traits",
+                "Optional[list[Union[str, dict[str, str]]]]",
+                doc=(
+                    "Item-specific filters from filters.traits (trait_id + value_id, or "
+                    "\"trait_id:value_id\"), up to 10."
+                ),
+            ),
+            Param(
+                "currency",
+                'Optional[Literal["USD", "CAD", "GBP", "EUR", "MXN", "AUD", "BRL", "INR"]]',
+                doc=(
+                    "Display currency (default USD): USD, CAD, GBP, EUR, MXN, AUD, BRL, INR. Bonanza "
+                    "lists in USD; another currency is Bonanza's own display conversion at the rate "
+                    "it states (currency.rate_usd). Search cards then show only the converted price "
+                    "(items[].converted_price, price null); listing returns both."
+                ),
+            ),
+        ),
+        one_of=(("query", "category_id"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="bonanza_filters",
+        namespace="bonanza",
+        method="filters",
+        http="POST",
+        path="/api/v1/bonanza/filters",
+        summary=(
+            "Bonanza (bonanza.com, the US fixed-price marketplace; no auctions; prices in USD). "
+            "Scavio fetches the public Bonanza page on request; values are returned as shown by "
+            "Bonanza. The refinements Bonanza shows for a keyword and / or category, with listing "
+            "counts: query, category_id, categories [{id, name, count, children [{id, name, "
+            "count}]}], traits [{trait_id, name, values [{value_id, name, count}]}] (item specifics "
+            "such as Condition, Brand, Platform, Color; the top values Bonanza lists), price_ranges "
+            "[{label, min, max, count}] (USD). trait_id + value_id are the traits filter of search, "
+            "sold and deals. Costs 1 credit. Failed calls are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "Optional[str]",
+                positional=True,
+                doc="Search keywords. Send query, category_id or both.",
+            ),
+            Param(
+                "category_id",
+                "Optional[str]",
+                doc="Category id from categories (e.g. 1249 Video Games & Consoles).",
+            ),
+        ),
+        one_of=(("query", "category_id"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="bonanza_listing",
+        namespace="bonanza",
+        method="listing",
+        http="POST",
+        path="/api/v1/bonanza/listing",
+        summary=(
+            "Bonanza (bonanza.com, the US fixed-price marketplace; no auctions; prices in USD). "
+            "Scavio fetches the public Bonanza page on request; values are returned as shown by "
+            "Bonanza. One Bonanza listing by item number or link: listing_id, url, title, status "
+            "(available, sold), price (USD as shown by Bonanza), sold_price (a sold listing: \"Sold "
+            "for\"), price_range (listings with variations), converted_price (when a currency other "
+            "than USD was asked), condition, brand, quantity, stock_text, upc, mpn (null when the "
+            "seller wrote \"Does not apply\" or similar), category {id, name, path}, item_specifics, "
+            "shipping {text, cost, currency, free, calculated, estimated_arrival, handling_time, "
+            "handling_days_max, ships_from (the country Bonanza shows; null when it shows none)}, "
+            "best_offer (the seller accepts offers), offer_policy, return_policy, posted (as shown: a"
+            " date or \"More than a week ago\"), ebay_price_stated_by_seller (the price the seller "
+            "states the item sells for on eBay, as Bonanza shows it; not checked by Bonanza), "
+            "bcredits_price, variations [{variation_id, name, price, was_price, quantity, "
+            "discounted}], images, recent_views, catalog_product {id, name}, seller {booth, "
+            "booth_url, booth_title, user_id, rating, transactions (Bonanza transactions), badges}, "
+            "currency. include_description adds description (plain text, emails and phones replaced "
+            "by [removed], at most 5,000 characters), description_truncated, description_status (ok, "
+            "none, unavailable: a failed description read is not charged). Sold listings stay "
+            "readable. Sellers are returned by booth name and user id with Bonanza's own ratings, "
+            "counts, badges and dates; booth titles only when they are a custom store name. Avatars, "
+            "contact links, buyer and reviewer names or ids are never returned; emails and phone "
+            "numbers in free text are replaced by [removed]. Costs 1 credit, 2 with "
+            "include_description. Failed calls are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "listing_id",
+                "Optional[str]",
+                positional=True,
+                doc="Bonanza item number (items[].listing_id).",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="A bonanza.com listing link.",
+            ),
+            Param(
+                "include_description",
+                "Optional[bool]",
+                doc="Also read the seller's description as plain text (one more page: 2 credits).",
+            ),
+            Param(
+                "currency",
+                'Optional[Literal["USD", "CAD", "GBP", "EUR", "MXN", "AUD", "BRL", "INR"]]',
+                doc=(
+                    "Display currency (default USD): USD, CAD, GBP, EUR, MXN, AUD, BRL, INR. Bonanza "
+                    "lists in USD; another currency is Bonanza's own display conversion at the rate "
+                    "it states (currency.rate_usd). Search cards then show only the converted price "
+                    "(items[].converted_price, price null); listing returns both."
+                ),
+            ),
+        ),
+        one_of=(("listing_id", "url"),),
+        credits=1,
+        credits_note=(
+            "Costs 1 credit; 2 with include_description (the seller's description is one more page; a"
+            " failed description read is not charged). credits_used in the response is the exact "
+            "charge."
+        ),
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="bonanza_categories",
+        namespace="bonanza",
+        method="categories",
+        http="POST",
+        path="/api/v1/bonanza/categories",
+        summary=(
+            "Bonanza (bonanza.com, the US fixed-price marketplace; no auctions; prices in USD). "
+            "Scavio fetches the public Bonanza page on request; values are returned as shown by "
+            "Bonanza. Bonanza's category list: count (top-level categories), child_count, categories "
+            "[{id, name, children [{id, name}]}]. ids are the category_id input of search, sold, "
+            "filters, category and deals; filters gives counts and deeper levels. Costs 1 credit. "
+            "Failed calls are not charged; a not-found is charged."
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="bonanza_category",
+        namespace="bonanza",
+        method="category",
+        http="POST",
+        path="/api/v1/bonanza/category",
+        summary=(
+            "Bonanza (bonanza.com, the US fixed-price marketplace; no auctions; prices in USD). "
+            "Scavio fetches the public Bonanza page on request; values are returned as shown by "
+            "Bonanza. Listings in one Bonanza category (id from categories) with sort and paging: "
+            "query, category_id, sort, currency {code, converted, rate_usd, note}, page, page_size, "
+            "total, total_pages, first_page_only, has_more, count, featured_count, items (listing_id,"
+            " url, title, price (USD as shown by Bonanza; null when another currency was asked; "
+            "Bonanza shows $0.00 on a few cards, such as listings priced per variation, and 0 is "
+            "returned as shown), converted_price {amount, currency} (Bonanza's conversion, when a "
+            "currency other than USD was asked), shipping {text, cost, free, calculated} (as the card"
+            " shows it: a flat amount, free, calc ship or unknown ship), featured (a Featured row "
+            "Bonanza places on top; it can repeat an organic row, merged into one), has_variations "
+            "(the card shows one variation's price), position, seller_user_id, bcredits_price (the "
+            "price Bonanza says is possible with bCredits; USD pages only), image). 60 listings a "
+            "page plus Featured rows on top; total is Bonanza's count of matches; Bonanza serves at "
+            "most 167 pages (10,000 listings). With a price range, free_shipping or traits Bonanza "
+            "serves only page 1 (first_page_only true, has_more false, note says so; page 2+ answers "
+            "400 before anything is charged). Bonanza also serves only page 1 for some categories "
+            "(139973 Video Games): a later page then comes back with count 0, has_more false and a "
+            "note, as Bonanza serves it. Costs 1 credit. Failed calls are not charged; a not-found is"
+            " charged."
+        ),
+        params=(
+            Param(
+                "category_id",
+                "str",
+                required=True,
+                doc="Category id from categories.",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "price_desc", "price_asc", "newest", "seller_rating"]]',
+                doc=(
+                    "relevance (default), price_desc, price_asc, newest, seller_rating (Bonanza's "
+                    "five search sorts)."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page, 1 to 167, 60 listings each.",
+            ),
+            Param(
+                "currency",
+                'Optional[Literal["USD", "CAD", "GBP", "EUR", "MXN", "AUD", "BRL", "INR"]]',
+                doc=(
+                    "Display currency (default USD): USD, CAD, GBP, EUR, MXN, AUD, BRL, INR. Bonanza "
+                    "lists in USD; another currency is Bonanza's own display conversion at the rate "
+                    "it states (currency.rate_usd). Search cards then show only the converted price "
+                    "(items[].converted_price, price null); listing returns both."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="bonanza_booth",
+        namespace="bonanza",
+        method="booth",
+        http="POST",
+        path="/api/v1/bonanza/booth",
+        summary=(
+            "Bonanza (bonanza.com, the US fixed-price marketplace; no auctions; prices in USD). "
+            "Scavio fetches the public Bonanza page on request; values are returned as shown by "
+            "Bonanza. A Bonanza seller's booth (store) and its listings, 24 a page: booth, booth_url,"
+            " booth_title (custom store names only), user_id, rating, feedback_count (the booth's "
+            "feedback figure as Bonanza shows it; it includes ratings imported from other "
+            "marketplaces: see seller-feedback), top_rated, membership, sort, query, category_id, "
+            "currency, page, page_size, total (listings matching), total_pages, has_more, count, "
+            "categories [{id, name}] (the booth's categories), items (listing_id, url, title, price, "
+            "converted_price, position, image). Search inside the booth with query, narrow with "
+            "category_id, sort with popularity, price_desc, price_asc, newest, title, sku. "
+            "include_profile adds profile {joined, last_active, rating, feedback_count, top_rated, "
+            "membership, profile_badges, about (emails and phones replaced by [removed]), "
+            "booth_item_count} and profile_status. An unknown booth is a charged 404. Sellers are "
+            "returned by booth name and user id with Bonanza's own ratings, counts, badges and dates;"
+            " booth titles only when they are a custom store name. Avatars, contact links, buyer and "
+            "reviewer names or ids are never returned; emails and phone numbers in free text are "
+            "replaced by [removed]. Costs 1 credit, 2 with include_profile. Failed calls are not "
+            "charged."
+        ),
+        params=(
+            Param(
+                "booth",
+                "str",
+                required=True,
+                doc="Booth name as in bonanza.com/booths/<booth> (seller.booth), or that link.",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["popularity", "price_desc", "price_asc", "newest", "title", "sku"]]',
+                doc=(
+                    "popularity (default), price_desc, price_asc, newest, title, sku (the booth's own"
+                    " sorts)."
+                ),
+            ),
+            Param(
+                "query",
+                "Optional[str]",
+                doc="Search inside the booth.",
+            ),
+            Param(
+                "category_id",
+                "Optional[str]",
+                doc="Only this category inside the booth (categories[].id of the booth answer).",
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page, 24 listings each.",
+            ),
+            Param(
+                "include_profile",
+                "Optional[bool]",
+                doc=(
+                    "Also read the seller's profile: joined, last active, badges, about text (one "
+                    "more page: 2 credits)."
+                ),
+            ),
+            Param(
+                "currency",
+                'Optional[Literal["USD", "CAD", "GBP", "EUR", "MXN", "AUD", "BRL", "INR"]]',
+                doc=(
+                    "Display currency (default USD): USD, CAD, GBP, EUR, MXN, AUD, BRL, INR. Bonanza "
+                    "lists in USD; another currency is Bonanza's own display conversion at the rate "
+                    "it states (currency.rate_usd). Search cards then show only the converted price "
+                    "(items[].converted_price, price null); listing returns both."
+                ),
+            ),
+        ),
+        credits=1,
+        credits_note=(
+            "Costs 1 credit; 2 with include_profile (the seller's profile is one more page; a failed "
+            "profile read is not charged). credits_used in the response is the exact charge."
+        ),
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="bonanza_seller_feedback",
+        namespace="bonanza",
+        method="seller_feedback",
+        http="POST",
+        path="/api/v1/bonanza/seller-feedback",
+        summary=(
+            "Bonanza (bonanza.com, the US fixed-price marketplace; no auctions; prices in USD). "
+            "Scavio fetches the public Bonanza page on request; values are returned as shown by "
+            "Bonanza. A Bonanza user's feedback as Bonanza shows it: user_id, role, rating_filter, "
+            "member_since, rating, feedback {all, on_bonanza, imported_from_other_sites} (Bonanza "
+            "lets sellers import ratings from other marketplaces; the booth's feedback figure is "
+            "\"all\"), stars {5..1} (counts; on a rating-filtered page the filtered star shows "
+            "Bonanza's \"shown\" count), bonanza_transactions (\"All Bonanza Transactions\", the figure "
+            "listings show), badges, page, last_page, has_more, count, rows [{rating, text, left_by "
+            "(buyer, seller), listing_id, item_title, date, seller_response}]. Filter with rating "
+            "(1-5) and role (all, as_seller, as_buyer). Buyer and reviewer names and ids are never "
+            "returned; emails and phones in text are replaced by [removed]. An unknown user is a "
+            "charged 404. Costs 1 credit. Failed calls are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "user_id",
+                "str",
+                required=True,
+                doc="Bonanza user id (seller.user_id of listing, user_id of booth).",
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (about 20 rows each).",
+            ),
+            Param(
+                "rating",
+                "Optional[int]",
+                doc="Only rows with this many stars.",
+            ),
+            Param(
+                "role",
+                'Optional[Literal["all", "as_seller", "as_buyer"]]',
+                doc=(
+                    "all (default), as_seller (feedback received from buyers), as_buyer (received "
+                    "from sellers)."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="bonanza_suggestions",
+        namespace="bonanza",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/bonanza/suggestions",
+        summary=(
+            "Bonanza (bonanza.com, the US fixed-price marketplace; no auctions; prices in USD). "
+            "Scavio fetches the public Bonanza page on request; values are returned as shown by "
+            "Bonanza. What Bonanza's search box suggests for a partial term: term, count, terms "
+            "(search suggestions), listings [{listing_id, title, price (USD), url}] (listings Bonanza"
+            " suggests). Costs 1 credit. Failed calls are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "term",
+                "str",
+                required=True,
+                doc="What the shopper has typed so far.",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="bonanza_deals",
+        namespace="bonanza",
+        method="deals",
+        http="POST",
+        path="/api/v1/bonanza/deals",
+        summary=(
+            "Bonanza (bonanza.com, the US fixed-price marketplace; no auctions; prices in USD). "
+            "Scavio fetches the public Bonanza page on request; values are returned as shown by "
+            "Bonanza. Bonanza coupons. Without query or category_id: the coupons page (mode coupons):"
+            " category_count, coupon_count, categories [{name, offer (\"Save up to 20%\"), "
+            "coupon_count}], coupons [{coupon_id, discount (\"10% off\", \"$1 off\"), categories [{id, "
+            "name}], booth, booth_url, booth_title, sample_listings [{listing_id, title, price}], "
+            "more_listings}] (the coupons Bonanza features). With query and / or category_id: "
+            "listings that have a seller coupon (mode coupon_listings), query, category_id, sort, "
+            "currency {code, converted, rate_usd, note}, page, page_size, total, total_pages, "
+            "first_page_only, has_more, count, featured_count, items (listing_id, url, title, price "
+            "(USD as shown by Bonanza; null when another currency was asked; Bonanza shows $0.00 on a"
+            " few cards, such as listings priced per variation, and 0 is returned as shown), "
+            "converted_price {amount, currency} (Bonanza's conversion, when a currency other than USD"
+            " was asked), shipping {text, cost, free, calculated} (as the card shows it: a flat "
+            "amount, free, calc ship or unknown ship), featured (a Featured row Bonanza places on "
+            "top; it can repeat an organic row, merged into one), has_variations (the card shows one "
+            "variation's price), position, seller_user_id, bcredits_price (the price Bonanza says is "
+            "possible with bCredits; USD pages only), image); same sorts, filters and paging as "
+            "search. Costs 1 credit. Failed calls are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "Optional[str]",
+                positional=True,
+                doc="Search keywords. Send query, category_id or both.",
+            ),
+            Param(
+                "category_id",
+                "Optional[str]",
+                doc="Category id from categories (e.g. 1249 Video Games & Consoles).",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "price_desc", "price_asc", "newest", "seller_rating"]]',
+                doc=(
+                    "relevance (default), price_desc, price_asc, newest, seller_rating (Bonanza's "
+                    "five search sorts)."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc=(
+                    "Page, 1 to 167, 60 listings each. With min_price, max_price, free_shipping or "
+                    "traits only page 1 exists on Bonanza (page 2+ answers 400 before anything is "
+                    "charged)."
+                ),
+            ),
+            Param(
+                "min_price",
+                "Optional[float]",
+                doc="Lowest price, USD.",
+            ),
+            Param(
+                "max_price",
+                "Optional[float]",
+                doc="Highest price, USD.",
+            ),
+            Param(
+                "free_shipping",
+                "Optional[bool]",
+                doc="Only listings with free shipping.",
+            ),
+            Param(
+                "traits",
+                "Optional[list[Union[str, dict[str, str]]]]",
+                doc=(
+                    "Item-specific filters from filters.traits (trait_id + value_id, or "
+                    "\"trait_id:value_id\"), up to 10."
+                ),
+            ),
+            Param(
+                "currency",
+                'Optional[Literal["USD", "CAD", "GBP", "EUR", "MXN", "AUD", "BRL", "INR"]]',
+                doc=(
+                    "Display currency (default USD): USD, CAD, GBP, EUR, MXN, AUD, BRL, INR. Bonanza "
+                    "lists in USD; another currency is Bonanza's own display conversion at the rate "
+                    "it states (currency.rate_usd). Search cards then show only the converted price "
+                    "(items[].converted_price, price null); listing returns both."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -79612,6 +80241,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_SSENSE_ENDPOINTS,
     *_VESTIAIRE_ENDPOINTS,
     *_EBID_ENDPOINTS,
+    *_BONANZA_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -86657,6 +87287,7 @@ NAMESPACES: tuple[str, ...] = (
     "ssense",
     "vestiaire",
     "ebid",
+    "bonanza",
 )
 
 

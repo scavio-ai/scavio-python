@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -175,6 +175,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | SSENSE Designer Fashion Prices, Sale Prices and Stock per Size in 36 Countries (7 endpoints) | Yes | No | No | No |
 | Vestiaire Collective Pre-Owned Luxury Listings, Sold Listings, Sellers and Designers (10 endpoints) | Yes | No | No | No |
 | eBid Online Auction Listings, Ended Listings, Sellers, Feedback and Stores on 23 Country Sites (10 endpoints) | Yes | No | No | No |
+| Bonanza Marketplace Listings, Sold Listings, Booths, Seller Feedback and Coupons (10 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -10734,6 +10735,90 @@ CoinOtter listed 322 items under its own categories (Farthing 78, Penny
 Banknotes 1,720 of them. Failed calls and refused inputs are not charged; a
 not-found is charged.
 
+### 203. Fixed-price marketplace -- Bonanza listings, sold listings, booths and coupons
+
+Bonanza (bonanza.com, the US fixed-price marketplace; no auctions). Prices
+are returned in USD as shown by Bonanza; with `currency` (CAD, GBP, EUR,
+MXN, AUD, BRL or INR) Bonanza's own display conversion is returned at the
+rate it states (`currency.rate_usd`), labelled as converted. Search listings
+by keyword and / or category (60 a page plus the Featured rows Bonanza
+places on top, flagged `featured`; 5 sorts; price range, free shipping and
+item-specific `traits` filters); listings sold within the last year
+(`sold`, the price shown on the sold listing; Bonanza shows no sale date,
+so none is returned); the refinements Bonanza shows (`filters`: categories,
+item specifics and price ranges with counts); one listing with condition,
+stock, item specifics, shipping, variations, the seller's booth and, with
+`include_description`, the seller's description as plain text; the
+category list and one category's listings; a seller's booth (24 listings a
+page, searchable, with an optional `include_profile`); a user's feedback
+(star counts, dated rows with the item, never the buyer's name); search box
+suggestions; and coupons (`deals`: the coupons page, or listings that carry
+a seller coupon). With a price range, free shipping or traits Bonanza
+serves only page 1 (`first_page_only` true, `has_more` false), and some
+categories serve only page 1 as well. `ebay_price_stated_by_seller` is the
+price the seller states the item sells for on eBay, as Bonanza shows it;
+Bonanza does not check it. A booth's feedback figure includes ratings
+imported from other marketplaces (`feedback.imported_from_other_sites`).
+Avatars, contact links and buyer or reviewer names are never returned, and
+emails and phone numbers in free text are replaced by `[removed]`.
+Bonanza's API needs developer registration. Namespace `bonanza`, 10
+endpoints: `search`, `sold`, `filters`, `listing`, `categories`,
+`category`, `booth`, `seller_feedback`, `suggestions`, `deals`. Credits: 1
+per call; `listing` with `include_description` and `booth` with
+`include_profile` 2. The request timeout is raised to at least 180s. See
+the [Bonanza API
+page](https://scavio.dev/bonanza-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/bonanza-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+bz = client.bonanza
+res = bz.search("nintendo switch", sort="price_asc")["data"]
+print(res["total"], res["page_size"], res["total_pages"], res["featured_count"], res["first_page_only"])
+for it in [i for i in res["items"] if not i["featured"]][:2]:
+    print(it["listing_id"], it["title"], it["price"], it["shipping"]["text"])
+sold = bz.sold("pokemon")["data"]
+print(sold["total"], sold["sold_note"])
+print([(it["title"], it["price"]) for it in sold["items"][:2]])
+filters = bz.filters("nintendo switch")["data"]
+print([(t["name"], t["trait_id"], len(t["values"])) for t in filters["traits"][:3]])
+item = bz.listing("776539556", include_description=True)["data"]
+print(item["status"], item["price"], item["price_range"], item["condition"], item["stock_text"])
+print(item["shipping"]["text"], item["ebay_price_stated_by_seller"], item["bcredits_price"])
+print(item["seller"]["booth"], item["seller"]["user_id"], item["seller"]["transactions"], item["description_status"])
+booth = bz.booth("RetroGamersUS", query="zelda", include_profile=True)["data"]
+print(booth["total"], booth["feedback_count"], booth["membership"], booth["profile"]["joined"])
+fb = bz.seller_feedback("32059770")["data"]
+print(fb["feedback"], fb["stars"]["5"], [(r["rating"], r["left_by"], r["date"]) for r in fb["rows"][:2]])
+cat = bz.category("139973", sort="newest")["data"]
+print(cat["total"], cat["total_pages"], cat["count"], cat["featured_count"])
+print(bz.suggestions("kitchenaid")["data"]["terms"][:3])
+deals = bz.deals()["data"]
+print(deals["mode"], deals["coupon_count"], [(c["discount"], c["booth"]) for c in deals["coupons"][:2]])
+```
+
+Captured in December 2026: "nintendo switch" sorted by price counted 765
+listings (60 a page, 13 pages) with 8 Featured rows on top; the first
+organic rows were priced $2 (calculated shipping) and $3.43 ($7.49
+shipping) as shown by Bonanza. "pokemon" returned 61 listings sold in the
+last year, the first two shown sold at $478 and $567, with no sale dates.
+The "nintendo switch" filters listed item specifics such as Color, Brand
+and Model. Listing 776539556, a Super Nintendo game, was available at
+$29.99 (variations $29.99 - $36.99), Brand New, 999 in stock, $5.50 via
+USPS Ground Advantage; the seller stated a $32.99 eBay price and Bonanza
+showed a bCredits price of $26.99; booth RetroGamersUS showed 2,070 Bonanza
+transactions. That booth had 35 listings matching "zelda", a feedback
+figure of 3,146 (2,983 of them imported from other marketplaces, 164 on
+Bonanza), Bonanza Gold Pro Member, joined 3 May 2018; 3,128 of its ratings
+were five stars. Category 139973 (Video Games) counted 18,527 listings
+over 167 pages. "kitchenaid" suggested kitchenaid dishwasher control and
+kitchenaid food processor, and the coupons page featured 10 coupons across
+18 categories, such as $1 off and 10% off. Failed calls and refused inputs
+are not charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -11023,6 +11108,7 @@ Scavio works with popular AI/LLM frameworks:
 | SSENSE (`ssense`) | `search`, `product`, `designer`, `category`, `sale`, `designers`, `categories`; 36 countries (`country`, default us) in the currency SSENSE shows, `language` where a country has two; `gender` men, women or everything-else; 120 a page, up to page 500; `product` by `id` or `url`; `color` and `size` from the listing's own filter | 1 each |
 | Vestiaire Collective (`vestiaire`) | `search`, `sold`, `product`, `seller`, `seller_listings`, `brands`, `brand`, `categories`, `category`, `suggestions`; one catalogue, buyer `country` (16), `currency` (12) and `language` (10) per call; up to 60 a page (default 48), results up to offset 1,000; `product` by `id` or `url`; `category` by ids or catalog `path`; `price_range` buckets only | 1; `category` by `path` 2 |
 | eBid (`ebid`) | `search`, `completed`, `listing`, `categories`, `seller`, `seller_feedback`, `seller_listings`, `store`, `stores`, `home`; 23 country sites + `eu` hub (`country`, default uk); 59 listings a page, up to page 500; `search` and `completed` by `query` or `category`; `listing` by `id` or `url`; `completed` = ended listings, not sales | 1 each |
+| Bonanza (`bonanza`) | `search`, `sold`, `filters`, `listing`, `categories`, `category`, `booth`, `seller_feedback`, `suggestions`, `deals`; one US marketplace in USD, optional display `currency` (Bonanza's conversion); 60 listings a page, up to page 167 (page 1 only with price, free-shipping or `traits` filters); `search`, `sold` and `filters` by `query` or `category_id`; `listing` by `listing_id` or `url`; `sold` has no sale dates | 1; `listing` with `include_description` and `booth` with `include_profile` 2 |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -11069,6 +11155,14 @@ for field-level details.
   currency; `completed` returns ended listings, which are not necessarily
   sold. The request timeout is raised to at least 180s on every `ebid`
   endpoint. No other method changed.
+- **New namespace** (sync and async), 10 endpoints: `bonanza` (Bonanza, the
+  US fixed-price marketplace: search, sold, filters, listing, categories,
+  category, booth, seller_feedback, suggestions, deals; 1 credit, `listing`
+  with `include_description` and `booth` with `include_profile` 2). Prices
+  in USD as shown by Bonanza, with Bonanza's own conversion when another
+  `currency` is asked; `sold` returns listings sold within the last year
+  with no sale dates. The request timeout is raised to at least 180s on
+  every `bonanza` endpoint. No other method changed.
 
 ### Changed in 0.121.0
 
