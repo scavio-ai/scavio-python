@@ -197,6 +197,7 @@ from ._namespaces_async import (
     _AsyncSpecsNamespace,
     _AsyncSportchekNamespace,
     _AsyncStaplesNamespace,
+    _AsyncStockXNamespace,
     _AsyncStreeteasyNamespace,
     _AsyncSupplyhouseNamespace,
     _AsyncSweetwaterNamespace,
@@ -518,6 +519,7 @@ class AsyncScavioClient:
         self.elcorteingles = _AsyncElCorteInglesNamespace(self)
         self.bigw = _AsyncBigWNamespace(self)
         self.goat = _AsyncGoatNamespace(self)
+        self.stockx = _AsyncStockXNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

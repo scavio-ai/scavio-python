@@ -754,6 +754,7 @@ BODY_PRICED_KEYS = {
     "bigw_store_stock",
     "goat_product",
     "goat_countries",
+    "stockx_market",
 }
 
 
@@ -14329,3 +14330,221 @@ def test_gap14_goat_docstrings_state_the_credits(module):
     assert "Costs 2 credits; 1 when the size prices do not answer" in cls.product.__doc__
     assert "Free: 0 credits" in cls.countries.__doc__
     assert "Costs 1 credit. Returns" in cls.sales.__doc__
+
+
+# --- gap batch 14 2026-12-05: StockX ---
+
+GAP14_STOCKX = {
+    "search": ("search", 2, 180.0),
+    "product": ("product", 2, 180.0),
+    "market": ("market", 2, 180.0),
+    "category": ("category", 2, 180.0),
+    "brand": ("brand", 2, 180.0),
+    "filters": ("filters", 2, 180.0),
+}
+GAP14_STOCKX_ONE_OF = {
+    "stockx_product": (("url_key", "url"),),
+    "stockx_market": (("url_key", "url", "style_id"),),
+}
+GAP14_STOCKX_NOTED = {"stockx_market"}
+GAP14_STOCKX_SIZE_TYPES = (
+    'Optional[Literal["men", "women", "youth", "apparel_men", "apparel_women", "apparel_youth"]]'
+)
+GAP14_STOCKX_SORTS = 'Optional[Literal["featured", "most_active", "lowest_ask", "release_date"]]'
+
+
+def test_gap14_stockx_paths_credits_timeouts():
+    """Every endpoint: path, credits, timeout floor, one-of and copy rules."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "stockx"}
+    assert sorted(eps) == sorted(GAP14_STOCKX)
+    for method, (segment, credits, floor) in GAP14_STOCKX.items():
+        ep = eps[method]
+        assert ep.key == f"stockx_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/stockx/{segment}", ep.key
+        assert ep.credits == credits, ep.key
+        assert (ep.credits_note is not None) == (ep.key in GAP14_STOCKX_NOTED), ep.key
+        assert ep.min_timeout == floor, ep.key
+        assert tuple(tuple(g) for g in ep.one_of) == GAP14_STOCKX_ONE_OF.get(ep.key, ()), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database)\b"
+        assert not re.search(ai, text), ep.key
+        banned_words = (
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "next.js",
+        )
+        for word in banned_words:
+            assert word not in text, (ep.key, word)
+        # Resale rules: market data only as shown by StockX; "verified" only inside StockX's own
+        # condition label (New & Verified); no buyer or seller data; no deep links.
+        claims = ("market value", "resale value", "authentic", "real price", "cheapest", "fast")
+        for claim in claims:
+            assert claim not in text, (ep.key, claim)
+        assert "verified" not in text.replace("new & verified", ""), ep.key
+        assert "stockx.com/" not in text.replace("stockx.com/category", "").replace(
+            "stockx.com/brands", ""
+        ), ep.key
+        assert "fetches the public stockx page" in text, ep.key
+        assert "us market, us dollars" in text, ep.key
+
+
+def test_gap14_stockx_required_params_and_notes():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "stockx"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    assert req(eps["search"]) == ["query"]
+    assert req(eps["category"]) == ["category"] and req(eps["brand"]) == ["brand"]
+    assert req(eps["product"]) == [] and req(eps["market"]) == [] and req(eps["filters"]) == []
+    assert eps["product"].positional_optional_params[0].name == "url_key"
+    assert eps["market"].positional_optional_params[0].name == "url_key"
+    assert {p.name for p in eps["product"].params} == {"url_key", "url"}
+    market_params = {"url_key", "url", "style_id", "size_type", "sizes"}
+    assert {p.name for p in eps["market"].params} == market_params
+    assert {p.name for p in eps["filters"].params} == {"category"}
+    for method in ("search", "category", "brand"):
+        assert ann(eps[method], "sort") == GAP14_STOCKX_SORTS, method
+        assert ann(eps[method], "page") == "Optional[int]", method
+        assert ann(eps[method], "below_retail") == "Optional[bool]", method
+    for method in ("search", "category", "brand", "market"):
+        assert ann(eps[method], "size_type") == GAP14_STOCKX_SIZE_TYPES, method
+        assert ann(eps[method], "sizes") == "Optional[Union[str, list[Union[str, float]]]]", method
+    assert "category" not in {p.name for p in eps["category"].params if not p.required}
+    assert "brand" not in {p.name for p in eps["brand"].params if not p.required}
+    for method in ("search", "market", "category", "brand"):
+        assert "as shown by StockX" in eps[method].summary, method
+    assert "highest bid can be above the lowest ask" in eps["search"].summary
+    assert "caps it at 1,000" in eps["search"].summary
+    assert "placeholders far in the future" in eps["product"].summary
+    assert eps["market"].credits_note.startswith("Costs 2 credits with style_id")
+    assert "4 with url_key or url alone" in eps["market"].credits_note
+
+
+GAP14_STOCKX_WIRE = [
+    ("search", {"query": "jordan 4"}),
+    ("search", {"query": "jordan 4", "sort": "most_active"}),
+    (
+        "search",
+        {
+            "query": "dunk low",
+            "brand": ["nike"],
+            "condition": "new",
+            "size_type": "men",
+            "sizes": ["US M 10", 10.5],
+            "price_max": 300,
+            "below_retail": True,
+            "sort": "lowest_ask",
+            "page": 2,
+        },
+    ),
+    ("product", {"url_key": "nike-dunk-low-retro-white-black-2021"}),
+    ("product", {"url": "https://stockx.com/nike-dunk-low-retro-white-black-2021"}),
+    ("market", {"style_id": "IX8180-001", "size_type": "men"}),
+    ("market", {"url_key": "air-jordan-4-retro-og-bred-2026", "sizes": ["US M 10"]}),
+    ("category", {"category": "sneakers", "sort": "most_active"}),
+    ("category", {"category": "apparel", "sort": "release_date", "xpress_ship": True}),
+    ("brand", {"brand": "nike", "sort": "most_active"}),
+    ("brand", {"brand": "new-balance", "category": "sneakers", "gender": ["women"]}),
+    ("filters", {}),
+    ("filters", {"category": "sneakers"}),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs"), GAP14_STOCKX_WIRE)
+def test_gap14_stockx_wire(method, kwargs, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.stockx, method)(**kwargs)
+    segment, _credits, floor = GAP14_STOCKX[method]
+    assert seen == [(f"/api/v1/stockx/{segment}", kwargs, floor)]
+
+
+def test_gap14_stockx_every_endpoint_has_a_wire_case():
+    assert {m for m, _ in GAP14_STOCKX_WIRE} == set(GAP14_STOCKX)
+
+
+def test_gap14_stockx_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    client.stockx.search("jordan 4", sort="most_active")
+    client.stockx.product("nike-dunk-low-retro-white-black-2021")
+    client.stockx.market("air-jordan-4-retro-og-bred-2026", style_id="IX8180-001", size_type="men")
+    client.stockx.category("sneakers", page=2)
+    client.stockx.brand("nike")
+    client.stockx.filters()
+    assert seen == [
+        ("/api/v1/stockx/search", {"query": "jordan 4", "sort": "most_active"}),
+        ("/api/v1/stockx/product", {"url_key": "nike-dunk-low-retro-white-black-2021"}),
+        (
+            "/api/v1/stockx/market",
+            {
+                "url_key": "air-jordan-4-retro-og-bred-2026",
+                "style_id": "IX8180-001",
+                "size_type": "men",
+            },
+        ),
+        ("/api/v1/stockx/category", {"category": "sneakers", "page": 2}),
+        ("/api/v1/stockx/brand", {"brand": "nike"}),
+        ("/api/v1/stockx/filters", {}),
+    ]
+
+
+def test_gap14_stockx_one_of_is_enforced():
+    client = ScavioClient(api_key="sk_test")
+    with pytest.raises(ScavioError):
+        client.stockx.product()
+    with pytest.raises(ScavioError):
+        client.stockx.market(size_type="men")
+
+
+def test_gap14_stockx_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    client = AsyncScavioClient(api_key="sk_test")
+    asyncio.run(client.stockx.market(style_id="IX8180-001", size_type="men"))
+    asyncio.run(client.stockx.filters())
+    assert seen == [
+        ("/api/v1/stockx/market", {"style_id": "IX8180-001", "size_type": "men"}, 180.0),
+        ("/api/v1/stockx/filters", {}, 180.0),
+    ]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap14_stockx_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_StockXNamespace", None) or mod._AsyncStockXNamespace
+    assert "Costs 2 credits with style_id" in cls.market.__doc__
+    for method in ("search", "product", "category", "brand", "filters"):
+        assert "Costs 2 credits. Returns" in getattr(cls, method).__doc__, method

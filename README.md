@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -171,6 +171,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | El Corte Ingles Spain and Portugal Prices, PVPR, Store Stock and Reviews (10 endpoints) | Yes | No | No | No |
 | Big W Australia Prices by State, Deals and Store Stock (10 endpoints) | Yes | No | No | No |
 | GOAT Sneaker and Apparel Size Prices by Condition, Recent Sales and Catalogue (8 endpoints) | Yes | No | No | No |
+| StockX Sneaker, Apparel and Collectibles Lowest Ask, Highest Bid and Last Sale by Size (6 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -10445,6 +10446,68 @@ price of 269 USD and a last sale of 241 USD. In Japan, size 10 of product
 US dollars, the newest a size 10 at 179 USD. Failed calls and refused inputs are not charged; a
 not-found is charged.
 
+### 199. Sneaker, apparel and collectibles marketplace -- StockX asks, bids and last sales by size
+
+StockX (stockx.com, the resale marketplace for sneakers, apparel,
+collectibles, trading cards and electronics). US market only, prices in US
+dollars. Search by keywords or style id with four sorts and category, brand,
+gender, condition, color, below-retail, Available Now, Xpress Ship, price and
+size filters; one product's catalogue (style id, colorway, retail price,
+release date as listed, every size with its conversions); the per-size market
+numbers (lowest ask, highest bid and last sale, ask counts and lowest asks per
+shipping speed, the price with StockX's processing fee, the annual average,
+volatility, sales count and price premium, and the 90-day and 72-hour sales
+counts); a category's or a brand's listing; and the filters StockX offers with
+its counts. Every figure is returned as shown by StockX; Scavio computes none.
+Product-level numbers in listings are taken across all sizes, so a highest bid
+can be above the lowest ask. StockX caps a listing at 1,000 results, some
+release dates are placeholders far ahead, and promoted tiles are kept in place
+with `is_ad` true. StockX shows no sellers or buyers, so none are returned.
+StockX's own developer API needs an approved seller account and an API key.
+Namespace `stockx`, 6 endpoints: `search`, `product`, `market`, `category`,
+`brand`, `filters`. Credits: 2 per call; `market` 2 with `style_id`, 4 with
+`url_key` or `url` alone, 2 more when the size ladder runs onto a second page.
+The request timeout is raised to at least 180s. See the [StockX API
+page](https://scavio.dev/stockx-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/stockx-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+stockx = client.stockx
+res = stockx.search("jordan 4", sort="most_active")["data"]
+print(res["total"], res["total_capped"], res["page_count"], res["has_more"])
+for it in res["items"][:3]:
+    m = it["market"]
+    print(it["url_key"], it["title"], it["is_ad"], m["lowest_ask"], m["highest_bid"], m["last_sale"])
+item = stockx.product("nike-dunk-low-retro-white-black-2021")["data"]
+print(item["title"], item["style_id"], item["retail_price"], item["release_date"], item["size_count"])
+mk = stockx.market(style_id="IX8180-001", size_type="men")["data"]
+print(mk["url_key"], mk["matched_by"], mk["count"], mk["pages_read"])
+for row in mk["sizes"]:
+    if row["size"] == "US M 10":
+        std = row["asks"]["standard"]
+        print(row["lowest_ask"], row["highest_bid"], row["last_sale"], std["count"], std["lowest_ask_with_processing_fee"])
+        print(row["annual"]["sales_count"], row["annual"]["price_premium"], row["last_72_hours"]["sales_count"])
+cats = stockx.filters()["data"]["categories"]
+print([(c["slug"], c["count"]) for c in cats[:3]])
+```
+
+Captured in December 2026: "jordan 4" sorted most active hit StockX's cap of
+1,000 results (25 pages of 40); the first page carried 48 tiles, 8 of them
+promoted. The Jordan 4 Retro OG Bred (2026) led with a lowest ask of 218 USD,
+a highest bid of 250 USD and a last sale of 252 USD, taken across all sizes.
+The Nike Dunk Low Retro White Black Panda (style DD1391-100) listed a retail
+price of 115 USD, a release date of 2021-03-10 and 24 sizes. By style id
+IX8180-001 the market call matched that Jordan 4 and returned 25 men's sizes
+from one page; in US M 10 StockX showed a lowest ask of 234 USD (248.02 USD
+with the processing fee, 216 standard asks), a highest bid of 225 USD, a last
+sale of 234 USD, 1,197 sales over the year at a price premium of 0.017 and 239
+sales in the last 72 hours. Failed calls and refused inputs are not charged;
+a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -10730,6 +10793,7 @@ Scavio works with popular AI/LLM frameworks:
 | El Corte Ingles (`elcorteingles`) | `search`, `product`, `store_stock`, `stores`, `categories`, `category`, `brand`, `deals`, `suggestions`, `reviews`; `country` es or pt, EUR; 12 a page, up to page 300; `store_stock` by `province` or `store_ids` (Spain), flags only; `reviews` es only | 1 each |
 | Big W (`bigw`) | `search`, `suggestions`, `product`, `prices`, `category`, `categories`, `brand`, `deals`, `stores`, `store_stock`; Australia, AUD; `state` for state prices; 48 a page, up to page 42; `prices` up to 150 `codes`; `store_stock` up to 10 stores, flags only | 1; `product` 2; `store_stock` 2 or 3 |
 | GOAT (`goat`) | `search`, `product`, `prices`, `sales`, `brands`, `categories`, `related`, `countries`; one global catalogue, English product text; `country` (GOAT's codes, UK for Britain) and `currency` (14); 12 a page, up to page 100; `product` by `product_id`, `slug` or `url`; `sales` in USD in every market, by `slug` with `cursor` | 1; `product` 2; `countries` 0 |
+| StockX (`stockx`) | `search`, `product`, `market`, `category`, `brand`, `filters`; US market only, USD; 40 a page, up to page 25 (StockX caps a listing at 1,000); `product` and `market` by `url_key` or `url`, `market` also by `style_id` + `size_type`; `sizes` as StockX labels them | 2; `market` 4 by `url_key` or `url` alone, +2 for a second size page |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -10748,6 +10812,12 @@ for field-level details.
   market currency chosen by `country` and `currency`; recent sales in US
   dollars in every market. The request timeout is raised to at least 120s on
   every new endpoint. No other method changed.
+- **New namespace** (sync and async), 6 endpoints: `stockx` (StockX, US
+  market: search, product, market, category, brand, filters; 2 credits,
+  `market` 4 by `url_key` or `url` alone). Lowest ask, highest bid, last sale,
+  asks per shipping speed and the annual, 90-day and 72-hour figures per size
+  as shown by StockX. The request timeout is raised to at least 180s on every
+  `stockx` endpoint. No other method changed.
 
 ### Changed in 0.121.0
 
