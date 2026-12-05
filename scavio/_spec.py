@@ -58513,6 +58513,484 @@ _BIGW_ENDPOINTS: tuple[Endpoint, ...] = (
     ),
 )
 
+# ====== gap batch 14 2026-12-05: GOAT ======
+# From backend src/routes/goat.ts (each OpenAPI description is the summary and each schema field
+# description the param doc, verbatim; the countries summary says "no request to GOAT")
+# and src/lib/credit-costs.ts. Timeout floor 120 s (the route names none). product 2 (1 when only the
+# catalogue answers) and countries 0 carry credits_note.
+
+_GOAT_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="goat_search",
+        namespace="goat",
+        method="search",
+        http="POST",
+        path="/api/v1/goat/search",
+        summary=(
+            "Search GOAT (goat.com, the sneaker and apparel marketplace; one global catalogue, "
+            "product text in English). Scavio fetches the public GOAT page on request; GOAT publishes"
+            " no public API. By keywords or style code (sku), sorted popular, newest_release, "
+            "price_asc or price_desc, with filters: condition, brand, category, product_type, gender,"
+            " color, year, size, price_min / price_max (US dollars), instant_ship, under_retail, "
+            "collection. Prices are as shown by GOAT in the market currency chosen by country and "
+            "currency (USD, EUR, GBP, CAD, AUD, JPY, KRW, CNY, HKD, TWD, SGD, MYR, PHP, MXN). Returns"
+            " country, currency, query, sku, sort, filters, total, page, page_size (12), count, "
+            "has_more, items [{position, id (the input of product, prices and related), slug (the "
+            "input of sales), name, brand, silhouette, category, product_type, gender, release_date, "
+            "status, in_stock, under_retail, activities, tags, image, retail_price, lowest_price, "
+            "instant_ship_lowest_price, lowest_price_size, currency}], facets {brands, categories, "
+            "genders, conditions, colors, years, price_min, price_max, instant_ship_count, "
+            "under_retail_count}, notes. No match is an empty list. 1 credit. Billed on what the "
+            "request spent (credits_used). Failed calls and refused inputs are not charged; a "
+            "not-found is charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "Keywords, as typed in the GOAT search box. Optional: without query or sku the "
+                    "filters browse the whole catalogue."
+                ),
+            ),
+            Param(
+                "sku",
+                "Optional[str]",
+                doc="A style code (SKU), instead of query, e.g. IX8180 001.",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["popular", "newest_release", "price_asc", "price_desc"]]',
+                doc=(
+                    "popular (default), newest_release (release date, newest first; with year, "
+                    "upcoming releases), price_asc or price_desc."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-100), 12 products per page.",
+            ),
+            Param(
+                "condition",
+                "Optional[Union[str, list[str]]]",
+                doc="One or more of new_no_defects, new_with_defects, used, goat_clean.",
+            ),
+            Param(
+                "brand",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "One or more brand slugs (the brands endpoint's brands[].slug, e.g. nike, "
+                    "air-jordan, new-balance)."
+                ),
+            ),
+            Param(
+                "category",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "One or more category slugs (the categories endpoint's categories[].slug: "
+                    "footwear, apparel, accessories, bags, ...)."
+                ),
+            ),
+            Param(
+                "product_type",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "One or more product type slugs (categories[].product_types[].slug: sneakers, "
+                    "boots, tops, bottoms, ...)."
+                ),
+            ),
+            Param(
+                "gender",
+                "Optional[Union[str, list[str]]]",
+                doc="One or more of men, women, youth, infant.",
+            ),
+            Param(
+                "color",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "One or more color slugs (black, white, grey, multi-color, ...; the categories "
+                    "endpoint's colors[].value)."
+                ),
+            ),
+            Param(
+                "year",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc=(
+                    "One or more release years (e.g. 2025; a coming year with sort newest_release "
+                    "lists upcoming releases)."
+                ),
+            ),
+            Param(
+                "size",
+                "Optional[Union[str, float, list[Union[str, float]]]]",
+                doc=(
+                    "A US shoe size (e.g. 10 or 10.5; the men's run unless one gender is filtered) or"
+                    " a size key from the categories endpoint (sizes[].genders[].sizes[].key, e.g. "
+                    "universal_tops_men_m). With a size, lowest_price is for that size."
+                ),
+            ),
+            Param(
+                "price_min",
+                "Optional[float]",
+                doc=(
+                    "Lowest price, in US dollars (GOAT's price filter is in USD whatever the display "
+                    "currency)."
+                ),
+            ),
+            Param(
+                "price_max",
+                "Optional[float]",
+                doc="Highest price, in US dollars.",
+            ),
+            Param(
+                "instant_ship",
+                "Optional[bool]",
+                doc="true: restrict to products GOAT shows with an instant-ship price.",
+            ),
+            Param(
+                "under_retail",
+                "Optional[bool]",
+                doc="true: restrict to products GOAT flags as under retail.",
+            ),
+            Param(
+                "collection",
+                "Optional[str]",
+                doc=(
+                    "A GOAT collection slug (e.g. just-dropped, most-wanted-new, "
+                    "new-arrivals-apparel)."
+                ),
+            ),
+            Param(
+                "country",
+                "Optional[str]",
+                doc=(
+                    "The market: a 2-letter country code as GOAT lists it (the countries endpoint; "
+                    "Britain is UK, GB is accepted). Default US."
+                ),
+            ),
+            Param(
+                "currency",
+                'Optional[Literal["USD", "EUR", "GBP", "CAD", "AUD", "JPY", "KRW", "CNY", "HKD", "TWD", "SGD", "MYR", "PHP", "MXN"]]',
+                doc=(
+                    "The display currency: USD, EUR, GBP, CAD, AUD, JPY, KRW, CNY, HKD, TWD, SGD, "
+                    "MYR, PHP, MXN. Default: the country's currency in GOAT's list."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="goat_product",
+        namespace="goat",
+        method="product",
+        http="POST",
+        path="/api/v1/goat/product",
+        summary=(
+            "GOAT (goat.com, the sneaker and apparel marketplace; one global catalogue, product text "
+            "in English). Scavio fetches the public GOAT page on request; GOAT publishes no public "
+            "API. One GOAT product by id, slug or link: country, currency, requested, id, slug, name,"
+            " nickname, sku, brand, silhouette, designer, colorway, color, gender, release_date, "
+            "season, midsole, upper_material, category, product_type, taxonomy, status, "
+            "availability_restricted, size_unit, size_options [{size, value}], retail_price, "
+            "retail_price_currency, description (plain text, up to 1,000 characters), images, "
+            "prices_read, count, in_stock_count, prices [{size, size_value, shoe_condition, "
+            "box_condition, lowest_price, lowest_price_usd, instant_ship_lowest_price, "
+            "instant_ship_lowest_price_usd, last_sold_price, last_sold_price_usd, stock_status, "
+            "currency}] (one row per size x shoe condition x box condition, as GOAT's product page "
+            "shows it (its size and condition picker)), notes. Prices are as shown by GOAT in the "
+            "market currency chosen by country and currency (USD, EUR, GBP, CAD, AUD, JPY, KRW, CNY, "
+            "HKD, TWD, SGD, MYR, PHP, MXN). An unknown product is a charged 404 (1 credit). 2 credits"
+            " (1 when the size prices do not answer and the catalogue is returned without them, "
+            "prices_read false). Billed on what the request spent (credits_used). Failed calls and "
+            "refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "product_id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="A GOAT product id (search items[].id).",
+            ),
+            Param(
+                "slug",
+                "Optional[str]",
+                doc="A GOAT product slug (search items[].slug), instead of product_id.",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="A goat.com product link, instead of product_id or slug.",
+            ),
+            Param(
+                "country",
+                "Optional[str]",
+                doc=(
+                    "The market: a 2-letter country code as GOAT lists it (the countries endpoint; "
+                    "Britain is UK, GB is accepted). Default US."
+                ),
+            ),
+            Param(
+                "currency",
+                'Optional[Literal["USD", "EUR", "GBP", "CAD", "AUD", "JPY", "KRW", "CNY", "HKD", "TWD", "SGD", "MYR", "PHP", "MXN"]]',
+                doc=(
+                    "The display currency: USD, EUR, GBP, CAD, AUD, JPY, KRW, CNY, HKD, TWD, SGD, "
+                    "MYR, PHP, MXN. Default: the country's currency in GOAT's list."
+                ),
+            ),
+        ),
+        one_of=(("product_id", "slug", "url"),),
+        credits=2,
+        credits_note=(
+            "Costs 2 credits; 1 when the size prices do not answer and the catalogue is returned "
+            "without them (prices_read false), and 1 for a not-found. credits_used in the response is"
+            " the exact charge."
+        ),
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="goat_prices",
+        namespace="goat",
+        method="prices",
+        http="POST",
+        path="/api/v1/goat/prices",
+        summary=(
+            "GOAT (goat.com, the sneaker and apparel marketplace; one global catalogue, product text "
+            "in English). Scavio fetches the public GOAT page on request; GOAT publishes no public "
+            "API. The size prices of one GOAT product, as its product page shows them (the size and "
+            "condition picker): one row per size x shoe condition x box condition with the lowest "
+            "ask, the instant-ship lowest and the last sale, and the stock status, in GOAT's own "
+            "codes. Prices are as shown by GOAT in the market currency chosen by country and currency"
+            " (USD, EUR, GBP, CAD, AUD, JPY, KRW, CNY, HKD, TWD, SGD, MYR, PHP, MXN). Returns "
+            "country, currency, product_id, count, in_stock_count, prices [{size, size_value, "
+            "shoe_condition, box_condition, lowest_price, lowest_price_usd, "
+            "instant_ship_lowest_price, instant_ship_lowest_price_usd, last_sold_price, "
+            "last_sold_price_usd, stock_status, currency}], notes. An unknown id is a charged 404. 1 "
+            "credit. Billed on what the request spent (credits_used). Failed calls and refused inputs"
+            " are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "product_id",
+                "Union[str, int]",
+                required=True,
+                doc="A GOAT product id (search items[].id or product id).",
+            ),
+            Param(
+                "country",
+                "Optional[str]",
+                doc=(
+                    "The market: a 2-letter country code as GOAT lists it (the countries endpoint; "
+                    "Britain is UK, GB is accepted). Default US."
+                ),
+            ),
+            Param(
+                "currency",
+                'Optional[Literal["USD", "EUR", "GBP", "CAD", "AUD", "JPY", "KRW", "CNY", "HKD", "TWD", "SGD", "MYR", "PHP", "MXN"]]',
+                doc=(
+                    "The display currency: USD, EUR, GBP, CAD, AUD, JPY, KRW, CNY, HKD, TWD, SGD, "
+                    "MYR, PHP, MXN. Default: the country's currency in GOAT's list."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="goat_sales",
+        namespace="goat",
+        method="sales",
+        http="POST",
+        path="/api/v1/goat/sales",
+        summary=(
+            "GOAT (goat.com, the sneaker and apparel marketplace; one global catalogue, product text "
+            "in English). Scavio fetches the public GOAT page on request; GOAT publishes no public "
+            "API. A GOAT product's recent purchases, as its page shows them, newest first, 20 per "
+            "page: slug, cursor, currency (USD: GOAT shows recent sales in US dollars in every "
+            "market), count, has_more, next_cursor (the cursor of the next, older page), sales "
+            "[{position, price, subtotal, currency, size, size_value, purchased_at}], notes. No buyer"
+            " data is returned. An unknown slug is a charged 404. 1 credit. Billed on what the "
+            "request spent (credits_used). Failed calls and refused inputs are not charged; a "
+            "not-found is charged."
+        ),
+        params=(
+            Param(
+                "slug",
+                "str",
+                required=True,
+                doc="A GOAT product slug (search items[].slug) or a goat.com product link.",
+            ),
+            Param(
+                "cursor",
+                "Optional[str]",
+                doc="next_cursor of the previous page, for older sales.",
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="goat_brands",
+        namespace="goat",
+        method="brands",
+        http="POST",
+        path="/api/v1/goat/brands",
+        summary=(
+            "GOAT (goat.com, the sneaker and apparel marketplace; one global catalogue, product text "
+            "in English). Scavio fetches the public GOAT page on request; GOAT publishes no public "
+            "API. The brands GOAT lists, with GOAT's product count for each, optionally for a query "
+            "or category: query, category, count, brands [{slug (the search endpoint's brand filter),"
+            " name, count}], notes. 1 credit. Billed on what the request spent (credits_used). Failed"
+            " calls and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "Optional[str]",
+                doc="Restrict to brands with products matching these keywords.",
+            ),
+            Param(
+                "category",
+                "Optional[Union[str, list[str]]]",
+                doc="Restrict to brands in these categories (categories[].slug).",
+            ),
+            Param(
+                "country",
+                "Optional[str]",
+                doc=(
+                    "The market: a 2-letter country code as GOAT lists it (the countries endpoint; "
+                    "Britain is UK, GB is accepted). Default US."
+                ),
+            ),
+            Param(
+                "currency",
+                'Optional[Literal["USD", "EUR", "GBP", "CAD", "AUD", "JPY", "KRW", "CNY", "HKD", "TWD", "SGD", "MYR", "PHP", "MXN"]]',
+                doc=(
+                    "The display currency: USD, EUR, GBP, CAD, AUD, JPY, KRW, CNY, HKD, TWD, SGD, "
+                    "MYR, PHP, MXN. Default: the country's currency in GOAT's list."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="goat_categories",
+        namespace="goat",
+        method="categories",
+        http="POST",
+        path="/api/v1/goat/categories",
+        summary=(
+            "GOAT (goat.com, the sneaker and apparel marketplace; one global catalogue, product text "
+            "in English). Scavio fetches the public GOAT page on request; GOAT publishes no public "
+            "API. GOAT's category tree with product counts, optionally for a query or brand: query, "
+            "brand, total, count, categories [{slug, name, count, product_types [{slug, name, count, "
+            "activities [{slug, name, count}]}]}], sizes [{group, genders [{gender, sizes [{size, key"
+            " (the search endpoint's size filter), count}]}]}], genders, conditions, colors, years "
+            "[{value, label, count}], notes. 1 credit. Billed on what the request spent "
+            "(credits_used). Failed calls and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "Optional[str]",
+                doc="Counts for products matching these keywords.",
+            ),
+            Param(
+                "brand",
+                "Optional[Union[str, list[str]]]",
+                doc="Counts for these brands (brands[].slug).",
+            ),
+            Param(
+                "country",
+                "Optional[str]",
+                doc=(
+                    "The market: a 2-letter country code as GOAT lists it (the countries endpoint; "
+                    "Britain is UK, GB is accepted). Default US."
+                ),
+            ),
+            Param(
+                "currency",
+                'Optional[Literal["USD", "EUR", "GBP", "CAD", "AUD", "JPY", "KRW", "CNY", "HKD", "TWD", "SGD", "MYR", "PHP", "MXN"]]',
+                doc=(
+                    "The display currency: USD, EUR, GBP, CAD, AUD, JPY, KRW, CNY, HKD, TWD, SGD, "
+                    "MYR, PHP, MXN. Default: the country's currency in GOAT's list."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="goat_related",
+        namespace="goat",
+        method="related",
+        http="POST",
+        path="/api/v1/goat/related",
+        summary=(
+            "GOAT (goat.com, the sneaker and apparel marketplace; one global catalogue, product text "
+            "in English). Scavio fetches the public GOAT page on request; GOAT publishes no public "
+            "API. The products GOAT recommends on one product's page (up to 8): country, currency, "
+            "product_id, count, items [{position, id, slug, name, sku, brand, colorway, color, "
+            "release_date, category, product_type, retail_price, currency, image}], notes. An unknown"
+            " id is a charged 404. 1 credit. Billed on what the request spent (credits_used). Failed "
+            "calls and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "product_id",
+                "Union[str, int]",
+                required=True,
+                doc="A GOAT product id (search items[].id).",
+            ),
+            Param(
+                "country",
+                "Optional[str]",
+                doc=(
+                    "The market: a 2-letter country code as GOAT lists it (the countries endpoint; "
+                    "Britain is UK, GB is accepted). Default US."
+                ),
+            ),
+            Param(
+                "currency",
+                'Optional[Literal["USD", "EUR", "GBP", "CAD", "AUD", "JPY", "KRW", "CNY", "HKD", "TWD", "SGD", "MYR", "PHP", "MXN"]]',
+                doc=(
+                    "The display currency: USD, EUR, GBP, CAD, AUD, JPY, KRW, CNY, HKD, TWD, SGD, "
+                    "MYR, PHP, MXN. Default: the country's currency in GOAT's list."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="goat_countries",
+        namespace="goat",
+        method="countries",
+        http="POST",
+        path="/api/v1/goat/countries",
+        summary=(
+            "GOAT (goat.com, the sneaker and apparel marketplace; one global catalogue, product text "
+            "in English). The countries and currencies GOAT lists (the values of country and currency"
+            " on the other endpoints): count, currencies, countries [{code, name, currency, ships_to,"
+            " tax_included}], notes. Served from GOAT's published list (captured 2026-12-05); no "
+            "request to GOAT. 0 credits."
+        ),
+        params=(
+            Param(
+                "ships_to",
+                "Optional[bool]",
+                doc="true: restrict to the countries GOAT lists as shipped to.",
+            ),
+        ),
+        credits=0,
+        credits_note="Free: 0 credits (a constant list, served without a request to GOAT).",
+        min_timeout=120.0,
+    ),
+)
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -76174,6 +76652,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_JBHIFI_ENDPOINTS,
     *_ELCORTEINGLES_ENDPOINTS,
     *_BIGW_ENDPOINTS,
+    *_GOAT_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -83214,6 +83693,7 @@ NAMESPACES: tuple[str, ...] = (
     "jbhifi",
     "elcorteingles",
     "bigw",
+    "goat",
 )
 
 

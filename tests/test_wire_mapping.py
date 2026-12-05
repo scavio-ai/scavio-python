@@ -752,6 +752,8 @@ BODY_PRICED_KEYS = {
     "jbhifi_reviews",
     "bigw_product",
     "bigw_store_stock",
+    "goat_product",
+    "goat_countries",
 }
 
 
@@ -14132,3 +14134,198 @@ def test_batch13_1205_mediamarkt_docstrings_state_the_spain_price(module):
         doc = getattr(cls, method).__doc__ or ""
         assert "Costs 1 credit. Returns" not in doc, method
         assert "2 in Spain" in doc, method
+
+
+# --- gap batch 14 2026-12-05: GOAT ---
+
+GAP14_GOAT = {
+    "search": ("search", 1, 120.0),
+    "product": ("product", 2, 120.0),
+    "prices": ("prices", 1, 120.0),
+    "sales": ("sales", 1, 120.0),
+    "brands": ("brands", 1, 120.0),
+    "categories": ("categories", 1, 120.0),
+    "related": ("related", 1, 120.0),
+    "countries": ("countries", 0, 120.0),
+}
+GAP14_GOAT_ONE_OF = {"goat_product": (("product_id", "slug", "url"),)}
+GAP14_GOAT_NOTED = {"goat_product", "goat_countries"}
+GAP14_GOAT_CURRENCIES = (
+    'Optional[Literal["USD", "EUR", "GBP", "CAD", "AUD", "JPY", "KRW", "CNY", "HKD", "TWD", "SGD", '
+    '"MYR", "PHP", "MXN"]]'
+)
+
+
+def test_gap14_goat_paths_credits_timeouts():
+    """Every endpoint: path, credits, timeout floor, one-of and copy rules."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "goat"}
+    assert sorted(eps) == sorted(GAP14_GOAT)
+    for method, (segment, credits, floor) in GAP14_GOAT.items():
+        ep = eps[method]
+        assert ep.key == f"goat_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/goat/{segment}", ep.key
+        assert ep.credits == credits, ep.key
+        assert (ep.credits_note is not None) == (ep.key in GAP14_GOAT_NOTED), ep.key
+        assert ep.min_timeout == floor, ep.key
+        assert tuple(tuple(g) for g in ep.one_of) == GAP14_GOAT_ONE_OF.get(ep.key, ()), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database)\b"
+        assert not re.search(ai, text), ep.key
+        for word in ("real-time", "real time", "upstream", "monitor", "mining", "timeout"):
+            assert word not in text, (ep.key, word)
+        # Resale rules: market data only as shown by GOAT; no buyer data; no delivery-speed claim.
+        for claim in (
+            "market value",
+            "resale value",
+            "authentic",
+            "verified",
+            "real price",
+            "cheapest",
+            "fast",
+            "next-day",
+            "same-day",
+        ):
+            assert claim not in text, (ep.key, claim)
+        if method == "countries":
+            assert "fetches the public" not in text, ep.key
+        else:
+            assert "fetches the public" in text, ep.key
+
+
+def test_gap14_goat_required_params_and_notes():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "goat"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    assert req(eps["search"]) == [] and eps["search"].positional_optional_params[0].name == "query"
+    assert req(eps["product"]) == [] and req(eps["prices"]) == ["product_id"]
+    assert req(eps["sales"]) == ["slug"] and req(eps["related"]) == ["product_id"]
+    assert req(eps["brands"]) == [] and req(eps["categories"]) == [] and req(eps["countries"]) == []
+    for method in ("search", "product", "prices", "brands", "categories", "related"):
+        assert ann(eps[method], "currency") == GAP14_GOAT_CURRENCIES, method
+        assert ann(eps[method], "country") == "Optional[str]", method
+    assert {p.name for p in eps["sales"].params} == {"slug", "cursor"}
+    assert ann(eps["search"], "sort") == (
+        'Optional[Literal["popular", "newest_release", "price_asc", "price_desc"]]'
+    )
+    assert ann(eps["search"], "size") == "Optional[Union[str, float, list[Union[str, float]]]]"
+    assert ann(eps["search"], "year") == "Optional[Union[str, int, list[Union[str, int]]]]"
+    for method in ("search", "product", "prices"):
+        assert "as shown by GOAT" in eps[method].summary, method
+    assert "US dollars in every market" in eps["sales"].summary
+    assert "No buyer data is returned" in eps["sales"].summary
+    assert "prices_read false" in eps["product"].credits_note
+    assert eps["countries"].credits_note.startswith("Free: 0 credits")
+
+
+GAP14_GOAT_WIRE = [
+    ("search", {"query": "jordan 4"}),
+    ("search", {"sku": "IX8180 001", "country": "UK", "currency": "GBP"}),
+    (
+        "search",
+        {
+            "brand": ["air-jordan"],
+            "condition": "used",
+            "size": [10, "10.5"],
+            "year": 2025,
+            "price_max": 300,
+            "instant_ship": True,
+            "sort": "price_asc",
+            "page": 2,
+        },
+    ),
+    ("product", {"product_id": "1730008"}),
+    ("product", {"slug": "air-jordan-4-retro-og-bred-2026-ix8180-001", "currency": "EUR"}),
+    ("prices", {"product_id": "1068308", "country": "JP"}),
+    ("sales", {"slug": "990v6-made-in-usa-castlerock-m990gl6"}),
+    ("brands", {"category": ["apparel"]}),
+    ("categories", {"query": "dunk low"}),
+    ("related", {"product_id": "1068308"}),
+    ("countries", {}),
+    ("countries", {"ships_to": True}),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs"), GAP14_GOAT_WIRE)
+def test_gap14_goat_wire(method, kwargs, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.goat, method)(**kwargs)
+    segment, _credits, floor = GAP14_GOAT[method]
+    assert seen == [(f"/api/v1/goat/{segment}", kwargs, floor)]
+
+
+def test_gap14_goat_every_endpoint_has_a_wire_case():
+    assert {m for m, _ in GAP14_GOAT_WIRE} == set(GAP14_GOAT)
+
+
+def test_gap14_goat_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    client.goat.search("jordan 4", country="JP")
+    client.goat.product(1730008)
+    client.goat.prices("1068308", currency="JPY")
+    client.goat.sales("990v6-made-in-usa-castlerock-m990gl6", cursor="abc=")
+    client.goat.related(1068308)
+    assert seen == [
+        ("/api/v1/goat/search", {"query": "jordan 4", "country": "JP"}),
+        ("/api/v1/goat/product", {"product_id": 1730008}),
+        ("/api/v1/goat/prices", {"product_id": "1068308", "currency": "JPY"}),
+        ("/api/v1/goat/sales", {"slug": "990v6-made-in-usa-castlerock-m990gl6", "cursor": "abc="}),
+        ("/api/v1/goat/related", {"product_id": 1068308}),
+    ]
+
+
+def test_gap14_goat_product_one_of_is_enforced():
+    client = ScavioClient(api_key="sk_test")
+    with pytest.raises(ScavioError):
+        client.goat.product()
+
+
+def test_gap14_goat_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    client = AsyncScavioClient(api_key="sk_test")
+    asyncio.run(client.goat.prices("1068308", country="JP"))
+    asyncio.run(client.goat.countries())
+    assert seen == [
+        ("/api/v1/goat/prices", {"product_id": "1068308", "country": "JP"}, 120.0),
+        ("/api/v1/goat/countries", {}, 120.0),
+    ]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap14_goat_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_GoatNamespace", None) or mod._AsyncGoatNamespace
+    assert "Costs 2 credits; 1 when the size prices do not answer" in cls.product.__doc__
+    assert "Free: 0 credits" in cls.countries.__doc__
+    assert "Costs 1 credit. Returns" in cls.sales.__doc__

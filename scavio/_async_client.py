@@ -98,6 +98,7 @@ from ._namespaces_async import (
     _AsyncGeminiNamespace,
     _AsyncGlassdoorNamespace,
     _AsyncGlobalindustrialNamespace,
+    _AsyncGoatNamespace,
     _AsyncGoodreadsNamespace,
     _AsyncGoogleAdsNamespace,
     _AsyncGoogleNamespace,
@@ -516,6 +517,7 @@ class AsyncScavioClient:
         self.jbhifi = _AsyncJbHifiNamespace(self)
         self.elcorteingles = _AsyncElCorteInglesNamespace(self)
         self.bigw = _AsyncBigWNamespace(self)
+        self.goat = _AsyncGoatNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

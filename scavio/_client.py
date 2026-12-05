@@ -96,6 +96,7 @@ from ._namespaces_sync import (
     _GeminiNamespace,
     _GlassdoorNamespace,
     _GlobalindustrialNamespace,
+    _GoatNamespace,
     _GoodreadsNamespace,
     _GoogleAdsNamespace,
     _GoogleNamespace,
@@ -521,6 +522,7 @@ class ScavioClient:
         self.jbhifi = _JbHifiNamespace(self)
         self.elcorteingles = _ElCorteInglesNamespace(self)
         self.bigw = _BigWNamespace(self)
+        self.goat = _GoatNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

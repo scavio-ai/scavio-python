@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -170,6 +170,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | JB Hi-Fi Australia and New Zealand Electronics Prices, Store Availability, Deals and Reviews (11 endpoints) | Yes | No | No | No |
 | El Corte Ingles Spain and Portugal Prices, PVPR, Store Stock and Reviews (10 endpoints) | Yes | No | No | No |
 | Big W Australia Prices by State, Deals and Store Stock (10 endpoints) | Yes | No | No | No |
+| GOAT Sneaker and Apparel Size Prices by Condition, Recent Sales and Catalogue (8 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -10392,6 +10393,58 @@ stock at both stores asked for, with a minimum delivery fee of 8 AUD to
 postcode 2171. Failed calls and refused inputs are not charged; a not-found is
 charged.
 
+### 198. Sneaker and apparel marketplace -- GOAT size prices, recent sales and the catalogue
+
+GOAT (goat.com, the sneaker and apparel marketplace; one global catalogue,
+product text in English). Product search by keywords or style code with four
+sorts and condition, brand, category, product type, gender, color, year,
+size, price, instant-ship, under-retail and collection filters, one product
+in full with a row per size, shoe condition and box condition (lowest price,
+instant-ship lowest price, last sale and stock status, in GOAT's own codes),
+the same size prices on their own, a product's recent sales (newest first,
+20 a page, in US dollars in every market; no buyer data), the brands and the
+category tree with GOAT's counts, the products GOAT recommends on a product's
+page, and the countries and currencies GOAT lists. Prices are returned as
+shown by GOAT in the market currency chosen by `country` and `currency` (14
+currencies), with GOAT's own US dollar figure next to each; Scavio computes
+none. GOAT shows no sellers. Namespace `goat`, 8 endpoints: `search`,
+`product`, `prices`, `sales`, `brands`, `categories`, `related`, `countries`.
+Credits: 1 per call; `product` 2 (1 when the size prices do not answer);
+`countries` 0. The request timeout is raised to at least 120s. See the [GOAT
+API
+page](https://scavio.dev/goat-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/goat-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+goat = client.goat
+res = goat.search("jordan 4")["data"]
+print(res["total"], res["has_more"])
+for it in res["items"][:3]:
+    print(it["id"], it["name"], it["retail_price"], it["lowest_price"], it["instant_ship_lowest_price"])
+item = goat.product(1730008)["data"]
+print(item["name"], item["sku"], item["retail_price"], item["count"], item["in_stock_count"])
+for row in item["prices"][:3]:
+    print(row["size"], row["shoe_condition"], row["box_condition"], row["lowest_price"], row["last_sold_price"], row["stock_status"])
+jp = goat.prices("1068308", country="JP")["data"]
+print(jp["currency"], [(r["size"], r["lowest_price"], r["lowest_price_usd"]) for r in jp["prices"][:3]])
+sales = goat.sales("990v6-made-in-usa-castlerock-m990gl6")["data"]
+print([(s["size"], s["price"], s["purchased_at"]) for s in sales["sales"][:3]], sales["next_cursor"])
+```
+
+Captured in December 2026: "jordan 4" matched 1,040 products. The Air Jordan
+4 Retro OG 'Bred' 2026 (product 1730008, style IX8180 001, retail 230 USD)
+had 36 size and condition rows, 29 in stock; in size 10, new with the box in
+good condition, GOAT showed a lowest price of 241 USD, an instant-ship lowest
+price of 269 USD and a last sale of 241 USD. In Japan, size 10 of product
+1068308 (slug 990v6-made-in-usa-castlerock-m990gl6) showed a lowest price of
+39,930 JPY, GOAT's own figure 245.73 USD. Its recent sales came 20 a page in
+US dollars, the newest a size 10 at 179 USD. Failed calls and refused inputs are not charged; a
+not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -10676,6 +10729,7 @@ Scavio works with popular AI/LLM frameworks:
 | JB Hi-Fi (`jbhifi`) | `search`, `product`, `store_stock`, `stores`, `category`, `brand`, `deals`, `categories`, `catalogues`, `suggestions`, `reviews`; `country` au (AUD) or nz (NZD); 36, 72 or 100 a page, up to page 8; `store_stock` by `store_id` (1-20) or `postcode`, flags only | 1; `store_stock` by `postcode` 2, `reviews` by `sku` alone 2 |
 | El Corte Ingles (`elcorteingles`) | `search`, `product`, `store_stock`, `stores`, `categories`, `category`, `brand`, `deals`, `suggestions`, `reviews`; `country` es or pt, EUR; 12 a page, up to page 300; `store_stock` by `province` or `store_ids` (Spain), flags only; `reviews` es only | 1 each |
 | Big W (`bigw`) | `search`, `suggestions`, `product`, `prices`, `category`, `categories`, `brand`, `deals`, `stores`, `store_stock`; Australia, AUD; `state` for state prices; 48 a page, up to page 42; `prices` up to 150 `codes`; `store_stock` up to 10 stores, flags only | 1; `product` 2; `store_stock` 2 or 3 |
+| GOAT (`goat`) | `search`, `product`, `prices`, `sales`, `brands`, `categories`, `related`, `countries`; one global catalogue, English product text; `country` (GOAT's codes, UK for Britain) and `currency` (14); 12 a page, up to page 100; `product` by `product_id`, `slug` or `url`; `sales` in USD in every market, by `slug` with `cursor` | 1; `product` 2; `countries` 0 |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -10684,6 +10738,16 @@ Scavio works with popular AI/LLM frameworks:
 Every method's full parameter list is available inline in your editor (typed
 keyword arguments with docstrings). See the [API docs](https://scavio.dev/docs?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
 for field-level details.
+
+### Changed in 0.122.0
+
+- **New namespace** (sync and async), 8 endpoints: `goat` (GOAT, the sneaker
+  and apparel marketplace: search, product, prices, sales, brands,
+  categories, related, countries; 1 credit, `product` 2, `countries` 0). Size
+  prices per size, shoe condition and box condition as shown by GOAT in the
+  market currency chosen by `country` and `currency`; recent sales in US
+  dollars in every market. The request timeout is raised to at least 120s on
+  every new endpoint. No other method changed.
 
 ### Changed in 0.121.0
 

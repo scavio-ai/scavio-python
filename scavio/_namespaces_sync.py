@@ -235,6 +235,7 @@ __all__ = [
     "_JbHifiNamespace",
     "_ElCorteInglesNamespace",
     "_BigWNamespace",
+    "_GoatNamespace",
 ]
 
 class _GoogleNamespace:
@@ -43713,3 +43714,206 @@ class _BigWNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("bigw_store_stock", {"code": code, "store_id": store_id, "delivery_postcode": delivery_postcode, "delivery_suburb": delivery_suburb}, extra)
+
+class _GoatNamespace:
+    """GOAT (goat.com, the sneaker and apparel marketplace; one global catalogue, product text in English) search, product, prices, sales, brands, categories, related and countries endpoints; size prices per size, shoe condition and box condition (lowest ask, instant-ship lowest, last sale and stock status) as shown by GOAT in the market currency chosen by country and currency (14 currencies); recent sales in US dollars in every market, with no buyer data. 1 credit; product 2, countries 0."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: Optional[str] = None,
+        *,
+        sku: Optional[str] = None,
+        sort: Optional[Literal["popular", "newest_release", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        condition: Optional[Union[str, list[str]]] = None,
+        brand: Optional[Union[str, list[str]]] = None,
+        category: Optional[Union[str, list[str]]] = None,
+        product_type: Optional[Union[str, list[str]]] = None,
+        gender: Optional[Union[str, list[str]]] = None,
+        color: Optional[Union[str, list[str]]] = None,
+        year: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        size: Optional[Union[str, float, list[Union[str, float]]]] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        instant_ship: Optional[bool] = None,
+        under_retail: Optional[bool] = None,
+        collection: Optional[str] = None,
+        country: Optional[str] = None,
+        currency: Optional[Literal["USD", "EUR", "GBP", "CAD", "AUD", "JPY", "KRW", "CNY", "HKD", "TWD", "SGD", "MYR", "PHP", "MXN"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search GOAT (goat.com, the sneaker and apparel marketplace; one global catalogue, product text in English). Scavio fetches the public GOAT page on request; GOAT publishes no public API. By keywords or style code (sku), sorted popular, newest_release, price_asc or price_desc, with filters: condition, brand, category, product_type, gender, color, year, size, price_min / price_max (US dollars), instant_ship, under_retail, collection. Prices are as shown by GOAT in the market currency chosen by country and currency (USD, EUR, GBP, CAD, AUD, JPY, KRW, CNY, HKD, TWD, SGD, MYR, PHP, MXN). Returns country, currency, query, sku, sort, filters, total, page, page_size (12), count, has_more, items [{position, id (the input of product, prices and related), slug (the input of sales), name, brand, silhouette, category, product_type, gender, release_date, status, in_stock, under_retail, activities, tags, image, retail_price, lowest_price, instant_ship_lowest_price, lowest_price_size, currency}], facets {brands, categories, genders, conditions, colors, years, price_min, price_max, instant_ship_count, under_retail_count}, notes. No match is an empty list. 1 credit. Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, as typed in the GOAT search box. Optional: without query or sku the filters browse the whole catalogue.
+            sku: A style code (SKU), instead of query, e.g. IX8180 001.
+            sort: popular (default), newest_release (release date, newest first; with year, upcoming releases), price_asc or price_desc.
+            page: Page (1-100), 12 products per page.
+            condition: One or more of new_no_defects, new_with_defects, used, goat_clean.
+            brand: One or more brand slugs (the brands endpoint's brands[].slug, e.g. nike, air-jordan, new-balance).
+            category: One or more category slugs (the categories endpoint's categories[].slug: footwear, apparel, accessories, bags, ...).
+            product_type: One or more product type slugs (categories[].product_types[].slug: sneakers, boots, tops, bottoms, ...).
+            gender: One or more of men, women, youth, infant.
+            color: One or more color slugs (black, white, grey, multi-color, ...; the categories endpoint's colors[].value).
+            year: One or more release years (e.g. 2025; a coming year with sort newest_release lists upcoming releases).
+            size: A US shoe size (e.g. 10 or 10.5; the men's run unless one gender is filtered) or a size key from the categories endpoint (sizes[].genders[].sizes[].key, e.g. universal_tops_men_m). With a size, lowest_price is for that size.
+            price_min: Lowest price, in US dollars (GOAT's price filter is in USD whatever the display currency).
+            price_max: Highest price, in US dollars.
+            instant_ship: true: restrict to products GOAT shows with an instant-ship price.
+            under_retail: true: restrict to products GOAT flags as under retail.
+            collection: A GOAT collection slug (e.g. just-dropped, most-wanted-new, new-arrivals-apparel).
+            country: The market: a 2-letter country code as GOAT lists it (the countries endpoint; Britain is UK, GB is accepted). Default US.
+            currency: The display currency: USD, EUR, GBP, CAD, AUD, JPY, KRW, CNY, HKD, TWD, SGD, MYR, PHP, MXN. Default: the country's currency in GOAT's list.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("goat_search", {"query": query, "sku": sku, "sort": sort, "page": page, "condition": condition, "brand": brand, "category": category, "product_type": product_type, "gender": gender, "color": color, "year": year, "size": size, "price_min": price_min, "price_max": price_max, "instant_ship": instant_ship, "under_retail": under_retail, "collection": collection, "country": country, "currency": currency}, extra)
+
+    def product(
+        self,
+        product_id: Optional[Union[str, int]] = None,
+        *,
+        slug: Optional[str] = None,
+        url: Optional[str] = None,
+        country: Optional[str] = None,
+        currency: Optional[Literal["USD", "EUR", "GBP", "CAD", "AUD", "JPY", "KRW", "CNY", "HKD", "TWD", "SGD", "MYR", "PHP", "MXN"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """GOAT (goat.com, the sneaker and apparel marketplace; one global catalogue, product text in English). Scavio fetches the public GOAT page on request; GOAT publishes no public API. One GOAT product by id, slug or link: country, currency, requested, id, slug, name, nickname, sku, brand, silhouette, designer, colorway, color, gender, release_date, season, midsole, upper_material, category, product_type, taxonomy, status, availability_restricted, size_unit, size_options [{size, value}], retail_price, retail_price_currency, description (plain text, up to 1,000 characters), images, prices_read, count, in_stock_count, prices [{size, size_value, shoe_condition, box_condition, lowest_price, lowest_price_usd, instant_ship_lowest_price, instant_ship_lowest_price_usd, last_sold_price, last_sold_price_usd, stock_status, currency}] (one row per size x shoe condition x box condition, as GOAT's product page shows it (its size and condition picker)), notes. Prices are as shown by GOAT in the market currency chosen by country and currency (USD, EUR, GBP, CAD, AUD, JPY, KRW, CNY, HKD, TWD, SGD, MYR, PHP, MXN). An unknown product is a charged 404 (1 credit). 2 credits (1 when the size prices do not answer and the catalogue is returned without them, prices_read false). Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits; 1 when the size prices do not answer and the catalogue is returned
+        without them (prices_read false), and 1 for a not-found. credits_used in the response is
+        the exact charge. Returns the API response as a dict.
+
+        Args:
+            product_id: A GOAT product id (search items[].id).
+            slug: A GOAT product slug (search items[].slug), instead of product_id.
+            url: A goat.com product link, instead of product_id or slug.
+            country: The market: a 2-letter country code as GOAT lists it (the countries endpoint; Britain is UK, GB is accepted). Default US.
+            currency: The display currency: USD, EUR, GBP, CAD, AUD, JPY, KRW, CNY, HKD, TWD, SGD, MYR, PHP, MXN. Default: the country's currency in GOAT's list.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("goat_product", {"product_id": product_id, "slug": slug, "url": url, "country": country, "currency": currency}, extra)
+
+    def prices(
+        self,
+        product_id: Union[str, int],
+        *,
+        country: Optional[str] = None,
+        currency: Optional[Literal["USD", "EUR", "GBP", "CAD", "AUD", "JPY", "KRW", "CNY", "HKD", "TWD", "SGD", "MYR", "PHP", "MXN"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """GOAT (goat.com, the sneaker and apparel marketplace; one global catalogue, product text in English). Scavio fetches the public GOAT page on request; GOAT publishes no public API. The size prices of one GOAT product, as its product page shows them (the size and condition picker): one row per size x shoe condition x box condition with the lowest ask, the instant-ship lowest and the last sale, and the stock status, in GOAT's own codes. Prices are as shown by GOAT in the market currency chosen by country and currency (USD, EUR, GBP, CAD, AUD, JPY, KRW, CNY, HKD, TWD, SGD, MYR, PHP, MXN). Returns country, currency, product_id, count, in_stock_count, prices [{size, size_value, shoe_condition, box_condition, lowest_price, lowest_price_usd, instant_ship_lowest_price, instant_ship_lowest_price_usd, last_sold_price, last_sold_price_usd, stock_status, currency}], notes. An unknown id is a charged 404. 1 credit. Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            product_id: A GOAT product id (search items[].id or product id).
+            country: The market: a 2-letter country code as GOAT lists it (the countries endpoint; Britain is UK, GB is accepted). Default US.
+            currency: The display currency: USD, EUR, GBP, CAD, AUD, JPY, KRW, CNY, HKD, TWD, SGD, MYR, PHP, MXN. Default: the country's currency in GOAT's list.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("goat_prices", {"product_id": product_id, "country": country, "currency": currency}, extra)
+
+    def sales(
+        self,
+        slug: str,
+        *,
+        cursor: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """GOAT (goat.com, the sneaker and apparel marketplace; one global catalogue, product text in English). Scavio fetches the public GOAT page on request; GOAT publishes no public API. A GOAT product's recent purchases, as its page shows them, newest first, 20 per page: slug, cursor, currency (USD: GOAT shows recent sales in US dollars in every market), count, has_more, next_cursor (the cursor of the next, older page), sales [{position, price, subtotal, currency, size, size_value, purchased_at}], notes. No buyer data is returned. An unknown slug is a charged 404. 1 credit. Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            slug: A GOAT product slug (search items[].slug) or a goat.com product link.
+            cursor: next_cursor of the previous page, for older sales.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("goat_sales", {"slug": slug, "cursor": cursor}, extra)
+
+    def brands(
+        self,
+        *,
+        query: Optional[str] = None,
+        category: Optional[Union[str, list[str]]] = None,
+        country: Optional[str] = None,
+        currency: Optional[Literal["USD", "EUR", "GBP", "CAD", "AUD", "JPY", "KRW", "CNY", "HKD", "TWD", "SGD", "MYR", "PHP", "MXN"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """GOAT (goat.com, the sneaker and apparel marketplace; one global catalogue, product text in English). Scavio fetches the public GOAT page on request; GOAT publishes no public API. The brands GOAT lists, with GOAT's product count for each, optionally for a query or category: query, category, count, brands [{slug (the search endpoint's brand filter), name, count}], notes. 1 credit. Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Restrict to brands with products matching these keywords.
+            category: Restrict to brands in these categories (categories[].slug).
+            country: The market: a 2-letter country code as GOAT lists it (the countries endpoint; Britain is UK, GB is accepted). Default US.
+            currency: The display currency: USD, EUR, GBP, CAD, AUD, JPY, KRW, CNY, HKD, TWD, SGD, MYR, PHP, MXN. Default: the country's currency in GOAT's list.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("goat_brands", {"query": query, "category": category, "country": country, "currency": currency}, extra)
+
+    def categories(
+        self,
+        *,
+        query: Optional[str] = None,
+        brand: Optional[Union[str, list[str]]] = None,
+        country: Optional[str] = None,
+        currency: Optional[Literal["USD", "EUR", "GBP", "CAD", "AUD", "JPY", "KRW", "CNY", "HKD", "TWD", "SGD", "MYR", "PHP", "MXN"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """GOAT (goat.com, the sneaker and apparel marketplace; one global catalogue, product text in English). Scavio fetches the public GOAT page on request; GOAT publishes no public API. GOAT's category tree with product counts, optionally for a query or brand: query, brand, total, count, categories [{slug, name, count, product_types [{slug, name, count, activities [{slug, name, count}]}]}], sizes [{group, genders [{gender, sizes [{size, key (the search endpoint's size filter), count}]}]}], genders, conditions, colors, years [{value, label, count}], notes. 1 credit. Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Counts for products matching these keywords.
+            brand: Counts for these brands (brands[].slug).
+            country: The market: a 2-letter country code as GOAT lists it (the countries endpoint; Britain is UK, GB is accepted). Default US.
+            currency: The display currency: USD, EUR, GBP, CAD, AUD, JPY, KRW, CNY, HKD, TWD, SGD, MYR, PHP, MXN. Default: the country's currency in GOAT's list.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("goat_categories", {"query": query, "brand": brand, "country": country, "currency": currency}, extra)
+
+    def related(
+        self,
+        product_id: Union[str, int],
+        *,
+        country: Optional[str] = None,
+        currency: Optional[Literal["USD", "EUR", "GBP", "CAD", "AUD", "JPY", "KRW", "CNY", "HKD", "TWD", "SGD", "MYR", "PHP", "MXN"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """GOAT (goat.com, the sneaker and apparel marketplace; one global catalogue, product text in English). Scavio fetches the public GOAT page on request; GOAT publishes no public API. The products GOAT recommends on one product's page (up to 8): country, currency, product_id, count, items [{position, id, slug, name, sku, brand, colorway, color, release_date, category, product_type, retail_price, currency, image}], notes. An unknown id is a charged 404. 1 credit. Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            product_id: A GOAT product id (search items[].id).
+            country: The market: a 2-letter country code as GOAT lists it (the countries endpoint; Britain is UK, GB is accepted). Default US.
+            currency: The display currency: USD, EUR, GBP, CAD, AUD, JPY, KRW, CNY, HKD, TWD, SGD, MYR, PHP, MXN. Default: the country's currency in GOAT's list.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("goat_related", {"product_id": product_id, "country": country, "currency": currency}, extra)
+
+    def countries(
+        self,
+        *,
+        ships_to: Optional[bool] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """GOAT (goat.com, the sneaker and apparel marketplace; one global catalogue, product text in English). The countries and currencies GOAT lists (the values of country and currency on the other endpoints): count, currencies, countries [{code, name, currency, ships_to, tax_included}], notes. Served from GOAT's published list (captured 2026-12-05); no request to GOAT. 0 credits.
+
+        Free: 0 credits (a constant list, served without a request to GOAT). Returns the API
+        response as a dict.
+
+        Args:
+            ships_to: true: restrict to the countries GOAT lists as shipped to.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("goat_countries", {"ships_to": ships_to}, extra)
