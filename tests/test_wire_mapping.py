@@ -763,6 +763,8 @@ BODY_PRICED_KEYS = {
     "grailed_search",
     "grailed_seller_listings",
     "curtsy_product",
+    "reverb_listing",
+    "reverb_product_reviews",
 }
 
 
@@ -16974,3 +16976,431 @@ def test_gap14_curtsy_docstrings_state_the_credits(module):
             assert "Costs 1 credit; 2 with include_comments" in doc
         else:
             assert "Costs 1 credit. Returns" in doc, method
+
+
+# --- gap batch 14 2026-12-05: Reverb ---
+
+GAP14_REVERB = {
+    "search": ("search", 1, 180.0),
+    "listing": ("listing", 1, 180.0),
+    "product": ("product", 1, 180.0),
+    "product_listings": ("product-listings", 1, 180.0),
+    "price_guide_search": ("price-guide-search", 1, 180.0),
+    "price_guide": ("price-guide", 1, 180.0),
+    "price_guide_transactions": ("price-guide-transactions", 1, 180.0),
+    "price_guide_history": ("price-guide-history", 1, 180.0),
+    "shop": ("shop", 2, 180.0),
+    "shop_listings": ("shop-listings", 1, 180.0),
+    "seller_feedback": ("seller-feedback", 2, 180.0),
+    "product_reviews": ("product-reviews", 1, 180.0),
+    "suggestions": ("suggestions", 1, 180.0),
+    "brands": ("brands", 1, 180.0),
+    "categories": ("categories", 1, 180.0),
+}
+GAP14_REVERB_ONE_OF = {
+    "reverb_listing": (("id", "url"),),
+    "reverb_product": (("slug", "url"),),
+    "reverb_product_listings": (("slug", "url"),),
+    "reverb_shop": (("slug", "url"),),
+    "reverb_shop_listings": (("slug", "url"),),
+    "reverb_seller_feedback": (("slug", "url"),),
+    "reverb_product_reviews": (("product_id", "slug", "url"),),
+}
+GAP14_REVERB_MARKET = {"currency", "shipping_region", "language"}
+GAP14_REVERB_PRICE_GUIDE = (
+    "price_guide_search",
+    "price_guide",
+    "price_guide_transactions",
+    "price_guide_history",
+)
+
+
+def test_gap14_reverb_paths_credits_timeouts():
+    """Every endpoint: path, credits, timeout floor, one-of and copy rules."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "reverb"}
+    assert sorted(eps) == sorted(GAP14_REVERB)
+    for method, (segment, credits, floor) in GAP14_REVERB.items():
+        ep = eps[method]
+        assert ep.key == f"reverb_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/reverb/{segment}", ep.key
+        assert ep.credits == credits, ep.key
+        assert (ep.credits_note is not None) == (method in ("listing", "product_reviews")), ep.key
+        assert ep.min_timeout == floor, ep.key
+        assert tuple(tuple(g) for g in ep.one_of) == GAP14_REVERB_ONE_OF.get(ep.key, ()), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset|machine learning)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        banned_words = (
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "allow a",
+            "typical answer",
+            "scrape.do",
+            "query name",
+            "header",
+            "market value",
+            "resale value",
+            "cheapest",
+            "deep link",
+            "username",
+        )
+        for word in banned_words:
+            assert word not in text, (ep.key, word)
+        assert "fetches the public reverb page" in text, ep.key
+        assert "costs" in ep.summary.lower(), ep.key
+    assert eps["listing"].credits_note.startswith("Costs 2 credits; 1 for a sold or ended listing")
+    assert eps["product_reviews"].credits_note.startswith(
+        "Costs 1 credit by product_id, 2 by slug or url"
+    )
+    for method in ("listing", "product_reviews"):
+        assert eps[method].credits_note.endswith(
+            "credits_used in the response is the exact charge."
+        ), method
+
+
+def test_gap14_reverb_price_guide_and_privacy_copy():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "reverb"}
+    for method in GAP14_REVERB_PRICE_GUIDE:
+        assert "Reverb's estimated value, as shown by Reverb" in eps[method].summary, method
+    private = "Private sellers are returned by shop id and storefront slug only"
+    for method in ("search", "listing", "product_listings", "shop"):
+        assert private in eps[method].summary, method
+    assert "Author and recipient names" in eps["seller_feedback"].summary
+    assert "Reviewer names and avatars are never returned" in eps["product_reviews"].summary
+    assert "Rows carry no buyer or seller" in eps["price_guide_transactions"].summary
+    assert "no sale date" in eps["search"].summary
+    assert "no sale date" in eps["shop_listings"].summary
+
+
+def test_gap14_reverb_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "reverb"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    def first_positional(ep):
+        return ep.positional_optional_params[0].name
+
+    for method in GAP14_REVERB_PRICE_GUIDE[1:]:
+        assert req(eps[method]) == ["price_guide_id"], method
+        assert ann(eps[method], "price_guide_id") == "Union[str, int]", method
+    assert req(eps["price_guide_search"]) == ["query"]
+    assert req(eps["suggestions"]) == ["query"]
+    for method in (
+        "search",
+        "listing",
+        "product",
+        "product_listings",
+        "shop",
+        "shop_listings",
+        "seller_feedback",
+        "product_reviews",
+        "brands",
+        "categories",
+    ):
+        assert req(eps[method]) == [], method
+    assert first_positional(eps["search"]) == "query"
+    assert first_positional(eps["brands"]) == "query"
+    assert first_positional(eps["listing"]) == "id"
+    assert first_positional(eps["product_reviews"]) == "product_id"
+    for method in ("product", "product_listings", "shop", "shop_listings", "seller_feedback"):
+        assert first_positional(eps[method]) == "slug", method
+    search = {
+        "query",
+        "sort",
+        "condition",
+        "make",
+        "product_type",
+        "category",
+        "price_min",
+        "price_max",
+        "year_min",
+        "year_max",
+        "item_region",
+        "country_of_origin",
+        "deals",
+        "on_sale",
+        "free_shipping",
+        "free_expedited_shipping",
+        "accepts_offers",
+        "local_pickup",
+        "preferred_seller",
+        "handmade",
+        "sold",
+        "filters",
+        "page",
+    }
+    assert names(eps["search"]) == search | GAP14_REVERB_MARKET
+    assert names(eps["listing"]) == {"id", "url"} | GAP14_REVERB_MARKET
+    assert names(eps["product"]) == {"slug", "url"}
+    assert (
+        names(eps["product_listings"])
+        == {"slug", "url", "condition", "sort", "page"} | GAP14_REVERB_MARKET
+    )
+    assert (
+        names(eps["price_guide_search"])
+        == {"query", "page", "page_size", "country"} | GAP14_REVERB_MARKET
+    )
+    assert (
+        names(eps["price_guide"])
+        == {"price_guide_id", "conditions", "country"} | GAP14_REVERB_MARKET
+    )
+    pg_tx = {"price_guide_id", "conditions", "country", "since", "page", "page_size"}
+    assert names(eps["price_guide_transactions"]) == pg_tx | GAP14_REVERB_MARKET
+    pg_hist = {"price_guide_id", "conditions", "country", "since"}
+    assert names(eps["price_guide_history"]) == pg_hist | GAP14_REVERB_MARKET
+    assert names(eps["shop"]) == {"slug", "url"} | GAP14_REVERB_MARKET
+    assert names(eps["shop_listings"]) == {"slug", "url", "status", "page"} | GAP14_REVERB_MARKET
+    assert names(eps["seller_feedback"]) == {"slug", "url", "type", "page", "page_size"}
+    assert names(eps["product_reviews"]) == {"product_id", "slug", "url", "page", "verified_only"}
+    assert names(eps["suggestions"]) == {"query"} | GAP14_REVERB_MARKET
+    assert names(eps["brands"]) == {"query"}
+    assert names(eps["categories"]) == GAP14_REVERB_MARKET
+    currency = 'Optional[Literal["USD", "GBP", "EUR", "JPY", "AUD", "CAD"]]'
+    language = 'Optional[Literal["en", "de", "fr", "es", "it", "ja"]]'
+    for ep in eps.values():
+        if "currency" in names(ep):
+            assert ann(ep, "currency") == currency, ep.key
+            assert ann(ep, "language") == language, ep.key
+            assert ann(ep, "shipping_region") == "Optional[str]", ep.key
+    sort = 'Optional[Literal["best_match", "newest", "price_low", "price_high"]]'
+    assert ann(eps["search"], "sort") == sort
+    assert ann(eps["search"], "make") == "Optional[Union[str, list[str]]]"
+    assert ann(eps["search"], "filters") == "Optional[Union[str, list[str]]]"
+    assert ann(eps["search"], "sold") == "Optional[bool]"
+    assert ann(eps["listing"], "id") == "Optional[Union[str, int]]"
+    assert ann(eps["product_reviews"], "product_id") == "Optional[Union[str, int]]"
+    conditions = 'Optional[list[Literal["mint", "excellent", "very-good", "good", "fair", "poor"]]]'
+    for method in GAP14_REVERB_PRICE_GUIDE[1:]:
+        assert ann(eps[method], "conditions") == conditions, method
+    assert ann(eps["shop_listings"], "status") == 'Optional[Literal["live", "sold", "all"]]'
+    assert (
+        ann(eps["seller_feedback"], "type") == 'Optional[Literal["all", "as_seller", "as_buyer"]]'
+    )
+    assert (
+        ann(eps["product_listings"], "sort")
+        == 'Optional[Literal["default", "price_low", "price_high"]]'
+    )
+
+
+GAP14_REVERB_WIRE = [
+    ("search", {"query": "fender stratocaster"}),
+    (
+        "search",
+        {
+            "query": "fender stratocaster",
+            "condition": "used",
+            "sort": "price_low",
+            "make": ["fender", "squier"],
+            "product_type": "electric-guitars",
+            "category": "solid-body",
+            "price_min": 100,
+            "price_max": 999.99,
+            "year_min": 1960,
+            "year_max": 1979,
+            "sold": True,
+            "filters": "decades=1970s",
+            "page": 2,
+            "currency": "GBP",
+            "shipping_region": "GB",
+            "language": "de",
+        },
+    ),
+    ("search", {"make": "fender", "deals": True, "free_shipping": True}),
+    ("listing", {"id": 95766244}),
+    ("listing", {"id": "95766244", "currency": "EUR", "shipping_region": "DE"}),
+    ("listing", {"url": "https://reverb.com/item/95766244-fender-stratocaster"}),
+    ("product", {"slug": "boss-ds-1-distortion"}),
+    ("product", {"url": "https://reverb.com/p/boss-ds-1-distortion"}),
+    ("product_listings", {"slug": "boss-ds-1-distortion", "condition": "used"}),
+    (
+        "product_listings",
+        {"slug": "boss-ds-1-distortion", "sort": "price_low", "page": 2, "currency": "JPY"},
+    ),
+    ("price_guide_search", {"query": "boss ds-1"}),
+    ("price_guide_search", {"query": "boss ds-1", "page": 2, "page_size": 24, "country": "US"}),
+    ("price_guide", {"price_guide_id": 881}),
+    (
+        "price_guide",
+        {"price_guide_id": "881", "conditions": ["mint", "excellent"], "currency": "AUD"},
+    ),
+    ("price_guide_transactions", {"price_guide_id": 881}),
+    (
+        "price_guide_transactions",
+        {"price_guide_id": 881, "since": "2025-01-01", "page": 3, "page_size": 50},
+    ),
+    ("price_guide_history", {"price_guide_id": 881}),
+    ("price_guide_history", {"price_guide_id": 881, "conditions": ["good"], "since": "2025-01-01"}),
+    ("shop", {"slug": "guitarpedalshoppe"}),
+    ("shop", {"url": "https://reverb.com/shop/guitarpedalshoppe", "shipping_region": "CA"}),
+    ("shop_listings", {"slug": "guitarpedalshoppe"}),
+    ("shop_listings", {"slug": "guitarpedalshoppe", "status": "sold", "page": 2}),
+    ("seller_feedback", {"slug": "guitarpedalshoppe"}),
+    (
+        "seller_feedback",
+        {"slug": "guitarpedalshoppe", "type": "as_seller", "page": 2, "page_size": 50},
+    ),
+    ("product_reviews", {"product_id": 61}),
+    ("product_reviews", {"slug": "boss-ds-1-distortion", "verified_only": True, "page": 2}),
+    ("suggestions", {"query": "fender jazz"}),
+    ("suggestions", {"query": "fender jazz", "language": "ja"}),
+    ("brands", {}),
+    ("brands", {"query": "fender"}),
+    ("categories", {}),
+    ("categories", {"shipping_region": "GB", "currency": "GBP"}),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs"), GAP14_REVERB_WIRE)
+def test_gap14_reverb_wire(method, kwargs, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.reverb, method)(**kwargs)
+    segment, _credits, floor = GAP14_REVERB[method]
+    assert seen == [(f"/api/v1/reverb/{segment}", kwargs, floor)]
+
+
+def test_gap14_reverb_every_endpoint_has_a_wire_case():
+    assert {m for m, _ in GAP14_REVERB_WIRE} == set(GAP14_REVERB)
+
+
+def test_gap14_reverb_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    rv = client.reverb
+    rv.search("fender stratocaster", condition="used", sort="price_low")
+    rv.listing(95766244)
+    rv.product("boss-ds-1-distortion")
+    rv.product_listings("boss-ds-1-distortion", condition="used")
+    rv.price_guide_search("boss ds-1")
+    rv.price_guide(881)
+    rv.price_guide_transactions(881)
+    rv.price_guide_history(881)
+    rv.shop("guitarpedalshoppe")
+    rv.shop_listings("guitarpedalshoppe")
+    rv.seller_feedback("guitarpedalshoppe")
+    rv.product_reviews(61)
+    rv.suggestions("fender jazz")
+    rv.brands("fender")
+    rv.categories()
+    assert seen == [
+        (
+            "/api/v1/reverb/search",
+            {"query": "fender stratocaster", "condition": "used", "sort": "price_low"},
+        ),
+        ("/api/v1/reverb/listing", {"id": 95766244}),
+        ("/api/v1/reverb/product", {"slug": "boss-ds-1-distortion"}),
+        ("/api/v1/reverb/product-listings", {"slug": "boss-ds-1-distortion", "condition": "used"}),
+        ("/api/v1/reverb/price-guide-search", {"query": "boss ds-1"}),
+        ("/api/v1/reverb/price-guide", {"price_guide_id": 881}),
+        ("/api/v1/reverb/price-guide-transactions", {"price_guide_id": 881}),
+        ("/api/v1/reverb/price-guide-history", {"price_guide_id": 881}),
+        ("/api/v1/reverb/shop", {"slug": "guitarpedalshoppe"}),
+        ("/api/v1/reverb/shop-listings", {"slug": "guitarpedalshoppe"}),
+        ("/api/v1/reverb/seller-feedback", {"slug": "guitarpedalshoppe"}),
+        ("/api/v1/reverb/product-reviews", {"product_id": 61}),
+        ("/api/v1/reverb/suggestions", {"query": "fender jazz"}),
+        ("/api/v1/reverb/brands", {"query": "fender"}),
+        ("/api/v1/reverb/categories", {}),
+    ]
+
+
+def test_gap14_reverb_one_of_is_enforced():
+    client = ScavioClient(api_key="sk_test")
+    for method in (
+        "listing",
+        "product",
+        "product_listings",
+        "shop",
+        "shop_listings",
+        "seller_feedback",
+        "product_reviews",
+    ):
+        with pytest.raises(ScavioError):
+            getattr(client.reverb, method)()
+    with pytest.raises(ScavioError):
+        client.reverb.listing(currency="GBP")
+    with pytest.raises(ScavioError):
+        client.reverb.shop_listings(status="sold")
+    with pytest.raises(ScavioError):
+        client.reverb.product_reviews(verified_only=True)
+
+
+def test_gap14_reverb_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    client = AsyncScavioClient(api_key="sk_test")
+    asyncio.run(client.reverb.search("fender stratocaster", page=2))
+    asyncio.run(client.reverb.categories())
+    asyncio.run(client.reverb.price_guide(881, conditions=["mint"]))
+    asyncio.run(client.reverb.product_reviews(slug="boss-ds-1-distortion"))
+    assert seen == [
+        ("/api/v1/reverb/search", {"query": "fender stratocaster", "page": 2}, 180.0),
+        ("/api/v1/reverb/categories", {}, 180.0),
+        ("/api/v1/reverb/price-guide", {"price_guide_id": 881, "conditions": ["mint"]}, 180.0),
+        ("/api/v1/reverb/product-reviews", {"slug": "boss-ds-1-distortion"}, 180.0),
+    ]
+
+
+def test_gap14_reverb_keeps_a_longer_client_timeout(monkeypatch):
+    seen: list[float] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(timeout)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ScavioClient(api_key="sk_test", timeout=300.0).reverb.listing(95766244)
+    assert seen == [300.0]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap14_reverb_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_ReverbNamespace", None) or mod._AsyncReverbNamespace
+    for method, (_segment, credits, _floor) in GAP14_REVERB.items():
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        if method == "listing":
+            assert "Costs 2 credits; 1 for a sold or ended listing" in doc
+        elif method == "product_reviews":
+            assert "Costs 1 credit by product_id, 2 by slug or url" in doc
+        else:
+            plural = "s" if credits != 1 else ""
+            assert f"Costs {credits} credit{plural}. Returns" in doc, method

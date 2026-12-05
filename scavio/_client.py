@@ -185,6 +185,7 @@ from ._namespaces_sync import (
     _RennerNamespace,
     _RentcafeNamespace,
     _RentcomNamespace,
+    _ReverbNamespace,
     _RiachueloNamespace,
     _RightmoveNamespace,
     _RockautoNamespace,
@@ -541,6 +542,7 @@ class ScavioClient:
         self.whatnot = _WhatnotNamespace(self)
         self.grailed = _GrailedNamespace(self)
         self.curtsy = _CurtsyNamespace(self)
+        self.reverb = _ReverbNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

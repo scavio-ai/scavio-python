@@ -187,6 +187,7 @@ from ._namespaces_async import (
     _AsyncRennerNamespace,
     _AsyncRentcafeNamespace,
     _AsyncRentcomNamespace,
+    _AsyncReverbNamespace,
     _AsyncRiachueloNamespace,
     _AsyncRightmoveNamespace,
     _AsyncRockautoNamespace,
@@ -536,6 +537,7 @@ class AsyncScavioClient:
         self.whatnot = _AsyncWhatnotNamespace(self)
         self.grailed = _AsyncGrailedNamespace(self)
         self.curtsy = _AsyncCurtsyNamespace(self)
+        self.reverb = _AsyncReverbNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

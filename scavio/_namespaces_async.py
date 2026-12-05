@@ -245,6 +245,7 @@ __all__ = [
     "_AsyncWhatnotNamespace",
     "_AsyncGrailedNamespace",
     "_AsyncCurtsyNamespace",
+    "_AsyncReverbNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -46207,3 +46208,420 @@ class _AsyncCurtsyNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("curtsy_trending", {}, extra)
+
+class _AsyncReverbNamespace:
+    """Reverb (reverb.com, the music gear marketplace for guitars, pedals, synths and pro audio; new, used and vintage) search, listing, product, product_listings, price_guide_search, price_guide, price_guide_transactions, price_guide_history, shop, shop_listings, seller_feedback, product_reviews, suggestions, brands and categories endpoints; prices in the buyer currency for a shipping region as shown by Reverb, Price Guide values as Reverb's estimated value as shown by Reverb, private shops by shop id and storefront slug only, and never who left feedback or a review. 1 credit each; listing 2 (1 sold or ended), shop and seller_feedback 2, product_reviews by slug or url 2."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: Optional[str] = None,
+        *,
+        sort: Optional[Literal["best_match", "newest", "price_low", "price_high"]] = None,
+        condition: Optional[str] = None,
+        make: Optional[Union[str, list[str]]] = None,
+        product_type: Optional[str] = None,
+        category: Optional[str] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        year_min: Optional[int] = None,
+        year_max: Optional[int] = None,
+        item_region: Optional[str] = None,
+        country_of_origin: Optional[str] = None,
+        deals: Optional[bool] = None,
+        on_sale: Optional[bool] = None,
+        free_shipping: Optional[bool] = None,
+        free_expedited_shipping: Optional[bool] = None,
+        accepts_offers: Optional[bool] = None,
+        local_pickup: Optional[bool] = None,
+        preferred_seller: Optional[bool] = None,
+        handmade: Optional[bool] = None,
+        sold: Optional[bool] = None,
+        filters: Optional[Union[str, list[str]]] = None,
+        page: Optional[int] = None,
+        currency: Optional[Literal["USD", "GBP", "EUR", "JPY", "AUD", "CAD"]] = None,
+        shipping_region: Optional[str] = None,
+        language: Optional[Literal["en", "de", "fr", "es", "it", "ja"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Reverb (reverb.com, the music gear marketplace for guitars, pedals, synths and pro audio; new, used and vintage). Scavio fetches the public Reverb page on request; data as shown by Reverb. Search Reverb listings: listings (listing_id, title, url, make, model, finish, condition {slug, label}, state (live, ordered, sold_out, ended), status, listing_type, published_at, bumped (promoted by its seller), price, price_display, currency, original_price (on sale, as shown), price_ribbon, typical_new_price_display, reverb_estimate_middle (Reverb's own estimate, as shown), shipping [{method, price, currency}], offers_enabled, inventory, product {product_id, slug}, categories, images, shop {shop_id, slug, country, business, preferred_seller, quick_shipper, quick_responder, feedback_count, rating_percent, return_policy; name, city and region only for business shops (Preferred Sellers and physical stores)}), count, total, total_pages, has_more, page, facets (groups with values, counts and the filter token each sets: categories, condition, brand, price, decades, year, ships to, seller location, deals, show only, buying options, country of origin, traits per category), sorts, applied. Sorts best_match, newest, price_low, price_high. sold true lists listings Reverb shows as sold, with their list price as shown and no sale date (dated sales: price-guide-transactions). 60 a page, up to 166 pages (about 9,960 results per search). Prices, shipping and totals are Reverb's own, converted to currency for a buyer in shipping_region (echoed with language). Private sellers are returned by shop id and storefront slug only: their shop name, city and description, every avatar, banner and user id, and the names of feedback authors, recipients and reviewers are never returned. Costs 1 credit. Failed calls are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search keywords. Optional when a filter is sent.
+            sort: best_match (default), newest (recently listed), price_low, price_high.
+            condition: One condition: new, used, brand-new, mint-inventory, b-stock, mint, excellent, very-good, good, fair, poor, non-functioning.
+            make: Brand slugs (brands[].slug), up to 5.
+            product_type: A root category slug (categories[].slug).
+            category: A subcategory slug (categories[].subcategories[].slug), with its product_type.
+            price_min: Lowest price, in currency.
+            price_max: Highest price, in currency.
+            year_min: Earliest model year.
+            year_max: Latest model year.
+            item_region: Seller location: a 2-letter country code (or US_CON).
+            country_of_origin: Where the item was made: a 2-letter country code.
+            deals: Reverb's Deals and Steals.
+            on_sale: Listings on sale (original_price and price_ribbon as shown).
+            free_shipping: Free shipping to the shipping region.
+            free_expedited_shipping: Free expedited shipping.
+            accepts_offers: Listings that accept offers.
+            local_pickup: Local pickup offered.
+            preferred_seller: Reverb Preferred Sellers only.
+            handmade: Handmade items.
+            sold: Listings Reverb shows as sold (list price as shown, no sale date).
+            filters: Filter tokens exactly as facets[].values[].filter gives them (e.g. trait_values=..., decades=...), up to 12.
+            page: Page, 1-based, 60 listings each, up to 166 (about 9,960 results per search, as on Reverb).
+            currency: Display currency: USD, GBP, EUR, JPY, AUD, CAD (default USD). Reverb converts each price to it.
+            shipping_region: The buyer's country as a 2-letter code (US, GB, DE, JP, AU, CA ...); default US_CON (Continental U.S.). Shipping prices and totals are Reverb's for this country, and listings that do not ship there are left out. A multi-country region is refused (400).
+            language: en, de, fr, es, it, ja (default en): translates Reverb's condition names and filter labels; listing titles stay as the seller wrote them.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("reverb_search", {"query": query, "sort": sort, "condition": condition, "make": make, "product_type": product_type, "category": category, "price_min": price_min, "price_max": price_max, "year_min": year_min, "year_max": year_max, "item_region": item_region, "country_of_origin": country_of_origin, "deals": deals, "on_sale": on_sale, "free_shipping": free_shipping, "free_expedited_shipping": free_expedited_shipping, "accepts_offers": accepts_offers, "local_pickup": local_pickup, "preferred_seller": preferred_seller, "handmade": handmade, "sold": sold, "filters": filters, "page": page, "currency": currency, "shipping_region": shipping_region, "language": language}, extra)
+
+    async def listing(
+        self,
+        id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        currency: Optional[Literal["USD", "GBP", "EUR", "JPY", "AUD", "CAD"]] = None,
+        shipping_region: Optional[str] = None,
+        language: Optional[Literal["en", "de", "fr", "es", "it", "ja"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Reverb (reverb.com, the music gear marketplace for guitars, pedals, synths and pro audio; new, used and vintage). Scavio fetches the public Reverb page on request; data as shown by Reverb. One Reverb listing by id or link: listing_id, live, title, url, state, status, listing_type, make, model, finish, condition, published_at, offers_enabled, sold_as_is, inventory, max_buyer_quantity, description (the seller's text, e-mail addresses and phone numbers removed), specs, categories, breadcrumbs, signals, views, watchers, offers, product, price_guide_id, images, shop (shop {shop_id, slug, country, business, preferred_seller, quick_shipper, quick_responder, feedback_count, rating_percent, return_policy; name, city and region only for business shops (Preferred Sellers and physical stores)}, joined, on_vacation), price, price_display, currency, original_price, price_ribbon, reverb_estimate_middle, shipping, local_pickup. A sold or ended listing answers live false with its title, images and the catalog product Reverb now shows instead (no price; 1 credit). Prices, shipping and totals are Reverb's own, converted to currency for a buyer in shipping_region (echoed with language). Private sellers are returned by shop id and storefront slug only: their shop name, city and description, every avatar, banner and user id, and the names of feedback authors, recipients and reviewers are never returned. Costs 2 credits (1 for a sold or ended listing). Failed calls are not charged; a not-found is charged.
+
+        Costs 2 credits; 1 for a sold or ended listing (live false, no price). credits_used in
+        the response is the exact charge. Returns the API response as a dict.
+
+        Args:
+            id: Listing id (listings[].listing_id, the number in reverb.com/item/<id>-...).
+            url: Or a reverb.com/item/ link.
+            currency: Display currency: USD, GBP, EUR, JPY, AUD, CAD (default USD). Reverb converts each price to it.
+            shipping_region: The buyer's country as a 2-letter code (US, GB, DE, JP, AU, CA ...); default US_CON (Continental U.S.). Shipping prices and totals are Reverb's for this country, and listings that do not ship there are left out. A multi-country region is refused (400).
+            language: en, de, fr, es, it, ja (default en): translates Reverb's condition names and filter labels; listing titles stay as the seller wrote them.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("reverb_listing", {"id": id, "url": url, "currency": currency, "shipping_region": shipping_region, "language": language}, extra)
+
+    async def product(
+        self,
+        slug: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Reverb (reverb.com, the music gear marketplace for guitars, pedals, synths and pro audio; new, used and vintage). Scavio fetches the public Reverb page on request; data as shown by Reverb. One catalog product (Reverb's product page) by slug or link: product_id, slug, title, url, brand, model, finishes, year, made_in, categories, breadcrumbs, specs, price_guide_ids [{price_guide_id, name}] (the input of the price-guide endpoints), reviews {count, average_rating}, images. Listings of the product with prices: product-listings. Costs 1 credit. Failed calls are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            slug: Product slug.
+            url: Or a reverb.com product link.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("reverb_product", {"slug": slug, "url": url}, extra)
+
+    async def product_listings(
+        self,
+        slug: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        condition: Optional[str] = None,
+        sort: Optional[Literal["default", "price_low", "price_high"]] = None,
+        page: Optional[int] = None,
+        currency: Optional[Literal["USD", "GBP", "EUR", "JPY", "AUD", "CAD"]] = None,
+        shipping_region: Optional[str] = None,
+        language: Optional[Literal["en", "de", "fr", "es", "it", "ja"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Reverb (reverb.com, the music gear marketplace for guitars, pedals, synths and pro audio; new, used and vintage). Scavio fetches the public Reverb page on request; data as shown by Reverb. Live listings of one catalog product (the product page's grid) by slug: listings (listing_id, title, url, make, model, finish, condition {slug, label}, state (live, ordered, sold_out, ended), status, listing_type, published_at, bumped (promoted by its seller), price, price_display, currency, original_price (on sale, as shown), price_ribbon, typical_new_price_display, reverb_estimate_middle (Reverb's own estimate, as shown), shipping [{method, price, currency}], offers_enabled, inventory, product {product_id, slug}, categories, images, shop {shop_id, slug, country, business, preferred_seller, quick_shipper, quick_responder, feedback_count, rating_percent, return_policy; name, city and region only for business shops (Preferred Sellers and physical stores)}), total, condition_counts, page, has_more; condition all, new, used or one condition; sort default, price_low, price_high (Reverb's order). 30 a page. Prices, shipping and totals are Reverb's own, converted to currency for a buyer in shipping_region (echoed with language). Private sellers are returned by shop id and storefront slug only: their shop name, city and description, every avatar, banner and user id, and the names of feedback authors, recipients and reviewers are never returned. Costs 1 credit. Failed calls are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            slug: Product slug.
+            url: Or a reverb.com product link.
+            condition: all (default), new, used (used and B-Stock), or one condition (mint, excellent, very-good, good, fair, poor, b-stock ...).
+            sort: default (Reverb's order), price_low, price_high.
+            page: Page, 1-based, 30 listings each.
+            currency: Display currency: USD, GBP, EUR, JPY, AUD, CAD (default USD). Reverb converts each price to it.
+            shipping_region: The buyer's country as a 2-letter code (US, GB, DE, JP, AU, CA ...); default US_CON (Continental U.S.). Shipping prices and totals are Reverb's for this country, and listings that do not ship there are left out. A multi-country region is refused (400).
+            language: en, de, fr, es, it, ja (default en): translates Reverb's condition names and filter labels; listing titles stay as the seller wrote them.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("reverb_product_listings", {"slug": slug, "url": url, "condition": condition, "sort": sort, "page": page, "currency": currency, "shipping_region": shipping_region, "language": language}, extra)
+
+    async def price_guide_search(
+        self,
+        query: str,
+        *,
+        page: Optional[int] = None,
+        page_size: Optional[int] = None,
+        country: Optional[str] = None,
+        currency: Optional[Literal["USD", "GBP", "EUR", "JPY", "AUD", "CAD"]] = None,
+        shipping_region: Optional[str] = None,
+        language: Optional[Literal["en", "de", "fr", "es", "it", "ja"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Reverb (reverb.com, the music gear marketplace for guitars, pedals, synths and pro audio; new, used and vintage). Scavio fetches the public Reverb page on request; data as shown by Reverb. Find catalog products by name for Reverb's Price Guide: products [{product_id, slug, title, url, brand, finishes, price_guide_ids, image, estimated_value [{condition, low, high, currency}]}], total, page, has_more, most sold first (Reverb's order). Values are those Reverb's Price Guide shows (Reverb's estimated value, as shown by Reverb), converted to currency. Costs 1 credit. Failed calls are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Product name or model.
+            page: Page, 1-based, page_size products each.
+            page_size: Products per page, 1-24 (default 9).
+            country: Seller country of the sales Reverb's Price Guide uses (default US, where nearly all of its sales are).
+            currency: Display currency: USD, GBP, EUR, JPY, AUD, CAD (default USD). Reverb converts each price to it.
+            shipping_region: The buyer's country as a 2-letter code (US, GB, DE, JP, AU, CA ...); default US_CON (Continental U.S.). Shipping prices and totals are Reverb's for this country, and listings that do not ship there are left out. A multi-country region is refused (400).
+            language: en, de, fr, es, it, ja (default en): translates Reverb's condition names and filter labels; listing titles stay as the seller wrote them.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("reverb_price_guide_search", {"query": query, "page": page, "page_size": page_size, "country": country, "currency": currency, "shipping_region": shipping_region, "language": language}, extra)
+
+    async def price_guide(
+        self,
+        price_guide_id: Union[str, int],
+        *,
+        conditions: Optional[list[Literal["mint", "excellent", "very-good", "good", "fair", "poor"]]] = None,
+        country: Optional[str] = None,
+        currency: Optional[Literal["USD", "GBP", "EUR", "JPY", "AUD", "CAD"]] = None,
+        shipping_region: Optional[str] = None,
+        language: Optional[Literal["en", "de", "fr", "es", "it", "ja"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Reverb (reverb.com, the music gear marketplace for guitars, pedals, synths and pro audio; new, used and vintage). Scavio fetches the public Reverb page on request; data as shown by Reverb. Reverb's estimated value for one Price Guide id: estimates [{condition, shown, low, middle, high, low_30_days_ago, middle_30_days_ago, high_30_days_ago, currency}] per used condition, estimates_shown (false when Reverb shows no estimate for the product). Values are those Reverb's Price Guide shows (Reverb's estimated value, as shown by Reverb), converted to currency. Costs 1 credit. Failed calls are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            price_guide_id: Price Guide id (price_guide_ids[] of price_guide_search, product or listing; e.g. 881 = Boss DS-1).
+            conditions: Used conditions: mint, excellent, very-good, good, fair, poor (default mint, excellent, very-good, good, as Reverb's Price Guide shows).
+            country: Seller country of the sales Reverb's Price Guide uses (default US, where nearly all of its sales are).
+            currency: Display currency: USD, GBP, EUR, JPY, AUD, CAD (default USD). Reverb converts each price to it.
+            shipping_region: The buyer's country as a 2-letter code (US, GB, DE, JP, AU, CA ...); default US_CON (Continental U.S.). Shipping prices and totals are Reverb's for this country, and listings that do not ship there are left out. A multi-country region is refused (400).
+            language: en, de, fr, es, it, ja (default en): translates Reverb's condition names and filter labels; listing titles stay as the seller wrote them.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("reverb_price_guide", {"price_guide_id": price_guide_id, "conditions": conditions, "country": country, "currency": currency, "shipping_region": shipping_region, "language": language}, extra)
+
+    async def price_guide_transactions(
+        self,
+        price_guide_id: Union[str, int],
+        *,
+        conditions: Optional[list[Literal["mint", "excellent", "very-good", "good", "fair", "poor"]]] = None,
+        country: Optional[str] = None,
+        since: Optional[str] = None,
+        page: Optional[int] = None,
+        page_size: Optional[int] = None,
+        currency: Optional[Literal["USD", "GBP", "EUR", "JPY", "AUD", "CAD"]] = None,
+        shipping_region: Optional[str] = None,
+        language: Optional[Literal["en", "de", "fr", "es", "it", "ja"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Reverb (reverb.com, the music gear marketplace for guitars, pedals, synths and pro audio; new, used and vintage). Scavio fetches the public Reverb page on request; data as shown by Reverb. Completed sales in Reverb's Price Guide for one Price Guide id, newest first: transactions [{date, condition, price, price_display, currency, listing_id}], total, page, has_more. The item price as Reverb's Price Guide shows it (shipping and tax excluded). Rows carry no buyer or seller. Values are those Reverb's Price Guide shows (Reverb's estimated value, as shown by Reverb), converted to currency. Costs 1 credit. Failed calls are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            price_guide_id: Price Guide id (price_guide_ids[] of price_guide_search, product or listing; e.g. 881 = Boss DS-1).
+            conditions: Used conditions: mint, excellent, very-good, good, fair, poor (default mint, excellent, very-good, good, as Reverb's Price Guide shows).
+            country: Seller country of the sales Reverb's Price Guide uses (default US, where nearly all of its sales are).
+            since: Only sales from this date (YYYY-MM-DD).
+            page: Page, 1-based, page_size sales each.
+            page_size: Sales per page, 1-50 (default 20).
+            currency: Display currency: USD, GBP, EUR, JPY, AUD, CAD (default USD). Reverb converts each price to it.
+            shipping_region: The buyer's country as a 2-letter code (US, GB, DE, JP, AU, CA ...); default US_CON (Continental U.S.). Shipping prices and totals are Reverb's for this country, and listings that do not ship there are left out. A multi-country region is refused (400).
+            language: en, de, fr, es, it, ja (default en): translates Reverb's condition names and filter labels; listing titles stay as the seller wrote them.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("reverb_price_guide_transactions", {"price_guide_id": price_guide_id, "conditions": conditions, "country": country, "since": since, "page": page, "page_size": page_size, "currency": currency, "shipping_region": shipping_region, "language": language}, extra)
+
+    async def price_guide_history(
+        self,
+        price_guide_id: Union[str, int],
+        *,
+        conditions: Optional[list[Literal["mint", "excellent", "very-good", "good", "fair", "poor"]]] = None,
+        country: Optional[str] = None,
+        since: Optional[str] = None,
+        currency: Optional[Literal["USD", "GBP", "EUR", "JPY", "AUD", "CAD"]] = None,
+        shipping_region: Optional[str] = None,
+        language: Optional[Literal["en", "de", "fr", "es", "it", "ja"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Reverb (reverb.com, the music gear marketplace for guitars, pedals, synths and pro audio; new, used and vintage). Scavio fetches the public Reverb page on request; data as shown by Reverb. Monthly sales of one Price Guide id as Reverb's Price Guide chart shows them: months [{month, sales, average_price, average_price_display, currency}] (months without sales are absent), since. Values are those Reverb's Price Guide shows (Reverb's estimated value, as shown by Reverb), converted to currency. Costs 1 credit. Failed calls are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            price_guide_id: Price Guide id (price_guide_ids[] of price_guide_search, product or listing; e.g. 881 = Boss DS-1).
+            conditions: Used conditions: mint, excellent, very-good, good, fair, poor (default mint, excellent, very-good, good, as Reverb's Price Guide shows).
+            country: Seller country of the sales Reverb's Price Guide uses (default US, where nearly all of its sales are).
+            since: First month (YYYY-MM-DD; default the first day of the month two years ago).
+            currency: Display currency: USD, GBP, EUR, JPY, AUD, CAD (default USD). Reverb converts each price to it.
+            shipping_region: The buyer's country as a 2-letter code (US, GB, DE, JP, AU, CA ...); default US_CON (Continental U.S.). Shipping prices and totals are Reverb's for this country, and listings that do not ship there are left out. A multi-country region is refused (400).
+            language: en, de, fr, es, it, ja (default en): translates Reverb's condition names and filter labels; listing titles stay as the seller wrote them.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("reverb_price_guide_history", {"price_guide_id": price_guide_id, "conditions": conditions, "country": country, "since": since, "currency": currency, "shipping_region": shipping_region, "language": language}, extra)
+
+    async def shop(
+        self,
+        slug: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        currency: Optional[Literal["USD", "GBP", "EUR", "JPY", "AUD", "CAD"]] = None,
+        shipping_region: Optional[str] = None,
+        language: Optional[Literal["en", "de", "fr", "es", "it", "ja"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Reverb (reverb.com, the music gear marketplace for guitars, pedals, synths and pro audio; new, used and vintage). Scavio fetches the public Reverb page on request; data as shown by Reverb. One Reverb shop by storefront slug or link: shop_id, slug, url, country, business, physical_store, preferred_seller, quick_shipper, quick_responder, on_vacation, feedback_count, rating_percent, return_policy {new_days, used_days}, live_listings (live listings that ship to shipping_region); business shops also name, city, region and description. Private sellers are returned by shop id and storefront slug only: their shop name, city and description, every avatar, banner and user id, and the names of feedback authors, recipients and reviewers are never returned. Costs 2 credits. Failed calls are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            slug: Shop slug.
+            url: Or a reverb.com shop link.
+            currency: Display currency: USD, GBP, EUR, JPY, AUD, CAD (default USD). Reverb converts each price to it.
+            shipping_region: The buyer's country as a 2-letter code (US, GB, DE, JP, AU, CA ...); default US_CON (Continental U.S.). Shipping prices and totals are Reverb's for this country, and listings that do not ship there are left out. A multi-country region is refused (400).
+            language: en, de, fr, es, it, ja (default en): translates Reverb's condition names and filter labels; listing titles stay as the seller wrote them.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("reverb_shop", {"slug": slug, "url": url, "currency": currency, "shipping_region": shipping_region, "language": language}, extra)
+
+    async def shop_listings(
+        self,
+        slug: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        status: Optional[Literal["live", "sold", "all"]] = None,
+        page: Optional[int] = None,
+        currency: Optional[Literal["USD", "GBP", "EUR", "JPY", "AUD", "CAD"]] = None,
+        shipping_region: Optional[str] = None,
+        language: Optional[Literal["en", "de", "fr", "es", "it", "ja"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Reverb (reverb.com, the music gear marketplace for guitars, pedals, synths and pro audio; new, used and vintage). Scavio fetches the public Reverb page on request; data as shown by Reverb. A shop's listings by slug: status live (default), sold (sold and ended) or all, as the shop page lists them: listings (listing_id, title, url, make, model, finish, condition {slug, label}, state (live, ordered, sold_out, ended), status, listing_type, published_at, bumped (promoted by its seller), price, price_display, currency, original_price (on sale, as shown), price_ribbon, typical_new_price_display, reverb_estimate_middle (Reverb's own estimate, as shown), shipping [{method, price, currency}], offers_enabled, inventory, product {product_id, slug}, categories, images), total, page, has_more, 45 a page. Sold rows carry the list price as shown and no sale date. Prices, shipping and totals are Reverb's own, converted to currency for a buyer in shipping_region (echoed with language). Costs 1 credit. Failed calls are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            slug: Shop slug.
+            url: Or a reverb.com shop link.
+            status: live (default), sold (sold and ended) or all (live, sold and ended, as the shop page lists them with sold shown).
+            page: Page, 1-based, 45 listings each.
+            currency: Display currency: USD, GBP, EUR, JPY, AUD, CAD (default USD). Reverb converts each price to it.
+            shipping_region: The buyer's country as a 2-letter code (US, GB, DE, JP, AU, CA ...); default US_CON (Continental U.S.). Shipping prices and totals are Reverb's for this country, and listings that do not ship there are left out. A multi-country region is refused (400).
+            language: en, de, fr, es, it, ja (default en): translates Reverb's condition names and filter labels; listing titles stay as the seller wrote them.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("reverb_shop_listings", {"slug": slug, "url": url, "status": status, "page": page, "currency": currency, "shipping_region": shipping_region, "language": language}, extra)
+
+    async def seller_feedback(
+        self,
+        slug: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        type: Optional[Literal["all", "as_seller", "as_buyer"]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Reverb (reverb.com, the music gear marketplace for guitars, pedals, synths and pro audio; new, used and vintage). Scavio fetches the public Reverb page on request; data as shown by Reverb. Feedback a shop's owner received on Reverb, newest first, by shop slug: feedback [{rating (1-5), message, date, item_title, received_as (seller or buyer)}], total, rating_percent, feedback_count, page, has_more. Author and recipient names and the seller's replies are never returned; e-mail addresses and phone numbers in messages are removed. Costs 2 credits. Failed calls are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            slug: Shop slug.
+            url: Or a reverb.com shop link.
+            type: all (default), as_seller or as_buyer: feedback the shop's owner received in that role.
+            page: Page, 1-based, page_size entries each.
+            page_size: Entries per page, 1-50 (default 10).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("reverb_seller_feedback", {"slug": slug, "url": url, "type": type, "page": page, "page_size": page_size}, extra)
+
+    async def product_reviews(
+        self,
+        product_id: Optional[Union[str, int]] = None,
+        *,
+        slug: Optional[str] = None,
+        url: Optional[str] = None,
+        page: Optional[int] = None,
+        verified_only: Optional[bool] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Reverb (reverb.com, the music gear marketplace for guitars, pedals, synths and pro audio; new, used and vintage). Scavio fetches the public Reverb page on request; data as shown by Reverb. Reviews of one catalog product by product_id or slug, 5 a page in Reverb's order: reviews [{review_id, title, body, rating, date, helpful_votes, verified_purchase}], review_count, average_rating, ratings (distribution), total, page, has_more. Reviewer names and avatars are never returned. Costs 1 credit by product_id, 2 by slug or url. Failed calls are not charged; a not-found is charged.
+
+        Costs 1 credit by product_id, 2 by slug or url (the product page is read first).
+        credits_used in the response is the exact charge. Returns the API response as a dict.
+
+        Args:
+            product_id: Product id (product.product_id, listings[].product.product_id; e.g. 61 = Boss DS-1).
+            slug: Product slug.
+            url: Or a reverb.com product link.
+            page: Page, 1-based, 5 reviews each.
+            verified_only: Only reviews Reverb marks as purchased on Reverb.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("reverb_product_reviews", {"product_id": product_id, "slug": slug, "url": url, "page": page, "verified_only": verified_only}, extra)
+
+    async def suggestions(
+        self,
+        query: str,
+        *,
+        currency: Optional[Literal["USD", "GBP", "EUR", "JPY", "AUD", "CAD"]] = None,
+        shipping_region: Optional[str] = None,
+        language: Optional[Literal["en", "de", "fr", "es", "it", "ja"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Reverb (reverb.com, the music gear marketplace for guitars, pedals, synths and pro audio; new, used and vintage). Scavio fetches the public Reverb page on request; data as shown by Reverb. The search suggestions Reverb shows for the start of a search: suggestions [{query, listing_ids}], count. Costs 1 credit. Failed calls are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: The start of a search.
+            currency: Display currency: USD, GBP, EUR, JPY, AUD, CAD (default USD). Reverb converts each price to it.
+            shipping_region: The buyer's country as a 2-letter code (US, GB, DE, JP, AU, CA ...); default US_CON (Continental U.S.). Shipping prices and totals are Reverb's for this country, and listings that do not ship there are left out. A multi-country region is refused (400).
+            language: en, de, fr, es, it, ja (default en): translates Reverb's condition names and filter labels; listing titles stay as the seller wrote them.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("reverb_suggestions", {"query": query, "currency": currency, "shipping_region": shipping_region, "language": language}, extra)
+
+    async def brands(
+        self,
+        query: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Reverb (reverb.com, the music gear marketplace for guitars, pedals, synths and pro audio; new, used and vintage). Scavio fetches the public Reverb page on request; data as shown by Reverb. Reverb's brand directory, A to Z (about 995 makes): brands [{name, slug, url}], total, count; query filters by name or slug. slug is the make filter of search. Costs 1 credit. Failed calls are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Brands whose name or slug contains this text.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("reverb_brands", {"query": query}, extra)
+
+    async def categories(
+        self,
+        *,
+        currency: Optional[Literal["USD", "GBP", "EUR", "JPY", "AUD", "CAD"]] = None,
+        shipping_region: Optional[str] = None,
+        language: Optional[Literal["en", "de", "fr", "es", "it", "ja"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Reverb (reverb.com, the music gear marketplace for guitars, pedals, synths and pro audio; new, used and vintage). Scavio fetches the public Reverb page on request; data as shown by Reverb. Reverb's category tree with live listing counts for the shipping region: categories [{slug, name, count, filter, subcategories [{slug, name, count, filter}]}], count. slug is the product_type (root) or category (subcategory) of search. Costs 1 credit. Failed calls are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            currency: Display currency: USD, GBP, EUR, JPY, AUD, CAD (default USD). Reverb converts each price to it.
+            shipping_region: The buyer's country as a 2-letter code (US, GB, DE, JP, AU, CA ...); default US_CON (Continental U.S.). Shipping prices and totals are Reverb's for this country, and listings that do not ship there are left out. A multi-country region is refused (400).
+            language: en, de, fr, es, it, ja (default en): translates Reverb's condition names and filter labels; listing titles stay as the seller wrote them.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("reverb_categories", {"currency": currency, "shipping_region": shipping_region, "language": language}, extra)

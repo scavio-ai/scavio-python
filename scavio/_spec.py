@@ -64845,6 +64845,1065 @@ _CURTSY_ENDPOINTS: tuple[Endpoint, ...] = (
     ),
 )
 
+# ====== gap batch 14 2026-12-05: Reverb ======
+# From backend src/routes/reverb.ts (each OpenAPI description is the summary, prefixed with the site line, and
+# each schema field description the param doc, verbatim; the typical-answer / client-timeout sentences dropped)
+# and src/lib/credit-costs.ts reverbCreditCost (1 credit; listing 2, 1 for a sold or ended listing; shop and
+# seller_feedback 2; product_reviews 2 by slug or url, 1 by product_id; listing and product_reviews carried as
+# credits_note, credits the floor). Timeout floor 180 s. listing takes id or url, product, product_listings,
+# shop, shop_listings and seller_feedback slug or url, product_reviews product_id, slug or url (one_of; the
+# server rejects more than one). Price Guide values are Reverb's estimated value, as shown by Reverb.
+
+_REVERB_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="reverb_search",
+        namespace="reverb",
+        method="search",
+        http="POST",
+        path="/api/v1/reverb/search",
+        summary=(
+            "Reverb (reverb.com, the music gear marketplace for guitars, pedals, synths and pro "
+            "audio; new, used and vintage). Scavio fetches the public Reverb page on request; data as"
+            " shown by Reverb. Search Reverb listings: listings (listing_id, title, url, make, model,"
+            " finish, condition {slug, label}, state (live, ordered, sold_out, ended), status, "
+            "listing_type, published_at, bumped (promoted by its seller), price, price_display, "
+            "currency, original_price (on sale, as shown), price_ribbon, typical_new_price_display, "
+            "reverb_estimate_middle (Reverb's own estimate, as shown), shipping [{method, price, "
+            "currency}], offers_enabled, inventory, product {product_id, slug}, categories, images, "
+            "shop {shop_id, slug, country, business, preferred_seller, quick_shipper, "
+            "quick_responder, feedback_count, rating_percent, return_policy; name, city and region "
+            "only for business shops (Preferred Sellers and physical stores)}), count, total, "
+            "total_pages, has_more, page, facets (groups with values, counts and the filter token "
+            "each sets: categories, condition, brand, price, decades, year, ships to, seller "
+            "location, deals, show only, buying options, country of origin, traits per category), "
+            "sorts, applied. Sorts best_match, newest, price_low, price_high. sold true lists "
+            "listings Reverb shows as sold, with their list price as shown and no sale date (dated "
+            "sales: price-guide-transactions). 60 a page, up to 166 pages (about 9,960 results per "
+            "search). Prices, shipping and totals are Reverb's own, converted to currency for a buyer"
+            " in shipping_region (echoed with language). Private sellers are returned by shop id and "
+            "storefront slug only: their shop name, city and description, every avatar, banner and "
+            "user id, and the names of feedback authors, recipients and reviewers are never returned."
+            " Costs 1 credit. Failed calls are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "Optional[str]",
+                positional=True,
+                doc="Search keywords. Optional when a filter is sent.",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["best_match", "newest", "price_low", "price_high"]]',
+                doc="best_match (default), newest (recently listed), price_low, price_high.",
+            ),
+            Param(
+                "condition",
+                "Optional[str]",
+                doc=(
+                    "One condition: new, used, brand-new, mint-inventory, b-stock, mint, excellent, "
+                    "very-good, good, fair, poor, non-functioning."
+                ),
+            ),
+            Param(
+                "make",
+                "Optional[Union[str, list[str]]]",
+                doc="Brand slugs (brands[].slug), up to 5.",
+            ),
+            Param(
+                "product_type",
+                "Optional[str]",
+                doc="A root category slug (categories[].slug).",
+            ),
+            Param(
+                "category",
+                "Optional[str]",
+                doc="A subcategory slug (categories[].subcategories[].slug), with its product_type.",
+            ),
+            Param(
+                "price_min",
+                "Optional[float]",
+                doc="Lowest price, in currency.",
+            ),
+            Param(
+                "price_max",
+                "Optional[float]",
+                doc="Highest price, in currency.",
+            ),
+            Param(
+                "year_min",
+                "Optional[int]",
+                doc="Earliest model year.",
+            ),
+            Param(
+                "year_max",
+                "Optional[int]",
+                doc="Latest model year.",
+            ),
+            Param(
+                "item_region",
+                "Optional[str]",
+                doc="Seller location: a 2-letter country code (or US_CON).",
+            ),
+            Param(
+                "country_of_origin",
+                "Optional[str]",
+                doc="Where the item was made: a 2-letter country code.",
+            ),
+            Param(
+                "deals",
+                "Optional[bool]",
+                doc="Reverb's Deals and Steals.",
+            ),
+            Param(
+                "on_sale",
+                "Optional[bool]",
+                doc="Listings on sale (original_price and price_ribbon as shown).",
+            ),
+            Param(
+                "free_shipping",
+                "Optional[bool]",
+                doc="Free shipping to the shipping region.",
+            ),
+            Param(
+                "free_expedited_shipping",
+                "Optional[bool]",
+                doc="Free expedited shipping.",
+            ),
+            Param(
+                "accepts_offers",
+                "Optional[bool]",
+                doc="Listings that accept offers.",
+            ),
+            Param(
+                "local_pickup",
+                "Optional[bool]",
+                doc="Local pickup offered.",
+            ),
+            Param(
+                "preferred_seller",
+                "Optional[bool]",
+                doc="Reverb Preferred Sellers only.",
+            ),
+            Param(
+                "handmade",
+                "Optional[bool]",
+                doc="Handmade items.",
+            ),
+            Param(
+                "sold",
+                "Optional[bool]",
+                doc="Listings Reverb shows as sold (list price as shown, no sale date).",
+            ),
+            Param(
+                "filters",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "Filter tokens exactly as facets[].values[].filter gives them (e.g. "
+                    "trait_values=..., decades=...), up to 12."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc=(
+                    "Page, 1-based, 60 listings each, up to 166 (about 9,960 results per search, as "
+                    "on Reverb)."
+                ),
+            ),
+            Param(
+                "currency",
+                'Optional[Literal["USD", "GBP", "EUR", "JPY", "AUD", "CAD"]]',
+                doc=(
+                    "Display currency: USD, GBP, EUR, JPY, AUD, CAD (default USD). Reverb converts "
+                    "each price to it."
+                ),
+            ),
+            Param(
+                "shipping_region",
+                "Optional[str]",
+                doc=(
+                    "The buyer's country as a 2-letter code (US, GB, DE, JP, AU, CA ...); default "
+                    "US_CON (Continental U.S.). Shipping prices and totals are Reverb's for this "
+                    "country, and listings that do not ship there are left out. A multi-country "
+                    "region is refused (400)."
+                ),
+            ),
+            Param(
+                "language",
+                'Optional[Literal["en", "de", "fr", "es", "it", "ja"]]',
+                doc=(
+                    "en, de, fr, es, it, ja (default en): translates Reverb's condition names and "
+                    "filter labels; listing titles stay as the seller wrote them."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="reverb_listing",
+        namespace="reverb",
+        method="listing",
+        http="POST",
+        path="/api/v1/reverb/listing",
+        summary=(
+            "Reverb (reverb.com, the music gear marketplace for guitars, pedals, synths and pro "
+            "audio; new, used and vintage). Scavio fetches the public Reverb page on request; data as"
+            " shown by Reverb. One Reverb listing by id or link: listing_id, live, title, url, state,"
+            " status, listing_type, make, model, finish, condition, published_at, offers_enabled, "
+            "sold_as_is, inventory, max_buyer_quantity, description (the seller's text, e-mail "
+            "addresses and phone numbers removed), specs, categories, breadcrumbs, signals, views, "
+            "watchers, offers, product, price_guide_id, images, shop (shop {shop_id, slug, country, "
+            "business, preferred_seller, quick_shipper, quick_responder, feedback_count, "
+            "rating_percent, return_policy; name, city and region only for business shops (Preferred "
+            "Sellers and physical stores)}, joined, on_vacation), price, price_display, currency, "
+            "original_price, price_ribbon, reverb_estimate_middle, shipping, local_pickup. A sold or "
+            "ended listing answers live false with its title, images and the catalog product Reverb "
+            "now shows instead (no price; 1 credit). Prices, shipping and totals are Reverb's own, "
+            "converted to currency for a buyer in shipping_region (echoed with language). Private "
+            "sellers are returned by shop id and storefront slug only: their shop name, city and "
+            "description, every avatar, banner and user id, and the names of feedback authors, "
+            "recipients and reviewers are never returned. Costs 2 credits (1 for a sold or ended "
+            "listing). Failed calls are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="Listing id (listings[].listing_id, the number in reverb.com/item/<id>-...).",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="Or a reverb.com/item/ link.",
+            ),
+            Param(
+                "currency",
+                'Optional[Literal["USD", "GBP", "EUR", "JPY", "AUD", "CAD"]]',
+                doc=(
+                    "Display currency: USD, GBP, EUR, JPY, AUD, CAD (default USD). Reverb converts "
+                    "each price to it."
+                ),
+            ),
+            Param(
+                "shipping_region",
+                "Optional[str]",
+                doc=(
+                    "The buyer's country as a 2-letter code (US, GB, DE, JP, AU, CA ...); default "
+                    "US_CON (Continental U.S.). Shipping prices and totals are Reverb's for this "
+                    "country, and listings that do not ship there are left out. A multi-country "
+                    "region is refused (400)."
+                ),
+            ),
+            Param(
+                "language",
+                'Optional[Literal["en", "de", "fr", "es", "it", "ja"]]',
+                doc=(
+                    "en, de, fr, es, it, ja (default en): translates Reverb's condition names and "
+                    "filter labels; listing titles stay as the seller wrote them."
+                ),
+            ),
+        ),
+        one_of=(("id", "url"),),
+        credits=1,
+        credits_note=(
+            "Costs 2 credits; 1 for a sold or ended listing (live false, no price). credits_used in "
+            "the response is the exact charge."
+        ),
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="reverb_product",
+        namespace="reverb",
+        method="product",
+        http="POST",
+        path="/api/v1/reverb/product",
+        summary=(
+            "Reverb (reverb.com, the music gear marketplace for guitars, pedals, synths and pro "
+            "audio; new, used and vintage). Scavio fetches the public Reverb page on request; data as"
+            " shown by Reverb. One catalog product (Reverb's product page) by slug or link: "
+            "product_id, slug, title, url, brand, model, finishes, year, made_in, categories, "
+            "breadcrumbs, specs, price_guide_ids [{price_guide_id, name}] (the input of the "
+            "price-guide endpoints), reviews {count, average_rating}, images. Listings of the product"
+            " with prices: product-listings. Costs 1 credit. Failed calls are not charged; a "
+            "not-found is charged."
+        ),
+        params=(
+            Param(
+                "slug",
+                "Optional[str]",
+                positional=True,
+                doc="Product slug.",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="Or a reverb.com product link.",
+            ),
+        ),
+        one_of=(("slug", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="reverb_product_listings",
+        namespace="reverb",
+        method="product_listings",
+        http="POST",
+        path="/api/v1/reverb/product-listings",
+        summary=(
+            "Reverb (reverb.com, the music gear marketplace for guitars, pedals, synths and pro "
+            "audio; new, used and vintage). Scavio fetches the public Reverb page on request; data as"
+            " shown by Reverb. Live listings of one catalog product (the product page's grid) by "
+            "slug: listings (listing_id, title, url, make, model, finish, condition {slug, label}, "
+            "state (live, ordered, sold_out, ended), status, listing_type, published_at, bumped "
+            "(promoted by its seller), price, price_display, currency, original_price (on sale, as "
+            "shown), price_ribbon, typical_new_price_display, reverb_estimate_middle (Reverb's own "
+            "estimate, as shown), shipping [{method, price, currency}], offers_enabled, inventory, "
+            "product {product_id, slug}, categories, images, shop {shop_id, slug, country, business, "
+            "preferred_seller, quick_shipper, quick_responder, feedback_count, rating_percent, "
+            "return_policy; name, city and region only for business shops (Preferred Sellers and "
+            "physical stores)}), total, condition_counts, page, has_more; condition all, new, used or"
+            " one condition; sort default, price_low, price_high (Reverb's order). 30 a page. Prices,"
+            " shipping and totals are Reverb's own, converted to currency for a buyer in "
+            "shipping_region (echoed with language). Private sellers are returned by shop id and "
+            "storefront slug only: their shop name, city and description, every avatar, banner and "
+            "user id, and the names of feedback authors, recipients and reviewers are never returned."
+            " Costs 1 credit. Failed calls are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "slug",
+                "Optional[str]",
+                positional=True,
+                doc="Product slug.",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="Or a reverb.com product link.",
+            ),
+            Param(
+                "condition",
+                "Optional[str]",
+                doc=(
+                    "all (default), new, used (used and B-Stock), or one condition (mint, excellent, "
+                    "very-good, good, fair, poor, b-stock ...)."
+                ),
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["default", "price_low", "price_high"]]',
+                doc="default (Reverb's order), price_low, price_high.",
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page, 1-based, 30 listings each.",
+            ),
+            Param(
+                "currency",
+                'Optional[Literal["USD", "GBP", "EUR", "JPY", "AUD", "CAD"]]',
+                doc=(
+                    "Display currency: USD, GBP, EUR, JPY, AUD, CAD (default USD). Reverb converts "
+                    "each price to it."
+                ),
+            ),
+            Param(
+                "shipping_region",
+                "Optional[str]",
+                doc=(
+                    "The buyer's country as a 2-letter code (US, GB, DE, JP, AU, CA ...); default "
+                    "US_CON (Continental U.S.). Shipping prices and totals are Reverb's for this "
+                    "country, and listings that do not ship there are left out. A multi-country "
+                    "region is refused (400)."
+                ),
+            ),
+            Param(
+                "language",
+                'Optional[Literal["en", "de", "fr", "es", "it", "ja"]]',
+                doc=(
+                    "en, de, fr, es, it, ja (default en): translates Reverb's condition names and "
+                    "filter labels; listing titles stay as the seller wrote them."
+                ),
+            ),
+        ),
+        one_of=(("slug", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="reverb_price_guide_search",
+        namespace="reverb",
+        method="price_guide_search",
+        http="POST",
+        path="/api/v1/reverb/price-guide-search",
+        summary=(
+            "Reverb (reverb.com, the music gear marketplace for guitars, pedals, synths and pro "
+            "audio; new, used and vintage). Scavio fetches the public Reverb page on request; data as"
+            " shown by Reverb. Find catalog products by name for Reverb's Price Guide: products "
+            "[{product_id, slug, title, url, brand, finishes, price_guide_ids, image, estimated_value"
+            " [{condition, low, high, currency}]}], total, page, has_more, most sold first (Reverb's "
+            "order). Values are those Reverb's Price Guide shows (Reverb's estimated value, as shown "
+            "by Reverb), converted to currency. Costs 1 credit. Failed calls are not charged; a "
+            "not-found is charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Product name or model.",
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page, 1-based, page_size products each.",
+            ),
+            Param(
+                "page_size",
+                "Optional[int]",
+                doc="Products per page, 1-24 (default 9).",
+            ),
+            Param(
+                "country",
+                "Optional[str]",
+                doc=(
+                    "Seller country of the sales Reverb's Price Guide uses (default US, where nearly "
+                    "all of its sales are)."
+                ),
+            ),
+            Param(
+                "currency",
+                'Optional[Literal["USD", "GBP", "EUR", "JPY", "AUD", "CAD"]]',
+                doc=(
+                    "Display currency: USD, GBP, EUR, JPY, AUD, CAD (default USD). Reverb converts "
+                    "each price to it."
+                ),
+            ),
+            Param(
+                "shipping_region",
+                "Optional[str]",
+                doc=(
+                    "The buyer's country as a 2-letter code (US, GB, DE, JP, AU, CA ...); default "
+                    "US_CON (Continental U.S.). Shipping prices and totals are Reverb's for this "
+                    "country, and listings that do not ship there are left out. A multi-country "
+                    "region is refused (400)."
+                ),
+            ),
+            Param(
+                "language",
+                'Optional[Literal["en", "de", "fr", "es", "it", "ja"]]',
+                doc=(
+                    "en, de, fr, es, it, ja (default en): translates Reverb's condition names and "
+                    "filter labels; listing titles stay as the seller wrote them."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="reverb_price_guide",
+        namespace="reverb",
+        method="price_guide",
+        http="POST",
+        path="/api/v1/reverb/price-guide",
+        summary=(
+            "Reverb (reverb.com, the music gear marketplace for guitars, pedals, synths and pro "
+            "audio; new, used and vintage). Scavio fetches the public Reverb page on request; data as"
+            " shown by Reverb. Reverb's estimated value for one Price Guide id: estimates "
+            "[{condition, shown, low, middle, high, low_30_days_ago, middle_30_days_ago, "
+            "high_30_days_ago, currency}] per used condition, estimates_shown (false when Reverb "
+            "shows no estimate for the product). Values are those Reverb's Price Guide shows "
+            "(Reverb's estimated value, as shown by Reverb), converted to currency. Costs 1 credit. "
+            "Failed calls are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "price_guide_id",
+                "Union[str, int]",
+                required=True,
+                doc=(
+                    "Price Guide id (price_guide_ids[] of price_guide_search, product or listing; "
+                    "e.g. 881 = Boss DS-1)."
+                ),
+            ),
+            Param(
+                "conditions",
+                'Optional[list[Literal["mint", "excellent", "very-good", "good", "fair", "poor"]]]',
+                doc=(
+                    "Used conditions: mint, excellent, very-good, good, fair, poor (default mint, "
+                    "excellent, very-good, good, as Reverb's Price Guide shows)."
+                ),
+            ),
+            Param(
+                "country",
+                "Optional[str]",
+                doc=(
+                    "Seller country of the sales Reverb's Price Guide uses (default US, where nearly "
+                    "all of its sales are)."
+                ),
+            ),
+            Param(
+                "currency",
+                'Optional[Literal["USD", "GBP", "EUR", "JPY", "AUD", "CAD"]]',
+                doc=(
+                    "Display currency: USD, GBP, EUR, JPY, AUD, CAD (default USD). Reverb converts "
+                    "each price to it."
+                ),
+            ),
+            Param(
+                "shipping_region",
+                "Optional[str]",
+                doc=(
+                    "The buyer's country as a 2-letter code (US, GB, DE, JP, AU, CA ...); default "
+                    "US_CON (Continental U.S.). Shipping prices and totals are Reverb's for this "
+                    "country, and listings that do not ship there are left out. A multi-country "
+                    "region is refused (400)."
+                ),
+            ),
+            Param(
+                "language",
+                'Optional[Literal["en", "de", "fr", "es", "it", "ja"]]',
+                doc=(
+                    "en, de, fr, es, it, ja (default en): translates Reverb's condition names and "
+                    "filter labels; listing titles stay as the seller wrote them."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="reverb_price_guide_transactions",
+        namespace="reverb",
+        method="price_guide_transactions",
+        http="POST",
+        path="/api/v1/reverb/price-guide-transactions",
+        summary=(
+            "Reverb (reverb.com, the music gear marketplace for guitars, pedals, synths and pro "
+            "audio; new, used and vintage). Scavio fetches the public Reverb page on request; data as"
+            " shown by Reverb. Completed sales in Reverb's Price Guide for one Price Guide id, newest"
+            " first: transactions [{date, condition, price, price_display, currency, listing_id}], "
+            "total, page, has_more. The item price as Reverb's Price Guide shows it (shipping and tax"
+            " excluded). Rows carry no buyer or seller. Values are those Reverb's Price Guide shows "
+            "(Reverb's estimated value, as shown by Reverb), converted to currency. Costs 1 credit. "
+            "Failed calls are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "price_guide_id",
+                "Union[str, int]",
+                required=True,
+                doc=(
+                    "Price Guide id (price_guide_ids[] of price_guide_search, product or listing; "
+                    "e.g. 881 = Boss DS-1)."
+                ),
+            ),
+            Param(
+                "conditions",
+                'Optional[list[Literal["mint", "excellent", "very-good", "good", "fair", "poor"]]]',
+                doc=(
+                    "Used conditions: mint, excellent, very-good, good, fair, poor (default mint, "
+                    "excellent, very-good, good, as Reverb's Price Guide shows)."
+                ),
+            ),
+            Param(
+                "country",
+                "Optional[str]",
+                doc=(
+                    "Seller country of the sales Reverb's Price Guide uses (default US, where nearly "
+                    "all of its sales are)."
+                ),
+            ),
+            Param(
+                "since",
+                "Optional[str]",
+                doc="Only sales from this date (YYYY-MM-DD).",
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page, 1-based, page_size sales each.",
+            ),
+            Param(
+                "page_size",
+                "Optional[int]",
+                doc="Sales per page, 1-50 (default 20).",
+            ),
+            Param(
+                "currency",
+                'Optional[Literal["USD", "GBP", "EUR", "JPY", "AUD", "CAD"]]',
+                doc=(
+                    "Display currency: USD, GBP, EUR, JPY, AUD, CAD (default USD). Reverb converts "
+                    "each price to it."
+                ),
+            ),
+            Param(
+                "shipping_region",
+                "Optional[str]",
+                doc=(
+                    "The buyer's country as a 2-letter code (US, GB, DE, JP, AU, CA ...); default "
+                    "US_CON (Continental U.S.). Shipping prices and totals are Reverb's for this "
+                    "country, and listings that do not ship there are left out. A multi-country "
+                    "region is refused (400)."
+                ),
+            ),
+            Param(
+                "language",
+                'Optional[Literal["en", "de", "fr", "es", "it", "ja"]]',
+                doc=(
+                    "en, de, fr, es, it, ja (default en): translates Reverb's condition names and "
+                    "filter labels; listing titles stay as the seller wrote them."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="reverb_price_guide_history",
+        namespace="reverb",
+        method="price_guide_history",
+        http="POST",
+        path="/api/v1/reverb/price-guide-history",
+        summary=(
+            "Reverb (reverb.com, the music gear marketplace for guitars, pedals, synths and pro "
+            "audio; new, used and vintage). Scavio fetches the public Reverb page on request; data as"
+            " shown by Reverb. Monthly sales of one Price Guide id as Reverb's Price Guide chart "
+            "shows them: months [{month, sales, average_price, average_price_display, currency}] "
+            "(months without sales are absent), since. Values are those Reverb's Price Guide shows "
+            "(Reverb's estimated value, as shown by Reverb), converted to currency. Costs 1 credit. "
+            "Failed calls are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "price_guide_id",
+                "Union[str, int]",
+                required=True,
+                doc=(
+                    "Price Guide id (price_guide_ids[] of price_guide_search, product or listing; "
+                    "e.g. 881 = Boss DS-1)."
+                ),
+            ),
+            Param(
+                "conditions",
+                'Optional[list[Literal["mint", "excellent", "very-good", "good", "fair", "poor"]]]',
+                doc=(
+                    "Used conditions: mint, excellent, very-good, good, fair, poor (default mint, "
+                    "excellent, very-good, good, as Reverb's Price Guide shows)."
+                ),
+            ),
+            Param(
+                "country",
+                "Optional[str]",
+                doc=(
+                    "Seller country of the sales Reverb's Price Guide uses (default US, where nearly "
+                    "all of its sales are)."
+                ),
+            ),
+            Param(
+                "since",
+                "Optional[str]",
+                doc="First month (YYYY-MM-DD; default the first day of the month two years ago).",
+            ),
+            Param(
+                "currency",
+                'Optional[Literal["USD", "GBP", "EUR", "JPY", "AUD", "CAD"]]',
+                doc=(
+                    "Display currency: USD, GBP, EUR, JPY, AUD, CAD (default USD). Reverb converts "
+                    "each price to it."
+                ),
+            ),
+            Param(
+                "shipping_region",
+                "Optional[str]",
+                doc=(
+                    "The buyer's country as a 2-letter code (US, GB, DE, JP, AU, CA ...); default "
+                    "US_CON (Continental U.S.). Shipping prices and totals are Reverb's for this "
+                    "country, and listings that do not ship there are left out. A multi-country "
+                    "region is refused (400)."
+                ),
+            ),
+            Param(
+                "language",
+                'Optional[Literal["en", "de", "fr", "es", "it", "ja"]]',
+                doc=(
+                    "en, de, fr, es, it, ja (default en): translates Reverb's condition names and "
+                    "filter labels; listing titles stay as the seller wrote them."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="reverb_shop",
+        namespace="reverb",
+        method="shop",
+        http="POST",
+        path="/api/v1/reverb/shop",
+        summary=(
+            "Reverb (reverb.com, the music gear marketplace for guitars, pedals, synths and pro "
+            "audio; new, used and vintage). Scavio fetches the public Reverb page on request; data as"
+            " shown by Reverb. One Reverb shop by storefront slug or link: shop_id, slug, url, "
+            "country, business, physical_store, preferred_seller, quick_shipper, quick_responder, "
+            "on_vacation, feedback_count, rating_percent, return_policy {new_days, used_days}, "
+            "live_listings (live listings that ship to shipping_region); business shops also name, "
+            "city, region and description. Private sellers are returned by shop id and storefront "
+            "slug only: their shop name, city and description, every avatar, banner and user id, and "
+            "the names of feedback authors, recipients and reviewers are never returned. Costs 2 "
+            "credits. Failed calls are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "slug",
+                "Optional[str]",
+                positional=True,
+                doc="Shop slug.",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="Or a reverb.com shop link.",
+            ),
+            Param(
+                "currency",
+                'Optional[Literal["USD", "GBP", "EUR", "JPY", "AUD", "CAD"]]',
+                doc=(
+                    "Display currency: USD, GBP, EUR, JPY, AUD, CAD (default USD). Reverb converts "
+                    "each price to it."
+                ),
+            ),
+            Param(
+                "shipping_region",
+                "Optional[str]",
+                doc=(
+                    "The buyer's country as a 2-letter code (US, GB, DE, JP, AU, CA ...); default "
+                    "US_CON (Continental U.S.). Shipping prices and totals are Reverb's for this "
+                    "country, and listings that do not ship there are left out. A multi-country "
+                    "region is refused (400)."
+                ),
+            ),
+            Param(
+                "language",
+                'Optional[Literal["en", "de", "fr", "es", "it", "ja"]]',
+                doc=(
+                    "en, de, fr, es, it, ja (default en): translates Reverb's condition names and "
+                    "filter labels; listing titles stay as the seller wrote them."
+                ),
+            ),
+        ),
+        one_of=(("slug", "url"),),
+        credits=2,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="reverb_shop_listings",
+        namespace="reverb",
+        method="shop_listings",
+        http="POST",
+        path="/api/v1/reverb/shop-listings",
+        summary=(
+            "Reverb (reverb.com, the music gear marketplace for guitars, pedals, synths and pro "
+            "audio; new, used and vintage). Scavio fetches the public Reverb page on request; data as"
+            " shown by Reverb. A shop's listings by slug: status live (default), sold (sold and "
+            "ended) or all, as the shop page lists them: listings (listing_id, title, url, make, "
+            "model, finish, condition {slug, label}, state (live, ordered, sold_out, ended), status, "
+            "listing_type, published_at, bumped (promoted by its seller), price, price_display, "
+            "currency, original_price (on sale, as shown), price_ribbon, typical_new_price_display, "
+            "reverb_estimate_middle (Reverb's own estimate, as shown), shipping [{method, price, "
+            "currency}], offers_enabled, inventory, product {product_id, slug}, categories, images), "
+            "total, page, has_more, 45 a page. Sold rows carry the list price as shown and no sale "
+            "date. Prices, shipping and totals are Reverb's own, converted to currency for a buyer in"
+            " shipping_region (echoed with language). Costs 1 credit. Failed calls are not charged; a"
+            " not-found is charged."
+        ),
+        params=(
+            Param(
+                "slug",
+                "Optional[str]",
+                positional=True,
+                doc="Shop slug.",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="Or a reverb.com shop link.",
+            ),
+            Param(
+                "status",
+                'Optional[Literal["live", "sold", "all"]]',
+                doc=(
+                    "live (default), sold (sold and ended) or all (live, sold and ended, as the shop "
+                    "page lists them with sold shown)."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page, 1-based, 45 listings each.",
+            ),
+            Param(
+                "currency",
+                'Optional[Literal["USD", "GBP", "EUR", "JPY", "AUD", "CAD"]]',
+                doc=(
+                    "Display currency: USD, GBP, EUR, JPY, AUD, CAD (default USD). Reverb converts "
+                    "each price to it."
+                ),
+            ),
+            Param(
+                "shipping_region",
+                "Optional[str]",
+                doc=(
+                    "The buyer's country as a 2-letter code (US, GB, DE, JP, AU, CA ...); default "
+                    "US_CON (Continental U.S.). Shipping prices and totals are Reverb's for this "
+                    "country, and listings that do not ship there are left out. A multi-country "
+                    "region is refused (400)."
+                ),
+            ),
+            Param(
+                "language",
+                'Optional[Literal["en", "de", "fr", "es", "it", "ja"]]',
+                doc=(
+                    "en, de, fr, es, it, ja (default en): translates Reverb's condition names and "
+                    "filter labels; listing titles stay as the seller wrote them."
+                ),
+            ),
+        ),
+        one_of=(("slug", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="reverb_seller_feedback",
+        namespace="reverb",
+        method="seller_feedback",
+        http="POST",
+        path="/api/v1/reverb/seller-feedback",
+        summary=(
+            "Reverb (reverb.com, the music gear marketplace for guitars, pedals, synths and pro "
+            "audio; new, used and vintage). Scavio fetches the public Reverb page on request; data as"
+            " shown by Reverb. Feedback a shop's owner received on Reverb, newest first, by shop "
+            "slug: feedback [{rating (1-5), message, date, item_title, received_as (seller or "
+            "buyer)}], total, rating_percent, feedback_count, page, has_more. Author and recipient "
+            "names and the seller's replies are never returned; e-mail addresses and phone numbers in"
+            " messages are removed. Costs 2 credits. Failed calls are not charged; a not-found is "
+            "charged."
+        ),
+        params=(
+            Param(
+                "slug",
+                "Optional[str]",
+                positional=True,
+                doc="Shop slug.",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="Or a reverb.com shop link.",
+            ),
+            Param(
+                "type",
+                'Optional[Literal["all", "as_seller", "as_buyer"]]',
+                doc=(
+                    "all (default), as_seller or as_buyer: feedback the shop's owner received in that"
+                    " role."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page, 1-based, page_size entries each.",
+            ),
+            Param(
+                "page_size",
+                "Optional[int]",
+                doc="Entries per page, 1-50 (default 10).",
+            ),
+        ),
+        one_of=(("slug", "url"),),
+        credits=2,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="reverb_product_reviews",
+        namespace="reverb",
+        method="product_reviews",
+        http="POST",
+        path="/api/v1/reverb/product-reviews",
+        summary=(
+            "Reverb (reverb.com, the music gear marketplace for guitars, pedals, synths and pro "
+            "audio; new, used and vintage). Scavio fetches the public Reverb page on request; data as"
+            " shown by Reverb. Reviews of one catalog product by product_id or slug, 5 a page in "
+            "Reverb's order: reviews [{review_id, title, body, rating, date, helpful_votes, "
+            "verified_purchase}], review_count, average_rating, ratings (distribution), total, page, "
+            "has_more. Reviewer names and avatars are never returned. Costs 1 credit by product_id, 2"
+            " by slug or url. Failed calls are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "product_id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc=(
+                    "Product id (product.product_id, listings[].product.product_id; e.g. 61 = Boss "
+                    "DS-1)."
+                ),
+            ),
+            Param(
+                "slug",
+                "Optional[str]",
+                doc="Product slug.",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="Or a reverb.com product link.",
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page, 1-based, 5 reviews each.",
+            ),
+            Param(
+                "verified_only",
+                "Optional[bool]",
+                doc="Only reviews Reverb marks as purchased on Reverb.",
+            ),
+        ),
+        one_of=(("product_id", "slug", "url"),),
+        credits=1,
+        credits_note=(
+            "Costs 1 credit by product_id, 2 by slug or url (the product page is read first). "
+            "credits_used in the response is the exact charge."
+        ),
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="reverb_suggestions",
+        namespace="reverb",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/reverb/suggestions",
+        summary=(
+            "Reverb (reverb.com, the music gear marketplace for guitars, pedals, synths and pro "
+            "audio; new, used and vintage). Scavio fetches the public Reverb page on request; data as"
+            " shown by Reverb. The search suggestions Reverb shows for the start of a search: "
+            "suggestions [{query, listing_ids}], count. Costs 1 credit. Failed calls are not charged;"
+            " a not-found is charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="The start of a search.",
+            ),
+            Param(
+                "currency",
+                'Optional[Literal["USD", "GBP", "EUR", "JPY", "AUD", "CAD"]]',
+                doc=(
+                    "Display currency: USD, GBP, EUR, JPY, AUD, CAD (default USD). Reverb converts "
+                    "each price to it."
+                ),
+            ),
+            Param(
+                "shipping_region",
+                "Optional[str]",
+                doc=(
+                    "The buyer's country as a 2-letter code (US, GB, DE, JP, AU, CA ...); default "
+                    "US_CON (Continental U.S.). Shipping prices and totals are Reverb's for this "
+                    "country, and listings that do not ship there are left out. A multi-country "
+                    "region is refused (400)."
+                ),
+            ),
+            Param(
+                "language",
+                'Optional[Literal["en", "de", "fr", "es", "it", "ja"]]',
+                doc=(
+                    "en, de, fr, es, it, ja (default en): translates Reverb's condition names and "
+                    "filter labels; listing titles stay as the seller wrote them."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="reverb_brands",
+        namespace="reverb",
+        method="brands",
+        http="POST",
+        path="/api/v1/reverb/brands",
+        summary=(
+            "Reverb (reverb.com, the music gear marketplace for guitars, pedals, synths and pro "
+            "audio; new, used and vintage). Scavio fetches the public Reverb page on request; data as"
+            " shown by Reverb. Reverb's brand directory, A to Z (about 995 makes): brands [{name, "
+            "slug, url}], total, count; query filters by name or slug. slug is the make filter of "
+            "search. Costs 1 credit. Failed calls are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "Optional[str]",
+                positional=True,
+                doc="Brands whose name or slug contains this text.",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="reverb_categories",
+        namespace="reverb",
+        method="categories",
+        http="POST",
+        path="/api/v1/reverb/categories",
+        summary=(
+            "Reverb (reverb.com, the music gear marketplace for guitars, pedals, synths and pro "
+            "audio; new, used and vintage). Scavio fetches the public Reverb page on request; data as"
+            " shown by Reverb. Reverb's category tree with live listing counts for the shipping "
+            "region: categories [{slug, name, count, filter, subcategories [{slug, name, count, "
+            "filter}]}], count. slug is the product_type (root) or category (subcategory) of search. "
+            "Costs 1 credit. Failed calls are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "currency",
+                'Optional[Literal["USD", "GBP", "EUR", "JPY", "AUD", "CAD"]]',
+                doc=(
+                    "Display currency: USD, GBP, EUR, JPY, AUD, CAD (default USD). Reverb converts "
+                    "each price to it."
+                ),
+            ),
+            Param(
+                "shipping_region",
+                "Optional[str]",
+                doc=(
+                    "The buyer's country as a 2-letter code (US, GB, DE, JP, AU, CA ...); default "
+                    "US_CON (Continental U.S.). Shipping prices and totals are Reverb's for this "
+                    "country, and listings that do not ship there are left out. A multi-country "
+                    "region is refused (400)."
+                ),
+            ),
+            Param(
+                "language",
+                'Optional[Literal["en", "de", "fr", "es", "it", "ja"]]',
+                doc=(
+                    "en, de, fr, es, it, ja (default en): translates Reverb's condition names and "
+                    "filter labels; listing titles stay as the seller wrote them."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -82516,6 +83575,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_WHATNOT_ENDPOINTS,
     *_GRAILED_ENDPOINTS,
     *_CURTSY_ENDPOINTS,
+    *_REVERB_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -89566,6 +90626,7 @@ NAMESPACES: tuple[str, ...] = (
     "whatnot",
     "grailed",
     "curtsy",
+    "reverb",
 )
 
 

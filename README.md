@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -180,6 +180,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Whatnot Live Shopping Listings, Live Shows, Categories, Sellers and Seller Reviews (10 endpoints) | Yes | No | No | No |
 | Grailed Listings, Sold Listings, Seller Sales, Sellers, Designers and Categories (10 endpoints) | Yes | No | No | No |
 | Curtsy Listings, Brands, Categories, Collections, Closets and Seller Reviews (12 endpoints) | Yes | No | No | No |
+| Reverb Listings, Catalog Products, Price Guide, Shops, Seller Feedback and Product Reviews (15 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -11201,6 +11202,127 @@ top-level categories and 498 in all, "lulu" returned 10 suggestions led
 by the brands lulus and lulu, and Curtsy showed 10 trending searches.
 Failed calls and refused inputs are not charged; a not-found is charged.
 
+### 208. Music gear marketplace -- Reverb listings, Price Guide, shops and reviews
+
+Reverb (reverb.com, the music gear marketplace for guitars, pedals,
+synths and pro audio; new, used and vintage). One global store priced
+for the buyer: `currency` USD (default), GBP, EUR, JPY, AUD or CAD,
+`shipping_region` the buyer's country as a 2-letter code (default the
+Continental U.S.; a multi-country region is refused) and `language` en,
+de, fr, es, it or ja (Reverb's condition names and filter labels only;
+listing titles stay as the seller wrote them). Prices, shipping and
+totals are Reverb's own for that buyer, and the market is echoed back.
+Search listings by keywords or filters (condition, `make`,
+`product_type` and `category`, price and year range, `item_region`,
+`country_of_origin`, deals, on sale, free shipping, accepts offers, local
+pickup, Preferred Sellers, handmade and the facet filter tokens; sorts
+best_match, newest, price_low, price_high), 60 a page up to 166 pages
+(about 9,960 results per search, as on Reverb), with facets. Listings a
+seller promoted are flagged `bumped`; Reverb mixes them into each page,
+so a page can hold more rows than `total` counts. `sold=True` lists the
+listings Reverb shows as sold, with the list price as shown and no sale
+date. One listing (by `id` or `url`) with the price in the buyer
+currency, condition, specs, shipping, views and watchers, the seller's
+description and the shop; a sold or ended listing answers `live` false.
+A catalog product (by `slug` or `url`) with its Price Guide ids, and the
+live listings of that product (30 a page, sorted in Reverb's own order).
+Reverb's Price Guide: products by name, the estimated value (low,
+middle and high, now and 30 days ago) per used condition, completed
+sales (date, condition and price, no buyer or seller) and monthly
+averages, always Reverb's estimated value as shown by Reverb, never
+Scavio's. A shop by storefront `slug` (business shops also name, city,
+region and description), its listings (`status` live, sold or all; sold
+returns sold and ended listings together, as the shop page mixes them,
+with the list price as shown and no sale date), the feedback its owner
+received (rating, message, date, item title, role) and the reviews of a
+catalog product (title, text, rating, date, helpful votes, verified
+purchase). Search suggestions, Reverb's brand directory (A to Z, about
+995 makes; `slug` is the `make` filter) and the category tree with
+listing counts for the shipping region. Private shops are returned by
+shop id and storefront slug only: never a shop name, city or
+description, and never an avatar or who left feedback or a review. Not
+available: the nearest sort (it needs the buyer's location), feedback by
+shop id and the Price Guide by product slug (`product` returns the Price
+Guide ids). Reverb's API needs developer registration and an API key. Namespace `reverb`, 15 endpoints: `search`,
+`listing`, `product`, `product_listings`, `price_guide_search`,
+`price_guide`, `price_guide_transactions`, `price_guide_history`, `shop`,
+`shop_listings`, `seller_feedback`, `product_reviews`, `suggestions`,
+`brands`, `categories`. Credits: 1 per call; `listing` 2 (1 for a sold
+or ended listing), `shop` 2, `seller_feedback` 2, `product_reviews` 2 by
+`slug` or `url` (1 by `product_id`). The request timeout is raised to at
+least 180s. See the [Reverb API
+page](https://scavio.dev/reverb-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/reverb-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+rv = client.reverb
+res = rv.search("fender stratocaster", condition="used", sort="price_low")["data"]
+print(res["total"], res["total_pages"], res["count"], res["has_more"], res["currency"])
+for it in res["listings"][:2]:
+    print(it["listing_id"], it["price"], it["condition"]["label"], it["bumped"], it["shop"]["business"])
+item = rv.listing(95766244)["data"]
+print(item["live"], item["title"], item["condition"]["label"], item["price"], item["original_price"])
+print(item["price_ribbon"], item["shipping"][0]["price"], item["price_guide_id"])
+print(item["shop"]["name"], item["shop"]["business"], item["shop"]["rating_percent"])
+product = rv.product("boss-ds-1-distortion")["data"]
+print(product["product_id"], product["title"], product["year"], product["price_guide_ids"], product["reviews"])
+offers = rv.product_listings("boss-ds-1-distortion", condition="used")["data"]
+print(offers["total"], offers["count"], [(c["condition"], c["count"]) for c in offers["condition_counts"][:3]])
+pg = rv.price_guide_search("boss ds-1")["data"]
+print(pg["total"], [(p["title"], p["price_guide_ids"], p["estimated_value"]) for p in pg["products"][:1]])
+est = rv.price_guide(881)["data"]
+for e in est["estimates"][:2]:
+    print(e["condition"], e["low"], e["middle"], e["high"], e["middle_30_days_ago"], e["currency"])
+tx = rv.price_guide_transactions(881)["data"]
+print(tx["total"], [(t["date"][:10], t["condition"], t["price"]) for t in tx["transactions"][:3]])
+hist = rv.price_guide_history(881)["data"]
+print(hist["since"], hist["count"], hist["months"][0], hist["months"][-1])
+shop = rv.shop("guitarpedalshoppe")["data"]
+print(shop["name"], shop["city"], shop["business"], shop["feedback_count"], shop["rating_percent"], shop["live_listings"])
+listed = rv.shop_listings("guitarpedalshoppe")["data"]
+print(listed["status"], listed["total"], listed["count"], listed["has_more"])
+fb = rv.seller_feedback("guitarpedalshoppe")["data"]
+print(fb["total"], fb["rating_percent"], [(f["rating"], f["date"][:10], f["received_as"]) for f in fb["feedback"][:2]])
+reviews = rv.product_reviews(61)["data"]
+print(reviews["review_count"], reviews["average_rating"], reviews["ratings"][-1])
+for r in reviews["reviews"][:2]:
+    print(r["title"], r["rating"], r["helpful_votes"], r["verified_purchase"])
+print([s["query"] for s in rv.suggestions("fender jazz")["data"]["suggestions"][:3]])
+brands = rv.brands("fender")["data"]
+print(brands["total"], [(b["name"], b["slug"]) for b in brands["brands"]])
+cats = rv.categories()["data"]
+print(cats["count"], [(c["slug"], c["count"], len(c["subcategories"])) for c in cats["categories"][:2]])
+```
+
+Captured in December 2026: used "fender stratocaster", lowest price
+first, counted 18,589 listings over 166 pages for a buyer in the
+Continental U.S.; the first page held 53 listings from USD 1.99. Listing
+95766244, a Fender Stratocaster in Very Good condition, was USD 501.49
+on sale from USD 589.99 ("$88.50 off" as shown), with USD 89.99 shipping
+and Price Guide id 195788, from GuitarPedalShoppe, a business shop in
+Plymouth, MA with a 98% rating. The boss-ds-1-distortion product (id 61)
+carried Price Guide id 881 and 248 reviews averaging 4.7; 217 of its 331
+listings were used, 30 on the first page. A Price Guide search for "boss
+ds-1" found 15 products. For id 881 Reverb's estimated value, as shown
+by Reverb, was USD 42 / 47 / 52 in Mint (middle USD 54 thirty days
+earlier) and USD 35 / 40 / 44 in Excellent; the Price Guide listed
+10,534 completed sales, the newest an Excellent one at USD 50 on
+2026-12-03, and monthly averages from December 2024 (115 sales, USD
+43.91) to December 2026 (5 sales so far, USD 37.03). The
+GuitarPedalShoppe shop, a physical store, showed 11,143 feedback at 98%
+and 1,091 live listings shipping to the US (45 on the first page); its
+two newest feedback entries were rated 5, received as seller, without
+who left them. Product 61 showed 248 reviews, 197 of them 5 stars; the
+first, "A Mandatory Pedal", had 27 helpful votes. "fender jazz" returned
+7 suggestions led by "fender jazz bass v", "fender" matched 1 of 995
+makes, and the category tree held 16 root categories, the largest
+Accessories with 665,720 listings. Failed calls and refused inputs are
+not charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -11495,6 +11617,7 @@ Scavio works with popular AI/LLM frameworks:
 | Whatnot (`whatnot`) | `search`, `listing`, `shows`, `category_shows`, `show`, `categories`, `seller`, `seller_shop`, `seller_reviews`, `seller_search`; live-shopping marketplace, prices in the listing's own currency; `country` us (default), gb, ca, de, au, fr, nl or at on `search` and `listing`; first page of every list only (24 a page, a seller's shop 20); `listing` and `show` by `id` or `url`; `seller`, `seller_shop` and `seller_reviews` by `username` or `url` | 1; `search` and `listing` outside us 2 |
 | Grailed (`grailed`) | `search`, `listing`, `similar`, `seller_sales`, `seller`, `seller_listings`, `designer`, `category`, `designers`, `categories`; one global storefront, prices in USD as shown by Grailed; `search` 40 a page up to page 25; `listing` and `similar` by `listing_id` or `url`; `seller` and `seller_listings` by `seller_id`, `listing_id` or `url`; `seller_sales` by `seller_id`, 25 rated sales a page; first 30 of a seller's listings, first 40 of a designer or category page | 1; `search` pages 6-25 2 to 5 by page band; `seller_listings` by `seller_id` 2 |
 | Curtsy (`curtsy`) | `search`, `product`, `similar`, `brand`, `category`, `collection`, `closet`, `seller_reviews`, `brands`, `categories`, `suggestions`, `trending`; US listings in USD as shown by Curtsy, `price_with_fees` the price with Curtsy's buyer fee as shown by Curtsy; 24 listings a page up to page 100, no totals (`has_more`); `product` and `similar` by `id` or `url`; `collection` by `id` and `slug` or `url`; `closet` and `seller_reviews` by `seller_id`; sellers by id with public stats only; no sold listings | 1; `product` with `include_comments` 2 |
+| Reverb (`reverb`) | `search`, `listing`, `product`, `product_listings`, `price_guide_search`, `price_guide`, `price_guide_transactions`, `price_guide_history`, `shop`, `shop_listings`, `seller_feedback`, `product_reviews`, `suggestions`, `brands`, `categories`; one global store priced for the buyer by `currency` (USD, GBP, EUR, JPY, AUD, CAD), `shipping_region` and `language`; `search` 60 a page up to page 166; `listing` by `id` or `url`; `product`, `product_listings`, `shop`, `shop_listings` and `seller_feedback` by `slug` or `url`; `product_reviews` by `product_id`, `slug` or `url`; Price Guide by `price_guide_id`, Reverb's estimated value as shown by Reverb; private shops by shop id and slug only | 1; `listing` 2 (1 sold or ended), `shop` and `seller_feedback` 2, `product_reviews` by `slug` or `url` 2 |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -11586,6 +11709,18 @@ for field-level details.
   totals (`has_more`); sellers by id with their public closet stats only,
   never who wrote a review or a comment. The request timeout is raised to
   at least 180s on every `curtsy` endpoint. No other method changed.
+- **New namespace** (sync and async), 15 endpoints: `reverb` (Reverb, the
+  music gear marketplace: search, listing, product, product_listings,
+  price_guide_search, price_guide, price_guide_transactions,
+  price_guide_history, shop, shop_listings, seller_feedback,
+  product_reviews, suggestions, brands, categories; 1 credit, `listing` 2
+  (1 sold or ended), `shop` and `seller_feedback` 2, `product_reviews` by
+  `slug` or `url` 2). Prices, shipping and totals as shown by Reverb for
+  the `currency`, `shipping_region` and `language` sent; Price Guide
+  values are Reverb's estimated value as shown by Reverb; private shops by
+  shop id and storefront slug only, never who left feedback or a review.
+  The request timeout is raised to at least 180s on every `reverb`
+  endpoint. No other method changed.
 
 ### Changed in 0.121.0
 
