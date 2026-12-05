@@ -758,6 +758,8 @@ BODY_PRICED_KEYS = {
     "vestiaire_category",
     "bonanza_listing",
     "bonanza_booth",
+    "whatnot_search",
+    "whatnot_listing",
 }
 
 
@@ -16031,3 +16033,299 @@ def test_gap14_discogs_docstrings_state_the_credits(module):
     cls = getattr(mod, "_DiscogsNamespace", None) or mod._AsyncDiscogsNamespace
     for method in GAP14_DISCOGS:
         assert "Costs 1 credit. Returns" in getattr(cls, method).__doc__, method
+
+
+# --- gap batch 14 2026-12-05: Whatnot ---
+
+GAP14_WHATNOT = {
+    "search": ("search", 1, 180.0),
+    "listing": ("listing", 1, 180.0),
+    "shows": ("shows", 1, 180.0),
+    "category_shows": ("category-shows", 1, 180.0),
+    "show": ("show", 1, 180.0),
+    "categories": ("categories", 1, 180.0),
+    "seller": ("seller", 1, 180.0),
+    "seller_shop": ("seller-shop", 1, 180.0),
+    "seller_reviews": ("seller-reviews", 1, 180.0),
+    "seller_search": ("seller-search", 1, 180.0),
+}
+GAP14_WHATNOT_ONE_OF = {
+    "whatnot_listing": (("id", "url"),),
+    "whatnot_show": (("id", "url"),),
+    "whatnot_seller": (("username", "url"),),
+    "whatnot_seller_shop": (("username", "url"),),
+    "whatnot_seller_reviews": (("username", "url"),),
+}
+GAP14_WHATNOT_MARKETS = 'Optional[Literal["us", "gb", "ca", "de", "au", "fr", "nl", "at"]]'
+
+
+def test_gap14_whatnot_paths_credits_timeouts():
+    """Every endpoint: path, credits, timeout floor, one-of and copy rules."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "whatnot"}
+    assert sorted(eps) == sorted(GAP14_WHATNOT)
+    for method, (segment, credits, floor) in GAP14_WHATNOT.items():
+        ep = eps[method]
+        assert ep.key == f"whatnot_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/whatnot/{segment}", ep.key
+        assert ep.credits == credits, ep.key
+        assert (ep.credits_note is not None) == (method in ("search", "listing")), ep.key
+        assert ep.min_timeout == floor, ep.key
+        assert tuple(tuple(g) for g in ep.one_of) == GAP14_WHATNOT_ONE_OF.get(ep.key, ()), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        # "verified" is only ever Whatnot's own seller field name.
+        fields = text.replace("verified, premier_shop", "premier_shop")
+        banned_words = (
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "scrape.do",
+            "market value",
+            "resale value",
+            "authentic",
+            "verified",
+            "real price",
+            "cheapest",
+            "deep link",
+        )
+        for word in banned_words:
+            assert word not in fields, (ep.key, word)
+        assert "fetches the public whatnot page" in text, ep.key
+        assert "1 credit" in text, ep.key
+
+
+def test_gap14_whatnot_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "whatnot"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    def first_positional(ep):
+        return ep.positional_optional_params[0].name
+
+    for method in ("search", "shows", "seller_search"):
+        assert req(eps[method]) == ["query"], method
+    assert req(eps["category_shows"]) == ["category"]
+    for method in ("listing", "show", "categories", "seller", "seller_shop", "seller_reviews"):
+        assert req(eps[method]) == [], method
+    assert first_positional(eps["listing"]) == "id"
+    assert first_positional(eps["show"]) == "id"
+    for method in ("seller", "seller_shop", "seller_reviews"):
+        assert first_positional(eps[method]) == "username", method
+        assert names(eps[method]) == {"username", "url"}, method
+    assert names(eps["categories"]) == set()
+    assert names(eps["search"]) == {
+        "query",
+        "country",
+        "sort",
+        "buying_format",
+        "price_min",
+        "price_max",
+        "condition",
+        "category",
+        "ship_from",
+        "premier_shop",
+    }
+    assert names(eps["listing"]) == {"id", "url", "country"}
+    assert names(eps["shows"]) == {"query", "status", "sort", "category"}
+    assert names(eps["category_shows"]) == {"category"}
+    assert names(eps["show"]) == {"id", "url"}
+    assert names(eps["seller_search"]) == {"query"}
+    assert ann(eps["search"], "country") == GAP14_WHATNOT_MARKETS
+    assert ann(eps["listing"], "country") == GAP14_WHATNOT_MARKETS
+    assert ann(eps["search"], "sort") == (
+        'Optional[Literal["relevance", "price_asc", "price_desc", "newest"]]'
+    )
+    assert ann(eps["search"], "buying_format") == 'Optional[Literal["buy_it_now", "auction"]]'
+    assert ann(eps["search"], "price_min") == "Optional[float]"
+    assert ann(eps["search"], "premier_shop") == "Optional[bool]"
+    for field in ("condition", "category", "ship_from"):
+        assert ann(eps["search"], field) == "Optional[Union[str, list[str]]]", field
+    assert ann(eps["listing"], "id") == "Optional[Union[str, int]]"
+    assert ann(eps["shows"], "status") == 'Optional[Literal["live", "upcoming"]]'
+    assert ann(eps["shows"], "sort") == (
+        'Optional[Literal["recommended", "viewers_desc", "viewers_asc"]]'
+    )
+    assert ann(eps["shows"], "category") == "Optional[Union[str, int, list[Union[str, int]]]]"
+    for method in ("search", "listing"):
+        note = eps[method].credits_note
+        assert "Costs 1 credit as a US visitor; 2 with country set to another market" in note
+    assert "First page only" in eps["search"].summary
+    assert "Reviewers are never returned" in eps["seller_reviews"].summary
+    assert "business sellers only" in eps["seller"].summary
+    assert "Only accounts with sales are returned" in eps["seller_search"].summary
+    assert "Shipping cost is not returned" in eps["listing"].summary
+
+
+GAP14_WHATNOT_WIRE = [
+    ("search", {"query": "charizard"}),
+    (
+        "search",
+        {
+            "query": "charizard",
+            "country": "gb",
+            "sort": "price_desc",
+            "buying_format": "auction",
+            "price_min": 20,
+            "price_max": 500.5,
+            "condition": ["New", "Graded"],
+            "category": "pokemon_cards",
+            "ship_from": ["US", "GB"],
+            "premier_shop": True,
+        },
+    ),
+    ("listing", {"id": "TGlzdGluZ05vZGU6MjY5MjIwMDYwNg=="}),
+    ("listing", {"id": 2692200606, "country": "de"}),
+    ("listing", {"url": "https://www.whatnot.com/listing/TGlzdGluZ05vZGU6MjY5MjIwMDYwNg=="}),
+    ("shows", {"query": "jordan"}),
+    (
+        "shows",
+        {
+            "query": "jordan",
+            "status": "upcoming",
+            "sort": "viewers_desc",
+            "category": [907, "1092"],
+        },
+    ),
+    ("category_shows", {"category": "pokemon_cards"}),
+    ("category_shows", {"category": "https://www.whatnot.com/tag/sports_cards"}),
+    ("show", {"id": "21a2274f-7e60-4982-abb0-f808b6aa220f"}),
+    ("show", {"url": "https://www.whatnot.com/live/21a2274f-7e60-4982-abb0-f808b6aa220f"}),
+    ("categories", {}),
+    ("seller", {"username": "clovrcards"}),
+    ("seller", {"url": "https://www.whatnot.com/user/clovrcards"}),
+    ("seller_shop", {"username": "clovrcards"}),
+    ("seller_reviews", {"username": "clovrcards"}),
+    ("seller_reviews", {"url": "https://www.whatnot.com/user/clovrcards"}),
+    ("seller_search", {"query": "sneakers"}),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs"), GAP14_WHATNOT_WIRE)
+def test_gap14_whatnot_wire(method, kwargs, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.whatnot, method)(**kwargs)
+    segment, _credits, floor = GAP14_WHATNOT[method]
+    assert seen == [(f"/api/v1/whatnot/{segment}", kwargs, floor)]
+
+
+def test_gap14_whatnot_every_endpoint_has_a_wire_case():
+    assert {m for m, _ in GAP14_WHATNOT_WIRE} == set(GAP14_WHATNOT)
+
+
+def test_gap14_whatnot_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    wn = client.whatnot
+    wn.search("charizard", sort="price_desc", buying_format="auction")
+    wn.listing("TGlzdGluZ05vZGU6MjY5MjIwMDYwNg==")
+    wn.shows("jordan", status="upcoming")
+    wn.category_shows("pokemon_cards")
+    wn.show("21a2274f-7e60-4982-abb0-f808b6aa220f")
+    wn.categories()
+    wn.seller("clovrcards")
+    wn.seller_shop("clovrcards")
+    wn.seller_reviews("clovrcards")
+    wn.seller_search("sneakers")
+    assert seen == [
+        (
+            "/api/v1/whatnot/search",
+            {"query": "charizard", "sort": "price_desc", "buying_format": "auction"},
+        ),
+        ("/api/v1/whatnot/listing", {"id": "TGlzdGluZ05vZGU6MjY5MjIwMDYwNg=="}),
+        ("/api/v1/whatnot/shows", {"query": "jordan", "status": "upcoming"}),
+        ("/api/v1/whatnot/category-shows", {"category": "pokemon_cards"}),
+        ("/api/v1/whatnot/show", {"id": "21a2274f-7e60-4982-abb0-f808b6aa220f"}),
+        ("/api/v1/whatnot/categories", {}),
+        ("/api/v1/whatnot/seller", {"username": "clovrcards"}),
+        ("/api/v1/whatnot/seller-shop", {"username": "clovrcards"}),
+        ("/api/v1/whatnot/seller-reviews", {"username": "clovrcards"}),
+        ("/api/v1/whatnot/seller-search", {"query": "sneakers"}),
+    ]
+
+
+def test_gap14_whatnot_one_of_is_enforced():
+    client = ScavioClient(api_key="sk_test")
+    for method in ("listing", "show", "seller", "seller_shop", "seller_reviews"):
+        with pytest.raises(ScavioError):
+            getattr(client.whatnot, method)()
+    with pytest.raises(ScavioError):
+        client.whatnot.listing(country="gb")
+
+
+def test_gap14_whatnot_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    client = AsyncScavioClient(api_key="sk_test")
+    asyncio.run(client.whatnot.search("charizard", country="au"))
+    asyncio.run(client.whatnot.categories())
+    asyncio.run(client.whatnot.seller_reviews("clovrcards"))
+    assert seen == [
+        ("/api/v1/whatnot/search", {"query": "charizard", "country": "au"}, 180.0),
+        ("/api/v1/whatnot/categories", {}, 180.0),
+        ("/api/v1/whatnot/seller-reviews", {"username": "clovrcards"}, 180.0),
+    ]
+
+
+def test_gap14_whatnot_keeps_a_longer_client_timeout(monkeypatch):
+    seen: list[float] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(timeout)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ScavioClient(api_key="sk_test", timeout=300.0).whatnot.show(
+        "21a2274f-7e60-4982-abb0-f808b6aa220f"
+    )
+    assert seen == [300.0]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap14_whatnot_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_WhatnotNamespace", None) or mod._AsyncWhatnotNamespace
+    for method in GAP14_WHATNOT:
+        doc = getattr(cls, method).__doc__
+        if method in ("search", "listing"):
+            assert "Costs 1 credit as a US visitor; 2 with country set to another market" in doc
+        else:
+            assert "Costs 1 credit. Returns" in doc, method

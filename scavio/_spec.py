@@ -63120,6 +63120,472 @@ _DISCOGS_ENDPOINTS: tuple[Endpoint, ...] = (
     ),
 )
 
+# ====== gap batch 14 2026-12-05: Whatnot ======
+# From backend src/routes/whatnot.ts (each OpenAPI description is the summary, with the site line it already
+# carries, and each schema field description the param doc, verbatim) and src/lib/credit-costs.ts
+# whatnotCreditCost (1 credit; search and listing with a country other than us 2, carried as credits_note).
+# Timeout floor 180 s, the client timeout the route text asks for. listing and show take id or url, seller,
+# seller_shop and seller_reviews username or url (one_of; the server rejects both).
+
+_WHATNOT_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="whatnot_search",
+        namespace="whatnot",
+        method="search",
+        http="POST",
+        path="/api/v1/whatnot/search",
+        summary=(
+            "Search Whatnot listings (buy it now and auction items) by keyword: Whatnot (whatnot.com,"
+            " the live-shopping marketplace). Scavio fetches the public Whatnot page on request; data"
+            " as shown by Whatnot. Returns market, market_currency, query, sort, filters, page_size "
+            "(24), count, total (all matches, from Whatnot's format counts; for very broad queries "
+            "Whatnot's counts stop at 600,000 and total_note says so), has_more, items [id (the input"
+            " of listing), url, title, subtitle (e.g. size and condition), format (buy_it_now, "
+            "auction, giveaway), price {amount, currency}: the amount in the listing's own currency "
+            "(the seller's), as shown by Whatnot; price_type starting_price for an auction (the price"
+            " bidding starts at), buy_it_now_price for buy it now. status, quantity, image_url, "
+            "show_id (the show an item is sold in, when it is), is_live, flash_sale {original_price, "
+            "sale_price, ends_at} (when the seller runs one), seller], facets {categories [{value, "
+            "label, count, children}], formats, seller_ratings, premier_shop, ship_from, price_range,"
+            " attributes (Condition, Size, Brand, Grade ... as Whatnot lists them for the query)}. "
+            "Sorts relevance, price_asc, price_desc, newest. Filters buying_format, price_min / "
+            "price_max, condition, category, ship_from, premier_shop. Price sorts and price filters "
+            "compare each listing's own amount in its own currency (Whatnot does not convert across "
+            "currencies). In another market Whatnot ranks that market's local sellers first; each "
+            "item keeps its seller's currency. First page only (Whatnot loads more by scrolling, with"
+            " no page parameter): narrow with filters, sorts or price bands to reach other listings; "
+            "totals are Whatnot's own counts. Live auction state (current bid, bid count, timer, "
+            "winner) is shown only to signed-in viewers inside a live show, so it is not returned; "
+            "sold prices and price history are not shown to visitors either. 1 credit as a US "
+            "visitor, 2 credits in another market (gb, ca, de, au, fr, nl, at). Failed calls and "
+            "refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Search keywords, as typed in the Whatnot search box.",
+            ),
+            Param(
+                "country",
+                'Optional[Literal["us", "gb", "ca", "de", "au", "fr", "nl", "at"]]',
+                doc=(
+                    "Visitor market (default us): us, gb, ca, de, au, fr, nl, at. Whatnot sets the "
+                    "market from where the visitor is, not from the link: us is read as a US visitor "
+                    "(1 credit); gb, ca, de, au, fr, nl and at as a visitor in that country (2 "
+                    "credits)."
+                ),
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "price_asc", "price_desc", "newest"]]',
+                doc=(
+                    "relevance (Whatnot's Best Match, default), price_asc, price_desc or newest "
+                    "(Newly Listed)."
+                ),
+            ),
+            Param(
+                "buying_format",
+                'Optional[Literal["buy_it_now", "auction"]]',
+                doc="buy_it_now or auction (items sold by live auction in a show).",
+            ),
+            Param(
+                "price_min",
+                "Optional[float]",
+                doc=(
+                    "Lowest price, whole units (decimals allowed). Whatnot compares it with each "
+                    "listing's own price in the listing's own currency (no conversion): 20 matches 20"
+                    " USD, 20 GBP and 20 EUR alike."
+                ),
+            ),
+            Param(
+                "price_max",
+                "Optional[float]",
+                doc=(
+                    "Highest price, whole units (decimals allowed), compared the same way as "
+                    "price_min."
+                ),
+            ),
+            Param(
+                "condition",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "Conditions as Whatnot writes them (facets.attributes.Condition, e.g. New, Used, "
+                    "Graded, Near Mint), up to 10."
+                ),
+            ),
+            Param(
+                "category",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "Category values from facets.categories[].value (e.g. pokemon_cards, sneakers), "
+                    "up to 10."
+                ),
+            ),
+            Param(
+                "ship_from",
+                "Optional[Union[str, list[str]]]",
+                doc="Two-letter countries the seller ships from (facets.ship_from[].value), up to 10.",
+            ),
+            Param(
+                "premier_shop",
+                "Optional[bool]",
+                doc="true: only Premier Shop sellers (Whatnot's own seller programme).",
+            ),
+        ),
+        credits=1,
+        credits_note=(
+            "Costs 1 credit as a US visitor; 2 with country set to another market (gb, ca, de, au, "
+            "fr, nl or at). credits_used in the response is the exact charge."
+        ),
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="whatnot_listing",
+        namespace="whatnot",
+        method="listing",
+        http="POST",
+        path="/api/v1/whatnot/listing",
+        summary=(
+            "One Whatnot listing by id or link: Whatnot (whatnot.com, the live-shopping marketplace)."
+            " Scavio fetches the public Whatnot page on request; data as shown by Whatnot. Returns "
+            "id, listing_number, url, title, subtitle, description (the seller's text), status, "
+            "format, price {amount, currency}: the amount in the listing's own currency (the "
+            "seller's), as shown by Whatnot; price_type starting_price for an auction (the price "
+            "bidding starts at), buy_it_now_price for buy it now. localized_price (Whatnot's "
+            "conversion for the visitor's market, labelled, when the listing is in another currency),"
+            " discounted_price, market, quantity, created_at, condition, attributes [{label, value}] "
+            "(size, grading service, grade, ...), images, video_count, accepts_offers, auction "
+            "{starting_price, scheduled_shows [{id, title, status, start_time, viewers, "
+            "watchlist_count, categories}], note} for auction items, shows (for buy it now items sold"
+            " in a show), product {id, variant_count}, allows_right_of_withdrawal, seller: username "
+            "(the public shop handle), url, rating, review_count, and where the page carries them "
+            "followers, following, sold_count, average_ship_days, verified, premier_shop, badges "
+            "[{label, title}], ship_from_country, is_live, on_vacation. Display name and bio are "
+            "returned only for accounts Whatnot itself marks as business sellers (business_seller "
+            "true). Avatars, store images, real names of non-business sellers, bidders, reviewers and"
+            " chat are never returned. more_from_seller (other listings of the seller as the page "
+            "shows them). Shipping cost is not returned (Whatnot prices it for a buyer address). Live"
+            " auction state (current bid, bid count, timer, winner) is shown only to signed-in "
+            "viewers inside a live show, so it is not returned; sold prices and price history are not"
+            " shown to visitors either. An unknown listing is a charged 404. 1 credit as a US "
+            "visitor, 2 credits in another market (gb, ca, de, au, fr, nl, at). Failed calls and "
+            "refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="Listing id (items[].id) or its listing number (listing_number).",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="A whatnot.com/listing/<id> link, instead of id.",
+            ),
+            Param(
+                "country",
+                'Optional[Literal["us", "gb", "ca", "de", "au", "fr", "nl", "at"]]',
+                doc=(
+                    "Visitor market (default us): us, gb, ca, de, au, fr, nl, at. Whatnot sets the "
+                    "market from where the visitor is, not from the link: us is read as a US visitor "
+                    "(1 credit); gb, ca, de, au, fr, nl and at as a visitor in that country (2 "
+                    "credits)."
+                ),
+            ),
+        ),
+        one_of=(("id", "url"),),
+        credits=1,
+        credits_note=(
+            "Costs 1 credit as a US visitor; 2 with country set to another market (gb, ca, de, au, "
+            "fr, nl or at). credits_used in the response is the exact charge."
+        ),
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="whatnot_shows",
+        namespace="whatnot",
+        method="shows",
+        http="POST",
+        path="/api/v1/whatnot/shows",
+        summary=(
+            "Search Whatnot live shows by keyword, live now or upcoming: Whatnot (whatnot.com, the "
+            "live-shopping marketplace). Scavio fetches the public Whatnot page on request; data as "
+            "shown by Whatnot. Filter by category with tag ids from categories (a top-level category "
+            "or a subcategory). Returns query, status, category, sort, page_size (24), count, "
+            "live_total, upcoming_total (Whatnot's counts for the query), has_more, shows [id (the "
+            "input of show), url, title, status (live, upcoming), start_time, viewers, "
+            "watchlist_count, categories [{label, name}], tags, thumbnail_url, seller {username, url,"
+            " premier_shop, badges}], facets {categories [{value, label, count, tag_id, children "
+            "(subcategory tag ids)}], status, show_formats (auction, breaks, buy_it_now, singles, "
+            "mystery_bags as Whatnot names its show formats), languages, ship_from}. Breaks are a "
+            "Whatnot show format (a seller opens sealed product and the contents go to buyers of the "
+            "spots); they are listed as Whatnot labels them. Read as a US visitor. First page only "
+            "(Whatnot loads more by scrolling, with no page parameter): narrow with filters, sorts or"
+            " price bands to reach other listings; totals are Whatnot's own counts. 1 credit. Failed "
+            "calls and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Keywords matched against show titles, tags and categories.",
+            ),
+            Param(
+                "status",
+                'Optional[Literal["live", "upcoming"]]',
+                doc="live (on air now) or upcoming (scheduled). Default: both.",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["recommended", "viewers_desc", "viewers_asc"]]',
+                doc="recommended (default), viewers_desc or viewers_asc.",
+            ),
+            Param(
+                "category",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                doc=(
+                    "Category tag ids (categories[].tag_id, categories[].subcategories[].tag_id or "
+                    "facets.categories[].tag_id, e.g. 907 for Pokemon Cards), up to 10."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="whatnot_category_shows",
+        namespace="whatnot",
+        method="category_shows",
+        http="POST",
+        path="/api/v1/whatnot/category-shows",
+        summary=(
+            "The shows of one Whatnot category, as its category page lists them: live shows first; "
+            "when fewer than a page are live, Whatnot fills the page with upcoming shows (each row "
+            "carries its status). Whatnot (whatnot.com, the live-shopping marketplace). Scavio "
+            "fetches the public Whatnot page on request; data as shown by Whatnot. Returns category "
+            "{name, label, tag_id, parent {name, label}}, live_total, upcoming_total (Whatnot's "
+            "counts for the category), count, live_count, upcoming_count, order, has_more, shows [id "
+            "(the input of show), url, title, status (live, upcoming), start_time, viewers, "
+            "watchlist_count, categories [{label, name}], tags, thumbnail_url, seller {username, url,"
+            " premier_shop, badges}], sections [{title, total, count, shows}] (rows the page adds, "
+            "e.g. Shop Direct from Japan), facets. Upcoming shows of a category: shows with the "
+            "category's tag_id as category and status upcoming. Read as a US visitor. An unknown "
+            "category is a charged 404. First page only (Whatnot loads more by scrolling, with no "
+            "page parameter): narrow with filters, sorts or price bands to reach other listings; "
+            "totals are Whatnot's own counts. 1 credit. Failed calls and refused inputs are not "
+            "charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "category",
+                "str",
+                required=True,
+                doc=(
+                    "A category name (categories[].name, e.g. pokemon_cards, sneakers_streetwear, "
+                    "sports_cards) or a whatnot.com/tag/<name> link."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="whatnot_show",
+        namespace="whatnot",
+        method="show",
+        http="POST",
+        path="/api/v1/whatnot/show",
+        summary=(
+            "One Whatnot show by id or link, as its page shows it to a visitor: Whatnot (whatnot.com,"
+            " the live-shopping marketplace). Scavio fetches the public Whatnot page on request; data"
+            " as shown by Whatnot. Returns id, url, title, status (live, upcoming, ...), start_time, "
+            "viewers, categories, tags, seller_language (the language the seller streams in), "
+            "ship_from_country, pinned_item_id, thumbnail_url, seller {username, url, rating, "
+            "followers, sold_count, verified, premier_shop, badges}, shop {total (items in the show's"
+            " shop), count, items [id, url, title, subtitle, format, price, price_type, status, "
+            "quantity, image_url, flash_sale], flash_sales, giveaways} (the first items as the page "
+            "loads them; auction items show their starting price), notes [{text, updated_at}] (the "
+            "seller's own show notes: shipping and show rules, free text as the seller wrote it), "
+            "not_available. Read as a US visitor. An unknown show is a charged 404. Live auction "
+            "state (current bid, bid count, timer, winner) is shown only to signed-in viewers inside "
+            "a live show, so it is not returned; sold prices and price history are not shown to "
+            "visitors either. 1 credit. Failed calls and refused inputs are not charged; a not-found "
+            "is charged."
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[str]",
+                positional=True,
+                doc="Show id (shows[].id).",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="A whatnot.com/live/<id> link, instead of id.",
+            ),
+        ),
+        one_of=(("id", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="whatnot_categories",
+        namespace="whatnot",
+        method="categories",
+        http="POST",
+        path="/api/v1/whatnot/categories",
+        summary=(
+            "Whatnot's top-level categories as its browse page lists them, with their subcategories: "
+            "Whatnot (whatnot.com, the live-shopping marketplace). Scavio fetches the public Whatnot "
+            "page on request; data as shown by Whatnot. Returns count (24), categories [{name (the "
+            "input of category-shows), label, tag_id (the category input of shows), viewers (watching"
+            " the category's live shows when read), url, show_count (live and upcoming shows), "
+            "subcategories [{tag_id (the category input of shows), label, show_count}]}], note. "
+            "Subcategories are the categories Whatnot's show filter nests under each one (the least "
+            "active can be missing). 1 credit. Failed calls and refused inputs are not charged; a "
+            "not-found is charged."
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="whatnot_seller",
+        namespace="whatnot",
+        method="seller",
+        http="POST",
+        path="/api/v1/whatnot/seller",
+        summary=(
+            "A Whatnot seller profile by username or link: Whatnot (whatnot.com, the live-shopping "
+            "marketplace). Scavio fetches the public Whatnot page on request; data as shown by "
+            "Whatnot. Returns username, url, rating, review_count, followers, following, sold_count, "
+            "average_ship_days, verified, premier_shop, badges, is_live, business_seller, "
+            "display_name and bio (business sellers only), can_go_live. A seller's show schedule is "
+            "not returned. An unknown username is a charged 404. 1 credit. Failed calls and refused "
+            "inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "username",
+                "Optional[str]",
+                positional=True,
+                doc="Seller username (seller.username).",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="A whatnot.com/user/<username> link, instead of username.",
+            ),
+        ),
+        one_of=(("username", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="whatnot_seller_shop",
+        namespace="whatnot",
+        method="seller_shop",
+        http="POST",
+        path="/api/v1/whatnot/seller-shop",
+        summary=(
+            "The listings in a Whatnot seller's shop: Whatnot (whatnot.com, the live-shopping "
+            "marketplace). Scavio fetches the public Whatnot page on request; data as shown by "
+            "Whatnot. Returns username, seller, page_size (20), count, total (Whatnot's exact count),"
+            " has_more, items [id (the input of listing), url, title, subtitle (e.g. size and "
+            "condition), format (buy_it_now, auction, giveaway), price {amount, currency}: the amount"
+            " in the listing's own currency (the seller's), as shown by Whatnot; price_type "
+            "starting_price for an auction (the price bidding starts at), buy_it_now_price for buy it"
+            " now. status, quantity, image_url, show_id (the show an item is sold in, when it is), "
+            "is_live, flash_sale {original_price, sale_price, ends_at} (when the seller runs one)], "
+            "facets. First page only (Whatnot loads more by scrolling, with no page parameter): "
+            "narrow with filters, sorts or price bands to reach other listings; totals are Whatnot's "
+            "own counts. An unknown username is a charged 404. 1 credit. Failed calls and refused "
+            "inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "username",
+                "Optional[str]",
+                positional=True,
+                doc="Seller username (seller.username).",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="A whatnot.com/user/<username> link, instead of username.",
+            ),
+        ),
+        one_of=(("username", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="whatnot_seller_reviews",
+        namespace="whatnot",
+        method="seller_reviews",
+        http="POST",
+        path="/api/v1/whatnot/seller-reviews",
+        summary=(
+            "The latest reviews of a Whatnot seller: Whatnot (whatnot.com, the live-shopping "
+            "marketplace). Scavio fetches the public Whatnot page on request; data as shown by "
+            "Whatnot. Returns username, seller, page_size (24), count, total (all reviews), has_more,"
+            " reviews [{rating, overall, shipping, packaging, accuracy (1-5 as given), text, "
+            "seller_response, reviewed_at}]. Reviewers are never returned. First page only (Whatnot "
+            "loads more by scrolling, with no page parameter): narrow with filters, sorts or price "
+            "bands to reach other listings; totals are Whatnot's own counts. An unknown username is a"
+            " charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is "
+            "charged."
+        ),
+        params=(
+            Param(
+                "username",
+                "Optional[str]",
+                positional=True,
+                doc="Seller username (seller.username).",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="A whatnot.com/user/<username> link, instead of username.",
+            ),
+        ),
+        one_of=(("username", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="whatnot_seller_search",
+        namespace="whatnot",
+        method="seller_search",
+        http="POST",
+        path="/api/v1/whatnot/seller-search",
+        summary=(
+            "Whatnot sellers whose username matches a query: Whatnot (whatnot.com, the live-shopping "
+            "marketplace). Scavio fetches the public Whatnot page on request; data as shown by "
+            "Whatnot. Returns query, page_size (24), count, accounts_left_out, has_more, sellers "
+            "[{username, url, followers, sold_count, rating, review_count, is_live, badges}], note. "
+            "Only accounts with sales are returned (an account without sales is a buyer). First page "
+            "only (Whatnot loads more by scrolling, with no page parameter): narrow with filters, "
+            "sorts or price bands to reach other listings; totals are Whatnot's own counts. 1 credit."
+            " Failed calls and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Part of a seller username.",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -80788,6 +81254,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_EBID_ENDPOINTS,
     *_BONANZA_ENDPOINTS,
     *_DISCOGS_ENDPOINTS,
+    *_WHATNOT_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -87835,6 +88302,7 @@ NAMESPACES: tuple[str, ...] = (
     "ebid",
     "bonanza",
     "discogs",
+    "whatnot",
 )
 
 

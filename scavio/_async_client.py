@@ -231,6 +231,7 @@ from ._namespaces_async import (
     _AsyncWalgreensNamespace,
     _AsyncWalmartNamespace,
     _AsyncWayfairNamespace,
+    _AsyncWhatnotNamespace,
     _AsyncWholeFoodsNamespace,
     _AsyncWilliamssonomaNamespace,
     _AsyncWoolworthsNamespace,
@@ -530,6 +531,7 @@ class AsyncScavioClient:
         self.ebid = _AsyncEbidNamespace(self)
         self.bonanza = _AsyncBonanzaNamespace(self)
         self.discogs = _AsyncDiscogsNamespace(self)
+        self.whatnot = _AsyncWhatnotNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

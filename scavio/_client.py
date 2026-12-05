@@ -229,6 +229,7 @@ from ._namespaces_sync import (
     _WalgreensNamespace,
     _WalmartNamespace,
     _WayfairNamespace,
+    _WhatnotNamespace,
     _WholeFoodsNamespace,
     _WilliamssonomaNamespace,
     _WoolworthsNamespace,
@@ -535,6 +536,7 @@ class ScavioClient:
         self.ebid = _EbidNamespace(self)
         self.bonanza = _BonanzaNamespace(self)
         self.discogs = _DiscogsNamespace(self)
+        self.whatnot = _WhatnotNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

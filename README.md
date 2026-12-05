@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -177,6 +177,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | eBid Online Auction Listings, Ended Listings, Sellers, Feedback and Stores on 23 Country Sites (10 endpoints) | Yes | No | No | No |
 | Bonanza Marketplace Listings, Sold Listings, Booths, Seller Feedback and Coupons (10 endpoints) | Yes | No | No | No |
 | Discogs Releases, Masters, Artists, Labels, Marketplace Listings, Sellers and Feedback (10 endpoints) | Yes | No | No | No |
+| Whatnot Live Shopping Listings, Live Shows, Categories, Sellers and Seller Reviews (10 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -10909,6 +10910,102 @@ recordsale & musicberlin GmbH; seller decks.de had 36,269 ratings (38
 negative, 7 of them in the last 12 months). Failed calls and refused
 inputs are not charged; a not-found is charged.
 
+### 205. Live-shopping marketplace -- Whatnot listings, live shows and sellers
+
+Whatnot (whatnot.com, the live-shopping marketplace: live auction shows
+and buy it now listings). Every list is the first page only, because
+Whatnot loads more by scrolling and has no page parameter; narrow with
+filters, sorts or price bands instead. Search listings by keyword (24 a
+page; sorts relevance, price_asc, price_desc, newest; filters
+buying_format, price_min / price_max, condition, category, ship_from,
+premier_shop) with Whatnot's total (counts stop at 600,000 for very broad
+queries and `total_note` says so) and facets; `country` us (default), gb,
+ca, de, au, fr, nl or at reads `search` and `listing` as a visitor in that
+market. Prices are in the listing's own currency, as shown by Whatnot (USD,
+GBP, CAD, EUR or AUD); Whatnot does not convert them for price sorts or
+filters. In another market only the default best-match order puts that
+market's local sellers first; with an explicit sort rows come from all
+sellers, many of them in USD. One listing with its price, price type
+(starting price for an auction, buy it now price), condition, attributes,
+the show it is sold in, the seller and more of the seller's listings
+(shipping cost is not returned: Whatnot prices it for a buyer address).
+Live shows by keyword (live or upcoming, sorted by Whatnot's
+recommendation or viewers, filtered by category tag ids); one category's
+shows (live first, then upcoming, with `live_count` / `upcoming_count`);
+one show (title, status, start time, viewers, tags, and its shop's first
+items with flash-sale and giveaway counts); Whatnot's top-level categories
+with subcategories and show counts. A seller profile (rating, review
+count, followers, sold count, average ship days, Premier Shop, badges,
+live now; display name and bio only for accounts Whatnot marks as business
+sellers), a seller's shop (the first 20 listings with facets), a seller's
+latest reviews (overall, shipping, packaging and accuracy ratings, text,
+seller response and date; reviewers are never returned) and a seller
+search by username (accounts without sales are left out). Bidder, buyer,
+reviewer, viewer and chat names, avatars and pickup addresses are never
+returned. Live bids, timers and winners are shown only to signed-in
+viewers, and sold prices and price history are not shown to visitors, so
+none of them is returned. Whatnot's own Seller API covers a seller's own
+data, uses a per-seller token and is not accepting new applicants. Namespace `whatnot`, 10 endpoints: `search`,
+`listing`, `shows`, `category_shows`, `show`, `categories`, `seller`,
+`seller_shop`, `seller_reviews`, `seller_search`. Credits: 1 per call;
+`search` and `listing` with `country` set to another market (gb, ca, de,
+au, fr, nl or at) 2. The request timeout is raised to at least 180s. See
+the [Whatnot API
+page](https://scavio.dev/whatnot-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/whatnot-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+wn = client.whatnot
+res = wn.search("charizard", sort="price_desc", buying_format="auction")["data"]
+print(res["market"], res["total"], res["count"], res["has_more"])
+for it in res["items"][:2]:
+    print(it["title"], it["format"], it["price"], it["price_type"])
+item = wn.listing("TGlzdGluZ05vZGU6MjY5MjIwMDYwNg==")["data"]
+print(item["title"], item["format"], item["price"], item["condition"], item["accepts_offers"])
+print(item["attributes"], item["seller"]["rating"], item["seller"]["review_count"], len(item["more_from_seller"]))
+shows = wn.shows("jordan", status="upcoming")["data"]
+print(shows["live_total"], shows["upcoming_total"], shows["count"])
+cat = wn.category_shows("pokemon_cards")["data"]
+print(cat["category"]["label"], cat["category"]["tag_id"], cat["live_total"], cat["upcoming_total"], cat["live_count"])
+show = wn.show("21a2274f-7e60-4982-abb0-f808b6aa220f")["data"]
+print(show["status"], show["viewers"], show["categories"], show["shop"]["total"], show["shop"]["count"])
+for c in wn.categories()["data"]["categories"][:2]:
+    print(c["name"], c["label"], c["tag_id"], c["show_count"], len(c["subcategories"]))
+seller = wn.seller("clovrcards")["data"]
+print(seller["display_name"], seller["rating"], seller["review_count"], seller["followers"], seller["sold_count"])
+shop = wn.seller_shop("clovrcards")["data"]
+print(shop["total"], shop["count"], [(i["title"], i["price"]) for i in shop["items"][:1]])
+reviews = wn.seller_reviews("clovrcards")["data"]
+print(reviews["total"], [(r["overall"], r["shipping"], r["reviewed_at"]) for r in reviews["reviews"][:2]])
+found = wn.seller_search("sneakers")["data"]
+print(found["count"], found["accounts_left_out"], [(s["followers"], s["sold_count"], s["rating"]) for s in found["sellers"][:2]])
+```
+
+Captured in December 2026 as a US visitor: "charizard" auction listings
+sorted by price, highest first, counted 511 matches and returned the first
+24; the top starting price was JPY 10,800,000 for a graded Crystal
+Charizard card, ahead of rows at USD 12,000, each in its seller's currency
+as shown by Whatnot. Listing 2692200606, a used pair of Jordan 1 Low in
+size 14M, was buy it now at USD 949 with offers accepted, from a seller
+rated 4.8 over 7,918 reviews, with 10 more of the seller's listings.
+Upcoming shows for "jordan" counted 4,970 (127 live). The pokemon_cards
+category (tag 907, under Trading Card Games) had 435 live and 88,691
+upcoming shows, and its first page was 24 live shows. The show
+21a2274f-7e60-4982-abb0-f808b6aa220f was live with 111 viewers, its shop
+holding 404 items (the first 24 returned, 6 of them flash sales). The
+categories endpoint listed 24 top-level categories, the first Women's
+Fashion with 61,519 shows and 21 subcategories. The business seller
+clovrcards (Clovr Cards) showed a rating of 5 from 31,690 reviews, 236,269
+followers and 126,054 items sold; its shop held 32 listings (the first 20
+returned) and its reviews returned the latest 24 of 31,690, without
+reviewer names. A seller search for "sneakers" returned 23 sellers and
+left out 1 account without sales. Failed calls and refused inputs are not
+charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -11200,6 +11297,7 @@ Scavio works with popular AI/LLM frameworks:
 | eBid (`ebid`) | `search`, `completed`, `listing`, `categories`, `seller`, `seller_feedback`, `seller_listings`, `store`, `stores`, `home`; 23 country sites + `eu` hub (`country`, default uk); 59 listings a page, up to page 500; `search` and `completed` by `query` or `category`; `listing` by `id` or `url`; `completed` = ended listings, not sales | 1 each |
 | Bonanza (`bonanza`) | `search`, `sold`, `filters`, `listing`, `categories`, `category`, `booth`, `seller_feedback`, `suggestions`, `deals`; one US marketplace in USD, optional display `currency` (Bonanza's conversion); 60 listings a page, up to page 167 (page 1 only with price, free-shipping or `traits` filters); `search`, `sold` and `filters` by `query` or `category_id`; `listing` by `listing_id` or `url`; `sold` has no sale dates | 1; `listing` with `include_description` and `booth` with `include_profile` 2 |
 | Discogs (`discogs`) | `search`, `release`, `master`, `release_listings`, `listing`, `marketplace_search`, `artist`, `label`, `seller`, `seller_feedback`; one global site, visitor figures in USD, offers in the seller's currency; `search` 25 a page up to page 400, by `query` or a filter; ids or `url` on `release`, `master`, `release_listings`, `listing`, `artist`, `label`; first 40 versions, first 25 of a discography, first 25 marketplace search listings | 1 |
+| Whatnot (`whatnot`) | `search`, `listing`, `shows`, `category_shows`, `show`, `categories`, `seller`, `seller_shop`, `seller_reviews`, `seller_search`; live-shopping marketplace, prices in the listing's own currency; `country` us (default), gb, ca, de, au, fr, nl or at on `search` and `listing`; first page of every list only (24 a page, a seller's shop 20); `listing` and `show` by `id` or `url`; `seller`, `seller_shop` and `seller_reviews` by `username` or `url` | 1; `search` and `listing` outside us 2 |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -11263,6 +11361,15 @@ for field-level details.
   of a master, the first 25 of a discography and the first 25 marketplace
   search listings. The request timeout is raised to at least 180s on every
   `discogs` endpoint. No other method changed.
+- **New namespace** (sync and async), 10 endpoints: `whatnot` (Whatnot, the
+  live-shopping marketplace: search, listing, shows, category_shows, show,
+  categories, seller, seller_shop, seller_reviews, seller_search; 1 credit
+  each, search and listing with a `country` other than us 2). Prices in the
+  listing's own currency as shown by Whatnot; the first page of every list
+  only (Whatnot has no page parameter); display name and bio for business
+  sellers only; seller reviews without reviewer names. The request timeout
+  is raised to at least 180s on every `whatnot` endpoint. No other method
+  changed.
 
 ### Changed in 0.121.0
 
