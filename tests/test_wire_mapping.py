@@ -730,6 +730,16 @@ BODY_PRICED_KEYS = {
     "ferguson_product",
     "digikey_product",
     "google_trends",
+    "woolworths_store_stock",
+    "bunnings_stock",
+    "tesco_search",
+    "tesco_product",
+    "tesco_category",
+    "tesco_categories",
+    "tesco_offers",
+    "tesco_offer",
+    "tesco_stores",
+    "marktplaats_seller_listings",
 }
 
 
@@ -13100,5 +13110,370 @@ def test_batch11_1202_one_of_is_enforced(key):
     ep = ENDPOINTS[key]
     client = ScavioClient(api_key="sk_test")
     args = ("11201",) if ep.namespace == "mercato" else ()
+    with pytest.raises(ScavioError):
+        getattr(getattr(client, ep.namespace), ep.method)(*args)
+
+
+# --- batch 12 2026-12-04: Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda,
+# Marktplaats ---
+
+BATCH12_1204 = {
+    "coles": {
+        "search": ("search", 1, 120.0),
+        "product": ("product", 1, 120.0),
+        "category": ("category", 1, 120.0),
+        "categories": ("categories", 1, 120.0),
+        "specials": ("specials", 1, 120.0),
+        "brand": ("brand", 1, 120.0),
+        "store": ("store", 1, 120.0),
+        "stores": ("stores", 1, 180.0),
+    },
+    "woolworths": {
+        "search": ("search", 1, 120.0),
+        "product": ("product", 1, 120.0),
+        "categories": ("categories", 1, 120.0),
+        "category": ("category", 2, 180.0),
+        "specials": ("specials", 2, 180.0),
+        "suggestions": ("suggestions", 1, 120.0),
+        "stores": ("stores", 1, 120.0),
+        "store": ("store", 1, 120.0),
+        "store_stock": ("store-stock", 2, 180.0),
+        "reviews": ("reviews", 1, 120.0),
+    },
+    "bunnings": {
+        "search": ("search", 1, 120.0),
+        "product": ("product", 1, 120.0),
+        "stock": ("stock", 1, 120.0),
+        "category": ("category", 1, 120.0),
+        "categories": ("categories", 1, 120.0),
+        "brand": ("brand", 1, 120.0),
+        "specials": ("specials", 1, 120.0),
+        "store": ("store", 1, 120.0),
+        "stores": ("stores", 1, 180.0),
+        "reviews": ("reviews", 1, 180.0),
+        "suggestions": ("suggestions", 1, 180.0),
+    },
+    "tesco": {
+        "search": ("search", 1, 120.0),
+        "product": ("product", 1, 120.0),
+        "category": ("category", 1, 120.0),
+        "categories": ("categories", 1, 120.0),
+        "offers": ("offers", 1, 120.0),
+        "offer": ("offer", 1, 120.0),
+        "stores": ("stores", 1, 120.0),
+    },
+    "sainsburys": {
+        "search": ("search", 1, 120.0),
+        "product": ("product", 1, 120.0),
+        "reviews": ("reviews", 1, 120.0),
+        "categories": ("categories", 1, 120.0),
+        "category": ("category", 1, 120.0),
+        "offers": ("offers", 1, 120.0),
+        "stores": ("stores", 1, 120.0),
+        "store": ("store", 1, 120.0),
+        "trending": ("trending", 1, 120.0),
+    },
+    "asda": {
+        "search": ("search", 1, 180.0),
+        "product": ("product", 1, 120.0),
+        "category": ("category", 1, 180.0),
+        "categories": ("categories", 1, 120.0),
+        "offers": ("offers", 1, 180.0),
+        "stores": ("stores", 1, 120.0),
+        "store": ("store", 1, 120.0),
+        "fuel_prices": ("fuel-prices", 1, 120.0),
+    },
+    "marktplaats": {
+        "search": ("search", 1, 120.0),
+        "browse": ("browse", 1, 120.0),
+        "listing": ("listing", 1, 120.0),
+        "seller": ("seller", 1, 120.0),
+        "seller_listings": ("seller-listings", 1, 120.0),
+        "categories": ("categories", 1, 120.0),
+        "suggestions": ("suggestions", 1, 120.0),
+        "price_guide": ("price-guide", 1, 120.0),
+    },
+}
+BATCH12_1204_ONE_OF = {
+    "coles_product": (("product_id", "url"),),
+    "coles_store": (("store_id", "url"),),
+    "woolworths_product": (("stockcode", "url"),),
+    "woolworths_stores": (("postcode", "suburb"),),
+    "woolworths_store_stock": (("postcode", "latitude"),),
+    "bunnings_product": (("item_number", "url"),),
+    "bunnings_stock": (("item_number", "url"),),
+    "bunnings_reviews": (("item_number", "url"),),
+    "bunnings_store": (("store_id", "url"),),
+    "bunnings_specials": (("category", "query"),),
+    "tesco_product": (("product_id", "url"),),
+    "tesco_offer": (("promotion_id", "url"),),
+    "sainsburys_product": (("url", "slug", "product_uid"),),
+    "sainsburys_reviews": (("url", "slug", "product_uid"),),
+    "sainsburys_offers": (("promotion_id", "query", "category"),),
+    "sainsburys_store": (("code", "url"),),
+    "asda_product": (("product_id", "url"),),
+    "marktplaats_search": (("query", "category_id"),),
+    "marktplaats_listing": (("id", "url"),),
+    "marktplaats_seller": (("seller_id", "url"),),
+    "marktplaats_seller_listings": (("seller_id", "url"),),
+}
+BATCH12_1204_NOTED = {
+    "woolworths_store_stock",
+    "bunnings_stock",
+    "marktplaats_seller_listings",
+} | {f"tesco_{m}" for m in BATCH12_1204["tesco"]}
+
+
+@pytest.mark.parametrize("namespace", sorted(BATCH12_1204))
+def test_batch12_1204_paths_credits_timeouts(namespace):
+    """Every endpoint: path, credits, timeout floor, one-of and copy rules."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == namespace}
+    assert sorted(eps) == sorted(BATCH12_1204[namespace])
+    for method, (segment, credits, floor) in BATCH12_1204[namespace].items():
+        ep = eps[method]
+        assert ep.key == f"{namespace}_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/{namespace}/{segment}", ep.key
+        assert ep.credits == credits, ep.key
+        assert (ep.credits_note is not None) == (ep.key in BATCH12_1204_NOTED), ep.key
+        assert ep.min_timeout == floor, ep.key
+        assert tuple(tuple(g) for g in ep.one_of) == BATCH12_1204_ONE_OF.get(ep.key, ()), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        # Click & Collect is the retailer's service name, not a description of how data is read.
+        assert not BATCH7_1127_BANNED.search(text.replace("click & collect", "")), ep.key
+        ai = r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database)\b"
+        assert not re.search(ai, text), ep.key
+        assert "real-time" not in text and "real time" not in text, ep.key
+        assert "upstream" not in text, ep.key
+        for claim in ("real discount", "true saving", "lowest price on", "market value of"):
+            assert claim not in text, ep.key
+        assert "fetches the public" in text, ep.key
+
+
+def test_batch12_1204_required_params_and_notes():
+    def ns(name):
+        return {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == name}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    co = ns("coles")
+    assert req(co["search"]) == ["query"]
+    assert req(co["category"]) == ["category"]
+    assert req(co["brand"]) == ["brand"]
+    assert req(co["stores"]) == ["location"]
+    for method in ("product", "categories", "specials", "store"):
+        assert req(co[method]) == [], method
+    for method in ("search", "product", "category", "specials", "brand"):
+        assert "store_id" in {p.name for p in co[method].params}, method
+        assert "default 7674" in co[method].summary, method
+    assert "Flybuys" in co["search"].summary
+    assert "no end date" in co["specials"].summary
+    ww = ns("woolworths")
+    for method in ("search", "suggestions"):
+        assert req(ww[method]) == ["query"], method
+    assert req(ww["category"]) == ["category_id"]
+    assert req(ww["store"]) == ["store_no"]
+    assert req(ww["store_stock"]) == ["stockcode"]
+    assert req(ww["reviews"]) == ["stockcode"]
+    for ep in ww.values():
+        assert "Woolworths Australia" in ep.summary, ep.key
+        assert "not Woolworths New Zealand" in ep.summary, ep.key
+    assert "3 with a postcode" in ww["store_stock"].credits_note
+    assert "no unit counts" in ww["store_stock"].summary
+    assert "Everyday Rewards member prices" in ww["search"].summary
+    bn = ns("bunnings")
+    assert req(bn["stock"]) == ["store_ids"]
+    assert req(bn["specials"]) == ["offer"]
+    assert [p.required for p in bn["brand"].params if p.name == "brand"] == [True]
+    assert "1 credit per store answered" in bn["stock"].credits_note
+    for method in ("search", "product", "specials"):
+        assert "no was price" in bn[method].summary, method
+    country = next(p for p in bn["search"].params if p.name == "country").annotation
+    assert country == 'Optional[Literal["au", "nz"]]'
+    ts = ns("tesco")
+    for ep in ts.values():
+        assert "2 credits in gb, 1 in ie" in ep.summary, ep.key
+        assert ep.credits_note.startswith("Costs 2 credits in gb"), ep.key
+        text = ep.summary.lower()
+        assert "permission" not in text and "partner" not in text and "allowed" not in text
+    assert "Clubcard Price" in ts["product"].summary
+    assert "search suggestions" in ts["search"].summary
+    sb = ns("sainsburys")
+    assert req(sb["stores"]) == ["lat", "lng"]
+    assert "not a postcode" in sb["stores"].summary
+    assert "Nectar Price" in sb["product"].summary
+    assert sb["categories"].params == () and sb["trending"].params == ()
+    asda = ns("asda")
+    for method in ("stores", "fuel_prices"):
+        assert req(asda[method]) == ["postcode"], method
+    assert req(asda["store"]) == ["store"]
+    assert "pence per litre" in asda["fuel_prices"].summary
+    assert "George" in asda["search"].summary
+    mp = ns("marktplaats")
+    assert req(mp["browse"]) == ["category", "subcategory"]
+    assert req(mp["suggestions"]) == ["prefix"]
+    assert req(mp["price_guide"]) == ["query"]
+    assert "not sold prices or a market value" in mp["price_guide"].summary
+    for method in ("search", "browse", "listing", "seller_listings"):
+        assert "never returned" in mp[method].summary, method
+    sites = next(p for p in mp["search"].params if p.name == "site").annotation
+    assert sites == 'Optional[Literal["marktplaats.nl", "2dehands.be", "2ememain.be"]]'
+
+
+BATCH12_1204_WIRE = [
+    ("coles", "search", {"query": "milk"}),
+    (
+        "coles",
+        "search",
+        {"query": "milk", "sort": "price_asc", "special": "half_price", "page": 2, "store_id": 313},
+    ),
+    ("coles", "product", {"product_id": "8150288", "store_id": "313"}),
+    ("coles", "product", {"url": "https://www.coles.com.au/product/coles-full-cream-milk-3l-8150288"}),
+    ("coles", "category", {"category": "dairy-eggs-fridge/milk", "sort": "best_selling"}),
+    ("coles", "categories", {}),
+    ("coles", "categories", {"category": "dairy-eggs-fridge"}),
+    ("coles", "specials", {"type": "multibuy", "page": 3}),
+    ("coles", "brand", {"brand": 3308789130, "special": "multibuy"}),
+    ("coles", "store", {"store_id": 313}),
+    ("coles", "store", {"url": "https://www.coles.com.au/find-stores/coles/wa/karratha-313"}),
+    ("coles", "stores", {"location": "2000", "coles_only": True}),
+    ("woolworths", "search", {"query": "milk", "page": 2, "sort": "unit_price_asc"}),
+    ("woolworths", "product", {"stockcode": 88436}),
+    ("woolworths", "categories", {"category_id": "1_6E4F4E4"}),
+    ("woolworths", "category", {"category_id": "1_223D9D6", "sort": "price_asc"}),
+    ("woolworths", "specials", {"type": "half_price"}),
+    ("woolworths", "suggestions", {"query": "tim t"}),
+    ("woolworths", "stores", {"suburb": "Fremantle", "max": 5, "facility": "click_and_collect"}),
+    ("woolworths", "store", {"store_no": "8964"}),
+    ("woolworths", "store_stock", {"stockcode": 208064, "postcode": "6160"}),
+    (
+        "woolworths",
+        "store_stock",
+        {"stockcode": "88436", "latitude": -32.0525, "longitude": 115.7609, "in_stock_only": True},
+    ),
+    ("woolworths", "reviews", {"stockcode": 88436, "page": 2}),
+    (
+        "bunnings",
+        "search",
+        {"query": "cordless drill", "brand": "Ozito", "store_id": "2435", "offer": "Bulk Pack"},
+    ),
+    ("bunnings", "product", {"item_number": "8032174", "store_id": "2325"}),
+    ("bunnings", "stock", {"store_ids": ["6400", "2435", "2325"], "item_number": "8032174"}),
+    ("bunnings", "stock", {"store_ids": "9531,9489", "item_number": "0299323", "country": "nz"}),
+    ("bunnings", "category", {"category": "/tools/power-tools/drills", "sort": "price_asc"}),
+    ("bunnings", "categories", {"country": "nz"}),
+    ("bunnings", "brand", {"brand": "ozito-pxc", "page": 2}),
+    ("bunnings", "specials", {"offer": "Redemption Offer", "category": "/tools/power-tools"}),
+    ("bunnings", "store", {"store_id": "2435"}),
+    ("bunnings", "stores", {"state": "wa"}),
+    ("bunnings", "stores", {"latitude": -33.8688, "longitude": 151.2093, "limit": 5}),
+    ("bunnings", "reviews", {"item_number": "0299323", "page": 2}),
+    ("bunnings", "suggestions", {"query": "pressure wa"}),
+    ("tesco", "search", {"query": "semi skimmed milk", "count": 48, "sort": "price_asc"}),
+    ("tesco", "product", {"product_id": "284384444"}),
+    ("tesco", "product", {"product_id": 254656543, "country": "ie"}),
+    ("tesco", "category", {"category": "fresh-food/fresh-fruit", "country": "ie"}),
+    ("tesco", "categories", {}),
+    ("tesco", "offers", {"clubcard_only": True, "page": 2}),
+    ("tesco", "offer", {"promotion_id": "103531952", "country": "ie"}),
+    ("tesco", "stores", {"query": "M1 1AE", "radius": 5, "offset": 10}),
+    ("sainsburys", "search", {"query": "semi skimmed milk", "page_size": 60, "offers_only": True}),
+    ("sainsburys", "product", {"slug": "sainsburys-british-semi-skimmed-milk-2-27l-4-pint"}),
+    ("sainsburys", "product", {"product_uid": 357937}),
+    ("sainsburys", "reviews", {"product_uid": "357937", "page": 2}),
+    ("sainsburys", "categories", {}),
+    ("sainsburys", "category", {"category": "1019342", "sort": "rating"}),
+    ("sainsburys", "offers", {"promotion_id": "10779119"}),
+    ("sainsburys", "offers", {"query": "coffee", "nectar_only": True}),
+    ("sainsburys", "stores", {"lat": 51.5014, "lng": -0.1419, "page": 2}),
+    ("sainsburys", "store", {"code": "0009"}),
+    ("sainsburys", "trending", {}),
+    ("asda", "search", {"query": "semi skimmed milk", "sort": "unit_price_asc"}),
+    ("asda", "product", {"product_id": "165468"}),
+    ("asda", "category", {"category": "chilled-food/milk-butter-cream-eggs/fresh-milk"}),
+    ("asda", "categories", {"department_id": 1215339432024}),
+    ("asda", "offers", {"type": "rollback", "page": 2}),
+    ("asda", "stores", {"postcode": "LS11 5AD", "radius": 10}),
+    ("asda", "store", {"store": "wales/cardiff/capital-retail-park-leckwith-road"}),
+    ("asda", "fuel_prices", {"postcode": "CF10 1EP", "offset": 20}),
+    ("marktplaats", "search", {"query": "iphone 13"}),
+    (
+        "marktplaats",
+        "search",
+        {
+            "query": "fiets",
+            "site": "2dehands.be",
+            "category_id": 445,
+            "condition": "used",
+            "attribute_ids": [34],
+            "price_min": 50,
+            "price_max": "200",
+            "postcode": "3511AB",
+            "distance_km": 10,
+            "sort": "newest",
+            "page": 2,
+        },
+    ),
+    (
+        "marktplaats",
+        "browse",
+        {"category": "fietsen-en-brommers", "subcategory": "fietsen-dames-damesfietsen"},
+    ),
+    ("marktplaats", "listing", {"id": "m2473524999"}),
+    ("marktplaats", "seller", {"seller_id": 19190757}),
+    ("marktplaats", "seller_listings", {"seller_id": "19190757", "page": 2}),
+    ("marktplaats", "categories", {"category_id": "445", "site": "2ememain.be"}),
+    ("marktplaats", "suggestions", {"prefix": "fatb"}),
+    ("marktplaats", "price_guide", {"query": "playstation 5"}),
+]
+
+
+@pytest.mark.parametrize(("namespace", "method", "kwargs"), BATCH12_1204_WIRE)
+def test_batch12_1204_wire(namespace, method, kwargs, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(getattr(client, namespace), method)(**kwargs)
+    segment, _credits, floor = BATCH12_1204[namespace][method]
+    assert seen == [(f"/api/v1/{namespace}/{segment}", kwargs, floor)]
+
+
+def test_batch12_1204_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    client.coles.product(8150288, store_id=313)
+    client.woolworths.store_stock(208064, "6160")
+    client.bunnings.product("8032174", store_id="2325")
+    client.tesco.offer("103531952", country="ie")
+    client.sainsburys.stores(51.5014, -0.1419)
+    client.marktplaats.listing("m2473524999")
+    assert seen == [
+        ("/api/v1/coles/product", {"product_id": 8150288, "store_id": 313}),
+        ("/api/v1/woolworths/store-stock", {"stockcode": 208064, "postcode": "6160"}),
+        ("/api/v1/bunnings/product", {"item_number": "8032174", "store_id": "2325"}),
+        ("/api/v1/tesco/offer", {"promotion_id": "103531952", "country": "ie"}),
+        ("/api/v1/sainsburys/stores", {"lat": 51.5014, "lng": -0.1419}),
+        ("/api/v1/marktplaats/listing", {"id": "m2473524999"}),
+    ]
+
+
+@pytest.mark.parametrize("key", sorted(BATCH12_1204_ONE_OF))
+def test_batch12_1204_one_of_is_enforced(key):
+    ep = ENDPOINTS[key]
+    client = ScavioClient(api_key="sk_test")
+    args = tuple("x" for _ in ep.required_params)
     with pytest.raises(ScavioError):
         getattr(getattr(client, ep.namespace), ep.method)(*args)

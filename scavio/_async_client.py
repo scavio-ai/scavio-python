@@ -24,6 +24,7 @@ from ._namespaces_async import (
     _AsyncApartmentlistNamespace,
     _AsyncAppStoreNamespace,
     _AsyncArgosNamespace,
+    _AsyncAsdaNamespace,
     _AsyncAshleyNamespace,
     _AsyncAsosNamespace,
     _AsyncAtacadaoNamespace,
@@ -41,6 +42,7 @@ from ._namespaces_async import (
     _AsyncBoticarioNamespace,
     _AsyncBringatrailerNamespace,
     _AsyncBstockNamespace,
+    _AsyncBunningsNamespace,
     _AsyncBuscapeNamespace,
     _AsyncCanadianTireNamespace,
     _AsyncCapterraNamespace,
@@ -56,6 +58,7 @@ from ._namespaces_async import (
     _AsyncChatGPTNamespace,
     _AsyncChewyNamespace,
     _AsyncCobasiNamespace,
+    _AsyncColesNamespace,
     _AsyncCompaniesHouseNamespace,
     _AsyncCompanyNamespace,
     _AsyncCompassNamespace,
@@ -120,6 +123,7 @@ from ._namespaces_async import (
     _AsyncMagaluNamespace,
     _AsyncMaisonsDuMondeNamespace,
     _AsyncMarksNamespace,
+    _AsyncMarktplaatsNamespace,
     _AsyncMcmasterNamespace,
     _AsyncMediaExpertNamespace,
     _AsyncMeijerNamespace,
@@ -170,6 +174,7 @@ from ._namespaces_async import (
     _AsyncRockautoNamespace,
     _AsyncRonaNamespace,
     _AsyncRscomponentsNamespace,
+    _AsyncSainsburysNamespace,
     _AsyncSaksNamespace,
     _AsyncSallybeautyNamespace,
     _AsyncSamsClubNamespace,
@@ -185,6 +190,7 @@ from ._namespaces_async import (
     _AsyncTargetNamespace,
     _AsyncTcgplayerNamespace,
     _AsyncTerabyteNamespace,
+    _AsyncTescoNamespace,
     _AsyncThreadsNamespace,
     _AsyncThredupNamespace,
     _AsyncThriftbooksNamespace,
@@ -208,6 +214,7 @@ from ._namespaces_async import (
     _AsyncWayfairNamespace,
     _AsyncWholeFoodsNamespace,
     _AsyncWilliamssonomaNamespace,
+    _AsyncWoolworthsNamespace,
     _AsyncXNamespace,
     _AsyncYelpNamespace,
     _AsyncYesstyleNamespace,
@@ -478,6 +485,13 @@ class AsyncScavioClient:
         self.alibaba = _AsyncAlibabaNamespace(self)
         self.alibaba1688 = _AsyncAlibaba1688Namespace(self)
         self.mercato = _AsyncMercatoNamespace(self)
+        self.coles = _AsyncColesNamespace(self)
+        self.woolworths = _AsyncWoolworthsNamespace(self)
+        self.bunnings = _AsyncBunningsNamespace(self)
+        self.tesco = _AsyncTescoNamespace(self)
+        self.sainsburys = _AsyncSainsburysNamespace(self)
+        self.asda = _AsyncAsdaNamespace(self)
+        self.marktplaats = _AsyncMarktplaatsNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

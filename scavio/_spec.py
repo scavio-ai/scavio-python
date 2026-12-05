@@ -50148,6 +50148,2163 @@ _MERCATO_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== batch 12 2026-12-04: Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats ======
+# From backend src/routes/{coles,woolworths,bunnings,tesco,sainsburys,asda,marktplaats}.ts (OpenAPI
+# descriptions are the source of every summary and param doc) and src/lib/credit-costs.ts. Coles: 8
+# endpoints, 1 credit each, 120 s floor (180 s on stores). Woolworths Australia: 10 endpoints, 1 credit
+# (category and specials 2, store_stock 2 with a point or 3 with a postcode), 120 s floor (180 s on
+# category, specials and store_stock). Bunnings: 11 endpoints, 1 credit (stock 1 per store), 120 s
+# floor (180 s on stores, reviews and suggestions). Tesco: 7 endpoints, 2 credits in gb and 1 in ie,
+# 120 s floor. Sainsbury's: 9 endpoints, 1 credit each, 120 s floor. Asda: 8 endpoints, 1 credit
+# each, 120 s floor (180 s on search, category and offers). Marktplaats: 8 endpoints, 1 credit
+# (seller_listings page 2 and later up to 2), 120 s floor.
+
+_COLES_SITE = (
+    "Coles (coles.com.au, one of Australia's two largest supermarket chains; Australia only, "
+    "AUD). Scavio fetches the public Coles page on request."
+)
+_COLES_CREDITS = (
+    "1 credit. Failed calls and refused inputs are not charged; a not-found is charged."
+)
+_COLES_STORE = (
+    "Coles prices and stocks by store: send store_id for the store you choose (default 7674). "
+    "store_requested is the store asked for, store_used the store the page priced at, "
+    "store_matches whether they agree. Regional and remote stores can price differently from "
+    "metro ones. A store number Coles does not know is a charged 404."
+)
+_COLES_PRICE = (
+    "price, was_price, save_amount, save_text, save_percent and price_text exactly as shown by "
+    "Coles (Scavio computes no saving), unit_price {price, per_quantity, per_unit} and "
+    "unit_price_text (e.g. $1.65/ 1L), sold_by_weight, promotion_type (EVERYDAY, SPECIAL, NEW "
+    "...), special_type (MULTI_SAVE, PERCENT_OFF), offer_text (e.g. Pick any 3 for $12), "
+    "multibuy {quantity, price_each, unit_price_text, instruction}, online_special, currency (AUD)"
+)
+_COLES_ITEM = (
+    "position, product_id (the input of product), name, brand, size, description, url, image, "
+    + _COLES_PRICE + ", available, availability_type, stock_units (units at the store), aisle "
+    "{aisle, side, shelf, text}, retail_limit, promotional_limit, age_restricted, fresh_life, "
+    "categories [{department, category, subcategory with their ids}], variations_count, sponsored"
+)
+_COLES_LIST = (
+    "country, currency, store_requested, store_used, store_matches, special, sort (as the page "
+    "applied it), total, page, page_size (48), max_page, count, has_more, items (" + _COLES_ITEM
+    + "), facets {brands, allergens, dietary, specials: [{id, name, count}]}, categories [{id, "
+    "name, slug, level, count}], did_you_mean, notes"
+)
+_COLES_NOT_BUILT = (
+    "Not available: promotion end dates (Coles shows none), reviews and Flybuys member prices."
+)
+_COLES_STORE_ID = _str_or_int(
+    "store_id",
+    "A Coles store number (stores[].store_id of a brand_id COL store, e.g. 313 Karratha WA). "
+    "Prices, stock and aisles are that store's. Default 7674, the store Coles shows a visitor "
+    "who has not chosen one. store_used names the store the page priced at.",
+)
+_COLES_PAGE = _int("page", "Page (1-200), 48 products per page.")
+_COLES_SPECIAL = _lit(
+    "special",
+    ("half_price", "multibuy"),
+    "Only products on this kind of special: half_price or multibuy.",
+)
+_COLES_LIST_SORT = _lit(
+    "sort",
+    ("recommended", "price_asc", "unit_price_asc", "best_selling"),
+    "recommended (the page's own order), price_asc, unit_price_asc or best_selling.",
+)
+
+_COLES_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="coles_search",
+        namespace="coles",
+        method="search",
+        http="POST",
+        path="/api/v1/coles/search",
+        summary=(
+            "Search " + _COLES_SITE + " Keywords or a product id, priced at the store you "
+            "choose, with Coles' brand, allergen, dietary and special filter counts. "
+            + _COLES_STORE + " Returns query, " + _COLES_LIST + ". " + _COLES_NOT_BUILT + " "
+            + _COLES_CREDITS
+        ),
+        params=(
+            _req("query", "Keywords, or a Coles product id, e.g. milk."),
+            _lit(
+                "sort",
+                ("relevance", "price_asc", "unit_price_asc"),
+                "relevance (default), price_asc or unit_price_asc.",
+            ),
+            _COLES_SPECIAL,
+            _COLES_PAGE,
+            _COLES_STORE_ID,
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="coles_product",
+        namespace="coles",
+        method="product",
+        http="POST",
+        path="/api/v1/coles/product",
+        summary=(
+            "One Coles product by id or link, priced at the store you choose, with its stock "
+            "units and aisle at that store. " + _COLES_SITE + " " + _COLES_STORE + " Returns "
+            "country, currency, store_requested, store_used, store_matches, product_id, name, "
+            "brand, brand_id (the input of brand), size, description, long_description, barcode "
+            "(EAN), url, image, images, " + _COLES_PRICE + ", available, availability_type, "
+            "stock_units, aisle, retail_limit, promotional_limit, age_restricted, fresh_life, "
+            "ingredients, allergens, dietary, dimensions, storage, additional_info [{title, "
+            "text}], lifestyle, claims, country_of_origin {country, statement, "
+            "australian_ingredients_percent}, nutrition {servings_per_package, serving_size, "
+            "per_serving, per_100 [{nutrient, value, daily_intake}]}, categories, "
+            "related_categories [{name, path, url}], variations_count, variations and sizes "
+            "[{product_id, name, brand, size, available, url}], last_updated, notes. An unknown "
+            "product id is a charged 404. " + _COLES_CREDITS
+        ),
+        params=(
+            Param(
+                "product_id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="A Coles product id (items[].product_id, e.g. 8150288). Send product_id or "
+                "url.",
+            ),
+            _str(
+                "url",
+                "A coles.com.au/product/... link (e.g. "
+                "https://www.coles.com.au/product/coles-full-cream-milk-3l-8150288), instead of "
+                "product_id.",
+            ),
+            _COLES_STORE_ID,
+        ),
+        one_of=(("product_id", "url"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="coles_category",
+        namespace="coles",
+        method="category",
+        http="POST",
+        path="/api/v1/coles/category",
+        summary=(
+            "One Coles category's products by path (1 to 3 levels), priced at the store you "
+            "choose. " + _COLES_SITE + " " + _COLES_STORE + " Returns category, category_url, "
+            + _COLES_LIST + ". An unknown category is a charged 404. " + _COLES_CREDITS
+        ),
+        params=(
+            _req(
+                "category",
+                "A category path, 1 to 3 levels as Coles writes it (categories[].path, e.g. "
+                "dairy-eggs-fridge/milk or pantry/breakfast/breakfast-cereal), or a "
+                "coles.com.au/browse/... link.",
+            ),
+            _COLES_LIST_SORT,
+            _COLES_SPECIAL,
+            _COLES_PAGE,
+            _COLES_STORE_ID,
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="coles_categories",
+        namespace="coles",
+        method="categories",
+        http="POST",
+        path="/api/v1/coles/categories",
+        summary=(
+            "Coles' category tree as the site lists it. " + _COLES_SITE + " Returns country, "
+            "category, count (categories in the answer), departments, categories [{id, name, "
+            "slug, path (the input of category), level, count (products), seasonal, url, "
+            "children [...]}] (3 levels), notes. With category: that category's "
+            "subcategories. An unknown category is a charged 404. " + _COLES_CREDITS
+        ),
+        params=(
+            _str(
+                "category",
+                "A category path (e.g. dairy-eggs-fridge): its subcategories. Without it: every "
+                "Coles department with its categories and subcategories.",
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="coles_specials",
+        namespace="coles",
+        method="specials",
+        http="POST",
+        path="/api/v1/coles/specials",
+        summary=(
+            "The products Coles has on special this week, priced at the store you choose: every "
+            "special, or half price or multibuy only. " + _COLES_SITE + " Coles shows no end "
+            "date for its specials. " + _COLES_STORE + " Returns type, " + _COLES_LIST + ". "
+            + _COLES_CREDITS
+        ),
+        params=(
+            _lit(
+                "type",
+                ("half_price", "multibuy"),
+                "half_price or multibuy. Without it: every product on special.",
+            ),
+            _COLES_LIST_SORT,
+            _COLES_PAGE,
+            _COLES_STORE_ID,
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="coles_brand",
+        namespace="coles",
+        method="brand",
+        http="POST",
+        path="/api/v1/coles/brand",
+        summary=(
+            "One brand's products at Coles, priced at the store you choose (best sellers first "
+            "unless sort says otherwise). " + _COLES_SITE + " " + _COLES_STORE + " Returns "
+            "brand_id, brand_name, " + _COLES_LIST + ". An unknown brand is a charged 404. "
+            + _COLES_CREDITS
+        ),
+        params=(
+            Param(
+                "brand",
+                "Union[str, int]",
+                required=True,
+                doc="A Coles brand id (facets.brands[].id of a search, e.g. 3955134709 Coles), "
+                "its slug-id as Coles writes it (air-wick-3308789130) or a coles.com.au/brands/... "
+                "link.",
+            ),
+            _COLES_LIST_SORT,
+            _COLES_SPECIAL,
+            _COLES_PAGE,
+            _COLES_STORE_ID,
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="coles_store",
+        namespace="coles",
+        method="store",
+        http="POST",
+        path="/api/v1/coles/store",
+        summary=(
+            "One Coles store by store number or link. " + _COLES_SITE + " Returns country, "
+            "store_requested, store_id, name, brand, address {street, suburb, state, postcode}, "
+            "latitude, longitude, phone (the store's own number), hours_today, hours [{days, "
+            "hours}], holiday_hours [{date, holiday, hours, open}], services, next_door_stores, "
+            "collection_point_id, url, notes. An unknown store number is a charged 404. "
+            + _COLES_CREDITS
+        ),
+        params=(
+            Param(
+                "store_id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="A Coles store number (stores[].store_id, e.g. 313). Send store_id or url.",
+            ),
+            _str(
+                "url",
+                "A coles.com.au/find-stores/coles/... store link (e.g. "
+                "https://www.coles.com.au/find-stores/coles/wa/karratha-313), instead of "
+                "store_id.",
+            ),
+        ),
+        one_of=(("store_id", "url"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="coles_stores",
+        namespace="coles",
+        method="stores",
+        http="POST",
+        path="/api/v1/coles/stores",
+        summary=(
+            "The Coles group stores nearest to an Australian postcode or suburb, as the Coles "
+            "store finder lists them (up to 50, nearest first). " + _COLES_SITE + " Returns "
+            "country, location, searched_place {suburb, state, postcode, latitude, longitude} "
+            "(the first place Coles suggests for the location), other_matches, coles_only, "
+            "count, stores [{position, store_id (for a brand_id COL store, the input of store_id "
+            "everywhere), brand_id (COL Coles Supermarkets, LQR Liquorland, FCL First Choice "
+            "Liquor, VIN Vintage Cellars), brand, name, address, latitude, longitude, "
+            "distance_km, phone, trading, hours_today, open_now, holiday_today, services, "
+            "next_door_stores, url}], notes. A location Coles has no suggestion for is a "
+            "charged 404. Takes 15-30 s. " + _COLES_CREDITS
+        ),
+        params=(
+            Param(
+                "location",
+                "Union[str, int]",
+                required=True,
+                doc="A 4-digit Australian postcode (e.g. 2000) or a suburb name (e.g. "
+                "Fremantle).",
+            ),
+            _bool(
+                "coles_only",
+                "True: Coles Supermarkets stores only. Default False: every Coles group store "
+                "the finder lists (Coles, Liquorland, First Choice Liquor, Vintage Cellars).",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
+
+_WOOLWORTHS_SITE = (
+    "Woolworths Australia (woolworths.com.au, Australia's largest supermarket chain; Australia "
+    "only, AUD; not Woolworths New Zealand or Woolworths South Africa). Scavio fetches the "
+    "public Woolworths page on request."
+)
+_WOOLWORTHS_BILL = (
+    "Failed calls and refused inputs are not charged; a not-found is charged."
+)
+_WOOLWORTHS_PRICE = (
+    "Prices are Australian dollars as numbers (4.7 = $4.70), the national online price "
+    "Woolworths shows a visitor without an account for its default store (per-store prices and "
+    "Everyday Rewards member prices are not shown without an account and are not returned): "
+    "price, was_price and savings_amount (as shown by Woolworths, null when it shows none; "
+    "Scavio computes no saving), instore_price, unit_price, unit_measure and unit_price_text "
+    "(e.g. $2.35 / 1L), sold_by, minimum_quantity, on_special, half_price, online_only, "
+    "everyday_rewards_offer, promo_tags [{type (header, centre, footer, image), promotion, "
+    "text}] (verbatim, e.g. Save $1.70, Lower shelf price, Was $18 - 11/08/2026, 2 for $7.50 - "
+    "$3.13/100G, Everyday Market lowest price in 14 days), multi_buy {quantity, price, "
+    "unit_price_text}, was_price_text, lowest_price_in_14_days (the tag as shown by "
+    "Woolworths), currency (AUD)"
+)
+_WOOLWORTHS_ITEM = (
+    "position (order on this page), stockcode (the input of product, store_stock and reviews), "
+    "barcode (GTIN), name, brand, size, url, image, " + _WOOLWORTHS_PRICE + ", in_stock, "
+    "available, purchasable, supply_limit, age_restricted, delivery, pickup, express_delivery, "
+    "is_new, sponsored (a product Woolworths promotes on the page, mixed in on top of its 36), "
+    "health_star_rating, departments"
+)
+_WOOLWORTHS_LIST = (
+    "total, page, page_size (36), max_page, count, has_more, items (" + _WOOLWORTHS_ITEM + "), "
+    "facets {categories, subcategories, brands, allergens, lifestyle, health_star_rating: "
+    "[{value, name, count}]} (as the site returns them; often only the category counts are "
+    "filled), notes"
+)
+_WOOLWORTHS_STORE_ROW = (
+    "store_no (the input of store), name, division, address {line1, line2, suburb, state, "
+    "postcode}, latitude, longitude, distance_km, phone (the store's own number), utc_offset, "
+    "open_now (at the time of the request), trading_hours [{day, hours, display}] (the next 7 "
+    "days as Woolworths lists them, starting with Today and Tomorrow), facilities"
+)
+_WOOLWORTHS_SORT = _lit(
+    "sort",
+    ("relevance", "price_asc", "price_desc", "unit_price_asc", "name"),
+    "relevance (default), price_asc, price_desc, unit_price_asc (lowest price per kg / L / "
+    "each upward) or name.",
+)
+_WOOLWORTHS_PAGE = _int("page", "Page (1-300), 36 items per page.")
+_WOOLWORTHS_STOCKCODE = Param(
+    "stockcode",
+    "Union[str, int]",
+    required=True,
+    doc="A Woolworths stockcode (items[].stockcode, e.g. 88436).",
+)
+
+_WOOLWORTHS_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="woolworths_search",
+        namespace="woolworths",
+        method="search",
+        http="POST",
+        path="/api/v1/woolworths/search",
+        summary=(
+            "Search " + _WOOLWORTHS_SITE + " Keywords, with sort (relevance, price_asc, "
+            "price_desc, unit_price_asc, name) and Woolworths' category counts. Returns country, "
+            "currency, query, sort, suggested_term, " + _WOOLWORTHS_LIST + ". 1 credit. "
+            + _WOOLWORTHS_BILL
+        ),
+        params=(
+            _req("query", "Keywords, as typed in the Woolworths search box, e.g. milk."),
+            _WOOLWORTHS_PAGE,
+            _WOOLWORTHS_SORT,
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="woolworths_product",
+        namespace="woolworths",
+        method="product",
+        http="POST",
+        path="/api/v1/woolworths/product",
+        summary=(
+            "One Woolworths Australia product by stockcode or product link, as its product page "
+            "shows it. " + _WOOLWORTHS_SITE + " Returns country, currency, requested_stockcode, "
+            + _WOOLWORTHS_ITEM + ", description (plain text), weight_grams, category "
+            "{department, aisle}, ingredients, allergens {contains, may_contain, statement}, "
+            "lifestyle, nutrition {serving_size, servings_per_pack, rows [{name, per_serving, "
+            "per_100}]}, country_of_origin {country, australian_ingredients_percent, label} (the "
+            "Australian country-of-origin label), storage, warnings, directions, images, variants "
+            "[{stockcode, name, size, price, in_stock}], notes. An unknown stockcode is a charged "
+            "404. 1 credit. " + _WOOLWORTHS_BILL
+        ),
+        params=(
+            Param(
+                "stockcode",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="A Woolworths stockcode (items[].stockcode, e.g. 88436). Send stockcode or "
+                "url.",
+            ),
+            _str(
+                "url",
+                "A woolworths.com.au product link "
+                "(https://www.woolworths.com.au/shop/productdetails/<stockcode>/<name>), instead "
+                "of stockcode.",
+            ),
+        ),
+        one_of=(("stockcode", "url"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="woolworths_categories",
+        namespace="woolworths",
+        method="categories",
+        http="POST",
+        path="/api/v1/woolworths/categories",
+        summary=(
+            "Woolworths Australia's category tree as the site's navigation lists it, specials "
+            "groups included. " + _WOOLWORTHS_SITE + " Returns country, category_id, count, "
+            "categories [{category_id (the input of category), name, slug, level, parent_id, "
+            "is_special, children [...]}], specials_types {type: category_id} (the inputs of "
+            "specials). With category_id: that category and its subcategories (an unknown id is "
+            "a charged 404). 1 credit. " + _WOOLWORTHS_BILL
+        ),
+        params=(
+            _str(
+                "category_id",
+                "A category id (e.g. 1_6E4F4E4): only that category and its subcategories. "
+                "Without it: the whole tree.",
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="woolworths_category",
+        namespace="woolworths",
+        method="category",
+        http="POST",
+        path="/api/v1/woolworths/category",
+        summary=(
+            "One Woolworths Australia category's products by category id, 36 per page, with "
+            "sort. " + _WOOLWORTHS_SITE + " Returns country, currency, category_id, sort, "
+            + _WOOLWORTHS_LIST + ". A category with no products is a charged 404. 2 credits. "
+            + _WOOLWORTHS_BILL
+        ),
+        params=(
+            _req(
+                "category_id",
+                "A category id as categories lists it (categories[].category_id, e.g. 1_6E4F4E4 "
+                "Dairy, Eggs & Fridge; 1_223D9D6 Milk).",
+            ),
+            _WOOLWORTHS_PAGE,
+            _WOOLWORTHS_SORT,
+        ),
+        credits=2,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="woolworths_specials",
+        namespace="woolworths",
+        method="specials",
+        http="POST",
+        path="/api/v1/woolworths/specials",
+        summary=(
+            "One Woolworths Australia specials group, 36 per page: half_price (Half Price), "
+            "lower_shelf (Lower Shelf Price), buy_more_save_more (Buy More Save More: "
+            "multi_buy), everyday_low (Everyday Low Price) or seasonal (Seasonal Price). "
+            + _WOOLWORTHS_SITE + " Was prices and promotion texts are returned as shown by "
+            "Woolworths. Returns country, currency, type, specials_group {category_id, name}, "
+            "sort, " + _WOOLWORTHS_LIST + ". 2 credits. " + _WOOLWORTHS_BILL
+        ),
+        params=(
+            _lit(
+                "type",
+                ("half_price", "lower_shelf", "buy_more_save_more", "everyday_low", "seasonal"),
+                "half_price (default), lower_shelf, buy_more_save_more, everyday_low or "
+                "seasonal.",
+            ),
+            _WOOLWORTHS_PAGE,
+            _WOOLWORTHS_SORT,
+        ),
+        credits=2,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="woolworths_suggestions",
+        namespace="woolworths",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/woolworths/suggestions",
+        summary=(
+            "The search suggestions Woolworths Australia shows for the start of a search. "
+            + _WOOLWORTHS_SITE + " Returns country, query, auto_corrected_term (the spelling "
+            "Woolworths switched to, or null), count, suggestions. 1 credit. " + _WOOLWORTHS_BILL
+        ),
+        params=(_req("query", "The start of a search, as typed, e.g. tim t."),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="woolworths_stores",
+        namespace="woolworths",
+        method="stores",
+        http="POST",
+        path="/api/v1/woolworths/stores",
+        summary=(
+            "The Woolworths supermarkets nearest an Australian postcode or suburb (up to 20), "
+            "nearest to farthest, optionally only Click & Collect stores. " + _WOOLWORTHS_SITE
+            + " Returns country, postcode, suburb_match {suburb, state, postcode, latitude, "
+            "longitude} (when a suburb was sent), facility, max, count, stores [{position, "
+            + _WOOLWORTHS_STORE_ROW + "}]. An unknown suburb or a postcode with no store is a "
+            "charged 404. 1 credit. " + _WOOLWORTHS_BILL
+        ),
+        params=(
+            Param(
+                "postcode",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="A 4-digit Australian postcode (e.g. 2000). Send postcode or suburb.",
+            ),
+            _str(
+                "suburb",
+                "An Australian suburb name (e.g. Fremantle), instead of postcode (looked up to "
+                "its postcode).",
+            ),
+            _int("max", "How many stores (1-20, default 10)."),
+            _lit(
+                "facility",
+                ("click_and_collect",),
+                "click_and_collect: only stores that offer Click & Collect.",
+            ),
+        ),
+        one_of=(("postcode", "suburb"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="woolworths_store",
+        namespace="woolworths",
+        method="store",
+        http="POST",
+        path="/api/v1/woolworths/store",
+        summary=(
+            "One Woolworths supermarket by store number. " + _WOOLWORTHS_SITE + " Returns "
+            "country, currency, " + _WOOLWORTHS_STORE_ROW + ". An unknown store number is a "
+            "charged 404. 1 credit. " + _WOOLWORTHS_BILL
+        ),
+        params=(
+            Param(
+                "store_no",
+                "Union[str, int]",
+                required=True,
+                doc="A Woolworths supermarket store number (stores[].store_no, e.g. 8964).",
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="woolworths_store_stock",
+        namespace="woolworths",
+        method="store_stock",
+        http="POST",
+        path="/api/v1/woolworths/store-stock",
+        summary=(
+            "Whether one Woolworths Australia product shows as available in the stores nearest "
+            "a postcode or a point (up to 5, nearest to farthest), as the product page's \"check "
+            "other stores\" shows it. " + _WOOLWORTHS_SITE + " Returns country, stockcode, "
+            "location {postcode, suburb, state, latitude, longitude}, in_stock_only, max, count, "
+            "available_count, stores [{position, " + _WOOLWORTHS_STORE_ROW + ", "
+            "in_store_available}], notes. in_store_available is yes / no: Woolworths shows no "
+            "unit counts and no store prices here. " + _WOOLWORTHS_BILL
+        ),
+        params=(
+            _WOOLWORTHS_STOCKCODE,
+            Param(
+                "postcode",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="A 4-digit Australian postcode (e.g. 6160): stores near it. Send postcode or "
+                "latitude and longitude.",
+            ),
+            _float("latitude", "Latitude (-44 to -9, e.g. -32.0525), with longitude, instead of "
+                   "postcode."),
+            _float("longitude", "Longitude (112 to 154, e.g. 115.7609), with latitude."),
+            _int("max", "How many nearby stores (1-5, default 5)."),
+            _bool("in_stock_only", "True: only stores where the item shows as available."),
+        ),
+        one_of=(("postcode", "latitude"),),
+        credits=2,
+        credits_note=(
+            "Costs 2 credits with latitude and longitude, 3 with a postcode (the postcode is "
+            "looked up to its location). credits_used in the response is the exact charge."
+        ),
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="woolworths_reviews",
+        namespace="woolworths",
+        method="reviews",
+        http="POST",
+        path="/api/v1/woolworths/reviews",
+        summary=(
+            "The reviews of one Woolworths Australia product as its product page shows them, "
+            "newest to oldest, 10 per page, with the rating summary. " + _WOOLWORTHS_SITE
+            + " Returns country, stockcode, rating {average, review_count, rating_count, "
+            "distribution {5, 4, 3, 2, 1}}, total, page, page_size, max_page, count, has_more, "
+            "reviews [{position, rating, body, created_at, syndicated (true when a brand "
+            "gathered the review and shared it to Woolworths), collected_by (that brand)}], "
+            "notes. Reviewer names are not returned. Most products have no reviews (total 0). "
+            "An unknown stockcode is a charged 404. 1 credit. " + _WOOLWORTHS_BILL
+        ),
+        params=(
+            _WOOLWORTHS_STOCKCODE,
+            _int("page", "Page (1-200), 10 reviews per page, newest to oldest."),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+)
+
+
+_BUNNINGS_SITE = (
+    "Bunnings (bunnings.com.au and bunnings.co.nz, Australia and New Zealand's largest home "
+    "improvement and hardware chain). Scavio fetches the public Bunnings page on request. "
+    "country au (AUD, default) or nz (NZD), English."
+)
+_BUNNINGS_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_BUNNINGS_STORE = (
+    "Prices follow the store's pricing region and stock the store: with store_id the answer is "
+    "that store's, without it the store Bunnings picks for a new visitor (6400 Mentone in "
+    "Australia, 9489 Lyall Bay in New Zealand); store {store_id, name, pricing_region, state, "
+    "requested} says which."
+)
+_BUNNINGS_ROW = (
+    "item_number, title, brand, brand_slug, price, currency, unit, unit_price {value, per, "
+    "measure_quantity}, offers (Bunnings' promotion labels, verbatim), campaign {code, "
+    "starts_at, ends_at, onepass_exclusive}, rating, rating_count, sponsored, bestseller, "
+    "new_arrival, availability, variant_count, category, url, image"
+)
+_BUNNINGS_LIST = (
+    "page, page_size (36), sort, filters_applied, total, total_pages, has_more, count, items "
+    "[{position, " + _BUNNINGS_ROW + "}], facets {brands, offers, availability, "
+    "store_fulfilment, categories}, store, market, notes."
+)
+_BUNNINGS_NO_WAS = (
+    "Bunnings shows no was price: price is the store's price, and offers are Bunnings' own "
+    "labels (no saving is computed)."
+)
+_BUNNINGS_NOT_BUILT = (
+    "Not available: questions and answers (Bunnings has none), the printed catalogue, trade "
+    "(PowerPass) prices, was prices."
+)
+_BUNNINGS_COUNTRY = _lit(
+    "country",
+    ("au", "nz"),
+    "au (bunnings.com.au, AUD, default) or nz (bunnings.co.nz, NZD). A Bunnings link sets it.",
+)
+_BUNNINGS_STORE_ID = _str_or_int(
+    "store_id",
+    "A Bunnings store code (stores[].store_id, e.g. 6400 Mentone, 2435 Joondalup, 9531 "
+    "Queenstown). Prices are that store's pricing region; stock is that store's. Default: the "
+    "store Bunnings picks for a new visitor (6400 in Australia, 9489 in New Zealand).",
+)
+_BUNNINGS_ITEM_NUMBER = Param(
+    "item_number",
+    "Optional[Union[str, int]]",
+    positional=True,
+    doc="A Bunnings item number (I/N, items[].item_number, e.g. 0299323). Send it as a string: "
+    "leading zeros count. Send item_number or url.",
+)
+_BUNNINGS_URL = _str(
+    "url",
+    "A bunnings.com.au or bunnings.co.nz product link instead of item_number (sets country).",
+)
+_BUNNINGS_SORT = _lit(
+    "sort",
+    (
+        "relevance", "price_asc", "price_desc", "rating_desc", "rating_asc", "name_asc",
+        "name_desc", "newest", "oldest",
+    ),
+    "relevance (default), price_asc, price_desc, rating_desc, rating_asc, name_asc, name_desc, "
+    "newest, oldest.",
+)
+_BUNNINGS_PAGE = _int("page", "Page, 1-based (1-100, default 1); 36 products a page.")
+_BUNNINGS_OFFER = _str(
+    "offer",
+    "Products carrying this Bunnings promotion label (facets.offers[].value, e.g. Redemption "
+    "Offer).",
+)
+_BUNNINGS_BRAND_FILTER = _str("brand", "Products of this brand (facets.brands[].value, e.g. Ozito).")
+
+_BUNNINGS_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="bunnings_search",
+        namespace="bunnings",
+        method="search",
+        http="POST",
+        path="/api/v1/bunnings/search",
+        summary=(
+            "Search the products of " + _BUNNINGS_SITE + " Keywords with paging, nine sorts and "
+            "the site's brand and offer filters. A term Bunnings sends to a category or brand "
+            "page is read at that page with the paging, sort and filters asked (redirected_to "
+            "says where). " + _BUNNINGS_STORE + " Returns query, redirected_to, "
+            + _BUNNINGS_LIST + " " + _BUNNINGS_NO_WAS + " 1 credit. " + _BUNNINGS_BILL + " "
+            + _BUNNINGS_NOT_BUILT
+        ),
+        params=(
+            _req("query", "Keywords, e.g. cordless drill."),
+            _BUNNINGS_PAGE,
+            _BUNNINGS_SORT,
+            _BUNNINGS_BRAND_FILTER,
+            _BUNNINGS_STORE_ID,
+            _BUNNINGS_COUNTRY,
+            _BUNNINGS_OFFER,
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="bunnings_product",
+        namespace="bunnings",
+        method="product",
+        http="POST",
+        path="/api/v1/bunnings/product",
+        summary=(
+            "One product of " + _BUNNINGS_SITE + " By item number or link. Returns item_number, "
+            "name, brand, brand_slug, manufacturer, model_number, model_name, url, images, "
+            "breadcrumb, unit, rating, review_count, offers, highlights, specs [{name, value}], "
+            "manuals, warranty, flags, price, price_text, price_type, currency, unit_price, "
+            "store, stock {in_store_units (exact), in_store_status, aisle_bay [{aisle, bay}], "
+            "stock_panel_location, click_and_collect_available, click_and_collect_units, "
+            "delivery_available, drive_and_collect}, variants [{item_number, values, colour, "
+            "store_stock_status, url}], tints, market, notes. " + _BUNNINGS_STORE + " "
+            + _BUNNINGS_NO_WAS + " An unknown item or store is a charged 404. 1 credit. "
+            + _BUNNINGS_BILL
+        ),
+        params=(_BUNNINGS_ITEM_NUMBER, _BUNNINGS_URL, _BUNNINGS_STORE_ID, _BUNNINGS_COUNTRY),
+        one_of=(("item_number", "url"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="bunnings_stock",
+        namespace="bunnings",
+        method="stock",
+        http="POST",
+        path="/api/v1/bunnings/stock",
+        summary=(
+            "One product at up to 10 Bunnings stores of one market, from " + _BUNNINGS_SITE
+            + " Per store, in the order sent: store_id, found, name, pricing_region, state, "
+            "price, price_text, currency, unit_price, in_store_units (exact), in_store_status, "
+            "aisle_bay, click_and_collect_available, click_and_collect_units, delivery_available "
+            "(an unknown store code: found false). Returns item_number, name, count, "
+            "in_stock_count, stores, market, notes. A store Bunnings did not answer for is not "
+            "charged. An unknown item is a charged 404 (1 credit). " + _BUNNINGS_BILL
+        ),
+        params=(
+            Param(
+                "store_ids",
+                "Union[str, list[Union[str, int]]]",
+                required=True,
+                doc="1-10 Bunnings store codes (stores[].store_id), a list or comma-separated, "
+                "one market, e.g. ['6400', '2435', '2325'].",
+            ),
+            Param(
+                "item_number",
+                "Optional[Union[str, int]]",
+                doc="A Bunnings item number (I/N, items[].item_number, e.g. 8032174). Send it as "
+                "a string: leading zeros count. Send item_number or url.",
+            ),
+            _BUNNINGS_URL,
+            _BUNNINGS_COUNTRY,
+        ),
+        one_of=(("item_number", "url"),),
+        credits=1,
+        credits_note=(
+            "Costs 1 credit per store answered (held at the number of stores asked, 1-10). "
+            "credits_used in the response is the exact charge."
+        ),
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="bunnings_category",
+        namespace="bunnings",
+        method="category",
+        http="POST",
+        path="/api/v1/bunnings/category",
+        summary=(
+            "Browse one category of " + _BUNNINGS_SITE + " By path (from categories) with "
+            "paging, sorts and the brand and offer filters. Returns category {name, code, level, "
+            "path, url, breadcrumb}, is_department, children (its sub-categories), "
+            + _BUNNINGS_LIST + " A department (a top-level path such as /tools) has no product "
+            "list on Bunnings: the answer lists its children and no items. " + _BUNNINGS_STORE
+            + " An unknown path is a charged 404. 1 credit. " + _BUNNINGS_BILL
+        ),
+        params=(
+            _req(
+                "category",
+                "A category path from categories (e.g. /tools/power-tools/drills) or a Bunnings "
+                "category link.",
+            ),
+            _BUNNINGS_PAGE,
+            _BUNNINGS_SORT,
+            _BUNNINGS_BRAND_FILTER,
+            _BUNNINGS_STORE_ID,
+            _BUNNINGS_COUNTRY,
+            _BUNNINGS_OFFER,
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="bunnings_categories",
+        namespace="bunnings",
+        method="categories",
+        http="POST",
+        path="/api/v1/bunnings/categories",
+        summary=(
+            "The department menu of " + _BUNNINGS_SITE + " Returns count, total, departments "
+            "[{name, code, level, path, url, children [...]}], market, notes. Paths are the "
+            "category endpoint's category. 1 credit. " + _BUNNINGS_BILL
+        ),
+        params=(_BUNNINGS_COUNTRY,),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="bunnings_brand",
+        namespace="bunnings",
+        method="brand",
+        http="POST",
+        path="/api/v1/bunnings/brand",
+        summary=(
+            "One brand's products on " + _BUNNINGS_SITE + " By brand slug (items[].brand_slug) "
+            "or brand link, with paging and sorts. Returns brand {slug, name, url}, "
+            + _BUNNINGS_LIST + " " + _BUNNINGS_STORE + " An unknown brand is a charged 404. 1 "
+            "credit. " + _BUNNINGS_BILL
+        ),
+        params=(
+            _req(
+                "brand",
+                "A brand slug (items[].brand_slug, e.g. ozito-pxc), or a Bunnings brand link.",
+            ),
+            _BUNNINGS_PAGE,
+            _BUNNINGS_SORT,
+            _BUNNINGS_STORE_ID,
+            _BUNNINGS_COUNTRY,
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="bunnings_specials",
+        namespace="bunnings",
+        method="specials",
+        http="POST",
+        path="/api/v1/bunnings/specials",
+        summary=(
+            "Products Bunnings labels with one promotion (offer, e.g. Redemption Offer, Bulk "
+            "Pack, New Arrival) inside a category or a search, on " + _BUNNINGS_SITE
+            + " Returns offer, category, query, " + _BUNNINGS_LIST + " " + _BUNNINGS_NO_WAS + " "
+            + _BUNNINGS_STORE + " 1 credit. " + _BUNNINGS_BILL
+        ),
+        params=(
+            _req(
+                "offer",
+                "A Bunnings promotion label as the site writes it (facets.offers[].value, e.g. "
+                "Redemption Offer, Bulk Pack, New Arrival).",
+            ),
+            _str("category", "A category path (e.g. /tools/power-tools). Send category or query."),
+            _str("query", "Keywords. Send category or query."),
+            _BUNNINGS_PAGE,
+            _BUNNINGS_SORT,
+            _BUNNINGS_BRAND_FILTER,
+            _BUNNINGS_STORE_ID,
+            _BUNNINGS_COUNTRY,
+        ),
+        one_of=(("category", "query"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="bunnings_store",
+        namespace="bunnings",
+        method="store",
+        http="POST",
+        path="/api/v1/bunnings/store",
+        summary=(
+            "One Bunnings store of " + _BUNNINGS_SITE + " By store code or store link. Returns "
+            "store_id, name, format (warehouse or small_format), pricing_region, state, address "
+            "{line1, suburb, state, postcode, country}, formatted_address, phone, latitude, "
+            "longitude, time_zone, hours [{day, closed, opens, closes}], services, "
+            "click_and_collect, delivery, drive_and_collect, active, url, market, notes. An "
+            "unknown store is a charged 404. 1 credit. " + _BUNNINGS_BILL
+        ),
+        params=(
+            Param(
+                "store_id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="A Bunnings store code (e.g. 2435). Send store_id or url.",
+            ),
+            _str(
+                "url",
+                "A Bunnings store link (a bunnings.com.au or bunnings.co.nz "
+                "/stores/<state>/<store> page).",
+            ),
+            _BUNNINGS_COUNTRY,
+        ),
+        one_of=(("store_id", "url"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="bunnings_stores",
+        namespace="bunnings",
+        method="stores",
+        http="POST",
+        path="/api/v1/bunnings/stores",
+        summary=(
+            "Every store on the Bunnings store locator for one country (" + _BUNNINGS_SITE
+            + "), filtered by state, suburb, or nearest a postcode (one a store lists) or a "
+            "latitude / longitude. Returns center, filters_applied, total_stores, matched, "
+            "count, stores [{store_id, name, format, pricing_region, state, address, phone, "
+            "latitude, longitude, distance_km, hours, services ...}], market, notes. A slow page "
+            "(15-50 s). 1 credit. " + _BUNNINGS_BILL
+        ),
+        params=(
+            _BUNNINGS_COUNTRY,
+            _str(
+                "state",
+                "Australia: act, nsw, nt, qld, sa, tas, vic or wa. New Zealand: the store's "
+                "region as stores lists it.",
+            ),
+            _str(
+                "suburb",
+                "Stores whose suburb or name contains this (accents and case ignored).",
+            ),
+            _str_or_int(
+                "postcode",
+                "Stores nearest the store that lists this postcode (e.g. 3194; stores' own "
+                "postcodes; for any other place send latitude and longitude).",
+            ),
+            _float("latitude", "With longitude: the stores nearest this point, with distance_km."),
+            _float("longitude", "With latitude."),
+            _int(
+                "limit",
+                "Stores to return, 1-400 (default 20 when nearest a point or postcode, else all).",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="bunnings_reviews",
+        namespace="bunnings",
+        method="reviews",
+        http="POST",
+        path="/api/v1/bunnings/reviews",
+        summary=(
+            "Customer reviews of one product on " + _BUNNINGS_SITE + " Newest to oldest; page 1 "
+            "holds up to 36, each further page up to 30 (pages 1-8). Returns item_number, name, "
+            "url, page, total, total_pages, has_more, count, reviews [{id, rating, title, text, "
+            "submitted_at, verified_purchaser, recommended, pros, cons, helpful_votes, "
+            "unhelpful_votes, photo_count, syndicated, retailer_responses}], rating, "
+            "rating_distribution, recommended_count, secondary_ratings, eans (the product's "
+            "barcodes), model_numbers, market, notes. No reviewer names or locations. A slow "
+            "page (15-50 s). An unknown item is a charged 404. 1 credit. " + _BUNNINGS_BILL
+        ),
+        params=(
+            _BUNNINGS_ITEM_NUMBER,
+            _BUNNINGS_URL,
+            _int(
+                "page",
+                "Page, 1-8 (default 1): page 1 holds up to 36 reviews, each further page up to "
+                "30, newest to oldest.",
+            ),
+            _BUNNINGS_COUNTRY,
+        ),
+        one_of=(("item_number", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="bunnings_suggestions",
+        namespace="bunnings",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/bunnings/suggestions",
+        summary=(
+            "The search terms the Bunnings search box suggests for text typed, on "
+            + _BUNNINGS_SITE + " Returns query, count, suggestions [{text}], market, notes. A "
+            "slow page (15-50 s). 1 credit. " + _BUNNINGS_BILL
+        ),
+        params=(
+            _req("query", "The text typed so far (2-60 characters), e.g. pressure wa."),
+            _BUNNINGS_COUNTRY,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
+
+_TESCO_SITE = (
+    "Tesco (the UK's largest supermarket) online groceries: tesco.com (UK, GBP; country gb, the "
+    "default) or tesco.ie (Ireland, EUR; country ie). Scavio fetches the public Tesco page on "
+    "request and returns what the page shows."
+)
+_TESCO_CREDITS = (
+    "2 credits in gb, 1 in ie. Failed calls and refused inputs are not charged; a not-found is "
+    "charged."
+)
+_TESCO_CREDITS_NOTE = (
+    "Costs 2 credits in gb (tesco.com, the default), 1 in ie (tesco.ie). credits_used in the "
+    "response is the exact charge."
+)
+_TESCO_MARKET = "store, country, currency, language"
+_TESCO_PRICE = (
+    "price (the regular price, a number in the market's currency), currency, unit_price, "
+    "unit_of_measure, promotions [{promotion_id, description (e.g. Any 2 for £4 Clubcard Price), "
+    "clubcard_price (true for a Clubcard Price offer), start, end, unit_price_text, was_price "
+    "(as the page states it, on Marketplace sellers' offers; null otherwise), url}]"
+)
+_TESCO_ITEM = (
+    "position, product_id (the input of product), tpnb, gtin, title, brand, url, image, "
+    + _TESCO_PRICE + ", status, for_sale, available, restrictions [{type, message, applies}], "
+    "rating, review_count, sponsored, is_new, source (tesco or marketplace), kind (grocery, "
+    "marketplace or clothing), seller_name (Marketplace sellers' business name where the page "
+    "states it), category_path {super_department, department, aisle, shelf}, aldi_price_match, "
+    "low_everyday_price, low_price_promise, bulk_buy_limit"
+)
+_TESCO_FACETS = (
+    "facets {groups [{id, name, values_total, values [{name, value, count, selected}]}], "
+    "offer_count, new_count} (the shop's filter lists with counts, as information; they are not "
+    "inputs)"
+)
+_TESCO_CLUBCARD = (
+    "Clubcard Prices are listed as shown by Tesco, with their dates; they need a Clubcard or "
+    "the Tesco app."
+)
+_TESCO_NOT_BUILT = (
+    "Not available: store or postcode prices (Tesco's online price is national per market), "
+    "search suggestions, reviews past the 10 most recent, delivery and collection slots, and the "
+    "facet filters as inputs."
+)
+_TESCO_COUNTRY = _lit(
+    "country",
+    ("gb", "ie"),
+    "gb (default): Tesco UK, tesco.com, prices in GBP. ie: Tesco Ireland, tesco.ie, prices in "
+    "EUR. 2 credits a call in gb, 1 in ie.",
+)
+_TESCO_PAGE = _int("page", "Page (1-400, default 1); total_pages says how deep the list goes.")
+_TESCO_SORT = _lit(
+    "sort",
+    ("relevance", "price_asc", "price_desc"),
+    "relevance (default), price_asc or price_desc (the shop's own three orders).",
+)
+
+_TESCO_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="tesco_search",
+        namespace="tesco",
+        method="search",
+        http="POST",
+        path="/api/v1/tesco/search",
+        summary=(
+            "Search " + _TESCO_SITE + " Returns " + _TESCO_MARKET + ", query, actual_query, "
+            "match_type (exact, or fuzzy when the shop shows its closest matches), sort, page, "
+            "page_size, total, total_pages, has_more, count, items [{" + _TESCO_ITEM + "}], "
+            + _TESCO_FACETS + ", notes. A search with no match answers 200 with count 0. "
+            + _TESCO_CLUBCARD + " " + _TESCO_NOT_BUILT + " " + _TESCO_CREDITS
+        ),
+        params=(
+            _req(
+                "query",
+                "Search text, as typed in the shop's search box, e.g. semi skimmed milk.",
+            ),
+            _TESCO_COUNTRY,
+            _TESCO_PAGE,
+            _TESCO_SORT,
+            _ilit("count", (24, 48), "Products per page: 24 (default) or 48."),
+        ),
+        credits=1,
+        credits_note=_TESCO_CREDITS_NOTE,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="tesco_product",
+        namespace="tesco",
+        method="product",
+        http="POST",
+        path="/api/v1/tesco/product",
+        summary=(
+            "One Tesco product in full, by product id or link. " + _TESCO_SITE + " Returns "
+            + _TESCO_MARKET + ", product_id_requested, product_id, tpnb, base_product_id, gtin, "
+            "title, brand, url, kind, source, seller_name, seller_badges, price, currency, "
+            "unit_price, unit_of_measure, clubcard_price {price, valid_from, valid_until, "
+            "promotion_id, description, unit_price_text} (the Clubcard Price as shown by Tesco, "
+            "with its dates; null when the page shows none), promotions, status, for_sale, "
+            "available, availability, restrictions, aldi_price_match, low_everyday_price, "
+            "low_price_promise, is_new, bulk_buy_limit, deposit_amount, average_weight, "
+            "category_path, breadcrumbs [{name, path, url}], image, images, description, "
+            "pack_size [{value, units}], net_contents, drained_weight, number_of_uses, "
+            "ingredients, ingredient_allergens (marked in bold by Tesco), allergens [{name, "
+            "values}], nutrition {columns, rows [{name, values}]}, guideline_daily_amounts {per, "
+            "items [{name, value, percent_ri}]}, storage, preparation_and_usage, origin [{title, "
+            "value}], features, warnings, safety_warning, lower_age_limit, "
+            "manufacturer_address, rating {average, count, distribution}, reviews {total, count, "
+            "items [{review_id, rating, rating_range, title, text, submitted_at, verified_buyer, "
+            "syndicated, syndication_source, promotional_review, sampled_review}]} (the 10 most "
+            "recent; reviewer names are not returned), notes. An id the shop does not have is a "
+            "charged 404. " + _TESCO_CREDITS
+        ),
+        params=(
+            Param(
+                "product_id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="A Tesco product id (items[].product_id, the tpnc in the product link, e.g. "
+                "254656543). Send product_id or url.",
+            ),
+            _str(
+                "url",
+                "Or a product link: https://www.tesco.com/shop/en-GB/products/<id> (tesco.ie: "
+                "/shop/en-IE/products/<id>). A tesco.ie link answers for ie.",
+            ),
+            _TESCO_COUNTRY,
+        ),
+        one_of=(("product_id", "url"),),
+        credits=1,
+        credits_note=_TESCO_CREDITS_NOTE,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="tesco_category",
+        namespace="tesco",
+        method="category",
+        http="POST",
+        path="/api/v1/tesco/category",
+        summary=(
+            "One Tesco category's products by browse path or link, with sort and paging. "
+            + _TESCO_SITE + " Returns " + _TESCO_MARKET + ", category, url, sort, page, "
+            "page_size (24), total, total_pages, has_more, count, items [{" + _TESCO_ITEM
+            + "}], subcategories [{name, count, path}], " + _TESCO_FACETS + ", notes. A path the "
+            "shop does not have is a charged 404. " + _TESCO_CREDITS
+        ),
+        params=(
+            _req(
+                "category",
+                "A browse path (categories subcategories[].path or top_categories[].path, e.g. "
+                "groceries-and-essentials/fresh-food/milk-butter-and-eggs, or fresh-food/"
+                "fresh-fruit in ie) or a tesco.com / tesco.ie browse link.",
+            ),
+            _TESCO_COUNTRY,
+            _TESCO_PAGE,
+            _TESCO_SORT,
+        ),
+        credits=1,
+        credits_note=_TESCO_CREDITS_NOTE,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="tesco_categories",
+        namespace="tesco",
+        method="categories",
+        http="POST",
+        path="/api/v1/tesco/categories",
+        summary=(
+            "The Tesco category tree one level at a time. " + _TESCO_SITE + " Returns "
+            + _TESCO_MARKET + ", category, url, total_products, count, subcategories [{name, "
+            "count, path}] (the level under category with the shop's product count in each; "
+            "path is the input of category and of categories), top_categories [{id, name, path, "
+            "children [{id, name, path}]}] (the shop's top menu), notes. " + _TESCO_CREDITS
+        ),
+        params=(
+            _str(
+                "category",
+                "A browse path to list the level under it (default: groceries-and-essentials in "
+                "gb, fresh-food in ie).",
+            ),
+            _TESCO_COUNTRY,
+        ),
+        credits=1,
+        credits_note=_TESCO_CREDITS_NOTE,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="tesco_offers",
+        namespace="tesco",
+        method="offers",
+        http="POST",
+        path="/api/v1/tesco/offers",
+        summary=(
+            "Every product on offer in the Tesco shop, 24 a page, with each offer's text and "
+            "dates. " + _TESCO_SITE + " Returns " + _TESCO_MARKET + ", clubcard_only, page, "
+            "page_size, total (the shop's count; it stops at 10000 in gb), total_pages, "
+            "has_more, page_rows, count, items [{" + _TESCO_ITEM + "}], " + _TESCO_FACETS + ", "
+            "notes. clubcard_only True keeps the rows with a Clubcard Price offer. "
+            + _TESCO_CLUBCARD + " " + _TESCO_CREDITS
+        ),
+        params=(
+            _TESCO_COUNTRY,
+            _TESCO_PAGE,
+            _bool(
+                "clubcard_only",
+                "True: keep the rows of the page that carry a Clubcard Price offer.",
+            ),
+        ),
+        credits=1,
+        credits_note=_TESCO_CREDITS_NOTE,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="tesco_offer",
+        namespace="tesco",
+        method="offer",
+        http="POST",
+        path="/api/v1/tesco/offer",
+        summary=(
+            "The products in one Tesco promotion (e.g. Any 2 for £4 Clubcard Price - Selected "
+            "Tesco Fruits), by promotion id or link. " + _TESCO_SITE + " Returns "
+            + _TESCO_MARKET + ", promotion_id, promotion {promotion_id, description, "
+            "clubcard_price, start, end}, url, page, page_size, total, total_pages, has_more, "
+            "count, items [{" + _TESCO_ITEM + "}], " + _TESCO_FACETS + ", notes. A promotion id "
+            "the shop does not have is a charged 404. " + _TESCO_CREDITS
+        ),
+        params=(
+            Param(
+                "promotion_id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="A Tesco promotion id (items[].promotions[].promotion_id, digits, e.g. "
+                "103531952). Send promotion_id or url.",
+            ),
+            _str(
+                "url",
+                "Or a promotion link: https://www.tesco.com/shop/en-GB/promotions/<id>.",
+            ),
+            _TESCO_COUNTRY,
+            _TESCO_PAGE,
+        ),
+        one_of=(("promotion_id", "url"),),
+        credits=1,
+        credits_note=_TESCO_CREDITS_NOTE,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="tesco_stores",
+        namespace="tesco",
+        method="stores",
+        http="POST",
+        path="/api/v1/tesco/stores",
+        summary=(
+            "Tesco stores near a postcode, Eircode or town, closest to the search location at "
+            "the top, 10 per answer. " + _TESCO_SITE + " Returns " + _TESCO_MARKET + ", query, "
+            "radius_miles, offset, total, count, has_more, search_location {city, region, "
+            "postal_code, country_code, latitude, longitude}, stores [{position, store_number, "
+            "name, branch_name, format (Express, Superstore, Extra, Metro...), trading_status, "
+            "closed, address {line1, line2, line3, city, region, postal_code, country_code}, "
+            "phone, phone_international (the store's business line), latitude, longitude, "
+            "distance_km, distance_miles, timezone, open_date, hours [{day, closed, intervals "
+            "[{open, close}]}], holiday_hours [{date, closed, intervals}], popular_services, "
+            "services [{group, services}], store_page}], notes. " + _TESCO_CREDITS
+        ),
+        params=(
+            _req(
+                "query",
+                "A postcode, Eircode or town (e.g. M1 1AE, SW1A 1AA, Leeds; in ie: D02, Cork).",
+            ),
+            _TESCO_COUNTRY,
+            _int("radius", "Search radius in miles, 1 to 50 (default 10)."),
+            _int("offset", "Stores to skip (10 per answer): 0, 10, 20... up to 490."),
+        ),
+        credits=1,
+        credits_note=_TESCO_CREDITS_NOTE,
+        min_timeout=120.0,
+    ),
+)
+
+
+_SAINSBURYS_SITE = (
+    "Sainsbury's (one of the UK's largest supermarket chains) online groceries "
+    "(sainsburys.co.uk, UK, prices in GBP). Scavio fetches the public Sainsbury's page on "
+    "request."
+)
+_SAINSBURYS_CREDITS = (
+    "1 credit. Failed calls and refused inputs are not charged; a not-found is charged."
+)
+_SAINSBURYS_MARKET = "store, country (gb), currency (GBP), language"
+_SAINSBURYS_PRICE = (
+    "price (the price without a Nectar card, GBP), currency, unit_price {price, measure, "
+    "measure_amount}, nectar {price, unit_price, non_nectar_price, non_nectar_unit_price, "
+    "offer, promotion_id, start, end} (the single-item Nectar Price as shown by Sainsbury's; "
+    "null when there is none), was_price (an earlier price exactly as shown by Sainsbury's "
+    "beside a price reduction), promotions [{promotion_id, offer, type, group, is_nectar, "
+    "start, end, original_price, url}]"
+)
+_SAINSBURYS_ITEM = (
+    "position, product_uid (the input of product and reviews), slug, name, url, image, eans, "
+    + _SAINSBURYS_PRICE + ", available, labels, rating {average, count}, is_alcoholic"
+)
+_SAINSBURYS_FACETS = (
+    "facets {groups [{key, name, values [{name, value, count, selected}]}], categories "
+    "[{category_id, name, count}]} (the site's filter lists with counts, as information)"
+)
+_SAINSBURYS_NECTAR = (
+    "Nectar Prices need a Nectar card; they are listed as shown by Sainsbury's, with their "
+    "dates."
+)
+_SAINSBURYS_NOT_BUILT = (
+    "Not available: store or postcode prices (Sainsbury's online price is national), search "
+    "suggestions, store stock and delivery slots."
+)
+_SAINSBURYS_PAGE = _int("page", "Page (1-200, default 1); total_pages says how deep the list goes.")
+_SAINSBURYS_PAGE_SIZE = _ilit(
+    "page_size", (30, 60, 90), "Products per page: 30 (default), 60 or 90."
+)
+_SAINSBURYS_SORT = _lit(
+    "sort",
+    ("relevance", "price_asc", "price_desc", "rating"),
+    "relevance (default), price_asc, price_desc or rating (the site's own four orders).",
+)
+_SAINSBURYS_PRODUCT_REF = (
+    _str(
+        "url",
+        "A product link: https://www.sainsburys.co.uk/gol-ui/product/<slug>. Send one of url, "
+        "slug or product_uid.",
+    ),
+    _str(
+        "slug",
+        "Or the product link's last part (items[].slug, e.g. "
+        "sainsburys-british-semi-skimmed-milk-2-27l-4-pint).",
+    ),
+    _str_or_int(
+        "product_uid",
+        "Or a Sainsbury's product id (items[].product_uid, e.g. 357937).",
+    ),
+)
+
+_SAINSBURYS_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="sainsburys_search",
+        namespace="sainsburys",
+        method="search",
+        http="POST",
+        path="/api/v1/sainsburys/search",
+        summary=(
+            "Search " + _SAINSBURYS_SITE + " Returns " + _SAINSBURYS_MARKET + ", query, brand, "
+            "offers_only, sort, page, page_size, total, total_pages, has_more, count, items [{"
+            + _SAINSBURYS_ITEM + "}], " + _SAINSBURYS_FACETS + ", notes. A search with no match "
+            "answers 200 with count 0. " + _SAINSBURYS_NECTAR + " " + _SAINSBURYS_NOT_BUILT + " "
+            + _SAINSBURYS_CREDITS
+        ),
+        params=(
+            _req(
+                "query",
+                "Search text, as typed in the site's search box, e.g. semi skimmed milk.",
+            ),
+            _SAINSBURYS_PAGE,
+            _SAINSBURYS_PAGE_SIZE,
+            _SAINSBURYS_SORT,
+            _str(
+                "brand",
+                "Keep one brand, as the Brand facet lists it (facets.groups key nav_Brand, e.g. "
+                "Warburtons).",
+            ),
+            _bool(
+                "offers_only",
+                "True: products on offer (the site's Offers & Nectar Prices filter).",
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="sainsburys_product",
+        namespace="sainsburys",
+        method="product",
+        http="POST",
+        path="/api/v1/sainsburys/product",
+        summary=(
+            "One Sainsbury's product in full, by link, slug or product id. " + _SAINSBURYS_SITE
+            + " Returns " + _SAINSBURYS_MARKET + ", product_uid, slug, name, brand, url, image, "
+            "images, eans, " + _SAINSBURYS_PRICE + ", available, labels, rating {average, "
+            "count}, is_alcoholic, description (the short product description), breadcrumbs "
+            "[{name, category_id, url}], main_category, department, zone, ingredients, "
+            "allergy_advice, dietary_information, nutrition [{title, columns, rows [{name, "
+            "values}]}], nutrition_notes, origin, size, storage, preparation, packaging, "
+            "manufacturer (the manufacturer's business address), warnings, notes. A product the "
+            "site does not have is a charged 404. " + _SAINSBURYS_NECTAR + " "
+            + _SAINSBURYS_CREDITS
+        ),
+        params=_SAINSBURYS_PRODUCT_REF,
+        one_of=(("url", "slug", "product_uid"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="sainsburys_reviews",
+        namespace="sainsburys",
+        method="reviews",
+        http="POST",
+        path="/api/v1/sainsburys/reviews",
+        summary=(
+            "A Sainsbury's product's reviews, 10 a page, newest at the top, by link, slug or "
+            "product id. " + _SAINSBURYS_SITE + " Returns " + _SAINSBURYS_MARKET + ", "
+            "product_uid, name, slug, url, rating {average, count}, page, page_size, "
+            "total_pages, has_more, count, reviews [{review_id, title, text, rating, "
+            "quality_rating, value_rating, submitted_at, date_text, recommends, incentivised, "
+            "variant {name, url, slug}}], notes. Reviewer names are not returned. A product the "
+            "site does not have is a charged 404. " + _SAINSBURYS_CREDITS
+        ),
+        params=_SAINSBURYS_PRODUCT_REF
+        + (_int("page", "Review page (1-1000, 10 a page, newest at the top; default 1)."),),
+        one_of=(("url", "slug", "product_uid"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="sainsburys_categories",
+        namespace="sainsburys",
+        method="categories",
+        http="POST",
+        path="/api/v1/sainsburys/categories",
+        summary=(
+            "The whole Sainsbury's grocery category tree. " + _SAINSBURYS_SITE + " Returns "
+            + _SAINSBURYS_MARKET + ", total_nodes, leaves, with_category_id, count, categories "
+            "[{name, category_id (the input of category), path, url, children [...]}], notes. "
+            + _SAINSBURYS_CREDITS
+        ),
+        params=(),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="sainsburys_category",
+        namespace="sainsburys",
+        method="category",
+        http="POST",
+        path="/api/v1/sainsburys/category",
+        summary=(
+            "One Sainsbury's category's products by category id or link, with sort and paging. "
+            + _SAINSBURYS_SITE + " Returns " + _SAINSBURYS_MARKET + ", category_id, sort, page, "
+            "page_size, total, total_pages, has_more, count, items [{" + _SAINSBURYS_ITEM
+            + "}], " + _SAINSBURYS_FACETS + ", notes. A category id the site does not have is a "
+            "charged 404. " + _SAINSBURYS_NECTAR + " " + _SAINSBURYS_CREDITS
+        ),
+        params=(
+            _req(
+                "category",
+                "A category id (categories nodes[].category_id, e.g. 1019342 for Fresh milk) or "
+                "a category link ending in /c:<id>.",
+            ),
+            _SAINSBURYS_PAGE,
+            _SAINSBURYS_PAGE_SIZE,
+            _SAINSBURYS_SORT,
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="sainsburys_offers",
+        namespace="sainsburys",
+        method="offers",
+        http="POST",
+        path="/api/v1/sainsburys/offers",
+        summary=(
+            "Sainsbury's offers: one offer's product list by promotion id (multibuys such as Buy "
+            "any 2 for £9.00 with Nectar), or the products on offer for a query or a category, "
+            "with paging and nectar_only. " + _SAINSBURYS_SITE + " Returns " + _SAINSBURYS_MARKET
+            + ", mode (promotion, query or category), promotion_id, promotion {promotion_id, "
+            "offer, type, group, is_nectar, start, end}, query or category_id, nectar_only, "
+            "page, page_size, total, total_pages, has_more, page_rows, count, items [{"
+            + _SAINSBURYS_ITEM + "}], facets, notes. A promotion with no product list is a "
+            "charged 404. " + _SAINSBURYS_NECTAR + " " + _SAINSBURYS_CREDITS
+        ),
+        params=(
+            _str(
+                "promotion_id",
+                "One offer's product list: a promotion id (items[].promotions[].promotion_id, "
+                "e.g. 10779119) or its /gol-ui/promo-lister/<id> link. Multibuy offers have a "
+                "list; a single-item Nectar Price does not. Send one of promotion_id, query or "
+                "category.",
+            ),
+            _str("query", "Or: the products on offer for a search."),
+            _str("category", "Or: the products on offer in a category (category id or link)."),
+            _bool("nectar_only", "True: keep the rows with a Nectar Price or a Nectar offer."),
+            _SAINSBURYS_PAGE,
+            _SAINSBURYS_PAGE_SIZE,
+            _SAINSBURYS_SORT,
+        ),
+        one_of=(("promotion_id", "query", "category"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="sainsburys_stores",
+        namespace="sainsburys",
+        method="stores",
+        http="POST",
+        path="/api/v1/sainsburys/stores",
+        summary=(
+            "Sainsbury's supermarkets and Local stores within 15 miles of a point (lat / lng), "
+            "nearest at the top, 25 a page, as the Sainsbury's store locator lists them. Stores "
+            "take a latitude and longitude, not a postcode. " + _SAINSBURYS_SITE + " Returns "
+            + _SAINSBURYS_MARKET + ", lat, lng, within_miles, page, page_size, total, "
+            "total_pages, has_more, count, stores [{position, code (the input of store), name, "
+            "short_name, type (main or local), address {line1, line2, city, county, region, "
+            "postcode, country, country_code}, phone (the store's business line), latitude, "
+            "longitude, distance_miles, closed, open {is_open, open_until, status, as_of, today, "
+            "tomorrow}, hours [{day, closed, intervals [{open, close}]}], holiday_hours [{date, "
+            "description, closed, intervals}], facilities [{group, facilities}], substores "
+            "[{code, name, type, phone, status, open, hours, holiday_hours}], store_url}], "
+            "notes. " + _SAINSBURYS_CREDITS
+        ),
+        params=(
+            Param(
+                "lat",
+                "float",
+                required=True,
+                doc="Latitude of the point to search from (in the UK, 49 to 61, e.g. 51.5014).",
+            ),
+            Param(
+                "lng",
+                "float",
+                required=True,
+                doc="Longitude of the point to search from (in the UK, -9 to 2.5, e.g. -0.1419).",
+            ),
+            _int("page", "Page of 25 stores (1-60, default 1)."),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="sainsburys_store",
+        namespace="sainsburys",
+        method="store",
+        http="POST",
+        path="/api/v1/sainsburys/store",
+        summary=(
+            "One Sainsbury's store in full by store code or link, as its store page shows it. "
+            + _SAINSBURYS_SITE + " Returns " + _SAINSBURYS_MARKET + ", code_requested, code, "
+            "name, short_name, type, address, phone (the store's business line), latitude, "
+            "longitude, closed, open, hours, holiday_hours, facilities [{group, facilities}], "
+            "substores (an Argos, a cafe, a pharmacy inside the store, with their own hours), "
+            "store_url, notes. A store code the locator does not have is a charged 404. "
+            + _SAINSBURYS_CREDITS
+        ),
+        params=(
+            Param(
+                "code",
+                "Optional[str]",
+                positional=True,
+                doc="A store code (stores[].code), 4 digits with its leading zeros, e.g. 0009. "
+                "Send code or url.",
+            ),
+            _str(
+                "url",
+                "Or a store link: https://stores.sainsburys.co.uk/<code>/<name> "
+                "(stores[].store_url).",
+            ),
+        ),
+        one_of=(("code", "url"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="sainsburys_trending",
+        namespace="sainsburys",
+        method="trending",
+        http="POST",
+        path="/api/v1/sainsburys/trending",
+        summary=(
+            "The searches the Sainsbury's site lists as trending now. " + _SAINSBURYS_SITE
+            + " Returns " + _SAINSBURYS_MARKET + ", count, terms [{position, term}], notes. "
+            "Each term is a query for search. " + _SAINSBURYS_CREDITS
+        ),
+        params=(),
+        credits=1,
+        min_timeout=120.0,
+    ),
+)
+
+
+_ASDA_SITE = (
+    "Asda (one of the UK's largest supermarket chains) groceries (asda.com, Great Britain, "
+    "prices in GBP). Scavio fetches the public Asda page on request."
+)
+_ASDA_CREDITS = (
+    "1 credit. Failed calls and refused inputs are not charged; a not-found is charged."
+)
+_ASDA_SLOW = "These pages take 10-60 s."
+_ASDA_MARKET = "store, country, currency, language"
+_ASDA_ITEM = (
+    "position, product_id (the input of product), name, brand, pack_size, url, image, price, "
+    "was_price (as shown by Asda; null when it shows none), offer_type (List, Rollback or "
+    "Dropped, as shown), unit_price, unit_price_text, unit_of_measure, promotions "
+    "[{promotion_id, name (e.g. Any 2 for £4), start, end, type}], rewards {type, value_pence, "
+    "label (Asda Rewards value), end, store_inclusion_count} (as the listing carries it), "
+    "rating, rating_count, label (e.g. New), label_start, label_end, sponsored, in_stock, "
+    "stock_store_id (the store the stock figure is for), max_quantity, sold_by, category_path "
+    "{category, department, aisle, shelf, shelf_id}"
+)
+_ASDA_LIST = (
+    "page, page_size, total, total_pages, has_more, count, items [{" + _ASDA_ITEM + "}]"
+)
+_ASDA_NOT_BUILT = (
+    "Not available: review texts (product returns the aggregate rating), per-store or "
+    "per-region prices (Asda's online price is national; stock varies by store) and George "
+    "clothing."
+)
+_ASDA_PAGE = _int("page", "Page (1-100, default 1); total_pages says how deep the list goes.")
+_ASDA_POSTCODE = _req(
+    "postcode", "A UK postcode or town (e.g. LS11 5AD, EH1 1YZ, Cardiff)."
+)
+_ASDA_RADIUS = _int("radius", "Search radius in miles, 1 to 50 (default 25).")
+
+_ASDA_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="asda_search",
+        namespace="asda",
+        method="search",
+        http="POST",
+        path="/api/v1/asda/search",
+        summary=(
+            "Search " + _ASDA_SITE + " Returns " + _ASDA_MARKET + ", query, actual_query, sort, "
+            + _ASDA_LIST + ", suggestions [{term, hit_count}] (the shop's query suggestions), "
+            "notes. A search with no match answers 200 with count 0. Prices, Rollback and was "
+            "prices, multibuys and Asda Rewards values are listed as shown by Asda. "
+            + _ASDA_NOT_BUILT + " " + _ASDA_SLOW + " " + _ASDA_CREDITS
+        ),
+        params=(
+            _req(
+                "query",
+                "Search text, as typed in the shop's search box, e.g. semi skimmed milk.",
+            ),
+            _ASDA_PAGE,
+            _lit(
+                "sort",
+                (
+                    "relevance", "price_asc", "price_desc", "unit_price_asc", "unit_price_desc",
+                    "rating_desc",
+                ),
+                "relevance (default), price_asc, price_desc, unit_price_asc, unit_price_desc "
+                "(price per kg / unit) or rating_desc: the shop's own sort orders.",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="asda_product",
+        namespace="asda",
+        method="product",
+        http="POST",
+        path="/api/v1/asda/product",
+        summary=(
+            "One Asda product in full, by product id or link. " + _ASDA_SITE + " Returns "
+            + _ASDA_MARKET + ", product_id_requested, product_id, name, brand, size, "
+            "regulated_name, url, image, price, was_price (as shown by Asda), price_type (e.g. "
+            "RollBack, Dropped & Locked), unit_price_text, rewards {value_pence, label} (Asda "
+            "Rewards value as shown), gtin {value, type (gtin, or asda_internal_code on "
+            "own-label lines)}, rating, rating_count, in_stock, orderable, store_availability "
+            "{store_id, online, today, day_plus_1..4, after_4_days}, max_quantity, sold_by, "
+            "category_path [{level, id, name}], ingredients, allergens [{allergen, level}], "
+            "allergy_text, dietary {vegan, vegetarian, halal, kosher}, nutrition {table "
+            "[{nutrient, headers, values}], per_100_basis, serving_size, per_100_and_serving "
+            "[{name, per_100, per_serving}]}, storage, storage_type, preparation, origin [{label, "
+            "country, country_code}], pack_type, manufacturer {name, address}, notes. Multibuy "
+            "offers are not on the product page (search, category and offers return them). An "
+            "id the shop does not have is a charged 404. " + _ASDA_CREDITS
+        ),
+        params=(
+            Param(
+                "product_id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="An Asda product id (items[].product_id, the number at the end of the "
+                "product link, e.g. 165468). Send product_id or url.",
+            ),
+            _str(
+                "url",
+                "Or a product link: https://www.asda.com/groceries/product/<shelf>/<name>/<id>.",
+            ),
+        ),
+        one_of=(("product_id", "url"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="asda_category",
+        namespace="asda",
+        method="category",
+        http="POST",
+        path="/api/v1/asda/category",
+        summary=(
+            "One Asda aisle's or shelf's products by path or link, with paging. " + _ASDA_SITE
+            + " Returns " + _ASDA_MARKET + ", category, url, level (aisle or shelf), landing "
+            "false, " + _ASDA_LIST + ", notes. A category or department path is a landing page "
+            "on the shop: it answers level category or department, landing true, and its "
+            "departments [{id, name, slug, path, url}] or aisles [{id, name, slug, path, url, "
+            "shelves}] instead of products. A path the shop does not have is a charged 404. "
+            + _ASDA_SLOW + " " + _ASDA_CREDITS
+        ),
+        params=(
+            _req(
+                "category",
+                "A category path as categories returns it (e.g. "
+                "chilled-food/milk-butter-cream-eggs/fresh-milk; aisle or shelf paths answer "
+                "products, a category or department path answers its landing list) or an "
+                "asda.com groceries category link.",
+            ),
+            _ASDA_PAGE,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="asda_categories",
+        namespace="asda",
+        method="categories",
+        http="POST",
+        path="/api/v1/asda/categories",
+        summary=(
+            "The Asda grocery menu. " + _ASDA_SITE + " Returns " + _ASDA_MARKET + ", count, "
+            "categories [{id, name, slug, path, url, departments [{id, name, slug, path, "
+            "url}]}], notes. With department_id: department {id, name, path, url}, category, "
+            "count, aisles [{id, name, slug, path, url, shelves [{id, name, slug, path, url}]}]. "
+            "path is the input of category. " + _ASDA_CREDITS
+        ),
+        params=(
+            _str_or_int(
+                "department_id",
+                "A department id (categories[].departments[].id, e.g. 1215339432024) to list its "
+                "aisles and shelves; omit for the top menu.",
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="asda_offers",
+        namespace="asda",
+        method="offers",
+        http="POST",
+        path="/api/v1/asda/offers",
+        summary=(
+            "Asda's offer lists, a page at a time: type multibuys (Any 2 for £4, 3 for £10 ... "
+            "with each row's offer text and dates in promotions[]) or rollback (Rollback prices "
+            "with the was price as shown by Asda). " + _ASDA_SITE + " Returns " + _ASDA_MARKET
+            + ", type, " + _ASDA_LIST + ", notes. " + _ASDA_SLOW + " " + _ASDA_CREDITS
+        ),
+        params=(
+            _lit(
+                "type",
+                ("multibuys", "rollback"),
+                "multibuys (default: Any 2 for £4, 3 for £10 ...) or rollback (Rollback prices).",
+            ),
+            _ASDA_PAGE,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="asda_stores",
+        namespace="asda",
+        method="stores",
+        http="POST",
+        path="/api/v1/asda/stores",
+        summary=(
+            "Asda stores near a UK postcode or town, nearest at the top, 10 per answer. "
+            + _ASDA_SITE + " Returns " + _ASDA_MARKET + ", postcode, radius_miles, offset, "
+            "total, count, has_more, search_location {postal_code, region, country_code, "
+            "latitude, longitude}, stores [{position, store_id, name, format (Superstore, "
+            "Supermarket, Express, Supercentre, Living, George...), closed, address {line1, "
+            "line2, line3, city, region, postal_code, country_code}, phone, phone_international "
+            "(the store's public number), latitude, longitude, distance_miles, distance_km, "
+            "hours [{day, closed, intervals [{open, close}]}], holiday_hours [{date, closed, "
+            "intervals}], services, facilities, petrol_station, fuel_prices {unit, unleaded, "
+            "diesel, super_unleaded, super_diesel, effective_date, note}, store_path, "
+            "store_page}], notes. " + _ASDA_CREDITS
+        ),
+        params=(
+            _ASDA_POSTCODE,
+            _ASDA_RADIUS,
+            _int("offset", "Stores to skip, nearest at the top: 0, 10, 20... up to 490."),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="asda_store",
+        namespace="asda",
+        method="store",
+        http="POST",
+        path="/api/v1/asda/store",
+        summary=(
+            "One Asda store page by link or path. " + _ASDA_SITE + " Returns " + _ASDA_MARKET
+            + ", store_path_requested, store_id, name, format, closed, address, phone, "
+            "phone_international, latitude, longitude, hours, holiday_hours, services, "
+            "facilities, petrol_station, fuel_prices, store_path, store_page, notes. A store "
+            "page the shop does not have is a charged 404. " + _ASDA_CREDITS
+        ),
+        params=(
+            _req(
+                "store",
+                "A store page link (stores[].store_page) or its path region/city/store "
+                "(stores[].store_path, e.g. wales/cardiff/capital-retail-park-leckwith-road).",
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="asda_fuel_prices",
+        namespace="asda",
+        method="fuel_prices",
+        http="POST",
+        path="/api/v1/asda/fuel-prices",
+        summary=(
+            "Asda filling-station fuel prices near a UK postcode or town: the 20 closest Asda "
+            "stores from offset are searched and those with fuel prices are listed. "
+            + _ASDA_SITE + " Returns " + _ASDA_MARKET + ", postcode, radius_miles, offset, "
+            "total_stores, stores_searched, has_more, search_location, count, stations "
+            "[{position, store_id, name, format, address, latitude, longitude, distance_miles, "
+            "distance_km, unit (pence per litre), unleaded, diesel, super_unleaded, "
+            "super_diesel, effective_date, note (Asda states the prices as correct at close of "
+            "business the day before), store_path, store_page}], notes. " + _ASDA_CREDITS
+        ),
+        params=(
+            _ASDA_POSTCODE,
+            _ASDA_RADIUS,
+            _int("offset", "Stores to skip, nearest at the top: 0, 20, 40... up to 490."),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+)
+
+
+_MARKTPLAATS_SITE = (
+    "Marktplaats (marktplaats.nl, the Netherlands' largest classifieds marketplace) or its "
+    "Belgian sites 2dehands.be (Dutch) and 2ememain.be (French), chosen with site; prices in "
+    "EUR. Scavio fetches the public page on request."
+)
+_MARKTPLAATS_BILL = (
+    "Failed calls and refused inputs are not charged; a not-found is charged."
+)
+_MARKTPLAATS_ONE = "1 credit. " + _MARKTPLAATS_BILL
+_MARKTPLAATS_MARKET = "site, country, language, currency (EUR)"
+_MARKTPLAATS_PRICE = (
+    "price (euros as a number; null when the ad shows no amount), price_type (fixed, min_bid, "
+    "fast_bid, see_description, free), currency"
+)
+_MARKTPLAATS_CARD = (
+    "position, id (the input of listing), title, description_snippet, " + _MARKTPLAATS_PRICE
+    + ", condition, delivery, attributes [{key, value}], city, country, distance_km (with a "
+    "postcode), posted_label (as the site writes it: Vandaag, 27 nov 26...), image, "
+    "image_count, category_id, l1_category_id, reserved, paid_placement, placement (top_ad, "
+    "day_topper, top_block), seller {id, type (business for business ads, else null), "
+    "business_name (business sellers only), verified}, url"
+)
+_MARKTPLAATS_FACETS = (
+    "facets [{id, key, label, values [{id, key, label, count, selected}]}] (value ids are the "
+    "input of attribute_ids / filter_value_id), categories [{id, key, name, parent_id, count, "
+    "selected}]"
+)
+_MARKTPLAATS_PII = (
+    "Private sellers' names, bidders, contact details, coordinates and licence plates are never "
+    "returned."
+)
+_MARKTPLAATS_SITE_PARAM = _lit(
+    "site",
+    ("marktplaats.nl", "2dehands.be", "2ememain.be"),
+    "marktplaats.nl (default; Netherlands, Dutch), 2dehands.be (Belgium, Dutch) or 2ememain.be "
+    "(Belgium, French). All EUR.",
+)
+_MARKTPLAATS_PAGE = _int("page", "Page (1-167), 30 per page.")
+_MARKTPLAATS_SELLER_REF = (
+    Param(
+        "seller_id",
+        "Optional[Union[str, int]]",
+        positional=True,
+        doc="A seller id (items[].seller.id, e.g. 19190757). Send seller_id or url.",
+    ),
+    _str(
+        "url",
+        "A seller link from one of the three sites (/u/<name>/<id>/), instead of seller_id.",
+    ),
+    _MARKTPLAATS_SITE_PARAM,
+)
+
+_MARKTPLAATS_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="marktplaats_search",
+        namespace="marktplaats",
+        method="search",
+        http="POST",
+        path="/api/v1/marktplaats/search",
+        summary=(
+            "Search live ads on " + _MARKTPLAATS_SITE + " By keywords and/or a top-level "
+            "category, with condition, facet values, an asking-price range (EUR), a postcode + "
+            "radius and a sort (relevance, newest, oldest, price_asc, price_desc). Returns "
+            + _MARKTPLAATS_MARKET + ", query, suggested_query, category_id, sort, page, "
+            "per_page, total, max_page (the site serves at most 167 pages), has_more, count, "
+            "items [{" + _MARKTPLAATS_CARD + "}], paid_placements (the paid block above the "
+            "results, page 1), " + _MARKTPLAATS_FACETS + ", price_filter, filters_applied (what "
+            "the site applied), notes. 30 per page. Sold listings and sold prices are not shown "
+            "on the site. " + _MARKTPLAATS_PII + " " + _MARKTPLAATS_ONE
+        ),
+        params=(
+            _str("query", "Keywords, e.g. iphone 13. Send query or category_id (or both)."),
+            _MARKTPLAATS_SITE_PARAM,
+            _str_or_int(
+                "category_id",
+                "A top-level category id (categories[].id, e.g. 820 Telecommunicatie). For a "
+                "subcategory use browse.",
+            ),
+            _lit(
+                "condition",
+                ("new", "refurbished", "as_good_as_new", "used", "not_working"),
+                "new, refurbished, as_good_as_new, used or not_working (the site's condition "
+                "filter).",
+            ),
+            Param(
+                "attribute_ids",
+                "Optional[list[Union[str, int]]]",
+                doc="Facet value ids from facets[].values[].id (e.g. 34 = shipping offered), at "
+                "most 10.",
+            ),
+            Param(
+                "price_min",
+                "Optional[Union[float, str]]",
+                doc="Lowest asking price in euros, e.g. 50.",
+            ),
+            Param(
+                "price_max",
+                "Optional[Union[float, str]]",
+                doc="Highest asking price in euros, e.g. 200.",
+            ),
+            _str(
+                "postcode",
+                "A postcode in the site's country (NL 1234AB, BE 1234), with distance_km: "
+                "results near it, each with distance_km.",
+            ),
+            _int("distance_km", "Radius around postcode in km (1-250; with postcode)."),
+            _lit(
+                "sort",
+                ("relevance", "newest", "oldest", "price_asc", "price_desc"),
+                "relevance, newest, oldest, price_asc or price_desc. Without it: the site's own "
+                "order.",
+            ),
+            _MARKTPLAATS_PAGE,
+        ),
+        one_of=(("query", "category_id"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="marktplaats_browse",
+        namespace="marktplaats",
+        method="browse",
+        http="POST",
+        path="/api/v1/marktplaats/browse",
+        summary=(
+            "A subcategory's listing page on " + _MARKTPLAATS_SITE + " The subcategory, one "
+            "facet value (filter_value_id), keywords and paging, as the category page serves "
+            "them. Returns " + _MARKTPLAATS_MARKET + ", category, subcategory, filter_value_id, "
+            "filter_applied, query, page, per_page, total, max_page, has_more, count, items [{"
+            + _MARKTPLAATS_CARD + "}], paid_placements, stats {total, average_asking_price, "
+            "top_facets}, " + _MARKTPLAATS_FACETS + ", notes. The category page has no sort or "
+            "distance option (search takes them, by top-level category). " + _MARKTPLAATS_PII
+            + " " + _MARKTPLAATS_ONE
+        ),
+        params=(
+            _req(
+                "category",
+                "A top-level category key (categories[].key on the same site, e.g. "
+                "fietsen-en-brommers; keys are in the site's language).",
+            ),
+            _req(
+                "subcategory",
+                "A subcategory key of that category (categories with category_id lists them, "
+                "e.g. fietsen-dames-damesfietsen).",
+            ),
+            _MARKTPLAATS_SITE_PARAM,
+            _str_or_int(
+                "filter_value_id",
+                "One facet value id of the subcategory (facets[].values[].id, e.g. 3408 = "
+                "Batavus).",
+            ),
+            _str("query", "Keywords within the subcategory, e.g. gazelle."),
+            _MARKTPLAATS_PAGE,
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="marktplaats_listing",
+        namespace="marktplaats",
+        method="listing",
+        http="POST",
+        path="/api/v1/marktplaats/listing",
+        summary=(
+            "One ad on " + _MARKTPLAATS_SITE + " By id or link. Returns " + _MARKTPLAATS_MARKET
+            + ", id_requested, id_matches, id, title, description (phone numbers, emails and "
+            "licence plates removed), description_truncated, " + _MARKTPLAATS_PRICE + ", "
+            "condition, ad_type, bidding {enabled, minimum_next_bid, bid_count, bids [{amount, "
+            "placed_at}]} (amounts and times only, never who bid), views, favorites, posted_at, "
+            "reserved, buy_it_now, buyer_protection, category {id, name, full_name, parent_id, "
+            "parent_name}, attributes [{label, value}], vehicle (cars: make, model, trim, year, "
+            "mileage_km, fuel, transmission, body_type, power_hp, apk_expiry...; never the "
+            "plate), shipping {delivery, options [{method, option, size_limit, carrier, price, "
+            "price_text}], labels}, location {city, country}, seller {id, type (private or "
+            "business), business_name (business only), member_for_years, member_for_text}, "
+            "images, image_count, url, notes. A sold or removed ad is a charged 404. "
+            + _MARKTPLAATS_PII + " " + _MARKTPLAATS_ONE
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[str]",
+                positional=True,
+                doc="A listing id (items[].id: m or a followed by digits, e.g. m2473524999). "
+                "Send id or url.",
+            ),
+            _str(
+                "url",
+                "An ad link from one of the three sites, instead of id (the link decides the "
+                "site).",
+            ),
+            _MARKTPLAATS_SITE_PARAM,
+        ),
+        one_of=(("id", "url"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="marktplaats_seller",
+        namespace="marktplaats",
+        method="seller",
+        http="POST",
+        path="/api/v1/marktplaats/seller",
+        summary=(
+            "One seller on " + _MARKTPLAATS_SITE + " By id or link. Returns "
+            + _MARKTPLAATS_MARKET + ", seller_id_requested, id, type (private or business), "
+            "business_name (business only), member_since, member_for_text, rating, "
+            "review_count, city, city_source (profile, or listings: the one city all its live "
+            "listings show), verified, url (business only), listings_total, notes. A private "
+            "seller: id, member since, rating, review count and city only. A business seller's "
+            "address, phone, email, chamber-of-commerce number and staff are never returned. "
+            "Review texts are not returned. An unknown seller is a charged 404. "
+            + _MARKTPLAATS_ONE
+        ),
+        params=_MARKTPLAATS_SELLER_REF,
+        one_of=(("seller_id", "url"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="marktplaats_seller_listings",
+        namespace="marktplaats",
+        method="seller_listings",
+        http="POST",
+        path="/api/v1/marktplaats/seller-listings",
+        summary=(
+            "A seller's live ads on " + _MARKTPLAATS_SITE + " By seller id or link, 30 per "
+            "page. Returns " + _MARKTPLAATS_MARKET + ", seller {id, type, business_name}, page, "
+            "per_page, total, max_page, has_more, count, items [{" + _MARKTPLAATS_CARD + "}], "
+            "notes. " + _MARKTPLAATS_PII + " " + _MARKTPLAATS_BILL
+        ),
+        params=_MARKTPLAATS_SELLER_REF + (_MARKTPLAATS_PAGE,),
+        one_of=(("seller_id", "url"),),
+        credits=1,
+        credits_note=(
+            "Costs 1 credit on page 1. Page 2 and later: 2 credits when the request's link does "
+            "not carry the seller's current link name (the seller page is read twice), else 1. "
+            "credits_used in the response is the exact charge."
+        ),
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="marktplaats_categories",
+        namespace="marktplaats",
+        method="categories",
+        http="POST",
+        path="/api/v1/marktplaats/categories",
+        summary=(
+            "The category tree of " + _MARKTPLAATS_SITE + " Without category_id the top-level "
+            "categories [{id, key, name}]; with a top-level category_id its subcategories [{id, "
+            "key, name, parent_id, count}] with live listing counts. Returns "
+            + _MARKTPLAATS_MARKET + ", category_id, parent, total, count, categories, notes. "
+            "Ids are the same on all three sites; keys (the input of browse) and names are in "
+            "each site's language. " + _MARKTPLAATS_ONE
+        ),
+        params=(
+            _MARKTPLAATS_SITE_PARAM,
+            _str_or_int(
+                "category_id",
+                "A top-level category id (e.g. 445): its subcategories with live listing counts. "
+                "Without it: the top-level categories.",
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="marktplaats_suggestions",
+        namespace="marktplaats",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/marktplaats/suggestions",
+        summary=(
+            "The search box's suggestions on " + _MARKTPLAATS_SITE + " For typed text. Returns "
+            + _MARKTPLAATS_MARKET + ", prefix, count, suggestions [{position, text, "
+            "category_id, category_name, parent_id, parent_name}], notes. " + _MARKTPLAATS_ONE
+        ),
+        params=(
+            _req("prefix", "What a visitor has typed in the search box, e.g. fatb."),
+            _MARKTPLAATS_SITE_PARAM,
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="marktplaats_price_guide",
+        namespace="marktplaats",
+        method="price_guide",
+        http="POST",
+        path="/api/v1/marktplaats/price-guide",
+        summary=(
+            "The asking-price range of current ads similar to a query on marktplaats.nl, as its "
+            "search page shows it. Scavio fetches the public page on request. Returns "
+            + _MARKTPLAATS_MARKET + ", query, total_results, count, bands [{band (low, mid, "
+            "high), label, min_price, max_price, average_price, similar_ads_count}] (euros), "
+            "notes. Asking prices of live ads, not sold prices or a market value. marktplaats.nl "
+            "only (400 for the Belgian sites). " + _MARKTPLAATS_ONE
+        ),
+        params=(
+            _req("query", "What to price, e.g. playstation 5."),
+            _lit("site", ("marktplaats.nl",), "marktplaats.nl only."),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -67788,6 +69945,14 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_ALIBABA_ENDPOINTS,
     *_CN1688_ENDPOINTS,
     *_MERCATO_ENDPOINTS,
+    # ====== batch 12 2026-12-04: Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats ======
+    *_COLES_ENDPOINTS,
+    *_WOOLWORTHS_ENDPOINTS,
+    *_BUNNINGS_ENDPOINTS,
+    *_TESCO_ENDPOINTS,
+    *_SAINSBURYS_ENDPOINTS,
+    *_ASDA_ENDPOINTS,
+    *_MARKTPLAATS_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -74809,6 +76974,13 @@ NAMESPACES: tuple[str, ...] = (
     "alibaba",
     "alibaba1688",
     "mercato",
+    "coles",
+    "woolworths",
+    "bunnings",
+    "tesco",
+    "sainsburys",
+    "asda",
+    "marktplaats",
 )
 
 

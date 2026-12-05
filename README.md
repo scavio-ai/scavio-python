@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 207 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -151,6 +151,13 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Alibaba.com B2B Products, Quantity Price Tiers, MOQ, Lead Times and Suppliers (7 endpoints) | Yes | No | No | No |
 | 1688.com China Wholesale Offers, Price Breaks, SKU Stock and Reviews (3 endpoints) | Yes | No | No | No |
 | Mercato US Specialty Grocery Store Prices, Deals and Delivery Windows by ZIP (11 endpoints) | Yes | No | No | No |
+| Coles Australia Supermarket Prices per Store, Specials, Stock Units and Aisles (8 endpoints) | Yes | No | No | No |
+| Woolworths Australia Supermarket Prices, Specials, Store Availability and Reviews (10 endpoints) | Yes | No | No | No |
+| Bunnings Australia and New Zealand Hardware Prices by Store, Stock Units, Aisle and Bay (11 endpoints) | Yes | No | No | No |
+| Tesco UK and Ireland Grocery Prices, Clubcard Prices, Offers and Stores (7 endpoints) | Yes | No | No | No |
+| Sainsbury's UK Grocery Prices, Nectar Prices, Offers, Reviews and Stores (9 endpoints) | Yes | No | No | No |
+| Asda UK Grocery Prices, Rollback and Multibuy Offers, Stores and Fuel Prices (8 endpoints) | Yes | No | No | No |
+| Marktplaats, 2dehands and 2ememain Classifieds Listings, Sellers and Asking-Price Ranges (8 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -9576,6 +9583,338 @@ site showed first for that ZIP, with 6 other stores listing it. Dumbo Market
 (66 Front St) had 78 discounted items, yellow bananas at 0.49 USD instead of
 0.99. Failed calls and refused inputs are not charged; a not-found is charged.
 
+### 179. Australian grocery -- Coles store prices, specials, stock units and aisles
+
+Coles (coles.com.au, one of Australia's two largest supermarket chains).
+Product search with Coles' sorts and brand, allergen, dietary and special
+filter counts, one product in full (ingredients, allergens, nutrition,
+country-of-origin label, sizes), category and brand listings, the category
+tree, this week's specials (every special, half price or multibuy) and the
+Coles store finder. Prices, stock units and aisles are per store: send
+`store_id` for the store you choose (default 7674); `store_used` says which
+store the page priced at, and regional stores can price differently from metro
+ones. Prices, was prices, savings and multibuy offers are returned as shown by
+Coles; Scavio computes no saving. Not covered: promotion end dates (Coles shows
+none), reviews and Flybuys member prices. Australia only, AUD. Namespace
+`coles`, 8 endpoints: `search`, `product`, `category`, `categories`,
+`specials`, `brand`, `store`, `stores`. Credits: 1 per call. The request
+timeout is raised to at least 120s (180s on `stores`). See the [Coles API
+page](https://scavio.dev/coles-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/coles-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+co = client.coles
+res = co.search("milk")["data"]
+print(res["store_used"], res["total"], res["max_page"])
+for it in res["items"][:3]:
+    print(it["product_id"], it["name"], it["price"], it["unit_price_text"], it["stock_units"])
+item = co.product(8150288, store_id=313)["data"]
+print(item["store_used"], item["price"], item["was_price"], item["aisle"]["text"])
+print(item["country_of_origin"], item["nutrition"]["serving_size"])
+half = co.specials(type="half_price")["data"]
+print([(i["name"], i["price"], i["was_price"], i["save_text"]) for i in half["items"][:3]])
+near = co.stores("2000", coles_only=True)["data"]
+print([(s["store_id"], s["name"], s["distance_km"]) for s in near["stores"][:3]])
+```
+
+Captured in December 2026: "milk" at the default store 7674 matched 324
+products; Coles Full Cream Milk 3L (product 8150288) was 4.95 AUD, $1.65/ 1L,
+with 5,003 units at that store and 100% Australian ingredients. The half price
+specials held 1,357 products, a BBQ Box Kit at 15 AUD with a was price of 30
+as shown by Coles. The store finder listed 50 Coles group stores near postcode
+2000. Failed calls and refused inputs are not charged; a not-found is charged.
+
+### 180. Australian grocery -- Woolworths Australia prices, specials, store availability and reviews
+
+Woolworths Australia (woolworths.com.au, Australia's largest supermarket
+chain; not Woolworths New Zealand or Woolworths South Africa). Product search
+with five sorts, one product in full (ingredients, allergens, nutrition,
+Health Star Rating, the Australian country-of-origin label with its
+Australian-ingredients share, variants), the category tree, category listings,
+the five specials groups (half price, lower shelf, buy more save more,
+everyday low, seasonal), search suggestions, stores near a postcode or suburb,
+one store, whether a product shows as available at the 5 stores nearest a
+postcode or a point (yes or no; Woolworths shows no unit counts there) and
+product reviews (no reviewer names). Prices are the national online price
+Woolworths shows a visitor without an account; was prices and promotion tags
+(Half Price, Lower shelf price, lowest price in 14 days) are returned verbatim
+as shown by Woolworths. Per-store prices and Everyday Rewards member prices are
+not returned. Australia only, AUD. Namespace `woolworths`, 10 endpoints:
+`search`, `product`, `categories`, `category`, `specials`, `suggestions`,
+`stores`, `store`, `store_stock`, `reviews`. Credits: 1 per call; `category`
+and `specials` 2; `store_stock` 2 with `latitude` and `longitude`, 3 with a
+`postcode`. The request timeout is raised to at least 120s (180s on
+`category`, `specials` and `store_stock`). See the [Woolworths Australia API
+page](https://scavio.dev/woolworths-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/woolworths-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+ww = client.woolworths
+res = ww.search("milk", sort="unit_price_asc")["data"]
+print(res["total"], res["max_page"])
+for it in res["items"][:3]:
+    print(it["stockcode"], it["name"], it["price"], it["was_price"], it["unit_price_text"])
+item = ww.product(88436)["data"]
+print(item["name"], item["price"], item["health_star_rating"], item["country_of_origin"])
+half = ww.specials(type="half_price")["data"]
+print([(i["name"], i["price"], i["was_price"]) for i in half["items"][:3]])
+stock = ww.store_stock(208064, "6160")["data"]
+print(stock["available_count"], [(s["name"], s["in_store_available"]) for s in stock["stores"]])
+print(ww.suggestions("tim t")["data"]["suggestions"])
+```
+
+Captured in December 2026: "milk" matched 287 products. Dairy Farmers Full
+Cream Milk 2L (stockcode 88436) was 4.70 AUD, $2.35 / 1L, with a Health Star
+Rating of 4 and 100% Australian ingredients. The Half Price group held 2,666
+products, a Lindt Lindor cornet at 18 AUD with a was price of 36 as shown by
+Woolworths. Stockcode 208064 showed as available at all 5 stores nearest
+postcode 6160 (Fremantle). Failed calls and refused inputs are not charged; a
+not-found is charged.
+
+### 181. Australian and New Zealand hardware -- Bunnings prices by store, exact stock units, aisle and bay
+
+Bunnings (Australia and New Zealand's largest home improvement and hardware
+chain; bunnings.com.au and bunnings.co.nz). Product search with nine sorts and
+the brand and promotion-label filters, one product in full (specs, manuals,
+variants), one product's price and stock at up to 10 stores in one call,
+category and brand listings, the department menu, products carrying one
+promotion label, one store, the store locator (by state, suburb, postcode or a
+point), product reviews (no reviewer names) and search suggestions. Prices
+follow the store's pricing region and stock is per store with exact units and
+aisle and bay: send `store_id` (default: the store Bunnings picks for a new
+visitor); `store` says which store and pricing region answered. Bunnings shows
+no was price, so none is returned; promotion labels are returned verbatim.
+`country` au (AUD, default) or nz (NZD). Not covered: questions and answers
+(Bunnings has none), the printed catalogue and trade (PowerPass) prices.
+Namespace `bunnings`, 11 endpoints: `search`, `product`, `stock`, `category`,
+`categories`, `brand`, `specials`, `store`, `stores`, `reviews`,
+`suggestions`. Credits: 1 per call; `stock` 1 per store answered. The request
+timeout is raised to at least 120s (180s on `stores`, `reviews` and
+`suggestions`, which take 15-50s). See the [Bunnings API
+page](https://scavio.dev/bunnings-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/bunnings-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+bn = client.bunnings
+res = bn.search("cordless drill", sort="price_asc")["data"]
+print(res["store"], res["total"], res["total_pages"])
+for it in res["items"][:3]:
+    print(it["item_number"], it["title"], it["price"], it["offers"])
+item = bn.product("8032174", store_id="2325")["data"]
+print(item["store"]["pricing_region"], item["price"], item["stock"]["in_store_units"])
+print(item["stock"]["aisle_bay"])
+stock = bn.stock(["6400", "2435", "2325"], item_number="8032174")["data"]
+for s in stock["stores"]:
+    print(s["name"], s["pricing_region"], s["price"], s["in_store_units"], s["aisle_bay"])
+print(bn.suggestions("pressure wa")["data"]["suggestions"])
+```
+
+Captured in December 2026: the same 90 x 45mm H3 treated pine 3.0m (item
+8032174) was 23.13 AUD at Mentone (VIC metro pricing), 27.57 AUD at Joondalup
+(WA metro, 43 units, aisle 404 bay 6) and 35.49 AUD at Alice Springs (NT, 42
+units, aisle 401 bay 10). "cordless drill" matched 272 products at the default
+store. Failed calls and refused inputs are not charged; a not-found is charged.
+
+### 182. UK and Irish grocery -- Tesco prices, Clubcard Prices, offers and stores
+
+Tesco (the UK's largest supermarket; tesco.com and tesco.ie). Product search
+with the shop's three sorts, one product in full (Clubcard Price with its
+dates, ingredients, allergens, nutrition and the 10 most recent reviews,
+without reviewer names), category listings, the category tree one level at a
+time, every product on offer (optionally Clubcard Prices only), the products
+in one promotion and stores near a postcode, Eircode or town. Scavio fetches
+the public Tesco page on request and returns what the page shows. Prices are
+the national online price per market; Clubcard Prices and offer texts are
+returned as shown by Tesco, with their dates. Not covered: store or postcode
+prices, search suggestions, reviews past the 10 most recent and delivery
+slots. `country` gb (tesco.com, GBP, the default) or ie (tesco.ie, EUR).
+Namespace `tesco`, 7 endpoints: `search`, `product`, `category`,
+`categories`, `offers`, `offer`, `stores`. Credits: 2 per call in gb, 1 in ie.
+The request timeout is raised to at least 120s. See the [Tesco API
+page](https://scavio.dev/tesco-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/tesco-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+ts = client.tesco
+res = ts.search("semi skimmed milk")["data"]
+print(res["country"], res["total"], res["total_pages"])
+for it in res["items"][:3]:
+    print(it["product_id"], it["title"], it["price"], [p["description"] for p in it["promotions"]])
+item = ts.product("284384444")["data"]
+print(item["price"], item["unit_price"], item["unit_of_measure"], item["clubcard_price"])
+print(item["rating"]["average"], item["rating"]["count"])
+deal = ts.offer("103531952", country="ie")["data"]
+print(deal["promotion"]["description"], deal["promotion"]["end"], deal["total"])
+near = ts.stores("M1 1AE")["data"]
+print(near["total"], [(s["name"], s["distance_miles"]) for s in near["stores"][:3]])
+```
+
+Captured in December 2026: "semi skimmed milk" on tesco.com matched 28
+products, Tesco British Semi Skimmed Milk 2.272L at 1.75 GBP. Cadbury Dairy
+Milk Chocolate Fingers 114g (product 284384444) was 2.25 GBP with a Clubcard
+Price of 1.00 GBP valid 2026-12-02 to 2027-01-05 as shown by Tesco, rated 4.3
+from 72 ratings. On tesco.ie, promotion 103531952 (Any 2 for €4 Clubcard Price
+- Selected Tesco Fruits) held 3 products. Failed calls and refused inputs are
+not charged; a not-found is charged.
+
+### 183. UK grocery -- Sainsbury's prices, Nectar Prices, offers, reviews and stores
+
+Sainsbury's (one of the UK's largest supermarket chains; sainsburys.co.uk).
+Product search with four sorts, a brand filter and an offers filter, one
+product in full (Nectar Price with the non-Nectar price and its start and end
+dates, ingredients, allergy advice, nutrition), product reviews (no reviewer
+names), the whole category tree, category listings, offers (one multibuy's
+product list by promotion id, or the products on offer for a query or a
+category, optionally Nectar offers only), stores near a latitude and longitude
+(the locator takes a point, not a postcode), one store with its in-store
+Argos, cafe or pharmacy hours, and the searches the site lists as trending.
+Prices are the national online price in GBP; Nectar Prices, was prices and
+offers are returned as shown by Sainsbury's. Not covered: store or postcode
+prices, search suggestions, store stock and delivery slots. Namespace
+`sainsburys`, 9 endpoints: `search`, `product`, `reviews`, `categories`,
+`category`, `offers`, `stores`, `store`, `trending`. Credits: 1 per call. The
+request timeout is raised to at least 120s. See the [Sainsbury's API
+page](https://scavio.dev/sainsburys-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/sainsburys-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+sb = client.sainsburys
+res = sb.search("semi skimmed milk", sort="price_asc")["data"]
+print(res["total"], res["total_pages"])
+for it in res["items"][:3]:
+    print(it["product_uid"], it["name"], it["price"], it["nectar"])
+item = sb.product(product_uid=7327949)["data"]
+print(item["name"], item["price"], item["nectar"]["price"], item["nectar"]["end"])
+multi = sb.offers(promotion_id="10779119")["data"]
+print(multi["promotion"]["offer"], multi["total"])
+near = sb.stores(51.5014, -0.1419)["data"]
+print(near["total"], [(s["code"], s["name"], s["type"]) for s in near["stores"][:3]])
+print([t["term"] for t in sb.trending()["data"]["terms"][:5]])
+```
+
+Captured in December 2026: Nescafe Gold Blend Intense Instant Coffee 190g
+(product 7327949) was 8.35 GBP, with a Nectar Price of 6.00 GBP from
+2026-11-25 to 2026-12-15 as shown by Sainsbury's. Promotion 10779119 (Buy any
+2 for £9.00 with Nectar) held 12 products. The locator listed 425 stores
+within 15 miles of Westminster, and the trending searches led with tomatoes,
+eggs and milk. Failed calls and refused inputs are not charged; a not-found is
+charged.
+
+### 184. UK grocery and fuel -- Asda prices, Rollback and multibuy offers, stores and fuel prices
+
+Asda (one of the UK's largest supermarket chains; asda.com groceries). Product
+search with six sorts and the shop's own query suggestions, one product in
+full (Asda Rewards value, GTIN, ingredients, allergens, dietary flags,
+nutrition, store availability), aisle and shelf listings, the grocery menu,
+the multibuy and Rollback offer lists, stores near a postcode or town, one
+store page, and fuel prices: petrol and diesel prices in pence per litre per
+Asda filling station near a postcode, with the date Asda gives for them.
+Prices are the national online price in GBP; Rollback, was prices, multibuys
+and Asda Rewards values are returned as shown by Asda. Ratings are the
+aggregate only (no review texts). Not covered: per-store prices and George
+clothing. Namespace `asda`, 8 endpoints: `search`, `product`, `category`,
+`categories`, `offers`, `stores`, `store`, `fuel_prices`. Credits: 1 per call.
+The request timeout is raised to at least 120s (180s on `search`, `category`
+and `offers`, which take 10-60s). See the [Asda API
+page](https://scavio.dev/asda-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/asda-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+asda = client.asda
+res = asda.search("semi skimmed milk")["data"]
+print(res["total"], res["suggestions"][:3])
+for it in res["items"][:3]:
+    print(it["product_id"], it["name"], it["price"], it["was_price"], it["offer_type"])
+item = asda.product("165468")["data"]
+print(item["name"], item["price"], item["price_type"], item["rewards"], item["gtin"])
+multi = asda.offers(type="multibuys")["data"]
+print(multi["total"], [(i["name"], i["promotions"][0]["name"]) for i in multi["items"][:3]])
+fuel = asda.fuel_prices("CF10 1EP")["data"]
+for st in fuel["stations"][:3]:
+    print(st["name"], st["unleaded"], st["diesel"], st["unit"], st["effective_date"])
+```
+
+Captured in December 2026: "semi skimmed milk" matched 26 products; Long Life
+Semi Skimmed Milk 6 x 1 Litre was 6.00 GBP with a was price of 6.14 GBP
+(Dropped) as shown by Asda. The multibuy list held 5,351 products (Any 7 for
+£10 among them). Near CF10 1EP (Cardiff) 17 Asda filling stations listed
+prices, the Leckwith Road Superstore at 150.7p unleaded and 185.7p diesel per
+litre on 2026-12-04. Failed calls and refused inputs are not charged; a
+not-found is charged.
+
+### 185. Dutch and Belgian classifieds -- Marktplaats, 2dehands and 2ememain listings and asking-price ranges
+
+Marktplaats (marktplaats.nl, the Netherlands' largest classifieds marketplace)
+plus its Belgian sites 2dehands.be (Dutch) and 2ememain.be (French), chosen
+with `site`. Search live ads by keywords and/or a top-level category with
+condition, facet values, an asking-price range, a postcode and radius and five
+sorts; a subcategory's listing page; one ad (asking price, bidding with bid
+amounts and times only, shipping options, attributes, vehicle details for
+cars without the plate); one seller (business name for business sellers only)
+and a seller's live ads; the category tree; search suggestions; and the price
+guide: the asking-price range (low, mid, high bands) of current ads similar to
+a query on marktplaats.nl. These are asking prices of live ads, not sold
+prices or a market value; the site shows no sold listings. Paid placements
+are flagged. Private sellers' names, bidders, contact details, coordinates and
+licence plates are never returned. EUR. Namespace `marktplaats`, 8 endpoints:
+`search`, `browse`, `listing`, `seller`, `seller_listings`, `categories`,
+`suggestions`, `price_guide`. Credits: 1 per call; `seller_listings` page 2
+and later up to 2. The request timeout is raised to at least 120s. See the
+[Marktplaats API
+page](https://scavio.dev/marktplaats-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/marktplaats-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+mp = client.marktplaats
+res = mp.search(query="iphone 13", sort="price_asc")["data"]
+print(res["site"], res["total"], res["max_page"])
+for it in res["items"][:3]:
+    print(it["id"], it["title"], it["price"], it["price_type"], it["paid_placement"])
+ad = mp.listing("m2473524999")["data"]
+print(ad["price"], ad["price_type"], ad["views"], ad["bidding"]["bid_count"])
+guide = mp.price_guide("playstation 5")["data"]
+for band in guide["bands"]:
+    print(band["band"], band["min_price"], band["max_price"], band["average_price"])
+be = mp.search(query="velo", site="2ememain.be")["data"]
+print(be["site"], be["total"])
+```
+
+Captured in December 2026: "iphone 13" matched 5,172 live ads on
+marktplaats.nl. Ad m2473524999 asked 299 EUR (bidding from a minimum), with 4
+bids shown as amounts and times only and 76 views. The price guide for
+"playstation 5" showed asking-price bands of 12-500 EUR (average 233.04, 123
+similar ads), 525-850 (720.81, 261) and 875-1,400 (1,083.38, 92). "velo" on
+2ememain.be matched 33,049 ads. Failed calls and refused inputs are not
+charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -9841,6 +10180,13 @@ Scavio works with popular AI/LLM frameworks:
 | Alibaba.com (`alibaba`) | `search`, `product`, `suppliers`, `supplier`, `supplier_products`, `category`, `suggestions`; `language` (16 display languages) and `currency` (10) on `search` and `product`; `category` in USD only; listings 48 (`search`), 20 (`suppliers`), 16 (`supplier_products`) and 40 (`category`) a page, up to page 100 | 1 each |
 | 1688.com (`alibaba1688`, path `/api/v1/1688/`) | `search`, `product`, `product_reviews`; `search` 60 offers a page, up to 2,000 per search, `language` zh / zh-tw (CNY) or 11 overseas views (USD); `product` and `product_reviews` by `offer_id` or `url`; a verification step answers 502, not charged | 1 each |
 | Mercato (`mercato`) | `search`, `stores`, `store`, `store_products`, `deals`, `product`, `product_global`, `categories`, `store_reviews`, `store_info`, `delivery_slots`; US only, USD; `zip` on `search`, `stores`, `product_global` and `delivery_slots`; prices per store; no UPC or SKU | 1 each |
+| Coles (`coles`) | `search`, `product`, `category`, `categories`, `specials`, `brand`, `store`, `stores`; Australia, AUD; prices, stock units and aisles per store (`store_id`, default 7674); listings 48 a page, up to page 200; `product` by `product_id` or `url` | 1 each |
+| Woolworths Australia (`woolworths`) | `search`, `product`, `categories`, `category`, `specials`, `suggestions`, `stores`, `store`, `store_stock`, `reviews`; Australia, AUD; national online price; listings 36 a page; `store_stock` in stock yes or no at the 5 nearest stores, by `postcode` or `latitude` + `longitude` | 1; `category`, `specials` 2; `store_stock` 2 (point) or 3 (postcode) |
+| Bunnings (`bunnings`) | `search`, `product`, `stock`, `category`, `categories`, `brand`, `specials`, `store`, `stores`, `reviews`, `suggestions`; `country` au (AUD) or nz (NZD); prices by the store's pricing region, exact units with aisle and bay; listings 36 a page; `stock` up to 10 `store_ids` | 1; `stock` 1 per store |
+| Tesco (`tesco`) | `search`, `product`, `category`, `categories`, `offers`, `offer`, `stores`; `country` gb (GBP) or ie (EUR); national online price; Clubcard Prices with dates on `product`; `product` by `product_id` or `url`, `offer` by `promotion_id` or `url` | 2 in gb, 1 in ie |
+| Sainsbury's (`sainsburys`) | `search`, `product`, `reviews`, `categories`, `category`, `offers`, `stores`, `store`, `trending`; UK, GBP; Nectar Prices with dates; `product` and `reviews` by `url`, `slug` or `product_uid`; `stores` by `lat` + `lng` | 1 each |
+| Asda (`asda`) | `search`, `product`, `category`, `categories`, `offers`, `stores`, `store`, `fuel_prices`; GBP; national online price; `offers` multibuys or rollback; `fuel_prices` pence per litre near a postcode | 1 each |
+| Marktplaats (`marktplaats`) | `search`, `browse`, `listing`, `seller`, `seller_listings`, `categories`, `suggestions`, `price_guide`; `site` marktplaats.nl, 2dehands.be or 2ememain.be, EUR; 30 ads a page, up to page 167; `price_guide` marktplaats.nl only, asking prices of live ads | 1; `seller_listings` page 2+ up to 2 |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -9849,6 +10195,27 @@ Scavio works with popular AI/LLM frameworks:
 Every method's full parameter list is available inline in your editor (typed
 keyword arguments with docstrings). See the [API docs](https://scavio.dev/docs?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
 for field-level details.
+
+### Changed in 0.120.0
+
+- **7 new namespaces** (sync and async), 61 endpoints: `coles` (Coles,
+  Australia: search, product, category, categories, specials, brand, store,
+  stores; prices, stock units and aisles per store; 8, 1 credit each),
+  `woolworths` (Woolworths Australia: search, product, categories, category,
+  specials, suggestions, stores, store, store_stock, reviews; 10, 1 credit,
+  `category` and `specials` 2, `store_stock` 2 or 3), `bunnings` (Bunnings,
+  Australia and New Zealand: search, product, stock, category, categories,
+  brand, specials, store, stores, reviews, suggestions; 11, 1 credit, `stock`
+  1 per store), `tesco` (Tesco, tesco.com and tesco.ie: search, product,
+  category, categories, offers, offer, stores; 7, 2 credits in gb, 1 in ie),
+  `sainsburys` (Sainsbury's: search, product, reviews, categories, category,
+  offers, stores, store, trending; 9, 1 credit each), `asda` (Asda: search,
+  product, category, categories, offers, stores, store, fuel_prices; 8, 1
+  credit each) and `marktplaats` (Marktplaats with 2dehands and 2ememain:
+  search, browse, listing, seller, seller_listings, categories, suggestions,
+  price_guide; 8, 1 credit, `seller_listings` page 2+ up to 2). The request
+  timeout is raised to at least 120s on every new endpoint, 180s on the slow
+  ones. No other method changed.
 
 ### Changed in 0.117.0
 

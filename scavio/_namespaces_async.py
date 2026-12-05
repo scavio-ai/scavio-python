@@ -216,6 +216,13 @@ __all__ = [
     "_AsyncAlibabaNamespace",
     "_AsyncAlibaba1688Namespace",
     "_AsyncMercatoNamespace",
+    "_AsyncColesNamespace",
+    "_AsyncWoolworthsNamespace",
+    "_AsyncBunningsNamespace",
+    "_AsyncTescoNamespace",
+    "_AsyncSainsburysNamespace",
+    "_AsyncAsdaNamespace",
+    "_AsyncMarktplaatsNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -39880,3 +39887,1324 @@ class _AsyncMercatoNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("mercato_delivery_slots", {"store_id": store_id, "zip": zip}, extra)
+
+class _AsyncColesNamespace:
+    """Coles (coles.com.au, one of Australia's two largest supermarket chains) search, product, category, categories, specials, brand, store and stores endpoints; prices, was prices and specials as shown by Coles at the store you choose (store_id, default 7674), stock units and aisle per store, half price and multibuy specials. Australia only, AUD. 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: str,
+        *,
+        sort: Optional[Literal["relevance", "price_asc", "unit_price_asc"]] = None,
+        special: Optional[Literal["half_price", "multibuy"]] = None,
+        page: Optional[int] = None,
+        store_id: Optional[Union[str, int]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search Coles (coles.com.au, one of Australia's two largest supermarket chains; Australia only, AUD). Scavio fetches the public Coles page on request. Keywords or a product id, priced at the store you choose, with Coles' brand, allergen, dietary and special filter counts. Coles prices and stocks by store: send store_id for the store you choose (default 7674). store_requested is the store asked for, store_used the store the page priced at, store_matches whether they agree. Regional and remote stores can price differently from metro ones. A store number Coles does not know is a charged 404. Returns query, country, currency, store_requested, store_used, store_matches, special, sort (as the page applied it), total, page, page_size (48), max_page, count, has_more, items (position, product_id (the input of product), name, brand, size, description, url, image, price, was_price, save_amount, save_text, save_percent and price_text exactly as shown by Coles (Scavio computes no saving), unit_price {price, per_quantity, per_unit} and unit_price_text (e.g. $1.65/ 1L), sold_by_weight, promotion_type (EVERYDAY, SPECIAL, NEW ...), special_type (MULTI_SAVE, PERCENT_OFF), offer_text (e.g. Pick any 3 for $12), multibuy {quantity, price_each, unit_price_text, instruction}, online_special, currency (AUD), available, availability_type, stock_units (units at the store), aisle {aisle, side, shelf, text}, retail_limit, promotional_limit, age_restricted, fresh_life, categories [{department, category, subcategory with their ids}], variations_count, sponsored), facets {brands, allergens, dietary, specials: [{id, name, count}]}, categories [{id, name, slug, level, count}], did_you_mean, notes. Not available: promotion end dates (Coles shows none), reviews and Flybuys member prices. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, or a Coles product id, e.g. milk.
+            sort: relevance (default), price_asc or unit_price_asc.
+            special: Only products on this kind of special: half_price or multibuy.
+            page: Page (1-200), 48 products per page.
+            store_id: A Coles store number (stores[].store_id of a brand_id COL store, e.g. 313 Karratha WA). Prices, stock and aisles are that store's. Default 7674, the store Coles shows a visitor who has not chosen one. store_used names the store the page priced at.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("coles_search", {"query": query, "sort": sort, "special": special, "page": page, "store_id": store_id}, extra)
+
+    async def product(
+        self,
+        product_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        store_id: Optional[Union[str, int]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Coles product by id or link, priced at the store you choose, with its stock units and aisle at that store. Coles (coles.com.au, one of Australia's two largest supermarket chains; Australia only, AUD). Scavio fetches the public Coles page on request. Coles prices and stocks by store: send store_id for the store you choose (default 7674). store_requested is the store asked for, store_used the store the page priced at, store_matches whether they agree. Regional and remote stores can price differently from metro ones. A store number Coles does not know is a charged 404. Returns country, currency, store_requested, store_used, store_matches, product_id, name, brand, brand_id (the input of brand), size, description, long_description, barcode (EAN), url, image, images, price, was_price, save_amount, save_text, save_percent and price_text exactly as shown by Coles (Scavio computes no saving), unit_price {price, per_quantity, per_unit} and unit_price_text (e.g. $1.65/ 1L), sold_by_weight, promotion_type (EVERYDAY, SPECIAL, NEW ...), special_type (MULTI_SAVE, PERCENT_OFF), offer_text (e.g. Pick any 3 for $12), multibuy {quantity, price_each, unit_price_text, instruction}, online_special, currency (AUD), available, availability_type, stock_units, aisle, retail_limit, promotional_limit, age_restricted, fresh_life, ingredients, allergens, dietary, dimensions, storage, additional_info [{title, text}], lifestyle, claims, country_of_origin {country, statement, australian_ingredients_percent}, nutrition {servings_per_package, serving_size, per_serving, per_100 [{nutrient, value, daily_intake}]}, categories, related_categories [{name, path, url}], variations_count, variations and sizes [{product_id, name, brand, size, available, url}], last_updated, notes. An unknown product id is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            product_id: A Coles product id (items[].product_id, e.g. 8150288). Send product_id or url.
+            url: A coles.com.au/product/... link (e.g. https://www.coles.com.au/product/coles-full-cream-milk-3l-8150288), instead of product_id.
+            store_id: A Coles store number (stores[].store_id of a brand_id COL store, e.g. 313 Karratha WA). Prices, stock and aisles are that store's. Default 7674, the store Coles shows a visitor who has not chosen one. store_used names the store the page priced at.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("coles_product", {"product_id": product_id, "url": url, "store_id": store_id}, extra)
+
+    async def category(
+        self,
+        category: str,
+        *,
+        sort: Optional[Literal["recommended", "price_asc", "unit_price_asc", "best_selling"]] = None,
+        special: Optional[Literal["half_price", "multibuy"]] = None,
+        page: Optional[int] = None,
+        store_id: Optional[Union[str, int]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Coles category's products by path (1 to 3 levels), priced at the store you choose. Coles (coles.com.au, one of Australia's two largest supermarket chains; Australia only, AUD). Scavio fetches the public Coles page on request. Coles prices and stocks by store: send store_id for the store you choose (default 7674). store_requested is the store asked for, store_used the store the page priced at, store_matches whether they agree. Regional and remote stores can price differently from metro ones. A store number Coles does not know is a charged 404. Returns category, category_url, country, currency, store_requested, store_used, store_matches, special, sort (as the page applied it), total, page, page_size (48), max_page, count, has_more, items (position, product_id (the input of product), name, brand, size, description, url, image, price, was_price, save_amount, save_text, save_percent and price_text exactly as shown by Coles (Scavio computes no saving), unit_price {price, per_quantity, per_unit} and unit_price_text (e.g. $1.65/ 1L), sold_by_weight, promotion_type (EVERYDAY, SPECIAL, NEW ...), special_type (MULTI_SAVE, PERCENT_OFF), offer_text (e.g. Pick any 3 for $12), multibuy {quantity, price_each, unit_price_text, instruction}, online_special, currency (AUD), available, availability_type, stock_units (units at the store), aisle {aisle, side, shelf, text}, retail_limit, promotional_limit, age_restricted, fresh_life, categories [{department, category, subcategory with their ids}], variations_count, sponsored), facets {brands, allergens, dietary, specials: [{id, name, count}]}, categories [{id, name, slug, level, count}], did_you_mean, notes. An unknown category is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A category path, 1 to 3 levels as Coles writes it (categories[].path, e.g. dairy-eggs-fridge/milk or pantry/breakfast/breakfast-cereal), or a coles.com.au/browse/... link.
+            sort: recommended (the page's own order), price_asc, unit_price_asc or best_selling.
+            special: Only products on this kind of special: half_price or multibuy.
+            page: Page (1-200), 48 products per page.
+            store_id: A Coles store number (stores[].store_id of a brand_id COL store, e.g. 313 Karratha WA). Prices, stock and aisles are that store's. Default 7674, the store Coles shows a visitor who has not chosen one. store_used names the store the page priced at.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("coles_category", {"category": category, "sort": sort, "special": special, "page": page, "store_id": store_id}, extra)
+
+    async def categories(
+        self,
+        *,
+        category: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Coles' category tree as the site lists it. Coles (coles.com.au, one of Australia's two largest supermarket chains; Australia only, AUD). Scavio fetches the public Coles page on request. Returns country, category, count (categories in the answer), departments, categories [{id, name, slug, path (the input of category), level, count (products), seasonal, url, children [...]}] (3 levels), notes. With category: that category's subcategories. An unknown category is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A category path (e.g. dairy-eggs-fridge): its subcategories. Without it: every Coles department with its categories and subcategories.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("coles_categories", {"category": category}, extra)
+
+    async def specials(
+        self,
+        *,
+        type: Optional[Literal["half_price", "multibuy"]] = None,
+        sort: Optional[Literal["recommended", "price_asc", "unit_price_asc", "best_selling"]] = None,
+        page: Optional[int] = None,
+        store_id: Optional[Union[str, int]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The products Coles has on special this week, priced at the store you choose: every special, or half price or multibuy only. Coles (coles.com.au, one of Australia's two largest supermarket chains; Australia only, AUD). Scavio fetches the public Coles page on request. Coles shows no end date for its specials. Coles prices and stocks by store: send store_id for the store you choose (default 7674). store_requested is the store asked for, store_used the store the page priced at, store_matches whether they agree. Regional and remote stores can price differently from metro ones. A store number Coles does not know is a charged 404. Returns type, country, currency, store_requested, store_used, store_matches, special, sort (as the page applied it), total, page, page_size (48), max_page, count, has_more, items (position, product_id (the input of product), name, brand, size, description, url, image, price, was_price, save_amount, save_text, save_percent and price_text exactly as shown by Coles (Scavio computes no saving), unit_price {price, per_quantity, per_unit} and unit_price_text (e.g. $1.65/ 1L), sold_by_weight, promotion_type (EVERYDAY, SPECIAL, NEW ...), special_type (MULTI_SAVE, PERCENT_OFF), offer_text (e.g. Pick any 3 for $12), multibuy {quantity, price_each, unit_price_text, instruction}, online_special, currency (AUD), available, availability_type, stock_units (units at the store), aisle {aisle, side, shelf, text}, retail_limit, promotional_limit, age_restricted, fresh_life, categories [{department, category, subcategory with their ids}], variations_count, sponsored), facets {brands, allergens, dietary, specials: [{id, name, count}]}, categories [{id, name, slug, level, count}], did_you_mean, notes. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            type: half_price or multibuy. Without it: every product on special.
+            sort: recommended (the page's own order), price_asc, unit_price_asc or best_selling.
+            page: Page (1-200), 48 products per page.
+            store_id: A Coles store number (stores[].store_id of a brand_id COL store, e.g. 313 Karratha WA). Prices, stock and aisles are that store's. Default 7674, the store Coles shows a visitor who has not chosen one. store_used names the store the page priced at.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("coles_specials", {"type": type, "sort": sort, "page": page, "store_id": store_id}, extra)
+
+    async def brand(
+        self,
+        brand: Union[str, int],
+        *,
+        sort: Optional[Literal["recommended", "price_asc", "unit_price_asc", "best_selling"]] = None,
+        special: Optional[Literal["half_price", "multibuy"]] = None,
+        page: Optional[int] = None,
+        store_id: Optional[Union[str, int]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One brand's products at Coles, priced at the store you choose (best sellers first unless sort says otherwise). Coles (coles.com.au, one of Australia's two largest supermarket chains; Australia only, AUD). Scavio fetches the public Coles page on request. Coles prices and stocks by store: send store_id for the store you choose (default 7674). store_requested is the store asked for, store_used the store the page priced at, store_matches whether they agree. Regional and remote stores can price differently from metro ones. A store number Coles does not know is a charged 404. Returns brand_id, brand_name, country, currency, store_requested, store_used, store_matches, special, sort (as the page applied it), total, page, page_size (48), max_page, count, has_more, items (position, product_id (the input of product), name, brand, size, description, url, image, price, was_price, save_amount, save_text, save_percent and price_text exactly as shown by Coles (Scavio computes no saving), unit_price {price, per_quantity, per_unit} and unit_price_text (e.g. $1.65/ 1L), sold_by_weight, promotion_type (EVERYDAY, SPECIAL, NEW ...), special_type (MULTI_SAVE, PERCENT_OFF), offer_text (e.g. Pick any 3 for $12), multibuy {quantity, price_each, unit_price_text, instruction}, online_special, currency (AUD), available, availability_type, stock_units (units at the store), aisle {aisle, side, shelf, text}, retail_limit, promotional_limit, age_restricted, fresh_life, categories [{department, category, subcategory with their ids}], variations_count, sponsored), facets {brands, allergens, dietary, specials: [{id, name, count}]}, categories [{id, name, slug, level, count}], did_you_mean, notes. An unknown brand is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            brand: A Coles brand id (facets.brands[].id of a search, e.g. 3955134709 Coles), its slug-id as Coles writes it (air-wick-3308789130) or a coles.com.au/brands/... link.
+            sort: recommended (the page's own order), price_asc, unit_price_asc or best_selling.
+            special: Only products on this kind of special: half_price or multibuy.
+            page: Page (1-200), 48 products per page.
+            store_id: A Coles store number (stores[].store_id of a brand_id COL store, e.g. 313 Karratha WA). Prices, stock and aisles are that store's. Default 7674, the store Coles shows a visitor who has not chosen one. store_used names the store the page priced at.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("coles_brand", {"brand": brand, "sort": sort, "special": special, "page": page, "store_id": store_id}, extra)
+
+    async def store(
+        self,
+        store_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Coles store by store number or link. Coles (coles.com.au, one of Australia's two largest supermarket chains; Australia only, AUD). Scavio fetches the public Coles page on request. Returns country, store_requested, store_id, name, brand, address {street, suburb, state, postcode}, latitude, longitude, phone (the store's own number), hours_today, hours [{days, hours}], holiday_hours [{date, holiday, hours, open}], services, next_door_stores, collection_point_id, url, notes. An unknown store number is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            store_id: A Coles store number (stores[].store_id, e.g. 313). Send store_id or url.
+            url: A coles.com.au/find-stores/coles/... store link (e.g. https://www.coles.com.au/find-stores/coles/wa/karratha-313), instead of store_id.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("coles_store", {"store_id": store_id, "url": url}, extra)
+
+    async def stores(
+        self,
+        location: Union[str, int],
+        *,
+        coles_only: Optional[bool] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The Coles group stores nearest to an Australian postcode or suburb, as the Coles store finder lists them (up to 50, nearest first). Coles (coles.com.au, one of Australia's two largest supermarket chains; Australia only, AUD). Scavio fetches the public Coles page on request. Returns country, location, searched_place {suburb, state, postcode, latitude, longitude} (the first place Coles suggests for the location), other_matches, coles_only, count, stores [{position, store_id (for a brand_id COL store, the input of store_id everywhere), brand_id (COL Coles Supermarkets, LQR Liquorland, FCL First Choice Liquor, VIN Vintage Cellars), brand, name, address, latitude, longitude, distance_km, phone, trading, hours_today, open_now, holiday_today, services, next_door_stores, url}], notes. A location Coles has no suggestion for is a charged 404. Takes 15-30 s. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            location: A 4-digit Australian postcode (e.g. 2000) or a suburb name (e.g. Fremantle).
+            coles_only: True: Coles Supermarkets stores only. Default False: every Coles group store the finder lists (Coles, Liquorland, First Choice Liquor, Vintage Cellars).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("coles_stores", {"location": location, "coles_only": coles_only}, extra)
+
+class _AsyncWoolworthsNamespace:
+    """Woolworths Australia (woolworths.com.au, Australia's largest supermarket chain) search, product, categories, category, specials, suggestions, stores, store, store_stock and reviews endpoints; the national online price with was prices and promotion tags as shown by Woolworths, Health Star Rating, Australian-ingredients share, in stock yes or no at the 5 nearest stores. Australia only, AUD. 1 credit; category and specials 2, store_stock 2 or 3."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: str,
+        *,
+        page: Optional[int] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "unit_price_asc", "name"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search Woolworths Australia (woolworths.com.au, Australia's largest supermarket chain; Australia only, AUD; not Woolworths New Zealand or Woolworths South Africa). Scavio fetches the public Woolworths page on request. Keywords, with sort (relevance, price_asc, price_desc, unit_price_asc, name) and Woolworths' category counts. Returns country, currency, query, sort, suggested_term, total, page, page_size (36), max_page, count, has_more, items (position (order on this page), stockcode (the input of product, store_stock and reviews), barcode (GTIN), name, brand, size, url, image, Prices are Australian dollars as numbers (4.7 = $4.70), the national online price Woolworths shows a visitor without an account for its default store (per-store prices and Everyday Rewards member prices are not shown without an account and are not returned): price, was_price and savings_amount (as shown by Woolworths, null when it shows none; Scavio computes no saving), instore_price, unit_price, unit_measure and unit_price_text (e.g. $2.35 / 1L), sold_by, minimum_quantity, on_special, half_price, online_only, everyday_rewards_offer, promo_tags [{type (header, centre, footer, image), promotion, text}] (verbatim, e.g. Save $1.70, Lower shelf price, Was $18 - 11/08/2026, 2 for $7.50 - $3.13/100G, Everyday Market lowest price in 14 days), multi_buy {quantity, price, unit_price_text}, was_price_text, lowest_price_in_14_days (the tag as shown by Woolworths), currency (AUD), in_stock, available, purchasable, supply_limit, age_restricted, delivery, pickup, express_delivery, is_new, sponsored (a product Woolworths promotes on the page, mixed in on top of its 36), health_star_rating, departments), facets {categories, subcategories, brands, allergens, lifestyle, health_star_rating: [{value, name, count}]} (as the site returns them; often only the category counts are filled), notes. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, as typed in the Woolworths search box, e.g. milk.
+            page: Page (1-300), 36 items per page.
+            sort: relevance (default), price_asc, price_desc, unit_price_asc (lowest price per kg / L / each upward) or name.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("woolworths_search", {"query": query, "page": page, "sort": sort}, extra)
+
+    async def product(
+        self,
+        stockcode: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Woolworths Australia product by stockcode or product link, as its product page shows it. Woolworths Australia (woolworths.com.au, Australia's largest supermarket chain; Australia only, AUD; not Woolworths New Zealand or Woolworths South Africa). Scavio fetches the public Woolworths page on request. Returns country, currency, requested_stockcode, position (order on this page), stockcode (the input of product, store_stock and reviews), barcode (GTIN), name, brand, size, url, image, Prices are Australian dollars as numbers (4.7 = $4.70), the national online price Woolworths shows a visitor without an account for its default store (per-store prices and Everyday Rewards member prices are not shown without an account and are not returned): price, was_price and savings_amount (as shown by Woolworths, null when it shows none; Scavio computes no saving), instore_price, unit_price, unit_measure and unit_price_text (e.g. $2.35 / 1L), sold_by, minimum_quantity, on_special, half_price, online_only, everyday_rewards_offer, promo_tags [{type (header, centre, footer, image), promotion, text}] (verbatim, e.g. Save $1.70, Lower shelf price, Was $18 - 11/08/2026, 2 for $7.50 - $3.13/100G, Everyday Market lowest price in 14 days), multi_buy {quantity, price, unit_price_text}, was_price_text, lowest_price_in_14_days (the tag as shown by Woolworths), currency (AUD), in_stock, available, purchasable, supply_limit, age_restricted, delivery, pickup, express_delivery, is_new, sponsored (a product Woolworths promotes on the page, mixed in on top of its 36), health_star_rating, departments, description (plain text), weight_grams, category {department, aisle}, ingredients, allergens {contains, may_contain, statement}, lifestyle, nutrition {serving_size, servings_per_pack, rows [{name, per_serving, per_100}]}, country_of_origin {country, australian_ingredients_percent, label} (the Australian country-of-origin label), storage, warnings, directions, images, variants [{stockcode, name, size, price, in_stock}], notes. An unknown stockcode is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            stockcode: A Woolworths stockcode (items[].stockcode, e.g. 88436). Send stockcode or url.
+            url: A woolworths.com.au product link (https://www.woolworths.com.au/shop/productdetails/<stockcode>/<name>), instead of stockcode.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("woolworths_product", {"stockcode": stockcode, "url": url}, extra)
+
+    async def categories(
+        self,
+        *,
+        category_id: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Woolworths Australia's category tree as the site's navigation lists it, specials groups included. Woolworths Australia (woolworths.com.au, Australia's largest supermarket chain; Australia only, AUD; not Woolworths New Zealand or Woolworths South Africa). Scavio fetches the public Woolworths page on request. Returns country, category_id, count, categories [{category_id (the input of category), name, slug, level, parent_id, is_special, children [...]}], specials_types {type: category_id} (the inputs of specials). With category_id: that category and its subcategories (an unknown id is a charged 404). 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category_id: A category id (e.g. 1_6E4F4E4): only that category and its subcategories. Without it: the whole tree.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("woolworths_categories", {"category_id": category_id}, extra)
+
+    async def category(
+        self,
+        category_id: str,
+        *,
+        page: Optional[int] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "unit_price_asc", "name"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Woolworths Australia category's products by category id, 36 per page, with sort. Woolworths Australia (woolworths.com.au, Australia's largest supermarket chain; Australia only, AUD; not Woolworths New Zealand or Woolworths South Africa). Scavio fetches the public Woolworths page on request. Returns country, currency, category_id, sort, total, page, page_size (36), max_page, count, has_more, items (position (order on this page), stockcode (the input of product, store_stock and reviews), barcode (GTIN), name, brand, size, url, image, Prices are Australian dollars as numbers (4.7 = $4.70), the national online price Woolworths shows a visitor without an account for its default store (per-store prices and Everyday Rewards member prices are not shown without an account and are not returned): price, was_price and savings_amount (as shown by Woolworths, null when it shows none; Scavio computes no saving), instore_price, unit_price, unit_measure and unit_price_text (e.g. $2.35 / 1L), sold_by, minimum_quantity, on_special, half_price, online_only, everyday_rewards_offer, promo_tags [{type (header, centre, footer, image), promotion, text}] (verbatim, e.g. Save $1.70, Lower shelf price, Was $18 - 11/08/2026, 2 for $7.50 - $3.13/100G, Everyday Market lowest price in 14 days), multi_buy {quantity, price, unit_price_text}, was_price_text, lowest_price_in_14_days (the tag as shown by Woolworths), currency (AUD), in_stock, available, purchasable, supply_limit, age_restricted, delivery, pickup, express_delivery, is_new, sponsored (a product Woolworths promotes on the page, mixed in on top of its 36), health_star_rating, departments), facets {categories, subcategories, brands, allergens, lifestyle, health_star_rating: [{value, name, count}]} (as the site returns them; often only the category counts are filled), notes. A category with no products is a charged 404. 2 credits. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            category_id: A category id as categories lists it (categories[].category_id, e.g. 1_6E4F4E4 Dairy, Eggs & Fridge; 1_223D9D6 Milk).
+            page: Page (1-300), 36 items per page.
+            sort: relevance (default), price_asc, price_desc, unit_price_asc (lowest price per kg / L / each upward) or name.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("woolworths_category", {"category_id": category_id, "page": page, "sort": sort}, extra)
+
+    async def specials(
+        self,
+        *,
+        type: Optional[Literal["half_price", "lower_shelf", "buy_more_save_more", "everyday_low", "seasonal"]] = None,
+        page: Optional[int] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "unit_price_asc", "name"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Woolworths Australia specials group, 36 per page: half_price (Half Price), lower_shelf (Lower Shelf Price), buy_more_save_more (Buy More Save More: multi_buy), everyday_low (Everyday Low Price) or seasonal (Seasonal Price). Woolworths Australia (woolworths.com.au, Australia's largest supermarket chain; Australia only, AUD; not Woolworths New Zealand or Woolworths South Africa). Scavio fetches the public Woolworths page on request. Was prices and promotion texts are returned as shown by Woolworths. Returns country, currency, type, specials_group {category_id, name}, sort, total, page, page_size (36), max_page, count, has_more, items (position (order on this page), stockcode (the input of product, store_stock and reviews), barcode (GTIN), name, brand, size, url, image, Prices are Australian dollars as numbers (4.7 = $4.70), the national online price Woolworths shows a visitor without an account for its default store (per-store prices and Everyday Rewards member prices are not shown without an account and are not returned): price, was_price and savings_amount (as shown by Woolworths, null when it shows none; Scavio computes no saving), instore_price, unit_price, unit_measure and unit_price_text (e.g. $2.35 / 1L), sold_by, minimum_quantity, on_special, half_price, online_only, everyday_rewards_offer, promo_tags [{type (header, centre, footer, image), promotion, text}] (verbatim, e.g. Save $1.70, Lower shelf price, Was $18 - 11/08/2026, 2 for $7.50 - $3.13/100G, Everyday Market lowest price in 14 days), multi_buy {quantity, price, unit_price_text}, was_price_text, lowest_price_in_14_days (the tag as shown by Woolworths), currency (AUD), in_stock, available, purchasable, supply_limit, age_restricted, delivery, pickup, express_delivery, is_new, sponsored (a product Woolworths promotes on the page, mixed in on top of its 36), health_star_rating, departments), facets {categories, subcategories, brands, allergens, lifestyle, health_star_rating: [{value, name, count}]} (as the site returns them; often only the category counts are filled), notes. 2 credits. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            type: half_price (default), lower_shelf, buy_more_save_more, everyday_low or seasonal.
+            page: Page (1-300), 36 items per page.
+            sort: relevance (default), price_asc, price_desc, unit_price_asc (lowest price per kg / L / each upward) or name.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("woolworths_specials", {"type": type, "page": page, "sort": sort}, extra)
+
+    async def suggestions(
+        self,
+        query: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The search suggestions Woolworths Australia shows for the start of a search. Woolworths Australia (woolworths.com.au, Australia's largest supermarket chain; Australia only, AUD; not Woolworths New Zealand or Woolworths South Africa). Scavio fetches the public Woolworths page on request. Returns country, query, auto_corrected_term (the spelling Woolworths switched to, or null), count, suggestions. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: The start of a search, as typed, e.g. tim t.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("woolworths_suggestions", {"query": query}, extra)
+
+    async def stores(
+        self,
+        postcode: Optional[Union[str, int]] = None,
+        *,
+        suburb: Optional[str] = None,
+        max: Optional[int] = None,
+        facility: Optional[Literal["click_and_collect"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The Woolworths supermarkets nearest an Australian postcode or suburb (up to 20), nearest to farthest, optionally only Click & Collect stores. Woolworths Australia (woolworths.com.au, Australia's largest supermarket chain; Australia only, AUD; not Woolworths New Zealand or Woolworths South Africa). Scavio fetches the public Woolworths page on request. Returns country, postcode, suburb_match {suburb, state, postcode, latitude, longitude} (when a suburb was sent), facility, max, count, stores [{position, store_no (the input of store), name, division, address {line1, line2, suburb, state, postcode}, latitude, longitude, distance_km, phone (the store's own number), utc_offset, open_now (at the time of the request), trading_hours [{day, hours, display}] (the next 7 days as Woolworths lists them, starting with Today and Tomorrow), facilities}]. An unknown suburb or a postcode with no store is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            postcode: A 4-digit Australian postcode (e.g. 2000). Send postcode or suburb.
+            suburb: An Australian suburb name (e.g. Fremantle), instead of postcode (looked up to its postcode).
+            max: How many stores (1-20, default 10).
+            facility: click_and_collect: only stores that offer Click & Collect.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("woolworths_stores", {"postcode": postcode, "suburb": suburb, "max": max, "facility": facility}, extra)
+
+    async def store(
+        self,
+        store_no: Union[str, int],
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Woolworths supermarket by store number. Woolworths Australia (woolworths.com.au, Australia's largest supermarket chain; Australia only, AUD; not Woolworths New Zealand or Woolworths South Africa). Scavio fetches the public Woolworths page on request. Returns country, currency, store_no (the input of store), name, division, address {line1, line2, suburb, state, postcode}, latitude, longitude, distance_km, phone (the store's own number), utc_offset, open_now (at the time of the request), trading_hours [{day, hours, display}] (the next 7 days as Woolworths lists them, starting with Today and Tomorrow), facilities. An unknown store number is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            store_no: A Woolworths supermarket store number (stores[].store_no, e.g. 8964).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("woolworths_store", {"store_no": store_no}, extra)
+
+    async def store_stock(
+        self,
+        stockcode: Union[str, int],
+        postcode: Optional[Union[str, int]] = None,
+        *,
+        latitude: Optional[float] = None,
+        longitude: Optional[float] = None,
+        max: Optional[int] = None,
+        in_stock_only: Optional[bool] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Whether one Woolworths Australia product shows as available in the stores nearest a postcode or a point (up to 5, nearest to farthest), as the product page's "check other stores" shows it. Woolworths Australia (woolworths.com.au, Australia's largest supermarket chain; Australia only, AUD; not Woolworths New Zealand or Woolworths South Africa). Scavio fetches the public Woolworths page on request. Returns country, stockcode, location {postcode, suburb, state, latitude, longitude}, in_stock_only, max, count, available_count, stores [{position, store_no (the input of store), name, division, address {line1, line2, suburb, state, postcode}, latitude, longitude, distance_km, phone (the store's own number), utc_offset, open_now (at the time of the request), trading_hours [{day, hours, display}] (the next 7 days as Woolworths lists them, starting with Today and Tomorrow), facilities, in_store_available}], notes. in_store_available is yes / no: Woolworths shows no unit counts and no store prices here. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits with latitude and longitude, 3 with a postcode (the postcode is looked
+        up to its location). credits_used in the response is the exact charge. Returns the API
+        response as a dict.
+
+        Args:
+            stockcode: A Woolworths stockcode (items[].stockcode, e.g. 88436).
+            postcode: A 4-digit Australian postcode (e.g. 6160): stores near it. Send postcode or latitude and longitude.
+            latitude: Latitude (-44 to -9, e.g. -32.0525), with longitude, instead of postcode.
+            longitude: Longitude (112 to 154, e.g. 115.7609), with latitude.
+            max: How many nearby stores (1-5, default 5).
+            in_stock_only: True: only stores where the item shows as available.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("woolworths_store_stock", {"stockcode": stockcode, "postcode": postcode, "latitude": latitude, "longitude": longitude, "max": max, "in_stock_only": in_stock_only}, extra)
+
+    async def reviews(
+        self,
+        stockcode: Union[str, int],
+        *,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The reviews of one Woolworths Australia product as its product page shows them, newest to oldest, 10 per page, with the rating summary. Woolworths Australia (woolworths.com.au, Australia's largest supermarket chain; Australia only, AUD; not Woolworths New Zealand or Woolworths South Africa). Scavio fetches the public Woolworths page on request. Returns country, stockcode, rating {average, review_count, rating_count, distribution {5, 4, 3, 2, 1}}, total, page, page_size, max_page, count, has_more, reviews [{position, rating, body, created_at, syndicated (true when a brand gathered the review and shared it to Woolworths), collected_by (that brand)}], notes. Reviewer names are not returned. Most products have no reviews (total 0). An unknown stockcode is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            stockcode: A Woolworths stockcode (items[].stockcode, e.g. 88436).
+            page: Page (1-200), 10 reviews per page, newest to oldest.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("woolworths_reviews", {"stockcode": stockcode, "page": page}, extra)
+
+class _AsyncBunningsNamespace:
+    """Bunnings (Australia and New Zealand's largest home improvement and hardware chain) search, product, stock, category, categories, brand, specials, store, stores, reviews and suggestions endpoints; prices by the store's pricing region, exact stock units per store with aisle and bay, promotion labels verbatim. country au (AUD) or nz (NZD). 1 credit; stock 1 per store."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: str,
+        *,
+        page: Optional[int] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "rating_desc", "rating_asc", "name_asc", "name_desc", "newest", "oldest"]] = None,
+        brand: Optional[str] = None,
+        store_id: Optional[Union[str, int]] = None,
+        country: Optional[Literal["au", "nz"]] = None,
+        offer: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search the products of Bunnings (bunnings.com.au and bunnings.co.nz, Australia and New Zealand's largest home improvement and hardware chain). Scavio fetches the public Bunnings page on request. country au (AUD, default) or nz (NZD), English. Keywords with paging, nine sorts and the site's brand and offer filters. A term Bunnings sends to a category or brand page is read at that page with the paging, sort and filters asked (redirected_to says where). Prices follow the store's pricing region and stock the store: with store_id the answer is that store's, without it the store Bunnings picks for a new visitor (6400 Mentone in Australia, 9489 Lyall Bay in New Zealand); store {store_id, name, pricing_region, state, requested} says which. Returns query, redirected_to, page, page_size (36), sort, filters_applied, total, total_pages, has_more, count, items [{position, item_number, title, brand, brand_slug, price, currency, unit, unit_price {value, per, measure_quantity}, offers (Bunnings' promotion labels, verbatim), campaign {code, starts_at, ends_at, onepass_exclusive}, rating, rating_count, sponsored, bestseller, new_arrival, availability, variant_count, category, url, image}], facets {brands, offers, availability, store_fulfilment, categories}, store, market, notes. Bunnings shows no was price: price is the store's price, and offers are Bunnings' own labels (no saving is computed). 1 credit. Failed calls and refused inputs are not charged; a not-found is charged. Not available: questions and answers (Bunnings has none), the printed catalogue, trade (PowerPass) prices, was prices.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, e.g. cordless drill.
+            page: Page, 1-based (1-100, default 1); 36 products a page.
+            sort: relevance (default), price_asc, price_desc, rating_desc, rating_asc, name_asc, name_desc, newest, oldest.
+            brand: Products of this brand (facets.brands[].value, e.g. Ozito).
+            store_id: A Bunnings store code (stores[].store_id, e.g. 6400 Mentone, 2435 Joondalup, 9531 Queenstown). Prices are that store's pricing region; stock is that store's. Default: the store Bunnings picks for a new visitor (6400 in Australia, 9489 in New Zealand).
+            country: au (bunnings.com.au, AUD, default) or nz (bunnings.co.nz, NZD). A Bunnings link sets it.
+            offer: Products carrying this Bunnings promotion label (facets.offers[].value, e.g. Redemption Offer).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("bunnings_search", {"query": query, "page": page, "sort": sort, "brand": brand, "store_id": store_id, "country": country, "offer": offer}, extra)
+
+    async def product(
+        self,
+        item_number: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        store_id: Optional[Union[str, int]] = None,
+        country: Optional[Literal["au", "nz"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product of Bunnings (bunnings.com.au and bunnings.co.nz, Australia and New Zealand's largest home improvement and hardware chain). Scavio fetches the public Bunnings page on request. country au (AUD, default) or nz (NZD), English. By item number or link. Returns item_number, name, brand, brand_slug, manufacturer, model_number, model_name, url, images, breadcrumb, unit, rating, review_count, offers, highlights, specs [{name, value}], manuals, warranty, flags, price, price_text, price_type, currency, unit_price, store, stock {in_store_units (exact), in_store_status, aisle_bay [{aisle, bay}], stock_panel_location, click_and_collect_available, click_and_collect_units, delivery_available, drive_and_collect}, variants [{item_number, values, colour, store_stock_status, url}], tints, market, notes. Prices follow the store's pricing region and stock the store: with store_id the answer is that store's, without it the store Bunnings picks for a new visitor (6400 Mentone in Australia, 9489 Lyall Bay in New Zealand); store {store_id, name, pricing_region, state, requested} says which. Bunnings shows no was price: price is the store's price, and offers are Bunnings' own labels (no saving is computed). An unknown item or store is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            item_number: A Bunnings item number (I/N, items[].item_number, e.g. 0299323). Send it as a string: leading zeros count. Send item_number or url.
+            url: A bunnings.com.au or bunnings.co.nz product link instead of item_number (sets country).
+            store_id: A Bunnings store code (stores[].store_id, e.g. 6400 Mentone, 2435 Joondalup, 9531 Queenstown). Prices are that store's pricing region; stock is that store's. Default: the store Bunnings picks for a new visitor (6400 in Australia, 9489 in New Zealand).
+            country: au (bunnings.com.au, AUD, default) or nz (bunnings.co.nz, NZD). A Bunnings link sets it.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("bunnings_product", {"item_number": item_number, "url": url, "store_id": store_id, "country": country}, extra)
+
+    async def stock(
+        self,
+        store_ids: Union[str, list[Union[str, int]]],
+        *,
+        item_number: Optional[Union[str, int]] = None,
+        url: Optional[str] = None,
+        country: Optional[Literal["au", "nz"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product at up to 10 Bunnings stores of one market, from Bunnings (bunnings.com.au and bunnings.co.nz, Australia and New Zealand's largest home improvement and hardware chain). Scavio fetches the public Bunnings page on request. country au (AUD, default) or nz (NZD), English. Per store, in the order sent: store_id, found, name, pricing_region, state, price, price_text, currency, unit_price, in_store_units (exact), in_store_status, aisle_bay, click_and_collect_available, click_and_collect_units, delivery_available (an unknown store code: found false). Returns item_number, name, count, in_stock_count, stores, market, notes. A store Bunnings did not answer for is not charged. An unknown item is a charged 404 (1 credit). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit per store answered (held at the number of stores asked, 1-10).
+        credits_used in the response is the exact charge. Returns the API response as a dict.
+
+        Args:
+            store_ids: 1-10 Bunnings store codes (stores[].store_id), a list or comma-separated, one market, e.g. ['6400', '2435', '2325'].
+            item_number: A Bunnings item number (I/N, items[].item_number, e.g. 8032174). Send it as a string: leading zeros count. Send item_number or url.
+            url: A bunnings.com.au or bunnings.co.nz product link instead of item_number (sets country).
+            country: au (bunnings.com.au, AUD, default) or nz (bunnings.co.nz, NZD). A Bunnings link sets it.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("bunnings_stock", {"store_ids": store_ids, "item_number": item_number, "url": url, "country": country}, extra)
+
+    async def category(
+        self,
+        category: str,
+        *,
+        page: Optional[int] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "rating_desc", "rating_asc", "name_asc", "name_desc", "newest", "oldest"]] = None,
+        brand: Optional[str] = None,
+        store_id: Optional[Union[str, int]] = None,
+        country: Optional[Literal["au", "nz"]] = None,
+        offer: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Browse one category of Bunnings (bunnings.com.au and bunnings.co.nz, Australia and New Zealand's largest home improvement and hardware chain). Scavio fetches the public Bunnings page on request. country au (AUD, default) or nz (NZD), English. By path (from categories) with paging, sorts and the brand and offer filters. Returns category {name, code, level, path, url, breadcrumb}, is_department, children (its sub-categories), page, page_size (36), sort, filters_applied, total, total_pages, has_more, count, items [{position, item_number, title, brand, brand_slug, price, currency, unit, unit_price {value, per, measure_quantity}, offers (Bunnings' promotion labels, verbatim), campaign {code, starts_at, ends_at, onepass_exclusive}, rating, rating_count, sponsored, bestseller, new_arrival, availability, variant_count, category, url, image}], facets {brands, offers, availability, store_fulfilment, categories}, store, market, notes. A department (a top-level path such as /tools) has no product list on Bunnings: the answer lists its children and no items. Prices follow the store's pricing region and stock the store: with store_id the answer is that store's, without it the store Bunnings picks for a new visitor (6400 Mentone in Australia, 9489 Lyall Bay in New Zealand); store {store_id, name, pricing_region, state, requested} says which. An unknown path is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A category path from categories (e.g. /tools/power-tools/drills) or a Bunnings category link.
+            page: Page, 1-based (1-100, default 1); 36 products a page.
+            sort: relevance (default), price_asc, price_desc, rating_desc, rating_asc, name_asc, name_desc, newest, oldest.
+            brand: Products of this brand (facets.brands[].value, e.g. Ozito).
+            store_id: A Bunnings store code (stores[].store_id, e.g. 6400 Mentone, 2435 Joondalup, 9531 Queenstown). Prices are that store's pricing region; stock is that store's. Default: the store Bunnings picks for a new visitor (6400 in Australia, 9489 in New Zealand).
+            country: au (bunnings.com.au, AUD, default) or nz (bunnings.co.nz, NZD). A Bunnings link sets it.
+            offer: Products carrying this Bunnings promotion label (facets.offers[].value, e.g. Redemption Offer).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("bunnings_category", {"category": category, "page": page, "sort": sort, "brand": brand, "store_id": store_id, "country": country, "offer": offer}, extra)
+
+    async def categories(
+        self,
+        *,
+        country: Optional[Literal["au", "nz"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The department menu of Bunnings (bunnings.com.au and bunnings.co.nz, Australia and New Zealand's largest home improvement and hardware chain). Scavio fetches the public Bunnings page on request. country au (AUD, default) or nz (NZD), English. Returns count, total, departments [{name, code, level, path, url, children [...]}], market, notes. Paths are the category endpoint's category. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            country: au (bunnings.com.au, AUD, default) or nz (bunnings.co.nz, NZD). A Bunnings link sets it.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("bunnings_categories", {"country": country}, extra)
+
+    async def brand(
+        self,
+        brand: str,
+        *,
+        page: Optional[int] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "rating_desc", "rating_asc", "name_asc", "name_desc", "newest", "oldest"]] = None,
+        store_id: Optional[Union[str, int]] = None,
+        country: Optional[Literal["au", "nz"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One brand's products on Bunnings (bunnings.com.au and bunnings.co.nz, Australia and New Zealand's largest home improvement and hardware chain). Scavio fetches the public Bunnings page on request. country au (AUD, default) or nz (NZD), English. By brand slug (items[].brand_slug) or brand link, with paging and sorts. Returns brand {slug, name, url}, page, page_size (36), sort, filters_applied, total, total_pages, has_more, count, items [{position, item_number, title, brand, brand_slug, price, currency, unit, unit_price {value, per, measure_quantity}, offers (Bunnings' promotion labels, verbatim), campaign {code, starts_at, ends_at, onepass_exclusive}, rating, rating_count, sponsored, bestseller, new_arrival, availability, variant_count, category, url, image}], facets {brands, offers, availability, store_fulfilment, categories}, store, market, notes. Prices follow the store's pricing region and stock the store: with store_id the answer is that store's, without it the store Bunnings picks for a new visitor (6400 Mentone in Australia, 9489 Lyall Bay in New Zealand); store {store_id, name, pricing_region, state, requested} says which. An unknown brand is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            brand: A brand slug (items[].brand_slug, e.g. ozito-pxc), or a Bunnings brand link.
+            page: Page, 1-based (1-100, default 1); 36 products a page.
+            sort: relevance (default), price_asc, price_desc, rating_desc, rating_asc, name_asc, name_desc, newest, oldest.
+            store_id: A Bunnings store code (stores[].store_id, e.g. 6400 Mentone, 2435 Joondalup, 9531 Queenstown). Prices are that store's pricing region; stock is that store's. Default: the store Bunnings picks for a new visitor (6400 in Australia, 9489 in New Zealand).
+            country: au (bunnings.com.au, AUD, default) or nz (bunnings.co.nz, NZD). A Bunnings link sets it.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("bunnings_brand", {"brand": brand, "page": page, "sort": sort, "store_id": store_id, "country": country}, extra)
+
+    async def specials(
+        self,
+        offer: str,
+        *,
+        category: Optional[str] = None,
+        query: Optional[str] = None,
+        page: Optional[int] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "rating_desc", "rating_asc", "name_asc", "name_desc", "newest", "oldest"]] = None,
+        brand: Optional[str] = None,
+        store_id: Optional[Union[str, int]] = None,
+        country: Optional[Literal["au", "nz"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Products Bunnings labels with one promotion (offer, e.g. Redemption Offer, Bulk Pack, New Arrival) inside a category or a search, on Bunnings (bunnings.com.au and bunnings.co.nz, Australia and New Zealand's largest home improvement and hardware chain). Scavio fetches the public Bunnings page on request. country au (AUD, default) or nz (NZD), English. Returns offer, category, query, page, page_size (36), sort, filters_applied, total, total_pages, has_more, count, items [{position, item_number, title, brand, brand_slug, price, currency, unit, unit_price {value, per, measure_quantity}, offers (Bunnings' promotion labels, verbatim), campaign {code, starts_at, ends_at, onepass_exclusive}, rating, rating_count, sponsored, bestseller, new_arrival, availability, variant_count, category, url, image}], facets {brands, offers, availability, store_fulfilment, categories}, store, market, notes. Bunnings shows no was price: price is the store's price, and offers are Bunnings' own labels (no saving is computed). Prices follow the store's pricing region and stock the store: with store_id the answer is that store's, without it the store Bunnings picks for a new visitor (6400 Mentone in Australia, 9489 Lyall Bay in New Zealand); store {store_id, name, pricing_region, state, requested} says which. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            offer: A Bunnings promotion label as the site writes it (facets.offers[].value, e.g. Redemption Offer, Bulk Pack, New Arrival).
+            category: A category path (e.g. /tools/power-tools). Send category or query.
+            query: Keywords. Send category or query.
+            page: Page, 1-based (1-100, default 1); 36 products a page.
+            sort: relevance (default), price_asc, price_desc, rating_desc, rating_asc, name_asc, name_desc, newest, oldest.
+            brand: Products of this brand (facets.brands[].value, e.g. Ozito).
+            store_id: A Bunnings store code (stores[].store_id, e.g. 6400 Mentone, 2435 Joondalup, 9531 Queenstown). Prices are that store's pricing region; stock is that store's. Default: the store Bunnings picks for a new visitor (6400 in Australia, 9489 in New Zealand).
+            country: au (bunnings.com.au, AUD, default) or nz (bunnings.co.nz, NZD). A Bunnings link sets it.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("bunnings_specials", {"offer": offer, "category": category, "query": query, "page": page, "sort": sort, "brand": brand, "store_id": store_id, "country": country}, extra)
+
+    async def store(
+        self,
+        store_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["au", "nz"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Bunnings store of Bunnings (bunnings.com.au and bunnings.co.nz, Australia and New Zealand's largest home improvement and hardware chain). Scavio fetches the public Bunnings page on request. country au (AUD, default) or nz (NZD), English. By store code or store link. Returns store_id, name, format (warehouse or small_format), pricing_region, state, address {line1, suburb, state, postcode, country}, formatted_address, phone, latitude, longitude, time_zone, hours [{day, closed, opens, closes}], services, click_and_collect, delivery, drive_and_collect, active, url, market, notes. An unknown store is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            store_id: A Bunnings store code (e.g. 2435). Send store_id or url.
+            url: A Bunnings store link (a bunnings.com.au or bunnings.co.nz /stores/<state>/<store> page).
+            country: au (bunnings.com.au, AUD, default) or nz (bunnings.co.nz, NZD). A Bunnings link sets it.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("bunnings_store", {"store_id": store_id, "url": url, "country": country}, extra)
+
+    async def stores(
+        self,
+        *,
+        country: Optional[Literal["au", "nz"]] = None,
+        state: Optional[str] = None,
+        suburb: Optional[str] = None,
+        postcode: Optional[Union[str, int]] = None,
+        latitude: Optional[float] = None,
+        longitude: Optional[float] = None,
+        limit: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Every store on the Bunnings store locator for one country (Bunnings (bunnings.com.au and bunnings.co.nz, Australia and New Zealand's largest home improvement and hardware chain). Scavio fetches the public Bunnings page on request. country au (AUD, default) or nz (NZD), English.), filtered by state, suburb, or nearest a postcode (one a store lists) or a latitude / longitude. Returns center, filters_applied, total_stores, matched, count, stores [{store_id, name, format, pricing_region, state, address, phone, latitude, longitude, distance_km, hours, services ...}], market, notes. A slow page (15-50 s). 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            country: au (bunnings.com.au, AUD, default) or nz (bunnings.co.nz, NZD). A Bunnings link sets it.
+            state: Australia: act, nsw, nt, qld, sa, tas, vic or wa. New Zealand: the store's region as stores lists it.
+            suburb: Stores whose suburb or name contains this (accents and case ignored).
+            postcode: Stores nearest the store that lists this postcode (e.g. 3194; stores' own postcodes; for any other place send latitude and longitude).
+            latitude: With longitude: the stores nearest this point, with distance_km.
+            longitude: With latitude.
+            limit: Stores to return, 1-400 (default 20 when nearest a point or postcode, else all).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("bunnings_stores", {"country": country, "state": state, "suburb": suburb, "postcode": postcode, "latitude": latitude, "longitude": longitude, "limit": limit}, extra)
+
+    async def reviews(
+        self,
+        item_number: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        page: Optional[int] = None,
+        country: Optional[Literal["au", "nz"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Customer reviews of one product on Bunnings (bunnings.com.au and bunnings.co.nz, Australia and New Zealand's largest home improvement and hardware chain). Scavio fetches the public Bunnings page on request. country au (AUD, default) or nz (NZD), English. Newest to oldest; page 1 holds up to 36, each further page up to 30 (pages 1-8). Returns item_number, name, url, page, total, total_pages, has_more, count, reviews [{id, rating, title, text, submitted_at, verified_purchaser, recommended, pros, cons, helpful_votes, unhelpful_votes, photo_count, syndicated, retailer_responses}], rating, rating_distribution, recommended_count, secondary_ratings, eans (the product's barcodes), model_numbers, market, notes. No reviewer names or locations. A slow page (15-50 s). An unknown item is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            item_number: A Bunnings item number (I/N, items[].item_number, e.g. 0299323). Send it as a string: leading zeros count. Send item_number or url.
+            url: A bunnings.com.au or bunnings.co.nz product link instead of item_number (sets country).
+            page: Page, 1-8 (default 1): page 1 holds up to 36 reviews, each further page up to 30, newest to oldest.
+            country: au (bunnings.com.au, AUD, default) or nz (bunnings.co.nz, NZD). A Bunnings link sets it.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("bunnings_reviews", {"item_number": item_number, "url": url, "page": page, "country": country}, extra)
+
+    async def suggestions(
+        self,
+        query: str,
+        *,
+        country: Optional[Literal["au", "nz"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The search terms the Bunnings search box suggests for text typed, on Bunnings (bunnings.com.au and bunnings.co.nz, Australia and New Zealand's largest home improvement and hardware chain). Scavio fetches the public Bunnings page on request. country au (AUD, default) or nz (NZD), English. Returns query, count, suggestions [{text}], market, notes. A slow page (15-50 s). 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: The text typed so far (2-60 characters), e.g. pressure wa.
+            country: au (bunnings.com.au, AUD, default) or nz (bunnings.co.nz, NZD). A Bunnings link sets it.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("bunnings_suggestions", {"query": query, "country": country}, extra)
+
+class _AsyncTescoNamespace:
+    """Tesco (the UK's largest supermarket; tesco.com and tesco.ie) search, product, category, categories, offers, offer and stores endpoints; the national online price, Clubcard Prices with their dates as shown by Tesco, offer texts and the 10 most recent reviews on product. country gb (GBP, 2 credits) or ie (EUR, 1 credit)."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: str,
+        *,
+        country: Optional[Literal["gb", "ie"]] = None,
+        page: Optional[int] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc"]] = None,
+        count: Optional[Literal[24, 48]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search Tesco (the UK's largest supermarket) online groceries: tesco.com (UK, GBP; country gb, the default) or tesco.ie (Ireland, EUR; country ie). Scavio fetches the public Tesco page on request and returns what the page shows. Returns store, country, currency, language, query, actual_query, match_type (exact, or fuzzy when the shop shows its closest matches), sort, page, page_size, total, total_pages, has_more, count, items [{position, product_id (the input of product), tpnb, gtin, title, brand, url, image, price (the regular price, a number in the market's currency), currency, unit_price, unit_of_measure, promotions [{promotion_id, description (e.g. Any 2 for £4 Clubcard Price), clubcard_price (true for a Clubcard Price offer), start, end, unit_price_text, was_price (as the page states it, on Marketplace sellers' offers; null otherwise), url}], status, for_sale, available, restrictions [{type, message, applies}], rating, review_count, sponsored, is_new, source (tesco or marketplace), kind (grocery, marketplace or clothing), seller_name (Marketplace sellers' business name where the page states it), category_path {super_department, department, aisle, shelf}, aldi_price_match, low_everyday_price, low_price_promise, bulk_buy_limit}], facets {groups [{id, name, values_total, values [{name, value, count, selected}]}], offer_count, new_count} (the shop's filter lists with counts, as information; they are not inputs), notes. A search with no match answers 200 with count 0. Clubcard Prices are listed as shown by Tesco, with their dates; they need a Clubcard or the Tesco app. Not available: store or postcode prices (Tesco's online price is national per market), search suggestions, reviews past the 10 most recent, delivery and collection slots, and the facet filters as inputs. 2 credits in gb, 1 in ie. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits in gb (tesco.com, the default), 1 in ie (tesco.ie). credits_used in the
+        response is the exact charge. Returns the API response as a dict.
+
+        Args:
+            query: Search text, as typed in the shop's search box, e.g. semi skimmed milk.
+            country: gb (default): Tesco UK, tesco.com, prices in GBP. ie: Tesco Ireland, tesco.ie, prices in EUR. 2 credits a call in gb, 1 in ie.
+            page: Page (1-400, default 1); total_pages says how deep the list goes.
+            sort: relevance (default), price_asc or price_desc (the shop's own three orders).
+            count: Products per page: 24 (default) or 48.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("tesco_search", {"query": query, "country": country, "page": page, "sort": sort, "count": count}, extra)
+
+    async def product(
+        self,
+        product_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["gb", "ie"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Tesco product in full, by product id or link. Tesco (the UK's largest supermarket) online groceries: tesco.com (UK, GBP; country gb, the default) or tesco.ie (Ireland, EUR; country ie). Scavio fetches the public Tesco page on request and returns what the page shows. Returns store, country, currency, language, product_id_requested, product_id, tpnb, base_product_id, gtin, title, brand, url, kind, source, seller_name, seller_badges, price, currency, unit_price, unit_of_measure, clubcard_price {price, valid_from, valid_until, promotion_id, description, unit_price_text} (the Clubcard Price as shown by Tesco, with its dates; null when the page shows none), promotions, status, for_sale, available, availability, restrictions, aldi_price_match, low_everyday_price, low_price_promise, is_new, bulk_buy_limit, deposit_amount, average_weight, category_path, breadcrumbs [{name, path, url}], image, images, description, pack_size [{value, units}], net_contents, drained_weight, number_of_uses, ingredients, ingredient_allergens (marked in bold by Tesco), allergens [{name, values}], nutrition {columns, rows [{name, values}]}, guideline_daily_amounts {per, items [{name, value, percent_ri}]}, storage, preparation_and_usage, origin [{title, value}], features, warnings, safety_warning, lower_age_limit, manufacturer_address, rating {average, count, distribution}, reviews {total, count, items [{review_id, rating, rating_range, title, text, submitted_at, verified_buyer, syndicated, syndication_source, promotional_review, sampled_review}]} (the 10 most recent; reviewer names are not returned), notes. An id the shop does not have is a charged 404. 2 credits in gb, 1 in ie. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits in gb (tesco.com, the default), 1 in ie (tesco.ie). credits_used in the
+        response is the exact charge. Returns the API response as a dict.
+
+        Args:
+            product_id: A Tesco product id (items[].product_id, the tpnc in the product link, e.g. 254656543). Send product_id or url.
+            url: Or a product link: https://www.tesco.com/shop/en-GB/products/<id> (tesco.ie: /shop/en-IE/products/<id>). A tesco.ie link answers for ie.
+            country: gb (default): Tesco UK, tesco.com, prices in GBP. ie: Tesco Ireland, tesco.ie, prices in EUR. 2 credits a call in gb, 1 in ie.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("tesco_product", {"product_id": product_id, "url": url, "country": country}, extra)
+
+    async def category(
+        self,
+        category: str,
+        *,
+        country: Optional[Literal["gb", "ie"]] = None,
+        page: Optional[int] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Tesco category's products by browse path or link, with sort and paging. Tesco (the UK's largest supermarket) online groceries: tesco.com (UK, GBP; country gb, the default) or tesco.ie (Ireland, EUR; country ie). Scavio fetches the public Tesco page on request and returns what the page shows. Returns store, country, currency, language, category, url, sort, page, page_size (24), total, total_pages, has_more, count, items [{position, product_id (the input of product), tpnb, gtin, title, brand, url, image, price (the regular price, a number in the market's currency), currency, unit_price, unit_of_measure, promotions [{promotion_id, description (e.g. Any 2 for £4 Clubcard Price), clubcard_price (true for a Clubcard Price offer), start, end, unit_price_text, was_price (as the page states it, on Marketplace sellers' offers; null otherwise), url}], status, for_sale, available, restrictions [{type, message, applies}], rating, review_count, sponsored, is_new, source (tesco or marketplace), kind (grocery, marketplace or clothing), seller_name (Marketplace sellers' business name where the page states it), category_path {super_department, department, aisle, shelf}, aldi_price_match, low_everyday_price, low_price_promise, bulk_buy_limit}], subcategories [{name, count, path}], facets {groups [{id, name, values_total, values [{name, value, count, selected}]}], offer_count, new_count} (the shop's filter lists with counts, as information; they are not inputs), notes. A path the shop does not have is a charged 404. 2 credits in gb, 1 in ie. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits in gb (tesco.com, the default), 1 in ie (tesco.ie). credits_used in the
+        response is the exact charge. Returns the API response as a dict.
+
+        Args:
+            category: A browse path (categories subcategories[].path or top_categories[].path, e.g. groceries-and-essentials/fresh-food/milk-butter-and-eggs, or fresh-food/fresh-fruit in ie) or a tesco.com / tesco.ie browse link.
+            country: gb (default): Tesco UK, tesco.com, prices in GBP. ie: Tesco Ireland, tesco.ie, prices in EUR. 2 credits a call in gb, 1 in ie.
+            page: Page (1-400, default 1); total_pages says how deep the list goes.
+            sort: relevance (default), price_asc or price_desc (the shop's own three orders).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("tesco_category", {"category": category, "country": country, "page": page, "sort": sort}, extra)
+
+    async def categories(
+        self,
+        *,
+        category: Optional[str] = None,
+        country: Optional[Literal["gb", "ie"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The Tesco category tree one level at a time. Tesco (the UK's largest supermarket) online groceries: tesco.com (UK, GBP; country gb, the default) or tesco.ie (Ireland, EUR; country ie). Scavio fetches the public Tesco page on request and returns what the page shows. Returns store, country, currency, language, category, url, total_products, count, subcategories [{name, count, path}] (the level under category with the shop's product count in each; path is the input of category and of categories), top_categories [{id, name, path, children [{id, name, path}]}] (the shop's top menu), notes. 2 credits in gb, 1 in ie. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits in gb (tesco.com, the default), 1 in ie (tesco.ie). credits_used in the
+        response is the exact charge. Returns the API response as a dict.
+
+        Args:
+            category: A browse path to list the level under it (default: groceries-and-essentials in gb, fresh-food in ie).
+            country: gb (default): Tesco UK, tesco.com, prices in GBP. ie: Tesco Ireland, tesco.ie, prices in EUR. 2 credits a call in gb, 1 in ie.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("tesco_categories", {"category": category, "country": country}, extra)
+
+    async def offers(
+        self,
+        *,
+        country: Optional[Literal["gb", "ie"]] = None,
+        page: Optional[int] = None,
+        clubcard_only: Optional[bool] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Every product on offer in the Tesco shop, 24 a page, with each offer's text and dates. Tesco (the UK's largest supermarket) online groceries: tesco.com (UK, GBP; country gb, the default) or tesco.ie (Ireland, EUR; country ie). Scavio fetches the public Tesco page on request and returns what the page shows. Returns store, country, currency, language, clubcard_only, page, page_size, total (the shop's count; it stops at 10000 in gb), total_pages, has_more, page_rows, count, items [{position, product_id (the input of product), tpnb, gtin, title, brand, url, image, price (the regular price, a number in the market's currency), currency, unit_price, unit_of_measure, promotions [{promotion_id, description (e.g. Any 2 for £4 Clubcard Price), clubcard_price (true for a Clubcard Price offer), start, end, unit_price_text, was_price (as the page states it, on Marketplace sellers' offers; null otherwise), url}], status, for_sale, available, restrictions [{type, message, applies}], rating, review_count, sponsored, is_new, source (tesco or marketplace), kind (grocery, marketplace or clothing), seller_name (Marketplace sellers' business name where the page states it), category_path {super_department, department, aisle, shelf}, aldi_price_match, low_everyday_price, low_price_promise, bulk_buy_limit}], facets {groups [{id, name, values_total, values [{name, value, count, selected}]}], offer_count, new_count} (the shop's filter lists with counts, as information; they are not inputs), notes. clubcard_only True keeps the rows with a Clubcard Price offer. Clubcard Prices are listed as shown by Tesco, with their dates; they need a Clubcard or the Tesco app. 2 credits in gb, 1 in ie. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits in gb (tesco.com, the default), 1 in ie (tesco.ie). credits_used in the
+        response is the exact charge. Returns the API response as a dict.
+
+        Args:
+            country: gb (default): Tesco UK, tesco.com, prices in GBP. ie: Tesco Ireland, tesco.ie, prices in EUR. 2 credits a call in gb, 1 in ie.
+            page: Page (1-400, default 1); total_pages says how deep the list goes.
+            clubcard_only: True: keep the rows of the page that carry a Clubcard Price offer.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("tesco_offers", {"country": country, "page": page, "clubcard_only": clubcard_only}, extra)
+
+    async def offer(
+        self,
+        promotion_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["gb", "ie"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The products in one Tesco promotion (e.g. Any 2 for £4 Clubcard Price - Selected Tesco Fruits), by promotion id or link. Tesco (the UK's largest supermarket) online groceries: tesco.com (UK, GBP; country gb, the default) or tesco.ie (Ireland, EUR; country ie). Scavio fetches the public Tesco page on request and returns what the page shows. Returns store, country, currency, language, promotion_id, promotion {promotion_id, description, clubcard_price, start, end}, url, page, page_size, total, total_pages, has_more, count, items [{position, product_id (the input of product), tpnb, gtin, title, brand, url, image, price (the regular price, a number in the market's currency), currency, unit_price, unit_of_measure, promotions [{promotion_id, description (e.g. Any 2 for £4 Clubcard Price), clubcard_price (true for a Clubcard Price offer), start, end, unit_price_text, was_price (as the page states it, on Marketplace sellers' offers; null otherwise), url}], status, for_sale, available, restrictions [{type, message, applies}], rating, review_count, sponsored, is_new, source (tesco or marketplace), kind (grocery, marketplace or clothing), seller_name (Marketplace sellers' business name where the page states it), category_path {super_department, department, aisle, shelf}, aldi_price_match, low_everyday_price, low_price_promise, bulk_buy_limit}], facets {groups [{id, name, values_total, values [{name, value, count, selected}]}], offer_count, new_count} (the shop's filter lists with counts, as information; they are not inputs), notes. A promotion id the shop does not have is a charged 404. 2 credits in gb, 1 in ie. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits in gb (tesco.com, the default), 1 in ie (tesco.ie). credits_used in the
+        response is the exact charge. Returns the API response as a dict.
+
+        Args:
+            promotion_id: A Tesco promotion id (items[].promotions[].promotion_id, digits, e.g. 103531952). Send promotion_id or url.
+            url: Or a promotion link: https://www.tesco.com/shop/en-GB/promotions/<id>.
+            country: gb (default): Tesco UK, tesco.com, prices in GBP. ie: Tesco Ireland, tesco.ie, prices in EUR. 2 credits a call in gb, 1 in ie.
+            page: Page (1-400, default 1); total_pages says how deep the list goes.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("tesco_offer", {"promotion_id": promotion_id, "url": url, "country": country, "page": page}, extra)
+
+    async def stores(
+        self,
+        query: str,
+        *,
+        country: Optional[Literal["gb", "ie"]] = None,
+        radius: Optional[int] = None,
+        offset: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Tesco stores near a postcode, Eircode or town, closest to the search location at the top, 10 per answer. Tesco (the UK's largest supermarket) online groceries: tesco.com (UK, GBP; country gb, the default) or tesco.ie (Ireland, EUR; country ie). Scavio fetches the public Tesco page on request and returns what the page shows. Returns store, country, currency, language, query, radius_miles, offset, total, count, has_more, search_location {city, region, postal_code, country_code, latitude, longitude}, stores [{position, store_number, name, branch_name, format (Express, Superstore, Extra, Metro...), trading_status, closed, address {line1, line2, line3, city, region, postal_code, country_code}, phone, phone_international (the store's business line), latitude, longitude, distance_km, distance_miles, timezone, open_date, hours [{day, closed, intervals [{open, close}]}], holiday_hours [{date, closed, intervals}], popular_services, services [{group, services}], store_page}], notes. 2 credits in gb, 1 in ie. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits in gb (tesco.com, the default), 1 in ie (tesco.ie). credits_used in the
+        response is the exact charge. Returns the API response as a dict.
+
+        Args:
+            query: A postcode, Eircode or town (e.g. M1 1AE, SW1A 1AA, Leeds; in ie: D02, Cork).
+            country: gb (default): Tesco UK, tesco.com, prices in GBP. ie: Tesco Ireland, tesco.ie, prices in EUR. 2 credits a call in gb, 1 in ie.
+            radius: Search radius in miles, 1 to 50 (default 10).
+            offset: Stores to skip (10 per answer): 0, 10, 20... up to 490.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("tesco_stores", {"query": query, "country": country, "radius": radius, "offset": offset}, extra)
+
+class _AsyncSainsburysNamespace:
+    """Sainsbury's (one of the UK's largest supermarket chains) search, product, reviews, categories, category, offers, stores, store and trending endpoints; the national online price with the Nectar Price and its dates as shown by Sainsbury's, multibuy offers, stores near a latitude and longitude. UK, GBP. 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: str,
+        *,
+        page: Optional[int] = None,
+        page_size: Optional[Literal[30, 60, 90]] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "rating"]] = None,
+        brand: Optional[str] = None,
+        offers_only: Optional[bool] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search Sainsbury's (one of the UK's largest supermarket chains) online groceries (sainsburys.co.uk, UK, prices in GBP). Scavio fetches the public Sainsbury's page on request. Returns store, country (gb), currency (GBP), language, query, brand, offers_only, sort, page, page_size, total, total_pages, has_more, count, items [{position, product_uid (the input of product and reviews), slug, name, url, image, eans, price (the price without a Nectar card, GBP), currency, unit_price {price, measure, measure_amount}, nectar {price, unit_price, non_nectar_price, non_nectar_unit_price, offer, promotion_id, start, end} (the single-item Nectar Price as shown by Sainsbury's; null when there is none), was_price (an earlier price exactly as shown by Sainsbury's beside a price reduction), promotions [{promotion_id, offer, type, group, is_nectar, start, end, original_price, url}], available, labels, rating {average, count}, is_alcoholic}], facets {groups [{key, name, values [{name, value, count, selected}]}], categories [{category_id, name, count}]} (the site's filter lists with counts, as information), notes. A search with no match answers 200 with count 0. Nectar Prices need a Nectar card; they are listed as shown by Sainsbury's, with their dates. Not available: store or postcode prices (Sainsbury's online price is national), search suggestions, store stock and delivery slots. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search text, as typed in the site's search box, e.g. semi skimmed milk.
+            page: Page (1-200, default 1); total_pages says how deep the list goes.
+            page_size: Products per page: 30 (default), 60 or 90.
+            sort: relevance (default), price_asc, price_desc or rating (the site's own four orders).
+            brand: Keep one brand, as the Brand facet lists it (facets.groups key nav_Brand, e.g. Warburtons).
+            offers_only: True: products on offer (the site's Offers & Nectar Prices filter).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("sainsburys_search", {"query": query, "page": page, "page_size": page_size, "sort": sort, "brand": brand, "offers_only": offers_only}, extra)
+
+    async def product(
+        self,
+        *,
+        url: Optional[str] = None,
+        slug: Optional[str] = None,
+        product_uid: Optional[Union[str, int]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Sainsbury's product in full, by link, slug or product id. Sainsbury's (one of the UK's largest supermarket chains) online groceries (sainsburys.co.uk, UK, prices in GBP). Scavio fetches the public Sainsbury's page on request. Returns store, country (gb), currency (GBP), language, product_uid, slug, name, brand, url, image, images, eans, price (the price without a Nectar card, GBP), currency, unit_price {price, measure, measure_amount}, nectar {price, unit_price, non_nectar_price, non_nectar_unit_price, offer, promotion_id, start, end} (the single-item Nectar Price as shown by Sainsbury's; null when there is none), was_price (an earlier price exactly as shown by Sainsbury's beside a price reduction), promotions [{promotion_id, offer, type, group, is_nectar, start, end, original_price, url}], available, labels, rating {average, count}, is_alcoholic, description (the short product description), breadcrumbs [{name, category_id, url}], main_category, department, zone, ingredients, allergy_advice, dietary_information, nutrition [{title, columns, rows [{name, values}]}], nutrition_notes, origin, size, storage, preparation, packaging, manufacturer (the manufacturer's business address), warnings, notes. A product the site does not have is a charged 404. Nectar Prices need a Nectar card; they are listed as shown by Sainsbury's, with their dates. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A product link: https://www.sainsburys.co.uk/gol-ui/product/<slug>. Send one of url, slug or product_uid.
+            slug: Or the product link's last part (items[].slug, e.g. sainsburys-british-semi-skimmed-milk-2-27l-4-pint).
+            product_uid: Or a Sainsbury's product id (items[].product_uid, e.g. 357937).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("sainsburys_product", {"url": url, "slug": slug, "product_uid": product_uid}, extra)
+
+    async def reviews(
+        self,
+        *,
+        url: Optional[str] = None,
+        slug: Optional[str] = None,
+        product_uid: Optional[Union[str, int]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A Sainsbury's product's reviews, 10 a page, newest at the top, by link, slug or product id. Sainsbury's (one of the UK's largest supermarket chains) online groceries (sainsburys.co.uk, UK, prices in GBP). Scavio fetches the public Sainsbury's page on request. Returns store, country (gb), currency (GBP), language, product_uid, name, slug, url, rating {average, count}, page, page_size, total_pages, has_more, count, reviews [{review_id, title, text, rating, quality_rating, value_rating, submitted_at, date_text, recommends, incentivised, variant {name, url, slug}}], notes. Reviewer names are not returned. A product the site does not have is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A product link: https://www.sainsburys.co.uk/gol-ui/product/<slug>. Send one of url, slug or product_uid.
+            slug: Or the product link's last part (items[].slug, e.g. sainsburys-british-semi-skimmed-milk-2-27l-4-pint).
+            product_uid: Or a Sainsbury's product id (items[].product_uid, e.g. 357937).
+            page: Review page (1-1000, 10 a page, newest at the top; default 1).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("sainsburys_reviews", {"url": url, "slug": slug, "product_uid": product_uid, "page": page}, extra)
+
+    async def categories(
+        self,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The whole Sainsbury's grocery category tree. Sainsbury's (one of the UK's largest supermarket chains) online groceries (sainsburys.co.uk, UK, prices in GBP). Scavio fetches the public Sainsbury's page on request. Returns store, country (gb), currency (GBP), language, total_nodes, leaves, with_category_id, count, categories [{name, category_id (the input of category), path, url, children [...]}], notes. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("sainsburys_categories", {}, extra)
+
+    async def category(
+        self,
+        category: str,
+        *,
+        page: Optional[int] = None,
+        page_size: Optional[Literal[30, 60, 90]] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "rating"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Sainsbury's category's products by category id or link, with sort and paging. Sainsbury's (one of the UK's largest supermarket chains) online groceries (sainsburys.co.uk, UK, prices in GBP). Scavio fetches the public Sainsbury's page on request. Returns store, country (gb), currency (GBP), language, category_id, sort, page, page_size, total, total_pages, has_more, count, items [{position, product_uid (the input of product and reviews), slug, name, url, image, eans, price (the price without a Nectar card, GBP), currency, unit_price {price, measure, measure_amount}, nectar {price, unit_price, non_nectar_price, non_nectar_unit_price, offer, promotion_id, start, end} (the single-item Nectar Price as shown by Sainsbury's; null when there is none), was_price (an earlier price exactly as shown by Sainsbury's beside a price reduction), promotions [{promotion_id, offer, type, group, is_nectar, start, end, original_price, url}], available, labels, rating {average, count}, is_alcoholic}], facets {groups [{key, name, values [{name, value, count, selected}]}], categories [{category_id, name, count}]} (the site's filter lists with counts, as information), notes. A category id the site does not have is a charged 404. Nectar Prices need a Nectar card; they are listed as shown by Sainsbury's, with their dates. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A category id (categories nodes[].category_id, e.g. 1019342 for Fresh milk) or a category link ending in /c:<id>.
+            page: Page (1-200, default 1); total_pages says how deep the list goes.
+            page_size: Products per page: 30 (default), 60 or 90.
+            sort: relevance (default), price_asc, price_desc or rating (the site's own four orders).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("sainsburys_category", {"category": category, "page": page, "page_size": page_size, "sort": sort}, extra)
+
+    async def offers(
+        self,
+        *,
+        promotion_id: Optional[str] = None,
+        query: Optional[str] = None,
+        category: Optional[str] = None,
+        nectar_only: Optional[bool] = None,
+        page: Optional[int] = None,
+        page_size: Optional[Literal[30, 60, 90]] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "rating"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Sainsbury's offers: one offer's product list by promotion id (multibuys such as Buy any 2 for £9.00 with Nectar), or the products on offer for a query or a category, with paging and nectar_only. Sainsbury's (one of the UK's largest supermarket chains) online groceries (sainsburys.co.uk, UK, prices in GBP). Scavio fetches the public Sainsbury's page on request. Returns store, country (gb), currency (GBP), language, mode (promotion, query or category), promotion_id, promotion {promotion_id, offer, type, group, is_nectar, start, end}, query or category_id, nectar_only, page, page_size, total, total_pages, has_more, page_rows, count, items [{position, product_uid (the input of product and reviews), slug, name, url, image, eans, price (the price without a Nectar card, GBP), currency, unit_price {price, measure, measure_amount}, nectar {price, unit_price, non_nectar_price, non_nectar_unit_price, offer, promotion_id, start, end} (the single-item Nectar Price as shown by Sainsbury's; null when there is none), was_price (an earlier price exactly as shown by Sainsbury's beside a price reduction), promotions [{promotion_id, offer, type, group, is_nectar, start, end, original_price, url}], available, labels, rating {average, count}, is_alcoholic}], facets, notes. A promotion with no product list is a charged 404. Nectar Prices need a Nectar card; they are listed as shown by Sainsbury's, with their dates. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            promotion_id: One offer's product list: a promotion id (items[].promotions[].promotion_id, e.g. 10779119) or its /gol-ui/promo-lister/<id> link. Multibuy offers have a list; a single-item Nectar Price does not. Send one of promotion_id, query or category.
+            query: Or: the products on offer for a search.
+            category: Or: the products on offer in a category (category id or link).
+            nectar_only: True: keep the rows with a Nectar Price or a Nectar offer.
+            page: Page (1-200, default 1); total_pages says how deep the list goes.
+            page_size: Products per page: 30 (default), 60 or 90.
+            sort: relevance (default), price_asc, price_desc or rating (the site's own four orders).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("sainsburys_offers", {"promotion_id": promotion_id, "query": query, "category": category, "nectar_only": nectar_only, "page": page, "page_size": page_size, "sort": sort}, extra)
+
+    async def stores(
+        self,
+        lat: float,
+        lng: float,
+        *,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Sainsbury's supermarkets and Local stores within 15 miles of a point (lat / lng), nearest at the top, 25 a page, as the Sainsbury's store locator lists them. Stores take a latitude and longitude, not a postcode. Sainsbury's (one of the UK's largest supermarket chains) online groceries (sainsburys.co.uk, UK, prices in GBP). Scavio fetches the public Sainsbury's page on request. Returns store, country (gb), currency (GBP), language, lat, lng, within_miles, page, page_size, total, total_pages, has_more, count, stores [{position, code (the input of store), name, short_name, type (main or local), address {line1, line2, city, county, region, postcode, country, country_code}, phone (the store's business line), latitude, longitude, distance_miles, closed, open {is_open, open_until, status, as_of, today, tomorrow}, hours [{day, closed, intervals [{open, close}]}], holiday_hours [{date, description, closed, intervals}], facilities [{group, facilities}], substores [{code, name, type, phone, status, open, hours, holiday_hours}], store_url}], notes. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            lat: Latitude of the point to search from (in the UK, 49 to 61, e.g. 51.5014).
+            lng: Longitude of the point to search from (in the UK, -9 to 2.5, e.g. -0.1419).
+            page: Page of 25 stores (1-60, default 1).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("sainsburys_stores", {"lat": lat, "lng": lng, "page": page}, extra)
+
+    async def store(
+        self,
+        code: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Sainsbury's store in full by store code or link, as its store page shows it. Sainsbury's (one of the UK's largest supermarket chains) online groceries (sainsburys.co.uk, UK, prices in GBP). Scavio fetches the public Sainsbury's page on request. Returns store, country (gb), currency (GBP), language, code_requested, code, name, short_name, type, address, phone (the store's business line), latitude, longitude, closed, open, hours, holiday_hours, facilities [{group, facilities}], substores (an Argos, a cafe, a pharmacy inside the store, with their own hours), store_url, notes. A store code the locator does not have is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            code: A store code (stores[].code), 4 digits with its leading zeros, e.g. 0009. Send code or url.
+            url: Or a store link: https://stores.sainsburys.co.uk/<code>/<name> (stores[].store_url).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("sainsburys_store", {"code": code, "url": url}, extra)
+
+    async def trending(
+        self,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The searches the Sainsbury's site lists as trending now. Sainsbury's (one of the UK's largest supermarket chains) online groceries (sainsburys.co.uk, UK, prices in GBP). Scavio fetches the public Sainsbury's page on request. Returns store, country (gb), currency (GBP), language, count, terms [{position, term}], notes. Each term is a query for search. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("sainsburys_trending", {}, extra)
+
+class _AsyncAsdaNamespace:
+    """Asda (one of the UK's largest supermarket chains) search, product, category, categories, offers, stores, store and fuel_prices endpoints; the national online price with Rollback, was prices, multibuys and Asda Rewards values as shown by Asda, and petrol and diesel prices per Asda filling station near a postcode. GBP. 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: str,
+        *,
+        page: Optional[int] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "unit_price_asc", "unit_price_desc", "rating_desc"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search Asda (one of the UK's largest supermarket chains) groceries (asda.com, Great Britain, prices in GBP). Scavio fetches the public Asda page on request. Returns store, country, currency, language, query, actual_query, sort, page, page_size, total, total_pages, has_more, count, items [{position, product_id (the input of product), name, brand, pack_size, url, image, price, was_price (as shown by Asda; null when it shows none), offer_type (List, Rollback or Dropped, as shown), unit_price, unit_price_text, unit_of_measure, promotions [{promotion_id, name (e.g. Any 2 for £4), start, end, type}], rewards {type, value_pence, label (Asda Rewards value), end, store_inclusion_count} (as the listing carries it), rating, rating_count, label (e.g. New), label_start, label_end, sponsored, in_stock, stock_store_id (the store the stock figure is for), max_quantity, sold_by, category_path {category, department, aisle, shelf, shelf_id}}], suggestions [{term, hit_count}] (the shop's query suggestions), notes. A search with no match answers 200 with count 0. Prices, Rollback and was prices, multibuys and Asda Rewards values are listed as shown by Asda. Not available: review texts (product returns the aggregate rating), per-store or per-region prices (Asda's online price is national; stock varies by store) and George clothing. These pages take 10-60 s. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search text, as typed in the shop's search box, e.g. semi skimmed milk.
+            page: Page (1-100, default 1); total_pages says how deep the list goes.
+            sort: relevance (default), price_asc, price_desc, unit_price_asc, unit_price_desc (price per kg / unit) or rating_desc: the shop's own sort orders.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("asda_search", {"query": query, "page": page, "sort": sort}, extra)
+
+    async def product(
+        self,
+        product_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Asda product in full, by product id or link. Asda (one of the UK's largest supermarket chains) groceries (asda.com, Great Britain, prices in GBP). Scavio fetches the public Asda page on request. Returns store, country, currency, language, product_id_requested, product_id, name, brand, size, regulated_name, url, image, price, was_price (as shown by Asda), price_type (e.g. RollBack, Dropped & Locked), unit_price_text, rewards {value_pence, label} (Asda Rewards value as shown), gtin {value, type (gtin, or asda_internal_code on own-label lines)}, rating, rating_count, in_stock, orderable, store_availability {store_id, online, today, day_plus_1..4, after_4_days}, max_quantity, sold_by, category_path [{level, id, name}], ingredients, allergens [{allergen, level}], allergy_text, dietary {vegan, vegetarian, halal, kosher}, nutrition {table [{nutrient, headers, values}], per_100_basis, serving_size, per_100_and_serving [{name, per_100, per_serving}]}, storage, storage_type, preparation, origin [{label, country, country_code}], pack_type, manufacturer {name, address}, notes. Multibuy offers are not on the product page (search, category and offers return them). An id the shop does not have is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            product_id: An Asda product id (items[].product_id, the number at the end of the product link, e.g. 165468). Send product_id or url.
+            url: Or a product link: https://www.asda.com/groceries/product/<shelf>/<name>/<id>.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("asda_product", {"product_id": product_id, "url": url}, extra)
+
+    async def category(
+        self,
+        category: str,
+        *,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Asda aisle's or shelf's products by path or link, with paging. Asda (one of the UK's largest supermarket chains) groceries (asda.com, Great Britain, prices in GBP). Scavio fetches the public Asda page on request. Returns store, country, currency, language, category, url, level (aisle or shelf), landing false, page, page_size, total, total_pages, has_more, count, items [{position, product_id (the input of product), name, brand, pack_size, url, image, price, was_price (as shown by Asda; null when it shows none), offer_type (List, Rollback or Dropped, as shown), unit_price, unit_price_text, unit_of_measure, promotions [{promotion_id, name (e.g. Any 2 for £4), start, end, type}], rewards {type, value_pence, label (Asda Rewards value), end, store_inclusion_count} (as the listing carries it), rating, rating_count, label (e.g. New), label_start, label_end, sponsored, in_stock, stock_store_id (the store the stock figure is for), max_quantity, sold_by, category_path {category, department, aisle, shelf, shelf_id}}], notes. A category or department path is a landing page on the shop: it answers level category or department, landing true, and its departments [{id, name, slug, path, url}] or aisles [{id, name, slug, path, url, shelves}] instead of products. A path the shop does not have is a charged 404. These pages take 10-60 s. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A category path as categories returns it (e.g. chilled-food/milk-butter-cream-eggs/fresh-milk; aisle or shelf paths answer products, a category or department path answers its landing list) or an asda.com groceries category link.
+            page: Page (1-100, default 1); total_pages says how deep the list goes.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("asda_category", {"category": category, "page": page}, extra)
+
+    async def categories(
+        self,
+        *,
+        department_id: Optional[Union[str, int]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The Asda grocery menu. Asda (one of the UK's largest supermarket chains) groceries (asda.com, Great Britain, prices in GBP). Scavio fetches the public Asda page on request. Returns store, country, currency, language, count, categories [{id, name, slug, path, url, departments [{id, name, slug, path, url}]}], notes. With department_id: department {id, name, path, url}, category, count, aisles [{id, name, slug, path, url, shelves [{id, name, slug, path, url}]}]. path is the input of category. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            department_id: A department id (categories[].departments[].id, e.g. 1215339432024) to list its aisles and shelves; omit for the top menu.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("asda_categories", {"department_id": department_id}, extra)
+
+    async def offers(
+        self,
+        *,
+        type: Optional[Literal["multibuys", "rollback"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Asda's offer lists, a page at a time: type multibuys (Any 2 for £4, 3 for £10 ... with each row's offer text and dates in promotions[]) or rollback (Rollback prices with the was price as shown by Asda). Asda (one of the UK's largest supermarket chains) groceries (asda.com, Great Britain, prices in GBP). Scavio fetches the public Asda page on request. Returns store, country, currency, language, type, page, page_size, total, total_pages, has_more, count, items [{position, product_id (the input of product), name, brand, pack_size, url, image, price, was_price (as shown by Asda; null when it shows none), offer_type (List, Rollback or Dropped, as shown), unit_price, unit_price_text, unit_of_measure, promotions [{promotion_id, name (e.g. Any 2 for £4), start, end, type}], rewards {type, value_pence, label (Asda Rewards value), end, store_inclusion_count} (as the listing carries it), rating, rating_count, label (e.g. New), label_start, label_end, sponsored, in_stock, stock_store_id (the store the stock figure is for), max_quantity, sold_by, category_path {category, department, aisle, shelf, shelf_id}}], notes. These pages take 10-60 s. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            type: multibuys (default: Any 2 for £4, 3 for £10 ...) or rollback (Rollback prices).
+            page: Page (1-100, default 1); total_pages says how deep the list goes.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("asda_offers", {"type": type, "page": page}, extra)
+
+    async def stores(
+        self,
+        postcode: str,
+        *,
+        radius: Optional[int] = None,
+        offset: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Asda stores near a UK postcode or town, nearest at the top, 10 per answer. Asda (one of the UK's largest supermarket chains) groceries (asda.com, Great Britain, prices in GBP). Scavio fetches the public Asda page on request. Returns store, country, currency, language, postcode, radius_miles, offset, total, count, has_more, search_location {postal_code, region, country_code, latitude, longitude}, stores [{position, store_id, name, format (Superstore, Supermarket, Express, Supercentre, Living, George...), closed, address {line1, line2, line3, city, region, postal_code, country_code}, phone, phone_international (the store's public number), latitude, longitude, distance_miles, distance_km, hours [{day, closed, intervals [{open, close}]}], holiday_hours [{date, closed, intervals}], services, facilities, petrol_station, fuel_prices {unit, unleaded, diesel, super_unleaded, super_diesel, effective_date, note}, store_path, store_page}], notes. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            postcode: A UK postcode or town (e.g. LS11 5AD, EH1 1YZ, Cardiff).
+            radius: Search radius in miles, 1 to 50 (default 25).
+            offset: Stores to skip, nearest at the top: 0, 10, 20... up to 490.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("asda_stores", {"postcode": postcode, "radius": radius, "offset": offset}, extra)
+
+    async def store(
+        self,
+        store: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Asda store page by link or path. Asda (one of the UK's largest supermarket chains) groceries (asda.com, Great Britain, prices in GBP). Scavio fetches the public Asda page on request. Returns store, country, currency, language, store_path_requested, store_id, name, format, closed, address, phone, phone_international, latitude, longitude, hours, holiday_hours, services, facilities, petrol_station, fuel_prices, store_path, store_page, notes. A store page the shop does not have is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            store: A store page link (stores[].store_page) or its path region/city/store (stores[].store_path, e.g. wales/cardiff/capital-retail-park-leckwith-road).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("asda_store", {"store": store}, extra)
+
+    async def fuel_prices(
+        self,
+        postcode: str,
+        *,
+        radius: Optional[int] = None,
+        offset: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Asda filling-station fuel prices near a UK postcode or town: the 20 closest Asda stores from offset are searched and those with fuel prices are listed. Asda (one of the UK's largest supermarket chains) groceries (asda.com, Great Britain, prices in GBP). Scavio fetches the public Asda page on request. Returns store, country, currency, language, postcode, radius_miles, offset, total_stores, stores_searched, has_more, search_location, count, stations [{position, store_id, name, format, address, latitude, longitude, distance_miles, distance_km, unit (pence per litre), unleaded, diesel, super_unleaded, super_diesel, effective_date, note (Asda states the prices as correct at close of business the day before), store_path, store_page}], notes. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            postcode: A UK postcode or town (e.g. LS11 5AD, EH1 1YZ, Cardiff).
+            radius: Search radius in miles, 1 to 50 (default 25).
+            offset: Stores to skip, nearest at the top: 0, 20, 40... up to 490.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("asda_fuel_prices", {"postcode": postcode, "radius": radius, "offset": offset}, extra)
+
+class _AsyncMarktplaatsNamespace:
+    """Marktplaats (the Netherlands' largest classifieds marketplace) plus its Belgian sites 2dehands and 2ememain: search, browse, listing, seller, seller_listings, categories, suggestions and price_guide endpoints; asking prices in EUR, paid placements flagged, no private seller names or contact details. 1 credit (seller_listings page 2 and later up to 2)."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        *,
+        query: Optional[str] = None,
+        site: Optional[Literal["marktplaats.nl", "2dehands.be", "2ememain.be"]] = None,
+        category_id: Optional[Union[str, int]] = None,
+        condition: Optional[Literal["new", "refurbished", "as_good_as_new", "used", "not_working"]] = None,
+        attribute_ids: Optional[list[Union[str, int]]] = None,
+        price_min: Optional[Union[float, str]] = None,
+        price_max: Optional[Union[float, str]] = None,
+        postcode: Optional[str] = None,
+        distance_km: Optional[int] = None,
+        sort: Optional[Literal["relevance", "newest", "oldest", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search live ads on Marktplaats (marktplaats.nl, the Netherlands' largest classifieds marketplace) or its Belgian sites 2dehands.be (Dutch) and 2ememain.be (French), chosen with site; prices in EUR. Scavio fetches the public page on request. By keywords and/or a top-level category, with condition, facet values, an asking-price range (EUR), a postcode + radius and a sort (relevance, newest, oldest, price_asc, price_desc). Returns site, country, language, currency (EUR), query, suggested_query, category_id, sort, page, per_page, total, max_page (the site serves at most 167 pages), has_more, count, items [{position, id (the input of listing), title, description_snippet, price (euros as a number; null when the ad shows no amount), price_type (fixed, min_bid, fast_bid, see_description, free), currency, condition, delivery, attributes [{key, value}], city, country, distance_km (with a postcode), posted_label (as the site writes it: Vandaag, 27 nov 26...), image, image_count, category_id, l1_category_id, reserved, paid_placement, placement (top_ad, day_topper, top_block), seller {id, type (business for business ads, else null), business_name (business sellers only), verified}, url}], paid_placements (the paid block above the results, page 1), facets [{id, key, label, values [{id, key, label, count, selected}]}] (value ids are the input of attribute_ids / filter_value_id), categories [{id, key, name, parent_id, count, selected}], price_filter, filters_applied (what the site applied), notes. 30 per page. Sold listings and sold prices are not shown on the site. Private sellers' names, bidders, contact details, coordinates and licence plates are never returned. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, e.g. iphone 13. Send query or category_id (or both).
+            site: marktplaats.nl (default; Netherlands, Dutch), 2dehands.be (Belgium, Dutch) or 2ememain.be (Belgium, French). All EUR.
+            category_id: A top-level category id (categories[].id, e.g. 820 Telecommunicatie). For a subcategory use browse.
+            condition: new, refurbished, as_good_as_new, used or not_working (the site's condition filter).
+            attribute_ids: Facet value ids from facets[].values[].id (e.g. 34 = shipping offered), at most 10.
+            price_min: Lowest asking price in euros, e.g. 50.
+            price_max: Highest asking price in euros, e.g. 200.
+            postcode: A postcode in the site's country (NL 1234AB, BE 1234), with distance_km: results near it, each with distance_km.
+            distance_km: Radius around postcode in km (1-250; with postcode).
+            sort: relevance, newest, oldest, price_asc or price_desc. Without it: the site's own order.
+            page: Page (1-167), 30 per page.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("marktplaats_search", {"query": query, "site": site, "category_id": category_id, "condition": condition, "attribute_ids": attribute_ids, "price_min": price_min, "price_max": price_max, "postcode": postcode, "distance_km": distance_km, "sort": sort, "page": page}, extra)
+
+    async def browse(
+        self,
+        category: str,
+        subcategory: str,
+        *,
+        site: Optional[Literal["marktplaats.nl", "2dehands.be", "2ememain.be"]] = None,
+        filter_value_id: Optional[Union[str, int]] = None,
+        query: Optional[str] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A subcategory's listing page on Marktplaats (marktplaats.nl, the Netherlands' largest classifieds marketplace) or its Belgian sites 2dehands.be (Dutch) and 2ememain.be (French), chosen with site; prices in EUR. Scavio fetches the public page on request. The subcategory, one facet value (filter_value_id), keywords and paging, as the category page serves them. Returns site, country, language, currency (EUR), category, subcategory, filter_value_id, filter_applied, query, page, per_page, total, max_page, has_more, count, items [{position, id (the input of listing), title, description_snippet, price (euros as a number; null when the ad shows no amount), price_type (fixed, min_bid, fast_bid, see_description, free), currency, condition, delivery, attributes [{key, value}], city, country, distance_km (with a postcode), posted_label (as the site writes it: Vandaag, 27 nov 26...), image, image_count, category_id, l1_category_id, reserved, paid_placement, placement (top_ad, day_topper, top_block), seller {id, type (business for business ads, else null), business_name (business sellers only), verified}, url}], paid_placements, stats {total, average_asking_price, top_facets}, facets [{id, key, label, values [{id, key, label, count, selected}]}] (value ids are the input of attribute_ids / filter_value_id), categories [{id, key, name, parent_id, count, selected}], notes. The category page has no sort or distance option (search takes them, by top-level category). Private sellers' names, bidders, contact details, coordinates and licence plates are never returned. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A top-level category key (categories[].key on the same site, e.g. fietsen-en-brommers; keys are in the site's language).
+            subcategory: A subcategory key of that category (categories with category_id lists them, e.g. fietsen-dames-damesfietsen).
+            site: marktplaats.nl (default; Netherlands, Dutch), 2dehands.be (Belgium, Dutch) or 2ememain.be (Belgium, French). All EUR.
+            filter_value_id: One facet value id of the subcategory (facets[].values[].id, e.g. 3408 = Batavus).
+            query: Keywords within the subcategory, e.g. gazelle.
+            page: Page (1-167), 30 per page.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("marktplaats_browse", {"category": category, "subcategory": subcategory, "site": site, "filter_value_id": filter_value_id, "query": query, "page": page}, extra)
+
+    async def listing(
+        self,
+        id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        site: Optional[Literal["marktplaats.nl", "2dehands.be", "2ememain.be"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One ad on Marktplaats (marktplaats.nl, the Netherlands' largest classifieds marketplace) or its Belgian sites 2dehands.be (Dutch) and 2ememain.be (French), chosen with site; prices in EUR. Scavio fetches the public page on request. By id or link. Returns site, country, language, currency (EUR), id_requested, id_matches, id, title, description (phone numbers, emails and licence plates removed), description_truncated, price (euros as a number; null when the ad shows no amount), price_type (fixed, min_bid, fast_bid, see_description, free), currency, condition, ad_type, bidding {enabled, minimum_next_bid, bid_count, bids [{amount, placed_at}]} (amounts and times only, never who bid), views, favorites, posted_at, reserved, buy_it_now, buyer_protection, category {id, name, full_name, parent_id, parent_name}, attributes [{label, value}], vehicle (cars: make, model, trim, year, mileage_km, fuel, transmission, body_type, power_hp, apk_expiry...; never the plate), shipping {delivery, options [{method, option, size_limit, carrier, price, price_text}], labels}, location {city, country}, seller {id, type (private or business), business_name (business only), member_for_years, member_for_text}, images, image_count, url, notes. A sold or removed ad is a charged 404. Private sellers' names, bidders, contact details, coordinates and licence plates are never returned. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: A listing id (items[].id: m or a followed by digits, e.g. m2473524999). Send id or url.
+            url: An ad link from one of the three sites, instead of id (the link decides the site).
+            site: marktplaats.nl (default; Netherlands, Dutch), 2dehands.be (Belgium, Dutch) or 2ememain.be (Belgium, French). All EUR.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("marktplaats_listing", {"id": id, "url": url, "site": site}, extra)
+
+    async def seller(
+        self,
+        seller_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        site: Optional[Literal["marktplaats.nl", "2dehands.be", "2ememain.be"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One seller on Marktplaats (marktplaats.nl, the Netherlands' largest classifieds marketplace) or its Belgian sites 2dehands.be (Dutch) and 2ememain.be (French), chosen with site; prices in EUR. Scavio fetches the public page on request. By id or link. Returns site, country, language, currency (EUR), seller_id_requested, id, type (private or business), business_name (business only), member_since, member_for_text, rating, review_count, city, city_source (profile, or listings: the one city all its live listings show), verified, url (business only), listings_total, notes. A private seller: id, member since, rating, review count and city only. A business seller's address, phone, email, chamber-of-commerce number and staff are never returned. Review texts are not returned. An unknown seller is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            seller_id: A seller id (items[].seller.id, e.g. 19190757). Send seller_id or url.
+            url: A seller link from one of the three sites (/u/<name>/<id>/), instead of seller_id.
+            site: marktplaats.nl (default; Netherlands, Dutch), 2dehands.be (Belgium, Dutch) or 2ememain.be (Belgium, French). All EUR.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("marktplaats_seller", {"seller_id": seller_id, "url": url, "site": site}, extra)
+
+    async def seller_listings(
+        self,
+        seller_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        site: Optional[Literal["marktplaats.nl", "2dehands.be", "2ememain.be"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A seller's live ads on Marktplaats (marktplaats.nl, the Netherlands' largest classifieds marketplace) or its Belgian sites 2dehands.be (Dutch) and 2ememain.be (French), chosen with site; prices in EUR. Scavio fetches the public page on request. By seller id or link, 30 per page. Returns site, country, language, currency (EUR), seller {id, type, business_name}, page, per_page, total, max_page, has_more, count, items [{position, id (the input of listing), title, description_snippet, price (euros as a number; null when the ad shows no amount), price_type (fixed, min_bid, fast_bid, see_description, free), currency, condition, delivery, attributes [{key, value}], city, country, distance_km (with a postcode), posted_label (as the site writes it: Vandaag, 27 nov 26...), image, image_count, category_id, l1_category_id, reserved, paid_placement, placement (top_ad, day_topper, top_block), seller {id, type (business for business ads, else null), business_name (business sellers only), verified}, url}], notes. Private sellers' names, bidders, contact details, coordinates and licence plates are never returned. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit on page 1. Page 2 and later: 2 credits when the request's link does not
+        carry the seller's current link name (the seller page is read twice), else 1.
+        credits_used in the response is the exact charge. Returns the API response as a dict.
+
+        Args:
+            seller_id: A seller id (items[].seller.id, e.g. 19190757). Send seller_id or url.
+            url: A seller link from one of the three sites (/u/<name>/<id>/), instead of seller_id.
+            site: marktplaats.nl (default; Netherlands, Dutch), 2dehands.be (Belgium, Dutch) or 2ememain.be (Belgium, French). All EUR.
+            page: Page (1-167), 30 per page.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("marktplaats_seller_listings", {"seller_id": seller_id, "url": url, "site": site, "page": page}, extra)
+
+    async def categories(
+        self,
+        *,
+        site: Optional[Literal["marktplaats.nl", "2dehands.be", "2ememain.be"]] = None,
+        category_id: Optional[Union[str, int]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The category tree of Marktplaats (marktplaats.nl, the Netherlands' largest classifieds marketplace) or its Belgian sites 2dehands.be (Dutch) and 2ememain.be (French), chosen with site; prices in EUR. Scavio fetches the public page on request. Without category_id the top-level categories [{id, key, name}]; with a top-level category_id its subcategories [{id, key, name, parent_id, count}] with live listing counts. Returns site, country, language, currency (EUR), category_id, parent, total, count, categories, notes. Ids are the same on all three sites; keys (the input of browse) and names are in each site's language. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            site: marktplaats.nl (default; Netherlands, Dutch), 2dehands.be (Belgium, Dutch) or 2ememain.be (Belgium, French). All EUR.
+            category_id: A top-level category id (e.g. 445): its subcategories with live listing counts. Without it: the top-level categories.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("marktplaats_categories", {"site": site, "category_id": category_id}, extra)
+
+    async def suggestions(
+        self,
+        prefix: str,
+        *,
+        site: Optional[Literal["marktplaats.nl", "2dehands.be", "2ememain.be"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The search box's suggestions on Marktplaats (marktplaats.nl, the Netherlands' largest classifieds marketplace) or its Belgian sites 2dehands.be (Dutch) and 2ememain.be (French), chosen with site; prices in EUR. Scavio fetches the public page on request. For typed text. Returns site, country, language, currency (EUR), prefix, count, suggestions [{position, text, category_id, category_name, parent_id, parent_name}], notes. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            prefix: What a visitor has typed in the search box, e.g. fatb.
+            site: marktplaats.nl (default; Netherlands, Dutch), 2dehands.be (Belgium, Dutch) or 2ememain.be (Belgium, French). All EUR.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("marktplaats_suggestions", {"prefix": prefix, "site": site}, extra)
+
+    async def price_guide(
+        self,
+        query: str,
+        *,
+        site: Optional[Literal["marktplaats.nl"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The asking-price range of current ads similar to a query on marktplaats.nl, as its search page shows it. Scavio fetches the public page on request. Returns site, country, language, currency (EUR), query, total_results, count, bands [{band (low, mid, high), label, min_price, max_price, average_price, similar_ads_count}] (euros), notes. Asking prices of live ads, not sold prices or a market value. marktplaats.nl only (400 for the Belgian sites). 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: What to price, e.g. playstation 5.
+            site: marktplaats.nl only.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("marktplaats_price_guide", {"query": query, "site": site}, extra)

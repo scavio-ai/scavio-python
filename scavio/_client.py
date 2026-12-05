@@ -22,6 +22,7 @@ from ._namespaces_sync import (
     _ApartmentlistNamespace,
     _AppStoreNamespace,
     _ArgosNamespace,
+    _AsdaNamespace,
     _AshleyNamespace,
     _AsosNamespace,
     _AtacadaoNamespace,
@@ -39,6 +40,7 @@ from ._namespaces_sync import (
     _BoticarioNamespace,
     _BringatrailerNamespace,
     _BstockNamespace,
+    _BunningsNamespace,
     _BuscapeNamespace,
     _CanadianTireNamespace,
     _CapterraNamespace,
@@ -54,6 +56,7 @@ from ._namespaces_sync import (
     _ChatGPTNamespace,
     _ChewyNamespace,
     _CobasiNamespace,
+    _ColesNamespace,
     _CompaniesHouseNamespace,
     _CompanyNamespace,
     _CompassNamespace,
@@ -118,6 +121,7 @@ from ._namespaces_sync import (
     _MagaluNamespace,
     _MaisonsDuMondeNamespace,
     _MarksNamespace,
+    _MarktplaatsNamespace,
     _McmasterNamespace,
     _MediaExpertNamespace,
     _MeijerNamespace,
@@ -168,6 +172,7 @@ from ._namespaces_sync import (
     _RockautoNamespace,
     _RonaNamespace,
     _RscomponentsNamespace,
+    _SainsburysNamespace,
     _SaksNamespace,
     _SallybeautyNamespace,
     _SamsClubNamespace,
@@ -183,6 +188,7 @@ from ._namespaces_sync import (
     _TargetNamespace,
     _TcgplayerNamespace,
     _TerabyteNamespace,
+    _TescoNamespace,
     _ThreadsNamespace,
     _ThredupNamespace,
     _ThriftbooksNamespace,
@@ -206,6 +212,7 @@ from ._namespaces_sync import (
     _WayfairNamespace,
     _WholeFoodsNamespace,
     _WilliamssonomaNamespace,
+    _WoolworthsNamespace,
     _XNamespace,
     _YelpNamespace,
     _YesstyleNamespace,
@@ -483,6 +490,13 @@ class ScavioClient:
         self.alibaba = _AlibabaNamespace(self)
         self.alibaba1688 = _Alibaba1688Namespace(self)
         self.mercato = _MercatoNamespace(self)
+        self.coles = _ColesNamespace(self)
+        self.woolworths = _WoolworthsNamespace(self)
+        self.bunnings = _BunningsNamespace(self)
+        self.tesco = _TescoNamespace(self)
+        self.sainsburys = _SainsburysNamespace(self)
+        self.asda = _AsdaNamespace(self)
+        self.marktplaats = _MarktplaatsNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------
