@@ -762,6 +762,7 @@ BODY_PRICED_KEYS = {
     "whatnot_listing",
     "grailed_search",
     "grailed_seller_listings",
+    "curtsy_product",
 }
 
 
@@ -16648,5 +16649,328 @@ def test_gap14_grailed_docstrings_state_the_credits(module):
             assert "Costs 1 credit for pages 1-5, 2 for pages 6-10" in doc
         elif method == "seller_listings":
             assert "Costs 1 credit by listing_id or url, 2 by seller_id." in doc
+        else:
+            assert "Costs 1 credit. Returns" in doc, method
+
+
+# --- gap batch 14 2026-12-05: Curtsy ---
+
+GAP14_CURTSY = {
+    "search": ("search", 1, 180.0),
+    "product": ("product", 1, 180.0),
+    "similar": ("similar", 1, 180.0),
+    "brand": ("brand", 1, 180.0),
+    "category": ("category", 1, 180.0),
+    "collection": ("collection", 1, 180.0),
+    "closet": ("closet", 1, 180.0),
+    "seller_reviews": ("seller-reviews", 1, 180.0),
+    "brands": ("brands", 1, 180.0),
+    "categories": ("categories", 1, 180.0),
+    "suggestions": ("suggestions", 1, 180.0),
+    "trending": ("trending", 1, 180.0),
+}
+GAP14_CURTSY_ONE_OF = {
+    "curtsy_product": (("id", "url"),),
+    "curtsy_similar": (("id", "url"),),
+    "curtsy_collection": (("id", "url"),),
+}
+GAP14_CURTSY_LIST = "Optional[Union[str, list[str]]]"
+GAP14_CURTSY_FILTERS = {
+    "size",
+    "shoe_size",
+    "pant_size",
+    "color",
+    "price_min",
+    "price_max",
+    "nwt",
+    "free_shipping",
+    "occasion",
+    "formality",
+    "length",
+    "sleeve",
+}
+
+
+def test_gap14_curtsy_paths_credits_timeouts():
+    """Every endpoint: path, credits, timeout floor, one-of and copy rules."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "curtsy"}
+    assert sorted(eps) == sorted(GAP14_CURTSY)
+    for method, (segment, credits, floor) in GAP14_CURTSY.items():
+        ep = eps[method]
+        assert ep.key == f"curtsy_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/curtsy/{segment}", ep.key
+        assert ep.credits == credits, ep.key
+        assert (ep.credits_note is not None) == (method == "product"), ep.key
+        assert ep.min_timeout == floor, ep.key
+        assert tuple(tuple(g) for g in ep.one_of) == GAP14_CURTSY_ONE_OF.get(ep.key, ()), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset|machine learning)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        banned_words = (
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "allow a client",
+            "scrape.do",
+            "next.js",
+            "hidden fee",
+            "cheapest",
+            "real discount",
+            "saving",
+            "market value",
+            "resale value",
+            "deep link",
+            "username",
+        )
+        for word in banned_words:
+            assert word not in text, (ep.key, word)
+        assert "fetches the public curtsy page" in text, ep.key
+        if method == "product":
+            assert ep.credits_note.startswith("Costs 1 credit; 2 with include_comments"), ep.key
+        else:
+            assert "1 credit" in text, ep.key
+
+
+def test_gap14_curtsy_fees_and_sellers_are_as_shown():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "curtsy"}
+    fee = "price_with_fees (the price with Curtsy's buyer fee, as shown by Curtsy)"
+    for method in ("search", "product", "brand", "category", "collection", "closet", "similar"):
+        assert fee in eps[method].summary, method
+    stats = "only the seller id and the closet's public stats are returned"
+    for method in ("search", "product", "closet"):
+        assert stats in eps[method].summary, method
+    assert "The reviewer is never returned" in eps["seller_reviews"].summary
+    assert "private_dropped" in eps["seller_reviews"].summary
+    assert "Sold listings are not shown on Curtsy without an account" in eps["search"].summary
+    assert "uncharged 502" in eps["brand"].summary
+
+
+def test_gap14_curtsy_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "curtsy"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    def first_positional(ep):
+        return ep.positional_optional_params[0].name
+
+    assert req(eps["search"]) == ["query"]
+    assert req(eps["brand"]) == ["brand"]
+    assert req(eps["category"]) == ["category"]
+    assert req(eps["closet"]) == ["seller_id"]
+    assert req(eps["seller_reviews"]) == ["seller_id"]
+    assert req(eps["suggestions"]) == ["query"]
+    for method in ("product", "similar", "collection", "brands", "categories", "trending"):
+        assert req(eps[method]) == [], method
+    for method in ("product", "similar", "collection"):
+        assert first_positional(eps[method]) == "id", method
+    assert first_positional(eps["brands"]) == "letter"
+    search_names = {"query", "category", "brand_id", "page", "sort"} | GAP14_CURTSY_FILTERS
+    assert names(eps["search"]) == search_names
+    assert names(eps["brand"]) == {"brand", "category", "page", "sort"} | GAP14_CURTSY_FILTERS
+    assert names(eps["category"]) == {"category", "page", "sort"} | GAP14_CURTSY_FILTERS
+    assert names(eps["product"]) == {"id", "url", "include_comments"}
+    assert names(eps["similar"]) == {"id", "url"}
+    assert names(eps["collection"]) == {"id", "slug", "url", "page", "sort"}
+    assert names(eps["closet"]) == {"seller_id", "page"}
+    assert names(eps["seller_reviews"]) == {"seller_id"}
+    assert names(eps["brands"]) == {"letter"}
+    assert names(eps["suggestions"]) == {"query"}
+    assert names(eps["categories"]) == set()
+    assert names(eps["trending"]) == set()
+    sort = 'Optional[Literal["featured", "recent", "popularity", "price_asc", "price_desc"]]'
+    for method in ("search", "brand", "category", "collection"):
+        assert ann(eps[method], "sort") == sort, method
+        assert ann(eps[method], "page") == "Optional[int]", method
+    list_fields = sorted(GAP14_CURTSY_FILTERS - {"price_min", "price_max", "nwt", "free_shipping"})
+    for field in list_fields:
+        assert ann(eps["search"], field) == GAP14_CURTSY_LIST, field
+    assert ann(eps["search"], "brand_id") == GAP14_CURTSY_LIST
+    assert ann(eps["search"], "price_min") == "Optional[float]"
+    assert ann(eps["search"], "nwt") == "Optional[bool]"
+    assert ann(eps["product"], "include_comments") == "Optional[bool]"
+    assert ann(eps["product"], "id") == "Optional[str]"
+    assert ann(eps["closet"], "seller_id") == "str"
+    assert eps["product"].credits_note.endswith("credits_used in the response is the exact charge.")
+
+
+GAP14_CURTSY_WIRE = [
+    ("search", {"query": "red dress"}),
+    (
+        "search",
+        {
+            "query": "red dress",
+            "sort": "price_asc",
+            "category": "clothing > dresses, jumpsuits & sets > dress",
+            "brand_id": ["atwxW4EuDt", "Xv6VMC4Huu"],
+            "size": ["S", "M"],
+            "color": "red",
+            "price_min": 5,
+            "price_max": 60.5,
+            "nwt": True,
+            "free_shipping": False,
+            "occasion": "cocktail party",
+            "page": 2,
+        },
+    ),
+    ("product", {"id": "XKLVmgckr0"}),
+    ("product", {"id": "XKLVmgckr0", "include_comments": True}),
+    ("product", {"url": "https://curtsyapp.com/item/free-people-barrel-flare-jeans/XKLVmgckr0"}),
+    ("similar", {"id": "XKLVmgckr0"}),
+    ("similar", {"url": "https://curtsyapp.com/item/free-people-barrel-flare-jeans/XKLVmgckr0"}),
+    ("brand", {"brand": "free-people"}),
+    (
+        "brand",
+        {
+            "brand": "Free People",
+            "category": "/jeans-and-denim",
+            "pant_size": "26",
+            "sort": "recent",
+        },
+    ),
+    ("category", {"category": "/footwear", "size": "8"}),
+    ("category", {"category": "/footwear/boots", "shoe_size": ["7", "7.5"], "page": 3}),
+    ("collection", {"id": "NJWfxwpxrH", "slug": "hiking-layers"}),
+    (
+        "collection",
+        {"url": "https://curtsyapp.com/collection/hiking-layers/NJWfxwpxrH", "sort": "popularity"},
+    ),
+    ("closet", {"seller_id": "0C7Dv1HWNQ"}),
+    ("closet", {"seller_id": "https://curtsyapp.com/closet/0C7Dv1HWNQ", "page": 2}),
+    ("seller_reviews", {"seller_id": "vY8q0ubhYQ"}),
+    ("brands", {}),
+    ("brands", {"letter": "f"}),
+    ("categories", {}),
+    ("suggestions", {"query": "lulu"}),
+    ("trending", {}),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs"), GAP14_CURTSY_WIRE)
+def test_gap14_curtsy_wire(method, kwargs, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.curtsy, method)(**kwargs)
+    segment, _credits, floor = GAP14_CURTSY[method]
+    assert seen == [(f"/api/v1/curtsy/{segment}", kwargs, floor)]
+
+
+def test_gap14_curtsy_every_endpoint_has_a_wire_case():
+    assert {m for m, _ in GAP14_CURTSY_WIRE} == set(GAP14_CURTSY)
+
+
+def test_gap14_curtsy_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    ct = client.curtsy
+    ct.search("red dress", sort="price_asc")
+    ct.product("XKLVmgckr0", include_comments=True)
+    ct.similar("XKLVmgckr0")
+    ct.brand("free-people")
+    ct.category("/footwear", size="8")
+    ct.collection("NJWfxwpxrH", slug="hiking-layers")
+    ct.closet("0C7Dv1HWNQ")
+    ct.seller_reviews("vY8q0ubhYQ")
+    ct.brands("f")
+    ct.categories()
+    ct.suggestions("lulu")
+    ct.trending()
+    assert seen == [
+        ("/api/v1/curtsy/search", {"query": "red dress", "sort": "price_asc"}),
+        ("/api/v1/curtsy/product", {"id": "XKLVmgckr0", "include_comments": True}),
+        ("/api/v1/curtsy/similar", {"id": "XKLVmgckr0"}),
+        ("/api/v1/curtsy/brand", {"brand": "free-people"}),
+        ("/api/v1/curtsy/category", {"category": "/footwear", "size": "8"}),
+        ("/api/v1/curtsy/collection", {"id": "NJWfxwpxrH", "slug": "hiking-layers"}),
+        ("/api/v1/curtsy/closet", {"seller_id": "0C7Dv1HWNQ"}),
+        ("/api/v1/curtsy/seller-reviews", {"seller_id": "vY8q0ubhYQ"}),
+        ("/api/v1/curtsy/brands", {"letter": "f"}),
+        ("/api/v1/curtsy/categories", {}),
+        ("/api/v1/curtsy/suggestions", {"query": "lulu"}),
+        ("/api/v1/curtsy/trending", {}),
+    ]
+
+
+def test_gap14_curtsy_one_of_is_enforced():
+    client = ScavioClient(api_key="sk_test")
+    for method in ("product", "similar", "collection"):
+        with pytest.raises(ScavioError):
+            getattr(client.curtsy, method)()
+    with pytest.raises(ScavioError):
+        client.curtsy.product(include_comments=True)
+    with pytest.raises(ScavioError):
+        client.curtsy.collection(slug="hiking-layers")
+
+
+def test_gap14_curtsy_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    client = AsyncScavioClient(api_key="sk_test")
+    asyncio.run(client.curtsy.search("red dress", page=2))
+    asyncio.run(client.curtsy.trending())
+    asyncio.run(client.curtsy.product("XKLVmgckr0", include_comments=True))
+    assert seen == [
+        ("/api/v1/curtsy/search", {"query": "red dress", "page": 2}, 180.0),
+        ("/api/v1/curtsy/trending", {}, 180.0),
+        ("/api/v1/curtsy/product", {"id": "XKLVmgckr0", "include_comments": True}, 180.0),
+    ]
+
+
+def test_gap14_curtsy_keeps_a_longer_client_timeout(monkeypatch):
+    seen: list[float] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(timeout)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ScavioClient(api_key="sk_test", timeout=300.0).curtsy.product("XKLVmgckr0")
+    assert seen == [300.0]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap14_curtsy_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_CurtsyNamespace", None) or mod._AsyncCurtsyNamespace
+    for method in GAP14_CURTSY:
+        doc = getattr(cls, method).__doc__
+        if method == "product":
+            assert "Costs 1 credit; 2 with include_comments" in doc
         else:
             assert "Costs 1 credit. Returns" in doc, method

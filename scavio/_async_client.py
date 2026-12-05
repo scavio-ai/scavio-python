@@ -69,6 +69,7 @@ from ._namespaces_async import (
     _AsyncCostcoNamespace,
     _AsyncCultbeautyNamespace,
     _AsyncCurrysNamespace,
+    _AsyncCurtsyNamespace,
     _AsyncCvsNamespace,
     _AsyncDafitiNamespace,
     _AsyncDartyNamespace,
@@ -534,6 +535,7 @@ class AsyncScavioClient:
         self.discogs = _AsyncDiscogsNamespace(self)
         self.whatnot = _AsyncWhatnotNamespace(self)
         self.grailed = _AsyncGrailedNamespace(self)
+        self.curtsy = _AsyncCurtsyNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

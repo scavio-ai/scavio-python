@@ -244,6 +244,7 @@ __all__ = [
     "_AsyncDiscogsNamespace",
     "_AsyncWhatnotNamespace",
     "_AsyncGrailedNamespace",
+    "_AsyncCurtsyNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -45909,3 +45910,300 @@ class _AsyncGrailedNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("grailed_categories", {}, extra)
+
+class _AsyncCurtsyNamespace:
+    """Curtsy (curtsyapp.com, the US women's clothing resale app; US listings in USD) search, product, similar, brand, category, collection, closet, seller_reviews, brands, categories, suggestions and trending endpoints; prices as shown by Curtsy, price_with_fees the price with Curtsy's buyer fee as shown by Curtsy, listings for sale only (no sold prices), sellers by id with their public closet stats only, and never who wrote a review or a comment. 1 credit each; product with include_comments 2."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: str,
+        *,
+        category: Optional[str] = None,
+        brand_id: Optional[Union[str, list[str]]] = None,
+        page: Optional[int] = None,
+        sort: Optional[Literal["featured", "recent", "popularity", "price_asc", "price_desc"]] = None,
+        size: Optional[Union[str, list[str]]] = None,
+        shoe_size: Optional[Union[str, list[str]]] = None,
+        pant_size: Optional[Union[str, list[str]]] = None,
+        color: Optional[Union[str, list[str]]] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        nwt: Optional[bool] = None,
+        free_shipping: Optional[bool] = None,
+        occasion: Optional[Union[str, list[str]]] = None,
+        formality: Optional[Union[str, list[str]]] = None,
+        length: Optional[Union[str, list[str]]] = None,
+        sleeve: Optional[Union[str, list[str]]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search Curtsy (curtsyapp.com, the US women's clothing resale app; US listings, USD). Scavio fetches the public Curtsy page on request. Keywords, with sort (featured, recent, popularity, price_asc, price_desc) and page, optionally within a category (path) or brands (brand_id). Filters: size (sent as a shoe or pant size on footwear and bottoms, the way Curtsy filters them), shoe_size, pant_size, color, price_min, price_max, nwt, free_shipping, occasion, formality, length, sleeve. Returns country, currency, query, page_type (search, or brand when the words are a brand), redirected_to (the Curtsy page the search opens), brand, category, brand_id, sort, filters, page, page_size (24), count, has_more (Curtsy shows no totals: true when the page came back full or nearly full, 20+), items [{position, id (the input of product and similar), title, url, brand, size, size_category, nwt, price, price_with_fees (the price with Curtsy's buyer fee, as shown by Curtsy), retail_price (the original retail price as entered on the listing), shipping_price, free_shipping, loves, posted_at, posted_ago, image, image_count, seller_id (the input of closet and seller-reviews), badges {hot, steal, new, just_listed}, price_drop {percent, amount} (when Curtsy shows its price-drop badge), attributes (text-search listings: category levels, color, sleeve, length, formality, occasion, season, style, tags), withheld}], notes. Sold listings are not shown on Curtsy without an account. Sellers are private individuals: only the seller id and the closet's public stats are returned, never a name, photo, birthday, location, social handle, bio or body measurement; text that names a person is withheld. 1 credit. Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, as typed in the Curtsy search box (a brand name opens that brand's listings).
+            category: Restrict to a category: its path as the categories endpoint spells it (categories[].path, e.g. footwear or "clothing > dresses, jumpsuits & sets > dress").
+            brand_id: Restrict to brands: up to 5 Curtsy brand ids (brands[].id).
+            page: Page (1-100), 24 listings per page.
+            sort: featured (default), recent, popularity, price_asc or price_desc (Curtsy's own sorts).
+            size: Clothing size. On a footwear category it is sent as a shoe size and on bottoms (pants, jeans, skirts, shorts) as a pant size, the way Curtsy filters them (Curtsy answers nothing for the wrong size filter). One value, a list or a comma-separated string: XXS, XS, S, M, L, XL, XXL, 1X, 2X, 3X, 4X, 5X, XXS petite, XS petite, S petite, M petite, L petite, XL petite.
+            shoe_size: Shoe size (footwear). One value, a list or a comma-separated string: 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5.
+            pant_size: Pant size (bottoms). One value, a list or a comma-separated string: XS, S, M, L, XL, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34.
+            color: Color. One value, a list or a comma-separated string: black, gray, white, silver, gold, tan, brown, red, orange, yellow, green, blue, purple, pink.
+            price_min: Lowest listing price, US dollars.
+            price_max: Highest listing price, US dollars.
+            nwt: true: new with tags only.
+            free_shipping: true: listings with free shipping only.
+            occasion: Occasion. One value, a list or a comma-separated string: gameday, gala, prom, wedding, cocktail party, work / interview, day party, vacation.
+            formality: Formality. One value, a list or a comma-separated string: casual, semi-formal, business casual, very formal.
+            length: Length. One value, a list or a comma-separated string: mini, knee, midi, maxi, hi-lo.
+            sleeve: Sleeves. One value, a list or a comma-separated string: strapless, spaghetti straps, sleeveless, short, 3/4, long.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("curtsy_search", {"query": query, "category": category, "brand_id": brand_id, "page": page, "sort": sort, "size": size, "shoe_size": shoe_size, "pant_size": pant_size, "color": color, "price_min": price_min, "price_max": price_max, "nwt": nwt, "free_shipping": free_shipping, "occasion": occasion, "formality": formality, "length": length, "sleeve": sleeve}, extra)
+
+    async def product(
+        self,
+        id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        include_comments: Optional[bool] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Curtsy (curtsyapp.com, the US women's clothing resale app; US listings, USD). Scavio fetches the public Curtsy page on request; values are returned as shown by Curtsy. One Curtsy listing by id or link: country, currency, requested_id, id, url, title, brand {id, name, route}, category {id, name, route}, size, size_category, condition, nwt, color, description, price, price_with_fees (the price with Curtsy's buyer fee, as shown by Curtsy), retail_price (the original retail price as entered on the listing), shipping_price, buyer_fee, discount_percent, badges [{type, value}] (new, trending, great_deal / good_deal, cart_adds; as shown by Curtsy), offers_allowed, sold, available, availability, item_condition, loves, listed_ago, images, image_count, seller {seller_id, joined, last_seen, sales, purchases, positive_ratings, time_to_ship, response_time, loves, closet_url}, withheld, notes. include_comments adds comments [{type, text, date}] (2 credits; 1 when the comments do not answer, comments_read false). An unknown id is a charged 404. Sellers are private individuals: only the seller id and the closet's public stats are returned, never a name, photo, birthday, location, social handle, bio or body measurement; text that names a person is withheld. Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit; 2 with include_comments (the comments are one more read; when they do
+        not answer, the listing comes back without them, comments_read false, at 1 credit).
+        credits_used in the response is the exact charge. Returns the API response as a dict.
+
+        Args:
+            id: A Curtsy listing id (items[].id, 10 letters and digits).
+            url: A Curtsy listing link (https://curtsyapp.com/item/<title>/<id>), instead of id.
+            include_comments: true: add the listing's comments (text and date only; 2 credits).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("curtsy_product", {"id": id, "url": url, "include_comments": include_comments}, extra)
+
+    async def similar(
+        self,
+        id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Curtsy (curtsyapp.com, the US women's clothing resale app; US listings, USD). Scavio fetches the public Curtsy page on request; values are returned as shown by Curtsy. The listings Curtsy shows as similar to one listing (about 50): country, currency, id, count, items [{position, id (the input of product and similar), title, url, brand, size, size_category, nwt, price, price_with_fees (the price with Curtsy's buyer fee, as shown by Curtsy), retail_price (the original retail price as entered on the listing), shipping_price, free_shipping, loves, posted_at, posted_ago, image, image_count, seller_id (the input of closet and seller-reviews), badges {hot, steal, new, just_listed}, price_drop {percent, amount} (when Curtsy shows its price-drop badge), attributes (text-search listings: category levels, color, sleeve, length, formality, occasion, season, style, tags), withheld}], notes. 1 credit. Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: A Curtsy listing id (items[].id, 10 letters and digits).
+            url: A Curtsy listing link (https://curtsyapp.com/item/<title>/<id>), instead of id.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("curtsy_similar", {"id": id, "url": url}, extra)
+
+    async def brand(
+        self,
+        brand: str,
+        *,
+        category: Optional[str] = None,
+        page: Optional[int] = None,
+        sort: Optional[Literal["featured", "recent", "popularity", "price_asc", "price_desc"]] = None,
+        size: Optional[Union[str, list[str]]] = None,
+        shoe_size: Optional[Union[str, list[str]]] = None,
+        pant_size: Optional[Union[str, list[str]]] = None,
+        color: Optional[Union[str, list[str]]] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        nwt: Optional[bool] = None,
+        free_shipping: Optional[bool] = None,
+        occasion: Optional[Union[str, list[str]]] = None,
+        formality: Optional[Union[str, list[str]]] = None,
+        length: Optional[Union[str, list[str]]] = None,
+        sleeve: Optional[Union[str, list[str]]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Curtsy (curtsyapp.com, the US women's clothing resale app; US listings, USD). Scavio fetches the public Curtsy page on request; values are returned as shown by Curtsy. One brand's listings on Curtsy by route or name, optionally within a category, with sort, page and filters. Filters: size (sent as a shoe or pant size on footwear and bottoms, the way Curtsy filters them), shoe_size, pant_size, color, price_min, price_max, nwt, free_shipping, occasion, formality, length, sleeve. Returns country, currency, brand {id, name, route, url}, category, size_filter, sort, filters, page, page_size (24), count, has_more (Curtsy shows no totals: true when the page came back full or nearly full, 20+), items [{position, id (the input of product and similar), title, url, brand, size, size_category, nwt, price, price_with_fees (the price with Curtsy's buyer fee, as shown by Curtsy), retail_price (the original retail price as entered on the listing), shipping_price, free_shipping, loves, posted_at, posted_ago, image, image_count, seller_id (the input of closet and seller-reviews), badges {hot, steal, new, just_listed}, price_drop {percent, amount} (when Curtsy shows its price-drop badge), attributes (text-search listings: category levels, color, sleeve, length, formality, occasion, season, style, tags), withheld}], notes. On the largest brands Curtsy can take over a minute to sort by price: such a request ends in an uncharged 502 (recent, popularity and featured answer in seconds). An unknown brand is a charged 404. 1 credit. Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            brand: A Curtsy brand route (brands[].route, e.g. free-people), a brand name (Free People) or a brand link (https://curtsyapp.com/b/<route>).
+            category: Restrict to a category: its route (categories[].route, e.g. /jeans-and-denim or /footwear/boots).
+            page: Page (1-100), 24 listings per page.
+            sort: featured (default), recent, popularity, price_asc or price_desc (Curtsy's own sorts).
+            size: Clothing size. On a footwear category it is sent as a shoe size and on bottoms (pants, jeans, skirts, shorts) as a pant size, the way Curtsy filters them (Curtsy answers nothing for the wrong size filter). One value, a list or a comma-separated string: XXS, XS, S, M, L, XL, XXL, 1X, 2X, 3X, 4X, 5X, XXS petite, XS petite, S petite, M petite, L petite, XL petite.
+            shoe_size: Shoe size (footwear). One value, a list or a comma-separated string: 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5.
+            pant_size: Pant size (bottoms). One value, a list or a comma-separated string: XS, S, M, L, XL, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34.
+            color: Color. One value, a list or a comma-separated string: black, gray, white, silver, gold, tan, brown, red, orange, yellow, green, blue, purple, pink.
+            price_min: Lowest listing price, US dollars.
+            price_max: Highest listing price, US dollars.
+            nwt: true: new with tags only.
+            free_shipping: true: listings with free shipping only.
+            occasion: Occasion. One value, a list or a comma-separated string: gameday, gala, prom, wedding, cocktail party, work / interview, day party, vacation.
+            formality: Formality. One value, a list or a comma-separated string: casual, semi-formal, business casual, very formal.
+            length: Length. One value, a list or a comma-separated string: mini, knee, midi, maxi, hi-lo.
+            sleeve: Sleeves. One value, a list or a comma-separated string: strapless, spaghetti straps, sleeveless, short, 3/4, long.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("curtsy_brand", {"brand": brand, "category": category, "page": page, "sort": sort, "size": size, "shoe_size": shoe_size, "pant_size": pant_size, "color": color, "price_min": price_min, "price_max": price_max, "nwt": nwt, "free_shipping": free_shipping, "occasion": occasion, "formality": formality, "length": length, "sleeve": sleeve}, extra)
+
+    async def category(
+        self,
+        category: str,
+        *,
+        page: Optional[int] = None,
+        sort: Optional[Literal["featured", "recent", "popularity", "price_asc", "price_desc"]] = None,
+        size: Optional[Union[str, list[str]]] = None,
+        shoe_size: Optional[Union[str, list[str]]] = None,
+        pant_size: Optional[Union[str, list[str]]] = None,
+        color: Optional[Union[str, list[str]]] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        nwt: Optional[bool] = None,
+        free_shipping: Optional[bool] = None,
+        occasion: Optional[Union[str, list[str]]] = None,
+        formality: Optional[Union[str, list[str]]] = None,
+        length: Optional[Union[str, list[str]]] = None,
+        sleeve: Optional[Union[str, list[str]]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Curtsy (curtsyapp.com, the US women's clothing resale app; US listings, USD). Scavio fetches the public Curtsy page on request; values are returned as shown by Curtsy. One Curtsy category's listings by route or path, with sort, page and filters. Filters: size (sent as a shoe or pant size on footwear and bottoms, the way Curtsy filters them), shoe_size, pant_size, color, price_min, price_max, nwt, free_shipping, occasion, formality, length, sleeve. Returns country, currency, category {name, path, route}, subcategories [{name, route}], size_filter (the size filter this category takes), sort, filters, page, page_size (24), count, has_more (Curtsy shows no totals: true when the page came back full or nearly full, 20+), items [{position, id (the input of product and similar), title, url, brand, size, size_category, nwt, price, price_with_fees (the price with Curtsy's buyer fee, as shown by Curtsy), retail_price (the original retail price as entered on the listing), shipping_price, free_shipping, loves, posted_at, posted_ago, image, image_count, seller_id (the input of closet and seller-reviews), badges {hot, steal, new, just_listed}, price_drop {percent, amount} (when Curtsy shows its price-drop badge), attributes (text-search listings: category levels, color, sleeve, length, formality, occasion, season, style, tags), withheld}], notes. An unknown path is a charged 404. 1 credit. Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A Curtsy category route (categories[].route, e.g. /footwear or /activewear/activewear-tops/sports-bras), its path ("activewear > activewear tops > sports bras") or a category link.
+            page: Page (1-100), 24 listings per page.
+            sort: featured (default), recent, popularity, price_asc or price_desc (Curtsy's own sorts).
+            size: Clothing size. On a footwear category it is sent as a shoe size and on bottoms (pants, jeans, skirts, shorts) as a pant size, the way Curtsy filters them (Curtsy answers nothing for the wrong size filter). One value, a list or a comma-separated string: XXS, XS, S, M, L, XL, XXL, 1X, 2X, 3X, 4X, 5X, XXS petite, XS petite, S petite, M petite, L petite, XL petite.
+            shoe_size: Shoe size (footwear). One value, a list or a comma-separated string: 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5.
+            pant_size: Pant size (bottoms). One value, a list or a comma-separated string: XS, S, M, L, XL, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34.
+            color: Color. One value, a list or a comma-separated string: black, gray, white, silver, gold, tan, brown, red, orange, yellow, green, blue, purple, pink.
+            price_min: Lowest listing price, US dollars.
+            price_max: Highest listing price, US dollars.
+            nwt: true: new with tags only.
+            free_shipping: true: listings with free shipping only.
+            occasion: Occasion. One value, a list or a comma-separated string: gameday, gala, prom, wedding, cocktail party, work / interview, day party, vacation.
+            formality: Formality. One value, a list or a comma-separated string: casual, semi-formal, business casual, very formal.
+            length: Length. One value, a list or a comma-separated string: mini, knee, midi, maxi, hi-lo.
+            sleeve: Sleeves. One value, a list or a comma-separated string: strapless, spaghetti straps, sleeveless, short, 3/4, long.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("curtsy_category", {"category": category, "page": page, "sort": sort, "size": size, "shoe_size": shoe_size, "pant_size": pant_size, "color": color, "price_min": price_min, "price_max": price_max, "nwt": nwt, "free_shipping": free_shipping, "occasion": occasion, "formality": formality, "length": length, "sleeve": sleeve}, extra)
+
+    async def collection(
+        self,
+        id: Optional[str] = None,
+        *,
+        slug: Optional[str] = None,
+        url: Optional[str] = None,
+        page: Optional[int] = None,
+        sort: Optional[Literal["featured", "recent", "popularity", "price_asc", "price_desc"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Curtsy (curtsyapp.com, the US women's clothing resale app; US listings, USD). Scavio fetches the public Curtsy page on request; values are returned as shown by Curtsy. One of Curtsy's editorial collections by id and slug (or link), with sort and page: country, currency, collection {id, slug, name, description, curated_by_curtsy, url}, sort, page, page_size (24), count, has_more (Curtsy shows no totals: true when the page came back full or nearly full, 20+), items [{position, id (the input of product and similar), title, url, brand, size, size_category, nwt, price, price_with_fees (the price with Curtsy's buyer fee, as shown by Curtsy), retail_price (the original retail price as entered on the listing), shipping_price, free_shipping, loves, posted_at, posted_ago, image, image_count, seller_id (the input of closet and seller-reviews), badges {hot, steal, new, just_listed}, price_drop {percent, amount} (when Curtsy shows its price-drop badge), attributes (text-search listings: category levels, color, sleeve, length, formality, occasion, season, style, tags), withheld}], notes. An unknown collection is a charged 404. 1 credit. Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: A Curtsy collection id (10 letters and digits), with its slug.
+            slug: The collection's slug, as in its link.
+            url: A Curtsy collection link (https://curtsyapp.com/collection/<slug>/<id>), instead of id and slug.
+            page: Page (1-100), 24 listings per page.
+            sort: featured (default), recent, popularity, price_asc or price_desc (Curtsy's own sorts).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("curtsy_collection", {"id": id, "slug": slug, "url": url, "page": page, "sort": sort}, extra)
+
+    async def closet(
+        self,
+        seller_id: str,
+        *,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Curtsy (curtsyapp.com, the US women's clothing resale app; US listings, USD). Scavio fetches the public Curtsy page on request; values are returned as shown by Curtsy. One seller's closet by seller id: country, currency, seller_id, seller {seller_id, joined, last_seen, sales, purchases, positive_ratings, time_to_ship, response_time, loves, item_count, review_count, closet_url}, page, page_size (50), count, has_more (true until the closet's own listing count is reached), items [{position, id (the input of product and similar), title, url, brand, size, size_category, nwt, price, price_with_fees (the price with Curtsy's buyer fee, as shown by Curtsy), retail_price (the original retail price as entered on the listing), shipping_price, free_shipping, loves, posted_at, posted_ago, image, image_count, seller_id (the input of closet and seller-reviews), badges {hot, steal, new, just_listed}, price_drop {percent, amount} (when Curtsy shows its price-drop badge), attributes (text-search listings: category levels, color, sleeve, length, formality, occasion, season, style, tags), withheld}] (listings for sale; brand is often null here, the title usually names it), notes. A closet that is private or gone is a charged 404. Sellers are private individuals: only the seller id and the closet's public stats are returned, never a name, photo, birthday, location, social handle, bio or body measurement; text that names a person is withheld. 1 credit. Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            seller_id: A Curtsy seller id (items[].seller_id, 10 letters and digits) or a closet link (https://curtsyapp.com/closet/<id>).
+            page: Page of the closet (1-50).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("curtsy_closet", {"seller_id": seller_id, "page": page}, extra)
+
+    async def seller_reviews(
+        self,
+        seller_id: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Curtsy (curtsyapp.com, the US women's clothing resale app; US listings, USD). Scavio fetches the public Curtsy page on request; values are returned as shown by Curtsy. All the reviews Curtsy shows for one seller, in one answer: country, currency, seller_id, seller {...public stats}, review_count (Curtsy's own count), count, private_dropped (reviews Curtsy marks private, not returned), reviews [{position, id, rating (5 = positive), rating_label, text, date, created_at, shipped_label, compliments, problems, reasons, automated, automated_text, item_image, withheld}], notes. The reviewer is never returned. An unknown seller is a charged 404. 1 credit. Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            seller_id: A Curtsy seller id (items[].seller_id, 10 letters and digits) or a closet link (https://curtsyapp.com/closet/<id>).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("curtsy_seller_reviews", {"seller_id": seller_id}, extra)
+
+    async def brands(
+        self,
+        letter: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Curtsy (curtsyapp.com, the US women's clothing resale app; US listings, USD). Scavio fetches the public Curtsy page on request; values are returned as shown by Curtsy. Curtsy's brand directory (about 5,000 brands), optionally one letter: country, letter, total_brands, count, brands [{position, letter, id, name, route (the input of brand), url}], notes. 1 credit. Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            letter: Only brands under this letter (a-z, or # for digits and symbols). Without it: all of them.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("curtsy_brands", {"letter": letter}, extra)
+
+    async def categories(
+        self,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Curtsy (curtsyapp.com, the US women's clothing resale app; US listings, USD). Scavio fetches the public Curtsy page on request; values are returned as shown by Curtsy. Curtsy's category tree, 3 levels: country, top_level, count, categories [{name, singular_name, plural_name, path, route (the input of category), level, children [...]}], notes. 1 credit. Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("curtsy_categories", {}, extra)
+
+    async def suggestions(
+        self,
+        query: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Curtsy (curtsyapp.com, the US women's clothing resale app; US listings, USD). Scavio fetches the public Curtsy page on request; values are returned as shown by Curtsy. The suggestions Curtsy's search box shows for the start of a search: country, query, count, suggestions [{position, type (brand, query or brand_category), text, brand_id, brand_name, category_path}], notes. 1 credit. Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: The start of a search, as typed.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("curtsy_suggestions", {"query": query}, extra)
+
+    async def trending(
+        self,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Curtsy (curtsyapp.com, the US women's clothing resale app; US listings, USD). Scavio fetches the public Curtsy page on request; values are returned as shown by Curtsy. The searches Curtsy shows as trending: country, count, searches [...], notes. 1 credit. Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("curtsy_trending", {}, extra)

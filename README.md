@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -179,6 +179,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Discogs Releases, Masters, Artists, Labels, Marketplace Listings, Sellers and Feedback (10 endpoints) | Yes | No | No | No |
 | Whatnot Live Shopping Listings, Live Shows, Categories, Sellers and Seller Reviews (10 endpoints) | Yes | No | No | No |
 | Grailed Listings, Sold Listings, Seller Sales, Sellers, Designers and Categories (10 endpoints) | Yes | No | No | No |
+| Curtsy Listings, Brands, Categories, Collections, Closets and Seller Reviews (12 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -11097,6 +11098,109 @@ in the designer facet at 39,381. "margiela" matched 1 of 7,315 designers
 top-level categories (6 menswear, 8 womenswear) with their size charts.
 Failed calls and refused inputs are not charged; a not-found is charged.
 
+### 207. Women's clothing resale -- Curtsy listings, brands, closets and seller reviews
+
+Curtsy (curtsyapp.com, the US women's clothing resale app; US listings,
+prices in US dollars as shown by Curtsy). Search listings for sale by
+keywords (24 a page, pages 1-100; sorts featured, recent, popularity,
+price_asc, price_desc; optionally within a `category` path or up to 5
+`brand_id`s; filters size, shoe_size, pant_size, color, price_min /
+price_max, nwt, free_shipping, occasion, formality, length and sleeve). A
+brand name in the keywords opens that brand's page, reported as
+`page_type` and `redirected_to`. One brand's, one category's or one of
+Curtsy's editorial collections' listings with the same sorts and pages.
+Curtsy shows no totals: `has_more` is true when a page came back full or
+nearly full (20 or more), because Curtsy leaves out listings that sold
+after the page was built. One listing (by `id` or `url`) with `price`,
+`price_with_fees` (the price with Curtsy's buyer fee, as shown by
+Curtsy), `buyer_fee`, `retail_price` (as entered on the listing),
+`shipping_price`, condition, size, brand, category, badges, images and
+the seller's public stats; `include_comments=True` adds the comments
+(text and date only). Up to 50 similar listings. A seller's closet (the
+listings for sale, 50 a page, and the public stats) and all the reviews
+Curtsy shows for a seller in one answer (rating, label, text, date,
+shipped label, compliments and problems; reviews Curtsy marks private
+are dropped and counted in `private_dropped`). Curtsy's brand directory
+(about 5,000 brands, by letter), the category tree (3 levels), search
+suggestions and trending searches. Every seller is a private individual:
+only the seller id and the closet's public stats (joined, last seen,
+sales, purchases, positive ratings, time to ship, response time, loves,
+item and review counts) are returned, never a name, handle, photo,
+birthday, bio or body measurement, and never who wrote a review or a
+comment. Sold listings and sold prices are not shown on Curtsy without
+an account and are not available. A price sort on the largest brands can
+take Curtsy over a minute and ends in an uncharged 502; recent,
+popularity and featured answer in seconds. Curtsy publishes no public
+API. Namespace `curtsy`, 12 endpoints: `search`,
+`product`, `similar`, `brand`, `category`, `collection`, `closet`,
+`seller_reviews`, `brands`, `categories`, `suggestions`, `trending`.
+Credits: 1 per call; `product` with `include_comments` 2 (1 when the
+comments do not answer, `comments_read` false). The request timeout is
+raised to at least 180s. See the [Curtsy API
+page](https://scavio.dev/curtsy-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/curtsy-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+ct = client.curtsy
+res = ct.search("red dress", sort="price_asc")["data"]
+print(res["page_type"], res["redirected_to"], res["count"], res["has_more"])
+for it in res["items"][:2]:
+    print(it["id"], it["price"], it["shipping_price"], it["size"], it["seller_id"])
+item = ct.product("XKLVmgckr0", include_comments=True)["data"]
+print(item["title"], item["condition"], item["size"], item["brand"]["name"])
+print(item["price"], item["price_with_fees"], item["buyer_fee"], item["retail_price"], item["shipping_price"])
+print(item["badges"], item["seller"]["seller_id"], item["seller"]["positive_ratings"], item["comments_read"])
+similar = ct.similar("XKLVmgckr0")["data"]
+print(similar["count"], [(i["title"], i["price"], i["price_with_fees"]) for i in similar["items"][:2]])
+brand = ct.brand("free-people")["data"]
+print(brand["brand"]["name"], brand["count"], brand["has_more"])
+print([(i["price"], i["price_with_fees"]) for i in brand["items"][:2]])
+cat = ct.category("/footwear", size="8")["data"]
+print(cat["category"]["name"], cat["size_filter"], cat["filters"]["shoe_size"], len(cat["subcategories"]))
+col = ct.collection("NJWfxwpxrH", slug="hiking-layers")["data"]
+print(col["collection"]["name"], col["collection"]["curated_by_curtsy"], col["count"])
+closet = ct.closet("0C7Dv1HWNQ")["data"]
+s = closet["seller"]
+print(s["joined"], s["sales"], s["positive_ratings"], s["time_to_ship"], closet["count"], closet["has_more"])
+reviews = ct.seller_reviews("vY8q0ubhYQ")["data"]
+print(reviews["review_count"], reviews["count"], reviews["private_dropped"])
+for r in reviews["reviews"][:2]:
+    print(r["rating"], r["rating_label"], r["date"], r["shipped_label"])
+brands = ct.brands("f")["data"]
+print(brands["total_brands"], brands["count"], [(b["name"], b["route"]) for b in brands["brands"][:3]])
+tree = ct.categories()["data"]
+print(tree["top_level"], tree["count"], [c["path"] for c in tree["categories"][:3]])
+print([(s["type"], s["text"]) for s in ct.suggestions("lulu")["data"]["suggestions"][:4]])
+print(ct.trending()["data"]["searches"])
+```
+
+Captured in December 2026: "red dress" opened Curtsy's /style/red-dress
+page (`page_type` search); sorted by price, lowest first, the first page
+held 24 listings from USD 1, with `has_more` true. Listing XKLVmgckr0,
+Free People barrel flare jeans in size 26 marked Never Worn, was USD 35:
+`price_with_fees` USD 39.50 with a `buyer_fee` of USD 4.50 as shown by
+Curtsy, `retail_price` USD 98.01 as entered on the listing, shipping USD
+0 and a cart_adds badge of 3; its seller, by id only, showed 97% positive
+ratings, and the comments were read. Curtsy showed 50 similar listings,
+the first two Free People barrel jeans at USD 70 (USD 77.64 and USD 77.48
+with Curtsy's buyer fee, as shown by Curtsy). The free-people brand page
+returned 24 listings with `has_more` true. The /footwear category with
+size 8 sent the size as a shoe size (`size_filter` shoe_size) and listed
+9 subcategories. The Hiking Layers collection, curated by Curtsy,
+returned 24 listings. Closet 0C7Dv1HWNQ showed a seller who joined in
+Mar 2025 with 4 sales, 100% positive ratings and 1.2 days to ship, and 15
+listings for sale on one page. For seller vY8q0ubhYQ Curtsy counted 88
+reviews: 82 were returned and 6 private ones dropped; the first two were
+rated 5 (Positive), shipped in 2 days and in 1 day, without who wrote
+them. The letter f held 176 of 5,086 brands, the category tree 14
+top-level categories and 498 in all, "lulu" returned 10 suggestions led
+by the brands lulus and lulu, and Curtsy showed 10 trending searches.
+Failed calls and refused inputs are not charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -11390,6 +11494,7 @@ Scavio works with popular AI/LLM frameworks:
 | Discogs (`discogs`) | `search`, `release`, `master`, `release_listings`, `listing`, `marketplace_search`, `artist`, `label`, `seller`, `seller_feedback`; one global site, visitor figures in USD, offers in the seller's currency; `search` 25 a page up to page 400, by `query` or a filter; ids or `url` on `release`, `master`, `release_listings`, `listing`, `artist`, `label`; first 40 versions, first 25 of a discography, first 25 marketplace search listings | 1 |
 | Whatnot (`whatnot`) | `search`, `listing`, `shows`, `category_shows`, `show`, `categories`, `seller`, `seller_shop`, `seller_reviews`, `seller_search`; live-shopping marketplace, prices in the listing's own currency; `country` us (default), gb, ca, de, au, fr, nl or at on `search` and `listing`; first page of every list only (24 a page, a seller's shop 20); `listing` and `show` by `id` or `url`; `seller`, `seller_shop` and `seller_reviews` by `username` or `url` | 1; `search` and `listing` outside us 2 |
 | Grailed (`grailed`) | `search`, `listing`, `similar`, `seller_sales`, `seller`, `seller_listings`, `designer`, `category`, `designers`, `categories`; one global storefront, prices in USD as shown by Grailed; `search` 40 a page up to page 25; `listing` and `similar` by `listing_id` or `url`; `seller` and `seller_listings` by `seller_id`, `listing_id` or `url`; `seller_sales` by `seller_id`, 25 rated sales a page; first 30 of a seller's listings, first 40 of a designer or category page | 1; `search` pages 6-25 2 to 5 by page band; `seller_listings` by `seller_id` 2 |
+| Curtsy (`curtsy`) | `search`, `product`, `similar`, `brand`, `category`, `collection`, `closet`, `seller_reviews`, `brands`, `categories`, `suggestions`, `trending`; US listings in USD as shown by Curtsy, `price_with_fees` the price with Curtsy's buyer fee as shown by Curtsy; 24 listings a page up to page 100, no totals (`has_more`); `product` and `similar` by `id` or `url`; `collection` by `id` and `slug` or `url`; `closet` and `seller_reviews` by `seller_id`; sellers by id with public stats only; no sold listings | 1; `product` with `include_comments` 2 |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -11472,6 +11577,15 @@ for field-level details.
   and the first 40 of a designer or category page. The request timeout is
   raised to at least 180s on every `grailed` endpoint. No other method
   changed.
+- **New namespace** (sync and async), 12 endpoints: `curtsy` (Curtsy, the
+  US women's clothing resale app: search, product, similar, brand,
+  category, collection, closet, seller_reviews, brands, categories,
+  suggestions, trending; 1 credit, product with include_comments 2).
+  Prices in US dollars as shown by Curtsy; `price_with_fees` is the price
+  with Curtsy's buyer fee as shown by Curtsy. Listings for sale only, no
+  totals (`has_more`); sellers by id with their public closet stats only,
+  never who wrote a review or a comment. The request timeout is raised to
+  at least 180s on every `curtsy` endpoint. No other method changed.
 
 ### Changed in 0.121.0
 

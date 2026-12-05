@@ -67,6 +67,7 @@ from ._namespaces_sync import (
     _CostcoNamespace,
     _CultbeautyNamespace,
     _CurrysNamespace,
+    _CurtsyNamespace,
     _CvsNamespace,
     _DafitiNamespace,
     _DartyNamespace,
@@ -539,6 +540,7 @@ class ScavioClient:
         self.discogs = _DiscogsNamespace(self)
         self.whatnot = _WhatnotNamespace(self)
         self.grailed = _GrailedNamespace(self)
+        self.curtsy = _CurtsyNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------
