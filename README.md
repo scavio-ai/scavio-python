@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -158,6 +158,18 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Sainsbury's UK Grocery Prices, Nectar Prices, Offers, Reviews and Stores (9 endpoints) | Yes | No | No | No |
 | Asda UK Grocery Prices, Rollback and Multibuy Offers, Stores and Fuel Prices (8 endpoints) | Yes | No | No | No |
 | Marktplaats, 2dehands and 2ememain Classifieds Listings, Sellers and Asking-Price Ranges (8 endpoints) | Yes | No | No | No |
+| Cdiscount France Marketplace Products, Strike Prices, Offers and Sellers (5 endpoints) | Yes | No | No | No |
+| OTTO Germany Products, UVP, Deals, Reviews and Sellers (9 endpoints) | Yes | No | No | No |
+| MediaMarkt, Saturn and MediaWorld Electronics Prices, Deals and Stores in 10 Countries (8 endpoints) | Yes | No | No | No |
+| Fnac France, Belgium, Portugal, Spain and Switzerland Products, Offers, Reviews and Store Stock (9 endpoints) | Yes | No | No | No |
+| Darty France Electronics and Appliances Prices, Offers, Reviews and Click and Collect (11 endpoints) | Yes | No | No | No |
+| Currys UK and Ireland Electronics Prices, Was Prices, Reviews and Stores (7 endpoints) | Yes | No | No | No |
+| PcComponentes Spain and Europe PC Component Prices, Offers, Stock and Reviews (8 endpoints) | Yes | No | No | No |
+| Albert Heijn Netherlands and Belgium Grocery Prices, Bonus Offers and Stores (8 endpoints) | Yes | No | No | No |
+| Jumbo Supermarkten Netherlands Grocery Prices, Offers and Stores (8 endpoints) | Yes | No | No | No |
+| JB Hi-Fi Australia and New Zealand Electronics Prices, Store Availability, Deals and Reviews (11 endpoints) | Yes | No | No | No |
+| El Corte Ingles Spain and Portugal Prices, PVPR, Store Stock and Reviews (10 endpoints) | Yes | No | No | No |
+| Big W Australia Prices by State, Deals and Store Stock (10 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -9915,6 +9927,471 @@ similar ads), 525-850 (720.81, 261) and 875-1,400 (1,083.38, 92). "velo" on
 2ememain.be matched 33,049 ads. Failed calls and refused inputs are not
 charged; a not-found is charged.
 
+### 186. French marketplace -- Cdiscount products, strike prices, marketplace offers and sellers
+
+Cdiscount (cdiscount.com, the French store and marketplace). Product search
+and category listings in the site's own order (no other sort is offered) with
+its facet filters, one product in full (taxes, offers summary, variants, specs,
+rating criteria, the five reviews and the questions the page shows), every
+offer of one product from Cdiscount and its marketplace sellers, and one
+seller's shop with its rating, sales count and legal details (for a sole
+trader, just the legal form). Strike prices come with the label Cdiscount shows
+(Prix de comparaison, Prix le + bas sur 30j). No reviewer or asker names; no
+seller e-mail, phone or address. France, EUR. Namespace `cdiscount`, 5
+endpoints: `search`, `product`, `offers`, `category`, `seller`. Credits: 2 per
+call; `offers` 5. The request timeout is raised to at least 120s (180s on
+`offers`). See the [Cdiscount API
+page](https://scavio.dev/cdiscount-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/cdiscount-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+cd = client.cdiscount
+res = cd.search("aspirateur dyson")["data"]
+print(res["total"], res["total_pages"])
+for it in res["items"][:3]:
+    print(it["product_id"], it["name"], it["price"], it["strike_price"], it["seller"]["name"])
+item = cd.product("airpods5")["data"]
+print(item["title"], item["price"], item["taxes"]["eco_participation"], item["offers_summary"])
+offers = cd.offers("dys1691797538506")["data"]
+print([(o["price"], o["condition"], o["seller"]["name"]) for o in offers["offers"]])
+```
+
+Captured in December 2026: "aspirateur dyson" matched 91 products. APPLE
+AirPods 5 (product airpods5) was 139 EUR sold by Cdiscount, with a 0.98 EUR
+eco-participation and a 4.59 rating from 27 reviews. The Dyson V8 Absolute
+had 2 offers, sorted by price from 299 EUR. Failed calls and refused inputs
+are not charged; a not-found is charged.
+
+### 187. German marketplace -- OTTO products, UVP, deals, reviews and sellers
+
+OTTO (otto.de, Germany). Product search with OTTO's own sorts (topseller,
+price, largest reduction as shown, newest, rating) and every facet as a
+filter, the filter panel for a search or category, category listings by rule,
+the category menu, campaign deals (Deal der Woche, Angebote der Woche and the
+rest) and reduced products, one product in full (variations, delivery,
+shipping, returns, seller), product reviews with sort and star filter, search
+suggestions and one marketplace seller. Prices, the UVP and discount labels
+are returned as shown by OTTO; Scavio computes no saving. Germany, EUR.
+Namespace `otto`, 9 endpoints: `search`, `filters`, `category`, `categories`,
+`deals`, `product`, `reviews`, `suggestions`, `seller`. Credits: 1 per call;
+`product` 2. The request timeout is raised to at least 120s. See the [OTTO API
+page](https://scavio.dev/otto-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/otto-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+ot = client.otto
+res = ot.search("kaffeevollautomat", brand="de-longhi", sort="preis-aufsteigend")["data"]
+print(res["total"], res["last_page"], res["next_offset"])
+for it in res["items"][:3]:
+    print(it["product_id"], it["name"], it["price"], it["uvp"], it["discount_label"])
+item = ot.product("2094820830")["data"]
+print(item["name"], item["price"], item["uvp_text"], item["seller"]["name"], item["rating"])
+deals = ot.deals("deal-der-woche")["data"]
+print(deals["total"], [i["name"] for i in deals["items"][:3]])
+```
+
+Captured in December 2026: "kaffeevollautomat" filtered to De'Longhi matched
+131 products, and the Deal der Woche held 191. The Samsung GU55U7099HU
+55-inch TV (product 2094820830) was 349 EUR with "UVP 749,00 €" as shown by
+OTTO, sold by OTTO, rated 4.6 from 112 reviews. Failed calls and refused
+inputs are not charged; a not-found is charged.
+
+### 188. European electronics -- MediaMarkt, Saturn and MediaWorld prices, deals and stores in 10 countries
+
+MediaMarkt (Germany, Austria, the Netherlands, Belgium in Dutch or French,
+Switzerland in German, French or Italian, Spain, Poland, Hungary, Turkey),
+MediaWorld (Italy, `country="it"`) and Saturn (Germany, `site="saturn"`), in
+each market's language and currency. Product search with six sorts, brand,
+seller, campaign, refurbished, price and site filters, category listings, the
+category tree, one product in full (offers, delivery, energy label, the other
+chain's price, rating), campaign deal pages, brand pages, the store list and
+one store with its hours. Strike prices are returned with their type and label
+as shown by the retailer (for example the manufacturer's UVP in Germany). Stock
+per store and search suggestions are not available. Namespace `mediamarkt`, 8
+endpoints: `search`, `category`, `categories`, `product`, `deals`, `brand`,
+`stores`, `store`. Credits: 1 per call; 2 in Spain (`country="es"` or a
+mediamarkt.es link). The request timeout is raised to at least 180s. See the
+[MediaMarkt API
+page](https://scavio.dev/mediamarkt-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/mediamarkt-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+mm = client.mediamarkt
+res = mm.search("iphone 16", sort="price_asc", seller="mediamarkt")["data"]
+print(res["storefront"], res["total"], res["max_page"])
+item = mm.product(2919001)["data"]
+print(item["name"], item["price"]["amount"], item["price"]["strike_price"]["label"])
+print(item["other_chain"]["chain"], item["other_chain"]["price"], item["rating"])
+it_stores = mm.stores(country="it")["data"]
+print(it_stores["storefront"], it_stores["count"])
+```
+
+Captured in December 2026: "iphone 16" on mediamarkt.de, sold by MediaMarkt
+and sorted by price, matched 348 products. The BOSCH WGG244ZECO washing
+machine (product 2919001) was 499 EUR with a struck UVP of 1,179 EUR as shown
+by MediaMarkt, 499 EUR at Saturn too, and rated 4.77 from 362 reviews.
+MediaWorld (Italy) listed 157 stores. Failed calls and refused inputs are not
+charged; a not-found is charged.
+
+### 189. French, Belgian, Portuguese, Spanish and Swiss retail -- Fnac products, offers, reviews and store stock
+
+Fnac (fnac.com, fnac.be in French or Dutch, fnac.pt, fnac.es and fnac.ch),
+chosen with `site`; prices in EUR, CHF on fnac.ch. Product search, category,
+hub and deal pages (Ventes Flash, Bons plans) with the site's sorts and
+facet filters, the category and deal page map, one product in full (eco-part,
+availability, marketplace summary and featured offers), the marketplace
+offers of one product (new, used or refurbished; a used offer's seller name is
+withheld where Fnac withholds it), product reviews, a product's stock at the
+Fnac stores near a point or postcode, and the stores themselves. Prices are
+the public prices shown to a visitor who is not logged in; strike prices as
+shown by Fnac. Namespace `fnac`, 9 endpoints: `search`, `category`,
+`categories`, `deals`, `product`, `offers`, `reviews`, `store_stock`,
+`stores`. Credits: 1 per call; `reviews` 2. The request timeout is raised to
+at least 180s. See the [Fnac API
+page](https://scavio.dev/fnac-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/fnac-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+fn = client.fnac
+res = fn.search("iphone 15")["data"]
+print(res["total"], res["total_pages"])
+item = fn.product(18573408)["data"]
+print(item["title"], item["price"], item["availability"]["store_text"])
+print(item["marketplace"]["offers"])
+stock = fn.store_stock(18573408, postcode="69002")["data"]
+print(stock["count"], stock["availability_counts"])
+for s in stock["stores"][:3]:
+    print(s["name"], s["distance_km"], s["stock_label"])
+```
+
+Captured in December 2026: "iphone 15" on fnac.com matched 11,425 products.
+The Apple iPhone 15 128 GB (prid 18573408) was 809.99 EUR, with 40 used
+offers from 403.99 EUR. Near postcode 69002 (Lyon) the site listed its stock
+at 25 stores. Failed calls and refused inputs are not charged; a not-found is
+charged.
+
+### 190. French electronics and appliances -- Darty products, strike prices, offers, reviews and click and collect
+
+Darty (darty.com, France). Product search, category listings and a
+category's Bons Plans page with five sorts, Darty's category map, one product
+in full (strike price with Darty's own label and explanation, delivery, click
+and collect, other offers), every offer of one product from Darty and its
+marketplace sellers, reviews after purchase or long-term reviews, click and
+collect availability for a product near a French postcode, one store, the
+store directory by region or city, and search suggestions. Strike prices and
+their labels (e.g. Prix le plus bas sur 30j) are returned verbatim as shown
+by Darty. France, EUR. Namespace `darty`, 11 endpoints: `search`, `category`,
+`categories`, `deals`, `product`, `offers`, `reviews`, `store_stock`,
+`store`, `stores`, `suggestions`. Credits: 1 per call; `offers` 2. The
+request timeout is raised to at least 180s. See the [Darty API
+page](https://scavio.dev/darty-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/darty-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+dt = client.darty
+res = dt.search("lave linge")["data"]
+print(res["total"], res["total_pages"])
+item = dt.product(7460252)["data"]
+print(item["title"], item["price"], item["strike_price"], item["strike_price_label"])
+stock = dt.store_stock(7460252, "75001")["data"]
+for s in stock["stores"][:3]:
+    print(s["name"], s["distance_km"], s["pickup_text"])
+reviews = dt.reviews(7460252, type="long_term")["data"]
+```
+
+Captured in December 2026: "lave linge" matched 1,440 products. The
+Electrolux EW2F7814FA washing machine (codic 7460252) was 399.99 EUR with a
+struck 479.99 EUR labelled "Prix le plus bas sur 30j" as shown by Darty. Near
+postcode 75001 the site listed 5 stores for click and collect, the nearest 200
+m away. Failed calls and refused inputs are not charged; a not-found is
+charged.
+
+### 191. UK and Irish electronics -- Currys prices, was prices, reviews and stores
+
+Currys (currys.co.uk, GBP, `country="gb"`, and currys.ie, EUR,
+`country="ie"`). Product search and listing pages (categories, brand pages,
+deal pages) with five sorts, brand, type, rating, price and facet filters, one
+product in full, product reviews, stores near a latitude and longitude,
+search suggestions and the category map. Was prices and save texts are
+returned verbatim as shown by Currys, with the date window the site gives.
+Delivery options by postcode and store stock are not available. Namespace
+`currys`, 7 endpoints: `search`, `category`, `product`, `reviews`, `stores`,
+`suggestions`, `categories`. Credits: 1 per call; `search` 2. The request
+timeout is raised to at least 180s. See the [Currys API
+page](https://scavio.dev/currys-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/currys-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+cy = client.currys
+res = cy.search("samsung galaxy buds")["data"]
+print(res["total"], res["total_pages"])
+for it in res["items"][:3]:
+    print(it["id"], it["name"], it["price"], it["was_price_text"], it["rating"])
+item = cy.product(10274386)["data"]
+print(item["name"], item["price"], item["save_text"], item["was_price_text"])
+near = cy.stores(53.4794, -2.2453)["data"]
+print([(s["name"], s["distance_miles"]) for s in near["stores"][:3]])
+```
+
+Captured in December 2026: "samsung galaxy buds" matched 315 products on
+currys.co.uk. The JVC LT-40CR350 40-inch TV (id 10274386) was 169 GBP with
+"Save £50.99" and "Was £219.99 (from 06/05/26 to 29/09/26)" as shown by
+Currys. The nearest store to central Manchester was Manchester Arndale, 0.3
+miles away. Failed calls and refused inputs are not charged; a not-found is
+charged.
+
+### 192. Spanish PC and electronics -- PcComponentes prices, offers, stock and reviews in 6 storefronts
+
+PcComponentes (pccomponentes.com and its .pt, .fr, .it, .de and .be
+storefronts, chosen with `country`; Belgium in Dutch or French). Product
+search with seven sorts and price, condition, seller type and brand filters,
+one product in full (every offer, stock units and Spain store stock folded in,
+strike price and the site's own 30, 60 and 90-day lowest prices as shown by
+PcComponentes, PcComponentes' own review summary), product reviews, the
+category map, category and brand listings, the weekly top offers (Spain only)
+and one marketplace seller's store. Prices are EUR including VAT. Namespace
+`pccomponentes`, 8 endpoints: `search`, `product`, `reviews`, `categories`,
+`category`, `brand`, `deals`, `seller`. Credits: 1 per call. The request
+timeout is raised to at least 180s. See the [PcComponentes API
+page](https://scavio.dev/pccomponentes-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/pccomponentes-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+pc = client.pccomponentes
+res = pc.search("ssd 1tb", sort="price_asc", condition="new")["data"]
+print(res["total"], res["total_pages"])
+item = pc.product(307638)["data"]
+print(item["name"], item["price"], item["strike_price"], item["stock_units"])
+print(item["lowest_prices"])
+for o in item["offers"][:3]:
+    print(o["seller"], o["price"], o["availability"])
+fr = pc.product(307638, country="fr")["data"]
+print(fr["site"], fr["price"])
+```
+
+Captured in December 2026: "ssd 1tb" (new, by price) matched 289 products on
+pccomponentes.com. The Crucial BX500 1TB (product 307638) was 169.95 EUR with
+a PVPR of 196.33 EUR and 18 units in stock, and a 30-day lowest price of
+172.07 EUR, as shown by PcComponentes. Failed calls and refused inputs are not
+charged; a not-found is charged.
+
+### 193. Dutch and Belgian grocery -- Albert Heijn prices, Bonus offers, categories and stores
+
+Albert Heijn (ah.nl, the Netherlands, and ah.be, Belgium, chosen with
+`country`; Dutch, EUR). Product search with the shop's eleven orders and
+brand, diet, allergy, Nutri-Score, price band, product type and Bonus filters,
+one product in full, this week's Bonus offers (and next week's from midweek)
+by Bonus category, the products of one Bonus group, the category tree,
+category listings, stores in a city and one store. Bonus prices and was prices
+are returned as shown by Albert Heijn; a Gall & Gall customer-card price is
+returned apart as `member_price`. The personal Bonus Box is not included.
+Namespace `albertheijn`, 8 endpoints: `search`, `product`, `bonus`,
+`bonus_group`, `categories`, `category`, `stores`, `store`. Credits: 1 per
+call. The request timeout is raised to at least 180s. See the [Albert Heijn
+API
+page](https://scavio.dev/albertheijn-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/albertheijn-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+ah = client.albertheijn
+res = ah.search("kaas", sort="PRICE_LOW_HIGH", bonus=True)["data"]
+print(res["total"], res["total_pages"])
+for it in res["items"][:3]:
+    print(it["product_id"], it["title"], it["price"], it["was_price"], it["nutri_score"])
+bonus = ah.bonus(category="kaas")["data"]
+print(bonus["period"], [(p["title"], p["product_count"]) for p in bonus["promotions"][:3]])
+be = ah.search("melk", country="be")["data"]
+print(be["country"], be["total"])
+```
+
+Captured in December 2026: "kaas" with the Bonus filter matched 87 products
+on ah.nl. Bonus week 49 (2026-11-30 to 2026-12-06) held 6 cheese promotions,
+among them "Alle Old Amsterdam" across 20 products. Failed calls and refused
+inputs are not charged; a not-found is charged.
+
+### 194. Dutch grocery -- Jumbo Supermarkten prices, offers, categories and stores
+
+Jumbo Supermarkten (jumbo.com online groceries, the Netherlands, EUR). Product
+search with the shop's four orders (popularity, price, price per kg / l /
+piece) and category, brand, on-offer and attribute filters, one product in
+full, the current offers (week and season), the products of one promotion, the
+category tree one level at a time, category listings, stores near a town or
+city and one store. Offer prices are returned as shown by Jumbo. Namespace
+`jumbo`, 8 endpoints: `search`, `product`, `offers`, `offer`, `categories`,
+`category`, `stores`, `store`. Credits: 1 per call. The request timeout is
+raised to at least 180s. See the [Jumbo Supermarkten API
+page](https://scavio.dev/jumbo-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/jumbo-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+jm = client.jumbo
+res = jm.search("melk", sort="unit_price_asc")["data"]
+print(res["total"], res["total_pages"])
+for it in res["items"][:3]:
+    print(it["sku"], it["title"], it["price"], it["promo_price"], it["unit_price"], it["unit"])
+offers = jm.offers()["data"]
+print(offers["count"], offers["groups"])
+near = jm.stores("Eindhoven")["data"]
+```
+
+Captured in December 2026: "melk" matched 331 products. The offers page held
+165 promotions, 140 for the week and 25 for the season. Failed calls and
+refused inputs are not charged; a not-found is charged.
+
+### 195. Australian and New Zealand electronics -- JB Hi-Fi prices, store availability, deals and reviews
+
+JB Hi-Fi (jbhifi.com.au, AUD, `country="au"`, and jbhifi.co.nz, NZD,
+`country="nz"`). Product search, collection (category), brand and deal
+listings with eight sorts and facet filters, one product in full, a product's
+availability at chosen stores or the stores nearest a postcode (in stock and
+on display flags per store; JB Hi-Fi shows no unit counts), the store list,
+the category menus, the current catalogues, search suggestions and product
+reviews. A was price is returned only when JB Hi-Fi shows one. SKUs and store
+ids differ between the two markets. Namespace `jbhifi`, 11 endpoints:
+`search`, `product`, `store_stock`, `stores`, `category`, `brand`, `deals`,
+`categories`, `catalogues`, `suggestions`, `reviews`. Credits: 1 per call;
+`store_stock` with a `postcode` 2, `reviews` by `sku` alone 2. The request
+timeout is raised to at least 120s (180s on the listing, store, catalogue and
+review endpoints). See the [JB Hi-Fi API
+page](https://scavio.dev/jbhifi-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/jbhifi-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+jb = client.jbhifi
+res = jb.search("airpods")["data"]
+print(res["total"], res["total_pages"])
+for it in res["items"][:3]:
+    print(it["sku"], it["title"], it["price"], it["was_price"], it["in_stock_store_count"])
+stock = jb.store_stock("apple-airpods-5", [99, 2])["data"]
+print(stock["in_stock_count"], [(s["name"], s["in_stock"], s["on_display"]) for s in stock["stores"]])
+nz = jb.search("airpods", country="nz")["data"]
+```
+
+Captured in December 2026: "airpods" matched 205 products on jbhifi.com.au.
+Apple AirPods 5 was 219 AUD and showed as in stock at 214 stores; both stores
+asked for (99 Claremont Quarter, WA, and 2 Camberwell, VIC) had it in stock. Failed calls and
+refused inputs are not charged; a not-found is charged.
+
+### 196. Spanish and Portuguese department store -- El Corte Ingles prices, PVPR, store stock and reviews
+
+El Corte Ingles (elcorteingles.es, Spain, and elcorteingles.pt, Portugal,
+chosen with `country`; EUR). Product search with the site's ten sorts (search
+takes no filters), one product in full (variants, availability, delivery
+estimate, returns), a product's stock at stores of a Spanish province or at
+chosen stores (in stock and pickup flags with dates; El Corte Ingles shows no
+unit counts), the store list, the category tree, category and brand listings
+with facet filters, a category's discount page, search suggestions and
+reviews (Spain only). The struck price is the PVPR, the supplier's recommended
+retail price, returned as shown by El Corte Ingles. Namespace
+`elcorteingles`, 10 endpoints: `search`, `product`, `store_stock`, `stores`,
+`categories`, `category`, `brand`, `deals`, `suggestions`, `reviews`.
+Credits: 1 per call. The request timeout is raised to at least 180s. See the
+[El Corte Ingles API
+page](https://scavio.dev/elcorteingles-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/elcorteingles-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+eci = client.elcorteingles
+res = eci.search("funda movil")["data"]
+print(res["total"], res["total_pages"])
+item = eci.product("A200840930")["data"]
+print(item["title"], item["price"], item["pvpr"], item["discount_percent"])
+print(item["availability"]["delivery_date"], item["seller"]["name"])
+stock = eci.store_stock("A200998377", province="08")["data"]
+print(stock["in_stock_count"], [(s["name"], s["in_stock"], s["pickup_date"]) for s in stock["stores"][:3]])
+```
+
+Captured in December 2026: the LG OLED48G66LS 48-inch TV (A200840930) was
+1,149 EUR with a PVPR of 1,899 EUR (39%) as shown by El Corte Ingles. A bath
+towel (A200998377) was in stock at 2 of the 7 stores of province 08
+(Barcelona). Failed calls and refused inputs are not charged; a not-found is
+charged.
+
+### 197. Australian discount department store -- Big W prices by state, deals and store stock
+
+Big W (bigw.com.au, the Australian discount department store chain; AUD).
+Product search with six sorts and in-stock, category, brand, deal and sold-by
+filters, search suggestions, one product in full, prices for up to 150 product
+codes in one call, category and brand listings, the category tree, deal
+listings (clearance, price drop, big deal, lowest price in 7 or 14 days, new,
+special: Big W's own labels), stores near a postcode, suburb or point, and a
+product's stock at up to 10 stores (in stock, low stock or out of stock as
+Big W shows it; no unit counts) with delivery options for a postcode. Prices
+are national by default or per state (`state`); was prices, was dates,
+savings and labels are returned as shown by Big W. Namespace `bigw`, 10
+endpoints: `search`, `suggestions`, `product`, `prices`, `category`,
+`categories`, `brand`, `deals`, `stores`, `store_stock`. Credits: 1 per call;
+`product` 2; `store_stock` 2, 3 with a `delivery_postcode` and no
+`delivery_suburb`. The request timeout is raised to at least 120s (180s on
+`product`, `categories` and `store_stock`). See the [Big W API
+page](https://scavio.dev/bigw-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/bigw-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+bw = client.bigw
+res = bw.search("air fryer", sort="price_asc")["data"]
+print(res["total"], res["max_page"])
+prices = bw.prices(["6000502", "6017521", "447607"], state="WA")["data"]
+print([(i["code"], i["name"], i["price"], i["was_price"]) for i in prices["items"]])
+stock = bw.store_stock("6017521", ["0130", "0121"], delivery_postcode="2171")["data"]
+print(stock["in_stock_count"], [(s["store_id"], s["in_store_status"]) for s in stock["stores"]])
+clearance = bw.deals("clearance")["data"]
+```
+
+Captured in December 2026: "air fryer" matched 3,639 products. The Breville
+Easy Flow kettle (code 6000502) was 69 AUD in WA. Product 6017521 showed as in
+stock at both stores asked for, with a minimum delivery fee of 8 AUD to
+postcode 2171. Failed calls and refused inputs are not charged; a not-found is
+charged.
+
 ## Error Handling
 
 ```python
@@ -10187,6 +10664,18 @@ Scavio works with popular AI/LLM frameworks:
 | Sainsbury's (`sainsburys`) | `search`, `product`, `reviews`, `categories`, `category`, `offers`, `stores`, `store`, `trending`; UK, GBP; Nectar Prices with dates; `product` and `reviews` by `url`, `slug` or `product_uid`; `stores` by `lat` + `lng` | 1 each |
 | Asda (`asda`) | `search`, `product`, `category`, `categories`, `offers`, `stores`, `store`, `fuel_prices`; GBP; national online price; `offers` multibuys or rollback; `fuel_prices` pence per litre near a postcode | 1 each |
 | Marktplaats (`marktplaats`) | `search`, `browse`, `listing`, `seller`, `seller_listings`, `categories`, `suggestions`, `price_guide`; `site` marktplaats.nl, 2dehands.be or 2ememain.be, EUR; 30 ads a page, up to page 167; `price_guide` marktplaats.nl only, asking prices of live ads | 1; `seller_listings` page 2+ up to 2 |
+| Cdiscount (`cdiscount`) | `search`, `product`, `offers`, `category`, `seller`; France, EUR; listings in the site's own order, about 50 a page, up to page 200, facet `filters`; `product` and `offers` by `product_id` or `url` | 2; `offers` 5 |
+| OTTO (`otto`) | `search`, `filters`, `category`, `categories`, `deals`, `product`, `reviews`, `suggestions`, `seller`; Germany, EUR; OTTO's own sorts; listings by `page` (120 rows) or `offset`; UVP as shown by OTTO | 1; `product` 2 |
+| MediaMarkt (`mediamarkt`) | `search`, `category`, `categories`, `product`, `deals`, `brand`, `stores`, `store`; `country` de, at, nl, be, ch, it (MediaWorld), es, pl, hu, tr, `language` for be / ch, `site` mediamarkt or saturn (Germany); 12 a page, up to page 30; no store stock | 1; Spain 2 |
+| Fnac (`fnac`) | `search`, `category`, `categories`, `deals`, `product`, `offers`, `reviews`, `store_stock`, `stores`; `site` fr, be-fr, be-nl, pt, es, ch (CHF); 20 a page; `store_stock` and `stores` by `latitude` + `longitude` or `postcode` | 1; `reviews` 2 |
+| Darty (`darty`) | `search`, `category`, `categories`, `deals`, `product`, `offers`, `reviews`, `store_stock`, `store`, `stores`, `suggestions`; France, EUR; 30 a page; `reviews` after purchase or long term; `store_stock` click and collect by `zip_code` | 1; `offers` 2 |
+| Currys (`currys`) | `search`, `category`, `product`, `reviews`, `stores`, `suggestions`, `categories`; `country` gb (GBP) or ie (EUR); 20, 30 or 50 a page; `stores` by `lat` + `lng`; no delivery or store stock | 1; `search` 2 |
+| PcComponentes (`pccomponentes`) | `search`, `product`, `reviews`, `categories`, `category`, `brand`, `deals`, `seller`; `country` es, pt, fr, it, de, be (`language` nl or fr), EUR; `product` by `product_id`, `slug` or `url`; `deals` es only | 1 each |
+| Albert Heijn (`albertheijn`) | `search`, `product`, `bonus`, `bonus_group`, `categories`, `category`, `stores`, `store`; `country` nl or be, EUR; 36 a page; Bonus by `week` and `category`; `stores` by `city` | 1 each |
+| Jumbo Supermarkten (`jumbo`) | `search`, `product`, `offers`, `offer`, `categories`, `category`, `stores`, `store`; the Netherlands, EUR; 24 a page; `product` by `sku` or `url`; `stores` by `city` | 1 each |
+| JB Hi-Fi (`jbhifi`) | `search`, `product`, `store_stock`, `stores`, `category`, `brand`, `deals`, `categories`, `catalogues`, `suggestions`, `reviews`; `country` au (AUD) or nz (NZD); 36, 72 or 100 a page, up to page 8; `store_stock` by `store_id` (1-20) or `postcode`, flags only | 1; `store_stock` by `postcode` 2, `reviews` by `sku` alone 2 |
+| El Corte Ingles (`elcorteingles`) | `search`, `product`, `store_stock`, `stores`, `categories`, `category`, `brand`, `deals`, `suggestions`, `reviews`; `country` es or pt, EUR; 12 a page, up to page 300; `store_stock` by `province` or `store_ids` (Spain), flags only; `reviews` es only | 1 each |
+| Big W (`bigw`) | `search`, `suggestions`, `product`, `prices`, `category`, `categories`, `brand`, `deals`, `stores`, `store_stock`; Australia, AUD; `state` for state prices; 48 a page, up to page 42; `prices` up to 150 `codes`; `store_stock` up to 10 stores, flags only | 1; `product` 2; `store_stock` 2 or 3 |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -10195,6 +10684,37 @@ Scavio works with popular AI/LLM frameworks:
 Every method's full parameter list is available inline in your editor (typed
 keyword arguments with docstrings). See the [API docs](https://scavio.dev/docs?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
 for field-level details.
+
+### Changed in 0.121.0
+
+- **12 new namespaces** (sync and async), 104 endpoints: `cdiscount`
+  (Cdiscount, France: search, product, offers, category, seller; 5, 2 credits,
+  `offers` 5), `otto` (OTTO, Germany: search, filters, category, categories,
+  deals, product, reviews, suggestions, seller; 9, 1 credit, `product` 2),
+  `mediamarkt` (MediaMarkt, Saturn and MediaWorld in 10 countries: search,
+  category, categories, product, deals, brand, stores, store; 8, 1 credit,
+  Spain 2), `fnac` (Fnac, 6 storefronts: search, category, categories, deals,
+  product, offers, reviews, store_stock, stores; 9, 1 credit, `reviews` 2),
+  `darty` (Darty, France: search, category, categories, deals, product,
+  offers, reviews, store_stock, store, stores, suggestions; 11, 1 credit,
+  `offers` 2), `currys` (Currys, UK and Ireland: search, category, product,
+  reviews, stores, suggestions, categories; 7, 1 credit, `search` 2),
+  `pccomponentes` (PcComponentes, 6 storefronts: search, product, reviews,
+  categories, category, brand, deals, seller; 8, 1 credit each),
+  `albertheijn` (Albert Heijn, the Netherlands and Belgium: search, product,
+  bonus, bonus_group, categories, category, stores, store; 8, 1 credit each),
+  `jumbo` (Jumbo Supermarkten, the Netherlands: search, product, offers,
+  offer, categories, category, stores, store; 8, 1 credit each), `jbhifi`
+  (JB Hi-Fi, Australia and New Zealand: search, product, store_stock, stores,
+  category, brand, deals, categories, catalogues, suggestions, reviews; 11, 1
+  credit, `store_stock` by postcode and `reviews` by sku 2), `elcorteingles`
+  (El Corte Ingles, Spain and Portugal: search, product, store_stock, stores,
+  categories, category, brand, deals, suggestions, reviews; 10, 1 credit each)
+  and `bigw` (Big W, Australia: search, suggestions, product, prices,
+  category, categories, brand, deals, stores, store_stock; 10, 1 credit,
+  `product` 2, `store_stock` 2 or 3). The request timeout is raised to at
+  least 120s on every new endpoint, 180s on the slow ones. No other method
+  changed.
 
 ### Changed in 0.120.0
 

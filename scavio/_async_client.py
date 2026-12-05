@@ -14,6 +14,7 @@ from ._namespaces_async import (
     _AsyncActionNamespace,
     _AsyncAffordablehousingNamespace,
     _AsyncAirbnbNamespace,
+    _AsyncAlbertHeijnNamespace,
     _AsyncAldiNamespace,
     _AsyncAlibaba1688Namespace,
     _AsyncAlibabaNamespace,
@@ -35,6 +36,7 @@ from ._namespaces_async import (
     _AsyncBedbathbeyondNamespace,
     _AsyncBelkNamespace,
     _AsyncBestBuyNamespace,
+    _AsyncBigWNamespace,
     _AsyncBjsNamespace,
     _AsyncBolcomNamespace,
     _AsyncBookingNamespace,
@@ -53,6 +55,7 @@ from ._namespaces_async import (
     _AsyncCarscomNamespace,
     _AsyncCarvanaNamespace,
     _AsyncCasasbahiaNamespace,
+    _AsyncCdiscountNamespace,
     _AsyncCeaNamespace,
     _AsyncCentauroNamespace,
     _AsyncChatGPTNamespace,
@@ -64,8 +67,10 @@ from ._namespaces_async import (
     _AsyncCompassNamespace,
     _AsyncCostcoNamespace,
     _AsyncCultbeautyNamespace,
+    _AsyncCurrysNamespace,
     _AsyncCvsNamespace,
     _AsyncDafitiNamespace,
+    _AsyncDartyNamespace,
     _AsyncDecathlonNamespace,
     _AsyncDepopNamespace,
     _AsyncDermstoreNamespace,
@@ -77,6 +82,7 @@ from ._namespaces_async import (
     _AsyncDouglasNamespace,
     _AsyncEbayNamespace,
     _AsyncEdmundsNamespace,
+    _AsyncElCorteInglesNamespace,
     _AsyncEnjoeiNamespace,
     _AsyncEstantevirtualNamespace,
     _AsyncEstatesalesNamespace,
@@ -85,6 +91,7 @@ from ._namespaces_async import (
     _AsyncFanaticsNamespace,
     _AsyncFashionnovaNamespace,
     _AsyncFergusonNamespace,
+    _AsyncFnacNamespace,
     _AsyncFootlockerNamespace,
     _AsyncG2Namespace,
     _AsyncGapNamespace,
@@ -106,7 +113,9 @@ from ._namespaces_async import (
     _AsyncIndeedNamespace,
     _AsyncInstacartNamespace,
     _AsyncInstagramNamespace,
+    _AsyncJbHifiNamespace,
     _AsyncJcpenneyNamespace,
+    _AsyncJumboNamespace,
     _AsyncKabumNamespace,
     _AsyncKbbNamespace,
     _AsyncKohlsNamespace,
@@ -126,6 +135,7 @@ from ._namespaces_async import (
     _AsyncMarktplaatsNamespace,
     _AsyncMcmasterNamespace,
     _AsyncMediaExpertNamespace,
+    _AsyncMediaMarktNamespace,
     _AsyncMeijerNamespace,
     _AsyncMenardsNamespace,
     _AsyncMercadoLibreNamespace,
@@ -150,6 +160,8 @@ from ._namespaces_async import (
     _AsyncOfferupNamespace,
     _AsyncOlxNamespace,
     _AsyncOreillyNamespace,
+    _AsyncOttoNamespace,
+    _AsyncPcComponentesNamespace,
     _AsyncPcexpressNamespace,
     _AsyncPetcoNamespace,
     _AsyncPetsmartNamespace,
@@ -492,6 +504,18 @@ class AsyncScavioClient:
         self.sainsburys = _AsyncSainsburysNamespace(self)
         self.asda = _AsyncAsdaNamespace(self)
         self.marktplaats = _AsyncMarktplaatsNamespace(self)
+        self.cdiscount = _AsyncCdiscountNamespace(self)
+        self.otto = _AsyncOttoNamespace(self)
+        self.mediamarkt = _AsyncMediaMarktNamespace(self)
+        self.fnac = _AsyncFnacNamespace(self)
+        self.darty = _AsyncDartyNamespace(self)
+        self.currys = _AsyncCurrysNamespace(self)
+        self.pccomponentes = _AsyncPcComponentesNamespace(self)
+        self.albertheijn = _AsyncAlbertHeijnNamespace(self)
+        self.jumbo = _AsyncJumboNamespace(self)
+        self.jbhifi = _AsyncJbHifiNamespace(self)
+        self.elcorteingles = _AsyncElCorteInglesNamespace(self)
+        self.bigw = _AsyncBigWNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

@@ -740,6 +740,18 @@ BODY_PRICED_KEYS = {
     "tesco_offer",
     "tesco_stores",
     "marktplaats_seller_listings",
+    "mediamarkt_search",
+    "mediamarkt_category",
+    "mediamarkt_categories",
+    "mediamarkt_product",
+    "mediamarkt_deals",
+    "mediamarkt_brand",
+    "mediamarkt_stores",
+    "mediamarkt_store",
+    "jbhifi_store_stock",
+    "jbhifi_reviews",
+    "bigw_product",
+    "bigw_store_stock",
 }
 
 
@@ -13477,3 +13489,646 @@ def test_batch12_1204_one_of_is_enforced(key):
     args = tuple("x" for _ in ep.required_params)
     with pytest.raises(ScavioError):
         getattr(getattr(client, ep.namespace), ep.method)(*args)
+
+
+# --- batch 13 2026-12-05: Cdiscount, OTTO, MediaMarkt, Fnac, Darty, Currys, PcComponentes, Albert
+# Heijn, Jumbo, JB Hi-Fi, El Corte Ingles, Big W ---
+
+BATCH13_1205 = {
+    "cdiscount": {
+        "search": ("search", 2, 120.0),
+        "product": ("product", 2, 120.0),
+        "offers": ("offers", 5, 180.0),
+        "category": ("category", 2, 120.0),
+        "seller": ("seller", 2, 120.0),
+    },
+    "otto": {
+        "search": ("search", 1, 120.0),
+        "filters": ("filters", 1, 120.0),
+        "category": ("category", 1, 120.0),
+        "categories": ("categories", 1, 120.0),
+        "deals": ("deals", 1, 120.0),
+        "product": ("product", 2, 120.0),
+        "reviews": ("reviews", 1, 120.0),
+        "suggestions": ("suggestions", 1, 120.0),
+        "seller": ("seller", 1, 120.0),
+    },
+    "mediamarkt": {
+        "search": ("search", 1, 180.0),
+        "category": ("category", 1, 180.0),
+        "categories": ("categories", 1, 180.0),
+        "product": ("product", 1, 180.0),
+        "deals": ("deals", 1, 180.0),
+        "brand": ("brand", 1, 180.0),
+        "stores": ("stores", 1, 180.0),
+        "store": ("store", 1, 180.0),
+    },
+    "fnac": {
+        "search": ("search", 1, 180.0),
+        "category": ("category", 1, 180.0),
+        "categories": ("categories", 1, 180.0),
+        "deals": ("deals", 1, 180.0),
+        "product": ("product", 1, 180.0),
+        "offers": ("offers", 1, 180.0),
+        "reviews": ("reviews", 2, 180.0),
+        "store_stock": ("store-stock", 1, 180.0),
+        "stores": ("stores", 1, 180.0),
+    },
+    "darty": {
+        "search": ("search", 1, 180.0),
+        "category": ("category", 1, 180.0),
+        "categories": ("categories", 1, 180.0),
+        "deals": ("deals", 1, 180.0),
+        "product": ("product", 1, 180.0),
+        "offers": ("offers", 2, 180.0),
+        "reviews": ("reviews", 1, 180.0),
+        "store_stock": ("store-stock", 1, 180.0),
+        "store": ("store", 1, 180.0),
+        "stores": ("stores", 1, 180.0),
+        "suggestions": ("suggestions", 1, 180.0),
+    },
+    "currys": {
+        "search": ("search", 2, 180.0),
+        "category": ("category", 1, 180.0),
+        "product": ("product", 1, 180.0),
+        "reviews": ("reviews", 1, 180.0),
+        "stores": ("stores", 1, 180.0),
+        "suggestions": ("suggestions", 1, 180.0),
+        "categories": ("categories", 1, 180.0),
+    },
+    "pccomponentes": {
+        "search": ("search", 1, 180.0),
+        "product": ("product", 1, 180.0),
+        "reviews": ("reviews", 1, 180.0),
+        "categories": ("categories", 1, 180.0),
+        "category": ("category", 1, 180.0),
+        "brand": ("brand", 1, 180.0),
+        "deals": ("deals", 1, 180.0),
+        "seller": ("seller", 1, 180.0),
+    },
+    "albertheijn": {
+        "search": ("search", 1, 180.0),
+        "product": ("product", 1, 180.0),
+        "bonus": ("bonus", 1, 180.0),
+        "bonus_group": ("bonus-group", 1, 180.0),
+        "categories": ("categories", 1, 180.0),
+        "category": ("category", 1, 180.0),
+        "stores": ("stores", 1, 180.0),
+        "store": ("store", 1, 180.0),
+    },
+    "jumbo": {
+        "search": ("search", 1, 180.0),
+        "product": ("product", 1, 180.0),
+        "offers": ("offers", 1, 180.0),
+        "offer": ("offer", 1, 180.0),
+        "categories": ("categories", 1, 180.0),
+        "category": ("category", 1, 180.0),
+        "stores": ("stores", 1, 180.0),
+        "store": ("store", 1, 180.0),
+    },
+    "jbhifi": {
+        "search": ("search", 1, 180.0),
+        "product": ("product", 1, 120.0),
+        "store_stock": ("store-stock", 1, 180.0),
+        "stores": ("stores", 1, 180.0),
+        "category": ("category", 1, 180.0),
+        "brand": ("brand", 1, 180.0),
+        "deals": ("deals", 1, 180.0),
+        "categories": ("categories", 1, 120.0),
+        "catalogues": ("catalogues", 1, 180.0),
+        "suggestions": ("suggestions", 1, 120.0),
+        "reviews": ("reviews", 1, 180.0),
+    },
+    "elcorteingles": {
+        "search": ("search", 1, 180.0),
+        "product": ("product", 1, 180.0),
+        "store_stock": ("store-stock", 1, 180.0),
+        "stores": ("stores", 1, 180.0),
+        "categories": ("categories", 1, 180.0),
+        "category": ("category", 1, 180.0),
+        "brand": ("brand", 1, 180.0),
+        "deals": ("deals", 1, 180.0),
+        "suggestions": ("suggestions", 1, 180.0),
+        "reviews": ("reviews", 1, 180.0),
+    },
+    "bigw": {
+        "search": ("search", 1, 120.0),
+        "suggestions": ("suggestions", 1, 120.0),
+        "product": ("product", 2, 180.0),
+        "prices": ("prices", 1, 120.0),
+        "category": ("category", 1, 120.0),
+        "categories": ("categories", 1, 180.0),
+        "brand": ("brand", 1, 120.0),
+        "deals": ("deals", 1, 120.0),
+        "stores": ("stores", 1, 120.0),
+        "store_stock": ("store-stock", 2, 180.0),
+    },
+}
+BATCH13_1205_ONE_OF = {
+    "cdiscount_product": (("product_id", "url"),),
+    "cdiscount_offers": (("product_id", "url"),),
+    "cdiscount_category": (("category_id", "url"),),
+    "cdiscount_seller": (("seller_id", "url"),),
+    "otto_filters": (("query", "rule", "category", "deal", "reduced"),),
+    "otto_category": (("rule", "category"),),
+    "otto_deals": (("deal", "reduced"),),
+    "otto_product": (("product_id", "url"),),
+    "otto_reviews": (("product_id", "url"),),
+    "otto_seller": (("seller_id", "variation_id"),),
+    "mediamarkt_category": (("category_id", "url"),),
+    "mediamarkt_product": (("product_id", "url"),),
+    "mediamarkt_store": (("store", "url"),),
+    "fnac_product": (("prid", "url"),),
+    "fnac_offers": (("prid", "url"),),
+    "fnac_reviews": (("prid", "url"),),
+    "fnac_store_stock": (("prid", "url"), ("latitude", "postcode"),),
+    "fnac_stores": (("latitude", "postcode"),),
+    "darty_product": (("codic", "url"),),
+    "currys_product": (("id", "url"),),
+    "currys_reviews": (("id", "url"),),
+    "pccomponentes_product": (("product_id", "slug", "url"),),
+    "albertheijn_product": (("product_id", "url"),),
+    "albertheijn_bonus_group": (("promotion_id", "url"),),
+    "albertheijn_category": (("category_id", "url"),),
+    "albertheijn_store": (("store_id", "url"),),
+    "jumbo_product": (("sku", "url"),),
+    "jumbo_offer": (("promotion_id", "url"),),
+    "jumbo_store": (("store_id", "url"),),
+    "jbhifi_product": (("handle", "sku", "url"),),
+    "jbhifi_store_stock": (("handle", "sku", "url"), ("store_id", "postcode"),),
+    "jbhifi_reviews": (("handle", "sku", "url"),),
+    "elcorteingles_product": (("id", "url"),),
+    "elcorteingles_store_stock": (("id", "url"),),
+    "elcorteingles_reviews": (("id", "url"),),
+    "bigw_product": (("code", "url"),),
+    "bigw_stores": (("postcode", "suburb", "latitude"),),
+}
+BATCH13_1205_NOTED = {
+    "jbhifi_store_stock",
+    "jbhifi_reviews",
+    "bigw_product",
+    "bigw_store_stock",
+} | {f"mediamarkt_{m}" for m in BATCH13_1205["mediamarkt"]}
+
+
+@pytest.mark.parametrize("namespace", sorted(BATCH13_1205))
+def test_batch13_1205_paths_credits_timeouts(namespace):
+    """Every endpoint: path, credits, timeout floor, one-of and copy rules."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == namespace}
+    assert sorted(eps) == sorted(BATCH13_1205[namespace])
+    for method, (segment, credits, floor) in BATCH13_1205[namespace].items():
+        ep = eps[method]
+        assert ep.key == f"{namespace}_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/{namespace}/{segment}", ep.key
+        assert ep.credits == credits, ep.key
+        assert (ep.credits_note is not None) == (ep.key in BATCH13_1205_NOTED), ep.key
+        assert ep.min_timeout == floor, ep.key
+        assert tuple(tuple(g) for g in ep.one_of) == BATCH13_1205_ONE_OF.get(ep.key, ()), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        # Retailer service and campaign names, not a description of how data is read.
+        for name in ("click and collect", "click & collect", "super-brand-weeks"):
+            text = text.replace(name, "")
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database)\b"
+        assert not re.search(ai, text), ep.key
+        for word in ("real-time", "real time", "upstream", "monitor", "mining", "timeout"):
+            assert word not in text, (ep.key, word)
+        for claim in ("real discount", "true saving", "lowest price on", "cheapest"):
+            assert claim not in text, ep.key
+        for stack in ("kasada", "feefo", "salesforce", "shopify", "preloaded", "fragment"):
+            assert stack not in text, (ep.key, stack)
+        assert "fetches the public" in text, ep.key
+
+
+def test_batch13_1205_required_params_and_notes():
+    def ns(name):
+        return {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == name}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    cd = ns("cdiscount")
+    assert req(cd["search"]) == ["query"]
+    assert "no other sort" in cd["search"].summary
+    assert "just the legal form" in cd["seller"].summary
+    ot = ns("otto")
+    assert req(ot["search"]) == ["query"] and req(ot["suggestions"]) == ["query"]
+    for method in ("search", "category", "deals", "product"):
+        assert "as shown by OTTO" in ot[method].summary, method
+    mm = ns("mediamarkt")
+    assert req(mm["brand"]) == ["brand"]
+    for ep in mm.values():
+        assert ep.credits_note.startswith("Costs 1 credit; 2 in Spain"), ep.key
+        if "country" in {p.name for p in ep.params}:
+            assert ann(ep, "country") == (
+                'Optional[Literal["de", "at", "nl", "be", "ch", "it", "es", "pl", "hu", "tr"]]'
+            ), ep.key
+    assert "Stock per store is not available" in mm["store"].summary
+    fn = ns("fnac")
+    assert ann(fn["search"], "site") == (
+        'Optional[Literal["fr", "be-fr", "be-nl", "pt", "es", "ch"]]'
+    )
+    assert "name_withheld" in fn["offers"].summary
+    dt = ns("darty")
+    assert req(dt["store_stock"]) == ["codic", "zip_code"]
+    assert req(dt["offers"]) == ["codic"] and req(dt["store"]) == ["store_code"]
+    cy = ns("currys")
+    assert req(cy["stores"]) == ["lat", "lng"]
+    for method in ("search", "category", "product"):
+        assert "store stock / click & collect are not available" in cy[method].summary, method
+    assert ann(cy["search"], "page_size") == "Optional[Literal[20, 30, 50]]"
+    pc = ns("pccomponentes")
+    assert req(pc["seller"]) == ["seller"] and req(pc["reviews"]) == ["product_id"]
+    assert "as shown by PcComponentes" in pc["product"].summary
+    ah = ns("albertheijn")
+    assert req(ah["stores"]) == ["city"]
+    assert "as shown by Albert Heijn" in ah["bonus"].summary
+    assert "Gall & Gall" in ah["search"].summary
+    jm = ns("jumbo")
+    assert req(jm["stores"]) == ["city"] and jm["offers"].params == ()
+    for ep in jm.values():
+        assert "Jumbo Supermarkten" in ep.summary or "Jumbo's" in ep.summary, ep.key
+    jb = ns("jbhifi")
+    assert "no unit counts" in jb["store_stock"].summary
+    assert "2 with a postcode" in jb["store_stock"].credits_note
+    assert "2 by sku alone" in jb["reviews"].credits_note
+    eci = ns("elcorteingles")
+    assert req(eci["suggestions"]) == ["term"] and req(eci["category"]) == ["path"]
+    assert "filters" not in {p.name for p in eci["search"].params}
+    assert "recommended retail price" in eci["product"].summary
+    assert ann(eci["reviews"], "country") == 'Optional[Literal["es"]]'
+    bw = ns("bigw")
+    assert req(bw["prices"]) == ["codes"] and req(bw["deals"]) == ["type"]
+    assert req(bw["store_stock"]) == ["code", "store_id"]
+    assert "3 with a delivery_postcode" in bw["store_stock"].credits_note
+    assert "page_read false" in bw["product"].credits_note
+    assert "Big W shows no unit counts" in bw["store_stock"].summary
+
+
+BATCH13_1205_WIRE = [
+    ("cdiscount", "search", {"query": "aspirateur dyson"}),
+    ("cdiscount", "product", {"product_id": "lego75375"}),
+    ("cdiscount", "offers", {"product_id": "lego75375"}),
+    ("cdiscount", "category", {"category_id": "14404"}),
+    ("cdiscount", "seller", {"seller_id": "296566"}),
+    ("otto", "search", {"query": "kaffeevollautomat"}),
+    ("otto", "filters", {"query": "fernseher"}),
+    (
+        "otto",
+        "category",
+        {
+            "rule": (
+                "(und.(ist.sortiment.unterhaltungselektronik).(sind.kategorien.fernseher)"
+                ".(~.(v.1)))"
+            ),
+        },
+    ),
+    ("otto", "categories", {}),
+    ("otto", "deals", {"deal": "deal-der-woche"}),
+    ("otto", "product", {"product_id": "2094820830"}),
+    ("otto", "reviews", {"product_id": "C1701057556"}),
+    ("otto", "suggestions", {"query": "waschm"}),
+    ("otto", "seller", {"seller_id": "1138073"}),
+    ("mediamarkt", "search", {"query": "iphone 16"}),
+    ("mediamarkt", "category", {"category_id": "3"}),
+    ("mediamarkt", "categories", {}),
+    ("mediamarkt", "product", {"product_id": "2919001"}),
+    ("mediamarkt", "deals", {}),
+    ("mediamarkt", "brand", {"brand": "BOSCH"}),
+    ("mediamarkt", "stores", {}),
+    ("mediamarkt", "store", {"store": "jena-city"}),
+    ("fnac", "search", {"query": "iphone 15"}),
+    ("fnac", "category", {"category": "f7795"}),
+    ("fnac", "categories", {}),
+    ("fnac", "deals", {"deal": "nsh469037"}),
+    ("fnac", "product", {"prid": "18573408"}),
+    ("fnac", "offers", {"prid": "18573408"}),
+    ("fnac", "reviews", {"prid": "18573408"}),
+    ("fnac", "store_stock", {"prid": "18573408", "latitude": 48.8566, "longitude": 2.3522}),
+    ("fnac", "stores", {"latitude": 48.8566, "longitude": 2.3522}),
+    ("darty", "search", {"query": "lave linge"}),
+    (
+        "darty",
+        "category",
+        {
+            "url": "https://www.darty.com/nav/achat/gros_electromenager/lave-linge/lave_linge_hublot/index.html",
+        },
+    ),
+    ("darty", "categories", {}),
+    (
+        "darty",
+        "deals",
+        {
+            "url": "https://www.darty.com/nav/achat/gros_electromenager/lave-linge/lave_linge_hublot/index.html",
+        },
+    ),
+    ("darty", "product", {"codic": "7460252"}),
+    ("darty", "offers", {"codic": "7460252"}),
+    ("darty", "reviews", {"codic": "7460252"}),
+    ("darty", "store_stock", {"codic": "7460252", "zip_code": "75001"}),
+    ("darty", "store", {"store_code": "907037"}),
+    ("darty", "stores", {}),
+    ("darty", "suggestions", {"query": "dyson"}),
+    ("currys", "search", {"query": "samsung galaxy buds"}),
+    ("currys", "category", {"category": "/computing/laptops/laptops"}),
+    ("currys", "product", {"id": "10274386"}),
+    ("currys", "reviews", {"id": "10274386"}),
+    ("currys", "stores", {"lat": 53.4794, "lng": -2.2453}),
+    ("currys", "suggestions", {"query": "iphone"}),
+    ("currys", "categories", {}),
+    ("pccomponentes", "search", {"query": "ssd 1tb"}),
+    ("pccomponentes", "product", {"product_id": "307638"}),
+    ("pccomponentes", "reviews", {"product_id": "307638"}),
+    ("pccomponentes", "categories", {}),
+    ("pccomponentes", "category", {"category": "tarjetas-graficas/nvidia"}),
+    ("pccomponentes", "brand", {"brand": "msi"}),
+    ("pccomponentes", "deals", {}),
+    ("pccomponentes", "seller", {"seller": "ocasionia-store"}),
+    ("albertheijn", "search", {"query": "melk"}),
+    ("albertheijn", "product", {"product_id": "wi441199"}),
+    ("albertheijn", "bonus", {}),
+    ("albertheijn", "bonus_group", {"promotion_id": "833037"}),
+    ("albertheijn", "categories", {}),
+    ("albertheijn", "category", {"category_id": 6401, "slug": "groente-aardappelen"}),
+    ("albertheijn", "stores", {"city": "Amsterdam"}),
+    ("albertheijn", "store", {"store_id": "1177"}),
+    ("jumbo", "search", {"query": "melk"}),
+    ("jumbo", "product", {"sku": "293407STK"}),
+    ("jumbo", "offers", {}),
+    ("jumbo", "offer", {"promotion_id": "3024022"}),
+    ("jumbo", "categories", {}),
+    ("jumbo", "category", {"category": "koffie-en-thee/koffiebonen"}),
+    ("jumbo", "stores", {"city": "Eindhoven"}),
+    ("jumbo", "store", {"store_id": "4730"}),
+    ("jbhifi", "search", {"query": "airpods"}),
+    ("jbhifi", "product", {"handle": "apple-airpods-5"}),
+    ("jbhifi", "store_stock", {"handle": "apple-airpods-5", "store_id": [99, 2]}),
+    ("jbhifi", "stores", {}),
+    (
+        "jbhifi",
+        "category",
+        {"category": "/collections/headphones-speakers-audio/over-ear-wireless-headphones"},
+    ),
+    ("jbhifi", "brand", {"brand": "SONY"}),
+    ("jbhifi", "deals", {}),
+    ("jbhifi", "categories", {}),
+    ("jbhifi", "catalogues", {}),
+    ("jbhifi", "suggestions", {"query": "ps5"}),
+    ("jbhifi", "reviews", {"handle": "apple-airpods-5"}),
+    ("elcorteingles", "search", {"query": "funda movil"}),
+    ("elcorteingles", "product", {"id": "A200840930"}),
+    ("elcorteingles", "store_stock", {"id": "A200840930", "province": "28"}),
+    ("elcorteingles", "stores", {}),
+    ("elcorteingles", "categories", {}),
+    ("elcorteingles", "category", {"path": "/electronica/tv/"}),
+    ("elcorteingles", "brand", {"brand": "lg"}),
+    ("elcorteingles", "deals", {"category": "electronica"}),
+    ("elcorteingles", "suggestions", {"term": "zapatillas"}),
+    ("elcorteingles", "reviews", {"id": "A200840930"}),
+    ("bigw", "search", {"query": "air fryer"}),
+    ("bigw", "suggestions", {"query": "kettle"}),
+    ("bigw", "product", {"code": "6000502"}),
+    ("bigw", "prices", {"codes": ["6000502", "6017521", "447607"]}),
+    ("bigw", "category", {"category_id": "6412118"}),
+    ("bigw", "categories", {}),
+    ("bigw", "brand", {"brand": "Breville"}),
+    ("bigw", "deals", {"type": "clearance"}),
+    ("bigw", "stores", {"postcode": "2000"}),
+    ("bigw", "store_stock", {"code": "6017521", "store_id": ["0130", "0121"]}),
+    (
+        "cdiscount",
+        "search",
+        {"query": "iphone", "page": 2, "filters": ["Neuf ou occasion/\"neuf\""]},
+    ),
+    (
+        "cdiscount",
+        "category",
+        {"url": "https://www.cdiscount.com/telephonie/telephone-mobile/l-14404.html", "page": 2},
+    ),
+    (
+        "otto",
+        "search",
+        {
+            "query": "fernseher",
+            "sort": "preis-aufsteigend",
+            "offset": 18,
+            "brand": ["samsung", "lg"],
+            "price_min": 300,
+            "price_max": 500,
+            "filters": {"bildschirmgroesse": "55-59-zoll"},
+        },
+    ),
+    ("otto", "deals", {"reduced": True, "category": "fernseher"}),
+    ("otto", "seller", {"variation_id": "S42GJS6ALQU9"}),
+    (
+        "mediamarkt",
+        "search",
+        {
+            "query": "iphone 16",
+            "country": "be",
+            "language": "fr",
+            "sort": "price_asc",
+            "price_max": "800",
+            "filters": ["marketplace:MediaMarkt"],
+        },
+    ),
+    ("mediamarkt", "product", {"product_id": 2919001, "country": "de", "site": "saturn"}),
+    ("mediamarkt", "brand", {"brand": "BOSCH", "query": "waschmaschine", "country": "es"}),
+    (
+        "fnac",
+        "search",
+        {
+            "query": "iphone 15",
+            "site": "ch",
+            "sort": "price_asc",
+            "filters": ["21!16181"],
+            "page": 2,
+        },
+    ),
+    ("fnac", "offers", {"prid": 18573408, "condition": "used", "sort": "price_asc", "page": 2}),
+    ("fnac", "stores", {"postcode": "75001", "site": "fr"}),
+    (
+        "darty",
+        "search",
+        {"query": "lave linge", "sort": "price_asc", "filters": {"m": "SAMSU", "avis": 400}},
+    ),
+    ("darty", "reviews", {"codic": 7460252, "type": "long_term", "sort": "rating_desc", "page": 2}),
+    ("darty", "stores", {"region": "auvergne-rhone-alpes/rhone", "page": 2}),
+    (
+        "currys",
+        "search",
+        {
+            "query": "tv",
+            "country": "ie",
+            "page_size": 50,
+            "min_rating": 4,
+            "filters": [{"param": "searchFilter14", "value": "8 kg"}],
+        },
+    ),
+    ("currys", "product", {"url": "https://www.currys.co.uk/products/x-10274386.html"}),
+    (
+        "pccomponentes",
+        "search",
+        {
+            "query": "ssd 1tb",
+            "country": "be",
+            "language": "fr",
+            "brands": ["486"],
+            "condition": "refurbished",
+            "seller_type": "marketplace",
+        },
+    ),
+    (
+        "pccomponentes",
+        "product",
+        {"slug": "disco-duro-crucial-bx500-1tb-disco-ssd-sata3-540mb-s", "country": "pt"},
+    ),
+    (
+        "albertheijn",
+        "search",
+        {
+            "query": "melk",
+            "country": "be",
+            "sort": "PRICE_LOW_HIGH",
+            "nutri_score": "a",
+            "bonus": True,
+        },
+    ),
+    ("albertheijn", "bonus", {"week": 49, "category": "kaas"}),
+    (
+        "jumbo",
+        "search",
+        {
+            "query": "melk",
+            "on_offer": True,
+            "filters": ["Dieetvoorkeur:Biologisch"],
+            "sort": "unit_price_asc",
+        },
+    ),
+    ("jbhifi", "store_stock", {"sku": 640446, "postcode": "3000", "limit": 5, "country": "au"}),
+    (
+        "jbhifi",
+        "search",
+        {
+            "query": "monitor",
+            "page_size": 72,
+            "filters": {"Category": ["Gaming monitors"]},
+            "country": "nz",
+        },
+    ),
+    ("jbhifi", "deals", {"deal": "clearance", "sort": "price_asc"}),
+    (
+        "elcorteingles",
+        "category",
+        {
+            "path": "/electronica/tv/",
+            "filters": {"brand": ["LG"], "discount": ["11->21"]},
+            "sort": "price_asc",
+        },
+    ),
+    (
+        "elcorteingles",
+        "store_stock",
+        {"url": "https://www.elcorteingles.pt/x/A200840930-y/", "store_ids": ["0974", "0994"]},
+    ),
+    (
+        "bigw",
+        "search",
+        {"query": "air fryer", "deal": "lowest_14_days", "sold_by": "big_w", "in_stock": True},
+    ),
+    ("bigw", "product", {"code": 6000502, "state": "WA"}),
+    (
+        "bigw",
+        "store_stock",
+        {
+            "code": "6017521",
+            "store_id": "0130",
+            "delivery_postcode": "2171",
+            "delivery_suburb": "Horningsea Park",
+        },
+    ),
+    ("bigw", "stores", {"latitude": -33.8688, "longitude": 151.2093, "max": 5}),
+]
+
+
+@pytest.mark.parametrize(("namespace", "method", "kwargs"), BATCH13_1205_WIRE)
+def test_batch13_1205_wire(namespace, method, kwargs, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(getattr(client, namespace), method)(**kwargs)
+    segment, _credits, floor = BATCH13_1205[namespace][method]
+    assert seen == [(f"/api/v1/{namespace}/{segment}", kwargs, floor)]
+
+
+def test_batch13_1205_every_endpoint_has_a_wire_case():
+    covered = {(ns, m) for ns, m, _ in BATCH13_1205_WIRE}
+    assert covered == {(ns, m) for ns, eps in BATCH13_1205.items() for m in eps}
+
+
+def test_batch13_1205_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    client.cdiscount.product("lego75375")
+    client.otto.product("2094820830", variation_id="2094820832")
+    client.mediamarkt.product(2919001, country="es")
+    client.fnac.store_stock(18573408, postcode="75001")
+    client.darty.store_stock(7460252, "75001")
+    client.currys.stores(53.4794, -2.2453, country="gb")
+    client.pccomponentes.product(307638)
+    client.albertheijn.bonus_group(833037)
+    client.jumbo.offer("3024022")
+    client.jbhifi.store_stock("apple-airpods-5", [99, 2])
+    client.elcorteingles.store_stock("A200840930", province="08")
+    client.bigw.store_stock("6017521", ["0130", "0121"])
+    assert seen == [
+        ("/api/v1/cdiscount/product", {"product_id": "lego75375"}),
+        ("/api/v1/otto/product", {"product_id": "2094820830", "variation_id": "2094820832"}),
+        ("/api/v1/mediamarkt/product", {"product_id": 2919001, "country": "es"}),
+        ("/api/v1/fnac/store-stock", {"prid": 18573408, "postcode": "75001"}),
+        ("/api/v1/darty/store-stock", {"codic": 7460252, "zip_code": "75001"}),
+        ("/api/v1/currys/stores", {"lat": 53.4794, "lng": -2.2453, "country": "gb"}),
+        ("/api/v1/pccomponentes/product", {"product_id": 307638}),
+        ("/api/v1/albertheijn/bonus-group", {"promotion_id": 833037}),
+        ("/api/v1/jumbo/offer", {"promotion_id": "3024022"}),
+        ("/api/v1/jbhifi/store-stock", {"handle": "apple-airpods-5", "store_id": [99, 2]}),
+        ("/api/v1/elcorteingles/store-stock", {"id": "A200840930", "province": "08"}),
+        ("/api/v1/bigw/store-stock", {"code": "6017521", "store_id": ["0130", "0121"]}),
+    ]
+
+
+@pytest.mark.parametrize("key", sorted(BATCH13_1205_ONE_OF))
+def test_batch13_1205_one_of_is_enforced(key):
+    ep = ENDPOINTS[key]
+    client = ScavioClient(api_key="sk_test")
+    args = tuple("x" for _ in ep.required_params)
+    with pytest.raises(ScavioError):
+        getattr(getattr(client, ep.namespace), ep.method)(*args)
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_batch13_1205_mediamarkt_docstrings_state_the_spain_price(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_MediaMarktNamespace", None) or mod._AsyncMediaMarktNamespace
+    for method in BATCH13_1205["mediamarkt"]:
+        doc = getattr(cls, method).__doc__ or ""
+        assert "Costs 1 credit. Returns" not in doc, method
+        assert "2 in Spain" in doc, method

@@ -52305,6 +52305,6214 @@ _MARKTPLAATS_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== batch 13 2026-12-05: Cdiscount, OTTO, MediaMarkt, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo, JB Hi-Fi, El Corte Ingles, Big W ======
+# From backend src/routes/<id>.ts (each OpenAPI description is the summary and each schema field
+# description the param doc, verbatim; the sentence naming the client timeout is dropped because
+# min_timeout carries it) and src/lib/credit-costs.ts. Timeout floor 120 s where the route names
+# none. MediaMarkt costs 2 in Spain, JB Hi-Fi store_stock by postcode and reviews by sku alone 2,
+# Big W product 2 (1 when only the price fields answer) and store_stock 2-3: those carry credits_note.
+
+_CDISCOUNT_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="cdiscount_search",
+        namespace="cdiscount",
+        method="search",
+        http="POST",
+        path="/api/v1/cdiscount/search",
+        summary=(
+            "Search Cdiscount (cdiscount.com, the French store and marketplace; prices in EUR, "
+            "content in French). Scavio fetches the public Cdiscount page on request. Returns store, "
+            "country (fr), language (fr), currency (EUR), query, redirected_to (when the site sends a"
+            " query to a category page), filters, sort (relevance: the site's own order; no other "
+            "sort is available), page, total, total_pages, has_more, count, filters_applied (every "
+            "filter the page applied, including a category Cdiscount picks itself for a search), "
+            "items [{position, product_id, offer_id, name, url, image, price (EUR incl. VAT), "
+            "price_excl_vat, currency, taxes {eco_participation, private_copy_levy, vat}, "
+            "strike_price {price, price_excl_vat, label (as shown by Cdiscount: Prix de comparaison, "
+            "or Prix le + bas sur 30j), type, basis, set_at} (null when none is shown), condition "
+            "(Neuf, Reconditionné - Excellent état ...), is_new, seller {id (0 = Cdiscount itself), "
+            "name (the shop name), is_cdiscount, url}, fulfilled_by_cdiscount, cdiscount_a_volonte "
+            "(Cdiscount's delivery subscription applies), free_shipping_label, other_new_offers, "
+            "lowest_other_new_price, used_offers, lowest_used_price, rating, review_count, labels "
+            "(Bon plan, Promo, Plus responsable ...), specs [{name, value}], category_code_path}], "
+            "facets [{id, name, type, multiple, values [{id (the input of filters), name, count, "
+            "selected}]}], notes. Filter with facet value ids (condition, sold by Cdiscount or "
+            "marketplace sellers, delivery options, price bands, brand, rating, deals). 2 credits. "
+            "Failed calls and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Keywords (French works best: the store is French).",
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-200), about 50 per page.",
+            ),
+            Param(
+                "filters",
+                "Optional[list[str]]",
+                doc=(
+                    "Facet value ids from facets[].values[].id (e.g. Vendeur/[*;0] = sold by "
+                    "Cdiscount, A ne pas manquer/\"promo\"), at most 10."
+                ),
+            ),
+        ),
+        credits=2,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="cdiscount_product",
+        namespace="cdiscount",
+        method="product",
+        http="POST",
+        path="/api/v1/cdiscount/product",
+        summary=(
+            "Cdiscount (cdiscount.com, the French store and marketplace; prices in EUR, content in "
+            "French). Scavio fetches the public Cdiscount page on request. One Cdiscount product by "
+            "product_id or link: store, country (fr), language (fr), currency (EUR), product_id, "
+            "requested_id, id_matches, url, title, brand, ean, mpn, offer_id, price (EUR incl. VAT), "
+            "price_excl_vat, currency, taxes {eco_participation, private_copy_levy, vat}, "
+            "strike_price {price, price_excl_vat, label (as shown by Cdiscount: Prix de comparaison, "
+            "or Prix le + bas sur 30j), type, basis, set_at} (null when none is shown), available, "
+            "preorder, condition_id, condition, min_quantity, max_quantity, seller {id, name, "
+            "is_cdiscount, url, rating, rating_count, sales_count} (the page's default offer), "
+            "fulfilled_by_cdiscount, cdiscount_a_volonte, shipping {free_shipping, label, ships_from,"
+            " ships_from_department, guaranteed_delivery_label}, offers_summary {total, new, used, "
+            "lowest_new_price, lowest_used_price}, labels, energy_label {class, scale}, "
+            "repairability_index, short_description, specs, spec_groups [{group, specs [{name, "
+            "value}]}], variants {options, items [{product_id, offer_id, options, price, "
+            "price_excl_vat, url}]}, images, breadcrumb, category_code_path, rating {average, count, "
+            "recommended_count, histogram, criteria [{criterion, average}]}, reviews (the five the "
+            "page shows: id, rating, title, text, submitted_at, product_used_since, criteria, "
+            "syndicated_from, tester_review, sponsored, influencer, helpful_count, "
+            "not_helpful_count), questions {total, answered, top [{question, submitted_at, "
+            "helpful_count, answer_count, answers [{text, submitted_at, from_cdiscount, "
+            "helpful_count, not_helpful_count}]}]}, notes. No reviewer or asker names. An unknown "
+            "product is a charged 404. 2 credits. Failed calls and refused inputs are not charged; a "
+            "not-found is charged."
+        ),
+        params=(
+            Param(
+                "product_id",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A Cdiscount product id (items[].product_id: the end of a product link, "
+                    "f-<department>-<product_id>.html)."
+                ),
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="A cdiscount.com product link, instead of product_id.",
+            ),
+        ),
+        one_of=(("product_id", "url"),),
+        credits=2,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="cdiscount_offers",
+        namespace="cdiscount",
+        method="offers",
+        http="POST",
+        path="/api/v1/cdiscount/offers",
+        summary=(
+            "Cdiscount (cdiscount.com, the French store and marketplace; prices in EUR, content in "
+            "French). Scavio fetches the public Cdiscount page on request. The offers of one "
+            "Cdiscount product (Cdiscount and its marketplace sellers) from page 1 of the product "
+            "page's offers panel, sorted by price from low to high (4 per panel page measured; total "
+            "counts every offer, has_more when the panel has more pages): store, country (fr), "
+            "language (fr), currency (EUR), product_id, requested_id, id_matches, title, ean, sort, "
+            "total, total_pages, has_more, count, offers [{position, offer_id, price (EUR incl. VAT),"
+            " price_excl_vat, currency, taxes {eco_participation, private_copy_levy, vat}, "
+            "strike_price {price, price_excl_vat, label (as shown by Cdiscount: Prix de comparaison, "
+            "or Prix le + bas sur 30j), type, basis, set_at} (null when none is shown), condition, "
+            "condition_id, seller {id, name, is_cdiscount, url, rating, rating_count, sales_count, "
+            "ships_from_country}, fulfilled_by_cdiscount, cdiscount_a_volonte, free_shipping_label, "
+            "min_quantity, delivery [{name, carrier, mode, fee, earliest_date, latest_date, express, "
+            "shown_as (fastest_free, fastest)}] (for the site's default address), url}], notes. An "
+            "unknown product is a charged 404. 5 credits. Failed calls and refused inputs are not "
+            "charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "product_id",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A Cdiscount product id (items[].product_id: the end of a product link, "
+                    "f-<department>-<product_id>.html)."
+                ),
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="A cdiscount.com product link, instead of product_id.",
+            ),
+        ),
+        one_of=(("product_id", "url"),),
+        credits=5,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="cdiscount_category",
+        namespace="cdiscount",
+        method="category",
+        http="POST",
+        path="/api/v1/cdiscount/category",
+        summary=(
+            "Cdiscount (cdiscount.com, the French store and marketplace; prices in EUR, content in "
+            "French). Scavio fetches the public Cdiscount page on request. One Cdiscount category's "
+            "products by category_id or link: store, country (fr), language (fr), currency (EUR), "
+            "category_id, category_url, breadcrumb [{name, url}], filters, sort (relevance: the "
+            "site's own order; no other sort is available), page, total, total_pages, has_more, "
+            "count, filters_applied (every filter the page applied, including a category Cdiscount "
+            "picks itself for a search), items [{position, product_id, offer_id, name, url, image, "
+            "price (EUR incl. VAT), price_excl_vat, currency, taxes {eco_participation, "
+            "private_copy_levy, vat}, strike_price {price, price_excl_vat, label (as shown by "
+            "Cdiscount: Prix de comparaison, or Prix le + bas sur 30j), type, basis, set_at} (null "
+            "when none is shown), condition (Neuf, Reconditionné - Excellent état ...), is_new, "
+            "seller {id (0 = Cdiscount itself), name (the shop name), is_cdiscount, url}, "
+            "fulfilled_by_cdiscount, cdiscount_a_volonte (Cdiscount's delivery subscription applies),"
+            " free_shipping_label, other_new_offers, lowest_other_new_price, used_offers, "
+            "lowest_used_price, rating, review_count, labels (Bon plan, Promo, Plus responsable ...),"
+            " specs [{name, value}], category_code_path}], facets [{id, name, type, multiple, values "
+            "[{id (the input of filters), name, count, selected}]}], notes. An unknown category is a "
+            "charged 404. 2 credits. Failed calls and refused inputs are not charged; a not-found is "
+            "charged."
+        ),
+        params=(
+            Param(
+                "category_id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc=(
+                    "A category id: the digits of a category link's l-<id>.html (e.g. 14404 = "
+                    "smartphones)."
+                ),
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="A cdiscount.com category link (/.../l-<id>.html), instead of category_id.",
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-200), about 50 per page.",
+            ),
+            Param(
+                "filters",
+                "Optional[list[str]]",
+                doc=(
+                    "Facet value ids from facets[].values[].id (e.g. Vendeur/[*;0] = sold by "
+                    "Cdiscount, A ne pas manquer/\"promo\"), at most 10."
+                ),
+            ),
+        ),
+        one_of=(("category_id", "url"),),
+        credits=2,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="cdiscount_seller",
+        namespace="cdiscount",
+        method="seller",
+        http="POST",
+        path="/api/v1/cdiscount/seller",
+        summary=(
+            "Cdiscount (cdiscount.com, the French store and marketplace; prices in EUR, content in "
+            "French). Scavio fetches the public Cdiscount page on request. One Cdiscount marketplace "
+            "seller's shop by seller_id or link: store, country (fr), language (fr), currency (EUR), "
+            "seller_id_requested, id_matches, seller_id, name, logo, url, rating {average, count, "
+            "histogram}, sales_last_12_months, based_in_department, legal {entity_type (company, "
+            "sole_trader, unspecified), legal_form, company_name, vat_number, siret, country} (a "
+            "company's name, VAT number and SIRET; for a sole trader or an unrecognised legal form, "
+            "just the legal form), listing {sort (best_sellers: the shop's default order), page, "
+            "total, total_pages, has_more, count, filters, filters_applied, items [{position, "
+            "product_id, offer_id, name, url, image, price (EUR incl. VAT), price_excl_vat, currency,"
+            " taxes {eco_participation, private_copy_levy, vat}, strike_price {price, price_excl_vat,"
+            " label (as shown by Cdiscount: Prix de comparaison, or Prix le + bas sur 30j), type, "
+            "basis, set_at} (null when none is shown), condition (Neuf, Reconditionné - Excellent "
+            "état ...), is_new, seller {id (0 = Cdiscount itself), name (the shop name), "
+            "is_cdiscount, url}, fulfilled_by_cdiscount, cdiscount_a_volonte (Cdiscount's delivery "
+            "subscription applies), free_shipping_label, other_new_offers, lowest_other_new_price, "
+            "used_offers, lowest_used_price, rating, review_count, labels (Bon plan, Promo, Plus "
+            "responsable ...), specs [{name, value}], category_code_path}], facets}, notes. E-mail, "
+            "phone, addresses and the shop's own terms are never returned. An unknown seller is a "
+            "charged 404. 2 credits. Failed calls and refused inputs are not charged; a not-found is "
+            "charged."
+        ),
+        params=(
+            Param(
+                "seller_id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc=(
+                    "A marketplace seller id (items[].seller.id; 0 is Cdiscount itself, which has no "
+                    "shop page)."
+                ),
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="A seller shop link (/mpv-<seller_id>-<name>.html), instead of seller_id.",
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-200), about 50 per page.",
+            ),
+            Param(
+                "filters",
+                "Optional[list[str]]",
+                doc=(
+                    "Facet value ids from facets[].values[].id (e.g. Vendeur/[*;0] = sold by "
+                    "Cdiscount, A ne pas manquer/\"promo\"), at most 10."
+                ),
+            ),
+        ),
+        one_of=(("seller_id", "url"),),
+        credits=2,
+        min_timeout=120.0,
+    ),
+)
+
+
+_OTTO_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="otto_search",
+        namespace="otto",
+        method="search",
+        http="POST",
+        path="/api/v1/otto/search",
+        summary=(
+            "Search OTTO (otto.de, Germany; prices in EUR, content in German). Scavio fetches the "
+            "public page on request. Keywords with OTTO's own sorts and filters: brand, category "
+            "path, seller, campaign (deal), reduced, a price range in whole euros, and any other "
+            "facet the filters endpoint lists. Returns country (DE), language (de), currency (EUR), "
+            "site, sort, filters_applied, rule, page, per_page (120), offset, last_page, total, "
+            "has_more, next_offset, dominant_category, count, full_detail_count, items [{position, "
+            "placement (organic, sponsored, similar), detail (full or basic), product_id, "
+            "variation_id, article_number, name, url; full rows add brand, price, price_is_from, "
+            "currency, uvp, comparative_price, discount_label, on_sale, unit_price, installments, "
+            "availability {state, text}, rating {average, count}, deal {deal_id, highlight}, benefit "
+            "(a conditional campaign tag), colors [{variation_id, name, base_color, hex, selected}], "
+            "multiple_sizes, key_facts, energy_labels, otto_up, image; sponsored rows add sponsor "
+            "{advertiser, funder} (company names)}], notes. OTTO serves 120 rows per page in its own "
+            "order and full detail for the top 18 of them (about 14 organic plus the sponsored rows "
+            "among them); the other rows carry id, name and link. For full detail on every row, page "
+            "with offset (next_offset), 1 credit per call. Prices are euros as numbers. uvp is the "
+            "UVP (recommended retail price) as shown by OTTO, discount_label OTTO's own label (e.g. "
+            "-6%), comparative_price a second reference price OTTO shows on some deal tiles: all "
+            "reported as shown, never as a verified saving. Search is OTTO's own relevance search: an"
+            " EAN or a misspelled term can still match many products. 1 credit. Billed on what the "
+            "request spent (credits_used). Failed calls and refused inputs are not charged; a "
+            "not-found is charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Search keywords (German works best).",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["topseller", "preis-aufsteigend", "preis-absteigend", "hoechste-reduzierung", "neuheiten", "bewertung"]]',
+                doc=(
+                    "OTTO's own sort: topseller (default), preis-aufsteigend (price low to high), "
+                    "preis-absteigend (price high to low), hoechste-reduzierung (largest reduction as"
+                    " shown), neuheiten (newest), bewertung (rating)."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-200), 120 rows per page as OTTO pages them (last_page in the answer).",
+            ),
+            Param(
+                "offset",
+                "Optional[int]",
+                doc=(
+                    "Instead of page: the organic position to start at (0-based). The rows from that "
+                    "position carry full detail (about 14 organic rows plus the sponsored rows OTTO "
+                    "places among them); next_offset in the answer continues from there."
+                ),
+            ),
+            Param(
+                "brand",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "Brand value(s) as the filters endpoint lists them (facet marke, e.g. samsung, "
+                    "de-longhi)."
+                ),
+            ),
+            Param(
+                "category",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "Category path value(s) as the filters endpoint lists them (facet kategorien, "
+                    "e.g. fernseher or kaffeemaschinen>kaffeevollautomaten)."
+                ),
+            ),
+            Param(
+                "seller",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "Seller value(s) as the filters endpoint lists them (facet verkaeufer, e.g. otto,"
+                    " vidaxl-de)."
+                ),
+            ),
+            Param(
+                "deal",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "OTTO campaign value(s) (e.g. deal-des-tages, deal-der-woche, deal-des-monats, "
+                    "angebote-der-woche, top-deal, topmarken-reduziert, unser-tipp, cashback, "
+                    "black-friday, super-brand-weeks)."
+                ),
+            ),
+            Param(
+                "reduced",
+                "Optional[bool]",
+                doc="Products OTTO marks as reduced.",
+            ),
+            Param(
+                "price_min",
+                "Optional[int]",
+                doc="Lowest price in whole euros.",
+            ),
+            Param(
+                "price_max",
+                "Optional[int]",
+                doc="Highest price in whole euros.",
+            ),
+            Param(
+                "filters",
+                "Optional[dict[str, Any]]",
+                doc=(
+                    "Any other facet: facets[].name of the filters endpoint to value(s) "
+                    "(facets[].values[].value), at most 10 facets, e.g. {\"bildschirmgroesse\": "
+                    "\"55-59-zoll\"}."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="otto_filters",
+        namespace="otto",
+        method="filters",
+        http="POST",
+        path="/api/v1/otto/filters",
+        summary=(
+            "The filter panel of an OTTO search or category listing (query, rule or category, plus "
+            "any filters already chosen) on OTTO (otto.de, Germany; prices in EUR, content in "
+            "German). Scavio fetches the public page on request. Returns country (DE), language (de),"
+            " currency (EUR), site, rule, filters_applied, count, facets [{name, title, group, type "
+            "(checkbox, switch, radio, rating, colorTile, range), values [{value, title, count, "
+            "selected}] or range {min, max, unit, presets}, use (the parameter that applies it: "
+            "brand, seller, category, reduced, price_min / price_max, or filters.<name>)}], notes. "
+            "Value counts are the products OTTO lists for each value under the current selection; "
+            "marketplace sellers come with their product counts. 1 credit. Billed on what the request"
+            " spent (credits_used). Failed calls and refused inputs are not charged; a not-found is "
+            "charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "Optional[str]",
+                positional=True,
+                doc="Search keywords. One of query, rule, category, deal or reduced is required.",
+            ),
+            Param(
+                "rule",
+                "Optional[str]",
+                doc="A rule from categories[].rule (a category listing).",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["topseller", "preis-aufsteigend", "preis-absteigend", "hoechste-reduzierung", "neuheiten", "bewertung"]]',
+                doc=(
+                    "OTTO's own sort: topseller (default), preis-aufsteigend (price low to high), "
+                    "preis-absteigend (price high to low), hoechste-reduzierung (largest reduction as"
+                    " shown), neuheiten (newest), bewertung (rating)."
+                ),
+            ),
+            Param(
+                "brand",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "Brand value(s) as the filters endpoint lists them (facet marke, e.g. samsung, "
+                    "de-longhi)."
+                ),
+            ),
+            Param(
+                "category",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "Category path value(s) as the filters endpoint lists them (facet kategorien, "
+                    "e.g. fernseher or kaffeemaschinen>kaffeevollautomaten)."
+                ),
+            ),
+            Param(
+                "seller",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "Seller value(s) as the filters endpoint lists them (facet verkaeufer, e.g. otto,"
+                    " vidaxl-de)."
+                ),
+            ),
+            Param(
+                "deal",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "OTTO campaign value(s) (e.g. deal-des-tages, deal-der-woche, deal-des-monats, "
+                    "angebote-der-woche, top-deal, topmarken-reduziert, unser-tipp, cashback, "
+                    "black-friday, super-brand-weeks)."
+                ),
+            ),
+            Param(
+                "reduced",
+                "Optional[bool]",
+                doc="Products OTTO marks as reduced.",
+            ),
+            Param(
+                "price_min",
+                "Optional[int]",
+                doc="Lowest price in whole euros.",
+            ),
+            Param(
+                "price_max",
+                "Optional[int]",
+                doc="Highest price in whole euros.",
+            ),
+            Param(
+                "filters",
+                "Optional[dict[str, Any]]",
+                doc=(
+                    "Any other facet: facets[].name of the filters endpoint to value(s) "
+                    "(facets[].values[].value), at most 10 facets, e.g. {\"bildschirmgroesse\": "
+                    "\"55-59-zoll\"}."
+                ),
+            ),
+        ),
+        one_of=(("query", "rule", "category", "deal", "reduced"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="otto_category",
+        namespace="otto",
+        method="category",
+        http="POST",
+        path="/api/v1/otto/category",
+        summary=(
+            "The products of one OTTO category on OTTO (otto.de, Germany; prices in EUR, content in "
+            "German). Scavio fetches the public page on request. by rule (categories[].rule) or "
+            "category path (kaffeemaschinen>kaffeevollautomaten), with keywords, sort, page / offset "
+            "and the same filters as search. Returns country (DE), language (de), currency (EUR), "
+            "site, sort, filters_applied, rule, page, per_page (120), offset, last_page, total, "
+            "has_more, next_offset, dominant_category, count, full_detail_count, items [{position, "
+            "placement (organic, sponsored, similar), detail (full or basic), product_id, "
+            "variation_id, article_number, name, url; full rows add brand, price, price_is_from, "
+            "currency, uvp, comparative_price, discount_label, on_sale, unit_price, installments, "
+            "availability {state, text}, rating {average, count}, deal {deal_id, highlight}, benefit "
+            "(a conditional campaign tag), colors [{variation_id, name, base_color, hex, selected}], "
+            "multiple_sizes, key_facts, energy_labels, otto_up, image; sponsored rows add sponsor "
+            "{advertiser, funder} (company names)}], notes. OTTO serves 120 rows per page in its own "
+            "order and full detail for the top 18 of them (about 14 organic plus the sponsored rows "
+            "among them); the other rows carry id, name and link. For full detail on every row, page "
+            "with offset (next_offset), 1 credit per call. Prices are euros as numbers. uvp is the "
+            "UVP (recommended retail price) as shown by OTTO, discount_label OTTO's own label (e.g. "
+            "-6%), comparative_price a second reference price OTTO shows on some deal tiles: all "
+            "reported as shown, never as a verified saving. 1 credit. Billed on what the request "
+            "spent (credits_used). Failed calls and refused inputs are not charged; a not-found is "
+            "charged."
+        ),
+        params=(
+            Param(
+                "rule",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A category's rule (categories[].rule of the categories endpoint). rule or "
+                    "category is required."
+                ),
+            ),
+            Param(
+                "query",
+                "Optional[str]",
+                doc="Keywords within the category.",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["topseller", "preis-aufsteigend", "preis-absteigend", "hoechste-reduzierung", "neuheiten", "bewertung"]]',
+                doc=(
+                    "OTTO's own sort: topseller (default), preis-aufsteigend (price low to high), "
+                    "preis-absteigend (price high to low), hoechste-reduzierung (largest reduction as"
+                    " shown), neuheiten (newest), bewertung (rating)."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-200), 120 rows per page as OTTO pages them (last_page in the answer).",
+            ),
+            Param(
+                "offset",
+                "Optional[int]",
+                doc=(
+                    "Instead of page: the organic position to start at (0-based). The rows from that "
+                    "position carry full detail (about 14 organic rows plus the sponsored rows OTTO "
+                    "places among them); next_offset in the answer continues from there."
+                ),
+            ),
+            Param(
+                "brand",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "Brand value(s) as the filters endpoint lists them (facet marke, e.g. samsung, "
+                    "de-longhi)."
+                ),
+            ),
+            Param(
+                "category",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "Category path value(s) as the filters endpoint lists them (facet kategorien, "
+                    "e.g. fernseher or kaffeemaschinen>kaffeevollautomaten)."
+                ),
+            ),
+            Param(
+                "seller",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "Seller value(s) as the filters endpoint lists them (facet verkaeufer, e.g. otto,"
+                    " vidaxl-de)."
+                ),
+            ),
+            Param(
+                "deal",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "OTTO campaign value(s) (e.g. deal-des-tages, deal-der-woche, deal-des-monats, "
+                    "angebote-der-woche, top-deal, topmarken-reduziert, unser-tipp, cashback, "
+                    "black-friday, super-brand-weeks)."
+                ),
+            ),
+            Param(
+                "reduced",
+                "Optional[bool]",
+                doc="Products OTTO marks as reduced.",
+            ),
+            Param(
+                "price_min",
+                "Optional[int]",
+                doc="Lowest price in whole euros.",
+            ),
+            Param(
+                "price_max",
+                "Optional[int]",
+                doc="Highest price in whole euros.",
+            ),
+            Param(
+                "filters",
+                "Optional[dict[str, Any]]",
+                doc=(
+                    "Any other facet: facets[].name of the filters endpoint to value(s) "
+                    "(facets[].values[].value), at most 10 facets, e.g. {\"bildschirmgroesse\": "
+                    "\"55-59-zoll\"}."
+                ),
+            ),
+        ),
+        one_of=(("rule", "category"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="otto_categories",
+        namespace="otto",
+        method="categories",
+        http="POST",
+        path="/api/v1/otto/categories",
+        summary=(
+            "OTTO's category menu on OTTO (otto.de, Germany; prices in EUR, content in German). "
+            "Scavio fetches the public page on request. Without menu_path: the top-level menu; with "
+            "an entry's menu_path: that entry one level down. Returns country (DE), language (de), "
+            "currency (EUR), site, level, menu_path, title, rule, url, count, categories [{title, "
+            "has_children, menu_path, rule, url}], notes. Send an entry's rule to category (products)"
+            " or filters (facets). 1 credit. Billed on what the request spent (credits_used). Failed "
+            "calls and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "menu_path",
+                "Optional[str]",
+                doc=(
+                    "categories[].menu_path of an earlier answer: opens that entry one level down. "
+                    "Without it: the top-level menu."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="otto_deals",
+        namespace="otto",
+        method="deals",
+        http="POST",
+        path="/api/v1/otto/deals",
+        summary=(
+            "Products in an OTTO campaign (deal: deal-des-tages, deal-der-woche, deal-des-monats, "
+            "angebote-der-woche, top-deal, topmarken-reduziert, unser-tipp, cashback, black-friday, "
+            "super-brand-weeks) and / or every product OTTO marks as reduced, on OTTO (otto.de, "
+            "Germany; prices in EUR, content in German). Scavio fetches the public page on request. "
+            "with keywords, sort (hoechste-reduzierung: largest reduction as shown), page / offset "
+            "and the same filters as search. Returns country (DE), language (de), currency (EUR), "
+            "site, sort, filters_applied, rule, page, per_page (120), offset, last_page, total, "
+            "has_more, next_offset, dominant_category, count, full_detail_count, items [{position, "
+            "placement (organic, sponsored, similar), detail (full or basic), product_id, "
+            "variation_id, article_number, name, url; full rows add brand, price, price_is_from, "
+            "currency, uvp, comparative_price, discount_label, on_sale, unit_price, installments, "
+            "availability {state, text}, rating {average, count}, deal {deal_id, highlight}, benefit "
+            "(a conditional campaign tag), colors [{variation_id, name, base_color, hex, selected}], "
+            "multiple_sizes, key_facts, energy_labels, otto_up, image; sponsored rows add sponsor "
+            "{advertiser, funder} (company names)}], notes. Full rows carry deal {deal_id, highlight}"
+            " (e.g. nur bis Dienstag). OTTO serves 120 rows per page in its own order and full detail"
+            " for the top 18 of them (about 14 organic plus the sponsored rows among them); the other"
+            " rows carry id, name and link. For full detail on every row, page with offset "
+            "(next_offset), 1 credit per call. Prices are euros as numbers. uvp is the UVP "
+            "(recommended retail price) as shown by OTTO, discount_label OTTO's own label (e.g. -6%),"
+            " comparative_price a second reference price OTTO shows on some deal tiles: all reported "
+            "as shown, never as a verified saving. 1 credit. Billed on what the request spent "
+            "(credits_used). Failed calls and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "deal",
+                "Optional[Union[str, list[str]]]",
+                positional=True,
+                doc=(
+                    "OTTO campaign value(s): deal-des-tages, deal-der-woche, deal-des-monats, "
+                    "angebote-der-woche, top-deal, topmarken-reduziert, unser-tipp, cashback, "
+                    "black-friday, super-brand-weeks. deal or reduced is required."
+                ),
+            ),
+            Param(
+                "query",
+                "Optional[str]",
+                doc="Keywords within the deals.",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["topseller", "preis-aufsteigend", "preis-absteigend", "hoechste-reduzierung", "neuheiten", "bewertung"]]',
+                doc=(
+                    "OTTO's own sort: topseller (default), preis-aufsteigend (price low to high), "
+                    "preis-absteigend (price high to low), hoechste-reduzierung (largest reduction as"
+                    " shown), neuheiten (newest), bewertung (rating)."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-200), 120 rows per page as OTTO pages them (last_page in the answer).",
+            ),
+            Param(
+                "offset",
+                "Optional[int]",
+                doc=(
+                    "Instead of page: the organic position to start at (0-based). The rows from that "
+                    "position carry full detail (about 14 organic rows plus the sponsored rows OTTO "
+                    "places among them); next_offset in the answer continues from there."
+                ),
+            ),
+            Param(
+                "brand",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "Brand value(s) as the filters endpoint lists them (facet marke, e.g. samsung, "
+                    "de-longhi)."
+                ),
+            ),
+            Param(
+                "category",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "Category path value(s) as the filters endpoint lists them (facet kategorien, "
+                    "e.g. fernseher or kaffeemaschinen>kaffeevollautomaten)."
+                ),
+            ),
+            Param(
+                "seller",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "Seller value(s) as the filters endpoint lists them (facet verkaeufer, e.g. otto,"
+                    " vidaxl-de)."
+                ),
+            ),
+            Param(
+                "reduced",
+                "Optional[bool]",
+                doc="Products OTTO marks as reduced.",
+            ),
+            Param(
+                "price_min",
+                "Optional[int]",
+                doc="Lowest price in whole euros.",
+            ),
+            Param(
+                "price_max",
+                "Optional[int]",
+                doc="Highest price in whole euros.",
+            ),
+            Param(
+                "filters",
+                "Optional[dict[str, Any]]",
+                doc=(
+                    "Any other facet: facets[].name of the filters endpoint to value(s) "
+                    "(facets[].values[].value), at most 10 facets, e.g. {\"bildschirmgroesse\": "
+                    "\"55-59-zoll\"}."
+                ),
+            ),
+        ),
+        one_of=(("deal", "reduced"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="otto_product",
+        namespace="otto",
+        method="product",
+        http="POST",
+        path="/api/v1/otto/product",
+        summary=(
+            "One OTTO product (one variation) on OTTO (otto.de, Germany; prices in EUR, content in "
+            "German). Scavio fetches the public page on request. by link or product_id, optionally "
+            "variation_id. Returns country (DE), language (de), currency (EUR), site, "
+            "product_id_requested, variation_id_requested, product_id, page_product_id, reviews_id "
+            "(the input of reviews), variation_id, ean, article_number, name, brand, breadcrumbs, "
+            "price, currency, uvp and uvp_text (as shown by OTTO), deal_id, benefit_prices [{price, "
+            "benefit_id, name, type, value, unit, members_only, app_only, active_until, conditional: "
+            "true}] (a voucher or campaign price that applies under its condition, not the price), "
+            "sold_out, availability, condition, delivery {text, min_days, max_days}, shipping {text, "
+            "cost, free_shipping_note, methods [{method, cost, handling_days, transit_days}]}, "
+            "returns {days, free, country}, add_ons [{name, price, description, provider}] (warranty "
+            "and service options), seller {id, name, is_otto} (OTTO or the marketplace seller's "
+            "business name), rating {average, count (the values on the product page), "
+            "structured_data_average, structured_data_count (the page's rounded structured data)}, "
+            "energy_labels [{class, color, component, scale, label_image, datasheet}], specs [{group,"
+            " name, value}], dimensions [{type, values [{value, selected, enabled}]}], variations "
+            "[{variation_id, label, size, url}] (every variation; another variation's price and "
+            "availability come from this endpoint with its variation_id), images, url, notes. A "
+            "delisted product is a charged 404. Not available: an exact EAN lookup, price history, "
+            "Q&A. 2 credits. Billed on what the request spent (credits_used). Failed calls and "
+            "refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "product_id",
+                "Optional[str]",
+                positional=True,
+                doc="items[].product_id of a listing answer (e.g. 2094820830 or C1701057556).",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc=(
+                    "An otto.de product link (its variationId is used when present). url or "
+                    "product_id is required."
+                ),
+            ),
+            Param(
+                "variation_id",
+                "Optional[str]",
+                doc=(
+                    "One variation (colour / size): items[].variation_id or variations[].variation_id"
+                    " of a product answer."
+                ),
+            ),
+        ),
+        one_of=(("product_id", "url"),),
+        credits=2,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="otto_reviews",
+        namespace="otto",
+        method="reviews",
+        http="POST",
+        path="/api/v1/otto/reviews",
+        summary=(
+            "Customer reviews of one OTTO product on OTTO (otto.de, Germany; prices in EUR, content "
+            "in German). Scavio fetches the public page on request. by product_id or link, 30 per "
+            "page, sorted (default, newest, most_helpful, highest_rating, lowest_rating) and filtered"
+            " by stars. Returns country (DE), language (de), currency (EUR), site, product_id, "
+            "product {brand, name, subtitle, url}, rating {average, count}, recommend_percent, "
+            "histogram (reviews per star), pages_by_filter, sort, stars, page, per_page, total_pages,"
+            " has_more, count, reviews [{review_id, product_id, rating, title, text, date, age_days, "
+            "verified_purchase, helpful_votes, total_votes, variant, seller, has_images}], notes. "
+            "Reviewer names and towns are never returned (the review date is). 1 credit. Billed on "
+            "what the request spent (credits_used). Failed calls and refused inputs are not charged; "
+            "a not-found is charged."
+        ),
+        params=(
+            Param(
+                "product_id",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "items[].product_id of a listing answer or product_id of a product answer. "
+                    "product_id or url is required."
+                ),
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="An otto.de product link instead of product_id.",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["default", "newest", "most_helpful", "highest_rating", "lowest_rating"]]',
+                doc="default (OTTO's own order), newest, most_helpful, highest_rating, lowest_rating.",
+            ),
+            Param(
+                "stars",
+                "Optional[int]",
+                doc="Reviews with this many stars.",
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page, 30 reviews per page (total_pages in the answer).",
+            ),
+        ),
+        one_of=(("product_id", "url"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="otto_suggestions",
+        namespace="otto",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/otto/suggestions",
+        summary=(
+            "The search box suggestions on OTTO (otto.de, Germany; prices in EUR, content in German)."
+            " Scavio fetches the public page on request. for typed text. Returns country (DE), "
+            "language (de), currency (EUR), site, query, count, suggestions [{position, term, type, "
+            "url}]. 1 credit. Billed on what the request spent (credits_used). Failed calls and "
+            "refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="What a visitor has typed in the search box.",
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="otto_seller",
+        namespace="otto",
+        method="seller",
+        http="POST",
+        path="/api/v1/otto/seller",
+        summary=(
+            "An OTTO marketplace seller (or OTTO itself, id 1000000) on OTTO (otto.de, Germany; "
+            "prices in EUR, content in German). Scavio fetches the public page on request. by "
+            "seller_id or by a variation_id it sells. Returns country (DE), language (de), currency "
+            "(EUR), site, seller_id, name, legal_name, is_otto, seller_country (ISO 3166 alpha-3 as "
+            "the seller page writes it), vat_id, registry, weee_number, shipping_methods [{tier, "
+            "method, cost, cost_text, carrier}], returns {days, free}, coupons_redeemable, url, "
+            "notes. OTTO shows no seller rating. Representatives' names, phone numbers, emails and "
+            "street addresses are never returned. An unknown seller is a charged 404. 1 credit. "
+            "Billed on what the request spent (credits_used). Failed calls and refused inputs are not"
+            " charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "seller_id",
+                "Optional[str]",
+                positional=True,
+                doc="seller.id of a product answer. seller_id or variation_id is required.",
+            ),
+            Param(
+                "variation_id",
+                "Optional[str]",
+                doc="A variation id: its seller (two page reads, still 1 credit).",
+            ),
+        ),
+        one_of=(("seller_id", "variation_id"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+)
+
+
+_MEDIAMARKT_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="mediamarkt_search",
+        namespace="mediamarkt",
+        method="search",
+        http="POST",
+        path="/api/v1/mediamarkt/search",
+        summary=(
+            "Search products on MediaMarkt (Germany, Austria, Netherlands, Belgium nl/fr, Switzerland"
+            " de/fr/it, Spain, Poland, Hungary, Turkey), MediaWorld (Italy, country it) and Saturn "
+            "(Germany, site saturn), chosen with country, language and site; prices in the "
+            "storefront's currency (EUR, CHF, PLN, HUF, TRY). Scavio fetches the public page on "
+            "request., with sort (relevance, price_asc, price_desc, rating, top_sellers, newest) and "
+            "page. Filters: brand, seller (mediamarkt or marketplace), campaign, refurbished, "
+            "price_min / price_max (market currency) and filters (facets[].values[].filter). A filter"
+            " value containing a space cannot be applied and is refused with a 400. Returns country, "
+            "language, site, storefront, host, currency, query, redirect, total, page, per_page (12),"
+            " page_count, max_page (the storefront serves at most 30 pages), has_more, count, "
+            "sort_applied, filters_applied, filters_not_applied, items [{position, id (the input of "
+            "product), name, brand, ean, price {amount, currency, strike_price {amount, type, label, "
+            "description, shown_struck} (the reference price as shown by the retailer, e.g. RRP "
+            "labelled UVP in Germany), shown_discount, promo_price, member_price, shipping_cost, "
+            "vat_rate, installment}, marketplace, seller {id, name, rating} (partner seller's "
+            "business name), online_status, buyable, delivery {status, earliest, latest}, pickup "
+            "{status}, energy {efficiency_class, label_url, datasheet_url}, refurbished_offer, rating"
+            " {average, count}, highlights [{name, value}], categories [{category_id, name}], image, "
+            "url}], facets [{name, field, style, values [{label, count, selected, category_id, filter"
+            " (the input of filters), applicable}], min, max}], sorts, notes. An exact-match query "
+            "the storefront sends to a category, brand or curated page returns redirect {type, path, "
+            "url, category_id}: a category or brand listing is returned as the storefront shows it "
+            "(its first page, without the requested sort / page / filters); a curated page returns no"
+            " items (use category). 1 credit; Spain (country es) 2. Failed calls and refused inputs "
+            "are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Keywords.",
+            ),
+            Param(
+                "country",
+                'Optional[Literal["de", "at", "nl", "be", "ch", "it", "es", "pl", "hu", "tr"]]',
+                doc="de (default; Germany), at, nl, be, ch, it (MediaWorld), es, pl, hu or tr.",
+            ),
+            Param(
+                "language",
+                'Optional[Literal["de", "fr", "it", "nl"]]',
+                doc=(
+                    "Belgium: nl (default) or fr. Switzerland: de (default), fr or it. Leave out "
+                    "elsewhere."
+                ),
+            ),
+            Param(
+                "site",
+                'Optional[Literal["mediamarkt", "saturn"]]',
+                doc=(
+                    "mediamarkt (default) or saturn (Saturn, Germany only: same product ids, its own "
+                    "prices and reviews)."
+                ),
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "price_asc", "price_desc", "rating", "top_sellers", "newest"]]',
+                doc="relevance (default), price_asc, price_desc, rating, top_sellers or newest.",
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-30), 12 per page.",
+            ),
+            Param(
+                "brand",
+                "Optional[str]",
+                doc=(
+                    "Brand filter (facets[].values[].label of the brand facet, e.g. APPLE). A brand "
+                    "with a space cannot be applied."
+                ),
+            ),
+            Param(
+                "seller",
+                'Optional[Literal["mediamarkt", "marketplace"]]',
+                doc=(
+                    "mediamarkt: sold by the store itself; marketplace: partner sellers (refused "
+                    "where the storefront's value has a space: nl, be, ch, it, hu, tr)."
+                ),
+            ),
+            Param(
+                "campaign",
+                "Optional[str]",
+                doc="A campaign filter value (facets[].values[] of field wsvCampaign, e.g. Coupon).",
+            ),
+            Param(
+                "refurbished",
+                "Optional[bool]",
+                doc=(
+                    "true: refurbished products only; false: new only (where the storefront shows the"
+                    " filter)."
+                ),
+            ),
+            Param(
+                "price_min",
+                "Optional[Union[float, str]]",
+                doc="Lowest price in the market currency.",
+            ),
+            Param(
+                "price_max",
+                "Optional[Union[float, str]]",
+                doc="Highest price in the market currency.",
+            ),
+            Param(
+                "filters",
+                "Optional[list[str]]",
+                doc="Site filters as returned in facets[].values[].filter (field:value), at most 10.",
+            ),
+        ),
+        credits=1,
+        credits_note=(
+            "Costs 1 credit; 2 in Spain (country es or a mediamarkt.es link). credits_used in the "
+            "response is the exact charge."
+        ),
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="mediamarkt_category",
+        namespace="mediamarkt",
+        method="category",
+        http="POST",
+        path="/api/v1/mediamarkt/category",
+        summary=(
+            "A category's product listing on MediaMarkt (Germany, Austria, Netherlands, Belgium "
+            "nl/fr, Switzerland de/fr/it, Spain, Poland, Hungary, Turkey), MediaWorld (Italy, country"
+            " it) and Saturn (Germany, site saturn), chosen with country, language and site; prices "
+            "in the storefront's currency (EUR, CHF, PLN, HUF, TRY). Scavio fetches the public page "
+            "on request. by category_id or link, with sort and page. Returns country, language, site,"
+            " storefront, host, currency, category {category_id, name, url}, total, page, per_page "
+            "(12), page_count, max_page (the storefront serves at most 30 pages), has_more, count, "
+            "sort_applied, filters_applied, filters_not_applied, items [{position, id (the input of "
+            "product), name, brand, ean, price {amount, currency, strike_price {amount, type, label, "
+            "description, shown_struck} (the reference price as shown by the retailer, e.g. RRP "
+            "labelled UVP in Germany), shown_discount, promo_price, member_price, shipping_cost, "
+            "vat_rate, installment}, marketplace, seller {id, name, rating} (partner seller's "
+            "business name), online_status, buyable, delivery {status, earliest, latest}, pickup "
+            "{status}, energy {efficiency_class, label_url, datasheet_url}, refurbished_offer, rating"
+            " {average, count}, highlights [{name, value}], categories [{category_id, name}], image, "
+            "url}], facets [{name, field, style, values [{label, count, selected, category_id, filter"
+            " (the input of filters), applicable}], min, max}], sorts, notes. Facets with style tree "
+            "list the subcategories. The storefront does not apply filters to a category page on "
+            "request: for a filtered listing use search with filters (a category facet value such as "
+            "category:CAT_DE_MM_3 is a search filter). 1 credit; Spain (country es) 2. Failed calls "
+            "and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "category_id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc=(
+                    "A category id (categories[].category_id, a facet's category_id, or a product's "
+                    "categories[].category_id)."
+                ),
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc=(
+                    "A category link of the storefront instead of category_id (one page read; the "
+                    "link decides the market)."
+                ),
+            ),
+            Param(
+                "country",
+                'Optional[Literal["de", "at", "nl", "be", "ch", "it", "es", "pl", "hu", "tr"]]',
+                doc="de (default; Germany), at, nl, be, ch, it (MediaWorld), es, pl, hu or tr.",
+            ),
+            Param(
+                "language",
+                'Optional[Literal["de", "fr", "it", "nl"]]',
+                doc=(
+                    "Belgium: nl (default) or fr. Switzerland: de (default), fr or it. Leave out "
+                    "elsewhere."
+                ),
+            ),
+            Param(
+                "site",
+                'Optional[Literal["mediamarkt", "saturn"]]',
+                doc=(
+                    "mediamarkt (default) or saturn (Saturn, Germany only: same product ids, its own "
+                    "prices and reviews)."
+                ),
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "price_asc", "price_desc", "rating", "top_sellers", "newest"]]',
+                doc="relevance (default), price_asc, price_desc, rating, top_sellers or newest.",
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-30), 12 per page.",
+            ),
+        ),
+        one_of=(("category_id", "url"),),
+        credits=1,
+        credits_note=(
+            "Costs 1 credit; 2 in Spain (country es or a mediamarkt.es link). credits_used in the "
+            "response is the exact charge."
+        ),
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="mediamarkt_categories",
+        namespace="mediamarkt",
+        method="categories",
+        http="POST",
+        path="/api/v1/mediamarkt/categories",
+        summary=(
+            "The storefront's category navigation on MediaMarkt (Germany, Austria, Netherlands, "
+            "Belgium nl/fr, Switzerland de/fr/it, Spain, Poland, Hungary, Turkey), MediaWorld (Italy,"
+            " country it) and Saturn (Germany, site saturn), chosen with country, language and site; "
+            "prices in the storefront's currency (EUR, CHF, PLN, HUF, TRY). Scavio fetches the public"
+            " page on request.: country, language, site, storefront, host, currency, count, "
+            "link_count, category_count, categories [{name, kind (category, campaign, brand, "
+            "specials, promo_list, other), category_id, url, children [{name, kind, category_id, "
+            "heading, url}]}], notes. category_id is the input of category; a campaign link's slug is"
+            " the input of deals campaign_page. 1 credit; Spain (country es) 2. Failed calls and "
+            "refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "country",
+                'Optional[Literal["de", "at", "nl", "be", "ch", "it", "es", "pl", "hu", "tr"]]',
+                doc="de (default; Germany), at, nl, be, ch, it (MediaWorld), es, pl, hu or tr.",
+            ),
+            Param(
+                "language",
+                'Optional[Literal["de", "fr", "it", "nl"]]',
+                doc=(
+                    "Belgium: nl (default) or fr. Switzerland: de (default), fr or it. Leave out "
+                    "elsewhere."
+                ),
+            ),
+            Param(
+                "site",
+                'Optional[Literal["mediamarkt", "saturn"]]',
+                doc=(
+                    "mediamarkt (default) or saturn (Saturn, Germany only: same product ids, its own "
+                    "prices and reviews)."
+                ),
+            ),
+        ),
+        credits=1,
+        credits_note=(
+            "Costs 1 credit; 2 in Spain (country es or a mediamarkt.es link). credits_used in the "
+            "response is the exact charge."
+        ),
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="mediamarkt_product",
+        namespace="mediamarkt",
+        method="product",
+        http="POST",
+        path="/api/v1/mediamarkt/product",
+        summary=(
+            "One product on MediaMarkt (Germany, Austria, Netherlands, Belgium nl/fr, Switzerland "
+            "de/fr/it, Spain, Poland, Hungary, Turkey), MediaWorld (Italy, country it) and Saturn "
+            "(Germany, site saturn), chosen with country, language and site; prices in the "
+            "storefront's currency (EUR, CHF, PLN, HUF, TRY). Scavio fetches the public page on "
+            "request. by product_id or link: country, language, site, storefront, host, currency, "
+            "id_requested, id, id_matches, name, brand, ean, model, manufacturer_part_number, "
+            "product_type, categories, price {amount, currency, strike_price {amount, type, label, "
+            "description, shown_struck} (the reference price as shown by the retailer, e.g. RRP "
+            "labelled UVP in Germany), shown_discount, promo_price, member_price, shipping_cost, "
+            "vat_rate, installment}, marketplace, seller, online_status, buyable, delivery, pickup "
+            "(overall status only), energy {efficiency_class, label_url, datasheet_url}, "
+            "refurbished_offer, offers [{offer_id, price, condition (NEW, EXCELLENT, VERY_GOOD, "
+            "GOOD), seller {id, name, rating, review_count}, delivery_cost, delivery_earliest, "
+            "delivery_latest, best_offer}] (marketplace and refurbished offers the page shows), "
+            "other_chain {chain, price, url} (Germany: the same product at Saturn / MediaMarkt), "
+            "description_snippet, highlights, specs [{group, items [{name, value, unit}]}] (incl. EU "
+            "energy label data), documents [{type, title, url}], manufacturer_legal_name, variants, "
+            "accessory_ids, successor_ids, predecessor_ids, images, rating {average, count}, "
+            "rating_distribution {1-5}, reviews_total, reviews (the first 10: rating, title, text, "
+            "pros, cons, date, verified_purchaser, syndicated, source_site, locale, photos; never "
+            "reviewer names), url, notes. Reviews past the first 10, price history and stock per "
+            "store are not available. 1 credit; Spain (country es) 2. Failed calls and refused inputs"
+            " are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "product_id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="A product id (items[].id).",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc=(
+                    "A product link of the storefront instead of product_id (the link decides the "
+                    "market)."
+                ),
+            ),
+            Param(
+                "country",
+                'Optional[Literal["de", "at", "nl", "be", "ch", "it", "es", "pl", "hu", "tr"]]',
+                doc="de (default; Germany), at, nl, be, ch, it (MediaWorld), es, pl, hu or tr.",
+            ),
+            Param(
+                "language",
+                'Optional[Literal["de", "fr", "it", "nl"]]',
+                doc=(
+                    "Belgium: nl (default) or fr. Switzerland: de (default), fr or it. Leave out "
+                    "elsewhere."
+                ),
+            ),
+            Param(
+                "site",
+                'Optional[Literal["mediamarkt", "saturn"]]',
+                doc=(
+                    "mediamarkt (default) or saturn (Saturn, Germany only: same product ids, its own "
+                    "prices and reviews)."
+                ),
+            ),
+        ),
+        one_of=(("product_id", "url"),),
+        credits=1,
+        credits_note=(
+            "Costs 1 credit; 2 in Spain (country es or a mediamarkt.es link). credits_used in the "
+            "response is the exact charge."
+        ),
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="mediamarkt_deals",
+        namespace="mediamarkt",
+        method="deals",
+        http="POST",
+        path="/api/v1/mediamarkt/deals",
+        summary=(
+            "Offers on MediaMarkt (Germany, Austria, Netherlands, Belgium nl/fr, Switzerland "
+            "de/fr/it, Spain, Poland, Hungary, Turkey), MediaWorld (Italy, country it) and Saturn "
+            "(Germany, site saturn), chosen with country, language and site; prices in the "
+            "storefront's currency (EUR, CHF, PLN, HUF, TRY). Scavio fetches the public page on "
+            "request.. Without campaign: a campaign page (campaign_page, default the storefront's "
+            "main offers page): country, language, site, storefront, host, currency, mode "
+            "campaign_page, campaign_page, title, count, item_count, collections [{title, total, "
+            "count, url, campaign_page, items [{position, id (the input of product), name, brand, "
+            "ean, price {amount, currency, strike_price {amount, type, label, description, "
+            "shown_struck} (the reference price as shown by the retailer, e.g. RRP labelled UVP in "
+            "Germany), shown_discount, promo_price, member_price, shipping_cost, vat_rate, "
+            "installment}, marketplace, seller {id, name, rating} (partner seller's business name), "
+            "online_status, buyable, delivery {status, earliest, latest}, pickup {status}, energy "
+            "{efficiency_class, label_url, datasheet_url}, refurbished_offer, rating {average, "
+            "count}, highlights [{name, value}], categories [{category_id, name}], image, url}]}] "
+            "(the products each collection loads first, up to 6), promotions [{title, text, labels, "
+            "kind, campaign_page, category_id, url}] (the page's promotion tiles; some offers pages "
+            "carry tiles only), campaign_pages [{name, campaign_page, url}], notes. Belgium links no "
+            "main offers page: pass campaign_page there. With campaign (a campaign filter value) and "
+            "a query: that search's campaign products (mode campaign_filter, same answer as search). "
+            "Strike prices are as shown by MediaMarkt / Saturn / MediaWorld, not a verified saving. 1"
+            " credit; Spain (country es) 2. Failed calls and refused inputs are not charged; a "
+            "not-found is charged."
+        ),
+        params=(
+            Param(
+                "country",
+                'Optional[Literal["de", "at", "nl", "be", "ch", "it", "es", "pl", "hu", "tr"]]',
+                doc="de (default; Germany), at, nl, be, ch, it (MediaWorld), es, pl, hu or tr.",
+            ),
+            Param(
+                "language",
+                'Optional[Literal["de", "fr", "it", "nl"]]',
+                doc=(
+                    "Belgium: nl (default) or fr. Switzerland: de (default), fr or it. Leave out "
+                    "elsewhere."
+                ),
+            ),
+            Param(
+                "site",
+                'Optional[Literal["mediamarkt", "saturn"]]',
+                doc=(
+                    "mediamarkt (default) or saturn (Saturn, Germany only: same product ids, its own "
+                    "prices and reviews)."
+                ),
+            ),
+            Param(
+                "campaign_page",
+                "Optional[str]",
+                doc=(
+                    "A campaign page slug (campaign_pages[].campaign_page, "
+                    "collections[].campaign_page) or its link. Default: the storefront's main offers "
+                    "page."
+                ),
+            ),
+            Param(
+                "campaign",
+                "Optional[str]",
+                doc=(
+                    "A campaign filter value (field wsvCampaign of a listing's facets), with query: "
+                    "that search's campaign products."
+                ),
+            ),
+            Param(
+                "query",
+                "Optional[str]",
+                doc="With campaign: the search to filter.",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "price_asc", "price_desc", "rating", "top_sellers", "newest"]]',
+                doc="relevance (default), price_asc, price_desc, rating, top_sellers or newest.",
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-30), 12 per page.",
+            ),
+            Param(
+                "brand",
+                "Optional[str]",
+                doc=(
+                    "Brand filter (facets[].values[].label of the brand facet, e.g. APPLE). A brand "
+                    "with a space cannot be applied."
+                ),
+            ),
+            Param(
+                "seller",
+                'Optional[Literal["mediamarkt", "marketplace"]]',
+                doc=(
+                    "mediamarkt: sold by the store itself; marketplace: partner sellers (refused "
+                    "where the storefront's value has a space: nl, be, ch, it, hu, tr)."
+                ),
+            ),
+            Param(
+                "refurbished",
+                "Optional[bool]",
+                doc=(
+                    "true: refurbished products only; false: new only (where the storefront shows the"
+                    " filter)."
+                ),
+            ),
+            Param(
+                "price_min",
+                "Optional[Union[float, str]]",
+                doc="Lowest price in the market currency.",
+            ),
+            Param(
+                "price_max",
+                "Optional[Union[float, str]]",
+                doc="Highest price in the market currency.",
+            ),
+            Param(
+                "filters",
+                "Optional[list[str]]",
+                doc="Site filters as returned in facets[].values[].filter (field:value), at most 10.",
+            ),
+        ),
+        credits=1,
+        credits_note=(
+            "Costs 1 credit; 2 in Spain (country es or a mediamarkt.es link). credits_used in the "
+            "response is the exact charge."
+        ),
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="mediamarkt_brand",
+        namespace="mediamarkt",
+        method="brand",
+        http="POST",
+        path="/api/v1/mediamarkt/brand",
+        summary=(
+            "A brand's products on MediaMarkt (Germany, Austria, Netherlands, Belgium nl/fr, "
+            "Switzerland de/fr/it, Spain, Poland, Hungary, Turkey), MediaWorld (Italy, country it) "
+            "and Saturn (Germany, site saturn), chosen with country, language and site; prices in the"
+            " storefront's currency (EUR, CHF, PLN, HUF, TRY). Scavio fetches the public page on "
+            "request.. With query: that search filtered by the brand (mode brand_filter, same answer "
+            "as search, with sort, page and the other filters). Without: the brand's own page "
+            "(brand_page, default its main page; mode brand_page): country, language, site, "
+            "storefront, host, currency, brand, brand_page, title, sub_pages [{name, brand_page, "
+            "url}], and its product listing when the page has one (first page). 1 credit; Spain "
+            "(country es) 2. Failed calls and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "brand",
+                "str",
+                required=True,
+                doc="The brand (as the brand facet writes it, e.g. BOSCH).",
+            ),
+            Param(
+                "query",
+                "Optional[str]",
+                doc=(
+                    "Filter this search by the brand (a category facet value in filters narrows it to"
+                    " a category)."
+                ),
+            ),
+            Param(
+                "brand_page",
+                "Optional[str]",
+                doc=(
+                    "Without query: a brand page path (sub_pages[].brand_page). Default: the brand's "
+                    "main page."
+                ),
+            ),
+            Param(
+                "country",
+                'Optional[Literal["de", "at", "nl", "be", "ch", "it", "es", "pl", "hu", "tr"]]',
+                doc="de (default; Germany), at, nl, be, ch, it (MediaWorld), es, pl, hu or tr.",
+            ),
+            Param(
+                "language",
+                'Optional[Literal["de", "fr", "it", "nl"]]',
+                doc=(
+                    "Belgium: nl (default) or fr. Switzerland: de (default), fr or it. Leave out "
+                    "elsewhere."
+                ),
+            ),
+            Param(
+                "site",
+                'Optional[Literal["mediamarkt", "saturn"]]',
+                doc=(
+                    "mediamarkt (default) or saturn (Saturn, Germany only: same product ids, its own "
+                    "prices and reviews)."
+                ),
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "price_asc", "price_desc", "rating", "top_sellers", "newest"]]',
+                doc="relevance (default), price_asc, price_desc, rating, top_sellers or newest.",
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-30), 12 per page.",
+            ),
+            Param(
+                "seller",
+                'Optional[Literal["mediamarkt", "marketplace"]]',
+                doc=(
+                    "mediamarkt: sold by the store itself; marketplace: partner sellers (refused "
+                    "where the storefront's value has a space: nl, be, ch, it, hu, tr)."
+                ),
+            ),
+            Param(
+                "campaign",
+                "Optional[str]",
+                doc="A campaign filter value (facets[].values[] of field wsvCampaign, e.g. Coupon).",
+            ),
+            Param(
+                "refurbished",
+                "Optional[bool]",
+                doc=(
+                    "true: refurbished products only; false: new only (where the storefront shows the"
+                    " filter)."
+                ),
+            ),
+            Param(
+                "price_min",
+                "Optional[Union[float, str]]",
+                doc="Lowest price in the market currency.",
+            ),
+            Param(
+                "price_max",
+                "Optional[Union[float, str]]",
+                doc="Highest price in the market currency.",
+            ),
+            Param(
+                "filters",
+                "Optional[list[str]]",
+                doc="Site filters as returned in facets[].values[].filter (field:value), at most 10.",
+            ),
+        ),
+        credits=1,
+        credits_note=(
+            "Costs 1 credit; 2 in Spain (country es or a mediamarkt.es link). credits_used in the "
+            "response is the exact charge."
+        ),
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="mediamarkt_stores",
+        namespace="mediamarkt",
+        method="stores",
+        http="POST",
+        path="/api/v1/mediamarkt/stores",
+        summary=(
+            "The store directory of MediaMarkt (Germany, Austria, Netherlands, Belgium nl/fr, "
+            "Switzerland de/fr/it, Spain, Poland, Hungary, Turkey), MediaWorld (Italy, country it) "
+            "and Saturn (Germany, site saturn), chosen with country, language and site; prices in the"
+            " storefront's currency (EUR, CHF, PLN, HUF, TRY). Scavio fetches the public page on "
+            "request.: country, language, site, storefront, host, currency, count, region_count, "
+            "regions [{region, count}], stores [{store (the input of store), name, region, url}], "
+            "notes. 1 credit; Spain (country es) 2. Failed calls and refused inputs are not charged; "
+            "a not-found is charged."
+        ),
+        params=(
+            Param(
+                "country",
+                'Optional[Literal["de", "at", "nl", "be", "ch", "it", "es", "pl", "hu", "tr"]]',
+                doc="de (default; Germany), at, nl, be, ch, it (MediaWorld), es, pl, hu or tr.",
+            ),
+            Param(
+                "language",
+                'Optional[Literal["de", "fr", "it", "nl"]]',
+                doc=(
+                    "Belgium: nl (default) or fr. Switzerland: de (default), fr or it. Leave out "
+                    "elsewhere."
+                ),
+            ),
+            Param(
+                "site",
+                'Optional[Literal["mediamarkt", "saturn"]]',
+                doc=(
+                    "mediamarkt (default) or saturn (Saturn, Germany only: same product ids, its own "
+                    "prices and reviews)."
+                ),
+            ),
+        ),
+        credits=1,
+        credits_note=(
+            "Costs 1 credit; 2 in Spain (country es or a mediamarkt.es link). credits_used in the "
+            "response is the exact charge."
+        ),
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="mediamarkt_store",
+        namespace="mediamarkt",
+        method="store",
+        http="POST",
+        path="/api/v1/mediamarkt/store",
+        summary=(
+            "One store of MediaMarkt (Germany, Austria, Netherlands, Belgium nl/fr, Switzerland "
+            "de/fr/it, Spain, Poland, Hungary, Turkey), MediaWorld (Italy, country it) and Saturn "
+            "(Germany, site saturn), chosen with country, language and site; prices in the "
+            "storefront's currency (EUR, CHF, PLN, HUF, TRY). Scavio fetches the public page on "
+            "request. by its link name or link: country, language, site, storefront, host, currency, "
+            "store_requested, id, store, name, short_name, state, region, address {name, street, "
+            "house_number, zip, city, state, country}, location {lat, lng}, phone, timezone, "
+            "utc_offset_minutes, hours [{day, open, close}], holiday_closures [{date, day, open, "
+            "close, closed_all_day, description}], special_hours, legal_entity {company_name, vat_id,"
+            " trade_register {court, number}}, url, notes. The store's email and the legal entity's "
+            "managing directors are not returned. Stock per store is not available. 1 credit; Spain "
+            "(country es) 2. Failed calls and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "store",
+                "Optional[str]",
+                positional=True,
+                doc="A store's link name (stores[].store).",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="A store link of the storefront instead of store.",
+            ),
+            Param(
+                "country",
+                'Optional[Literal["de", "at", "nl", "be", "ch", "it", "es", "pl", "hu", "tr"]]',
+                doc="de (default; Germany), at, nl, be, ch, it (MediaWorld), es, pl, hu or tr.",
+            ),
+            Param(
+                "language",
+                'Optional[Literal["de", "fr", "it", "nl"]]',
+                doc=(
+                    "Belgium: nl (default) or fr. Switzerland: de (default), fr or it. Leave out "
+                    "elsewhere."
+                ),
+            ),
+            Param(
+                "site",
+                'Optional[Literal["mediamarkt", "saturn"]]',
+                doc=(
+                    "mediamarkt (default) or saturn (Saturn, Germany only: same product ids, its own "
+                    "prices and reviews)."
+                ),
+            ),
+        ),
+        one_of=(("store", "url"),),
+        credits=1,
+        credits_note=(
+            "Costs 1 credit; 2 in Spain (country es or a mediamarkt.es link). credits_used in the "
+            "response is the exact charge."
+        ),
+        min_timeout=180.0,
+    ),
+)
+
+
+_FNAC_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="fnac_search",
+        namespace="fnac",
+        method="search",
+        http="POST",
+        path="/api/v1/fnac/search",
+        summary=(
+            "Search products on Fnac (fnac.com France, fnac.be in French and Dutch, fnac.pt, fnac.es "
+            "and fnac.ch), chosen with site; prices in EUR (CHF on fnac.ch). Scavio fetches the "
+            "public page on request. with the storefront's sort options, facet filters and paging. "
+            "Returns site, host, country, language, currency, query, kind (listing), title, sort, "
+            "filters_requested, filters_applied [{facet_id, name, values, labels}], page, per_page, "
+            "total, total_pages, has_more, count, items [{position, prid (the input of product, "
+            "offers, reviews, store-stock), catalog, title, url, image, family, brand, price, "
+            "currency, strike_price, discount_text, member_offer_text, store_pickup_price {price, "
+            "label} (books: the in-store pickup price as shown), condition (new, like-new, very-good,"
+            " good, acceptable), seller {name (returned for Fnac and professional sellers), type "
+            "(fnac, professional, other), fulfilled_by_fnac}, availability_online, "
+            "availability_store, delivery_text, rating, review_count, labo_fnac_score, energy_class, "
+            "promotions [{code, text}], marketplace_offers [{label, count, min_price, condition}], "
+            "key_specs [{label, value}]}], facets [{name, values [{filter (the input of filters), "
+            "label, count, selected, available}]}], breadcrumbs [{id, name}], notes. 20 a page. When "
+            "the site answers a search with a hub page, kind is hub (see category); with one product "
+            "page, kind is product and product holds it (see product). Search box suggestions are not"
+            " offered. Prices are the public prices shown to a visitor who is not logged in; "
+            "strike_price is the crossed-out price as shown by Fnac; member (adherent / Fnac+) offers"
+            " are the text shown, never a computed price. 1 credit. Failed calls and refused inputs "
+            "are not charged; a not-found is charged. fnac.com pages can take 20-60 s, the other "
+            "storefronts less."
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Search text (the storefront's language works best).",
+            ),
+            Param(
+                "site",
+                'Optional[Literal["fr", "be-fr", "be-nl", "pt", "es", "ch"]]',
+                doc=(
+                    "Storefront: fr (fnac.com, default), be-fr (fr.fnac.be), be-nl (nl.fnac.be), pt "
+                    "(fnac.pt), es (fnac.es) or ch (fr.fnac.ch, prices in CHF, no marketplace). All "
+                    "others EUR. A link input decides the storefront itself."
+                ),
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "price_asc", "price_desc", "best_sellers", "rating"]]',
+                doc=(
+                    "relevance (default), price_asc, price_desc, best_sellers or rating: the "
+                    "storefront's own sort options."
+                ),
+            ),
+            Param(
+                "filters",
+                "Optional[list[str]]",
+                doc=(
+                    "Facet values to apply, as facets[].values[].filter lists them (e.g. \"21!16181\" "
+                    "or \"Apple!attributes.brand__Marque\"), at most 10."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-100), 20 products a page; total_pages says how deep the list goes.",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="fnac_category",
+        namespace="fnac",
+        method="category",
+        http="POST",
+        path="/api/v1/fnac/category",
+        summary=(
+            "A category's product list on Fnac (fnac.com France, fnac.be in French and Dutch, "
+            "fnac.pt, fnac.es and fnac.ch), chosen with site; prices in EUR (CHF on fnac.ch). Scavio "
+            "fetches the public page on request.: a product family (f...), a listing (nsh...) or a "
+            "hub (shi...), by id or link, with sort, facet filters and paging on lists. Returns site,"
+            " host, country, language, currency, category, url, kind (listing), title, sort, "
+            "filters_requested, filters_applied [{facet_id, name, values, labels}], page, per_page, "
+            "total, total_pages, has_more, count, items [{position, prid (the input of product, "
+            "offers, reviews, store-stock), catalog, title, url, image, family, brand, price, "
+            "currency, strike_price, discount_text, member_offer_text, store_pickup_price {price, "
+            "label} (books: the in-store pickup price as shown), condition (new, like-new, very-good,"
+            " good, acceptable), seller {name (returned for Fnac and professional sellers), type "
+            "(fnac, professional, other), fulfilled_by_fnac}, availability_online, "
+            "availability_store, delivery_text, rating, review_count, labo_fnac_score, energy_class, "
+            "promotions [{code, text}], marketplace_offers [{label, count, min_price, condition}], "
+            "key_specs [{label, value}]}], facets [{name, values [{filter (the input of filters), "
+            "label, count, selected, available}]}], breadcrumbs [{id, name}], notes. A hub page "
+            "(shi...) answers kind hub: title, count, items [{position, prid, title, url, image, "
+            "price, currency, strike_price, condition, seller, availability_text, promotions, "
+            "marketplace_text, section}], listings [{name, url, id, kind}] (its listings, the input "
+            "of category / deals). Prices are the public prices shown to a visitor who is not logged "
+            "in; strike_price is the crossed-out price as shown by Fnac; member (adherent / Fnac+) "
+            "offers are the text shown, never a computed price. An unknown id is a charged 404. 1 "
+            "credit. Failed calls and refused inputs are not charged; a not-found is charged. "
+            "fnac.com pages can take 20-60 s, the other storefronts less."
+        ),
+        params=(
+            Param(
+                "category",
+                "str",
+                required=True,
+                doc=(
+                    "A category id as the site writes it in its links (f7795 product family, "
+                    "nsh130385 listing, shi59030 hub; from categories) or a link to that page."
+                ),
+            ),
+            Param(
+                "site",
+                'Optional[Literal["fr", "be-fr", "be-nl", "pt", "es", "ch"]]',
+                doc=(
+                    "Storefront: fr (fnac.com, default), be-fr (fr.fnac.be), be-nl (nl.fnac.be), pt "
+                    "(fnac.pt), es (fnac.es) or ch (fr.fnac.ch, prices in CHF, no marketplace). All "
+                    "others EUR. A link input decides the storefront itself."
+                ),
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "price_asc", "price_desc", "best_sellers", "rating"]]',
+                doc=(
+                    "relevance (default), price_asc, price_desc, best_sellers or rating: the "
+                    "storefront's own sort options."
+                ),
+            ),
+            Param(
+                "filters",
+                "Optional[list[str]]",
+                doc=(
+                    "Facet values to apply, as facets[].values[].filter lists them (e.g. \"21!16181\" "
+                    "or \"Apple!attributes.brand__Marque\"), at most 10."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-100), 20 products a page; total_pages says how deep the list goes.",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="fnac_categories",
+        namespace="fnac",
+        method="categories",
+        http="POST",
+        path="/api/v1/fnac/categories",
+        summary=(
+            "The site plan of Fnac (fnac.com France, fnac.be in French and Dutch, fnac.pt, fnac.es "
+            "and fnac.ch), chosen with site; prices in EUR (CHF on fnac.ch). Scavio fetches the "
+            "public page on request.: sections [{title, groups [{title, links [{name, url, id, kind "
+            "(listing, hub, other)}]}]}] (ids are the input of category and deals), deal_pages "
+            "[{name, id, url, kind}] (Ventes Flash, Bons plans and similar pages), count, link_count,"
+            " site, host, country, language, currency, notes. 1 credit. Failed calls and refused "
+            "inputs are not charged; a not-found is charged. fnac.com pages can take 20-60 s, the "
+            "other storefronts less."
+        ),
+        params=(
+            Param(
+                "site",
+                'Optional[Literal["fr", "be-fr", "be-nl", "pt", "es", "ch"]]',
+                doc=(
+                    "Storefront: fr (fnac.com, default), be-fr (fr.fnac.be), be-nl (nl.fnac.be), pt "
+                    "(fnac.pt), es (fnac.es) or ch (fr.fnac.ch, prices in CHF, no marketplace). All "
+                    "others EUR. A link input decides the storefront itself."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="fnac_deals",
+        namespace="fnac",
+        method="deals",
+        http="POST",
+        path="/api/v1/fnac/deals",
+        summary=(
+            "A deal page of Fnac (fnac.com France, fnac.be in French and Dutch, fnac.pt, fnac.es and "
+            "fnac.ch), chosen with site; prices in EUR (CHF on fnac.ch). Scavio fetches the public "
+            "page on request. (Ventes Flash, Bons plans: an nsh... listing or an shi... hub, by id or"
+            " link; categories deal_pages lists them): the products with their price and the "
+            "crossed-out price as shown by Fnac, sort, filters and paging on listings. Returns site, "
+            "host, country, language, currency, deal, url, kind (listing), title, sort, "
+            "filters_requested, filters_applied [{facet_id, name, values, labels}], page, per_page, "
+            "total, total_pages, has_more, count, items [{position, prid (the input of product, "
+            "offers, reviews, store-stock), catalog, title, url, image, family, brand, price, "
+            "currency, strike_price, discount_text, member_offer_text, store_pickup_price {price, "
+            "label} (books: the in-store pickup price as shown), condition (new, like-new, very-good,"
+            " good, acceptable), seller {name (returned for Fnac and professional sellers), type "
+            "(fnac, professional, other), fulfilled_by_fnac}, availability_online, "
+            "availability_store, delivery_text, rating, review_count, labo_fnac_score, energy_class, "
+            "promotions [{code, text}], marketplace_offers [{label, count, min_price, condition}], "
+            "key_specs [{label, value}]}], facets [{name, values [{filter (the input of filters), "
+            "label, count, selected, available}]}], breadcrumbs [{id, name}], notes. A hub page "
+            "(shi...) answers kind hub: title, count, items [{position, prid, title, url, image, "
+            "price, currency, strike_price, condition, seller, availability_text, promotions, "
+            "marketplace_text, section}], listings [{name, url, id, kind}] (its listings, the input "
+            "of category / deals). Prices are the public prices shown to a visitor who is not logged "
+            "in; strike_price is the crossed-out price as shown by Fnac; member (adherent / Fnac+) "
+            "offers are the text shown, never a computed price. 1 credit. Failed calls and refused "
+            "inputs are not charged; a not-found is charged. fnac.com pages can take 20-60 s, the "
+            "other storefronts less."
+        ),
+        params=(
+            Param(
+                "deal",
+                "str",
+                required=True,
+                doc=(
+                    "A deal page id (nsh... listing or shi... hub; categories deal_pages lists them, "
+                    "e.g. Ventes Flash, Bons plans) or a link to that page."
+                ),
+            ),
+            Param(
+                "site",
+                'Optional[Literal["fr", "be-fr", "be-nl", "pt", "es", "ch"]]',
+                doc=(
+                    "Storefront: fr (fnac.com, default), be-fr (fr.fnac.be), be-nl (nl.fnac.be), pt "
+                    "(fnac.pt), es (fnac.es) or ch (fr.fnac.ch, prices in CHF, no marketplace). All "
+                    "others EUR. A link input decides the storefront itself."
+                ),
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "price_asc", "price_desc", "best_sellers", "rating"]]',
+                doc=(
+                    "relevance (default), price_asc, price_desc, best_sellers or rating: the "
+                    "storefront's own sort options."
+                ),
+            ),
+            Param(
+                "filters",
+                "Optional[list[str]]",
+                doc=(
+                    "Facet values to apply, as facets[].values[].filter lists them (e.g. \"21!16181\" "
+                    "or \"Apple!attributes.brand__Marque\"), at most 10."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-100), 20 products a page; total_pages says how deep the list goes.",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="fnac_product",
+        namespace="fnac",
+        method="product",
+        http="POST",
+        path="/api/v1/fnac/product",
+        summary=(
+            "One product on Fnac (fnac.com France, fnac.be in French and Dutch, fnac.pt, fnac.es and "
+            "fnac.ch), chosen with site; prices in EUR (CHF on fnac.ch). Scavio fetches the public "
+            "page on request. by prid or link: site, host, country, language, currency, "
+            "prid_requested, prid_matches, prid, title, url, brand, ean, sku, product_type, authors "
+            "(books), images, breadcrumbs [{name, url}], price, currency, strike_price, price_labels,"
+            " eco_part {amount, text} (the environmental fee included in the price, as shown), "
+            "store_pickup_price {price, label} (books: -5% in-store pickup price as shown), "
+            "condition, seller {name, type, fulfilled_by_fnac}, availability {status, online_text, "
+            "ship_text, store_text, store_pickup_text}, delivery_options [{name, price_text, "
+            "date_text}], marketplace {offers [{label, count, min_price, condition}] (e.g. \"40 "
+            "occasions dès 403,99 €\"), featured_offers [{seller {name, rating, sales_count, "
+            "name_withheld}, condition, condition_label, price, strike_price, badge, "
+            "delivery_text}]}, rating, review_count, rating_histogram [{stars, count}], "
+            "labo_fnac_score, energy_class, specs [{label, value}], variants [{name, selected, "
+            "options [{label, prid, url, selected, available}]}], promotions (offer texts as shown, "
+            "incl. member offers), notes. Prices are the public prices shown to a visitor who is not "
+            "logged in; strike_price is the crossed-out price as shown by Fnac; member (adherent / "
+            "Fnac+) offers are the text shown, never a computed price. An unknown prid is a charged "
+            "404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged. "
+            "fnac.com pages can take 20-60 s, the other storefronts less."
+        ),
+        params=(
+            Param(
+                "prid",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="Fnac product number (items[].prid, the digits after /a in a product link).",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc=(
+                    "Or a product link on any of the storefronts (a link whose path holds /a<prid>); "
+                    "the link decides the storefront."
+                ),
+            ),
+            Param(
+                "site",
+                'Optional[Literal["fr", "be-fr", "be-nl", "pt", "es", "ch"]]',
+                doc=(
+                    "Storefront: fr (fnac.com, default), be-fr (fr.fnac.be), be-nl (nl.fnac.be), pt "
+                    "(fnac.pt), es (fnac.es) or ch (fr.fnac.ch, prices in CHF, no marketplace). All "
+                    "others EUR. A link input decides the storefront itself."
+                ),
+            ),
+        ),
+        one_of=(("prid", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="fnac_offers",
+        namespace="fnac",
+        method="offers",
+        http="POST",
+        path="/api/v1/fnac/offers",
+        summary=(
+            "The marketplace offers of one product on Fnac (fnac.com France, fnac.be in French and "
+            "Dutch, fnac.pt, fnac.es and fnac.ch), chosen with site; prices in EUR (CHF on fnac.ch). "
+            "Scavio fetches the public page on request. (not fnac.ch: no marketplace there), 10 a "
+            "page, filtered by condition (all, new, used) and sorted as the site sorts them: site, "
+            "host, country, language, currency, prid, product_url, condition, sort, page, per_page, "
+            "total_pages, has_more, count, conditions [{condition, label, available, selected}], "
+            "offers [{position, seller {name, rating, review_count, name_withheld}, condition (new, "
+            "used, refurbished), condition_label, price, strike_price, badge, delivery_text, "
+            "shipping_fee, shipping_text}], notes. Seller names are returned on new and refurbished "
+            "offers; on used offers the name is withheld (private individuals can sell used items). 1"
+            " credit. Failed calls and refused inputs are not charged; a not-found is charged. "
+            "fnac.com pages can take 20-60 s, the other storefronts less."
+        ),
+        params=(
+            Param(
+                "prid",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="Fnac product number (items[].prid, the digits after /a in a product link).",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc=(
+                    "Or a product link on any of the storefronts (a link whose path holds /a<prid>); "
+                    "the link decides the storefront."
+                ),
+            ),
+            Param(
+                "site",
+                'Optional[Literal["fr", "be-fr", "be-nl", "pt", "es", "ch"]]',
+                doc=(
+                    "Storefront: fr (fnac.com, default), be-fr (fr.fnac.be), be-nl (nl.fnac.be), pt "
+                    "(fnac.pt), es (fnac.es) or ch (fr.fnac.ch, prices in CHF, no marketplace). All "
+                    "others EUR. A link input decides the storefront itself."
+                ),
+            ),
+            Param(
+                "condition",
+                'Optional[Literal["all", "new", "used"]]',
+                doc=(
+                    "all (default), new or used (the site's Occasion filter, which includes "
+                    "refurbished offers)."
+                ),
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "best_sellers", "price_asc", "price_desc", "seller_rating", "delivery_time"]]',
+                doc=(
+                    "relevance (default), best_sellers, price_asc, price_desc, seller_rating or "
+                    "delivery_time."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-50), 10 offers a page.",
+            ),
+        ),
+        one_of=(("prid", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="fnac_reviews",
+        namespace="fnac",
+        method="reviews",
+        http="POST",
+        path="/api/v1/fnac/reviews",
+        summary=(
+            "Customer reviews of one product on Fnac (fnac.com France, fnac.be in French and Dutch, "
+            "fnac.pt, fnac.es and fnac.ch), chosen with site; prices in EUR (CHF on fnac.ch). Scavio "
+            "fetches the public page on request., 10 a page, sorted newest, most_helpful, rating_desc"
+            " or rating_asc: site, host, country, language, currency, prid, product_title, rating, "
+            "review_count, histogram [{stars, count}], sort, page, per_page, total_pages, has_more, "
+            "count, reviews [{id, rating, title, text, verified, origin_label, posted_date, "
+            "purchase_date, trust_status, helpful_yes, helpful_no}], notes. Reviewer names and "
+            "profile links are never returned. 2 credits. Failed calls and refused inputs are not "
+            "charged; a not-found is charged. fnac.com pages can take 20-60 s, the other storefronts "
+            "less."
+        ),
+        params=(
+            Param(
+                "prid",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="Fnac product number (items[].prid, the digits after /a in a product link).",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc=(
+                    "Or a product link on any of the storefronts (a link whose path holds /a<prid>); "
+                    "the link decides the storefront."
+                ),
+            ),
+            Param(
+                "site",
+                'Optional[Literal["fr", "be-fr", "be-nl", "pt", "es", "ch"]]',
+                doc=(
+                    "Storefront: fr (fnac.com, default), be-fr (fr.fnac.be), be-nl (nl.fnac.be), pt "
+                    "(fnac.pt), es (fnac.es) or ch (fr.fnac.ch, prices in CHF, no marketplace). All "
+                    "others EUR. A link input decides the storefront itself."
+                ),
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["newest", "most_helpful", "rating_desc", "rating_asc"]]',
+                doc="newest (default), most_helpful, rating_desc or rating_asc.",
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-500), 10 reviews a page.",
+            ),
+        ),
+        one_of=(("prid", "url"),),
+        credits=2,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="fnac_store_stock",
+        namespace="fnac",
+        method="store_stock",
+        http="POST",
+        path="/api/v1/fnac/store-stock",
+        summary=(
+            "In-store availability of one product at the Fnac stores nearest a point (latitude + "
+            "longitude) or a postcode, on Fnac (fnac.com France, fnac.be in French and Dutch, "
+            "fnac.pt, fnac.es and fnac.ch), chosen with site; prices in EUR (CHF on fnac.ch). Scavio "
+            "fetches the public page on request.: site, host, country, language, currency, prid, "
+            "latitude, longitude, postcode, count, availability_counts, stores [{store_id, name, "
+            "address_lines, postcode, city, latitude, longitude, distance_text, distance_km, phone "
+            "(store switchboard), opening_hours_text, exceptional_hours_text, store_type, url, "
+            "stock_label (as the store writes it), availability_status (as the site writes it: CandC,"
+            " Few, InStore, NotAvailable, NoStoreStock), pickup_label, can_reserve}], notes. A "
+            "postcode is located through the site's own store finder (same price). An unknown "
+            "postcode is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a "
+            "not-found is charged. fnac.com pages can take 20-60 s, the other storefronts less."
+        ),
+        params=(
+            Param(
+                "prid",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="Fnac product number (items[].prid, the digits after /a in a product link).",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc=(
+                    "Or a product link on any of the storefronts (a link whose path holds /a<prid>); "
+                    "the link decides the storefront."
+                ),
+            ),
+            Param(
+                "site",
+                'Optional[Literal["fr", "be-fr", "be-nl", "pt", "es", "ch"]]',
+                doc=(
+                    "Storefront: fr (fnac.com, default), be-fr (fr.fnac.be), be-nl (nl.fnac.be), pt "
+                    "(fnac.pt), es (fnac.es) or ch (fr.fnac.ch, prices in CHF, no marketplace). All "
+                    "others EUR. A link input decides the storefront itself."
+                ),
+            ),
+            Param(
+                "latitude",
+                "Optional[float]",
+                doc="Latitude of the point to search around (with longitude).",
+            ),
+            Param(
+                "longitude",
+                "Optional[float]",
+                doc="Longitude (with latitude).",
+            ),
+            Param(
+                "postcode",
+                "Optional[str]",
+                doc=(
+                    "Or a postcode of the storefront's country (75001, 1000, 28013, 1200-195, 1201), "
+                    "located through the site's own store finder."
+                ),
+            ),
+        ),
+        one_of=(("prid", "url"), ("latitude", "postcode"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="fnac_stores",
+        namespace="fnac",
+        method="stores",
+        http="POST",
+        path="/api/v1/fnac/stores",
+        summary=(
+            "The Fnac stores nearest a point (latitude + longitude) or a postcode, on Fnac (fnac.com "
+            "France, fnac.be in French and Dutch, fnac.pt, fnac.es and fnac.ch), chosen with site; "
+            "prices in EUR (CHF on fnac.ch). Scavio fetches the public page on request.: site, host, "
+            "country, language, currency, latitude, longitude, postcode, count, stores [{store_id, "
+            "name, address_lines, postcode, city, latitude, longitude, distance_text, distance_km, "
+            "phone (store switchboard), opening_hours_text, exceptional_hours_text, store_type, "
+            "url}], notes. An unknown postcode is a charged 404. 1 credit. Failed calls and refused "
+            "inputs are not charged; a not-found is charged. fnac.com pages can take 20-60 s, the "
+            "other storefronts less."
+        ),
+        params=(
+            Param(
+                "site",
+                'Optional[Literal["fr", "be-fr", "be-nl", "pt", "es", "ch"]]',
+                doc=(
+                    "Storefront: fr (fnac.com, default), be-fr (fr.fnac.be), be-nl (nl.fnac.be), pt "
+                    "(fnac.pt), es (fnac.es) or ch (fr.fnac.ch, prices in CHF, no marketplace). All "
+                    "others EUR. A link input decides the storefront itself."
+                ),
+            ),
+            Param(
+                "latitude",
+                "Optional[float]",
+                doc="Latitude of the point to search around (with longitude).",
+            ),
+            Param(
+                "longitude",
+                "Optional[float]",
+                doc="Longitude (with latitude).",
+            ),
+            Param(
+                "postcode",
+                "Optional[str]",
+                doc=(
+                    "Or a postcode of the storefront's country (75001, 1000, 28013, 1200-195, 1201), "
+                    "located through the site's own store finder."
+                ),
+            ),
+        ),
+        one_of=(("latitude", "postcode"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
+
+_DARTY_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="darty_search",
+        namespace="darty",
+        method="search",
+        http="POST",
+        path="/api/v1/darty/search",
+        summary=(
+            "Search Darty (darty.com, France, prices in EUR). Scavio fetches the public Darty page on"
+            " request. query, sort (relevance, price_asc, price_desc, rating, newest), page, filters "
+            "(facet values from a previous answer). Returns store, country, currency, language, "
+            "query, sort, filters, title, page, page_size (30), total, total_pages, has_more, count, "
+            "items [{position, codic (the input of product, offers, reviews and store-stock), title, "
+            "family, url, image, seller, sold_by_darty, seller_origin, condition, price, currency, "
+            "strike_price (the struck-through price as shown by Darty), strike_price_label (verbatim,"
+            " e.g. Prix le plus bas sur 30j), strike_price_note (Darty's explanation, verbatim), "
+            "promo_badge {label, discount} (as shown, e.g. Bon Plan 17%), rating, review_count, "
+            "energy_class, labels (e.g. Choix technicien), delivery {promise, price_text, install}, "
+            "commercial_offers, all_offers_from (the lowest offer on the offers page, as shown)}], "
+            "facets [{id, name, values [{name, url, filter, selected}]}] (send a value's filter back "
+            "as filters), notes. A search with no match answers 200 with count 0. 1 credit. Failed "
+            "calls and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Search text, as typed in the site's search box.",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "price_asc", "price_desc", "rating", "newest"]]',
+                doc=(
+                    "relevance (default, the site's own order), price_asc, price_desc, rating or "
+                    "newest."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (default 1), 30 products a page; total_pages says how deep the list goes.",
+            ),
+            Param(
+                "filters",
+                "Optional[dict[str, Any]]",
+                doc=(
+                    "Filters from a previous answer's facets[].values[].filter (e.g. {\"cat\": "
+                    "\"29052\"}, {\"m\": \"SAMSU\"}, {\"avis\": \"400\"}). Keys: cat, univ, m, c, cfid, avis, "
+                    "state, flag, prix_barre."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="darty_category",
+        namespace="darty",
+        method="category",
+        http="POST",
+        path="/api/v1/darty/category",
+        summary=(
+            "One Darty category's products by category link, with sort and paging (Darty (darty.com, "
+            "France, prices in EUR). Scavio fetches the public Darty page on request.): store, "
+            "country, currency, language, url, sort, title, page, page_size (30), total, total_pages,"
+            " has_more, count, items [{position, codic (the input of product, offers, reviews and "
+            "store-stock), title, family, url, image, seller, sold_by_darty, seller_origin, "
+            "condition, price, currency, strike_price (the struck-through price as shown by Darty), "
+            "strike_price_label (verbatim, e.g. Prix le plus bas sur 30j), strike_price_note (Darty's"
+            " explanation, verbatim), promo_badge {label, discount} (as shown, e.g. Bon Plan 17%), "
+            "rating, review_count, energy_class, labels (e.g. Choix technicien), delivery {promise, "
+            "price_text, install}, commercial_offers, all_offers_from (the lowest offer on the offers"
+            " page, as shown)}], breadcrumbs [{position, name, url}], subcategories [{name, url}], "
+            "facets [{id, name, values [{name, url, filter, selected}]}] (a value's url is itself a "
+            "category input), notes. A link the site does not have is a charged 404. 1 credit. Failed"
+            " calls and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "url",
+                "str",
+                required=True,
+                doc=(
+                    "A Darty category link (…/index.html), one of its facet or brand pages "
+                    "(filtre__…, marque__…), or a link from facets / sort_options "
+                    "(https://www.darty.com/nav/extra/list?cat=…)."
+                ),
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "price_asc", "price_desc", "rating", "newest"]]',
+                doc=(
+                    "relevance (default, the site's own order), price_asc, price_desc, rating or "
+                    "newest."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (default 1), 30 products a page; total_pages says how deep the list goes.",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="darty_categories",
+        namespace="darty",
+        method="categories",
+        http="POST",
+        path="/api/v1/darty/categories",
+        summary=(
+            "Darty's categories (Darty (darty.com, France, prices in EUR). Scavio fetches the public "
+            "Darty page on request.): with no url, the site plan: groups [{name, links [{name, "
+            "url}]}]; with a category url: title, total_products, breadcrumbs, subcategories [{name, "
+            "url}]. Every link is an input of category. 1 credit. Failed calls and refused inputs are"
+            " not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "url",
+                "Optional[str]",
+                doc=(
+                    "A Darty category link to list its subcategories; leave out for Darty's site plan"
+                    " (groups of category links)."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="darty_deals",
+        namespace="darty",
+        method="deals",
+        http="POST",
+        path="/api/v1/darty/deals",
+        summary=(
+            "A Darty category's Bons Plans page (products with a promotion running), by category "
+            "link, with sort and paging (Darty (darty.com, France, prices in EUR). Scavio fetches the"
+            " public Darty page on request.): store, country, currency, language, url, category_url, "
+            "sort, title, page, page_size (30), total, total_pages, has_more, count, items "
+            "[{position, codic (the input of product, offers, reviews and store-stock), title, "
+            "family, url, image, seller, sold_by_darty, seller_origin, condition, price, currency, "
+            "strike_price (the struck-through price as shown by Darty), strike_price_label (verbatim,"
+            " e.g. Prix le plus bas sur 30j), strike_price_note (Darty's explanation, verbatim), "
+            "promo_badge {label, discount} (as shown, e.g. Bon Plan 17%), rating, review_count, "
+            "energy_class, labels (e.g. Choix technicien), delivery {promise, price_text, install}, "
+            "commercial_offers, all_offers_from (the lowest offer on the offers page, as shown)}], "
+            "breadcrumbs, subcategories, facets [{id, name, values [{name, url, filter, selected}]}],"
+            " notes. A category without a Bons Plans page is a charged 404. 1 credit. Failed calls "
+            "and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "url",
+                "str",
+                required=True,
+                doc=(
+                    "A Darty category link (…/index.html): deals reads that category's Bons Plans "
+                    "page."
+                ),
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "price_asc", "price_desc", "rating", "newest"]]',
+                doc=(
+                    "relevance (default, the site's own order), price_asc, price_desc, rating or "
+                    "newest."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (default 1), 30 products a page; total_pages says how deep the list goes.",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="darty_product",
+        namespace="darty",
+        method="product",
+        http="POST",
+        path="/api/v1/darty/product",
+        summary=(
+            "One Darty product in full, by codic or link (Darty (darty.com, France, prices in EUR). "
+            "Scavio fetches the public Darty page on request.): store, country, currency, language, "
+            "codic_requested, codic, ean, title, model, brand, family, condition, url, price, "
+            "currency, strike_price (the struck-through price as shown by Darty), strike_price_label "
+            "(verbatim, e.g. Prix le plus bas sur 30j), strike_price_note (Darty's explanation, "
+            "verbatim), promo_badge {label, discount} (as shown, e.g. Bon Plan 17%), "
+            "amount_saved_text, eco_part, eco_part_text (eco-participation included), "
+            "private_copy_levy, private_copy_levy_text, availability, stock_text, seller, "
+            "sold_by_darty, seller_rating, seller_origin, ships_from, rating, review_count, "
+            "energy_class, durability_index, repairability_index, labels, highlights, delivery "
+            "{promise, options [{type, date, price_text}]}, click_and_collect {store, pickup_text, "
+            "one_hour_pickup}, other_offer {label (e.g. Reconditionné), price, condition, "
+            "saving_text, url}, all_offers {from_price, url}, commercial_offers, specs [{name, "
+            "value}], breadcrumbs, images, offers_url, notes. A codic the site does not have is a "
+            "charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is "
+            "charged."
+        ),
+        params=(
+            Param(
+                "codic",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc=(
+                    "A Darty product code (items[].codic): digits for Darty's own range (e.g. "
+                    "7460252), MC + digits for a marketplace listing."
+                ),
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="Or a darty.com product link (https://www.darty.com/nav/achat/…/<product>.html).",
+            ),
+        ),
+        one_of=(("codic", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="darty_offers",
+        namespace="darty",
+        method="offers",
+        http="POST",
+        path="/api/v1/darty/offers",
+        summary=(
+            "Every offer on a Darty product's offers page (Darty and marketplace sellers; new, "
+            "refurbished and used), by codic, with sort (Darty (darty.com, France, prices in EUR). "
+            "Scavio fetches the public Darty page on request.): store, country, currency, language, "
+            "codic, sort, title, family, url, product_url, counts {all, new, refurbished, used}, "
+            "count, offers [{position, seller, seller_id, sold_by_darty, seller_rating, "
+            "seller_origin, condition, condition_group (new, refurbished or used), description, "
+            "price, currency, strike_price (the struck-through price as shown by Darty), "
+            "strike_price_label (verbatim, e.g. Prix le plus bas sur 30j), strike_price_note (Darty's"
+            " explanation, verbatim), promo_badge {label, discount} (as shown, e.g. Bon Plan 17%), "
+            "eco_part_text, shipped_by, services, delivery {promise, price_text}, click_and_collect "
+            "{store, pickup_text}, offer_id, offer_codic, url}], notes. 2 credits. Failed calls and "
+            "refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "codic",
+                "Union[str, int]",
+                required=True,
+                doc=(
+                    "A Darty product code (items[].codic): digits for Darty's own range (e.g. "
+                    "7460252), MC + digits for a marketplace listing."
+                ),
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "price_asc", "price_desc", "seller_rating", "delivery"]]',
+                doc=(
+                    "relevance (default, the site's own ranking), price_asc, price_desc, "
+                    "seller_rating or delivery."
+                ),
+            ),
+        ),
+        credits=2,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="darty_reviews",
+        namespace="darty",
+        method="reviews",
+        http="POST",
+        path="/api/v1/darty/reviews",
+        summary=(
+            "A Darty product's customer reviews, by codic: after_purchase (Avis après achat, default)"
+            " or long_term (Avis longue durée), with sort and paging, 20 a page (Darty (darty.com, "
+            "France, prices in EUR). Scavio fetches the public Darty page on request.): store, "
+            "country, currency, language, codic, type, sort, page, page_size, kind, rating, total, "
+            "total_pages, has_more, recommend_percent, criteria [{name, score}], count, reviews "
+            "[{rating, title, text, date, date_text, purchase_date, purchase_channel, mastery_level, "
+            "pros, cons}], notes. Reviewer first names and postcodes are not returned. A product with"
+            " no review of that type answers 200 with count 0. 1 credit. Failed calls and refused "
+            "inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "codic",
+                "Union[str, int]",
+                required=True,
+                doc=(
+                    "A Darty product code (items[].codic): digits for Darty's own range (e.g. "
+                    "7460252), MC + digits for a marketplace listing."
+                ),
+            ),
+            Param(
+                "type",
+                'Optional[Literal["after_purchase", "long_term"]]',
+                doc=(
+                    "after_purchase (default): Avis après achat. long_term: Avis longue durée "
+                    "(reviews posted after months of use)."
+                ),
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["newest", "oldest", "rating_desc", "rating_asc"]]',
+                doc="newest (default), oldest, rating_desc or rating_asc.",
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (default 1), 20 reviews a page.",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="darty_store_stock",
+        namespace="darty",
+        method="store_stock",
+        http="POST",
+        path="/api/v1/darty/store-stock",
+        summary=(
+            "Click and collect for one Darty product near a French postcode, per store (Darty "
+            "(darty.com, France, prices in EUR). Scavio fetches the public Darty page on request.): "
+            "store, country, currency, language, codic, zip_code, count, stores [{position, "
+            "store_code, name, address, distance_text, distance_km, pickup_text (as shown, e.g. "
+            "Retrait en 1h or Retrait le 08/12/2026 dès 14:00), one_hour_pickup (in that store's "
+            "stock), pickup_date, pickup_time, model_on_display (Modèle visible en magasin), "
+            "display_text}], more_stores_on_site, product_url, notes. Nothing is reserved. 1 credit. "
+            "Failed calls and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "codic",
+                "Union[str, int]",
+                required=True,
+                doc=(
+                    "A Darty product code (items[].codic): digits for Darty's own range (e.g. "
+                    "7460252), MC + digits for a marketplace listing."
+                ),
+            ),
+            Param(
+                "zip_code",
+                "Union[str, int]",
+                required=True,
+                doc="A French postcode (5 digits).",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="darty_store",
+        namespace="darty",
+        method="store",
+        http="POST",
+        path="/api/v1/darty/store",
+        summary=(
+            "One Darty store by store code (Darty (darty.com, France, prices in EUR). Scavio fetches "
+            "the public Darty page on request.): store, country, currency, language, store_code, "
+            "name, address, phone (the line Darty publishes for the store), phone_text, store_page, "
+            "open_now_text, hours [{day, hours, closed}], special_hours [{day, date, hours, closed}],"
+            " transit, notes. A code the site does not have is a charged 404. 1 credit. Failed calls "
+            "and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "store_code",
+                "Union[str, int]",
+                required=True,
+                doc="A Darty store code (store-stock stores[].store_code).",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="darty_stores",
+        namespace="darty",
+        method="stores",
+        http="POST",
+        path="/api/v1/darty/stores",
+        summary=(
+            "Darty's store directory by region, department or city (Darty (darty.com, France, prices "
+            "in EUR). Scavio fetches the public Darty page on request.): store, country, currency, "
+            "language, area, url, title, page, page_size, total, has_more, count, stores [{position, "
+            "directory_id, name, address {street, postal_code, city, country_code}, latitude, "
+            "longitude, phone, hours [{day, open, close}], status_text, store_page}], regions, "
+            "departments, cities, top_cities [{name, region or city, url}], notes. With no input: the"
+            " regions and main cities. 1 credit. Failed calls and refused inputs are not charged; a "
+            "not-found is charged."
+        ),
+        params=(
+            Param(
+                "region",
+                "Optional[str]",
+                doc=(
+                    "A region slug (regions[].region), optionally with a department: "
+                    "auvergne-rhone-alpes/rhone."
+                ),
+            ),
+            Param(
+                "city",
+                "Optional[str]",
+                doc="A city slug (cities[].city or top_cities[].city, e.g. lyon).",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="Or a magasin.darty.com directory link.",
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page of a region or department (50 stores a page).",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="darty_suggestions",
+        namespace="darty",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/darty/suggestions",
+        summary=(
+            "Darty's search box suggestions for the start of a search (Darty (darty.com, France, "
+            "prices in EUR). Scavio fetches the public Darty page on request.): store, country, "
+            "currency, language, query, count, terms (suggested searches), products_count, products "
+            "[{position, codic, title, family, url, image, price, currency, strike_price, "
+            "strike_price_label, strike_price_note}], notes. 1 credit. Failed calls and refused "
+            "inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="The start of a search, as typed.",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
+
+_CURRYS_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="currys_search",
+        namespace="currys",
+        method="search",
+        http="POST",
+        path="/api/v1/currys/search",
+        summary=(
+            "Search products on Currys (currys.co.uk, Great Britain, GBP) or Currys Ireland "
+            "(currys.ie, EUR), chosen with country. Scavio fetches the public page on request. by "
+            "keywords, with a sort (best_match, price_asc, price_desc, rating, newest), page and page"
+            " size (20 / 30 / 50) and filters (brand, type, min_rating, price range in GBP / EUR, "
+            "other facet values). A term Currys sends to a category page (e.g. \"fridge freezer\") "
+            "returns that category's listing, with redirected_to_category {path, name, category_id}. "
+            "Returns country, site, currency, query, sort, filters, options_applied, "
+            "redirected_to_category, page, page_size, total, total_pages, has_more, count, items "
+            "[{position, id (8 digits, the input of product and reviews), name, brand, product_code, "
+            "ean, price (the selling price the page shows), price_text, currency, save_text and "
+            "was_price_text verbatim as shown by Currys (with the reference period Currys prints), "
+            "was_price, monthly_credit_text, rating, review_count, key_features [{name, value}], "
+            "offer, more_offers, energy_class, energy_label_url, product_fiche_url, "
+            "delivery_available, collection_available, category_path, condition (new or refurbished, "
+            "from the name), condition_grade, image, url}], facets [{key, label, param, values "
+            "[{label, value, count, selected}]}] (brand / type / rating values are the inputs of "
+            "brand / type / min_rating; other facets go in filters as {param, value}; price values "
+            "carry price_min / price_max; browse-by-category values carry a category path), notes. "
+            "Delivery options by postcode and store stock / click & collect are not available. 2 "
+            "credits. Failed calls and refused inputs are not charged; a not-found is charged 1 "
+            "credit."
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Keywords, as typed in the Currys search box.",
+            ),
+            Param(
+                "country",
+                'Optional[Literal["gb", "ie"]]',
+                doc="gb (default; currys.co.uk, GBP) or ie (currys.ie, EUR).",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["best_match", "price_asc", "price_desc", "rating", "newest"]]',
+                doc=(
+                    "best_match, price_asc, price_desc, rating (customer rating) or newest. Without "
+                    "it: the site's own order."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-200).",
+            ),
+            Param(
+                "page_size",
+                "Optional[Literal[20, 30, 50]]",
+                doc="Products per page: 20 (default), 30 or 50.",
+            ),
+            Param(
+                "brand",
+                "Optional[str]",
+                doc=(
+                    "A brand as the brand facet writes it (facets[] key by-brand, values[].value, "
+                    "e.g. SAMSUNG)."
+                ),
+            ),
+            Param(
+                "type",
+                "Optional[str]",
+                doc="A product type as the type facet writes it (facets[] key type, values[].value).",
+            ),
+            Param(
+                "min_rating",
+                "Optional[int]",
+                doc="Customer rating of at least this many stars (1-5).",
+            ),
+            Param(
+                "price_min",
+                "Optional[Union[float, str]]",
+                doc="Lowest price in the market's currency (GBP / EUR).",
+            ),
+            Param(
+                "price_max",
+                "Optional[Union[float, str]]",
+                doc="Highest price in the market's currency (GBP / EUR).",
+            ),
+            Param(
+                "filters",
+                "Optional[list[dict[str, str]]]",
+                doc=(
+                    "Other facet values: {param, value} from facets[].param and "
+                    "facets[].values[].value (e.g. {param: \"searchFilter14\", value: \"8 kg\"}), one "
+                    "value per facet, at most 6."
+                ),
+            ),
+        ),
+        credits=2,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="currys_category",
+        namespace="currys",
+        method="category",
+        http="POST",
+        path="/api/v1/currys/category",
+        summary=(
+            "A product listing on Currys (currys.co.uk, Great Britain, GBP) or Currys Ireland "
+            "(currys.ie, EUR), chosen with country. Scavio fetches the public page on request.: a "
+            "category path or link (categories), a brand page or a deals page, with the same sort, "
+            "paging and filters as search. Returns country, site, currency, category {path, name, "
+            "category_id, url}, sort, filters, page, page_size, total, total_pages, has_more, count, "
+            "items [{position, id (8 digits, the input of product and reviews), name, brand, "
+            "product_code, ean, price (the selling price the page shows), price_text, currency, "
+            "save_text and was_price_text verbatim as shown by Currys (with the reference period "
+            "Currys prints), was_price, monthly_credit_text, rating, review_count, key_features "
+            "[{name, value}], offer, more_offers, energy_class, energy_label_url, product_fiche_url, "
+            "delivery_available, collection_available, category_path, condition (new or refurbished, "
+            "from the name), condition_grade, image, url}], facets [{key, label, param, values "
+            "[{label, value, count, selected}]}] (brand / type / rating values are the inputs of "
+            "brand / type / min_rating; other facets go in filters as {param, value}; price values "
+            "carry price_min / price_max; browse-by-category values carry a category path), notes. A "
+            "path that is not a product listing is a charged 404. Delivery options by postcode and "
+            "store stock / click & collect are not available. 1 credit. Failed calls and refused "
+            "inputs are not charged; a not-found is charged 1 credit."
+        ),
+        params=(
+            Param(
+                "category",
+                "str",
+                required=True,
+                doc=(
+                    "A listing path (categories groups[].categories[].path, search facets "
+                    "browse-by-category values[].value) or a currys.co.uk / currys.ie listing link. "
+                    "Brand pages (/tv-and-audio/televisions/tvs/sony) and deal pages "
+                    "(/epic-deals/tvs-epic-deals) work too."
+                ),
+            ),
+            Param(
+                "country",
+                'Optional[Literal["gb", "ie"]]',
+                doc="gb (default; currys.co.uk, GBP) or ie (currys.ie, EUR).",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["best_match", "price_asc", "price_desc", "rating", "newest"]]',
+                doc=(
+                    "best_match, price_asc, price_desc, rating (customer rating) or newest. Without "
+                    "it: the site's own order."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-200).",
+            ),
+            Param(
+                "page_size",
+                "Optional[Literal[20, 30, 50]]",
+                doc="Products per page: 20 (default), 30 or 50.",
+            ),
+            Param(
+                "brand",
+                "Optional[str]",
+                doc=(
+                    "A brand as the brand facet writes it (facets[] key by-brand, values[].value, "
+                    "e.g. SAMSUNG)."
+                ),
+            ),
+            Param(
+                "type",
+                "Optional[str]",
+                doc="A product type as the type facet writes it (facets[] key type, values[].value).",
+            ),
+            Param(
+                "min_rating",
+                "Optional[int]",
+                doc="Customer rating of at least this many stars (1-5).",
+            ),
+            Param(
+                "price_min",
+                "Optional[Union[float, str]]",
+                doc="Lowest price in the market's currency (GBP / EUR).",
+            ),
+            Param(
+                "price_max",
+                "Optional[Union[float, str]]",
+                doc="Highest price in the market's currency (GBP / EUR).",
+            ),
+            Param(
+                "filters",
+                "Optional[list[dict[str, str]]]",
+                doc=(
+                    "Other facet values: {param, value} from facets[].param and "
+                    "facets[].values[].value (e.g. {param: \"searchFilter14\", value: \"8 kg\"}), one "
+                    "value per facet, at most 6."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="currys_product",
+        namespace="currys",
+        method="product",
+        http="POST",
+        path="/api/v1/currys/product",
+        summary=(
+            "One product on Currys (currys.co.uk, Great Britain, GBP) or Currys Ireland (currys.ie, "
+            "EUR), chosen with country. Scavio fetches the public page on request. by its 8-digit id "
+            "or link: country, site, currency, id_requested, id_matches, id, product_code, name, "
+            "brand, ean, category_id, price (the selling price the page shows), price_text, currency,"
+            " save_text and was_price_text verbatim as shown by Currys (with the reference period "
+            "Currys prints), was_price, monthly_credit_text, offers (the deals the page lists), "
+            "availability, delivery_methods, delivery_available, collection_available, delivery_rates"
+            " [{label, price}], return_days, condition, condition_grade, rating, review_count, "
+            "energy_class, energy_label_url, product_fiche_url, care_plans [{name, price}], "
+            "installation_options [{name, price, price_text}], variants [{id, name, size, color, "
+            "price, url}], varies_by, specifications [{group, items [{name, value}]}], images, "
+            "breadcrumbs, url, notes. An unknown id is a charged 404. Delivery options by postcode "
+            "and store stock / click & collect are not available. 1 credit. Failed calls and refused "
+            "inputs are not charged; a not-found is charged 1 credit."
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="An 8-digit Currys product id (items[].id). id or url is required.",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc=(
+                    "A currys.co.uk or currys.ie product link, instead of id (the link decides the "
+                    "market)."
+                ),
+            ),
+            Param(
+                "country",
+                'Optional[Literal["gb", "ie"]]',
+                doc="gb (default; currys.co.uk, GBP) or ie (currys.ie, EUR).",
+            ),
+        ),
+        one_of=(("id", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="currys_reviews",
+        namespace="currys",
+        method="reviews",
+        http="POST",
+        path="/api/v1/currys/reviews",
+        summary=(
+            "A product's public customer reviews on Currys (currys.co.uk, Great Britain, GBP) or "
+            "Currys Ireland (currys.ie, EUR), chosen with country. Scavio fetches the public page on "
+            "request., by id or link, with a sort (newest, highest_rating, lowest_rating) and paging:"
+            " country, site, currency, product_id, sort, page, page_size, total, total_pages, "
+            "has_more, count, summary {average_rating, review_count, star_counts {5..1}, "
+            "attribute_ratings}, reviews [{id, rating, text, created_at, helpful_votes, "
+            "verified_purchase, attribute_ratings [{name, rating, max}], product_name, locale, "
+            "source}], notes. Reviewer names and locations are never returned. 1 credit. Failed calls"
+            " and refused inputs are not charged; a not-found is charged 1 credit."
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="An 8-digit Currys product id. id or url is required.",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="A currys.co.uk or currys.ie product link, instead of id.",
+            ),
+            Param(
+                "country",
+                'Optional[Literal["gb", "ie"]]',
+                doc="gb (default; currys.co.uk, GBP) or ie (currys.ie, EUR).",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["newest", "highest_rating", "lowest_rating"]]',
+                doc="newest (default), highest_rating or lowest_rating.",
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-500).",
+            ),
+            Param(
+                "page_size",
+                "Optional[Literal[20, 50]]",
+                doc="Reviews per page: 20 (default) or 50.",
+            ),
+        ),
+        one_of=(("id", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="currys_stores",
+        namespace="currys",
+        method="stores",
+        http="POST",
+        path="/api/v1/currys/stores",
+        summary=(
+            "Currys stores near a point (lat / lng in decimal degrees), ordered by distance, from the"
+            " store finder of Currys (currys.co.uk, Great Britain, GBP) or Currys Ireland (currys.ie,"
+            " EUR), chosen with country. Scavio fetches the public page on request.: country, site, "
+            "currency, lat, lng, site_radius, count, stores [{position, id, name, address {line1, "
+            "line2, city, postcode, country}, latitude, longitude, distance_miles, today_hours, "
+            "hours, services, closure_dates, collection_only, url}], notes. The store finder takes "
+            "coordinates, not a postcode. 1 credit. Failed calls and refused inputs are not charged; "
+            "a not-found is charged 1 credit."
+        ),
+        params=(
+            Param(
+                "lat",
+                "Union[float, str]",
+                required=True,
+                doc="Latitude in decimal degrees.",
+            ),
+            Param(
+                "lng",
+                "Union[float, str]",
+                required=True,
+                doc="Longitude in decimal degrees.",
+            ),
+            Param(
+                "country",
+                'Optional[Literal["gb", "ie"]]',
+                doc="gb (default; currys.co.uk, GBP) or ie (currys.ie, EUR).",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="currys_suggestions",
+        namespace="currys",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/currys/suggestions",
+        summary=(
+            "The search box's suggestions on Currys (currys.co.uk, Great Britain, GBP) or Currys "
+            "Ireland (currys.ie, EUR), chosen with country. Scavio fetches the public page on "
+            "request. for typed text: country, site, currency, query, count, categories [{name, url, "
+            "path}], products [{position, id, name, price, price_text, currency, rating, "
+            "review_count, condition, condition_grade, image, url}], pages [{title, url}], notes. 1 "
+            "credit. Failed calls and refused inputs are not charged; a not-found is charged 1 "
+            "credit."
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="What a visitor has typed in the search box.",
+            ),
+            Param(
+                "country",
+                'Optional[Literal["gb", "ie"]]',
+                doc="gb (default; currys.co.uk, GBP) or ie (currys.ie, EUR).",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="currys_categories",
+        namespace="currys",
+        method="categories",
+        http="POST",
+        path="/api/v1/currys/categories",
+        summary=(
+            "The category menu of Currys (currys.co.uk, Great Britain, GBP) or Currys Ireland "
+            "(currys.ie, EUR), chosen with country. Scavio fetches the public page on request.: "
+            "country, site, currency, count, groups [{key, name, path, url, categories [{name, id, "
+            "path, url, children [...]}]}], notes. path is the input of category. 1 credit. Failed "
+            "calls and refused inputs are not charged; a not-found is charged 1 credit."
+        ),
+        params=(
+            Param(
+                "country",
+                'Optional[Literal["gb", "ie"]]',
+                doc="gb (default; currys.co.uk, GBP) or ie (currys.ie, EUR).",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
+
+_PCCOMPONENTES_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="pccomponentes_search",
+        namespace="pccomponentes",
+        method="search",
+        http="POST",
+        path="/api/v1/pccomponentes/search",
+        summary=(
+            "Search PcComponentes (pccomponentes.com, Spain's PC-hardware and electronics store, and "
+            "its storefronts in Portugal, France, Italy, Germany and Belgium). Scavio fetches the "
+            "public page on request. By keyword, 40 per page, with the site's sorts and its price "
+            "range, condition (new / refurbished), seller type (PcComponentes / marketplace) and "
+            "brand filters. Returns query, country, language, locale, currency (EUR), site, url, "
+            "page, page_size, sort, total, total_pages, has_more, count, items [{position, "
+            "product_id, name, brand, mpn, url, slug, condition (new, refurbished), "
+            "refurbished_grade, price, currency, strike_price, discount_percent, discount_amount, "
+            "lowest_prices, price_badges, deal_labels, shipping_cost, free_shipping, delivery {from, "
+            "to}, rating (0-5), rating_count, seller (business name), sold_by_pccomponentes, category"
+            " {id, name, slug}, top_attributes, variants [{axis, values [{name, slug}]}], image}], "
+            "facets {price_range, categories, brands [{id, name, slug, count}], condition, "
+            "seller_type}, filters_applied. PcComponentes may narrow a keyword to one category on its"
+            " own: filters_applied.categories says so. Prices are EUR including VAT. strike_price, "
+            "discount_percent, lowest_prices {all_time, last_30_days, last_60_days, last_90_days} and"
+            " price_badges are reference and lowest-price figures as shown by PcComponentes, copied "
+            "as shown. 1 credit. A not-found is charged; failed calls and refused inputs are not. "
+            "Usually 2-15 s."
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Search keywords, as a shopper types them (a product id also works).",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "price_asc", "price_desc", "best_selling", "discount", "top_rated", "newest"]]',
+                doc=(
+                    "relevance (default), price_asc, price_desc, best_selling, discount (largest "
+                    "discount as shown), top_rated or newest."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page, 1-based (total_pages in the answer).",
+            ),
+            Param(
+                "price_min",
+                "Optional[float]",
+                doc="Lowest price in EUR.",
+            ),
+            Param(
+                "price_max",
+                "Optional[float]",
+                doc="Highest price in EUR.",
+            ),
+            Param(
+                "condition",
+                'Optional[Literal["new", "refurbished"]]',
+                doc="new: new products; refurbished: refurbished units.",
+            ),
+            Param(
+                "seller_type",
+                'Optional[Literal["pccomponentes", "marketplace"]]',
+                doc="Products sold by PcComponentes, or by marketplace sellers.",
+            ),
+            Param(
+                "brands",
+                "Optional[list[Union[str, int]]]",
+                doc="Brand ids as facets.brands[].id lists them (e.g. 486 for Crucial).",
+            ),
+            Param(
+                "country",
+                'Optional[Literal["es", "pt", "fr", "it", "de", "be"]]',
+                doc=(
+                    "Storefront: es (pccomponentes.com, the default), pt (.pt), fr (.fr), it (.it), "
+                    "de (.de) or be (.be). Prices, sellers, delivery text and product links differ "
+                    "per storefront."
+                ),
+            ),
+            Param(
+                "language",
+                'Optional[Literal["es", "pt", "fr", "it", "de", "nl"]]',
+                doc=(
+                    "For country be: nl (the default) or fr (the French Belgian storefront). Other "
+                    "countries have one language each."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="pccomponentes_product",
+        namespace="pccomponentes",
+        method="product",
+        http="POST",
+        path="/api/v1/pccomponentes/product",
+        summary=(
+            "One product of PcComponentes (pccomponentes.com, Spain's PC-hardware and electronics "
+            "store, and its storefronts in Portugal, France, Italy, Germany and Belgium). Scavio "
+            "fetches the public page on request. By product_id, slug or link, on any storefront. "
+            "Returns country, language, locale, currency (EUR), site, product_id, name, url, slug, "
+            "ean, mpn, brand, category, department, breadcrumbs, condition, refurbished_grade, "
+            "defect_detail (refurbished units), highlights, price, strike_price {price, type (PVPR: "
+            "the recommended retail price), discount_percent, discount_amount, valid_until}, msrp, "
+            "lowest_prices {last_30_days, last_60_days, last_90_days, all_time, previous_price} (as "
+            "shown by PcComponentes), price_badges, in_stock, stock_units (PcComponentes' own exact "
+            "units; negative = backorder), backorder, delivery {from, to, text}, shipping_cost, "
+            "free_shipping, energy_label {class, label_image, label, product_information_sheet}, "
+            "attributes, specs [{name, value}], offers [{seller (business name), seller_slug, "
+            "sold_by_pccomponentes, buy_box, seller_rating, seller_rating_count, condition, price, "
+            "price_excl_vat, vat_percent, shipping_from, free_shipping, delivery, availability, "
+            "stock_units, quantity}] (every seller offer on the page), store_stock [{store, "
+            "in_stock}] (the six Spanish shops, on country es), rating (0-5), rating_10, "
+            "rating_count, reviews_with_text, recommend_count, rating_breakdown, review_summary "
+            "(PcComponentes' own pros / cons summary), questions_total, questions (up to 16, as the "
+            "product page carries them, with answers, no names), faqs, variants, images, "
+            "other_markets [{country, language, url}]. Offers and store stock come with the product "
+            "(no separate endpoints). Prices are EUR including VAT. strike_price, discount_percent, "
+            "lowest_prices {all_time, last_30_days, last_60_days, last_90_days} and price_badges are "
+            "reference and lowest-price figures as shown by PcComponentes, copied as shown. 1 credit."
+            " A not-found is charged; failed calls and refused inputs are not. Usually 2-15 s."
+        ),
+        params=(
+            Param(
+                "product_id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="The PcComponentes product id (items[].product_id). The same on every storefront.",
+            ),
+            Param(
+                "slug",
+                "Optional[str]",
+                doc=(
+                    "The product slug on the requested storefront (items[].slug). Slugs differ per "
+                    "storefront."
+                ),
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc=(
+                    "A product link on any PcComponentes storefront (items[].url). With a different "
+                    "country, the same product on that storefront is returned."
+                ),
+            ),
+            Param(
+                "refurbished",
+                "Optional[str]",
+                doc=(
+                    "A refurbished unit's grade as a card's link carries it (?refurbished=<grade>). "
+                    "With product_id, the refurbished card is chosen."
+                ),
+            ),
+            Param(
+                "country",
+                'Optional[Literal["es", "pt", "fr", "it", "de", "be"]]',
+                doc=(
+                    "Storefront: es (pccomponentes.com, the default), pt (.pt), fr (.fr), it (.it), "
+                    "de (.de) or be (.be). Prices, sellers, delivery text and product links differ "
+                    "per storefront."
+                ),
+            ),
+            Param(
+                "language",
+                'Optional[Literal["es", "pt", "fr", "it", "de", "nl"]]',
+                doc=(
+                    "For country be: nl (the default) or fr (the French Belgian storefront). Other "
+                    "countries have one language each."
+                ),
+            ),
+        ),
+        one_of=(("product_id", "slug", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="pccomponentes_reviews",
+        namespace="pccomponentes",
+        method="reviews",
+        http="POST",
+        path="/api/v1/pccomponentes/reviews",
+        summary=(
+            "Customer reviews of one product of PcComponentes (pccomponentes.com, Spain's PC-hardware"
+            " and electronics store, and its storefronts in Portugal, France, Italy, Germany and "
+            "Belgium). Scavio fetches the public page on request. By product_id, in the site's own "
+            "relevance order (the order offered), up to 50 per page. Returns country, language, "
+            "locale, currency (EUR), site, product_id, order, page, page_size, count, has_more, "
+            "reviews [{review_id, rating (0-5), rating_10, price_rating_10, recommended, text, "
+            "advantages, disadvantages, language, original_language, machine_translated, date, likes,"
+            " replies, images, product}]. No reviewer names. The total is on the product endpoint "
+            "(rating_count, reviews_with_text). 1 credit. A not-found is charged; failed calls and "
+            "refused inputs are not. Usually 2-15 s."
+        ),
+        params=(
+            Param(
+                "product_id",
+                "Union[str, int]",
+                required=True,
+                doc="The PcComponentes product id (items[].product_id).",
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page, 1-based.",
+            ),
+            Param(
+                "page_size",
+                "Optional[int]",
+                doc="Reviews per page, at most 50 (default 20).",
+            ),
+            Param(
+                "order",
+                'Optional[Literal["relevance"]]',
+                doc="relevance: the site's own order (the order offered).",
+            ),
+            Param(
+                "country",
+                'Optional[Literal["es", "pt", "fr", "it", "de", "be"]]',
+                doc=(
+                    "Storefront: es (pccomponentes.com, the default), pt (.pt), fr (.fr), it (.it), "
+                    "de (.de) or be (.be). Prices, sellers, delivery text and product links differ "
+                    "per storefront."
+                ),
+            ),
+            Param(
+                "language",
+                'Optional[Literal["es", "pt", "fr", "it", "de", "nl"]]',
+                doc=(
+                    "For country be: nl (the default) or fr (the French Belgian storefront). Other "
+                    "countries have one language each."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="pccomponentes_categories",
+        namespace="pccomponentes",
+        method="categories",
+        http="POST",
+        path="/api/v1/pccomponentes/categories",
+        summary=(
+            "The category menu of PcComponentes (pccomponentes.com, Spain's PC-hardware and "
+            "electronics store, and its storefronts in Portugal, France, Italy, Germany and Belgium)."
+            " Scavio fetches the public page on request. Returns country, language, locale, currency "
+            "(EUR), site, count, sections, categories [{name, kind (category, brand, other), path, "
+            "url, children}] as the storefront's menu shows them. Send a category path to category, a"
+            " brand path to brand. 1 credit. A not-found is charged; failed calls and refused inputs "
+            "are not. Usually 2-15 s."
+        ),
+        params=(
+            Param(
+                "country",
+                'Optional[Literal["es", "pt", "fr", "it", "de", "be"]]',
+                doc=(
+                    "Storefront: es (pccomponentes.com, the default), pt (.pt), fr (.fr), it (.it), "
+                    "de (.de) or be (.be). Prices, sellers, delivery text and product links differ "
+                    "per storefront."
+                ),
+            ),
+            Param(
+                "language",
+                'Optional[Literal["es", "pt", "fr", "it", "de", "nl"]]',
+                doc=(
+                    "For country be: nl (the default) or fr (the French Belgian storefront). Other "
+                    "countries have one language each."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="pccomponentes_category",
+        namespace="pccomponentes",
+        method="category",
+        http="POST",
+        path="/api/v1/pccomponentes/category",
+        summary=(
+            "One category of PcComponentes (pccomponentes.com, Spain's PC-hardware and electronics "
+            "store, and its storefronts in Portugal, France, Italy, Germany and Belgium). Scavio "
+            "fetches the public page on request. By category path, 40 per page, sorted. Returns "
+            "category, category_info {name, breadcrumbs, other_markets}, country, language, locale, "
+            "currency (EUR), site, url, page, page_size, sort, total, total_pages, has_more, count, "
+            "items [{position, product_id, name, brand, mpn, url, slug, condition (new, refurbished),"
+            " refurbished_grade, price, currency, strike_price, discount_percent, discount_amount, "
+            "lowest_prices, price_badges, deal_labels, shipping_cost, free_shipping, delivery {from, "
+            "to}, rating (0-5), rating_count, seller (business name), sold_by_pccomponentes, category"
+            " {id, name, slug}, top_attributes, variants [{axis, values [{name, slug}]}], image}], "
+            "facets {price_range, categories, brands [{id, name, slug, count}], condition, "
+            "seller_type}, filters_applied. Prices are EUR including VAT. strike_price, "
+            "discount_percent, lowest_prices {all_time, last_30_days, last_60_days, last_90_days} and"
+            " price_badges are reference and lowest-price figures as shown by PcComponentes, copied "
+            "as shown. An unknown category is a charged 404. 1 credit. A not-found is charged; failed"
+            " calls and refused inputs are not. Usually 2-15 s."
+        ),
+        params=(
+            Param(
+                "category",
+                "str",
+                required=True,
+                doc=(
+                    "A category path as the categories endpoint lists it (categories[].path, e.g. "
+                    "tarjetas-graficas or tarjetas-graficas/nvidia on es; paths differ per "
+                    "storefront) or a category link."
+                ),
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "price_asc", "price_desc", "best_selling", "discount", "top_rated", "newest"]]',
+                doc=(
+                    "relevance (default), price_asc, price_desc, best_selling, discount (largest "
+                    "discount as shown), top_rated or newest."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page, 1-based (total_pages in the answer).",
+            ),
+            Param(
+                "country",
+                'Optional[Literal["es", "pt", "fr", "it", "de", "be"]]',
+                doc=(
+                    "Storefront: es (pccomponentes.com, the default), pt (.pt), fr (.fr), it (.it), "
+                    "de (.de) or be (.be). Prices, sellers, delivery text and product links differ "
+                    "per storefront."
+                ),
+            ),
+            Param(
+                "language",
+                'Optional[Literal["es", "pt", "fr", "it", "de", "nl"]]',
+                doc=(
+                    "For country be: nl (the default) or fr (the French Belgian storefront). Other "
+                    "countries have one language each."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="pccomponentes_brand",
+        namespace="pccomponentes",
+        method="brand",
+        http="POST",
+        path="/api/v1/pccomponentes/brand",
+        summary=(
+            "One brand's products on PcComponentes (pccomponentes.com, Spain's PC-hardware and "
+            "electronics store, and its storefronts in Portugal, France, Italy, Germany and Belgium)."
+            " Scavio fetches the public page on request. By brand slug, optionally within one "
+            "category, 40 per page, sorted. Returns brand, category, brand_info {name, breadcrumbs, "
+            "other_markets}, country, language, locale, currency (EUR), site, url, page, page_size, "
+            "sort, total, total_pages, has_more, count, items [{position, product_id, name, brand, "
+            "mpn, url, slug, condition (new, refurbished), refurbished_grade, price, currency, "
+            "strike_price, discount_percent, discount_amount, lowest_prices, price_badges, "
+            "deal_labels, shipping_cost, free_shipping, delivery {from, to}, rating (0-5), "
+            "rating_count, seller (business name), sold_by_pccomponentes, category {id, name, slug}, "
+            "top_attributes, variants [{axis, values [{name, slug}]}], image}], facets {price_range, "
+            "categories, brands [{id, name, slug, count}], condition, seller_type}, filters_applied. "
+            "Prices are EUR including VAT. strike_price, discount_percent, lowest_prices {all_time, "
+            "last_30_days, last_60_days, last_90_days} and price_badges are reference and "
+            "lowest-price figures as shown by PcComponentes, copied as shown. An unknown brand is a "
+            "charged 404. 1 credit. A not-found is charged; failed calls and refused inputs are not. "
+            "Usually 2-15 s."
+        ),
+        params=(
+            Param(
+                "brand",
+                "str",
+                required=True,
+                doc=(
+                    "A brand slug (facets.brands[].slug, e.g. crucial, msi, logitech) or a brand "
+                    "link."
+                ),
+            ),
+            Param(
+                "category",
+                "Optional[str]",
+                doc="Optional: one category slug of the brand (e.g. placas-base on es).",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "price_asc", "price_desc", "best_selling", "discount", "top_rated", "newest"]]',
+                doc=(
+                    "relevance (default), price_asc, price_desc, best_selling, discount (largest "
+                    "discount as shown), top_rated or newest."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page, 1-based (total_pages in the answer).",
+            ),
+            Param(
+                "country",
+                'Optional[Literal["es", "pt", "fr", "it", "de", "be"]]',
+                doc=(
+                    "Storefront: es (pccomponentes.com, the default), pt (.pt), fr (.fr), it (.it), "
+                    "de (.de) or be (.be). Prices, sellers, delivery text and product links differ "
+                    "per storefront."
+                ),
+            ),
+            Param(
+                "language",
+                'Optional[Literal["es", "pt", "fr", "it", "de", "nl"]]',
+                doc=(
+                    "For country be: nl (the default) or fr (the French Belgian storefront). Other "
+                    "countries have one language each."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="pccomponentes_deals",
+        namespace="pccomponentes",
+        method="deals",
+        http="POST",
+        path="/api/v1/pccomponentes/deals",
+        summary=(
+            "The weekly top offers of PcComponentes (pccomponentes.com, Spain's PC-hardware and "
+            "electronics store, and its storefronts in Portugal, France, Italy, Germany and Belgium)."
+            " Scavio fetches the public page on request. (Spain, pccomponentes.com), 20 per page, "
+            "sorted (discount: largest discount as shown). Returns campaign {name, title}, country, "
+            "language, locale, currency (EUR), site, url, page, page_size, sort, total, total_pages, "
+            "has_more, count, items [{position, product_id, name, brand, mpn, url, slug, condition "
+            "(new, refurbished), refurbished_grade, price, currency, strike_price, discount_percent, "
+            "discount_amount, lowest_prices, price_badges, deal_labels, shipping_cost, free_shipping,"
+            " delivery {from, to}, rating (0-5), rating_count, seller (business name), "
+            "sold_by_pccomponentes, category {id, name, slug}, top_attributes, variants [{axis, "
+            "values [{name, slug}]}], image}], facets {price_range, categories, brands [{id, name, "
+            "slug, count}], condition, seller_type}, filters_applied; deal_labels carry the site's "
+            "own campaign tags. The seller-type filter does not apply on this page, so it is not "
+            "offered. Other storefronts: use search with sort discount. Prices are EUR including VAT."
+            " strike_price, discount_percent, lowest_prices {all_time, last_30_days, last_60_days, "
+            "last_90_days} and price_badges are reference and lowest-price figures as shown by "
+            "PcComponentes, copied as shown. 1 credit. A not-found is charged; failed calls and "
+            "refused inputs are not. Usually 2-15 s."
+        ),
+        params=(
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "price_asc", "price_desc", "best_selling", "discount", "top_rated", "newest"]]',
+                doc=(
+                    "relevance (default), price_asc, price_desc, best_selling, discount (largest "
+                    "discount as shown), top_rated or newest."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page, 1-based (total_pages in the answer).",
+            ),
+            Param(
+                "country",
+                'Optional[Literal["es", "pt", "fr", "it", "de", "be"]]',
+                doc=(
+                    "Storefront: es (pccomponentes.com, the default), pt (.pt), fr (.fr), it (.it), "
+                    "de (.de) or be (.be). Prices, sellers, delivery text and product links differ "
+                    "per storefront."
+                ),
+            ),
+            Param(
+                "language",
+                'Optional[Literal["es", "pt", "fr", "it", "de", "nl"]]',
+                doc=(
+                    "For country be: nl (the default) or fr (the French Belgian storefront). Other "
+                    "countries have one language each."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="pccomponentes_seller",
+        namespace="pccomponentes",
+        method="seller",
+        http="POST",
+        path="/api/v1/pccomponentes/seller",
+        summary=(
+            "A marketplace store on PcComponentes (pccomponentes.com, Spain's PC-hardware and "
+            "electronics store, and its storefronts in Portugal, France, Italy, Germany and Belgium)."
+            " Scavio fetches the public page on request. By store slug (offers[].seller_slug), on "
+            "country es, pt, fr, it or de (the Belgian storefront has no store pages). Returns "
+            "country, language, locale, currency (EUR), site, seller_slug, seller_id, name, "
+            "legal_entity, legal_name and vat_number (companies), city, country, ships_from, status, "
+            "premium, rating (0-5), rating_count, description, return_policy (companies), logo, "
+            "other_markets, page, page_size (20), total_pages, has_more, count, items [{position, "
+            "product_id, name, brand, mpn, url, slug, condition (new, refurbished), "
+            "refurbished_grade, price, currency, strike_price, discount_percent, discount_amount, "
+            "lowest_prices, price_badges, deal_labels, shipping_cost, free_shipping, delivery {from, "
+            "to}, rating (0-5), rating_count, seller (business name), sold_by_pccomponentes, category"
+            " {id, name, slug}, top_attributes, variants [{axis, values [{name, slug}]}], image}]. "
+            "Emails, phone numbers and street addresses are never returned; a seller whose legal "
+            "identity is a person's has its legal name, tax id and policy text withheld. An unknown "
+            "store is a charged 404. 1 credit. A not-found is charged; failed calls and refused "
+            "inputs are not. Usually 2-15 s."
+        ),
+        params=(
+            Param(
+                "seller",
+                "str",
+                required=True,
+                doc=(
+                    "A marketplace store slug (offers[].seller_slug of the product endpoint, e.g. "
+                    "ocasionia-store) or a store link."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page of the store's products, 20 each.",
+            ),
+            Param(
+                "country",
+                'Optional[Literal["es", "pt", "fr", "it", "de", "be"]]',
+                doc=(
+                    "Storefront: es (pccomponentes.com, the default), pt (.pt), fr (.fr), it (.it), "
+                    "de (.de) or be (.be). Prices, sellers, delivery text and product links differ "
+                    "per storefront."
+                ),
+            ),
+            Param(
+                "language",
+                'Optional[Literal["es", "pt", "fr", "it", "de", "nl"]]',
+                doc=(
+                    "For country be: nl (the default) or fr (the French Belgian storefront). Other "
+                    "countries have one language each."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
+
+_ALBERTHEIJN_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="albertheijn_search",
+        namespace="albertheijn",
+        method="search",
+        http="POST",
+        path="/api/v1/albertheijn/search",
+        summary=(
+            "Search Albert Heijn: ah.nl (the Netherlands; country nl, the default) or ah.be (Belgium;"
+            " country be), in Dutch, prices in EUR. Scavio fetches the public Albert Heijn page on "
+            "request. query, page, sort (the shop's 11 orders) and the shop's own filters: brand, "
+            "diet, allergy, nutri_score, price_range, category_id, bonus. Returns store, country, "
+            "currency, language, query, sort, page, page_size (36), filters, total, total_pages, "
+            "has_more, count, items [{position, product_id (the input of product, e.g. wi441199), "
+            "title, brand, size, url, image, gtin, price (a number in EUR: the price shown now, a "
+            "Bonus price where one applies to the item), was_price (the struck-through price as "
+            "shown), member_price {price, text, card, start, end} (a Gall & Gall customer-card price,"
+            " returned apart; null otherwise), promotion {text (e.g. 2e Halve Prijs, 2 + 1 gratis, "
+            "VOOR 1.29), subtitle, type, segment, theme, card_offer, was_price_shown, product_count, "
+            "multi_item, labels, start, end, tiered_offers}, nutri_score, icons, shop (AH, ETOS, "
+            "GALL), sponsored, orderable, max_units, availability_label, category_ids, variant, "
+            "variant_ids}], facets [{name, input, type, values [{value, label, count, selected}]}] "
+            "(the shop's filter lists with counts; input names the request field that applies a "
+            "value), quick_filters, related_categories [{category_id, name, slug, url}], sorts, "
+            "notes. Bonus and was prices are listed as shown by Albert Heijn; no saving is computed. "
+            "Not available: store prices (Albert Heijn's online price is national per market), search"
+            " suggestions, postcode store search, the personal Bonus Box and reviews (product pages "
+            "carry none). 1 credit a call. Failed calls and refused inputs are not charged; a "
+            "not-found is charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Search text, as typed in the shop's search box (Dutch product names work best).",
+            ),
+            Param(
+                "country",
+                'Optional[Literal["nl", "be"]]',
+                doc=(
+                    "nl (default): Albert Heijn Netherlands, ah.nl. be: Albert Heijn Belgium, ah.be. "
+                    "Both in Dutch with prices in EUR; prices, Bonus offers and promotion ids differ "
+                    "per market. 1 credit a call."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (default 1), 36 products a page; total_pages says how deep the list goes.",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["RELEVANCE", "PRICE_LOW_HIGH", "PRICE_HIGH_LOW", "NUTRI_SCORE_A_E", "CALORIES_LOW_HIGH", "SUGAR_LOW_HIGH", "CARBOHYDRATE_LOW_HIGH", "FAT_LOW_HIGH", "SALT_LOW_HIGH", "PROTEIN_HIGH_LOW", "FIBER_HIGH_LOW"]]',
+                doc=(
+                    "The shop's own orders: RELEVANCE (default), PRICE_LOW_HIGH, PRICE_HIGH_LOW, "
+                    "NUTRI_SCORE_A_E, CALORIES_LOW_HIGH, SUGAR_LOW_HIGH, CARBOHYDRATE_LOW_HIGH, "
+                    "FAT_LOW_HIGH, SALT_LOW_HIGH, PROTEIN_HIGH_LOW, FIBER_HIGH_LOW."
+                ),
+            ),
+            Param(
+                "brand",
+                "Optional[str]",
+                doc="Brand filter: one value as facets returns it (facets[].values[].value).",
+            ),
+            Param(
+                "diet",
+                "Optional[str]",
+                doc=(
+                    "Diet filter (e.g. biologisch, vegetarisch, laag-suiker): one value as facets "
+                    "returns it (facets[].values[].value)."
+                ),
+            ),
+            Param(
+                "allergy",
+                "Optional[str]",
+                doc=(
+                    "Allergy filter (e.g. zonder-gluten, zonder-lactose): one value as facets returns"
+                    " it (facets[].values[].value)."
+                ),
+            ),
+            Param(
+                "nutri_score",
+                'Optional[Literal["a", "b", "c", "d", "e"]]',
+                doc="Nutri-Score filter: a to e.",
+            ),
+            Param(
+                "price_range",
+                "Optional[str]",
+                doc="Price band as facets returns it, in euro cents: \"[100,200)\" is 1.00 to 2.00 EUR.",
+            ),
+            Param(
+                "category_id",
+                "Optional[int]",
+                doc="Product type filter: a facets Soort value (a category id).",
+            ),
+            Param(
+                "bonus",
+                "Optional[bool]",
+                doc="true: keep the products with a Bonus offer this week.",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="albertheijn_product",
+        namespace="albertheijn",
+        method="product",
+        http="POST",
+        path="/api/v1/albertheijn/product",
+        summary=(
+            "One Albert Heijn product in full, by product id or link (Albert Heijn: ah.nl (the "
+            "Netherlands; country nl, the default) or ah.be (Belgium; country be), in Dutch, prices "
+            "in EUR. Scavio fetches the public Albert Heijn page on request.): store, country, "
+            "currency, language, product_id_requested, product_id, hq_id, gtin13, gtin14, title, "
+            "brand, size, url, image, price, was_price, member_price, unit_price {price, unit (KG, "
+            "LT, ST)}, is_bonus, promotion (with the Bonus start and end dates as shown), "
+            "price_valid_from, price_valid_until, in_stock, orderable, max_units, availability_label,"
+            " nutri_score, icons, properties [{code, values}], variant, variants [{product_id, label,"
+            " url}], description, description_details [{label, value}] (e.g. alcohol percentage), "
+            "contents, contents_details, logos (quality marks), ingredients, allergens {contains, "
+            "may_contain, other}, nutrition {columns, rows [{name, values}], footnote}, storage, "
+            "usage [{label, values}], origin {text, calendar [{month, origin}]}, supplier {name, "
+            "address, phone, websites} (the producer's published business contact), notes. An id the "
+            "shop does not have is a charged 404. Bonus and was prices are listed as shown by Albert "
+            "Heijn; no saving is computed. 1 credit a call. Failed calls and refused inputs are not "
+            "charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "product_id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="An Albert Heijn product id (items[].product_id, e.g. wi441199).",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc=(
+                    "Or a product link: https://www.ah.nl/producten/product/wi<id>/<name> (or ah.be)."
+                    " A link with its name answers faster than an id alone."
+                ),
+            ),
+            Param(
+                "country",
+                'Optional[Literal["nl", "be"]]',
+                doc=(
+                    "nl (default): Albert Heijn Netherlands, ah.nl. be: Albert Heijn Belgium, ah.be. "
+                    "Both in Dutch with prices in EUR; prices, Bonus offers and promotion ids differ "
+                    "per market. 1 credit a call."
+                ),
+            ),
+        ),
+        one_of=(("product_id", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="albertheijn_bonus",
+        namespace="albertheijn",
+        method="bonus",
+        http="POST",
+        path="/api/v1/albertheijn/bonus",
+        summary=(
+            "The weekly Bonus offers of Albert Heijn: ah.nl (the Netherlands; country nl, the "
+            "default) or ah.be (Belgium; country be), in Dutch, prices in EUR. Scavio fetches the "
+            "public Albert Heijn page on request. Returns store, country, currency, language, week, "
+            "period {week, start, end}, bonus_periods [{week, start, end, current, "
+            "next_week_visible_from}], category, categories [{id, title, type, taxonomy_id, count}], "
+            "count, promotions [{position, bonus_category_id, promotion_id (the input of "
+            "bonus_group), title, subtitle, category, type (NATIONAL, AHONLINE, ETOS, GALL, GALLCARD,"
+            " INCENTIVE), segment, store_only, card_offer, product_count, size, start, end, "
+            "period_text, labels, example_text, exception_rule, extra_descriptions, price, was_price,"
+            " member_price, url, image, product (one-product promotions: product_id, title, brand, "
+            "gtin, gtin_revisions, price...)}], notes. week reads the current or (from midweek) next "
+            "week; category keeps one Bonus category. The personal Bonus Box is not included. Bonus "
+            "and was prices are listed as shown by Albert Heijn; no saving is computed. 1 credit a "
+            "call. Failed calls and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "country",
+                'Optional[Literal["nl", "be"]]',
+                doc=(
+                    "nl (default): Albert Heijn Netherlands, ah.nl. be: Albert Heijn Belgium, ah.be. "
+                    "Both in Dutch with prices in EUR; prices, Bonus offers and promotion ids differ "
+                    "per market. 1 credit a call."
+                ),
+            ),
+            Param(
+                "week",
+                "Optional[int]",
+                doc=(
+                    "Bonus week number (bonus_periods[].week): the current week by default; the shop "
+                    "also shows next week from midweek."
+                ),
+            ),
+            Param(
+                "category",
+                "Optional[str]",
+                doc="Keep one Bonus category (categories[].id, e.g. kaas, ETOS, GALL).",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="albertheijn_bonus_group",
+        namespace="albertheijn",
+        method="bonus_group",
+        http="POST",
+        path="/api/v1/albertheijn/bonus-group",
+        summary=(
+            "The products in one Bonus promotion (e.g. 1+1 gratis on a range), by promotion id or "
+            "link (Albert Heijn: ah.nl (the Netherlands; country nl, the default) or ah.be (Belgium; "
+            "country be), in Dutch, prices in EUR. Scavio fetches the public Albert Heijn page on "
+            "request.): store, country, currency, language, promotion_id, promotion {promotion_id, "
+            "title, category, type, segment, store_only, card_offer, product_count, start, end, "
+            "labels, price, was_price, member_price, url, image...}, url, count, items [{position, "
+            "product_id (the input of product, e.g. wi441199), title, brand, size, url, image, gtin, "
+            "price (a number in EUR: the price shown now, a Bonus price where one applies to the "
+            "item), was_price (the struck-through price as shown), member_price {price, text, card, "
+            "start, end} (a Gall & Gall customer-card price, returned apart; null otherwise), "
+            "promotion {text (e.g. 2e Halve Prijs, 2 + 1 gratis, VOOR 1.29), subtitle, type, segment,"
+            " theme, card_offer, was_price_shown, product_count, multi_item, labels, start, end, "
+            "tiered_offers}, nutri_score, icons, shop (AH, ETOS, GALL), sponsored, orderable, "
+            "max_units, availability_label, category_ids, variant, variant_ids, gtin_revisions}], "
+            "notes. Promotion ids are per market (ah.nl and ah.be ids differ): an id the market does "
+            "not have is a charged 404. Bonus and was prices are listed as shown by Albert Heijn; no "
+            "saving is computed. 1 credit a call. Failed calls and refused inputs are not charged; a "
+            "not-found is charged."
+        ),
+        params=(
+            Param(
+                "promotion_id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc=(
+                    "A Bonus promotion id (bonus promotions[].promotion_id; some carry a leading "
+                    "minus, e.g. -22728). Ids are per market."
+                ),
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="Or a Bonus group link: https://www.ah.nl/bonus/groep/<id> (or ah.be).",
+            ),
+            Param(
+                "country",
+                'Optional[Literal["nl", "be"]]',
+                doc=(
+                    "nl (default): Albert Heijn Netherlands, ah.nl. be: Albert Heijn Belgium, ah.be. "
+                    "Both in Dutch with prices in EUR; prices, Bonus offers and promotion ids differ "
+                    "per market. 1 credit a call."
+                ),
+            ),
+            Param(
+                "week",
+                "Optional[int]",
+                doc="The Bonus week the promotion belongs to (default: the current week).",
+            ),
+        ),
+        one_of=(("promotion_id", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="albertheijn_categories",
+        namespace="albertheijn",
+        method="categories",
+        http="POST",
+        path="/api/v1/albertheijn/categories",
+        summary=(
+            "The top-level product categories of Albert Heijn: ah.nl (the Netherlands; country nl, "
+            "the default) or ah.be (Belgium; country be), in Dutch, prices in EUR. Scavio fetches the"
+            " public Albert Heijn page on request. Returns store, country, currency, language, count,"
+            " categories [{category_id, name, slug, product_count, subcategory_count, url}], notes. "
+            "category_id + slug are the input of category, whose answer lists the subcategories. 1 "
+            "credit a call. Failed calls and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "country",
+                'Optional[Literal["nl", "be"]]',
+                doc=(
+                    "nl (default): Albert Heijn Netherlands, ah.nl. be: Albert Heijn Belgium, ah.be. "
+                    "Both in Dutch with prices in EUR; prices, Bonus offers and promotion ids differ "
+                    "per market. 1 credit a call."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="albertheijn_category",
+        namespace="albertheijn",
+        method="category",
+        http="POST",
+        path="/api/v1/albertheijn/category",
+        summary=(
+            "One Albert Heijn category's products by category_id + slug (from categories or "
+            "subcategories) or link, with sort and paging (Albert Heijn: ah.nl (the Netherlands; "
+            "country nl, the default) or ah.be (Belgium; country be), in Dutch, prices in EUR. Scavio"
+            " fetches the public Albert Heijn page on request.): store, country, currency, language, "
+            "category {category_id, name, slug}, url, breadcrumbs, sort, page, page_size (36), total,"
+            " total_pages, has_more, count, items [{position, product_id (the input of product, e.g. "
+            "wi441199), title, brand, size, url, image, gtin, price (a number in EUR: the price shown"
+            " now, a Bonus price where one applies to the item), was_price (the struck-through price "
+            "as shown), member_price {price, text, card, start, end} (a Gall & Gall customer-card "
+            "price, returned apart; null otherwise), promotion {text (e.g. 2e Halve Prijs, 2 + 1 "
+            "gratis, VOOR 1.29), subtitle, type, segment, theme, card_offer, was_price_shown, "
+            "product_count, multi_item, labels, start, end, tiered_offers}, nutri_score, icons, shop "
+            "(AH, ETOS, GALL), sponsored, orderable, max_units, availability_label, category_ids, "
+            "variant, variant_ids}], subcategories [{category_id, name, slug, url}], facets [{name, "
+            "input, type, values [{value, label, count, selected}]}] (the shop's filter lists with "
+            "counts; input names the request field that applies a value), sorts, notes. A wrong slug "
+            "or an id the shop does not have is a charged 404. Bonus and was prices are listed as "
+            "shown by Albert Heijn; no saving is computed. 1 credit a call. Failed calls and refused "
+            "inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "category_id",
+                "Optional[int]",
+                positional=True,
+                doc="A category id from categories[] or subcategories[].",
+            ),
+            Param(
+                "slug",
+                "Optional[str]",
+                doc=(
+                    "That category's slug, exactly as categories[] or subcategories[] gives it (a "
+                    "wrong slug is a not-found)."
+                ),
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="Or a category link: https://www.ah.nl/producten/<id>/<slug> (or ah.be).",
+            ),
+            Param(
+                "country",
+                'Optional[Literal["nl", "be"]]',
+                doc=(
+                    "nl (default): Albert Heijn Netherlands, ah.nl. be: Albert Heijn Belgium, ah.be. "
+                    "Both in Dutch with prices in EUR; prices, Bonus offers and promotion ids differ "
+                    "per market. 1 credit a call."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (default 1), 36 products a page; total_pages says how deep the list goes.",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["RELEVANCE", "PRICE_LOW_HIGH", "PRICE_HIGH_LOW", "NUTRI_SCORE_A_E", "CALORIES_LOW_HIGH", "SUGAR_LOW_HIGH", "CARBOHYDRATE_LOW_HIGH", "FAT_LOW_HIGH", "SALT_LOW_HIGH", "PROTEIN_HIGH_LOW", "FIBER_HIGH_LOW"]]',
+                doc=(
+                    "The shop's own orders: RELEVANCE (default), PRICE_LOW_HIGH, PRICE_HIGH_LOW, "
+                    "NUTRI_SCORE_A_E, CALORIES_LOW_HIGH, SUGAR_LOW_HIGH, CARBOHYDRATE_LOW_HIGH, "
+                    "FAT_LOW_HIGH, SALT_LOW_HIGH, PROTEIN_HIGH_LOW, FIBER_HIGH_LOW."
+                ),
+            ),
+        ),
+        one_of=(("category_id", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="albertheijn_stores",
+        namespace="albertheijn",
+        method="stores",
+        http="POST",
+        path="/api/v1/albertheijn/stores",
+        summary=(
+            "Every Albert Heijn store in a city or town (Albert Heijn: ah.nl (the Netherlands; "
+            "country nl, the default) or ah.be (Belgium; country be), in Dutch, prices in EUR. Scavio"
+            " fetches the public Albert Heijn page on request.): store, country, currency, language, "
+            "city, total, count, stores [{position, store_id (the input of store), format (AH, AH to "
+            "go, AH XL), store_type, address {street, house_number, house_number_extra, city, "
+            "country_code}, latitude, longitude, opening_days [{date, open, close, closed}] (this "
+            "week and next, holiday hours as dated by the shop)}], notes. A city with no Albert Heijn"
+            " store is a charged 404. 1 credit a call. Failed calls and refused inputs are not "
+            "charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "city",
+                "str",
+                required=True,
+                doc=(
+                    "A city or town (e.g. Amsterdam, Den Haag, Utrecht; in be: Antwerpen, Gent, "
+                    "Brussel)."
+                ),
+            ),
+            Param(
+                "country",
+                'Optional[Literal["nl", "be"]]',
+                doc=(
+                    "nl (default): Albert Heijn Netherlands, ah.nl. be: Albert Heijn Belgium, ah.be. "
+                    "Both in Dutch with prices in EUR; prices, Bonus offers and promotion ids differ "
+                    "per market. 1 credit a call."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="albertheijn_store",
+        namespace="albertheijn",
+        method="store",
+        http="POST",
+        path="/api/v1/albertheijn/store",
+        summary=(
+            "One Albert Heijn store's page by store id or link (Albert Heijn: ah.nl (the Netherlands;"
+            " country nl, the default) or ah.be (Belgium; country be), in Dutch, prices in EUR. "
+            "Scavio fetches the public Albert Heijn page on request.): store, country, currency, "
+            "language, store_id_requested, store_id, name, address_line, street, postal_code, city, "
+            "country_code, phone (the store's published business line), latitude, longitude, "
+            "opening_days [{date, open, close, closed}], services [{code, name}] (e.g. parcel pickup,"
+            " ATM, Gall & Gall, self-scan), url, notes. An id the shop does not have is a charged "
+            "404. 1 credit a call. Failed calls and refused inputs are not charged; a not-found is "
+            "charged."
+        ),
+        params=(
+            Param(
+                "store_id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="An Albert Heijn store id (stores[].store_id).",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc=(
+                    "Or a store link: https://www.ah.nl/winkels/nederland/<city>/<street>/<id> (or "
+                    "ah.be /winkels/belgie/...)."
+                ),
+            ),
+            Param(
+                "country",
+                'Optional[Literal["nl", "be"]]',
+                doc=(
+                    "nl (default): Albert Heijn Netherlands, ah.nl. be: Albert Heijn Belgium, ah.be. "
+                    "Both in Dutch with prices in EUR; prices, Bonus offers and promotion ids differ "
+                    "per market. 1 credit a call."
+                ),
+            ),
+        ),
+        one_of=(("store_id", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
+
+_JUMBO_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="jumbo_search",
+        namespace="jumbo",
+        method="search",
+        http="POST",
+        path="/api/v1/jumbo/search",
+        summary=(
+            "Search Jumbo Supermarkten online groceries: jumbo.com (the Netherlands, prices in EUR, "
+            "product text in Dutch). Scavio fetches the public Jumbo page on request. query, with "
+            "category, brand, on_offer and attribute filters as the facets return them, sort "
+            "(popularity, price_asc, price_desc, unit_price_asc) and page. Returns store, country "
+            "(nl), currency (EUR), language (nl-NL), query, filters_applied {category, brand, "
+            "on_offer, filters}, sort, page, page_size (24), total, total_pages, has_more, count, "
+            "items [{position, sku (the input of product), title, brand, size, category, url, image, "
+            "price (the regular price), promo_price (the offer price as shown by Jumbo; null on a "
+            "multibuy such as 2 voor 3,99, whose text is in promotions[].tags), unit_price, unit (l, "
+            "kg or pieces), currency, available, availability, availability_label, "
+            "availability_reason, stock_limit, orderable, max_quantity, freshness, badges, promotions"
+            " [{promotion_id, title, group (Week or Seizoen), tags (e.g. 10% korting, 2e halve prijs,"
+            " Alleen online), start and end as the row shows them {weekday, day, month} (no year), "
+            "period_text, kies_en_mix, max_promotion_quantity, url}], sponsored, retail_set, "
+            "set_products [{sku, title, size}] (a bundle sold as one item; its price is null when the"
+            " page shows none)}], facets [{key, name, multi_select, values [{id, name, count, "
+            "selected, apply}]}] (the shop's filter lists with counts; apply holds the request fields"
+            " that select a value: category, brand, on_offer or filters), notes. A search with no "
+            "match answers 200 with count 0. Prices are euro as decimal numbers, converted from the "
+            "cents in Jumbo's page data; Jumbo's online prices are national, not per store. Not "
+            "available: search suggestions, postcode store search, reviews (Jumbo shows none), "
+            "personal Jumbo Extra's offers (they need a card) and per-store prices (Jumbo's online "
+            "prices are national). Jumbo Belgium has no online shop. 1 credit a call. Failed calls "
+            "and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Search text, as typed in the shop's search box (Dutch product names work best).",
+            ),
+            Param(
+                "category",
+                "Optional[str]",
+                doc=(
+                    "Narrow the search to one category path (facets key category, "
+                    "values[].apply.category, e.g. zuivel,-boter-en-eieren)."
+                ),
+            ),
+            Param(
+                "brand",
+                "Optional[str]",
+                doc=(
+                    "One brand, as the brand facet returns it (facets key Merken, "
+                    "values[].apply.brand)."
+                ),
+            ),
+            Param(
+                "on_offer",
+                "Optional[bool]",
+                doc="true: the products the shop lists as on offer (its Aanbiedingen filter).",
+            ),
+            Param(
+                "filters",
+                "Optional[list[str]]",
+                doc=(
+                    "Up to 10 attribute filters as the facets return them (\"Group:Value\", "
+                    "values[].apply.filters), e.g. Dieetvoorkeur:Biologisch or Lactosevrije melk:Ja. "
+                    "Values of one group widen the list; different groups narrow it."
+                ),
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["popularity", "price_asc", "price_desc", "unit_price_asc"]]',
+                doc=(
+                    "popularity (default), price_asc, price_desc or unit_price_asc (price per kg / l "
+                    "/ piece, low to high): the shop's own four orders."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (default 1), 24 products a page; total_pages says how deep the list goes.",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="jumbo_product",
+        namespace="jumbo",
+        method="product",
+        http="POST",
+        path="/api/v1/jumbo/product",
+        summary=(
+            "One Jumbo product in full, by sku or link (Jumbo Supermarkten online groceries: "
+            "jumbo.com (the Netherlands, prices in EUR, product text in Dutch). Scavio fetches the "
+            "public Jumbo page on request.): store, country (nl), currency (EUR), language (nl-NL), "
+            "sku_requested, sku, gtin13, title, brand, size, category, breadcrumbs [{name, "
+            "category}], url, image, price (the regular price), promo_price, old_price and new_price "
+            "(as shown by Jumbo when the page shows both), unit_price, unit, unit_price_text, "
+            "currency, promotions [{promotion_id, tags, validity_text (e.g. Geldig van wo 2 t/m di 8 "
+            "dec), conditions, url}], ingredients, allergens {contains, may_contain}, nutrition "
+            "{columns (per 100 g / ml, per portion, % of the reference intake, as the page heads "
+            "them), rows [{name, values}], notes}, storage, preparation, origin [{label, value}], "
+            "manufacturer {website, address, phone} (the brand owner's published business contact), "
+            "other_products [{sku, title, url, price, promo_price, unit_price, unit, labels}], notes."
+            " Prices are euro as decimal numbers, converted from the cents in Jumbo's page data; "
+            "Jumbo's online prices are national, not per store. A sku Jumbo does not have is a "
+            "charged 404. 1 credit a call. Failed calls and refused inputs are not charged; a "
+            "not-found is charged."
+        ),
+        params=(
+            Param(
+                "sku",
+                "Optional[str]",
+                positional=True,
+                doc="A Jumbo sku (items[].sku: digits then letters, e.g. 293407STK).",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="Or a product link: https://www.jumbo.com/producten/<name>-<sku>.",
+            ),
+        ),
+        one_of=(("sku", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="jumbo_offers",
+        namespace="jumbo",
+        method="offers",
+        http="POST",
+        path="/api/v1/jumbo/offers",
+        summary=(
+            "Jumbo's current offers, as the offers page shows them (Jumbo Supermarkten online "
+            "groceries: jumbo.com (the Netherlands, prices in EUR, product text in Dutch). Scavio "
+            "fetches the public Jumbo page on request.): store, country (nl), currency (EUR), "
+            "language (nl-NL), url, count (distinct promotions), groups (count per group: Week, "
+            "Seizoen), periods [{period_id, title, subtitle, start, active, sections [{section, aisle"
+            " (null for the highlighted offers), count, promotions [{promotion_id, title, subtitle, "
+            "group (Week or Seizoen), tags, start, end (full ISO times), validity_text, period_text, "
+            "conditions, age_restriction (e.g. NIX18), kies_en_mix, sponsored, store_text, image, "
+            "url}]}]}], notes. promotion_id is the input of offer. 1 credit a call. Failed calls and "
+            "refused inputs are not charged; a not-found is charged."
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="jumbo_offer",
+        namespace="jumbo",
+        method="offer",
+        http="POST",
+        path="/api/v1/jumbo/offer",
+        summary=(
+            "The products in one Jumbo promotion (e.g. Campina, Optimel en Vifit: 10% korting), by "
+            "promotion id or link (Jumbo Supermarkten online groceries: jumbo.com (the Netherlands, "
+            "prices in EUR, product text in Dutch). Scavio fetches the public Jumbo page on "
+            "request.): store, country (nl), currency (EUR), language (nl-NL), promotion_id, "
+            "promotion {promotion_id, title, subtitle, group (Week or Seizoen), tags, start, end "
+            "(full ISO times), validity_text, period_text, conditions, age_restriction (e.g. NIX18), "
+            "kies_en_mix, sponsored, store_text, image, url}, products_listed, count, items "
+            "[{position, sku (the input of product), title, brand, size, category, url, image, price "
+            "(the regular price), promo_price (the offer price as shown by Jumbo; null on a multibuy "
+            "such as 2 voor 3,99, whose text is in promotions[].tags), unit_price, unit (l, kg or "
+            "pieces), currency, available, availability, availability_label, availability_reason, "
+            "stock_limit, orderable, max_quantity, freshness, badges, promotions [{promotion_id, "
+            "title, group (Week or Seizoen), tags (e.g. 10% korting, 2e halve prijs, Alleen online), "
+            "start and end as the row shows them {weekday, day, month} (no year), period_text, "
+            "kies_en_mix, max_promotion_quantity, url}], sponsored, retail_set, set_products [{sku, "
+            "title, size}] (a bundle sold as one item; its price is null when the page shows none)}],"
+            " notes. Prices are euro as decimal numbers, converted from the cents in Jumbo's page "
+            "data; Jumbo's online prices are national, not per store. A promotion id Jumbo does not "
+            "have is a charged 404. 1 credit a call. Failed calls and refused inputs are not charged;"
+            " a not-found is charged."
+        ),
+        params=(
+            Param(
+                "promotion_id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc=(
+                    "A Jumbo promotion id (offers promotions[].promotion_id, e.g. 3024022 or "
+                    "wa49_rollade)."
+                ),
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="Or an offer link: https://www.jumbo.com/aanbiedingen/<name>/<id>.",
+            ),
+        ),
+        one_of=(("promotion_id", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="jumbo_categories",
+        namespace="jumbo",
+        method="categories",
+        http="POST",
+        path="/api/v1/jumbo/categories",
+        summary=(
+            "The Jumbo category tree one level at a time (Jumbo Supermarkten online groceries: "
+            "jumbo.com (the Netherlands, prices in EUR, product text in Dutch). Scavio fetches the "
+            "public Jumbo page on request.): store, country (nl), currency (EUR), language (nl-NL), "
+            "category, category_id, name, url, total_products, breadcrumbs, count, subcategories "
+            "[{category_id, name, count, category, url, image}] (category is the input of category "
+            "and of categories), notes. A path Jumbo does not have is a charged 404. 1 credit a call."
+            " Failed calls and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "category",
+                "Optional[str]",
+                doc="A category path to list the level under it (default: the top level).",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="jumbo_category",
+        namespace="jumbo",
+        method="category",
+        http="POST",
+        path="/api/v1/jumbo/category",
+        summary=(
+            "One Jumbo category's products by category path or link, with brand, on_offer and "
+            "attribute filters, sort and paging (Jumbo Supermarkten online groceries: jumbo.com (the "
+            "Netherlands, prices in EUR, product text in Dutch). Scavio fetches the public Jumbo page"
+            " on request.): store, country (nl), currency (EUR), language (nl-NL), category, "
+            "category_id, name, url, breadcrumbs [{name, category}], subcategories, filters_applied "
+            "{category, brand, on_offer, filters}, sort, page, page_size (24), total, total_pages, "
+            "has_more, count, items [{position, sku (the input of product), title, brand, size, "
+            "category, url, image, price (the regular price), promo_price (the offer price as shown "
+            "by Jumbo; null on a multibuy such as 2 voor 3,99, whose text is in promotions[].tags), "
+            "unit_price, unit (l, kg or pieces), currency, available, availability, "
+            "availability_label, availability_reason, stock_limit, orderable, max_quantity, "
+            "freshness, badges, promotions [{promotion_id, title, group (Week or Seizoen), tags (e.g."
+            " 10% korting, 2e halve prijs, Alleen online), start and end as the row shows them "
+            "{weekday, day, month} (no year), period_text, kies_en_mix, max_promotion_quantity, "
+            "url}], sponsored, retail_set, set_products [{sku, title, size}] (a bundle sold as one "
+            "item; its price is null when the page shows none)}], facets [{key, name, multi_select, "
+            "values [{id, name, count, selected, apply}]}] (the shop's filter lists with counts; "
+            "apply holds the request fields that select a value: category, brand, on_offer or "
+            "filters), notes. Prices are euro as decimal numbers, converted from the cents in Jumbo's"
+            " page data; Jumbo's online prices are national, not per store. A path Jumbo does not "
+            "have is a charged 404. 1 credit a call. Failed calls and refused inputs are not charged;"
+            " a not-found is charged."
+        ),
+        params=(
+            Param(
+                "category",
+                "str",
+                required=True,
+                doc=(
+                    "A category path (categories subcategories[].category, e.g. koffie-en-thee or "
+                    "koffie-en-thee/koffiebonen) or a jumbo.com/producten/... category link."
+                ),
+            ),
+            Param(
+                "brand",
+                "Optional[str]",
+                doc=(
+                    "One brand, as the brand facet returns it (facets key Merken, "
+                    "values[].apply.brand)."
+                ),
+            ),
+            Param(
+                "on_offer",
+                "Optional[bool]",
+                doc="true: the products the shop lists as on offer (its Aanbiedingen filter).",
+            ),
+            Param(
+                "filters",
+                "Optional[list[str]]",
+                doc=(
+                    "Up to 10 attribute filters as the facets return them (\"Group:Value\", "
+                    "values[].apply.filters), e.g. Dieetvoorkeur:Biologisch or Lactosevrije melk:Ja. "
+                    "Values of one group widen the list; different groups narrow it."
+                ),
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["popularity", "price_asc", "price_desc", "unit_price_asc"]]',
+                doc=(
+                    "popularity (default), price_asc, price_desc or unit_price_asc (price per kg / l "
+                    "/ piece, low to high): the shop's own four orders."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (default 1), 24 products a page; total_pages says how deep the list goes.",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="jumbo_stores",
+        namespace="jumbo",
+        method="stores",
+        http="POST",
+        path="/api/v1/jumbo/stores",
+        summary=(
+            "Jumbo stores within 10 km of a Dutch town or city centre, as Jumbo's city page lists "
+            "them (Jumbo Supermarkten online groceries: jumbo.com (the Netherlands, prices in EUR, "
+            "product text in Dutch). Scavio fetches the public Jumbo page on request.): store, "
+            "country (nl), currency (EUR), language (nl-NL), city, url, center {latitude, longitude},"
+            " radius_km, total, count, stores [{position, store_id, name, address {street, "
+            "house_number, city}, location_type, in_store, home_delivery, collection, hours [{day, "
+            "closed, opens, closes}] (Dutch local time), holiday_hours [{date, closed, opens, closes,"
+            " reason}], store_page}], notes. A place Jumbo has no city page for is a charged 404. 1 "
+            "credit a call. Failed calls and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "city",
+                "str",
+                required=True,
+                doc=(
+                    "A Dutch town or city (e.g. Eindhoven, Den Haag, Utrecht) or a "
+                    "jumbo.com/winkel/<city> link."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="jumbo_store",
+        namespace="jumbo",
+        method="store",
+        http="POST",
+        path="/api/v1/jumbo/store",
+        summary=(
+            "One Jumbo store by store id or link (Jumbo Supermarkten online groceries: jumbo.com (the"
+            " Netherlands, prices in EUR, product text in Dutch). Scavio fetches the public Jumbo "
+            "page on request.): store, country (nl), currency (EUR), language (nl-NL), store_id, "
+            "name, address {street, house_number, postal_code, city}, latitude, longitude, phone (the"
+            " store's published line), location_type, facilities {flowers, liquor_service, pharmacy, "
+            "self_scan, self_checkout, wifi, parking, pick_up_type, ...}, in_store, home_delivery, "
+            "collection, hours [{day, closed, opens, closes}] (Dutch local time), holiday_hours "
+            "[{date, closed, opens, closes, reason}] (dated exceptions such as Kerstavond), "
+            "store_page, notes. A store id Jumbo does not have is a charged 404. 1 credit a call. "
+            "Failed calls and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "store_id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="A Jumbo store id (stores[].store_id).",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc=(
+                    "Or the store's link with its store id (stores[].store_page: "
+                    "https://www.jumbo.com/winkel/<city>/<store>?storeId=<id>)."
+                ),
+            ),
+        ),
+        one_of=(("store_id", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
+
+_JBHIFI_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="jbhifi_search",
+        namespace="jbhifi",
+        method="search",
+        http="POST",
+        path="/api/v1/jbhifi/search",
+        summary=(
+            "Search the products of JB Hi-Fi (jbhifi.com.au and jbhifi.co.nz, the Australian and New "
+            "Zealand consumer electronics retailer). Scavio fetches the public JB Hi-Fi page on "
+            "request. country au (AUD, default) or nz (NZD), English. Paging (pages 1-8, 36, 72 or "
+            "100 a page), eight sorts and the listing's own facet filters (brand, filters). Returns "
+            "query, page, page_size, sort, filters_applied, total, total_pages, has_more, count, "
+            "items [{position, sku, handle, url, title, brand, model_number, ean, price, "
+            "price_excluding_gst, was_price, price_after_cashback, cashback_amount, currency, labels "
+            "(JB Hi-Fi's tags, verbatim), promotion_ends_at, availability {overall_status, statement,"
+            " delivery_status, click_and_collect_status, in_store_status, can_buy_online ...}, "
+            "in_stock_store_count, marketplace, seller, rating, review_count, category, image, "
+            "key_features, variants}], facets {name: [{value, count}]}, price_range, redirected_to, "
+            "market, notes. Prices are as JB Hi-Fi shows them, GST included; was_price is the "
+            "struck-through price as shown by JB Hi-Fi and is null when the page shows none (no "
+            "saving is computed). 1 credit. Failed calls and refused inputs are not charged; a "
+            "not-found is charged. Not offered: unit counts per store (JB Hi-Fi shows none), "
+            "questions and answers, member (Perks) prices."
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Keywords (required).",
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page, 1-8 (default 1).",
+            ),
+            Param(
+                "page_size",
+                "Optional[Literal[36, 72, 100]]",
+                doc="36 (default), 72 or 100 products a page.",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "price_asc", "price_desc", "newest", "oldest", "name_asc", "name_desc", "rating_desc"]]',
+                doc=(
+                    "relevance (default), price_asc, price_desc, newest, oldest, name_asc, name_desc,"
+                    " rating_desc."
+                ),
+            ),
+            Param(
+                "brand",
+                "Optional[str]",
+                doc="Products of this brand (facets.Brand[].value).",
+            ),
+            Param(
+                "filters",
+                "Optional[dict[str, Any]]",
+                doc=(
+                    "Facet filters as the listing's facets name them: { name: value or [values] } "
+                    "(e.g. Category, \"Sold by\", \"Screen Size (Inches)\")."
+                ),
+            ),
+            Param(
+                "country",
+                'Optional[Literal["au", "nz"]]',
+                doc=(
+                    "au (jbhifi.com.au, AUD, default) or nz (jbhifi.co.nz, NZD). A JB Hi-Fi link sets"
+                    " it. SKUs and store ids differ between the two."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="jbhifi_product",
+        namespace="jbhifi",
+        method="product",
+        http="POST",
+        path="/api/v1/jbhifi/product",
+        summary=(
+            "One product of JB Hi-Fi (jbhifi.com.au and jbhifi.co.nz, the Australian and New Zealand "
+            "consumer electronics retailer). Scavio fetches the public JB Hi-Fi page on request. "
+            "country au (AUD, default) or nz (NZD), English. By handle, SKU or link: sku, handle, "
+            "url, name, brand, model_number, ean, condition, price, price_excluding_gst, was_price, "
+            "price_after_cashback, cashback_amount, currency, on_promotion, labels, promotion {name, "
+            "label, starts_at, ends_at}, offers [{type, sub_type, label, heading, starts_at, "
+            "ends_at}] (special and bonus offers as listed), bonus_skus, availability "
+            "{overall_status, statement, delivery_status, click_and_collect_status, in_store_status, "
+            "can_buy_online, can_pre_order ...}, limit_per_order, release_date, stores "
+            "{in_stock_count, on_display_count, in_stock_by_state, in_stock_store_ids, "
+            "on_display_store_ids}, rating, review_count, marketplace, seller, marketplace_seller, "
+            "key_features, specs [{name, value}], category, images, variants [{sku, options, price, "
+            "handle, url}], market, notes. Prices are as JB Hi-Fi shows them, GST included; was_price"
+            " is the struck-through price as shown by JB Hi-Fi and is null when the page shows none "
+            "(no saving is computed). An unknown product is a charged 404. 1 credit. Failed calls and"
+            " refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "handle",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A product handle (items[].handle; the end of a product link). Send handle, sku "
+                    "or url."
+                ),
+            ),
+            Param(
+                "sku",
+                "Optional[Union[str, int]]",
+                doc="A JB Hi-Fi SKU (items[].sku) of the market in country.",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="A jbhifi.com.au or jbhifi.co.nz product link (sets country).",
+            ),
+            Param(
+                "country",
+                'Optional[Literal["au", "nz"]]',
+                doc=(
+                    "au (jbhifi.com.au, AUD, default) or nz (jbhifi.co.nz, NZD). A JB Hi-Fi link sets"
+                    " it. SKUs and store ids differ between the two."
+                ),
+            ),
+        ),
+        one_of=(("handle", "sku", "url"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="jbhifi_store_stock",
+        namespace="jbhifi",
+        method="store_stock",
+        http="POST",
+        path="/api/v1/jbhifi/store-stock",
+        summary=(
+            "One product at JB Hi-Fi stores, from JB Hi-Fi (jbhifi.com.au and jbhifi.co.nz, the "
+            "Australian and New Zealand consumer electronics retailer). Scavio fetches the public JB "
+            "Hi-Fi page on request. country au (AUD, default) or nz (NZD), English. By store ids (up "
+            "to 20) or the stores nearest a postcode: per store store_id, name, type, suburb, state, "
+            "postcode, distance_km, in_stock, on_display (JB Hi-Fi's per-store flags; no unit "
+            "counts). Returns sku, handle, name, url, price, was_price, currency, availability "
+            "(national delivery, store pickup, in store), marketplace, in_stock_count, "
+            "on_display_count, postcode, center, count, in_stock_here, stores, market, notes. A "
+            "Marketplace item has no store availability (flags null). By store_id 1 credit; by "
+            "postcode 2 (the product page and the store finder). An unknown product is a charged 404."
+            " Failed calls and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "handle",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A product handle (items[].handle; the end of a product link). Send handle, sku "
+                    "or url."
+                ),
+            ),
+            Param(
+                "store_id",
+                "Optional[Union[str, int, list[Union[str, int]]]]",
+                positional=True,
+                doc=(
+                    "1-20 JB Hi-Fi store ids (stores[].store_id) of the market: a list, a number or "
+                    "comma-separated. Send store_id or postcode."
+                ),
+            ),
+            Param(
+                "sku",
+                "Optional[Union[str, int]]",
+                doc="A JB Hi-Fi SKU (items[].sku) of the market in country.",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="A jbhifi.com.au or jbhifi.co.nz product link (sets country).",
+            ),
+            Param(
+                "country",
+                'Optional[Literal["au", "nz"]]',
+                doc=(
+                    "au (jbhifi.com.au, AUD, default) or nz (jbhifi.co.nz, NZD). A JB Hi-Fi link sets"
+                    " it. SKUs and store ids differ between the two."
+                ),
+            ),
+            Param(
+                "postcode",
+                "Optional[Union[str, int]]",
+                doc="A 4-digit postcode: the stores nearest it.",
+            ),
+            Param(
+                "limit",
+                "Optional[int]",
+                doc="With postcode: stores to return, 1-50 (default 10).",
+            ),
+        ),
+        one_of=(("handle", "sku", "url"), ("store_id", "postcode"),),
+        credits=1,
+        credits_note=(
+            "Costs 1 credit by store_id, 2 with a postcode (the product page plus the store finder). "
+            "credits_used in the response is the exact charge."
+        ),
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="jbhifi_stores",
+        namespace="jbhifi",
+        method="stores",
+        http="POST",
+        path="/api/v1/jbhifi/stores",
+        summary=(
+            "JB Hi-Fi stores of one country (JB Hi-Fi (jbhifi.com.au and jbhifi.co.nz, the Australian"
+            " and New Zealand consumer electronics retailer). Scavio fetches the public JB Hi-Fi page"
+            " on request. country au (AUD, default) or nz (NZD), English.), nearest a postcode or "
+            "all, filtered by state or type: store_id, name, type (Store, Home, Warehouse), address, "
+            "phone, latitude, longitude, distance_km, time_zone, hours, hours_this_week, "
+            "hours_changes (public holidays and special hours), click_and_collect, in_store_pickup, "
+            "delivery, region_type, categories_ranged. Returns postcode, center, filters_applied, "
+            "total_stores, matched, count, stores, market, notes. An unknown postcode is a charged "
+            "404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "postcode",
+                "Optional[Union[str, int]]",
+                doc=(
+                    "A 4-digit postcode: stores sorted nearest it, with distance_km. Without it, "
+                    "every store of the market."
+                ),
+            ),
+            Param(
+                "state",
+                "Optional[str]",
+                doc=(
+                    "Australia: ACT, NSW, NT, QLD, SA, TAS, VIC or WA. New Zealand: North Island or "
+                    "South Island."
+                ),
+            ),
+            Param(
+                "type",
+                'Optional[Literal["store", "home", "warehouse"]]',
+                doc="store, home (JB Hi-Fi Home) or warehouse.",
+            ),
+            Param(
+                "limit",
+                "Optional[int]",
+                doc="Stores to return, 1-300 (default 20 near a postcode, else all).",
+            ),
+            Param(
+                "country",
+                'Optional[Literal["au", "nz"]]',
+                doc=(
+                    "au (jbhifi.com.au, AUD, default) or nz (jbhifi.co.nz, NZD). A JB Hi-Fi link sets"
+                    " it. SKUs and store ids differ between the two."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="jbhifi_category",
+        namespace="jbhifi",
+        method="category",
+        http="POST",
+        path="/api/v1/jbhifi/category",
+        summary=(
+            "One collection (category) of JB Hi-Fi (jbhifi.com.au and jbhifi.co.nz, the Australian "
+            "and New Zealand consumer electronics retailer). Scavio fetches the public JB Hi-Fi page "
+            "on request. country au (AUD, default) or nz (NZD), English. By collection path from "
+            "categories or link. Paging (pages 1-8, 36, 72 or 100 a page), eight sorts and the "
+            "listing's own facet filters (brand, filters). Returns category, url, page, page_size, "
+            "sort, filters_applied, total, total_pages, has_more, count, items [{position, sku, "
+            "handle, url, title, brand, model_number, ean, price, price_excluding_gst, was_price, "
+            "price_after_cashback, cashback_amount, currency, labels (JB Hi-Fi's tags, verbatim), "
+            "promotion_ends_at, availability {overall_status, statement, delivery_status, "
+            "click_and_collect_status, in_store_status, can_buy_online ...}, in_stock_store_count, "
+            "marketplace, seller, rating, review_count, category, image, key_features, variants}], "
+            "facets {name: [{value, count}]}, price_range, redirected_to, market, notes. Prices are "
+            "as JB Hi-Fi shows them, GST included; was_price is the struck-through price as shown by "
+            "JB Hi-Fi and is null when the page shows none (no saving is computed). An unknown "
+            "collection is a charged 404. 1 credit. Failed calls and refused inputs are not charged; "
+            "a not-found is charged."
+        ),
+        params=(
+            Param(
+                "category",
+                "str",
+                required=True,
+                doc=(
+                    "A collection path from categories (menus[].collection) or a JB Hi-Fi collection "
+                    "link."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page, 1-8 (default 1).",
+            ),
+            Param(
+                "page_size",
+                "Optional[Literal[36, 72, 100]]",
+                doc="36 (default), 72 or 100 products a page.",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "price_asc", "price_desc", "newest", "oldest", "name_asc", "name_desc", "rating_desc"]]',
+                doc=(
+                    "relevance (default), price_asc, price_desc, newest, oldest, name_asc, name_desc,"
+                    " rating_desc."
+                ),
+            ),
+            Param(
+                "brand",
+                "Optional[str]",
+                doc="Products of this brand (facets.Brand[].value).",
+            ),
+            Param(
+                "filters",
+                "Optional[dict[str, Any]]",
+                doc=(
+                    "Facet filters as the listing's facets name them: { name: value or [values] } "
+                    "(e.g. Category, \"Sold by\", \"Screen Size (Inches)\")."
+                ),
+            ),
+            Param(
+                "country",
+                'Optional[Literal["au", "nz"]]',
+                doc=(
+                    "au (jbhifi.com.au, AUD, default) or nz (jbhifi.co.nz, NZD). A JB Hi-Fi link sets"
+                    " it. SKUs and store ids differ between the two."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="jbhifi_brand",
+        namespace="jbhifi",
+        method="brand",
+        http="POST",
+        path="/api/v1/jbhifi/brand",
+        summary=(
+            "One brand's products on JB Hi-Fi (jbhifi.com.au and jbhifi.co.nz, the Australian and New"
+            " Zealand consumer electronics retailer). Scavio fetches the public JB Hi-Fi page on "
+            "request. country au (AUD, default) or nz (NZD), English. The brand inside a collection "
+            "(category), or the products listed for the brand name, with the listing's Brand filter. "
+            "Returns brand, category, page, page_size, sort, filters_applied, total, total_pages, "
+            "has_more, count, items [{position, sku, handle, url, title, brand, model_number, ean, "
+            "price, price_excluding_gst, was_price, price_after_cashback, cashback_amount, currency, "
+            "labels (JB Hi-Fi's tags, verbatim), promotion_ends_at, availability {overall_status, "
+            "statement, delivery_status, click_and_collect_status, in_store_status, can_buy_online "
+            "...}, in_stock_store_count, marketplace, seller, rating, review_count, category, image, "
+            "key_features, variants}], facets {name: [{value, count}]}, price_range, redirected_to, "
+            "market, notes. Prices are as JB Hi-Fi shows them, GST included; was_price is the "
+            "struck-through price as shown by JB Hi-Fi and is null when the page shows none (no "
+            "saving is computed). 1 credit. Failed calls and refused inputs are not charged; a "
+            "not-found is charged."
+        ),
+        params=(
+            Param(
+                "brand",
+                "str",
+                required=True,
+                doc="A brand as the facets write it (facets.Brand[].value).",
+            ),
+            Param(
+                "category",
+                "Optional[str]",
+                doc="A collection path: the brand inside it.",
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page, 1-8 (default 1).",
+            ),
+            Param(
+                "page_size",
+                "Optional[Literal[36, 72, 100]]",
+                doc="36 (default), 72 or 100 products a page.",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "price_asc", "price_desc", "newest", "oldest", "name_asc", "name_desc", "rating_desc"]]',
+                doc=(
+                    "relevance (default), price_asc, price_desc, newest, oldest, name_asc, name_desc,"
+                    " rating_desc."
+                ),
+            ),
+            Param(
+                "filters",
+                "Optional[dict[str, Any]]",
+                doc=(
+                    "Facet filters as the listing's facets name them: { name: value or [values] } "
+                    "(e.g. Category, \"Sold by\", \"Screen Size (Inches)\")."
+                ),
+            ),
+            Param(
+                "country",
+                'Optional[Literal["au", "nz"]]',
+                doc=(
+                    "au (jbhifi.com.au, AUD, default) or nz (jbhifi.co.nz, NZD). A JB Hi-Fi link sets"
+                    " it. SKUs and store ids differ between the two."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="jbhifi_deals",
+        namespace="jbhifi",
+        method="deals",
+        http="POST",
+        path="/api/v1/jbhifi/deals",
+        summary=(
+            "JB Hi-Fi's deal collections on JB Hi-Fi (jbhifi.com.au and jbhifi.co.nz, the Australian "
+            "and New Zealand consumer electronics retailer). Scavio fetches the public JB Hi-Fi page "
+            "on request. country au (AUD, default) or nz (NZD), English. deal on_sale, hottest or "
+            "clearance, or any deals collection path. Paging (pages 1-8, 36, 72 or 100 a page), eight"
+            " sorts and the listing's own facet filters (brand, filters). Returns deal, collection, "
+            "url, page, page_size, sort, filters_applied, total, total_pages, has_more, count, items "
+            "[{position, sku, handle, url, title, brand, model_number, ean, price, "
+            "price_excluding_gst, was_price, price_after_cashback, cashback_amount, currency, labels "
+            "(JB Hi-Fi's tags, verbatim), promotion_ends_at, availability {overall_status, statement,"
+            " delivery_status, click_and_collect_status, in_store_status, can_buy_online ...}, "
+            "in_stock_store_count, marketplace, seller, rating, review_count, category, image, "
+            "key_features, variants}], facets {name: [{value, count}]}, price_range, redirected_to, "
+            "market, notes. Prices are as JB Hi-Fi shows them, GST included; was_price is the "
+            "struck-through price as shown by JB Hi-Fi and is null when the page shows none (no "
+            "saving is computed). 1 credit. Failed calls and refused inputs are not charged; a "
+            "not-found is charged."
+        ),
+        params=(
+            Param(
+                "deal",
+                'Optional[Literal["on_sale", "hottest", "clearance"]]',
+                doc="on_sale (default), hottest or clearance. Send deal or collection.",
+            ),
+            Param(
+                "collection",
+                "Optional[str]",
+                doc="Any deals or clearance collection path from categories.",
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page, 1-8 (default 1).",
+            ),
+            Param(
+                "page_size",
+                "Optional[Literal[36, 72, 100]]",
+                doc="36 (default), 72 or 100 products a page.",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "price_asc", "price_desc", "newest", "oldest", "name_asc", "name_desc", "rating_desc"]]',
+                doc=(
+                    "relevance (default), price_asc, price_desc, newest, oldest, name_asc, name_desc,"
+                    " rating_desc."
+                ),
+            ),
+            Param(
+                "brand",
+                "Optional[str]",
+                doc="Products of this brand (facets.Brand[].value).",
+            ),
+            Param(
+                "filters",
+                "Optional[dict[str, Any]]",
+                doc=(
+                    "Facet filters as the listing's facets name them: { name: value or [values] } "
+                    "(e.g. Category, \"Sold by\", \"Screen Size (Inches)\")."
+                ),
+            ),
+            Param(
+                "country",
+                'Optional[Literal["au", "nz"]]',
+                doc=(
+                    "au (jbhifi.com.au, AUD, default) or nz (jbhifi.co.nz, NZD). A JB Hi-Fi link sets"
+                    " it. SKUs and store ids differ between the two."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="jbhifi_categories",
+        namespace="jbhifi",
+        method="categories",
+        http="POST",
+        path="/api/v1/jbhifi/categories",
+        summary=(
+            "The site menu of JB Hi-Fi (jbhifi.com.au and jbhifi.co.nz, the Australian and New "
+            "Zealand consumer electronics retailer). Scavio fetches the public JB Hi-Fi page on "
+            "request. country au (AUD, default) or nz (NZD), English. Returns count, total, "
+            "collections, menus [{name, url, collection, children [...]}], market, notes. collection "
+            "paths are what category, brand and deals take. 1 credit. Failed calls and refused inputs"
+            " are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "country",
+                'Optional[Literal["au", "nz"]]',
+                doc=(
+                    "au (jbhifi.com.au, AUD, default) or nz (jbhifi.co.nz, NZD). A JB Hi-Fi link sets"
+                    " it. SKUs and store ids differ between the two."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="jbhifi_catalogues",
+        namespace="jbhifi",
+        method="catalogues",
+        http="POST",
+        path="/api/v1/jbhifi/catalogues",
+        summary=(
+            "The current catalogues JB Hi-Fi lists on JB Hi-Fi (jbhifi.com.au and jbhifi.co.nz, the "
+            "Australian and New Zealand consumer electronics retailer). Scavio fetches the public JB "
+            "Hi-Fi page on request. country au (AUD, default) or nz (NZD), English. Returns count, "
+            "catalogues [{title, dates, viewer_url, cover_image}], page_url, market, notes. 1 credit."
+            " Failed calls and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "country",
+                'Optional[Literal["au", "nz"]]',
+                doc=(
+                    "au (jbhifi.com.au, AUD, default) or nz (jbhifi.co.nz, NZD). A JB Hi-Fi link sets"
+                    " it. SKUs and store ids differ between the two."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="jbhifi_suggestions",
+        namespace="jbhifi",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/jbhifi/suggestions",
+        summary=(
+            "What the JB Hi-Fi search box suggests for text typed, on JB Hi-Fi (jbhifi.com.au and "
+            "jbhifi.co.nz, the Australian and New Zealand consumer electronics retailer). Scavio "
+            "fetches the public JB Hi-Fi page on request. country au (AUD, default) or nz (NZD), "
+            "English. Returns query, count, queries [{text}], products [{title, handle, url, brand, "
+            "type, price, currency, available, image}], collections [{title, collection, url}], "
+            "market, notes. 1 credit. Failed calls and refused inputs are not charged; a not-found is"
+            " charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="The text typed so far (2-60 characters). A SKU finds its product.",
+            ),
+            Param(
+                "country",
+                'Optional[Literal["au", "nz"]]',
+                doc=(
+                    "au (jbhifi.com.au, AUD, default) or nz (jbhifi.co.nz, NZD). A JB Hi-Fi link sets"
+                    " it. SKUs and store ids differ between the two."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="jbhifi_reviews",
+        namespace="jbhifi",
+        method="reviews",
+        http="POST",
+        path="/api/v1/jbhifi/reviews",
+        summary=(
+            "Customer reviews of one product on JB Hi-Fi (jbhifi.com.au and jbhifi.co.nz, the "
+            "Australian and New Zealand consumer electronics retailer). Scavio fetches the public JB "
+            "Hi-Fi page on request. country au (AUD, default) or nz (NZD), English. Most relevant "
+            "order; page 1 holds 8, each further page up to 30 (pages 1-5). Returns sku, handle, "
+            "name, url, page, total, total_pages, has_more, count, reviews [{id, rating, title, text,"
+            " submitted_at, recommended, pros, cons, helpful_votes, unhelpful_votes, photo_count, "
+            "video_count, secondary_ratings, badges, syndicated, product_sku, product_name, "
+            "retailer_responses}], rating, rating_count, recommended_count, not_recommended_count, "
+            "rating_distribution, market, notes. No reviewer names, ids or locations. An unknown "
+            "product is a charged 404. 1 credit (by SKU 2). Failed calls and refused inputs are not "
+            "charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "handle",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A product handle (items[].handle; the end of a product link). Send handle, sku "
+                    "or url."
+                ),
+            ),
+            Param(
+                "sku",
+                "Optional[Union[str, int]]",
+                doc="A JB Hi-Fi SKU (items[].sku) of the market in country.",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="A jbhifi.com.au or jbhifi.co.nz product link (sets country).",
+            ),
+            Param(
+                "country",
+                'Optional[Literal["au", "nz"]]',
+                doc=(
+                    "au (jbhifi.com.au, AUD, default) or nz (jbhifi.co.nz, NZD). A JB Hi-Fi link sets"
+                    " it. SKUs and store ids differ between the two."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page, 1-5 (default 1): page 1 holds 8 reviews, each further page up to 30.",
+            ),
+        ),
+        one_of=(("handle", "sku", "url"),),
+        credits=1,
+        credits_note=(
+            "Costs 1 credit by handle or url, 2 by sku alone (the SKU is looked up first). "
+            "credits_used in the response is the exact charge."
+        ),
+        min_timeout=180.0,
+    ),
+)
+
+
+_ELCORTEINGLES_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="elcorteingles_search",
+        namespace="elcorteingles",
+        method="search",
+        http="POST",
+        path="/api/v1/elcorteingles/search",
+        summary=(
+            "Search products on El Corte Inglés (elcorteingles.es, Spain, or elcorteingles.pt, "
+            "Portugal, chosen with country); prices in EUR as shown by El Corte Inglés. Scavio "
+            "fetches the public page on request. by keywords with the site's sort and paging. A "
+            "brand-like query is sent by the site to a brand or category page (redirected_to). "
+            "Returns country, language, currency (EUR), query, sort, page_type, redirected_to, page, "
+            "per_page (12), total, total_pages, has_more, count, items [{position, id (the input of "
+            "product), title, brand {name, slug}, price (selling price), pvpr (the struck-through "
+            "price El Corte Inglés labels PVPR: the supplier's recommended retail price, as shown; "
+            "null when none), discount_percent (as shown), currency, price_range {min, max} (when "
+            "variants differ), promo_texts, ean, reference, mpn, energy_class, status, available, "
+            "seller {name (business name), marketplace}, categories, variant_count, variants "
+            "[{colour, label, value, ean, reference, price, pvpr, discount_percent, status, "
+            "available}], image, url}], sorts_available [{sort, label}], notes. Facet value counts "
+            "are loaded in the browser and are not returned. Filters: use category or brand. 1 "
+            "credit. Failed calls and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Keywords.",
+            ),
+            Param(
+                "country",
+                'Optional[Literal["es", "pt"]]',
+                doc=(
+                    "es (default: elcorteingles.es, Spain, Spanish) or pt (elcorteingles.pt, "
+                    "Portugal, Portuguese). Both EUR."
+                ),
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["recommended", "best_sellers", "price_asc", "price_desc", "newest", "availability", "name_asc", "name_desc", "discount_desc", "rating_desc"]]',
+                doc=(
+                    "The site's sort options: recommended, best_sellers, price_asc, price_desc, "
+                    "newest, availability, name_asc, name_desc, discount_desc, rating_desc. Without "
+                    "it: the site's own order."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-300), 12 products per page.",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="elcorteingles_product",
+        namespace="elcorteingles",
+        method="product",
+        http="POST",
+        path="/api/v1/elcorteingles/product",
+        summary=(
+            "One product on El Corte Inglés (elcorteingles.es, Spain, or elcorteingles.pt, Portugal, "
+            "chosen with country); prices in EUR as shown by El Corte Inglés. Scavio fetches the "
+            "public page on request. by id or link, with every variant's availability: country, "
+            "language, currency (EUR), id_requested, id, id_matches, title, brand, categories, "
+            "breadcrumb, ean, reference, mpn, colour, variant_label, variant_value, price (selling "
+            "price), pvpr (the struck-through price El Corte Inglés labels PVPR: the supplier's "
+            "recommended retail price, as shown; null when none), discount_percent (as shown), "
+            "currency, minimum_prices [{origin, total_price}] (as listed by the site), status, "
+            "available, availability {status, available, home_delivery, store_pickup, express_2h, "
+            "click_and_car, pickup_at_partner_points, delivery_date, delivery_date_exact, "
+            "delivery_type}, delivery_estimate {from, to}, energy_class, seller {name, marketplace, "
+            "id}, promotions [{title, details, badge}], specs [{name, value}], returns {policy, "
+            "costs}, financing [{type, min_annual_rate, max_annual_rate}], insurance {name, sold_by, "
+            "price, years, following_yearly_price}, manufacturer {legal_name}, variant_count, "
+            "variants [{colour, label, value, ean, reference, price, pvpr, discount_percent, status, "
+            "available, availability}], images, url, notes. 1 credit. Failed calls and refused inputs"
+            " are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A product id (items[].id): A followed by digits, or MP_<seller>_<EAN> for a "
+                    "marketplace item."
+                ),
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc=(
+                    "A product link from elcorteingles.es or elcorteingles.pt, instead of id (the "
+                    "link decides the country and, when it carries an EAN, the variant)."
+                ),
+            ),
+            Param(
+                "ean",
+                "Optional[str]",
+                doc="A variant's EAN (variants[].ean) to pick one size or colour.",
+            ),
+            Param(
+                "country",
+                'Optional[Literal["es", "pt"]]',
+                doc=(
+                    "es (default: elcorteingles.es, Spain, Spanish) or pt (elcorteingles.pt, "
+                    "Portugal, Portuguese). Both EUR."
+                ),
+            ),
+        ),
+        one_of=(("id", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="elcorteingles_store_stock",
+        namespace="elcorteingles",
+        method="store_stock",
+        http="POST",
+        path="/api/v1/elcorteingles/store-stock",
+        summary=(
+            "Store-by-store availability of one product (or one variant, by ean) on El Corte Inglés "
+            "(elcorteingles.es, Spain, or elcorteingles.pt, Portugal, chosen with country); prices in"
+            " EUR as shown by El Corte Inglés. Scavio fetches the public page on request., for a "
+            "province or a list of stores, as the product page shows it: country, language, currency "
+            "(EUR), id_requested, id, title, ean, reference, province, store_ids, count, "
+            "in_stock_count, stores [{id, name, locality, province_code, in_stock, pickup_available, "
+            "pickup_date, express_2h_available, click_and_car_available, pickup_points}], notes. "
+            "in_stock is the site's \"stock available\" at that store; unit counts are not shown by El "
+            "Corte Inglés and are not returned. Spain: province or store_ids required; Portugal: both"
+            " stores by default. Marketplace items are not stocked in stores (no rows). 1 credit. "
+            "Failed calls and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A product id (items[].id): A followed by digits, or MP_<seller>_<EAN> for a "
+                    "marketplace item."
+                ),
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc=(
+                    "A product link from elcorteingles.es or elcorteingles.pt, instead of id (the "
+                    "link decides the country and, when it carries an EAN, the variant)."
+                ),
+            ),
+            Param(
+                "ean",
+                "Optional[str]",
+                doc="A variant's EAN (variants[].ean) to pick one size or colour.",
+            ),
+            Param(
+                "country",
+                'Optional[Literal["es", "pt"]]',
+                doc=(
+                    "es (default: elcorteingles.es, Spain, Spanish) or pt (elcorteingles.pt, "
+                    "Portugal, Portuguese). Both EUR."
+                ),
+            ),
+            Param(
+                "province",
+                "Optional[Union[str, int]]",
+                doc=(
+                    "Spain: a 2-digit province code (stores[].address.province_code, e.g. 08 "
+                    "Barcelona, 28 Madrid). province or store_ids is required in Spain; Portugal "
+                    "needs neither."
+                ),
+            ),
+            Param(
+                "store_ids",
+                "Optional[list[Union[str, int]]]",
+                doc=(
+                    "Store ids (stores[].id), at most 20, in at most 2 provinces per request; with "
+                    "province: those stores of the province."
+                ),
+            ),
+        ),
+        one_of=(("id", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="elcorteingles_stores",
+        namespace="elcorteingles",
+        method="stores",
+        http="POST",
+        path="/api/v1/elcorteingles/stores",
+        summary=(
+            "The pickup centres of El Corte Inglés (elcorteingles.es, Spain, or elcorteingles.pt, "
+            "Portugal, chosen with country); prices in EUR as shown by El Corte Inglés. Scavio "
+            "fetches the public page on request. (department stores, Hipercor, supermarket and other "
+            "centres the store locator lists): country, language, currency (EUR), province, count, "
+            "stores [{id, name, phone (store switchboard), address {street, postal_code, locality, "
+            "province_code, province_name}, latitude, longitude, hours [{day, opens, closes}], "
+            "click_and_collect}], provinces [{code, name}], notes. 1 credit. Failed calls and refused"
+            " inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "country",
+                'Optional[Literal["es", "pt"]]',
+                doc=(
+                    "es (default: elcorteingles.es, Spain, Spanish) or pt (elcorteingles.pt, "
+                    "Portugal, Portuguese). Both EUR."
+                ),
+            ),
+            Param(
+                "province",
+                "Optional[Union[str, int]]",
+                doc="Only the stores of this province (2-digit code, provinces[].code).",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="elcorteingles_categories",
+        namespace="elcorteingles",
+        method="categories",
+        http="POST",
+        path="/api/v1/elcorteingles/categories",
+        summary=(
+            "The menu tree of El Corte Inglés (elcorteingles.es, Spain, or elcorteingles.pt, "
+            "Portugal, chosen with country); prices in EUR as shown by El Corte Inglés. Scavio "
+            "fetches the public page on request.: country, language, currency (EUR), path, depth, "
+            "parent, count, node_count, categories [{label, id, level, path (the input of category), "
+            "url, external, supermarket, child_count, children}], notes. depth levels (default 2); "
+            "path returns one branch. 1 credit. Failed calls and refused inputs are not charged; a "
+            "not-found is charged."
+        ),
+        params=(
+            Param(
+                "country",
+                'Optional[Literal["es", "pt"]]',
+                doc=(
+                    "es (default: elcorteingles.es, Spain, Spanish) or pt (elcorteingles.pt, "
+                    "Portugal, Portuguese). Both EUR."
+                ),
+            ),
+            Param(
+                "path",
+                "Optional[str]",
+                doc=(
+                    "One branch of the tree (categories[].path). Without it: the whole tree from the "
+                    "top."
+                ),
+            ),
+            Param(
+                "depth",
+                "Optional[int]",
+                doc="How many levels to return (1-6, default 2).",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="elcorteingles_category",
+        namespace="elcorteingles",
+        method="category",
+        http="POST",
+        path="/api/v1/elcorteingles/category",
+        summary=(
+            "A category's product listing on El Corte Inglés (elcorteingles.es, Spain, or "
+            "elcorteingles.pt, Portugal, chosen with country); prices in EUR as shown by El Corte "
+            "Inglés. Scavio fetches the public page on request. with the site's facet filters (brand,"
+            " price, discount, delivery time, colour, energy class, rating, attributes), sort and "
+            "paging: country, language, currency (EUR), path, category, filters, sort, page_type, "
+            "resolved_path, page, per_page (12), total, total_pages, has_more, count, items "
+            "[{position, id (the input of product), title, brand {name, slug}, price (selling price),"
+            " pvpr (the struck-through price El Corte Inglés labels PVPR: the supplier's recommended "
+            "retail price, as shown; null when none), discount_percent (as shown), currency, "
+            "price_range {min, max} (when variants differ), promo_texts, ean, reference, mpn, "
+            "energy_class, status, available, seller {name (business name), marketplace}, categories,"
+            " variant_count, variants [{colour, label, value, ean, reference, price, pvpr, "
+            "discount_percent, status, available}], image, url}], sorts_available [{sort, label}], "
+            "notes. Facet value counts are loaded in the browser and are not returned. 1 credit. "
+            "Failed calls and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "path",
+                "str",
+                required=True,
+                doc=(
+                    "A category path (categories[].path); a path that already carries facet segments "
+                    "(brand::LG/) is taken as is."
+                ),
+            ),
+            Param(
+                "country",
+                'Optional[Literal["es", "pt"]]',
+                doc=(
+                    "es (default: elcorteingles.es, Spain, Spanish) or pt (elcorteingles.pt, "
+                    "Portugal, Portuguese). Both EUR."
+                ),
+            ),
+            Param(
+                "filters",
+                "Optional[dict[str, Any]]",
+                doc=(
+                    "The site's facets as facet -> values (brand, price, discount, delivery_time, "
+                    "basic_colour, energy_classification, rating, attr.<name>), e.g. { \"brand\": "
+                    "[\"LG\"], \"discount\": [\"11->21\"] }; at most 6 facets."
+                ),
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["recommended", "best_sellers", "price_asc", "price_desc", "newest", "availability", "name_asc", "name_desc", "discount_desc", "rating_desc"]]',
+                doc=(
+                    "The site's sort options: recommended, best_sellers, price_asc, price_desc, "
+                    "newest, availability, name_asc, name_desc, discount_desc, rating_desc. Without "
+                    "it: the site's own order."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-300), 12 products per page.",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="elcorteingles_brand",
+        namespace="elcorteingles",
+        method="brand",
+        http="POST",
+        path="/api/v1/elcorteingles/brand",
+        summary=(
+            "A brand's product listing on El Corte Inglés (elcorteingles.es, Spain, or "
+            "elcorteingles.pt, Portugal, chosen with country); prices in EUR as shown by El Corte "
+            "Inglés. Scavio fetches the public page on request. (/marcas/<brand>/, optionally within "
+            "a category), with facet filters, sort and paging: country, language, currency (EUR), "
+            "brand, brand_name, category, filters, sort, page_type, resolved_path, page, per_page "
+            "(12), total, total_pages, has_more, count, items [{position, id (the input of product), "
+            "title, brand {name, slug}, price (selling price), pvpr (the struck-through price El "
+            "Corte Inglés labels PVPR: the supplier's recommended retail price, as shown; null when "
+            "none), discount_percent (as shown), currency, price_range {min, max} (when variants "
+            "differ), promo_texts, ean, reference, mpn, energy_class, status, available, seller {name"
+            " (business name), marketplace}, categories, variant_count, variants [{colour, label, "
+            "value, ean, reference, price, pvpr, discount_percent, status, available}], image, url}],"
+            " sorts_available [{sort, label}], notes. Facet value counts are loaded in the browser "
+            "and are not returned. 1 credit. Failed calls and refused inputs are not charged; a "
+            "not-found is charged."
+        ),
+        params=(
+            Param(
+                "brand",
+                "str",
+                required=True,
+                doc=(
+                    "A brand slug (items[].brand.slug, e.g. lg, nike, el-corte-ingles) or a "
+                    "/marcas/<brand>/ link."
+                ),
+            ),
+            Param(
+                "category",
+                "Optional[str]",
+                doc="A category path within the brand (e.g. electronica or /electronica/tv/).",
+            ),
+            Param(
+                "country",
+                'Optional[Literal["es", "pt"]]',
+                doc=(
+                    "es (default: elcorteingles.es, Spain, Spanish) or pt (elcorteingles.pt, "
+                    "Portugal, Portuguese). Both EUR."
+                ),
+            ),
+            Param(
+                "filters",
+                "Optional[dict[str, Any]]",
+                doc=(
+                    "The site's facets as facet -> values (brand, price, discount, delivery_time, "
+                    "basic_colour, energy_classification, rating, attr.<name>), e.g. { \"brand\": "
+                    "[\"LG\"], \"discount\": [\"11->21\"] }; at most 6 facets."
+                ),
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["recommended", "best_sellers", "price_asc", "price_desc", "newest", "availability", "name_asc", "name_desc", "discount_desc", "rating_desc"]]',
+                doc=(
+                    "The site's sort options: recommended, best_sellers, price_asc, price_desc, "
+                    "newest, availability, name_asc, name_desc, discount_desc, rating_desc. Without "
+                    "it: the site's own order."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-300), 12 products per page.",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="elcorteingles_deals",
+        namespace="elcorteingles",
+        method="deals",
+        http="POST",
+        path="/api/v1/elcorteingles/deals",
+        summary=(
+            "The discounts page of a category on El Corte Inglés (elcorteingles.es, Spain, or "
+            "elcorteingles.pt, Portugal, chosen with country); prices in EUR as shown by El Corte "
+            "Inglés. Scavio fetches the public page on request. (/descuentos/<category>/): products "
+            "shown with a struck-through PVPR, with sort and paging: country, language, currency "
+            "(EUR), category, sort, page_type, resolved_path, page, per_page (12), total, "
+            "total_pages, has_more, count, items [{position, id (the input of product), title, brand "
+            "{name, slug}, price (selling price), pvpr (the struck-through price El Corte Inglés "
+            "labels PVPR: the supplier's recommended retail price, as shown; null when none), "
+            "discount_percent (as shown), currency, price_range {min, max} (when variants differ), "
+            "promo_texts, ean, reference, mpn, energy_class, status, available, seller {name "
+            "(business name), marketplace}, categories, variant_count, variants [{colour, label, "
+            "value, ean, reference, price, pvpr, discount_percent, status, available}], image, url}],"
+            " sorts_available [{sort, label}], notes. Facet value counts are loaded in the browser "
+            "and are not returned. 1 credit. Failed calls and refused inputs are not charged; a "
+            "not-found is charged."
+        ),
+        params=(
+            Param(
+                "category",
+                "str",
+                required=True,
+                doc="A category path (e.g. electronica, hogar, /electronica/tv/).",
+            ),
+            Param(
+                "country",
+                'Optional[Literal["es", "pt"]]',
+                doc=(
+                    "es (default: elcorteingles.es, Spain, Spanish) or pt (elcorteingles.pt, "
+                    "Portugal, Portuguese). Both EUR."
+                ),
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["recommended", "best_sellers", "price_asc", "price_desc", "newest", "availability", "name_asc", "name_desc", "discount_desc", "rating_desc"]]',
+                doc=(
+                    "The site's sort options: recommended, best_sellers, price_asc, price_desc, "
+                    "newest, availability, name_asc, name_desc, discount_desc, rating_desc. Without "
+                    "it: the site's own order."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-300), 12 products per page.",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="elcorteingles_suggestions",
+        namespace="elcorteingles",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/elcorteingles/suggestions",
+        summary=(
+            "The search box's suggestions on El Corte Inglés (elcorteingles.es, Spain, or "
+            "elcorteingles.pt, Portugal, chosen with country); prices in EUR as shown by El Corte "
+            "Inglés. Scavio fetches the public page on request. for typed text: country, language, "
+            "currency (EUR), term, count, keywords [{label, query, path}], brands, categories, "
+            "products, notes. 1 credit. Failed calls and refused inputs are not charged; a not-found "
+            "is charged."
+        ),
+        params=(
+            Param(
+                "term",
+                "str",
+                required=True,
+                doc="What a visitor has typed in the search box.",
+            ),
+            Param(
+                "country",
+                'Optional[Literal["es", "pt"]]',
+                doc=(
+                    "es (default: elcorteingles.es, Spain, Spanish) or pt (elcorteingles.pt, "
+                    "Portugal, Portuguese). Both EUR."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="elcorteingles_reviews",
+        namespace="elcorteingles",
+        method="reviews",
+        http="POST",
+        path="/api/v1/elcorteingles/reviews",
+        summary=(
+            "El Corte Inglés (elcorteingles.es, Spain, EUR). Scavio fetches the public page on "
+            "request. Customer reviews of a product on elcorteingles.es (Spain; the Portuguese site "
+            "publishes no review pages): id, product_name, page, rating (average, 1-5), review_count,"
+            " total_pages, has_more, count, reviews [{id, rating, title, text, date}], summary {text,"
+            " disclaimer, created_at} (the site's own review summary, page 1), notes. Reviewer names "
+            "and locations are never returned. 1 credit. Failed calls and refused inputs are not "
+            "charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[str]",
+                positional=True,
+                doc="An El Corte Inglés product id (items[].id, A followed by digits).",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="An elcorteingles.es product link, instead of id.",
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page: 1 has the 8 newest reviews, every later page 30.",
+            ),
+            Param(
+                "country",
+                'Optional[Literal["es"]]',
+                doc="es (the Portuguese site publishes no review pages).",
+            ),
+        ),
+        one_of=(("id", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
+
+_BIGW_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="bigw_search",
+        namespace="bigw",
+        method="search",
+        http="POST",
+        path="/api/v1/bigw/search",
+        summary=(
+            "Search Big W (bigw.com.au, the Australian discount department store chain; Australian "
+            "stores, AUD; Big W has no New Zealand site). Scavio fetches the public Big W page on "
+            "request. Keywords, with sort (relevance, name_asc, name_desc, price_asc, price_desc, "
+            "newest). Filters: in_stock, category_id, brand, deal (clearance, price_drop, big_deal, "
+            "lowest_7_days, lowest_14_days, new, special) and sold_by (big_w, marketplace). Returns "
+            "country, currency, query, sort, filters, redirect (the Big W page the search box would "
+            "open for this term, if any) and redirect_category, total, page, page_size (48), "
+            "max_page, count, has_more, items [{position, code (the input of product, prices and "
+            "store_stock), name, brand, url, image, ean, gtin, mpn, barcodes [{barcode, primary, "
+            "type}], price, price_max (the top of a price range across sizes / colours, else null), "
+            "was_price, was_date and was_date_text, saving and saving_max, unit_price, "
+            "unit_price_unit and unit_price_text (e.g. $1.35 / 100SS), price_label (e.g. PRICE DROP, "
+            "40% OFF, 1/2 PRICE, BIG DEAL, CLEARANCE), clearance, online_only_promotion, promo_labels"
+            " [{type, text}], label_prices [{type, price}], rewards_offer {message, starts_at, "
+            "ends_at} (all as shown by Big W, null when it shows none; Scavio computes no saving), "
+            "price_state, currency (AUD), in_stock, listing_status, condition, max_quantity, sold_by "
+            "(BIG W or Marketplace Seller), vendors (business names), categories [{category_id, "
+            "name}], pickup, layby, collectable, deliverable, delivery {standard, express, priority, "
+            "minimum_fee}, variants [{code, size, colour, listing_status}], rating (the average star "
+            "rating Big W shows; review texts and counts are not returned), sponsored}], sponsored "
+            "(products Big W promotes on the page, kept apart from items; often empty), facets "
+            "[{filter, label, type, values [{value, count}] or min / max}] (as Big W returns them: "
+            "category ids, price range, deal, brand, size, colour, sold by, condition, rating, ...), "
+            "notes, suggestions. 1 credit. Billed on what the request spent (credits_used). Failed "
+            "calls and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Keywords, as typed in the Big W search box.",
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-42), 48 items per page; Big W lists up to 2,000 results per listing.",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "name_asc", "name_desc", "price_asc", "price_desc", "newest"]]',
+                doc="relevance (default), name_asc, name_desc, price_asc, price_desc or newest.",
+            ),
+            Param(
+                "in_stock",
+                "Optional[bool]",
+                doc="true: restrict to items Big W shows as in stock.",
+            ),
+            Param(
+                "category_id",
+                "Optional[Union[str, int]]",
+                doc="Restrict to this category (categories[].category_id, e.g. 6412118).",
+            ),
+            Param(
+                "brand",
+                "Optional[str]",
+                doc=(
+                    "Restrict to this brand, as Big W lists it (items[].brand, e.g. Breville; any "
+                    "case)."
+                ),
+            ),
+            Param(
+                "deal",
+                'Optional[Literal["clearance", "price_drop", "big_deal", "lowest_7_days", "lowest_14_days", "new", "special"]]',
+                doc=(
+                    "A deal filter: clearance, price_drop, big_deal, lowest_7_days, lowest_14_days, "
+                    "new or special (Big W's own deal labels)."
+                ),
+            ),
+            Param(
+                "sold_by",
+                'Optional[Literal["big_w", "marketplace"]]',
+                doc="big_w (sold by Big W) or marketplace (sold by a marketplace seller).",
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="bigw_suggestions",
+        namespace="bigw",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/bigw/suggestions",
+        summary=(
+            "Big W (bigw.com.au, the Australian discount department store chain; Australian stores, "
+            "AUD). Scavio fetches the public Big W page on request. The search suggestions Big W "
+            "shows for the start of a search: country, query, count, suggestions, redirect. 1 credit."
+            " Billed on what the request spent (credits_used). Failed calls and refused inputs are "
+            "not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="The start of a search, as typed.",
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="bigw_product",
+        namespace="bigw",
+        method="product",
+        http="POST",
+        path="/api/v1/bigw/product",
+        summary=(
+            "Big W (bigw.com.au, the Australian discount department store chain; Australian stores, "
+            "AUD). Scavio fetches the public Big W page on request. One Big W product by code or "
+            "product link: country, currency, requested_code, state, code (the input of product, "
+            "prices and store_stock), name, brand, url, image, ean, gtin, mpn, barcodes [{barcode, "
+            "primary, type}], price, price_max (the top of a price range across sizes / colours, else"
+            " null), was_price, was_date and was_date_text, saving and saving_max, unit_price, "
+            "unit_price_unit and unit_price_text (e.g. $1.35 / 100SS), price_label (e.g. PRICE DROP, "
+            "40% OFF, 1/2 PRICE, BIG DEAL, CLEARANCE), clearance, online_only_promotion, promo_labels"
+            " [{type, text}], label_prices [{type, price}], rewards_offer {message, starts_at, "
+            "ends_at} (all as shown by Big W, null when it shows none; Scavio computes no saving), "
+            "price_state, currency (AUD), in_stock, listing_status, condition, max_quantity, sold_by "
+            "(BIG W or Marketplace Seller), vendors (business names), categories [{category_id, "
+            "name}], pickup, layby, collectable, deliverable, delivery {standard, express, priority, "
+            "minimum_fee}, variants [{code, size, colour, listing_status}], rating (the average star "
+            "rating Big W shows; review texts and counts are not returned), sponsored, description "
+            "(plain text, up to 1,000 characters), features, specifications [{name, value}] (article "
+            "number, dimensions, weight, release date, ...), category_path, images, flags {preorder, "
+            "online_only, in_store_only, home_delivery_only, delivered_by_supplier, layby, afterpay, "
+            "zip_pay}, delivery_types, logistic_type, page_listing_status, base_product_code, "
+            "variant_info {size, colour}, page_variants [{code, name, size, colour, listing_status}],"
+            " page_read, notes. Prices come from Big W's price lookup (optionally for a state). An "
+            "unknown code is a charged 404 (1 credit). 2 credits (1 when the product page does not "
+            "answer and just the price fields are returned, page_read false). Billed on what the "
+            "request spent (credits_used). Failed calls and refused inputs are not charged; a "
+            "not-found is charged."
+        ),
+        params=(
+            Param(
+                "code",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc=(
+                    "A Big W product code (items[].code, e.g. 6000502, or a colour group such as "
+                    "1822801-blossom)."
+                ),
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc=(
+                    "A bigw.com.au product link (https://www.bigw.com.au/product/<name>/p/<code>), "
+                    "instead of code."
+                ),
+            ),
+            Param(
+                "state",
+                'Optional[Literal["NAT", "NSW", "VIC", "QLD", "WA", "SA", "TAS", "ACT", "NT"]]',
+                doc=(
+                    "NAT (national, default) or a state / territory: NSW, VIC, QLD, WA, SA, TAS, ACT,"
+                    " NT."
+                ),
+            ),
+        ),
+        one_of=(("code", "url"),),
+        credits=2,
+        credits_note=(
+            "Costs 2 credits; 1 when the product page does not answer and just the price fields are "
+            "returned (page_read false), and 1 for a not-found. credits_used in the response is the "
+            "exact charge."
+        ),
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="bigw_prices",
+        namespace="bigw",
+        method="prices",
+        http="POST",
+        path="/api/v1/bigw/prices",
+        summary=(
+            "Big W (bigw.com.au, the Australian discount department store chain; Australian stores, "
+            "AUD). Scavio fetches the public Big W page on request. Prices of up to 150 Big W "
+            "products in one call, national or for one state / territory: country, currency, state, "
+            "requested, count, not_found (codes Big W returned nothing for), items [{position, code "
+            "(the input of product, prices and store_stock), name, brand, url, image, ean, gtin, mpn,"
+            " barcodes [{barcode, primary, type}], price, price_max (the top of a price range across "
+            "sizes / colours, else null), was_price, was_date and was_date_text, saving and "
+            "saving_max, unit_price, unit_price_unit and unit_price_text (e.g. $1.35 / 100SS), "
+            "price_label (e.g. PRICE DROP, 40% OFF, 1/2 PRICE, BIG DEAL, CLEARANCE), clearance, "
+            "online_only_promotion, promo_labels [{type, text}], label_prices [{type, price}], "
+            "rewards_offer {message, starts_at, ends_at} (all as shown by Big W, null when it shows "
+            "none; Scavio computes no saving), price_state, currency (AUD), in_stock, listing_status,"
+            " condition, max_quantity, sold_by (BIG W or Marketplace Seller), vendors (business "
+            "names), categories [{category_id, name}], pickup, layby, collectable, deliverable, "
+            "delivery {standard, express, priority, minimum_fee}, variants [{code, size, colour, "
+            "listing_status}], rating (the average star rating Big W shows; review texts and counts "
+            "are not returned), sponsored}], notes. None found is a charged 404. 1 credit. Billed on "
+            "what the request spent (credits_used). Failed calls and refused inputs are not charged; "
+            "a not-found is charged."
+        ),
+        params=(
+            Param(
+                "codes",
+                "list[Union[str, int]]",
+                required=True,
+                doc="1 to 150 Big W product codes (items[].code).",
+            ),
+            Param(
+                "state",
+                'Optional[Literal["NAT", "NSW", "VIC", "QLD", "WA", "SA", "TAS", "ACT", "NT"]]',
+                doc=(
+                    "NAT (national, default) or a state / territory: NSW, VIC, QLD, WA, SA, TAS, ACT,"
+                    " NT."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="bigw_category",
+        namespace="bigw",
+        method="category",
+        http="POST",
+        path="/api/v1/bigw/category",
+        summary=(
+            "Big W (bigw.com.au, the Australian discount department store chain; Australian stores, "
+            "AUD). Scavio fetches the public Big W page on request. One Big W category's products by "
+            "category id, 48 per page, with sort and filters (in_stock, brand, deal, sold_by). "
+            "Returns country, currency, category_id, sort, filters, total, page, page_size (48), "
+            "max_page, count, has_more, items [{position, code (the input of product, prices and "
+            "store_stock), name, brand, url, image, ean, gtin, mpn, barcodes [{barcode, primary, "
+            "type}], price, price_max (the top of a price range across sizes / colours, else null), "
+            "was_price, was_date and was_date_text, saving and saving_max, unit_price, "
+            "unit_price_unit and unit_price_text (e.g. $1.35 / 100SS), price_label (e.g. PRICE DROP, "
+            "40% OFF, 1/2 PRICE, BIG DEAL, CLEARANCE), clearance, online_only_promotion, promo_labels"
+            " [{type, text}], label_prices [{type, price}], rewards_offer {message, starts_at, "
+            "ends_at} (all as shown by Big W, null when it shows none; Scavio computes no saving), "
+            "price_state, currency (AUD), in_stock, listing_status, condition, max_quantity, sold_by "
+            "(BIG W or Marketplace Seller), vendors (business names), categories [{category_id, "
+            "name}], pickup, layby, collectable, deliverable, delivery {standard, express, priority, "
+            "minimum_fee}, variants [{code, size, colour, listing_status}], rating (the average star "
+            "rating Big W shows; review texts and counts are not returned), sponsored}], sponsored "
+            "(products Big W promotes on the page, kept apart from items; often empty), facets "
+            "[{filter, label, type, values [{value, count}] or min / max}] (as Big W returns them: "
+            "category ids, price range, deal, brand, size, colour, sold by, condition, rating, ...), "
+            "notes. A category with no products is a charged 404. 1 credit. Billed on what the "
+            "request spent (credits_used). Failed calls and refused inputs are not charged; a "
+            "not-found is charged."
+        ),
+        params=(
+            Param(
+                "category_id",
+                "Union[str, int]",
+                required=True,
+                doc=(
+                    "A Big W category id (categories[].category_id, e.g. 6412118 PS5) or a "
+                    "bigw.com.au category link (.../c/6412118)."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-42), 48 items per page; Big W lists up to 2,000 results per listing.",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "name_asc", "name_desc", "price_asc", "price_desc", "newest"]]',
+                doc="relevance (default), name_asc, name_desc, price_asc, price_desc or newest.",
+            ),
+            Param(
+                "in_stock",
+                "Optional[bool]",
+                doc="true: restrict to items Big W shows as in stock.",
+            ),
+            Param(
+                "brand",
+                "Optional[str]",
+                doc=(
+                    "Restrict to this brand, as Big W lists it (items[].brand, e.g. Breville; any "
+                    "case)."
+                ),
+            ),
+            Param(
+                "deal",
+                'Optional[Literal["clearance", "price_drop", "big_deal", "lowest_7_days", "lowest_14_days", "new", "special"]]',
+                doc=(
+                    "A deal filter: clearance, price_drop, big_deal, lowest_7_days, lowest_14_days, "
+                    "new or special (Big W's own deal labels)."
+                ),
+            ),
+            Param(
+                "sold_by",
+                'Optional[Literal["big_w", "marketplace"]]',
+                doc="big_w (sold by Big W) or marketplace (sold by a marketplace seller).",
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="bigw_categories",
+        namespace="bigw",
+        method="categories",
+        http="POST",
+        path="/api/v1/bigw/categories",
+        summary=(
+            "Big W (bigw.com.au, the Australian discount department store chain; Australian stores, "
+            "AUD). Scavio fetches the public Big W page on request. Big W's category tree as the "
+            "site's navigation lists it: country, category_id, count, categories [{category_id (the "
+            "input of category), name, slug, level, parent_id, url, hidden, children [...]}]. With "
+            "category_id: that category and its subcategories (an unknown id is a charged 404). 1 "
+            "credit. Billed on what the request spent (credits_used). Failed calls and refused inputs"
+            " are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "category_id",
+                "Optional[Union[str, int]]",
+                doc="A category id: that category and its subcategories. Without it: the whole tree.",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="bigw_brand",
+        namespace="bigw",
+        method="brand",
+        http="POST",
+        path="/api/v1/bigw/brand",
+        summary=(
+            "Big W (bigw.com.au, the Australian discount department store chain; Australian stores, "
+            "AUD). Scavio fetches the public Big W page on request. One brand's products at Big W, 48"
+            " per page, with sort and filters (in_stock, category_id, deal, sold_by). Returns "
+            "country, currency, brand, sort, filters, total, page, page_size (48), max_page, count, "
+            "has_more, items [{position, code (the input of product, prices and store_stock), name, "
+            "brand, url, image, ean, gtin, mpn, barcodes [{barcode, primary, type}], price, price_max"
+            " (the top of a price range across sizes / colours, else null), was_price, was_date and "
+            "was_date_text, saving and saving_max, unit_price, unit_price_unit and unit_price_text "
+            "(e.g. $1.35 / 100SS), price_label (e.g. PRICE DROP, 40% OFF, 1/2 PRICE, BIG DEAL, "
+            "CLEARANCE), clearance, online_only_promotion, promo_labels [{type, text}], label_prices "
+            "[{type, price}], rewards_offer {message, starts_at, ends_at} (all as shown by Big W, "
+            "null when it shows none; Scavio computes no saving), price_state, currency (AUD), "
+            "in_stock, listing_status, condition, max_quantity, sold_by (BIG W or Marketplace "
+            "Seller), vendors (business names), categories [{category_id, name}], pickup, layby, "
+            "collectable, deliverable, delivery {standard, express, priority, minimum_fee}, variants "
+            "[{code, size, colour, listing_status}], rating (the average star rating Big W shows; "
+            "review texts and counts are not returned), sponsored}], sponsored (products Big W "
+            "promotes on the page, kept apart from items; often empty), facets [{filter, label, type,"
+            " values [{value, count}] or min / max}] (as Big W returns them: category ids, price "
+            "range, deal, brand, size, colour, sold by, condition, rating, ...), notes. A brand with "
+            "no products is a charged 404. 1 credit. Billed on what the request spent (credits_used)."
+            " Failed calls and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "brand",
+                "str",
+                required=True,
+                doc=(
+                    "A brand name as Big W lists it (items[].brand or the brand facet, e.g. Breville,"
+                    " LEGO; any case)."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-42), 48 items per page; Big W lists up to 2,000 results per listing.",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "name_asc", "name_desc", "price_asc", "price_desc", "newest"]]',
+                doc="relevance (default), name_asc, name_desc, price_asc, price_desc or newest.",
+            ),
+            Param(
+                "in_stock",
+                "Optional[bool]",
+                doc="true: restrict to items Big W shows as in stock.",
+            ),
+            Param(
+                "category_id",
+                "Optional[Union[str, int]]",
+                doc="Restrict to this category (categories[].category_id, e.g. 6412118).",
+            ),
+            Param(
+                "deal",
+                'Optional[Literal["clearance", "price_drop", "big_deal", "lowest_7_days", "lowest_14_days", "new", "special"]]',
+                doc=(
+                    "A deal filter: clearance, price_drop, big_deal, lowest_7_days, lowest_14_days, "
+                    "new or special (Big W's own deal labels)."
+                ),
+            ),
+            Param(
+                "sold_by",
+                'Optional[Literal["big_w", "marketplace"]]',
+                doc="big_w (sold by Big W) or marketplace (sold by a marketplace seller).",
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="bigw_deals",
+        namespace="bigw",
+        method="deals",
+        http="POST",
+        path="/api/v1/bigw/deals",
+        summary=(
+            "Big W (bigw.com.au, the Australian discount department store chain; Australian stores, "
+            "AUD). Scavio fetches the public Big W page on request. Big W products under one of its "
+            "deal labels, 48 per page: clearance, price_drop, big_deal, lowest_7_days, "
+            "lowest_14_days, new or special, optionally within a category or brand. Labels, was "
+            "prices and savings are returned as shown by Big W. The printed catalogue is not covered."
+            " Returns country, currency, type, deal_label, sort, filters, total, page, page_size "
+            "(48), max_page, count, has_more, items [{position, code (the input of product, prices "
+            "and store_stock), name, brand, url, image, ean, gtin, mpn, barcodes [{barcode, primary, "
+            "type}], price, price_max (the top of a price range across sizes / colours, else null), "
+            "was_price, was_date and was_date_text, saving and saving_max, unit_price, "
+            "unit_price_unit and unit_price_text (e.g. $1.35 / 100SS), price_label (e.g. PRICE DROP, "
+            "40% OFF, 1/2 PRICE, BIG DEAL, CLEARANCE), clearance, online_only_promotion, promo_labels"
+            " [{type, text}], label_prices [{type, price}], rewards_offer {message, starts_at, "
+            "ends_at} (all as shown by Big W, null when it shows none; Scavio computes no saving), "
+            "price_state, currency (AUD), in_stock, listing_status, condition, max_quantity, sold_by "
+            "(BIG W or Marketplace Seller), vendors (business names), categories [{category_id, "
+            "name}], pickup, layby, collectable, deliverable, delivery {standard, express, priority, "
+            "minimum_fee}, variants [{code, size, colour, listing_status}], rating (the average star "
+            "rating Big W shows; review texts and counts are not returned), sponsored}], sponsored "
+            "(products Big W promotes on the page, kept apart from items; often empty), facets "
+            "[{filter, label, type, values [{value, count}] or min / max}] (as Big W returns them: "
+            "category ids, price range, deal, brand, size, colour, sold by, condition, rating, ...), "
+            "notes. No products is a charged 404. 1 credit. Billed on what the request spent "
+            "(credits_used). Failed calls and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "type",
+                'Literal["clearance", "price_drop", "big_deal", "lowest_7_days", "lowest_14_days", "new", "special"]',
+                required=True,
+                doc=(
+                    "clearance (Clearance), price_drop (Price Drop), big_deal (Big Deal), "
+                    "lowest_7_days (Lowest price in 7 days), lowest_14_days (Lowest price in 14 "
+                    "days), new (New) or special (Special): Big W's own deal labels."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-42), 48 items per page; Big W lists up to 2,000 results per listing.",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "name_asc", "name_desc", "price_asc", "price_desc", "newest"]]',
+                doc="relevance (default), name_asc, name_desc, price_asc, price_desc or newest.",
+            ),
+            Param(
+                "in_stock",
+                "Optional[bool]",
+                doc="true: restrict to items Big W shows as in stock.",
+            ),
+            Param(
+                "category_id",
+                "Optional[Union[str, int]]",
+                doc="Restrict to this category (categories[].category_id, e.g. 6412118).",
+            ),
+            Param(
+                "brand",
+                "Optional[str]",
+                doc=(
+                    "Restrict to this brand, as Big W lists it (items[].brand, e.g. Breville; any "
+                    "case)."
+                ),
+            ),
+            Param(
+                "sold_by",
+                'Optional[Literal["big_w", "marketplace"]]',
+                doc="big_w (sold by Big W) or marketplace (sold by a marketplace seller).",
+            ),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="bigw_stores",
+        namespace="bigw",
+        method="stores",
+        http="POST",
+        path="/api/v1/bigw/stores",
+        summary=(
+            "Big W (bigw.com.au, the Australian discount department store chain; Australian stores, "
+            "AUD). Scavio fetches the public Big W page on request. The Big W stores nearest an "
+            "Australian postcode, suburb or point (up to 50), sorted by distance: country, location "
+            "{postcode, suburb, state, latitude, longitude}, max, total_stores, count, stores "
+            "[{position, store_id (the input of store_stock), name, address {street, suburb, state, "
+            "postcode}, latitude, longitude, phone (the store's own line), opening_hours [{day, "
+            "hours}], trading_hours [[{day, hours}]], services, distance_km}], notes. An unknown "
+            "postcode or suburb is a charged 404. 1 credit. Billed on what the request spent "
+            "(credits_used). Failed calls and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "postcode",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="A 4-digit Australian postcode.",
+            ),
+            Param(
+                "suburb",
+                "Optional[str]",
+                doc="An Australian suburb name, instead of postcode.",
+            ),
+            Param(
+                "latitude",
+                "Optional[float]",
+                doc="Latitude, with longitude, instead of postcode.",
+            ),
+            Param(
+                "longitude",
+                "Optional[float]",
+                doc="Longitude, with latitude.",
+            ),
+            Param(
+                "max",
+                "Optional[int]",
+                doc="How many stores (1-50, default 10).",
+            ),
+        ),
+        one_of=(("postcode", "suburb", "latitude"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="bigw_store_stock",
+        namespace="bigw",
+        method="store_stock",
+        http="POST",
+        path="/api/v1/bigw/store-stock",
+        summary=(
+            "Big W (bigw.com.au, the Australian discount department store chain; Australian stores, "
+            "AUD). Scavio fetches the public Big W page on request. Whether one Big W product is in "
+            "stock at up to 10 stores, with pickup and, for a delivery postcode, the delivery options"
+            " and estimates, as the product page shows them: country, code, store_ids, "
+            "delivery_location {postcode, suburb, suburb_looked_up}, count, in_stock_count, stores "
+            "[{store_id, in_store_status (inStock, lowStock or outOfStock), in_store_available, "
+            "pickup_available, pickup_drive_up, pickup_service_desk, pickup_capacity, listed}], "
+            "delivery [{option, method, available, estimate, from_date, to_date, postcode, suburb}], "
+            "minimum_delivery_fee, notes. Big W shows no unit counts. 2 credits; 3 with a "
+            "delivery_postcode and no delivery_suburb (the suburb is looked up first). Billed on what"
+            " the request spent (credits_used). Failed calls and refused inputs are not charged; a "
+            "not-found is charged."
+        ),
+        params=(
+            Param(
+                "code",
+                "Union[str, int]",
+                required=True,
+                doc="A Big W product code (items[].code).",
+            ),
+            Param(
+                "store_id",
+                "Union[str, int, list[Union[str, int]]]",
+                required=True,
+                doc="1 to 10 Big W store ids (stores[].store_id, e.g. 0130).",
+            ),
+            Param(
+                "delivery_postcode",
+                "Optional[Union[str, int]]",
+                doc="A 4-digit Australian postcode: adds the delivery options and estimates for it.",
+            ),
+            Param(
+                "delivery_suburb",
+                "Optional[str]",
+                doc=(
+                    "The suburb of delivery_postcode. Without it, the suburb Big W lists at the top "
+                    "for the postcode is used (3 credits instead of 2)."
+                ),
+            ),
+        ),
+        credits=2,
+        credits_note=(
+            "Costs 2 credits; 3 with a delivery_postcode and no delivery_suburb (the suburb is looked"
+            " up first). credits_used in the response is the exact charge."
+        ),
+        min_timeout=180.0,
+    ),
+)
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -69953,6 +76161,19 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_SAINSBURYS_ENDPOINTS,
     *_ASDA_ENDPOINTS,
     *_MARKTPLAATS_ENDPOINTS,
+    # ====== batch 13 2026-12-05: Cdiscount, OTTO, MediaMarkt, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo, JB Hi-Fi, El Corte Ingles, Big W ======
+    *_CDISCOUNT_ENDPOINTS,
+    *_OTTO_ENDPOINTS,
+    *_MEDIAMARKT_ENDPOINTS,
+    *_FNAC_ENDPOINTS,
+    *_DARTY_ENDPOINTS,
+    *_CURRYS_ENDPOINTS,
+    *_PCCOMPONENTES_ENDPOINTS,
+    *_ALBERTHEIJN_ENDPOINTS,
+    *_JUMBO_ENDPOINTS,
+    *_JBHIFI_ENDPOINTS,
+    *_ELCORTEINGLES_ENDPOINTS,
+    *_BIGW_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -76981,6 +83202,18 @@ NAMESPACES: tuple[str, ...] = (
     "sainsburys",
     "asda",
     "marktplaats",
+    "cdiscount",
+    "otto",
+    "mediamarkt",
+    "fnac",
+    "darty",
+    "currys",
+    "pccomponentes",
+    "albertheijn",
+    "jumbo",
+    "jbhifi",
+    "elcorteingles",
+    "bigw",
 )
 
 

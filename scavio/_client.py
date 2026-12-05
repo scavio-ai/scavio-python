@@ -12,6 +12,7 @@ from ._namespaces_sync import (
     _ActionNamespace,
     _AffordablehousingNamespace,
     _AirbnbNamespace,
+    _AlbertHeijnNamespace,
     _AldiNamespace,
     _Alibaba1688Namespace,
     _AlibabaNamespace,
@@ -33,6 +34,7 @@ from ._namespaces_sync import (
     _BedbathbeyondNamespace,
     _BelkNamespace,
     _BestBuyNamespace,
+    _BigWNamespace,
     _BjsNamespace,
     _BolcomNamespace,
     _BookingNamespace,
@@ -51,6 +53,7 @@ from ._namespaces_sync import (
     _CarscomNamespace,
     _CarvanaNamespace,
     _CasasbahiaNamespace,
+    _CdiscountNamespace,
     _CeaNamespace,
     _CentauroNamespace,
     _ChatGPTNamespace,
@@ -62,8 +65,10 @@ from ._namespaces_sync import (
     _CompassNamespace,
     _CostcoNamespace,
     _CultbeautyNamespace,
+    _CurrysNamespace,
     _CvsNamespace,
     _DafitiNamespace,
+    _DartyNamespace,
     _DecathlonNamespace,
     _DepopNamespace,
     _DermstoreNamespace,
@@ -75,6 +80,7 @@ from ._namespaces_sync import (
     _DouglasNamespace,
     _EbayNamespace,
     _EdmundsNamespace,
+    _ElCorteInglesNamespace,
     _EnjoeiNamespace,
     _EstantevirtualNamespace,
     _EstatesalesNamespace,
@@ -83,6 +89,7 @@ from ._namespaces_sync import (
     _FanaticsNamespace,
     _FashionnovaNamespace,
     _FergusonNamespace,
+    _FnacNamespace,
     _FootlockerNamespace,
     _G2Namespace,
     _GapNamespace,
@@ -104,7 +111,9 @@ from ._namespaces_sync import (
     _IndeedNamespace,
     _InstacartNamespace,
     _InstagramNamespace,
+    _JbHifiNamespace,
     _JcpenneyNamespace,
+    _JumboNamespace,
     _KabumNamespace,
     _KbbNamespace,
     _KohlsNamespace,
@@ -124,6 +133,7 @@ from ._namespaces_sync import (
     _MarktplaatsNamespace,
     _McmasterNamespace,
     _MediaExpertNamespace,
+    _MediaMarktNamespace,
     _MeijerNamespace,
     _MenardsNamespace,
     _MercadoLibreNamespace,
@@ -148,6 +158,8 @@ from ._namespaces_sync import (
     _OfferupNamespace,
     _OlxNamespace,
     _OreillyNamespace,
+    _OttoNamespace,
+    _PcComponentesNamespace,
     _PcexpressNamespace,
     _PetcoNamespace,
     _PetsmartNamespace,
@@ -497,6 +509,18 @@ class ScavioClient:
         self.sainsburys = _SainsburysNamespace(self)
         self.asda = _AsdaNamespace(self)
         self.marktplaats = _MarktplaatsNamespace(self)
+        self.cdiscount = _CdiscountNamespace(self)
+        self.otto = _OttoNamespace(self)
+        self.mediamarkt = _MediaMarktNamespace(self)
+        self.fnac = _FnacNamespace(self)
+        self.darty = _DartyNamespace(self)
+        self.currys = _CurrysNamespace(self)
+        self.pccomponentes = _PcComponentesNamespace(self)
+        self.albertheijn = _AlbertHeijnNamespace(self)
+        self.jumbo = _JumboNamespace(self)
+        self.jbhifi = _JbHifiNamespace(self)
+        self.elcorteingles = _ElCorteInglesNamespace(self)
+        self.bigw = _BigWNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

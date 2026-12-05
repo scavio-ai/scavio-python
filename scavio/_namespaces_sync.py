@@ -223,6 +223,18 @@ __all__ = [
     "_SainsburysNamespace",
     "_AsdaNamespace",
     "_MarktplaatsNamespace",
+    "_CdiscountNamespace",
+    "_OttoNamespace",
+    "_MediaMarktNamespace",
+    "_FnacNamespace",
+    "_DartyNamespace",
+    "_CurrysNamespace",
+    "_PcComponentesNamespace",
+    "_AlbertHeijnNamespace",
+    "_JumboNamespace",
+    "_JbHifiNamespace",
+    "_ElCorteInglesNamespace",
+    "_BigWNamespace",
 ]
 
 class _GoogleNamespace:
@@ -41208,3 +41220,2496 @@ class _MarktplaatsNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("marktplaats_price_guide", {"query": query, "site": site}, extra)
+
+class _CdiscountNamespace:
+    """Cdiscount (cdiscount.com, the French store and marketplace) search, product, offers, category and seller endpoints; prices in EUR with the strike price and its label as shown by Cdiscount (Prix de comparaison, Prix le + bas sur 30j), marketplace offers with their sellers, a seller's shop with its legal details (a sole trader's legal form only). Search is in the site's own order. France, EUR. 2 credits; offers 5."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        page: Optional[int] = None,
+        filters: Optional[list[str]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search Cdiscount (cdiscount.com, the French store and marketplace; prices in EUR, content in French). Scavio fetches the public Cdiscount page on request. Returns store, country (fr), language (fr), currency (EUR), query, redirected_to (when the site sends a query to a category page), filters, sort (relevance: the site's own order; no other sort is available), page, total, total_pages, has_more, count, filters_applied (every filter the page applied, including a category Cdiscount picks itself for a search), items [{position, product_id, offer_id, name, url, image, price (EUR incl. VAT), price_excl_vat, currency, taxes {eco_participation, private_copy_levy, vat}, strike_price {price, price_excl_vat, label (as shown by Cdiscount: Prix de comparaison, or Prix le + bas sur 30j), type, basis, set_at} (null when none is shown), condition (Neuf, Reconditionné - Excellent état ...), is_new, seller {id (0 = Cdiscount itself), name (the shop name), is_cdiscount, url}, fulfilled_by_cdiscount, cdiscount_a_volonte (Cdiscount's delivery subscription applies), free_shipping_label, other_new_offers, lowest_other_new_price, used_offers, lowest_used_price, rating, review_count, labels (Bon plan, Promo, Plus responsable ...), specs [{name, value}], category_code_path}], facets [{id, name, type, multiple, values [{id (the input of filters), name, count, selected}]}], notes. Filter with facet value ids (condition, sold by Cdiscount or marketplace sellers, delivery options, price bands, brand, rating, deals). 2 credits. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            query: Keywords (French works best: the store is French).
+            page: Page (1-200), about 50 per page.
+            filters: Facet value ids from facets[].values[].id (e.g. Vendeur/[*;0] = sold by Cdiscount, A ne pas manquer/"promo"), at most 10.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("cdiscount_search", {"query": query, "page": page, "filters": filters}, extra)
+
+    def product(
+        self,
+        product_id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Cdiscount (cdiscount.com, the French store and marketplace; prices in EUR, content in French). Scavio fetches the public Cdiscount page on request. One Cdiscount product by product_id or link: store, country (fr), language (fr), currency (EUR), product_id, requested_id, id_matches, url, title, brand, ean, mpn, offer_id, price (EUR incl. VAT), price_excl_vat, currency, taxes {eco_participation, private_copy_levy, vat}, strike_price {price, price_excl_vat, label (as shown by Cdiscount: Prix de comparaison, or Prix le + bas sur 30j), type, basis, set_at} (null when none is shown), available, preorder, condition_id, condition, min_quantity, max_quantity, seller {id, name, is_cdiscount, url, rating, rating_count, sales_count} (the page's default offer), fulfilled_by_cdiscount, cdiscount_a_volonte, shipping {free_shipping, label, ships_from, ships_from_department, guaranteed_delivery_label}, offers_summary {total, new, used, lowest_new_price, lowest_used_price}, labels, energy_label {class, scale}, repairability_index, short_description, specs, spec_groups [{group, specs [{name, value}]}], variants {options, items [{product_id, offer_id, options, price, price_excl_vat, url}]}, images, breadcrumb, category_code_path, rating {average, count, recommended_count, histogram, criteria [{criterion, average}]}, reviews (the five the page shows: id, rating, title, text, submitted_at, product_used_since, criteria, syndicated_from, tester_review, sponsored, influencer, helpful_count, not_helpful_count), questions {total, answered, top [{question, submitted_at, helpful_count, answer_count, answers [{text, submitted_at, from_cdiscount, helpful_count, not_helpful_count}]}]}, notes. No reviewer or asker names. An unknown product is a charged 404. 2 credits. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            product_id: A Cdiscount product id (items[].product_id: the end of a product link, f-<department>-<product_id>.html).
+            url: A cdiscount.com product link, instead of product_id.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("cdiscount_product", {"product_id": product_id, "url": url}, extra)
+
+    def offers(
+        self,
+        product_id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Cdiscount (cdiscount.com, the French store and marketplace; prices in EUR, content in French). Scavio fetches the public Cdiscount page on request. The offers of one Cdiscount product (Cdiscount and its marketplace sellers) from page 1 of the product page's offers panel, sorted by price from low to high (4 per panel page measured; total counts every offer, has_more when the panel has more pages): store, country (fr), language (fr), currency (EUR), product_id, requested_id, id_matches, title, ean, sort, total, total_pages, has_more, count, offers [{position, offer_id, price (EUR incl. VAT), price_excl_vat, currency, taxes {eco_participation, private_copy_levy, vat}, strike_price {price, price_excl_vat, label (as shown by Cdiscount: Prix de comparaison, or Prix le + bas sur 30j), type, basis, set_at} (null when none is shown), condition, condition_id, seller {id, name, is_cdiscount, url, rating, rating_count, sales_count, ships_from_country}, fulfilled_by_cdiscount, cdiscount_a_volonte, free_shipping_label, min_quantity, delivery [{name, carrier, mode, fee, earliest_date, latest_date, express, shown_as (fastest_free, fastest)}] (for the site's default address), url}], notes. An unknown product is a charged 404. 5 credits. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 5 credits. Returns the API response as a dict.
+
+        Args:
+            product_id: A Cdiscount product id (items[].product_id: the end of a product link, f-<department>-<product_id>.html).
+            url: A cdiscount.com product link, instead of product_id.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("cdiscount_offers", {"product_id": product_id, "url": url}, extra)
+
+    def category(
+        self,
+        category_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        page: Optional[int] = None,
+        filters: Optional[list[str]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Cdiscount (cdiscount.com, the French store and marketplace; prices in EUR, content in French). Scavio fetches the public Cdiscount page on request. One Cdiscount category's products by category_id or link: store, country (fr), language (fr), currency (EUR), category_id, category_url, breadcrumb [{name, url}], filters, sort (relevance: the site's own order; no other sort is available), page, total, total_pages, has_more, count, filters_applied (every filter the page applied, including a category Cdiscount picks itself for a search), items [{position, product_id, offer_id, name, url, image, price (EUR incl. VAT), price_excl_vat, currency, taxes {eco_participation, private_copy_levy, vat}, strike_price {price, price_excl_vat, label (as shown by Cdiscount: Prix de comparaison, or Prix le + bas sur 30j), type, basis, set_at} (null when none is shown), condition (Neuf, Reconditionné - Excellent état ...), is_new, seller {id (0 = Cdiscount itself), name (the shop name), is_cdiscount, url}, fulfilled_by_cdiscount, cdiscount_a_volonte (Cdiscount's delivery subscription applies), free_shipping_label, other_new_offers, lowest_other_new_price, used_offers, lowest_used_price, rating, review_count, labels (Bon plan, Promo, Plus responsable ...), specs [{name, value}], category_code_path}], facets [{id, name, type, multiple, values [{id (the input of filters), name, count, selected}]}], notes. An unknown category is a charged 404. 2 credits. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            category_id: A category id: the digits of a category link's l-<id>.html (e.g. 14404 = smartphones).
+            url: A cdiscount.com category link (/.../l-<id>.html), instead of category_id.
+            page: Page (1-200), about 50 per page.
+            filters: Facet value ids from facets[].values[].id (e.g. Vendeur/[*;0] = sold by Cdiscount, A ne pas manquer/"promo"), at most 10.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("cdiscount_category", {"category_id": category_id, "url": url, "page": page, "filters": filters}, extra)
+
+    def seller(
+        self,
+        seller_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        page: Optional[int] = None,
+        filters: Optional[list[str]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Cdiscount (cdiscount.com, the French store and marketplace; prices in EUR, content in French). Scavio fetches the public Cdiscount page on request. One Cdiscount marketplace seller's shop by seller_id or link: store, country (fr), language (fr), currency (EUR), seller_id_requested, id_matches, seller_id, name, logo, url, rating {average, count, histogram}, sales_last_12_months, based_in_department, legal {entity_type (company, sole_trader, unspecified), legal_form, company_name, vat_number, siret, country} (a company's name, VAT number and SIRET; for a sole trader or an unrecognised legal form, just the legal form), listing {sort (best_sellers: the shop's default order), page, total, total_pages, has_more, count, filters, filters_applied, items [{position, product_id, offer_id, name, url, image, price (EUR incl. VAT), price_excl_vat, currency, taxes {eco_participation, private_copy_levy, vat}, strike_price {price, price_excl_vat, label (as shown by Cdiscount: Prix de comparaison, or Prix le + bas sur 30j), type, basis, set_at} (null when none is shown), condition (Neuf, Reconditionné - Excellent état ...), is_new, seller {id (0 = Cdiscount itself), name (the shop name), is_cdiscount, url}, fulfilled_by_cdiscount, cdiscount_a_volonte (Cdiscount's delivery subscription applies), free_shipping_label, other_new_offers, lowest_other_new_price, used_offers, lowest_used_price, rating, review_count, labels (Bon plan, Promo, Plus responsable ...), specs [{name, value}], category_code_path}], facets}, notes. E-mail, phone, addresses and the shop's own terms are never returned. An unknown seller is a charged 404. 2 credits. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            seller_id: A marketplace seller id (items[].seller.id; 0 is Cdiscount itself, which has no shop page).
+            url: A seller shop link (/mpv-<seller_id>-<name>.html), instead of seller_id.
+            page: Page (1-200), about 50 per page.
+            filters: Facet value ids from facets[].values[].id (e.g. Vendeur/[*;0] = sold by Cdiscount, A ne pas manquer/"promo"), at most 10.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("cdiscount_seller", {"seller_id": seller_id, "url": url, "page": page, "filters": filters}, extra)
+
+class _OttoNamespace:
+    """OTTO (otto.de, Germany) search, filters, category, categories, deals, product, reviews, suggestions and seller endpoints; prices in EUR with the UVP and reductions as shown by OTTO, OTTO's own sorts and facets, campaign deals and marketplace seller details. Germany, EUR. 1 credit; product 2."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        sort: Optional[Literal["topseller", "preis-aufsteigend", "preis-absteigend", "hoechste-reduzierung", "neuheiten", "bewertung"]] = None,
+        page: Optional[int] = None,
+        offset: Optional[int] = None,
+        brand: Optional[Union[str, list[str]]] = None,
+        category: Optional[Union[str, list[str]]] = None,
+        seller: Optional[Union[str, list[str]]] = None,
+        deal: Optional[Union[str, list[str]]] = None,
+        reduced: Optional[bool] = None,
+        price_min: Optional[int] = None,
+        price_max: Optional[int] = None,
+        filters: Optional[dict[str, Any]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search OTTO (otto.de, Germany; prices in EUR, content in German). Scavio fetches the public page on request. Keywords with OTTO's own sorts and filters: brand, category path, seller, campaign (deal), reduced, a price range in whole euros, and any other facet the filters endpoint lists. Returns country (DE), language (de), currency (EUR), site, sort, filters_applied, rule, page, per_page (120), offset, last_page, total, has_more, next_offset, dominant_category, count, full_detail_count, items [{position, placement (organic, sponsored, similar), detail (full or basic), product_id, variation_id, article_number, name, url; full rows add brand, price, price_is_from, currency, uvp, comparative_price, discount_label, on_sale, unit_price, installments, availability {state, text}, rating {average, count}, deal {deal_id, highlight}, benefit (a conditional campaign tag), colors [{variation_id, name, base_color, hex, selected}], multiple_sizes, key_facts, energy_labels, otto_up, image; sponsored rows add sponsor {advertiser, funder} (company names)}], notes. OTTO serves 120 rows per page in its own order and full detail for the top 18 of them (about 14 organic plus the sponsored rows among them); the other rows carry id, name and link. For full detail on every row, page with offset (next_offset), 1 credit per call. Prices are euros as numbers. uvp is the UVP (recommended retail price) as shown by OTTO, discount_label OTTO's own label (e.g. -6%), comparative_price a second reference price OTTO shows on some deal tiles: all reported as shown, never as a verified saving. Search is OTTO's own relevance search: an EAN or a misspelled term can still match many products. 1 credit. Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search keywords (German works best).
+            sort: OTTO's own sort: topseller (default), preis-aufsteigend (price low to high), preis-absteigend (price high to low), hoechste-reduzierung (largest reduction as shown), neuheiten (newest), bewertung (rating).
+            page: Page (1-200), 120 rows per page as OTTO pages them (last_page in the answer).
+            offset: Instead of page: the organic position to start at (0-based). The rows from that position carry full detail (about 14 organic rows plus the sponsored rows OTTO places among them); next_offset in the answer continues from there.
+            brand: Brand value(s) as the filters endpoint lists them (facet marke, e.g. samsung, de-longhi).
+            category: Category path value(s) as the filters endpoint lists them (facet kategorien, e.g. fernseher or kaffeemaschinen>kaffeevollautomaten).
+            seller: Seller value(s) as the filters endpoint lists them (facet verkaeufer, e.g. otto, vidaxl-de).
+            deal: OTTO campaign value(s) (e.g. deal-des-tages, deal-der-woche, deal-des-monats, angebote-der-woche, top-deal, topmarken-reduziert, unser-tipp, cashback, black-friday, super-brand-weeks).
+            reduced: Products OTTO marks as reduced.
+            price_min: Lowest price in whole euros.
+            price_max: Highest price in whole euros.
+            filters: Any other facet: facets[].name of the filters endpoint to value(s) (facets[].values[].value), at most 10 facets, e.g. {"bildschirmgroesse": "55-59-zoll"}.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("otto_search", {"query": query, "sort": sort, "page": page, "offset": offset, "brand": brand, "category": category, "seller": seller, "deal": deal, "reduced": reduced, "price_min": price_min, "price_max": price_max, "filters": filters}, extra)
+
+    def filters(
+        self,
+        query: Optional[str] = None,
+        *,
+        rule: Optional[str] = None,
+        sort: Optional[Literal["topseller", "preis-aufsteigend", "preis-absteigend", "hoechste-reduzierung", "neuheiten", "bewertung"]] = None,
+        brand: Optional[Union[str, list[str]]] = None,
+        category: Optional[Union[str, list[str]]] = None,
+        seller: Optional[Union[str, list[str]]] = None,
+        deal: Optional[Union[str, list[str]]] = None,
+        reduced: Optional[bool] = None,
+        price_min: Optional[int] = None,
+        price_max: Optional[int] = None,
+        filters: Optional[dict[str, Any]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The filter panel of an OTTO search or category listing (query, rule or category, plus any filters already chosen) on OTTO (otto.de, Germany; prices in EUR, content in German). Scavio fetches the public page on request. Returns country (DE), language (de), currency (EUR), site, rule, filters_applied, count, facets [{name, title, group, type (checkbox, switch, radio, rating, colorTile, range), values [{value, title, count, selected}] or range {min, max, unit, presets}, use (the parameter that applies it: brand, seller, category, reduced, price_min / price_max, or filters.<name>)}], notes. Value counts are the products OTTO lists for each value under the current selection; marketplace sellers come with their product counts. 1 credit. Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search keywords. One of query, rule, category, deal or reduced is required.
+            rule: A rule from categories[].rule (a category listing).
+            sort: OTTO's own sort: topseller (default), preis-aufsteigend (price low to high), preis-absteigend (price high to low), hoechste-reduzierung (largest reduction as shown), neuheiten (newest), bewertung (rating).
+            brand: Brand value(s) as the filters endpoint lists them (facet marke, e.g. samsung, de-longhi).
+            category: Category path value(s) as the filters endpoint lists them (facet kategorien, e.g. fernseher or kaffeemaschinen>kaffeevollautomaten).
+            seller: Seller value(s) as the filters endpoint lists them (facet verkaeufer, e.g. otto, vidaxl-de).
+            deal: OTTO campaign value(s) (e.g. deal-des-tages, deal-der-woche, deal-des-monats, angebote-der-woche, top-deal, topmarken-reduziert, unser-tipp, cashback, black-friday, super-brand-weeks).
+            reduced: Products OTTO marks as reduced.
+            price_min: Lowest price in whole euros.
+            price_max: Highest price in whole euros.
+            filters: Any other facet: facets[].name of the filters endpoint to value(s) (facets[].values[].value), at most 10 facets, e.g. {"bildschirmgroesse": "55-59-zoll"}.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("otto_filters", {"query": query, "rule": rule, "sort": sort, "brand": brand, "category": category, "seller": seller, "deal": deal, "reduced": reduced, "price_min": price_min, "price_max": price_max, "filters": filters}, extra)
+
+    def category(
+        self,
+        rule: Optional[str] = None,
+        *,
+        query: Optional[str] = None,
+        sort: Optional[Literal["topseller", "preis-aufsteigend", "preis-absteigend", "hoechste-reduzierung", "neuheiten", "bewertung"]] = None,
+        page: Optional[int] = None,
+        offset: Optional[int] = None,
+        brand: Optional[Union[str, list[str]]] = None,
+        category: Optional[Union[str, list[str]]] = None,
+        seller: Optional[Union[str, list[str]]] = None,
+        deal: Optional[Union[str, list[str]]] = None,
+        reduced: Optional[bool] = None,
+        price_min: Optional[int] = None,
+        price_max: Optional[int] = None,
+        filters: Optional[dict[str, Any]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The products of one OTTO category on OTTO (otto.de, Germany; prices in EUR, content in German). Scavio fetches the public page on request. by rule (categories[].rule) or category path (kaffeemaschinen>kaffeevollautomaten), with keywords, sort, page / offset and the same filters as search. Returns country (DE), language (de), currency (EUR), site, sort, filters_applied, rule, page, per_page (120), offset, last_page, total, has_more, next_offset, dominant_category, count, full_detail_count, items [{position, placement (organic, sponsored, similar), detail (full or basic), product_id, variation_id, article_number, name, url; full rows add brand, price, price_is_from, currency, uvp, comparative_price, discount_label, on_sale, unit_price, installments, availability {state, text}, rating {average, count}, deal {deal_id, highlight}, benefit (a conditional campaign tag), colors [{variation_id, name, base_color, hex, selected}], multiple_sizes, key_facts, energy_labels, otto_up, image; sponsored rows add sponsor {advertiser, funder} (company names)}], notes. OTTO serves 120 rows per page in its own order and full detail for the top 18 of them (about 14 organic plus the sponsored rows among them); the other rows carry id, name and link. For full detail on every row, page with offset (next_offset), 1 credit per call. Prices are euros as numbers. uvp is the UVP (recommended retail price) as shown by OTTO, discount_label OTTO's own label (e.g. -6%), comparative_price a second reference price OTTO shows on some deal tiles: all reported as shown, never as a verified saving. 1 credit. Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            rule: A category's rule (categories[].rule of the categories endpoint). rule or category is required.
+            query: Keywords within the category.
+            sort: OTTO's own sort: topseller (default), preis-aufsteigend (price low to high), preis-absteigend (price high to low), hoechste-reduzierung (largest reduction as shown), neuheiten (newest), bewertung (rating).
+            page: Page (1-200), 120 rows per page as OTTO pages them (last_page in the answer).
+            offset: Instead of page: the organic position to start at (0-based). The rows from that position carry full detail (about 14 organic rows plus the sponsored rows OTTO places among them); next_offset in the answer continues from there.
+            brand: Brand value(s) as the filters endpoint lists them (facet marke, e.g. samsung, de-longhi).
+            category: Category path value(s) as the filters endpoint lists them (facet kategorien, e.g. fernseher or kaffeemaschinen>kaffeevollautomaten).
+            seller: Seller value(s) as the filters endpoint lists them (facet verkaeufer, e.g. otto, vidaxl-de).
+            deal: OTTO campaign value(s) (e.g. deal-des-tages, deal-der-woche, deal-des-monats, angebote-der-woche, top-deal, topmarken-reduziert, unser-tipp, cashback, black-friday, super-brand-weeks).
+            reduced: Products OTTO marks as reduced.
+            price_min: Lowest price in whole euros.
+            price_max: Highest price in whole euros.
+            filters: Any other facet: facets[].name of the filters endpoint to value(s) (facets[].values[].value), at most 10 facets, e.g. {"bildschirmgroesse": "55-59-zoll"}.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("otto_category", {"rule": rule, "query": query, "sort": sort, "page": page, "offset": offset, "brand": brand, "category": category, "seller": seller, "deal": deal, "reduced": reduced, "price_min": price_min, "price_max": price_max, "filters": filters}, extra)
+
+    def categories(
+        self,
+        *,
+        menu_path: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """OTTO's category menu on OTTO (otto.de, Germany; prices in EUR, content in German). Scavio fetches the public page on request. Without menu_path: the top-level menu; with an entry's menu_path: that entry one level down. Returns country (DE), language (de), currency (EUR), site, level, menu_path, title, rule, url, count, categories [{title, has_children, menu_path, rule, url}], notes. Send an entry's rule to category (products) or filters (facets). 1 credit. Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            menu_path: categories[].menu_path of an earlier answer: opens that entry one level down. Without it: the top-level menu.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("otto_categories", {"menu_path": menu_path}, extra)
+
+    def deals(
+        self,
+        deal: Optional[Union[str, list[str]]] = None,
+        *,
+        query: Optional[str] = None,
+        sort: Optional[Literal["topseller", "preis-aufsteigend", "preis-absteigend", "hoechste-reduzierung", "neuheiten", "bewertung"]] = None,
+        page: Optional[int] = None,
+        offset: Optional[int] = None,
+        brand: Optional[Union[str, list[str]]] = None,
+        category: Optional[Union[str, list[str]]] = None,
+        seller: Optional[Union[str, list[str]]] = None,
+        reduced: Optional[bool] = None,
+        price_min: Optional[int] = None,
+        price_max: Optional[int] = None,
+        filters: Optional[dict[str, Any]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Products in an OTTO campaign (deal: deal-des-tages, deal-der-woche, deal-des-monats, angebote-der-woche, top-deal, topmarken-reduziert, unser-tipp, cashback, black-friday, super-brand-weeks) and / or every product OTTO marks as reduced, on OTTO (otto.de, Germany; prices in EUR, content in German). Scavio fetches the public page on request. with keywords, sort (hoechste-reduzierung: largest reduction as shown), page / offset and the same filters as search. Returns country (DE), language (de), currency (EUR), site, sort, filters_applied, rule, page, per_page (120), offset, last_page, total, has_more, next_offset, dominant_category, count, full_detail_count, items [{position, placement (organic, sponsored, similar), detail (full or basic), product_id, variation_id, article_number, name, url; full rows add brand, price, price_is_from, currency, uvp, comparative_price, discount_label, on_sale, unit_price, installments, availability {state, text}, rating {average, count}, deal {deal_id, highlight}, benefit (a conditional campaign tag), colors [{variation_id, name, base_color, hex, selected}], multiple_sizes, key_facts, energy_labels, otto_up, image; sponsored rows add sponsor {advertiser, funder} (company names)}], notes. Full rows carry deal {deal_id, highlight} (e.g. nur bis Dienstag). OTTO serves 120 rows per page in its own order and full detail for the top 18 of them (about 14 organic plus the sponsored rows among them); the other rows carry id, name and link. For full detail on every row, page with offset (next_offset), 1 credit per call. Prices are euros as numbers. uvp is the UVP (recommended retail price) as shown by OTTO, discount_label OTTO's own label (e.g. -6%), comparative_price a second reference price OTTO shows on some deal tiles: all reported as shown, never as a verified saving. 1 credit. Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            deal: OTTO campaign value(s): deal-des-tages, deal-der-woche, deal-des-monats, angebote-der-woche, top-deal, topmarken-reduziert, unser-tipp, cashback, black-friday, super-brand-weeks. deal or reduced is required.
+            query: Keywords within the deals.
+            sort: OTTO's own sort: topseller (default), preis-aufsteigend (price low to high), preis-absteigend (price high to low), hoechste-reduzierung (largest reduction as shown), neuheiten (newest), bewertung (rating).
+            page: Page (1-200), 120 rows per page as OTTO pages them (last_page in the answer).
+            offset: Instead of page: the organic position to start at (0-based). The rows from that position carry full detail (about 14 organic rows plus the sponsored rows OTTO places among them); next_offset in the answer continues from there.
+            brand: Brand value(s) as the filters endpoint lists them (facet marke, e.g. samsung, de-longhi).
+            category: Category path value(s) as the filters endpoint lists them (facet kategorien, e.g. fernseher or kaffeemaschinen>kaffeevollautomaten).
+            seller: Seller value(s) as the filters endpoint lists them (facet verkaeufer, e.g. otto, vidaxl-de).
+            reduced: Products OTTO marks as reduced.
+            price_min: Lowest price in whole euros.
+            price_max: Highest price in whole euros.
+            filters: Any other facet: facets[].name of the filters endpoint to value(s) (facets[].values[].value), at most 10 facets, e.g. {"bildschirmgroesse": "55-59-zoll"}.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("otto_deals", {"deal": deal, "query": query, "sort": sort, "page": page, "offset": offset, "brand": brand, "category": category, "seller": seller, "reduced": reduced, "price_min": price_min, "price_max": price_max, "filters": filters}, extra)
+
+    def product(
+        self,
+        product_id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        variation_id: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One OTTO product (one variation) on OTTO (otto.de, Germany; prices in EUR, content in German). Scavio fetches the public page on request. by link or product_id, optionally variation_id. Returns country (DE), language (de), currency (EUR), site, product_id_requested, variation_id_requested, product_id, page_product_id, reviews_id (the input of reviews), variation_id, ean, article_number, name, brand, breadcrumbs, price, currency, uvp and uvp_text (as shown by OTTO), deal_id, benefit_prices [{price, benefit_id, name, type, value, unit, members_only, app_only, active_until, conditional: true}] (a voucher or campaign price that applies under its condition, not the price), sold_out, availability, condition, delivery {text, min_days, max_days}, shipping {text, cost, free_shipping_note, methods [{method, cost, handling_days, transit_days}]}, returns {days, free, country}, add_ons [{name, price, description, provider}] (warranty and service options), seller {id, name, is_otto} (OTTO or the marketplace seller's business name), rating {average, count (the values on the product page), structured_data_average, structured_data_count (the page's rounded structured data)}, energy_labels [{class, color, component, scale, label_image, datasheet}], specs [{group, name, value}], dimensions [{type, values [{value, selected, enabled}]}], variations [{variation_id, label, size, url}] (every variation; another variation's price and availability come from this endpoint with its variation_id), images, url, notes. A delisted product is a charged 404. Not available: an exact EAN lookup, price history, Q&A. 2 credits. Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            product_id: items[].product_id of a listing answer (e.g. 2094820830 or C1701057556).
+            url: An otto.de product link (its variationId is used when present). url or product_id is required.
+            variation_id: One variation (colour / size): items[].variation_id or variations[].variation_id of a product answer.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("otto_product", {"product_id": product_id, "url": url, "variation_id": variation_id}, extra)
+
+    def reviews(
+        self,
+        product_id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        sort: Optional[Literal["default", "newest", "most_helpful", "highest_rating", "lowest_rating"]] = None,
+        stars: Optional[int] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Customer reviews of one OTTO product on OTTO (otto.de, Germany; prices in EUR, content in German). Scavio fetches the public page on request. by product_id or link, 30 per page, sorted (default, newest, most_helpful, highest_rating, lowest_rating) and filtered by stars. Returns country (DE), language (de), currency (EUR), site, product_id, product {brand, name, subtitle, url}, rating {average, count}, recommend_percent, histogram (reviews per star), pages_by_filter, sort, stars, page, per_page, total_pages, has_more, count, reviews [{review_id, product_id, rating, title, text, date, age_days, verified_purchase, helpful_votes, total_votes, variant, seller, has_images}], notes. Reviewer names and towns are never returned (the review date is). 1 credit. Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            product_id: items[].product_id of a listing answer or product_id of a product answer. product_id or url is required.
+            url: An otto.de product link instead of product_id.
+            sort: default (OTTO's own order), newest, most_helpful, highest_rating, lowest_rating.
+            stars: Reviews with this many stars.
+            page: Page, 30 reviews per page (total_pages in the answer).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("otto_reviews", {"product_id": product_id, "url": url, "sort": sort, "stars": stars, "page": page}, extra)
+
+    def suggestions(
+        self,
+        query: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The search box suggestions on OTTO (otto.de, Germany; prices in EUR, content in German). Scavio fetches the public page on request. for typed text. Returns country (DE), language (de), currency (EUR), site, query, count, suggestions [{position, term, type, url}]. 1 credit. Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: What a visitor has typed in the search box.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("otto_suggestions", {"query": query}, extra)
+
+    def seller(
+        self,
+        seller_id: Optional[str] = None,
+        *,
+        variation_id: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """An OTTO marketplace seller (or OTTO itself, id 1000000) on OTTO (otto.de, Germany; prices in EUR, content in German). Scavio fetches the public page on request. by seller_id or by a variation_id it sells. Returns country (DE), language (de), currency (EUR), site, seller_id, name, legal_name, is_otto, seller_country (ISO 3166 alpha-3 as the seller page writes it), vat_id, registry, weee_number, shipping_methods [{tier, method, cost, cost_text, carrier}], returns {days, free}, coupons_redeemable, url, notes. OTTO shows no seller rating. Representatives' names, phone numbers, emails and street addresses are never returned. An unknown seller is a charged 404. 1 credit. Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            seller_id: seller.id of a product answer. seller_id or variation_id is required.
+            variation_id: A variation id: its seller (two page reads, still 1 credit).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("otto_seller", {"seller_id": seller_id, "variation_id": variation_id}, extra)
+
+class _MediaMarktNamespace:
+    """MediaMarkt and Saturn (and MediaWorld in Italy) search, category, categories, product, deals, brand, stores and store endpoints across 10 countries (de, at, nl, be, ch, it, es, pl, hu, tr; site mediamarkt or saturn); local prices with the strike price as shown by the retailer, store addresses and hours. No store stock and no search suggestions. 1 credit; Spain 2."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        country: Optional[Literal["de", "at", "nl", "be", "ch", "it", "es", "pl", "hu", "tr"]] = None,
+        language: Optional[Literal["de", "fr", "it", "nl"]] = None,
+        site: Optional[Literal["mediamarkt", "saturn"]] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "rating", "top_sellers", "newest"]] = None,
+        page: Optional[int] = None,
+        brand: Optional[str] = None,
+        seller: Optional[Literal["mediamarkt", "marketplace"]] = None,
+        campaign: Optional[str] = None,
+        refurbished: Optional[bool] = None,
+        price_min: Optional[Union[float, str]] = None,
+        price_max: Optional[Union[float, str]] = None,
+        filters: Optional[list[str]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search products on MediaMarkt (Germany, Austria, Netherlands, Belgium nl/fr, Switzerland de/fr/it, Spain, Poland, Hungary, Turkey), MediaWorld (Italy, country it) and Saturn (Germany, site saturn), chosen with country, language and site; prices in the storefront's currency (EUR, CHF, PLN, HUF, TRY). Scavio fetches the public page on request., with sort (relevance, price_asc, price_desc, rating, top_sellers, newest) and page. Filters: brand, seller (mediamarkt or marketplace), campaign, refurbished, price_min / price_max (market currency) and filters (facets[].values[].filter). A filter value containing a space cannot be applied and is refused with a 400. Returns country, language, site, storefront, host, currency, query, redirect, total, page, per_page (12), page_count, max_page (the storefront serves at most 30 pages), has_more, count, sort_applied, filters_applied, filters_not_applied, items [{position, id (the input of product), name, brand, ean, price {amount, currency, strike_price {amount, type, label, description, shown_struck} (the reference price as shown by the retailer, e.g. RRP labelled UVP in Germany), shown_discount, promo_price, member_price, shipping_cost, vat_rate, installment}, marketplace, seller {id, name, rating} (partner seller's business name), online_status, buyable, delivery {status, earliest, latest}, pickup {status}, energy {efficiency_class, label_url, datasheet_url}, refurbished_offer, rating {average, count}, highlights [{name, value}], categories [{category_id, name}], image, url}], facets [{name, field, style, values [{label, count, selected, category_id, filter (the input of filters), applicable}], min, max}], sorts, notes. An exact-match query the storefront sends to a category, brand or curated page returns redirect {type, path, url, category_id}: a category or brand listing is returned as the storefront shows it (its first page, without the requested sort / page / filters); a curated page returns no items (use category). 1 credit; Spain (country es) 2. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit; 2 in Spain (country es or a mediamarkt.es link). credits_used in the
+        response is the exact charge. Returns the API response as a dict.
+
+        Args:
+            query: Keywords.
+            country: de (default; Germany), at, nl, be, ch, it (MediaWorld), es, pl, hu or tr.
+            language: Belgium: nl (default) or fr. Switzerland: de (default), fr or it. Leave out elsewhere.
+            site: mediamarkt (default) or saturn (Saturn, Germany only: same product ids, its own prices and reviews).
+            sort: relevance (default), price_asc, price_desc, rating, top_sellers or newest.
+            page: Page (1-30), 12 per page.
+            brand: Brand filter (facets[].values[].label of the brand facet, e.g. APPLE). A brand with a space cannot be applied.
+            seller: mediamarkt: sold by the store itself; marketplace: partner sellers (refused where the storefront's value has a space: nl, be, ch, it, hu, tr).
+            campaign: A campaign filter value (facets[].values[] of field wsvCampaign, e.g. Coupon).
+            refurbished: true: refurbished products only; false: new only (where the storefront shows the filter).
+            price_min: Lowest price in the market currency.
+            price_max: Highest price in the market currency.
+            filters: Site filters as returned in facets[].values[].filter (field:value), at most 10.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("mediamarkt_search", {"query": query, "country": country, "language": language, "site": site, "sort": sort, "page": page, "brand": brand, "seller": seller, "campaign": campaign, "refurbished": refurbished, "price_min": price_min, "price_max": price_max, "filters": filters}, extra)
+
+    def category(
+        self,
+        category_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["de", "at", "nl", "be", "ch", "it", "es", "pl", "hu", "tr"]] = None,
+        language: Optional[Literal["de", "fr", "it", "nl"]] = None,
+        site: Optional[Literal["mediamarkt", "saturn"]] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "rating", "top_sellers", "newest"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A category's product listing on MediaMarkt (Germany, Austria, Netherlands, Belgium nl/fr, Switzerland de/fr/it, Spain, Poland, Hungary, Turkey), MediaWorld (Italy, country it) and Saturn (Germany, site saturn), chosen with country, language and site; prices in the storefront's currency (EUR, CHF, PLN, HUF, TRY). Scavio fetches the public page on request. by category_id or link, with sort and page. Returns country, language, site, storefront, host, currency, category {category_id, name, url}, total, page, per_page (12), page_count, max_page (the storefront serves at most 30 pages), has_more, count, sort_applied, filters_applied, filters_not_applied, items [{position, id (the input of product), name, brand, ean, price {amount, currency, strike_price {amount, type, label, description, shown_struck} (the reference price as shown by the retailer, e.g. RRP labelled UVP in Germany), shown_discount, promo_price, member_price, shipping_cost, vat_rate, installment}, marketplace, seller {id, name, rating} (partner seller's business name), online_status, buyable, delivery {status, earliest, latest}, pickup {status}, energy {efficiency_class, label_url, datasheet_url}, refurbished_offer, rating {average, count}, highlights [{name, value}], categories [{category_id, name}], image, url}], facets [{name, field, style, values [{label, count, selected, category_id, filter (the input of filters), applicable}], min, max}], sorts, notes. Facets with style tree list the subcategories. The storefront does not apply filters to a category page on request: for a filtered listing use search with filters (a category facet value such as category:CAT_DE_MM_3 is a search filter). 1 credit; Spain (country es) 2. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit; 2 in Spain (country es or a mediamarkt.es link). credits_used in the
+        response is the exact charge. Returns the API response as a dict.
+
+        Args:
+            category_id: A category id (categories[].category_id, a facet's category_id, or a product's categories[].category_id).
+            url: A category link of the storefront instead of category_id (one page read; the link decides the market).
+            country: de (default; Germany), at, nl, be, ch, it (MediaWorld), es, pl, hu or tr.
+            language: Belgium: nl (default) or fr. Switzerland: de (default), fr or it. Leave out elsewhere.
+            site: mediamarkt (default) or saturn (Saturn, Germany only: same product ids, its own prices and reviews).
+            sort: relevance (default), price_asc, price_desc, rating, top_sellers or newest.
+            page: Page (1-30), 12 per page.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("mediamarkt_category", {"category_id": category_id, "url": url, "country": country, "language": language, "site": site, "sort": sort, "page": page}, extra)
+
+    def categories(
+        self,
+        *,
+        country: Optional[Literal["de", "at", "nl", "be", "ch", "it", "es", "pl", "hu", "tr"]] = None,
+        language: Optional[Literal["de", "fr", "it", "nl"]] = None,
+        site: Optional[Literal["mediamarkt", "saturn"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The storefront's category navigation on MediaMarkt (Germany, Austria, Netherlands, Belgium nl/fr, Switzerland de/fr/it, Spain, Poland, Hungary, Turkey), MediaWorld (Italy, country it) and Saturn (Germany, site saturn), chosen with country, language and site; prices in the storefront's currency (EUR, CHF, PLN, HUF, TRY). Scavio fetches the public page on request.: country, language, site, storefront, host, currency, count, link_count, category_count, categories [{name, kind (category, campaign, brand, specials, promo_list, other), category_id, url, children [{name, kind, category_id, heading, url}]}], notes. category_id is the input of category; a campaign link's slug is the input of deals campaign_page. 1 credit; Spain (country es) 2. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit; 2 in Spain (country es or a mediamarkt.es link). credits_used in the
+        response is the exact charge. Returns the API response as a dict.
+
+        Args:
+            country: de (default; Germany), at, nl, be, ch, it (MediaWorld), es, pl, hu or tr.
+            language: Belgium: nl (default) or fr. Switzerland: de (default), fr or it. Leave out elsewhere.
+            site: mediamarkt (default) or saturn (Saturn, Germany only: same product ids, its own prices and reviews).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("mediamarkt_categories", {"country": country, "language": language, "site": site}, extra)
+
+    def product(
+        self,
+        product_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["de", "at", "nl", "be", "ch", "it", "es", "pl", "hu", "tr"]] = None,
+        language: Optional[Literal["de", "fr", "it", "nl"]] = None,
+        site: Optional[Literal["mediamarkt", "saturn"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product on MediaMarkt (Germany, Austria, Netherlands, Belgium nl/fr, Switzerland de/fr/it, Spain, Poland, Hungary, Turkey), MediaWorld (Italy, country it) and Saturn (Germany, site saturn), chosen with country, language and site; prices in the storefront's currency (EUR, CHF, PLN, HUF, TRY). Scavio fetches the public page on request. by product_id or link: country, language, site, storefront, host, currency, id_requested, id, id_matches, name, brand, ean, model, manufacturer_part_number, product_type, categories, price {amount, currency, strike_price {amount, type, label, description, shown_struck} (the reference price as shown by the retailer, e.g. RRP labelled UVP in Germany), shown_discount, promo_price, member_price, shipping_cost, vat_rate, installment}, marketplace, seller, online_status, buyable, delivery, pickup (overall status only), energy {efficiency_class, label_url, datasheet_url}, refurbished_offer, offers [{offer_id, price, condition (NEW, EXCELLENT, VERY_GOOD, GOOD), seller {id, name, rating, review_count}, delivery_cost, delivery_earliest, delivery_latest, best_offer}] (marketplace and refurbished offers the page shows), other_chain {chain, price, url} (Germany: the same product at Saturn / MediaMarkt), description_snippet, highlights, specs [{group, items [{name, value, unit}]}] (incl. EU energy label data), documents [{type, title, url}], manufacturer_legal_name, variants, accessory_ids, successor_ids, predecessor_ids, images, rating {average, count}, rating_distribution {1-5}, reviews_total, reviews (the first 10: rating, title, text, pros, cons, date, verified_purchaser, syndicated, source_site, locale, photos; never reviewer names), url, notes. Reviews past the first 10, price history and stock per store are not available. 1 credit; Spain (country es) 2. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit; 2 in Spain (country es or a mediamarkt.es link). credits_used in the
+        response is the exact charge. Returns the API response as a dict.
+
+        Args:
+            product_id: A product id (items[].id).
+            url: A product link of the storefront instead of product_id (the link decides the market).
+            country: de (default; Germany), at, nl, be, ch, it (MediaWorld), es, pl, hu or tr.
+            language: Belgium: nl (default) or fr. Switzerland: de (default), fr or it. Leave out elsewhere.
+            site: mediamarkt (default) or saturn (Saturn, Germany only: same product ids, its own prices and reviews).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("mediamarkt_product", {"product_id": product_id, "url": url, "country": country, "language": language, "site": site}, extra)
+
+    def deals(
+        self,
+        *,
+        country: Optional[Literal["de", "at", "nl", "be", "ch", "it", "es", "pl", "hu", "tr"]] = None,
+        language: Optional[Literal["de", "fr", "it", "nl"]] = None,
+        site: Optional[Literal["mediamarkt", "saturn"]] = None,
+        campaign_page: Optional[str] = None,
+        campaign: Optional[str] = None,
+        query: Optional[str] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "rating", "top_sellers", "newest"]] = None,
+        page: Optional[int] = None,
+        brand: Optional[str] = None,
+        seller: Optional[Literal["mediamarkt", "marketplace"]] = None,
+        refurbished: Optional[bool] = None,
+        price_min: Optional[Union[float, str]] = None,
+        price_max: Optional[Union[float, str]] = None,
+        filters: Optional[list[str]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Offers on MediaMarkt (Germany, Austria, Netherlands, Belgium nl/fr, Switzerland de/fr/it, Spain, Poland, Hungary, Turkey), MediaWorld (Italy, country it) and Saturn (Germany, site saturn), chosen with country, language and site; prices in the storefront's currency (EUR, CHF, PLN, HUF, TRY). Scavio fetches the public page on request.. Without campaign: a campaign page (campaign_page, default the storefront's main offers page): country, language, site, storefront, host, currency, mode campaign_page, campaign_page, title, count, item_count, collections [{title, total, count, url, campaign_page, items [{position, id (the input of product), name, brand, ean, price {amount, currency, strike_price {amount, type, label, description, shown_struck} (the reference price as shown by the retailer, e.g. RRP labelled UVP in Germany), shown_discount, promo_price, member_price, shipping_cost, vat_rate, installment}, marketplace, seller {id, name, rating} (partner seller's business name), online_status, buyable, delivery {status, earliest, latest}, pickup {status}, energy {efficiency_class, label_url, datasheet_url}, refurbished_offer, rating {average, count}, highlights [{name, value}], categories [{category_id, name}], image, url}]}] (the products each collection loads first, up to 6), promotions [{title, text, labels, kind, campaign_page, category_id, url}] (the page's promotion tiles; some offers pages carry tiles only), campaign_pages [{name, campaign_page, url}], notes. Belgium links no main offers page: pass campaign_page there. With campaign (a campaign filter value) and a query: that search's campaign products (mode campaign_filter, same answer as search). Strike prices are as shown by MediaMarkt / Saturn / MediaWorld, not a verified saving. 1 credit; Spain (country es) 2. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit; 2 in Spain (country es or a mediamarkt.es link). credits_used in the
+        response is the exact charge. Returns the API response as a dict.
+
+        Args:
+            country: de (default; Germany), at, nl, be, ch, it (MediaWorld), es, pl, hu or tr.
+            language: Belgium: nl (default) or fr. Switzerland: de (default), fr or it. Leave out elsewhere.
+            site: mediamarkt (default) or saturn (Saturn, Germany only: same product ids, its own prices and reviews).
+            campaign_page: A campaign page slug (campaign_pages[].campaign_page, collections[].campaign_page) or its link. Default: the storefront's main offers page.
+            campaign: A campaign filter value (field wsvCampaign of a listing's facets), with query: that search's campaign products.
+            query: With campaign: the search to filter.
+            sort: relevance (default), price_asc, price_desc, rating, top_sellers or newest.
+            page: Page (1-30), 12 per page.
+            brand: Brand filter (facets[].values[].label of the brand facet, e.g. APPLE). A brand with a space cannot be applied.
+            seller: mediamarkt: sold by the store itself; marketplace: partner sellers (refused where the storefront's value has a space: nl, be, ch, it, hu, tr).
+            refurbished: true: refurbished products only; false: new only (where the storefront shows the filter).
+            price_min: Lowest price in the market currency.
+            price_max: Highest price in the market currency.
+            filters: Site filters as returned in facets[].values[].filter (field:value), at most 10.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("mediamarkt_deals", {"country": country, "language": language, "site": site, "campaign_page": campaign_page, "campaign": campaign, "query": query, "sort": sort, "page": page, "brand": brand, "seller": seller, "refurbished": refurbished, "price_min": price_min, "price_max": price_max, "filters": filters}, extra)
+
+    def brand(
+        self,
+        brand: str,
+        *,
+        query: Optional[str] = None,
+        brand_page: Optional[str] = None,
+        country: Optional[Literal["de", "at", "nl", "be", "ch", "it", "es", "pl", "hu", "tr"]] = None,
+        language: Optional[Literal["de", "fr", "it", "nl"]] = None,
+        site: Optional[Literal["mediamarkt", "saturn"]] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "rating", "top_sellers", "newest"]] = None,
+        page: Optional[int] = None,
+        seller: Optional[Literal["mediamarkt", "marketplace"]] = None,
+        campaign: Optional[str] = None,
+        refurbished: Optional[bool] = None,
+        price_min: Optional[Union[float, str]] = None,
+        price_max: Optional[Union[float, str]] = None,
+        filters: Optional[list[str]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A brand's products on MediaMarkt (Germany, Austria, Netherlands, Belgium nl/fr, Switzerland de/fr/it, Spain, Poland, Hungary, Turkey), MediaWorld (Italy, country it) and Saturn (Germany, site saturn), chosen with country, language and site; prices in the storefront's currency (EUR, CHF, PLN, HUF, TRY). Scavio fetches the public page on request.. With query: that search filtered by the brand (mode brand_filter, same answer as search, with sort, page and the other filters). Without: the brand's own page (brand_page, default its main page; mode brand_page): country, language, site, storefront, host, currency, brand, brand_page, title, sub_pages [{name, brand_page, url}], and its product listing when the page has one (first page). 1 credit; Spain (country es) 2. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit; 2 in Spain (country es or a mediamarkt.es link). credits_used in the
+        response is the exact charge. Returns the API response as a dict.
+
+        Args:
+            brand: The brand (as the brand facet writes it, e.g. BOSCH).
+            query: Filter this search by the brand (a category facet value in filters narrows it to a category).
+            brand_page: Without query: a brand page path (sub_pages[].brand_page). Default: the brand's main page.
+            country: de (default; Germany), at, nl, be, ch, it (MediaWorld), es, pl, hu or tr.
+            language: Belgium: nl (default) or fr. Switzerland: de (default), fr or it. Leave out elsewhere.
+            site: mediamarkt (default) or saturn (Saturn, Germany only: same product ids, its own prices and reviews).
+            sort: relevance (default), price_asc, price_desc, rating, top_sellers or newest.
+            page: Page (1-30), 12 per page.
+            seller: mediamarkt: sold by the store itself; marketplace: partner sellers (refused where the storefront's value has a space: nl, be, ch, it, hu, tr).
+            campaign: A campaign filter value (facets[].values[] of field wsvCampaign, e.g. Coupon).
+            refurbished: true: refurbished products only; false: new only (where the storefront shows the filter).
+            price_min: Lowest price in the market currency.
+            price_max: Highest price in the market currency.
+            filters: Site filters as returned in facets[].values[].filter (field:value), at most 10.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("mediamarkt_brand", {"brand": brand, "query": query, "brand_page": brand_page, "country": country, "language": language, "site": site, "sort": sort, "page": page, "seller": seller, "campaign": campaign, "refurbished": refurbished, "price_min": price_min, "price_max": price_max, "filters": filters}, extra)
+
+    def stores(
+        self,
+        *,
+        country: Optional[Literal["de", "at", "nl", "be", "ch", "it", "es", "pl", "hu", "tr"]] = None,
+        language: Optional[Literal["de", "fr", "it", "nl"]] = None,
+        site: Optional[Literal["mediamarkt", "saturn"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The store directory of MediaMarkt (Germany, Austria, Netherlands, Belgium nl/fr, Switzerland de/fr/it, Spain, Poland, Hungary, Turkey), MediaWorld (Italy, country it) and Saturn (Germany, site saturn), chosen with country, language and site; prices in the storefront's currency (EUR, CHF, PLN, HUF, TRY). Scavio fetches the public page on request.: country, language, site, storefront, host, currency, count, region_count, regions [{region, count}], stores [{store (the input of store), name, region, url}], notes. 1 credit; Spain (country es) 2. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit; 2 in Spain (country es or a mediamarkt.es link). credits_used in the
+        response is the exact charge. Returns the API response as a dict.
+
+        Args:
+            country: de (default; Germany), at, nl, be, ch, it (MediaWorld), es, pl, hu or tr.
+            language: Belgium: nl (default) or fr. Switzerland: de (default), fr or it. Leave out elsewhere.
+            site: mediamarkt (default) or saturn (Saturn, Germany only: same product ids, its own prices and reviews).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("mediamarkt_stores", {"country": country, "language": language, "site": site}, extra)
+
+    def store(
+        self,
+        store: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["de", "at", "nl", "be", "ch", "it", "es", "pl", "hu", "tr"]] = None,
+        language: Optional[Literal["de", "fr", "it", "nl"]] = None,
+        site: Optional[Literal["mediamarkt", "saturn"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One store of MediaMarkt (Germany, Austria, Netherlands, Belgium nl/fr, Switzerland de/fr/it, Spain, Poland, Hungary, Turkey), MediaWorld (Italy, country it) and Saturn (Germany, site saturn), chosen with country, language and site; prices in the storefront's currency (EUR, CHF, PLN, HUF, TRY). Scavio fetches the public page on request. by its link name or link: country, language, site, storefront, host, currency, store_requested, id, store, name, short_name, state, region, address {name, street, house_number, zip, city, state, country}, location {lat, lng}, phone, timezone, utc_offset_minutes, hours [{day, open, close}], holiday_closures [{date, day, open, close, closed_all_day, description}], special_hours, legal_entity {company_name, vat_id, trade_register {court, number}}, url, notes. The store's email and the legal entity's managing directors are not returned. Stock per store is not available. 1 credit; Spain (country es) 2. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit; 2 in Spain (country es or a mediamarkt.es link). credits_used in the
+        response is the exact charge. Returns the API response as a dict.
+
+        Args:
+            store: A store's link name (stores[].store).
+            url: A store link of the storefront instead of store.
+            country: de (default; Germany), at, nl, be, ch, it (MediaWorld), es, pl, hu or tr.
+            language: Belgium: nl (default) or fr. Switzerland: de (default), fr or it. Leave out elsewhere.
+            site: mediamarkt (default) or saturn (Saturn, Germany only: same product ids, its own prices and reviews).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("mediamarkt_store", {"store": store, "url": url, "country": country, "language": language, "site": site}, extra)
+
+class _FnacNamespace:
+    """Fnac (fnac.com, fnac.be in French and Dutch, fnac.pt, fnac.es, fnac.ch) search, category, categories, deals, product, offers, reviews, store_stock and stores endpoints; prices with the strike price as shown by Fnac, marketplace offers (used-offer seller names withheld), store stock near a point or postcode. EUR; CHF on fnac.ch. 1 credit; reviews 2."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        site: Optional[Literal["fr", "be-fr", "be-nl", "pt", "es", "ch"]] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "best_sellers", "rating"]] = None,
+        filters: Optional[list[str]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search products on Fnac (fnac.com France, fnac.be in French and Dutch, fnac.pt, fnac.es and fnac.ch), chosen with site; prices in EUR (CHF on fnac.ch). Scavio fetches the public page on request. with the storefront's sort options, facet filters and paging. Returns site, host, country, language, currency, query, kind (listing), title, sort, filters_requested, filters_applied [{facet_id, name, values, labels}], page, per_page, total, total_pages, has_more, count, items [{position, prid (the input of product, offers, reviews, store-stock), catalog, title, url, image, family, brand, price, currency, strike_price, discount_text, member_offer_text, store_pickup_price {price, label} (books: the in-store pickup price as shown), condition (new, like-new, very-good, good, acceptable), seller {name (returned for Fnac and professional sellers), type (fnac, professional, other), fulfilled_by_fnac}, availability_online, availability_store, delivery_text, rating, review_count, labo_fnac_score, energy_class, promotions [{code, text}], marketplace_offers [{label, count, min_price, condition}], key_specs [{label, value}]}], facets [{name, values [{filter (the input of filters), label, count, selected, available}]}], breadcrumbs [{id, name}], notes. 20 a page. When the site answers a search with a hub page, kind is hub (see category); with one product page, kind is product and product holds it (see product). Search box suggestions are not offered. Prices are the public prices shown to a visitor who is not logged in; strike_price is the crossed-out price as shown by Fnac; member (adherent / Fnac+) offers are the text shown, never a computed price. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged. fnac.com pages can take 20-60 s, the other storefronts less.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search text (the storefront's language works best).
+            site: Storefront: fr (fnac.com, default), be-fr (fr.fnac.be), be-nl (nl.fnac.be), pt (fnac.pt), es (fnac.es) or ch (fr.fnac.ch, prices in CHF, no marketplace). All others EUR. A link input decides the storefront itself.
+            sort: relevance (default), price_asc, price_desc, best_sellers or rating: the storefront's own sort options.
+            filters: Facet values to apply, as facets[].values[].filter lists them (e.g. "21!16181" or "Apple!attributes.brand__Marque"), at most 10.
+            page: Page (1-100), 20 products a page; total_pages says how deep the list goes.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("fnac_search", {"query": query, "site": site, "sort": sort, "filters": filters, "page": page}, extra)
+
+    def category(
+        self,
+        category: str,
+        *,
+        site: Optional[Literal["fr", "be-fr", "be-nl", "pt", "es", "ch"]] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "best_sellers", "rating"]] = None,
+        filters: Optional[list[str]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A category's product list on Fnac (fnac.com France, fnac.be in French and Dutch, fnac.pt, fnac.es and fnac.ch), chosen with site; prices in EUR (CHF on fnac.ch). Scavio fetches the public page on request.: a product family (f...), a listing (nsh...) or a hub (shi...), by id or link, with sort, facet filters and paging on lists. Returns site, host, country, language, currency, category, url, kind (listing), title, sort, filters_requested, filters_applied [{facet_id, name, values, labels}], page, per_page, total, total_pages, has_more, count, items [{position, prid (the input of product, offers, reviews, store-stock), catalog, title, url, image, family, brand, price, currency, strike_price, discount_text, member_offer_text, store_pickup_price {price, label} (books: the in-store pickup price as shown), condition (new, like-new, very-good, good, acceptable), seller {name (returned for Fnac and professional sellers), type (fnac, professional, other), fulfilled_by_fnac}, availability_online, availability_store, delivery_text, rating, review_count, labo_fnac_score, energy_class, promotions [{code, text}], marketplace_offers [{label, count, min_price, condition}], key_specs [{label, value}]}], facets [{name, values [{filter (the input of filters), label, count, selected, available}]}], breadcrumbs [{id, name}], notes. A hub page (shi...) answers kind hub: title, count, items [{position, prid, title, url, image, price, currency, strike_price, condition, seller, availability_text, promotions, marketplace_text, section}], listings [{name, url, id, kind}] (its listings, the input of category / deals). Prices are the public prices shown to a visitor who is not logged in; strike_price is the crossed-out price as shown by Fnac; member (adherent / Fnac+) offers are the text shown, never a computed price. An unknown id is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged. fnac.com pages can take 20-60 s, the other storefronts less.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A category id as the site writes it in its links (f7795 product family, nsh130385 listing, shi59030 hub; from categories) or a link to that page.
+            site: Storefront: fr (fnac.com, default), be-fr (fr.fnac.be), be-nl (nl.fnac.be), pt (fnac.pt), es (fnac.es) or ch (fr.fnac.ch, prices in CHF, no marketplace). All others EUR. A link input decides the storefront itself.
+            sort: relevance (default), price_asc, price_desc, best_sellers or rating: the storefront's own sort options.
+            filters: Facet values to apply, as facets[].values[].filter lists them (e.g. "21!16181" or "Apple!attributes.brand__Marque"), at most 10.
+            page: Page (1-100), 20 products a page; total_pages says how deep the list goes.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("fnac_category", {"category": category, "site": site, "sort": sort, "filters": filters, "page": page}, extra)
+
+    def categories(
+        self,
+        *,
+        site: Optional[Literal["fr", "be-fr", "be-nl", "pt", "es", "ch"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The site plan of Fnac (fnac.com France, fnac.be in French and Dutch, fnac.pt, fnac.es and fnac.ch), chosen with site; prices in EUR (CHF on fnac.ch). Scavio fetches the public page on request.: sections [{title, groups [{title, links [{name, url, id, kind (listing, hub, other)}]}]}] (ids are the input of category and deals), deal_pages [{name, id, url, kind}] (Ventes Flash, Bons plans and similar pages), count, link_count, site, host, country, language, currency, notes. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged. fnac.com pages can take 20-60 s, the other storefronts less.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            site: Storefront: fr (fnac.com, default), be-fr (fr.fnac.be), be-nl (nl.fnac.be), pt (fnac.pt), es (fnac.es) or ch (fr.fnac.ch, prices in CHF, no marketplace). All others EUR. A link input decides the storefront itself.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("fnac_categories", {"site": site}, extra)
+
+    def deals(
+        self,
+        deal: str,
+        *,
+        site: Optional[Literal["fr", "be-fr", "be-nl", "pt", "es", "ch"]] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "best_sellers", "rating"]] = None,
+        filters: Optional[list[str]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A deal page of Fnac (fnac.com France, fnac.be in French and Dutch, fnac.pt, fnac.es and fnac.ch), chosen with site; prices in EUR (CHF on fnac.ch). Scavio fetches the public page on request. (Ventes Flash, Bons plans: an nsh... listing or an shi... hub, by id or link; categories deal_pages lists them): the products with their price and the crossed-out price as shown by Fnac, sort, filters and paging on listings. Returns site, host, country, language, currency, deal, url, kind (listing), title, sort, filters_requested, filters_applied [{facet_id, name, values, labels}], page, per_page, total, total_pages, has_more, count, items [{position, prid (the input of product, offers, reviews, store-stock), catalog, title, url, image, family, brand, price, currency, strike_price, discount_text, member_offer_text, store_pickup_price {price, label} (books: the in-store pickup price as shown), condition (new, like-new, very-good, good, acceptable), seller {name (returned for Fnac and professional sellers), type (fnac, professional, other), fulfilled_by_fnac}, availability_online, availability_store, delivery_text, rating, review_count, labo_fnac_score, energy_class, promotions [{code, text}], marketplace_offers [{label, count, min_price, condition}], key_specs [{label, value}]}], facets [{name, values [{filter (the input of filters), label, count, selected, available}]}], breadcrumbs [{id, name}], notes. A hub page (shi...) answers kind hub: title, count, items [{position, prid, title, url, image, price, currency, strike_price, condition, seller, availability_text, promotions, marketplace_text, section}], listings [{name, url, id, kind}] (its listings, the input of category / deals). Prices are the public prices shown to a visitor who is not logged in; strike_price is the crossed-out price as shown by Fnac; member (adherent / Fnac+) offers are the text shown, never a computed price. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged. fnac.com pages can take 20-60 s, the other storefronts less.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            deal: A deal page id (nsh... listing or shi... hub; categories deal_pages lists them, e.g. Ventes Flash, Bons plans) or a link to that page.
+            site: Storefront: fr (fnac.com, default), be-fr (fr.fnac.be), be-nl (nl.fnac.be), pt (fnac.pt), es (fnac.es) or ch (fr.fnac.ch, prices in CHF, no marketplace). All others EUR. A link input decides the storefront itself.
+            sort: relevance (default), price_asc, price_desc, best_sellers or rating: the storefront's own sort options.
+            filters: Facet values to apply, as facets[].values[].filter lists them (e.g. "21!16181" or "Apple!attributes.brand__Marque"), at most 10.
+            page: Page (1-100), 20 products a page; total_pages says how deep the list goes.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("fnac_deals", {"deal": deal, "site": site, "sort": sort, "filters": filters, "page": page}, extra)
+
+    def product(
+        self,
+        prid: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        site: Optional[Literal["fr", "be-fr", "be-nl", "pt", "es", "ch"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product on Fnac (fnac.com France, fnac.be in French and Dutch, fnac.pt, fnac.es and fnac.ch), chosen with site; prices in EUR (CHF on fnac.ch). Scavio fetches the public page on request. by prid or link: site, host, country, language, currency, prid_requested, prid_matches, prid, title, url, brand, ean, sku, product_type, authors (books), images, breadcrumbs [{name, url}], price, currency, strike_price, price_labels, eco_part {amount, text} (the environmental fee included in the price, as shown), store_pickup_price {price, label} (books: -5% in-store pickup price as shown), condition, seller {name, type, fulfilled_by_fnac}, availability {status, online_text, ship_text, store_text, store_pickup_text}, delivery_options [{name, price_text, date_text}], marketplace {offers [{label, count, min_price, condition}] (e.g. "40 occasions dès 403,99 €"), featured_offers [{seller {name, rating, sales_count, name_withheld}, condition, condition_label, price, strike_price, badge, delivery_text}]}, rating, review_count, rating_histogram [{stars, count}], labo_fnac_score, energy_class, specs [{label, value}], variants [{name, selected, options [{label, prid, url, selected, available}]}], promotions (offer texts as shown, incl. member offers), notes. Prices are the public prices shown to a visitor who is not logged in; strike_price is the crossed-out price as shown by Fnac; member (adherent / Fnac+) offers are the text shown, never a computed price. An unknown prid is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged. fnac.com pages can take 20-60 s, the other storefronts less.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            prid: Fnac product number (items[].prid, the digits after /a in a product link).
+            url: Or a product link on any of the storefronts (a link whose path holds /a<prid>); the link decides the storefront.
+            site: Storefront: fr (fnac.com, default), be-fr (fr.fnac.be), be-nl (nl.fnac.be), pt (fnac.pt), es (fnac.es) or ch (fr.fnac.ch, prices in CHF, no marketplace). All others EUR. A link input decides the storefront itself.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("fnac_product", {"prid": prid, "url": url, "site": site}, extra)
+
+    def offers(
+        self,
+        prid: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        site: Optional[Literal["fr", "be-fr", "be-nl", "pt", "es", "ch"]] = None,
+        condition: Optional[Literal["all", "new", "used"]] = None,
+        sort: Optional[Literal["relevance", "best_sellers", "price_asc", "price_desc", "seller_rating", "delivery_time"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The marketplace offers of one product on Fnac (fnac.com France, fnac.be in French and Dutch, fnac.pt, fnac.es and fnac.ch), chosen with site; prices in EUR (CHF on fnac.ch). Scavio fetches the public page on request. (not fnac.ch: no marketplace there), 10 a page, filtered by condition (all, new, used) and sorted as the site sorts them: site, host, country, language, currency, prid, product_url, condition, sort, page, per_page, total_pages, has_more, count, conditions [{condition, label, available, selected}], offers [{position, seller {name, rating, review_count, name_withheld}, condition (new, used, refurbished), condition_label, price, strike_price, badge, delivery_text, shipping_fee, shipping_text}], notes. Seller names are returned on new and refurbished offers; on used offers the name is withheld (private individuals can sell used items). 1 credit. Failed calls and refused inputs are not charged; a not-found is charged. fnac.com pages can take 20-60 s, the other storefronts less.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            prid: Fnac product number (items[].prid, the digits after /a in a product link).
+            url: Or a product link on any of the storefronts (a link whose path holds /a<prid>); the link decides the storefront.
+            site: Storefront: fr (fnac.com, default), be-fr (fr.fnac.be), be-nl (nl.fnac.be), pt (fnac.pt), es (fnac.es) or ch (fr.fnac.ch, prices in CHF, no marketplace). All others EUR. A link input decides the storefront itself.
+            condition: all (default), new or used (the site's Occasion filter, which includes refurbished offers).
+            sort: relevance (default), best_sellers, price_asc, price_desc, seller_rating or delivery_time.
+            page: Page (1-50), 10 offers a page.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("fnac_offers", {"prid": prid, "url": url, "site": site, "condition": condition, "sort": sort, "page": page}, extra)
+
+    def reviews(
+        self,
+        prid: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        site: Optional[Literal["fr", "be-fr", "be-nl", "pt", "es", "ch"]] = None,
+        sort: Optional[Literal["newest", "most_helpful", "rating_desc", "rating_asc"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Customer reviews of one product on Fnac (fnac.com France, fnac.be in French and Dutch, fnac.pt, fnac.es and fnac.ch), chosen with site; prices in EUR (CHF on fnac.ch). Scavio fetches the public page on request., 10 a page, sorted newest, most_helpful, rating_desc or rating_asc: site, host, country, language, currency, prid, product_title, rating, review_count, histogram [{stars, count}], sort, page, per_page, total_pages, has_more, count, reviews [{id, rating, title, text, verified, origin_label, posted_date, purchase_date, trust_status, helpful_yes, helpful_no}], notes. Reviewer names and profile links are never returned. 2 credits. Failed calls and refused inputs are not charged; a not-found is charged. fnac.com pages can take 20-60 s, the other storefronts less.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            prid: Fnac product number (items[].prid, the digits after /a in a product link).
+            url: Or a product link on any of the storefronts (a link whose path holds /a<prid>); the link decides the storefront.
+            site: Storefront: fr (fnac.com, default), be-fr (fr.fnac.be), be-nl (nl.fnac.be), pt (fnac.pt), es (fnac.es) or ch (fr.fnac.ch, prices in CHF, no marketplace). All others EUR. A link input decides the storefront itself.
+            sort: newest (default), most_helpful, rating_desc or rating_asc.
+            page: Page (1-500), 10 reviews a page.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("fnac_reviews", {"prid": prid, "url": url, "site": site, "sort": sort, "page": page}, extra)
+
+    def store_stock(
+        self,
+        prid: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        site: Optional[Literal["fr", "be-fr", "be-nl", "pt", "es", "ch"]] = None,
+        latitude: Optional[float] = None,
+        longitude: Optional[float] = None,
+        postcode: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """In-store availability of one product at the Fnac stores nearest a point (latitude + longitude) or a postcode, on Fnac (fnac.com France, fnac.be in French and Dutch, fnac.pt, fnac.es and fnac.ch), chosen with site; prices in EUR (CHF on fnac.ch). Scavio fetches the public page on request.: site, host, country, language, currency, prid, latitude, longitude, postcode, count, availability_counts, stores [{store_id, name, address_lines, postcode, city, latitude, longitude, distance_text, distance_km, phone (store switchboard), opening_hours_text, exceptional_hours_text, store_type, url, stock_label (as the store writes it), availability_status (as the site writes it: CandC, Few, InStore, NotAvailable, NoStoreStock), pickup_label, can_reserve}], notes. A postcode is located through the site's own store finder (same price). An unknown postcode is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged. fnac.com pages can take 20-60 s, the other storefronts less.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            prid: Fnac product number (items[].prid, the digits after /a in a product link).
+            url: Or a product link on any of the storefronts (a link whose path holds /a<prid>); the link decides the storefront.
+            site: Storefront: fr (fnac.com, default), be-fr (fr.fnac.be), be-nl (nl.fnac.be), pt (fnac.pt), es (fnac.es) or ch (fr.fnac.ch, prices in CHF, no marketplace). All others EUR. A link input decides the storefront itself.
+            latitude: Latitude of the point to search around (with longitude).
+            longitude: Longitude (with latitude).
+            postcode: Or a postcode of the storefront's country (75001, 1000, 28013, 1200-195, 1201), located through the site's own store finder.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("fnac_store_stock", {"prid": prid, "url": url, "site": site, "latitude": latitude, "longitude": longitude, "postcode": postcode}, extra)
+
+    def stores(
+        self,
+        *,
+        site: Optional[Literal["fr", "be-fr", "be-nl", "pt", "es", "ch"]] = None,
+        latitude: Optional[float] = None,
+        longitude: Optional[float] = None,
+        postcode: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The Fnac stores nearest a point (latitude + longitude) or a postcode, on Fnac (fnac.com France, fnac.be in French and Dutch, fnac.pt, fnac.es and fnac.ch), chosen with site; prices in EUR (CHF on fnac.ch). Scavio fetches the public page on request.: site, host, country, language, currency, latitude, longitude, postcode, count, stores [{store_id, name, address_lines, postcode, city, latitude, longitude, distance_text, distance_km, phone (store switchboard), opening_hours_text, exceptional_hours_text, store_type, url}], notes. An unknown postcode is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged. fnac.com pages can take 20-60 s, the other storefronts less.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            site: Storefront: fr (fnac.com, default), be-fr (fr.fnac.be), be-nl (nl.fnac.be), pt (fnac.pt), es (fnac.es) or ch (fr.fnac.ch, prices in CHF, no marketplace). All others EUR. A link input decides the storefront itself.
+            latitude: Latitude of the point to search around (with longitude).
+            longitude: Longitude (with latitude).
+            postcode: Or a postcode of the storefront's country (75001, 1000, 28013, 1200-195, 1201), located through the site's own store finder.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("fnac_stores", {"site": site, "latitude": latitude, "longitude": longitude, "postcode": postcode}, extra)
+
+class _DartyNamespace:
+    """Darty (darty.com, France) search, category, categories, deals, product, offers, reviews, store_stock, store, stores and suggestions endpoints; prices with the strike price and its label as shown by Darty, marketplace offers, reviews after purchase or long term, click and collect availability near a French postcode. France, EUR. 1 credit; offers 2."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "rating", "newest"]] = None,
+        page: Optional[int] = None,
+        filters: Optional[dict[str, Any]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search Darty (darty.com, France, prices in EUR). Scavio fetches the public Darty page on request. query, sort (relevance, price_asc, price_desc, rating, newest), page, filters (facet values from a previous answer). Returns store, country, currency, language, query, sort, filters, title, page, page_size (30), total, total_pages, has_more, count, items [{position, codic (the input of product, offers, reviews and store-stock), title, family, url, image, seller, sold_by_darty, seller_origin, condition, price, currency, strike_price (the struck-through price as shown by Darty), strike_price_label (verbatim, e.g. Prix le plus bas sur 30j), strike_price_note (Darty's explanation, verbatim), promo_badge {label, discount} (as shown, e.g. Bon Plan 17%), rating, review_count, energy_class, labels (e.g. Choix technicien), delivery {promise, price_text, install}, commercial_offers, all_offers_from (the lowest offer on the offers page, as shown)}], facets [{id, name, values [{name, url, filter, selected}]}] (send a value's filter back as filters), notes. A search with no match answers 200 with count 0. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search text, as typed in the site's search box.
+            sort: relevance (default, the site's own order), price_asc, price_desc, rating or newest.
+            page: Page (default 1), 30 products a page; total_pages says how deep the list goes.
+            filters: Filters from a previous answer's facets[].values[].filter (e.g. {"cat": "29052"}, {"m": "SAMSU"}, {"avis": "400"}). Keys: cat, univ, m, c, cfid, avis, state, flag, prix_barre.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("darty_search", {"query": query, "sort": sort, "page": page, "filters": filters}, extra)
+
+    def category(
+        self,
+        url: str,
+        *,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "rating", "newest"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Darty category's products by category link, with sort and paging (Darty (darty.com, France, prices in EUR). Scavio fetches the public Darty page on request.): store, country, currency, language, url, sort, title, page, page_size (30), total, total_pages, has_more, count, items [{position, codic (the input of product, offers, reviews and store-stock), title, family, url, image, seller, sold_by_darty, seller_origin, condition, price, currency, strike_price (the struck-through price as shown by Darty), strike_price_label (verbatim, e.g. Prix le plus bas sur 30j), strike_price_note (Darty's explanation, verbatim), promo_badge {label, discount} (as shown, e.g. Bon Plan 17%), rating, review_count, energy_class, labels (e.g. Choix technicien), delivery {promise, price_text, install}, commercial_offers, all_offers_from (the lowest offer on the offers page, as shown)}], breadcrumbs [{position, name, url}], subcategories [{name, url}], facets [{id, name, values [{name, url, filter, selected}]}] (a value's url is itself a category input), notes. A link the site does not have is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A Darty category link (…/index.html), one of its facet or brand pages (filtre__…, marque__…), or a link from facets / sort_options (https://www.darty.com/nav/extra/list?cat=…).
+            sort: relevance (default, the site's own order), price_asc, price_desc, rating or newest.
+            page: Page (default 1), 30 products a page; total_pages says how deep the list goes.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("darty_category", {"url": url, "sort": sort, "page": page}, extra)
+
+    def categories(
+        self,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Darty's categories (Darty (darty.com, France, prices in EUR). Scavio fetches the public Darty page on request.): with no url, the site plan: groups [{name, links [{name, url}]}]; with a category url: title, total_products, breadcrumbs, subcategories [{name, url}]. Every link is an input of category. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A Darty category link to list its subcategories; leave out for Darty's site plan (groups of category links).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("darty_categories", {"url": url}, extra)
+
+    def deals(
+        self,
+        url: str,
+        *,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "rating", "newest"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A Darty category's Bons Plans page (products with a promotion running), by category link, with sort and paging (Darty (darty.com, France, prices in EUR). Scavio fetches the public Darty page on request.): store, country, currency, language, url, category_url, sort, title, page, page_size (30), total, total_pages, has_more, count, items [{position, codic (the input of product, offers, reviews and store-stock), title, family, url, image, seller, sold_by_darty, seller_origin, condition, price, currency, strike_price (the struck-through price as shown by Darty), strike_price_label (verbatim, e.g. Prix le plus bas sur 30j), strike_price_note (Darty's explanation, verbatim), promo_badge {label, discount} (as shown, e.g. Bon Plan 17%), rating, review_count, energy_class, labels (e.g. Choix technicien), delivery {promise, price_text, install}, commercial_offers, all_offers_from (the lowest offer on the offers page, as shown)}], breadcrumbs, subcategories, facets [{id, name, values [{name, url, filter, selected}]}], notes. A category without a Bons Plans page is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A Darty category link (…/index.html): deals reads that category's Bons Plans page.
+            sort: relevance (default, the site's own order), price_asc, price_desc, rating or newest.
+            page: Page (default 1), 30 products a page; total_pages says how deep the list goes.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("darty_deals", {"url": url, "sort": sort, "page": page}, extra)
+
+    def product(
+        self,
+        codic: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Darty product in full, by codic or link (Darty (darty.com, France, prices in EUR). Scavio fetches the public Darty page on request.): store, country, currency, language, codic_requested, codic, ean, title, model, brand, family, condition, url, price, currency, strike_price (the struck-through price as shown by Darty), strike_price_label (verbatim, e.g. Prix le plus bas sur 30j), strike_price_note (Darty's explanation, verbatim), promo_badge {label, discount} (as shown, e.g. Bon Plan 17%), amount_saved_text, eco_part, eco_part_text (eco-participation included), private_copy_levy, private_copy_levy_text, availability, stock_text, seller, sold_by_darty, seller_rating, seller_origin, ships_from, rating, review_count, energy_class, durability_index, repairability_index, labels, highlights, delivery {promise, options [{type, date, price_text}]}, click_and_collect {store, pickup_text, one_hour_pickup}, other_offer {label (e.g. Reconditionné), price, condition, saving_text, url}, all_offers {from_price, url}, commercial_offers, specs [{name, value}], breadcrumbs, images, offers_url, notes. A codic the site does not have is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            codic: A Darty product code (items[].codic): digits for Darty's own range (e.g. 7460252), MC + digits for a marketplace listing.
+            url: Or a darty.com product link (https://www.darty.com/nav/achat/…/<product>.html).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("darty_product", {"codic": codic, "url": url}, extra)
+
+    def offers(
+        self,
+        codic: Union[str, int],
+        *,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "seller_rating", "delivery"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Every offer on a Darty product's offers page (Darty and marketplace sellers; new, refurbished and used), by codic, with sort (Darty (darty.com, France, prices in EUR). Scavio fetches the public Darty page on request.): store, country, currency, language, codic, sort, title, family, url, product_url, counts {all, new, refurbished, used}, count, offers [{position, seller, seller_id, sold_by_darty, seller_rating, seller_origin, condition, condition_group (new, refurbished or used), description, price, currency, strike_price (the struck-through price as shown by Darty), strike_price_label (verbatim, e.g. Prix le plus bas sur 30j), strike_price_note (Darty's explanation, verbatim), promo_badge {label, discount} (as shown, e.g. Bon Plan 17%), eco_part_text, shipped_by, services, delivery {promise, price_text}, click_and_collect {store, pickup_text}, offer_id, offer_codic, url}], notes. 2 credits. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            codic: A Darty product code (items[].codic): digits for Darty's own range (e.g. 7460252), MC + digits for a marketplace listing.
+            sort: relevance (default, the site's own ranking), price_asc, price_desc, seller_rating or delivery.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("darty_offers", {"codic": codic, "sort": sort}, extra)
+
+    def reviews(
+        self,
+        codic: Union[str, int],
+        *,
+        type: Optional[Literal["after_purchase", "long_term"]] = None,
+        sort: Optional[Literal["newest", "oldest", "rating_desc", "rating_asc"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A Darty product's customer reviews, by codic: after_purchase (Avis après achat, default) or long_term (Avis longue durée), with sort and paging, 20 a page (Darty (darty.com, France, prices in EUR). Scavio fetches the public Darty page on request.): store, country, currency, language, codic, type, sort, page, page_size, kind, rating, total, total_pages, has_more, recommend_percent, criteria [{name, score}], count, reviews [{rating, title, text, date, date_text, purchase_date, purchase_channel, mastery_level, pros, cons}], notes. Reviewer first names and postcodes are not returned. A product with no review of that type answers 200 with count 0. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            codic: A Darty product code (items[].codic): digits for Darty's own range (e.g. 7460252), MC + digits for a marketplace listing.
+            type: after_purchase (default): Avis après achat. long_term: Avis longue durée (reviews posted after months of use).
+            sort: newest (default), oldest, rating_desc or rating_asc.
+            page: Page (default 1), 20 reviews a page.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("darty_reviews", {"codic": codic, "type": type, "sort": sort, "page": page}, extra)
+
+    def store_stock(
+        self,
+        codic: Union[str, int],
+        zip_code: Union[str, int],
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Click and collect for one Darty product near a French postcode, per store (Darty (darty.com, France, prices in EUR). Scavio fetches the public Darty page on request.): store, country, currency, language, codic, zip_code, count, stores [{position, store_code, name, address, distance_text, distance_km, pickup_text (as shown, e.g. Retrait en 1h or Retrait le 08/12/2026 dès 14:00), one_hour_pickup (in that store's stock), pickup_date, pickup_time, model_on_display (Modèle visible en magasin), display_text}], more_stores_on_site, product_url, notes. Nothing is reserved. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            codic: A Darty product code (items[].codic): digits for Darty's own range (e.g. 7460252), MC + digits for a marketplace listing.
+            zip_code: A French postcode (5 digits).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("darty_store_stock", {"codic": codic, "zip_code": zip_code}, extra)
+
+    def store(
+        self,
+        store_code: Union[str, int],
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Darty store by store code (Darty (darty.com, France, prices in EUR). Scavio fetches the public Darty page on request.): store, country, currency, language, store_code, name, address, phone (the line Darty publishes for the store), phone_text, store_page, open_now_text, hours [{day, hours, closed}], special_hours [{day, date, hours, closed}], transit, notes. A code the site does not have is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            store_code: A Darty store code (store-stock stores[].store_code).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("darty_store", {"store_code": store_code}, extra)
+
+    def stores(
+        self,
+        *,
+        region: Optional[str] = None,
+        city: Optional[str] = None,
+        url: Optional[str] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Darty's store directory by region, department or city (Darty (darty.com, France, prices in EUR). Scavio fetches the public Darty page on request.): store, country, currency, language, area, url, title, page, page_size, total, has_more, count, stores [{position, directory_id, name, address {street, postal_code, city, country_code}, latitude, longitude, phone, hours [{day, open, close}], status_text, store_page}], regions, departments, cities, top_cities [{name, region or city, url}], notes. With no input: the regions and main cities. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            region: A region slug (regions[].region), optionally with a department: auvergne-rhone-alpes/rhone.
+            city: A city slug (cities[].city or top_cities[].city, e.g. lyon).
+            url: Or a magasin.darty.com directory link.
+            page: Page of a region or department (50 stores a page).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("darty_stores", {"region": region, "city": city, "url": url, "page": page}, extra)
+
+    def suggestions(
+        self,
+        query: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Darty's search box suggestions for the start of a search (Darty (darty.com, France, prices in EUR). Scavio fetches the public Darty page on request.): store, country, currency, language, query, count, terms (suggested searches), products_count, products [{position, codic, title, family, url, image, price, currency, strike_price, strike_price_label, strike_price_note}], notes. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: The start of a search, as typed.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("darty_suggestions", {"query": query}, extra)
+
+class _CurrysNamespace:
+    """Currys (currys.co.uk, GBP, and currys.ie, EUR) search, category, product, reviews, stores, suggestions and categories endpoints; prices with was and save texts verbatim with the date window Currys shows, stores near a latitude and longitude. No delivery or store stock. country gb or ie. 1 credit; search 2."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        country: Optional[Literal["gb", "ie"]] = None,
+        sort: Optional[Literal["best_match", "price_asc", "price_desc", "rating", "newest"]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[Literal[20, 30, 50]] = None,
+        brand: Optional[str] = None,
+        type: Optional[str] = None,
+        min_rating: Optional[int] = None,
+        price_min: Optional[Union[float, str]] = None,
+        price_max: Optional[Union[float, str]] = None,
+        filters: Optional[list[dict[str, str]]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search products on Currys (currys.co.uk, Great Britain, GBP) or Currys Ireland (currys.ie, EUR), chosen with country. Scavio fetches the public page on request. by keywords, with a sort (best_match, price_asc, price_desc, rating, newest), page and page size (20 / 30 / 50) and filters (brand, type, min_rating, price range in GBP / EUR, other facet values). A term Currys sends to a category page (e.g. "fridge freezer") returns that category's listing, with redirected_to_category {path, name, category_id}. Returns country, site, currency, query, sort, filters, options_applied, redirected_to_category, page, page_size, total, total_pages, has_more, count, items [{position, id (8 digits, the input of product and reviews), name, brand, product_code, ean, price (the selling price the page shows), price_text, currency, save_text and was_price_text verbatim as shown by Currys (with the reference period Currys prints), was_price, monthly_credit_text, rating, review_count, key_features [{name, value}], offer, more_offers, energy_class, energy_label_url, product_fiche_url, delivery_available, collection_available, category_path, condition (new or refurbished, from the name), condition_grade, image, url}], facets [{key, label, param, values [{label, value, count, selected}]}] (brand / type / rating values are the inputs of brand / type / min_rating; other facets go in filters as {param, value}; price values carry price_min / price_max; browse-by-category values carry a category path), notes. Delivery options by postcode and store stock / click & collect are not available. 2 credits. Failed calls and refused inputs are not charged; a not-found is charged 1 credit.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, as typed in the Currys search box.
+            country: gb (default; currys.co.uk, GBP) or ie (currys.ie, EUR).
+            sort: best_match, price_asc, price_desc, rating (customer rating) or newest. Without it: the site's own order.
+            page: Page (1-200).
+            page_size: Products per page: 20 (default), 30 or 50.
+            brand: A brand as the brand facet writes it (facets[] key by-brand, values[].value, e.g. SAMSUNG).
+            type: A product type as the type facet writes it (facets[] key type, values[].value).
+            min_rating: Customer rating of at least this many stars (1-5).
+            price_min: Lowest price in the market's currency (GBP / EUR).
+            price_max: Highest price in the market's currency (GBP / EUR).
+            filters: Other facet values: {param, value} from facets[].param and facets[].values[].value (e.g. {param: "searchFilter14", value: "8 kg"}), one value per facet, at most 6.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("currys_search", {"query": query, "country": country, "sort": sort, "page": page, "page_size": page_size, "brand": brand, "type": type, "min_rating": min_rating, "price_min": price_min, "price_max": price_max, "filters": filters}, extra)
+
+    def category(
+        self,
+        category: str,
+        *,
+        country: Optional[Literal["gb", "ie"]] = None,
+        sort: Optional[Literal["best_match", "price_asc", "price_desc", "rating", "newest"]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[Literal[20, 30, 50]] = None,
+        brand: Optional[str] = None,
+        type: Optional[str] = None,
+        min_rating: Optional[int] = None,
+        price_min: Optional[Union[float, str]] = None,
+        price_max: Optional[Union[float, str]] = None,
+        filters: Optional[list[dict[str, str]]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A product listing on Currys (currys.co.uk, Great Britain, GBP) or Currys Ireland (currys.ie, EUR), chosen with country. Scavio fetches the public page on request.: a category path or link (categories), a brand page or a deals page, with the same sort, paging and filters as search. Returns country, site, currency, category {path, name, category_id, url}, sort, filters, page, page_size, total, total_pages, has_more, count, items [{position, id (8 digits, the input of product and reviews), name, brand, product_code, ean, price (the selling price the page shows), price_text, currency, save_text and was_price_text verbatim as shown by Currys (with the reference period Currys prints), was_price, monthly_credit_text, rating, review_count, key_features [{name, value}], offer, more_offers, energy_class, energy_label_url, product_fiche_url, delivery_available, collection_available, category_path, condition (new or refurbished, from the name), condition_grade, image, url}], facets [{key, label, param, values [{label, value, count, selected}]}] (brand / type / rating values are the inputs of brand / type / min_rating; other facets go in filters as {param, value}; price values carry price_min / price_max; browse-by-category values carry a category path), notes. A path that is not a product listing is a charged 404. Delivery options by postcode and store stock / click & collect are not available. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged 1 credit.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A listing path (categories groups[].categories[].path, search facets browse-by-category values[].value) or a currys.co.uk / currys.ie listing link. Brand pages (/tv-and-audio/televisions/tvs/sony) and deal pages (/epic-deals/tvs-epic-deals) work too.
+            country: gb (default; currys.co.uk, GBP) or ie (currys.ie, EUR).
+            sort: best_match, price_asc, price_desc, rating (customer rating) or newest. Without it: the site's own order.
+            page: Page (1-200).
+            page_size: Products per page: 20 (default), 30 or 50.
+            brand: A brand as the brand facet writes it (facets[] key by-brand, values[].value, e.g. SAMSUNG).
+            type: A product type as the type facet writes it (facets[] key type, values[].value).
+            min_rating: Customer rating of at least this many stars (1-5).
+            price_min: Lowest price in the market's currency (GBP / EUR).
+            price_max: Highest price in the market's currency (GBP / EUR).
+            filters: Other facet values: {param, value} from facets[].param and facets[].values[].value (e.g. {param: "searchFilter14", value: "8 kg"}), one value per facet, at most 6.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("currys_category", {"category": category, "country": country, "sort": sort, "page": page, "page_size": page_size, "brand": brand, "type": type, "min_rating": min_rating, "price_min": price_min, "price_max": price_max, "filters": filters}, extra)
+
+    def product(
+        self,
+        id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["gb", "ie"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product on Currys (currys.co.uk, Great Britain, GBP) or Currys Ireland (currys.ie, EUR), chosen with country. Scavio fetches the public page on request. by its 8-digit id or link: country, site, currency, id_requested, id_matches, id, product_code, name, brand, ean, category_id, price (the selling price the page shows), price_text, currency, save_text and was_price_text verbatim as shown by Currys (with the reference period Currys prints), was_price, monthly_credit_text, offers (the deals the page lists), availability, delivery_methods, delivery_available, collection_available, delivery_rates [{label, price}], return_days, condition, condition_grade, rating, review_count, energy_class, energy_label_url, product_fiche_url, care_plans [{name, price}], installation_options [{name, price, price_text}], variants [{id, name, size, color, price, url}], varies_by, specifications [{group, items [{name, value}]}], images, breadcrumbs, url, notes. An unknown id is a charged 404. Delivery options by postcode and store stock / click & collect are not available. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged 1 credit.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: An 8-digit Currys product id (items[].id). id or url is required.
+            url: A currys.co.uk or currys.ie product link, instead of id (the link decides the market).
+            country: gb (default; currys.co.uk, GBP) or ie (currys.ie, EUR).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("currys_product", {"id": id, "url": url, "country": country}, extra)
+
+    def reviews(
+        self,
+        id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["gb", "ie"]] = None,
+        sort: Optional[Literal["newest", "highest_rating", "lowest_rating"]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[Literal[20, 50]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A product's public customer reviews on Currys (currys.co.uk, Great Britain, GBP) or Currys Ireland (currys.ie, EUR), chosen with country. Scavio fetches the public page on request., by id or link, with a sort (newest, highest_rating, lowest_rating) and paging: country, site, currency, product_id, sort, page, page_size, total, total_pages, has_more, count, summary {average_rating, review_count, star_counts {5..1}, attribute_ratings}, reviews [{id, rating, text, created_at, helpful_votes, verified_purchase, attribute_ratings [{name, rating, max}], product_name, locale, source}], notes. Reviewer names and locations are never returned. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged 1 credit.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: An 8-digit Currys product id. id or url is required.
+            url: A currys.co.uk or currys.ie product link, instead of id.
+            country: gb (default; currys.co.uk, GBP) or ie (currys.ie, EUR).
+            sort: newest (default), highest_rating or lowest_rating.
+            page: Page (1-500).
+            page_size: Reviews per page: 20 (default) or 50.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("currys_reviews", {"id": id, "url": url, "country": country, "sort": sort, "page": page, "page_size": page_size}, extra)
+
+    def stores(
+        self,
+        lat: Union[float, str],
+        lng: Union[float, str],
+        *,
+        country: Optional[Literal["gb", "ie"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Currys stores near a point (lat / lng in decimal degrees), ordered by distance, from the store finder of Currys (currys.co.uk, Great Britain, GBP) or Currys Ireland (currys.ie, EUR), chosen with country. Scavio fetches the public page on request.: country, site, currency, lat, lng, site_radius, count, stores [{position, id, name, address {line1, line2, city, postcode, country}, latitude, longitude, distance_miles, today_hours, hours, services, closure_dates, collection_only, url}], notes. The store finder takes coordinates, not a postcode. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged 1 credit.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            lat: Latitude in decimal degrees.
+            lng: Longitude in decimal degrees.
+            country: gb (default; currys.co.uk, GBP) or ie (currys.ie, EUR).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("currys_stores", {"lat": lat, "lng": lng, "country": country}, extra)
+
+    def suggestions(
+        self,
+        query: str,
+        *,
+        country: Optional[Literal["gb", "ie"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The search box's suggestions on Currys (currys.co.uk, Great Britain, GBP) or Currys Ireland (currys.ie, EUR), chosen with country. Scavio fetches the public page on request. for typed text: country, site, currency, query, count, categories [{name, url, path}], products [{position, id, name, price, price_text, currency, rating, review_count, condition, condition_grade, image, url}], pages [{title, url}], notes. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged 1 credit.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: What a visitor has typed in the search box.
+            country: gb (default; currys.co.uk, GBP) or ie (currys.ie, EUR).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("currys_suggestions", {"query": query, "country": country}, extra)
+
+    def categories(
+        self,
+        *,
+        country: Optional[Literal["gb", "ie"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The category menu of Currys (currys.co.uk, Great Britain, GBP) or Currys Ireland (currys.ie, EUR), chosen with country. Scavio fetches the public page on request.: country, site, currency, count, groups [{key, name, path, url, categories [{name, id, path, url, children [...]}]}], notes. path is the input of category. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged 1 credit.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            country: gb (default; currys.co.uk, GBP) or ie (currys.ie, EUR).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("currys_categories", {"country": country}, extra)
+
+class _PcComponentesNamespace:
+    """PcComponentes (pccomponentes.com and its pt, fr, it, de and be storefronts) search, product, reviews, categories, category, brand, deals and seller endpoints; prices in EUR with the strike price and the site's own 30, 60 and 90-day lows as shown, marketplace offers and Spain store stock on product. Deals on es only. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "best_selling", "discount", "top_rated", "newest"]] = None,
+        page: Optional[int] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        condition: Optional[Literal["new", "refurbished"]] = None,
+        seller_type: Optional[Literal["pccomponentes", "marketplace"]] = None,
+        brands: Optional[list[Union[str, int]]] = None,
+        country: Optional[Literal["es", "pt", "fr", "it", "de", "be"]] = None,
+        language: Optional[Literal["es", "pt", "fr", "it", "de", "nl"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search PcComponentes (pccomponentes.com, Spain's PC-hardware and electronics store, and its storefronts in Portugal, France, Italy, Germany and Belgium). Scavio fetches the public page on request. By keyword, 40 per page, with the site's sorts and its price range, condition (new / refurbished), seller type (PcComponentes / marketplace) and brand filters. Returns query, country, language, locale, currency (EUR), site, url, page, page_size, sort, total, total_pages, has_more, count, items [{position, product_id, name, brand, mpn, url, slug, condition (new, refurbished), refurbished_grade, price, currency, strike_price, discount_percent, discount_amount, lowest_prices, price_badges, deal_labels, shipping_cost, free_shipping, delivery {from, to}, rating (0-5), rating_count, seller (business name), sold_by_pccomponentes, category {id, name, slug}, top_attributes, variants [{axis, values [{name, slug}]}], image}], facets {price_range, categories, brands [{id, name, slug, count}], condition, seller_type}, filters_applied. PcComponentes may narrow a keyword to one category on its own: filters_applied.categories says so. Prices are EUR including VAT. strike_price, discount_percent, lowest_prices {all_time, last_30_days, last_60_days, last_90_days} and price_badges are reference and lowest-price figures as shown by PcComponentes, copied as shown. 1 credit. A not-found is charged; failed calls and refused inputs are not. Usually 2-15 s.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search keywords, as a shopper types them (a product id also works).
+            sort: relevance (default), price_asc, price_desc, best_selling, discount (largest discount as shown), top_rated or newest.
+            page: Page, 1-based (total_pages in the answer).
+            price_min: Lowest price in EUR.
+            price_max: Highest price in EUR.
+            condition: new: new products; refurbished: refurbished units.
+            seller_type: Products sold by PcComponentes, or by marketplace sellers.
+            brands: Brand ids as facets.brands[].id lists them (e.g. 486 for Crucial).
+            country: Storefront: es (pccomponentes.com, the default), pt (.pt), fr (.fr), it (.it), de (.de) or be (.be). Prices, sellers, delivery text and product links differ per storefront.
+            language: For country be: nl (the default) or fr (the French Belgian storefront). Other countries have one language each.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("pccomponentes_search", {"query": query, "sort": sort, "page": page, "price_min": price_min, "price_max": price_max, "condition": condition, "seller_type": seller_type, "brands": brands, "country": country, "language": language}, extra)
+
+    def product(
+        self,
+        product_id: Optional[Union[str, int]] = None,
+        *,
+        slug: Optional[str] = None,
+        url: Optional[str] = None,
+        refurbished: Optional[str] = None,
+        country: Optional[Literal["es", "pt", "fr", "it", "de", "be"]] = None,
+        language: Optional[Literal["es", "pt", "fr", "it", "de", "nl"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product of PcComponentes (pccomponentes.com, Spain's PC-hardware and electronics store, and its storefronts in Portugal, France, Italy, Germany and Belgium). Scavio fetches the public page on request. By product_id, slug or link, on any storefront. Returns country, language, locale, currency (EUR), site, product_id, name, url, slug, ean, mpn, brand, category, department, breadcrumbs, condition, refurbished_grade, defect_detail (refurbished units), highlights, price, strike_price {price, type (PVPR: the recommended retail price), discount_percent, discount_amount, valid_until}, msrp, lowest_prices {last_30_days, last_60_days, last_90_days, all_time, previous_price} (as shown by PcComponentes), price_badges, in_stock, stock_units (PcComponentes' own exact units; negative = backorder), backorder, delivery {from, to, text}, shipping_cost, free_shipping, energy_label {class, label_image, label, product_information_sheet}, attributes, specs [{name, value}], offers [{seller (business name), seller_slug, sold_by_pccomponentes, buy_box, seller_rating, seller_rating_count, condition, price, price_excl_vat, vat_percent, shipping_from, free_shipping, delivery, availability, stock_units, quantity}] (every seller offer on the page), store_stock [{store, in_stock}] (the six Spanish shops, on country es), rating (0-5), rating_10, rating_count, reviews_with_text, recommend_count, rating_breakdown, review_summary (PcComponentes' own pros / cons summary), questions_total, questions (up to 16, as the product page carries them, with answers, no names), faqs, variants, images, other_markets [{country, language, url}]. Offers and store stock come with the product (no separate endpoints). Prices are EUR including VAT. strike_price, discount_percent, lowest_prices {all_time, last_30_days, last_60_days, last_90_days} and price_badges are reference and lowest-price figures as shown by PcComponentes, copied as shown. 1 credit. A not-found is charged; failed calls and refused inputs are not. Usually 2-15 s.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            product_id: The PcComponentes product id (items[].product_id). The same on every storefront.
+            slug: The product slug on the requested storefront (items[].slug). Slugs differ per storefront.
+            url: A product link on any PcComponentes storefront (items[].url). With a different country, the same product on that storefront is returned.
+            refurbished: A refurbished unit's grade as a card's link carries it (?refurbished=<grade>). With product_id, the refurbished card is chosen.
+            country: Storefront: es (pccomponentes.com, the default), pt (.pt), fr (.fr), it (.it), de (.de) or be (.be). Prices, sellers, delivery text and product links differ per storefront.
+            language: For country be: nl (the default) or fr (the French Belgian storefront). Other countries have one language each.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("pccomponentes_product", {"product_id": product_id, "slug": slug, "url": url, "refurbished": refurbished, "country": country, "language": language}, extra)
+
+    def reviews(
+        self,
+        product_id: Union[str, int],
+        *,
+        page: Optional[int] = None,
+        page_size: Optional[int] = None,
+        order: Optional[Literal["relevance"]] = None,
+        country: Optional[Literal["es", "pt", "fr", "it", "de", "be"]] = None,
+        language: Optional[Literal["es", "pt", "fr", "it", "de", "nl"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Customer reviews of one product of PcComponentes (pccomponentes.com, Spain's PC-hardware and electronics store, and its storefronts in Portugal, France, Italy, Germany and Belgium). Scavio fetches the public page on request. By product_id, in the site's own relevance order (the order offered), up to 50 per page. Returns country, language, locale, currency (EUR), site, product_id, order, page, page_size, count, has_more, reviews [{review_id, rating (0-5), rating_10, price_rating_10, recommended, text, advantages, disadvantages, language, original_language, machine_translated, date, likes, replies, images, product}]. No reviewer names. The total is on the product endpoint (rating_count, reviews_with_text). 1 credit. A not-found is charged; failed calls and refused inputs are not. Usually 2-15 s.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            product_id: The PcComponentes product id (items[].product_id).
+            page: Page, 1-based.
+            page_size: Reviews per page, at most 50 (default 20).
+            order: relevance: the site's own order (the order offered).
+            country: Storefront: es (pccomponentes.com, the default), pt (.pt), fr (.fr), it (.it), de (.de) or be (.be). Prices, sellers, delivery text and product links differ per storefront.
+            language: For country be: nl (the default) or fr (the French Belgian storefront). Other countries have one language each.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("pccomponentes_reviews", {"product_id": product_id, "page": page, "page_size": page_size, "order": order, "country": country, "language": language}, extra)
+
+    def categories(
+        self,
+        *,
+        country: Optional[Literal["es", "pt", "fr", "it", "de", "be"]] = None,
+        language: Optional[Literal["es", "pt", "fr", "it", "de", "nl"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The category menu of PcComponentes (pccomponentes.com, Spain's PC-hardware and electronics store, and its storefronts in Portugal, France, Italy, Germany and Belgium). Scavio fetches the public page on request. Returns country, language, locale, currency (EUR), site, count, sections, categories [{name, kind (category, brand, other), path, url, children}] as the storefront's menu shows them. Send a category path to category, a brand path to brand. 1 credit. A not-found is charged; failed calls and refused inputs are not. Usually 2-15 s.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            country: Storefront: es (pccomponentes.com, the default), pt (.pt), fr (.fr), it (.it), de (.de) or be (.be). Prices, sellers, delivery text and product links differ per storefront.
+            language: For country be: nl (the default) or fr (the French Belgian storefront). Other countries have one language each.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("pccomponentes_categories", {"country": country, "language": language}, extra)
+
+    def category(
+        self,
+        category: str,
+        *,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "best_selling", "discount", "top_rated", "newest"]] = None,
+        page: Optional[int] = None,
+        country: Optional[Literal["es", "pt", "fr", "it", "de", "be"]] = None,
+        language: Optional[Literal["es", "pt", "fr", "it", "de", "nl"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One category of PcComponentes (pccomponentes.com, Spain's PC-hardware and electronics store, and its storefronts in Portugal, France, Italy, Germany and Belgium). Scavio fetches the public page on request. By category path, 40 per page, sorted. Returns category, category_info {name, breadcrumbs, other_markets}, country, language, locale, currency (EUR), site, url, page, page_size, sort, total, total_pages, has_more, count, items [{position, product_id, name, brand, mpn, url, slug, condition (new, refurbished), refurbished_grade, price, currency, strike_price, discount_percent, discount_amount, lowest_prices, price_badges, deal_labels, shipping_cost, free_shipping, delivery {from, to}, rating (0-5), rating_count, seller (business name), sold_by_pccomponentes, category {id, name, slug}, top_attributes, variants [{axis, values [{name, slug}]}], image}], facets {price_range, categories, brands [{id, name, slug, count}], condition, seller_type}, filters_applied. Prices are EUR including VAT. strike_price, discount_percent, lowest_prices {all_time, last_30_days, last_60_days, last_90_days} and price_badges are reference and lowest-price figures as shown by PcComponentes, copied as shown. An unknown category is a charged 404. 1 credit. A not-found is charged; failed calls and refused inputs are not. Usually 2-15 s.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A category path as the categories endpoint lists it (categories[].path, e.g. tarjetas-graficas or tarjetas-graficas/nvidia on es; paths differ per storefront) or a category link.
+            sort: relevance (default), price_asc, price_desc, best_selling, discount (largest discount as shown), top_rated or newest.
+            page: Page, 1-based (total_pages in the answer).
+            country: Storefront: es (pccomponentes.com, the default), pt (.pt), fr (.fr), it (.it), de (.de) or be (.be). Prices, sellers, delivery text and product links differ per storefront.
+            language: For country be: nl (the default) or fr (the French Belgian storefront). Other countries have one language each.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("pccomponentes_category", {"category": category, "sort": sort, "page": page, "country": country, "language": language}, extra)
+
+    def brand(
+        self,
+        brand: str,
+        *,
+        category: Optional[str] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "best_selling", "discount", "top_rated", "newest"]] = None,
+        page: Optional[int] = None,
+        country: Optional[Literal["es", "pt", "fr", "it", "de", "be"]] = None,
+        language: Optional[Literal["es", "pt", "fr", "it", "de", "nl"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One brand's products on PcComponentes (pccomponentes.com, Spain's PC-hardware and electronics store, and its storefronts in Portugal, France, Italy, Germany and Belgium). Scavio fetches the public page on request. By brand slug, optionally within one category, 40 per page, sorted. Returns brand, category, brand_info {name, breadcrumbs, other_markets}, country, language, locale, currency (EUR), site, url, page, page_size, sort, total, total_pages, has_more, count, items [{position, product_id, name, brand, mpn, url, slug, condition (new, refurbished), refurbished_grade, price, currency, strike_price, discount_percent, discount_amount, lowest_prices, price_badges, deal_labels, shipping_cost, free_shipping, delivery {from, to}, rating (0-5), rating_count, seller (business name), sold_by_pccomponentes, category {id, name, slug}, top_attributes, variants [{axis, values [{name, slug}]}], image}], facets {price_range, categories, brands [{id, name, slug, count}], condition, seller_type}, filters_applied. Prices are EUR including VAT. strike_price, discount_percent, lowest_prices {all_time, last_30_days, last_60_days, last_90_days} and price_badges are reference and lowest-price figures as shown by PcComponentes, copied as shown. An unknown brand is a charged 404. 1 credit. A not-found is charged; failed calls and refused inputs are not. Usually 2-15 s.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            brand: A brand slug (facets.brands[].slug, e.g. crucial, msi, logitech) or a brand link.
+            category: Optional: one category slug of the brand (e.g. placas-base on es).
+            sort: relevance (default), price_asc, price_desc, best_selling, discount (largest discount as shown), top_rated or newest.
+            page: Page, 1-based (total_pages in the answer).
+            country: Storefront: es (pccomponentes.com, the default), pt (.pt), fr (.fr), it (.it), de (.de) or be (.be). Prices, sellers, delivery text and product links differ per storefront.
+            language: For country be: nl (the default) or fr (the French Belgian storefront). Other countries have one language each.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("pccomponentes_brand", {"brand": brand, "category": category, "sort": sort, "page": page, "country": country, "language": language}, extra)
+
+    def deals(
+        self,
+        *,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "best_selling", "discount", "top_rated", "newest"]] = None,
+        page: Optional[int] = None,
+        country: Optional[Literal["es", "pt", "fr", "it", "de", "be"]] = None,
+        language: Optional[Literal["es", "pt", "fr", "it", "de", "nl"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The weekly top offers of PcComponentes (pccomponentes.com, Spain's PC-hardware and electronics store, and its storefronts in Portugal, France, Italy, Germany and Belgium). Scavio fetches the public page on request. (Spain, pccomponentes.com), 20 per page, sorted (discount: largest discount as shown). Returns campaign {name, title}, country, language, locale, currency (EUR), site, url, page, page_size, sort, total, total_pages, has_more, count, items [{position, product_id, name, brand, mpn, url, slug, condition (new, refurbished), refurbished_grade, price, currency, strike_price, discount_percent, discount_amount, lowest_prices, price_badges, deal_labels, shipping_cost, free_shipping, delivery {from, to}, rating (0-5), rating_count, seller (business name), sold_by_pccomponentes, category {id, name, slug}, top_attributes, variants [{axis, values [{name, slug}]}], image}], facets {price_range, categories, brands [{id, name, slug, count}], condition, seller_type}, filters_applied; deal_labels carry the site's own campaign tags. The seller-type filter does not apply on this page, so it is not offered. Other storefronts: use search with sort discount. Prices are EUR including VAT. strike_price, discount_percent, lowest_prices {all_time, last_30_days, last_60_days, last_90_days} and price_badges are reference and lowest-price figures as shown by PcComponentes, copied as shown. 1 credit. A not-found is charged; failed calls and refused inputs are not. Usually 2-15 s.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            sort: relevance (default), price_asc, price_desc, best_selling, discount (largest discount as shown), top_rated or newest.
+            page: Page, 1-based (total_pages in the answer).
+            country: Storefront: es (pccomponentes.com, the default), pt (.pt), fr (.fr), it (.it), de (.de) or be (.be). Prices, sellers, delivery text and product links differ per storefront.
+            language: For country be: nl (the default) or fr (the French Belgian storefront). Other countries have one language each.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("pccomponentes_deals", {"sort": sort, "page": page, "country": country, "language": language}, extra)
+
+    def seller(
+        self,
+        seller: str,
+        *,
+        page: Optional[int] = None,
+        country: Optional[Literal["es", "pt", "fr", "it", "de", "be"]] = None,
+        language: Optional[Literal["es", "pt", "fr", "it", "de", "nl"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A marketplace store on PcComponentes (pccomponentes.com, Spain's PC-hardware and electronics store, and its storefronts in Portugal, France, Italy, Germany and Belgium). Scavio fetches the public page on request. By store slug (offers[].seller_slug), on country es, pt, fr, it or de (the Belgian storefront has no store pages). Returns country, language, locale, currency (EUR), site, seller_slug, seller_id, name, legal_entity, legal_name and vat_number (companies), city, country, ships_from, status, premium, rating (0-5), rating_count, description, return_policy (companies), logo, other_markets, page, page_size (20), total_pages, has_more, count, items [{position, product_id, name, brand, mpn, url, slug, condition (new, refurbished), refurbished_grade, price, currency, strike_price, discount_percent, discount_amount, lowest_prices, price_badges, deal_labels, shipping_cost, free_shipping, delivery {from, to}, rating (0-5), rating_count, seller (business name), sold_by_pccomponentes, category {id, name, slug}, top_attributes, variants [{axis, values [{name, slug}]}], image}]. Emails, phone numbers and street addresses are never returned; a seller whose legal identity is a person's has its legal name, tax id and policy text withheld. An unknown store is a charged 404. 1 credit. A not-found is charged; failed calls and refused inputs are not. Usually 2-15 s.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            seller: A marketplace store slug (offers[].seller_slug of the product endpoint, e.g. ocasionia-store) or a store link.
+            page: Page of the store's products, 20 each.
+            country: Storefront: es (pccomponentes.com, the default), pt (.pt), fr (.fr), it (.it), de (.de) or be (.be). Prices, sellers, delivery text and product links differ per storefront.
+            language: For country be: nl (the default) or fr (the French Belgian storefront). Other countries have one language each.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("pccomponentes_seller", {"seller": seller, "page": page, "country": country, "language": language}, extra)
+
+class _AlbertHeijnNamespace:
+    """Albert Heijn (ah.nl, the Netherlands, and ah.be, Belgium) search, product, bonus, bonus_group, categories, category, stores and store endpoints; prices in EUR with Bonus prices as shown by Albert Heijn (this week and next week), the Gall & Gall card price as member_price, stores by city. country nl or be. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        country: Optional[Literal["nl", "be"]] = None,
+        page: Optional[int] = None,
+        sort: Optional[Literal["RELEVANCE", "PRICE_LOW_HIGH", "PRICE_HIGH_LOW", "NUTRI_SCORE_A_E", "CALORIES_LOW_HIGH", "SUGAR_LOW_HIGH", "CARBOHYDRATE_LOW_HIGH", "FAT_LOW_HIGH", "SALT_LOW_HIGH", "PROTEIN_HIGH_LOW", "FIBER_HIGH_LOW"]] = None,
+        brand: Optional[str] = None,
+        diet: Optional[str] = None,
+        allergy: Optional[str] = None,
+        nutri_score: Optional[Literal["a", "b", "c", "d", "e"]] = None,
+        price_range: Optional[str] = None,
+        category_id: Optional[int] = None,
+        bonus: Optional[bool] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search Albert Heijn: ah.nl (the Netherlands; country nl, the default) or ah.be (Belgium; country be), in Dutch, prices in EUR. Scavio fetches the public Albert Heijn page on request. query, page, sort (the shop's 11 orders) and the shop's own filters: brand, diet, allergy, nutri_score, price_range, category_id, bonus. Returns store, country, currency, language, query, sort, page, page_size (36), filters, total, total_pages, has_more, count, items [{position, product_id (the input of product, e.g. wi441199), title, brand, size, url, image, gtin, price (a number in EUR: the price shown now, a Bonus price where one applies to the item), was_price (the struck-through price as shown), member_price {price, text, card, start, end} (a Gall & Gall customer-card price, returned apart; null otherwise), promotion {text (e.g. 2e Halve Prijs, 2 + 1 gratis, VOOR 1.29), subtitle, type, segment, theme, card_offer, was_price_shown, product_count, multi_item, labels, start, end, tiered_offers}, nutri_score, icons, shop (AH, ETOS, GALL), sponsored, orderable, max_units, availability_label, category_ids, variant, variant_ids}], facets [{name, input, type, values [{value, label, count, selected}]}] (the shop's filter lists with counts; input names the request field that applies a value), quick_filters, related_categories [{category_id, name, slug, url}], sorts, notes. Bonus and was prices are listed as shown by Albert Heijn; no saving is computed. Not available: store prices (Albert Heijn's online price is national per market), search suggestions, postcode store search, the personal Bonus Box and reviews (product pages carry none). 1 credit a call. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search text, as typed in the shop's search box (Dutch product names work best).
+            country: nl (default): Albert Heijn Netherlands, ah.nl. be: Albert Heijn Belgium, ah.be. Both in Dutch with prices in EUR; prices, Bonus offers and promotion ids differ per market. 1 credit a call.
+            page: Page (default 1), 36 products a page; total_pages says how deep the list goes.
+            sort: The shop's own orders: RELEVANCE (default), PRICE_LOW_HIGH, PRICE_HIGH_LOW, NUTRI_SCORE_A_E, CALORIES_LOW_HIGH, SUGAR_LOW_HIGH, CARBOHYDRATE_LOW_HIGH, FAT_LOW_HIGH, SALT_LOW_HIGH, PROTEIN_HIGH_LOW, FIBER_HIGH_LOW.
+            brand: Brand filter: one value as facets returns it (facets[].values[].value).
+            diet: Diet filter (e.g. biologisch, vegetarisch, laag-suiker): one value as facets returns it (facets[].values[].value).
+            allergy: Allergy filter (e.g. zonder-gluten, zonder-lactose): one value as facets returns it (facets[].values[].value).
+            nutri_score: Nutri-Score filter: a to e.
+            price_range: Price band as facets returns it, in euro cents: "[100,200)" is 1.00 to 2.00 EUR.
+            category_id: Product type filter: a facets Soort value (a category id).
+            bonus: true: keep the products with a Bonus offer this week.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("albertheijn_search", {"query": query, "country": country, "page": page, "sort": sort, "brand": brand, "diet": diet, "allergy": allergy, "nutri_score": nutri_score, "price_range": price_range, "category_id": category_id, "bonus": bonus}, extra)
+
+    def product(
+        self,
+        product_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["nl", "be"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Albert Heijn product in full, by product id or link (Albert Heijn: ah.nl (the Netherlands; country nl, the default) or ah.be (Belgium; country be), in Dutch, prices in EUR. Scavio fetches the public Albert Heijn page on request.): store, country, currency, language, product_id_requested, product_id, hq_id, gtin13, gtin14, title, brand, size, url, image, price, was_price, member_price, unit_price {price, unit (KG, LT, ST)}, is_bonus, promotion (with the Bonus start and end dates as shown), price_valid_from, price_valid_until, in_stock, orderable, max_units, availability_label, nutri_score, icons, properties [{code, values}], variant, variants [{product_id, label, url}], description, description_details [{label, value}] (e.g. alcohol percentage), contents, contents_details, logos (quality marks), ingredients, allergens {contains, may_contain, other}, nutrition {columns, rows [{name, values}], footnote}, storage, usage [{label, values}], origin {text, calendar [{month, origin}]}, supplier {name, address, phone, websites} (the producer's published business contact), notes. An id the shop does not have is a charged 404. Bonus and was prices are listed as shown by Albert Heijn; no saving is computed. 1 credit a call. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            product_id: An Albert Heijn product id (items[].product_id, e.g. wi441199).
+            url: Or a product link: https://www.ah.nl/producten/product/wi<id>/<name> (or ah.be). A link with its name answers faster than an id alone.
+            country: nl (default): Albert Heijn Netherlands, ah.nl. be: Albert Heijn Belgium, ah.be. Both in Dutch with prices in EUR; prices, Bonus offers and promotion ids differ per market. 1 credit a call.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("albertheijn_product", {"product_id": product_id, "url": url, "country": country}, extra)
+
+    def bonus(
+        self,
+        *,
+        country: Optional[Literal["nl", "be"]] = None,
+        week: Optional[int] = None,
+        category: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The weekly Bonus offers of Albert Heijn: ah.nl (the Netherlands; country nl, the default) or ah.be (Belgium; country be), in Dutch, prices in EUR. Scavio fetches the public Albert Heijn page on request. Returns store, country, currency, language, week, period {week, start, end}, bonus_periods [{week, start, end, current, next_week_visible_from}], category, categories [{id, title, type, taxonomy_id, count}], count, promotions [{position, bonus_category_id, promotion_id (the input of bonus_group), title, subtitle, category, type (NATIONAL, AHONLINE, ETOS, GALL, GALLCARD, INCENTIVE), segment, store_only, card_offer, product_count, size, start, end, period_text, labels, example_text, exception_rule, extra_descriptions, price, was_price, member_price, url, image, product (one-product promotions: product_id, title, brand, gtin, gtin_revisions, price...)}], notes. week reads the current or (from midweek) next week; category keeps one Bonus category. The personal Bonus Box is not included. Bonus and was prices are listed as shown by Albert Heijn; no saving is computed. 1 credit a call. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            country: nl (default): Albert Heijn Netherlands, ah.nl. be: Albert Heijn Belgium, ah.be. Both in Dutch with prices in EUR; prices, Bonus offers and promotion ids differ per market. 1 credit a call.
+            week: Bonus week number (bonus_periods[].week): the current week by default; the shop also shows next week from midweek.
+            category: Keep one Bonus category (categories[].id, e.g. kaas, ETOS, GALL).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("albertheijn_bonus", {"country": country, "week": week, "category": category}, extra)
+
+    def bonus_group(
+        self,
+        promotion_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["nl", "be"]] = None,
+        week: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The products in one Bonus promotion (e.g. 1+1 gratis on a range), by promotion id or link (Albert Heijn: ah.nl (the Netherlands; country nl, the default) or ah.be (Belgium; country be), in Dutch, prices in EUR. Scavio fetches the public Albert Heijn page on request.): store, country, currency, language, promotion_id, promotion {promotion_id, title, category, type, segment, store_only, card_offer, product_count, start, end, labels, price, was_price, member_price, url, image...}, url, count, items [{position, product_id (the input of product, e.g. wi441199), title, brand, size, url, image, gtin, price (a number in EUR: the price shown now, a Bonus price where one applies to the item), was_price (the struck-through price as shown), member_price {price, text, card, start, end} (a Gall & Gall customer-card price, returned apart; null otherwise), promotion {text (e.g. 2e Halve Prijs, 2 + 1 gratis, VOOR 1.29), subtitle, type, segment, theme, card_offer, was_price_shown, product_count, multi_item, labels, start, end, tiered_offers}, nutri_score, icons, shop (AH, ETOS, GALL), sponsored, orderable, max_units, availability_label, category_ids, variant, variant_ids, gtin_revisions}], notes. Promotion ids are per market (ah.nl and ah.be ids differ): an id the market does not have is a charged 404. Bonus and was prices are listed as shown by Albert Heijn; no saving is computed. 1 credit a call. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            promotion_id: A Bonus promotion id (bonus promotions[].promotion_id; some carry a leading minus, e.g. -22728). Ids are per market.
+            url: Or a Bonus group link: https://www.ah.nl/bonus/groep/<id> (or ah.be).
+            country: nl (default): Albert Heijn Netherlands, ah.nl. be: Albert Heijn Belgium, ah.be. Both in Dutch with prices in EUR; prices, Bonus offers and promotion ids differ per market. 1 credit a call.
+            week: The Bonus week the promotion belongs to (default: the current week).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("albertheijn_bonus_group", {"promotion_id": promotion_id, "url": url, "country": country, "week": week}, extra)
+
+    def categories(
+        self,
+        *,
+        country: Optional[Literal["nl", "be"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The top-level product categories of Albert Heijn: ah.nl (the Netherlands; country nl, the default) or ah.be (Belgium; country be), in Dutch, prices in EUR. Scavio fetches the public Albert Heijn page on request. Returns store, country, currency, language, count, categories [{category_id, name, slug, product_count, subcategory_count, url}], notes. category_id + slug are the input of category, whose answer lists the subcategories. 1 credit a call. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            country: nl (default): Albert Heijn Netherlands, ah.nl. be: Albert Heijn Belgium, ah.be. Both in Dutch with prices in EUR; prices, Bonus offers and promotion ids differ per market. 1 credit a call.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("albertheijn_categories", {"country": country}, extra)
+
+    def category(
+        self,
+        category_id: Optional[int] = None,
+        *,
+        slug: Optional[str] = None,
+        url: Optional[str] = None,
+        country: Optional[Literal["nl", "be"]] = None,
+        page: Optional[int] = None,
+        sort: Optional[Literal["RELEVANCE", "PRICE_LOW_HIGH", "PRICE_HIGH_LOW", "NUTRI_SCORE_A_E", "CALORIES_LOW_HIGH", "SUGAR_LOW_HIGH", "CARBOHYDRATE_LOW_HIGH", "FAT_LOW_HIGH", "SALT_LOW_HIGH", "PROTEIN_HIGH_LOW", "FIBER_HIGH_LOW"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Albert Heijn category's products by category_id + slug (from categories or subcategories) or link, with sort and paging (Albert Heijn: ah.nl (the Netherlands; country nl, the default) or ah.be (Belgium; country be), in Dutch, prices in EUR. Scavio fetches the public Albert Heijn page on request.): store, country, currency, language, category {category_id, name, slug}, url, breadcrumbs, sort, page, page_size (36), total, total_pages, has_more, count, items [{position, product_id (the input of product, e.g. wi441199), title, brand, size, url, image, gtin, price (a number in EUR: the price shown now, a Bonus price where one applies to the item), was_price (the struck-through price as shown), member_price {price, text, card, start, end} (a Gall & Gall customer-card price, returned apart; null otherwise), promotion {text (e.g. 2e Halve Prijs, 2 + 1 gratis, VOOR 1.29), subtitle, type, segment, theme, card_offer, was_price_shown, product_count, multi_item, labels, start, end, tiered_offers}, nutri_score, icons, shop (AH, ETOS, GALL), sponsored, orderable, max_units, availability_label, category_ids, variant, variant_ids}], subcategories [{category_id, name, slug, url}], facets [{name, input, type, values [{value, label, count, selected}]}] (the shop's filter lists with counts; input names the request field that applies a value), sorts, notes. A wrong slug or an id the shop does not have is a charged 404. Bonus and was prices are listed as shown by Albert Heijn; no saving is computed. 1 credit a call. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category_id: A category id from categories[] or subcategories[].
+            slug: That category's slug, exactly as categories[] or subcategories[] gives it (a wrong slug is a not-found).
+            url: Or a category link: https://www.ah.nl/producten/<id>/<slug> (or ah.be).
+            country: nl (default): Albert Heijn Netherlands, ah.nl. be: Albert Heijn Belgium, ah.be. Both in Dutch with prices in EUR; prices, Bonus offers and promotion ids differ per market. 1 credit a call.
+            page: Page (default 1), 36 products a page; total_pages says how deep the list goes.
+            sort: The shop's own orders: RELEVANCE (default), PRICE_LOW_HIGH, PRICE_HIGH_LOW, NUTRI_SCORE_A_E, CALORIES_LOW_HIGH, SUGAR_LOW_HIGH, CARBOHYDRATE_LOW_HIGH, FAT_LOW_HIGH, SALT_LOW_HIGH, PROTEIN_HIGH_LOW, FIBER_HIGH_LOW.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("albertheijn_category", {"category_id": category_id, "slug": slug, "url": url, "country": country, "page": page, "sort": sort}, extra)
+
+    def stores(
+        self,
+        city: str,
+        *,
+        country: Optional[Literal["nl", "be"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Every Albert Heijn store in a city or town (Albert Heijn: ah.nl (the Netherlands; country nl, the default) or ah.be (Belgium; country be), in Dutch, prices in EUR. Scavio fetches the public Albert Heijn page on request.): store, country, currency, language, city, total, count, stores [{position, store_id (the input of store), format (AH, AH to go, AH XL), store_type, address {street, house_number, house_number_extra, city, country_code}, latitude, longitude, opening_days [{date, open, close, closed}] (this week and next, holiday hours as dated by the shop)}], notes. A city with no Albert Heijn store is a charged 404. 1 credit a call. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            city: A city or town (e.g. Amsterdam, Den Haag, Utrecht; in be: Antwerpen, Gent, Brussel).
+            country: nl (default): Albert Heijn Netherlands, ah.nl. be: Albert Heijn Belgium, ah.be. Both in Dutch with prices in EUR; prices, Bonus offers and promotion ids differ per market. 1 credit a call.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("albertheijn_stores", {"city": city, "country": country}, extra)
+
+    def store(
+        self,
+        store_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["nl", "be"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Albert Heijn store's page by store id or link (Albert Heijn: ah.nl (the Netherlands; country nl, the default) or ah.be (Belgium; country be), in Dutch, prices in EUR. Scavio fetches the public Albert Heijn page on request.): store, country, currency, language, store_id_requested, store_id, name, address_line, street, postal_code, city, country_code, phone (the store's published business line), latitude, longitude, opening_days [{date, open, close, closed}], services [{code, name}] (e.g. parcel pickup, ATM, Gall & Gall, self-scan), url, notes. An id the shop does not have is a charged 404. 1 credit a call. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            store_id: An Albert Heijn store id (stores[].store_id).
+            url: Or a store link: https://www.ah.nl/winkels/nederland/<city>/<street>/<id> (or ah.be /winkels/belgie/...).
+            country: nl (default): Albert Heijn Netherlands, ah.nl. be: Albert Heijn Belgium, ah.be. Both in Dutch with prices in EUR; prices, Bonus offers and promotion ids differ per market. 1 credit a call.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("albertheijn_store", {"store_id": store_id, "url": url, "country": country}, extra)
+
+class _JumboNamespace:
+    """Jumbo Supermarkten (jumbo.com, the Dutch supermarket chain) search, product, offers, offer, categories, category, stores and store endpoints; prices in EUR with offers as shown by Jumbo, stores by city. The Netherlands, EUR. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        category: Optional[str] = None,
+        brand: Optional[str] = None,
+        on_offer: Optional[bool] = None,
+        filters: Optional[list[str]] = None,
+        sort: Optional[Literal["popularity", "price_asc", "price_desc", "unit_price_asc"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search Jumbo Supermarkten online groceries: jumbo.com (the Netherlands, prices in EUR, product text in Dutch). Scavio fetches the public Jumbo page on request. query, with category, brand, on_offer and attribute filters as the facets return them, sort (popularity, price_asc, price_desc, unit_price_asc) and page. Returns store, country (nl), currency (EUR), language (nl-NL), query, filters_applied {category, brand, on_offer, filters}, sort, page, page_size (24), total, total_pages, has_more, count, items [{position, sku (the input of product), title, brand, size, category, url, image, price (the regular price), promo_price (the offer price as shown by Jumbo; null on a multibuy such as 2 voor 3,99, whose text is in promotions[].tags), unit_price, unit (l, kg or pieces), currency, available, availability, availability_label, availability_reason, stock_limit, orderable, max_quantity, freshness, badges, promotions [{promotion_id, title, group (Week or Seizoen), tags (e.g. 10% korting, 2e halve prijs, Alleen online), start and end as the row shows them {weekday, day, month} (no year), period_text, kies_en_mix, max_promotion_quantity, url}], sponsored, retail_set, set_products [{sku, title, size}] (a bundle sold as one item; its price is null when the page shows none)}], facets [{key, name, multi_select, values [{id, name, count, selected, apply}]}] (the shop's filter lists with counts; apply holds the request fields that select a value: category, brand, on_offer or filters), notes. A search with no match answers 200 with count 0. Prices are euro as decimal numbers, converted from the cents in Jumbo's page data; Jumbo's online prices are national, not per store. Not available: search suggestions, postcode store search, reviews (Jumbo shows none), personal Jumbo Extra's offers (they need a card) and per-store prices (Jumbo's online prices are national). Jumbo Belgium has no online shop. 1 credit a call. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search text, as typed in the shop's search box (Dutch product names work best).
+            category: Narrow the search to one category path (facets key category, values[].apply.category, e.g. zuivel,-boter-en-eieren).
+            brand: One brand, as the brand facet returns it (facets key Merken, values[].apply.brand).
+            on_offer: true: the products the shop lists as on offer (its Aanbiedingen filter).
+            filters: Up to 10 attribute filters as the facets return them ("Group:Value", values[].apply.filters), e.g. Dieetvoorkeur:Biologisch or Lactosevrije melk:Ja. Values of one group widen the list; different groups narrow it.
+            sort: popularity (default), price_asc, price_desc or unit_price_asc (price per kg / l / piece, low to high): the shop's own four orders.
+            page: Page (default 1), 24 products a page; total_pages says how deep the list goes.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("jumbo_search", {"query": query, "category": category, "brand": brand, "on_offer": on_offer, "filters": filters, "sort": sort, "page": page}, extra)
+
+    def product(
+        self,
+        sku: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Jumbo product in full, by sku or link (Jumbo Supermarkten online groceries: jumbo.com (the Netherlands, prices in EUR, product text in Dutch). Scavio fetches the public Jumbo page on request.): store, country (nl), currency (EUR), language (nl-NL), sku_requested, sku, gtin13, title, brand, size, category, breadcrumbs [{name, category}], url, image, price (the regular price), promo_price, old_price and new_price (as shown by Jumbo when the page shows both), unit_price, unit, unit_price_text, currency, promotions [{promotion_id, tags, validity_text (e.g. Geldig van wo 2 t/m di 8 dec), conditions, url}], ingredients, allergens {contains, may_contain}, nutrition {columns (per 100 g / ml, per portion, % of the reference intake, as the page heads them), rows [{name, values}], notes}, storage, preparation, origin [{label, value}], manufacturer {website, address, phone} (the brand owner's published business contact), other_products [{sku, title, url, price, promo_price, unit_price, unit, labels}], notes. Prices are euro as decimal numbers, converted from the cents in Jumbo's page data; Jumbo's online prices are national, not per store. A sku Jumbo does not have is a charged 404. 1 credit a call. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            sku: A Jumbo sku (items[].sku: digits then letters, e.g. 293407STK).
+            url: Or a product link: https://www.jumbo.com/producten/<name>-<sku>.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("jumbo_product", {"sku": sku, "url": url}, extra)
+
+    def offers(
+        self,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Jumbo's current offers, as the offers page shows them (Jumbo Supermarkten online groceries: jumbo.com (the Netherlands, prices in EUR, product text in Dutch). Scavio fetches the public Jumbo page on request.): store, country (nl), currency (EUR), language (nl-NL), url, count (distinct promotions), groups (count per group: Week, Seizoen), periods [{period_id, title, subtitle, start, active, sections [{section, aisle (null for the highlighted offers), count, promotions [{promotion_id, title, subtitle, group (Week or Seizoen), tags, start, end (full ISO times), validity_text, period_text, conditions, age_restriction (e.g. NIX18), kies_en_mix, sponsored, store_text, image, url}]}]}], notes. promotion_id is the input of offer. 1 credit a call. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("jumbo_offers", {}, extra)
+
+    def offer(
+        self,
+        promotion_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The products in one Jumbo promotion (e.g. Campina, Optimel en Vifit: 10% korting), by promotion id or link (Jumbo Supermarkten online groceries: jumbo.com (the Netherlands, prices in EUR, product text in Dutch). Scavio fetches the public Jumbo page on request.): store, country (nl), currency (EUR), language (nl-NL), promotion_id, promotion {promotion_id, title, subtitle, group (Week or Seizoen), tags, start, end (full ISO times), validity_text, period_text, conditions, age_restriction (e.g. NIX18), kies_en_mix, sponsored, store_text, image, url}, products_listed, count, items [{position, sku (the input of product), title, brand, size, category, url, image, price (the regular price), promo_price (the offer price as shown by Jumbo; null on a multibuy such as 2 voor 3,99, whose text is in promotions[].tags), unit_price, unit (l, kg or pieces), currency, available, availability, availability_label, availability_reason, stock_limit, orderable, max_quantity, freshness, badges, promotions [{promotion_id, title, group (Week or Seizoen), tags (e.g. 10% korting, 2e halve prijs, Alleen online), start and end as the row shows them {weekday, day, month} (no year), period_text, kies_en_mix, max_promotion_quantity, url}], sponsored, retail_set, set_products [{sku, title, size}] (a bundle sold as one item; its price is null when the page shows none)}], notes. Prices are euro as decimal numbers, converted from the cents in Jumbo's page data; Jumbo's online prices are national, not per store. A promotion id Jumbo does not have is a charged 404. 1 credit a call. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            promotion_id: A Jumbo promotion id (offers promotions[].promotion_id, e.g. 3024022 or wa49_rollade).
+            url: Or an offer link: https://www.jumbo.com/aanbiedingen/<name>/<id>.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("jumbo_offer", {"promotion_id": promotion_id, "url": url}, extra)
+
+    def categories(
+        self,
+        *,
+        category: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The Jumbo category tree one level at a time (Jumbo Supermarkten online groceries: jumbo.com (the Netherlands, prices in EUR, product text in Dutch). Scavio fetches the public Jumbo page on request.): store, country (nl), currency (EUR), language (nl-NL), category, category_id, name, url, total_products, breadcrumbs, count, subcategories [{category_id, name, count, category, url, image}] (category is the input of category and of categories), notes. A path Jumbo does not have is a charged 404. 1 credit a call. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A category path to list the level under it (default: the top level).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("jumbo_categories", {"category": category}, extra)
+
+    def category(
+        self,
+        category: str,
+        *,
+        brand: Optional[str] = None,
+        on_offer: Optional[bool] = None,
+        filters: Optional[list[str]] = None,
+        sort: Optional[Literal["popularity", "price_asc", "price_desc", "unit_price_asc"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Jumbo category's products by category path or link, with brand, on_offer and attribute filters, sort and paging (Jumbo Supermarkten online groceries: jumbo.com (the Netherlands, prices in EUR, product text in Dutch). Scavio fetches the public Jumbo page on request.): store, country (nl), currency (EUR), language (nl-NL), category, category_id, name, url, breadcrumbs [{name, category}], subcategories, filters_applied {category, brand, on_offer, filters}, sort, page, page_size (24), total, total_pages, has_more, count, items [{position, sku (the input of product), title, brand, size, category, url, image, price (the regular price), promo_price (the offer price as shown by Jumbo; null on a multibuy such as 2 voor 3,99, whose text is in promotions[].tags), unit_price, unit (l, kg or pieces), currency, available, availability, availability_label, availability_reason, stock_limit, orderable, max_quantity, freshness, badges, promotions [{promotion_id, title, group (Week or Seizoen), tags (e.g. 10% korting, 2e halve prijs, Alleen online), start and end as the row shows them {weekday, day, month} (no year), period_text, kies_en_mix, max_promotion_quantity, url}], sponsored, retail_set, set_products [{sku, title, size}] (a bundle sold as one item; its price is null when the page shows none)}], facets [{key, name, multi_select, values [{id, name, count, selected, apply}]}] (the shop's filter lists with counts; apply holds the request fields that select a value: category, brand, on_offer or filters), notes. Prices are euro as decimal numbers, converted from the cents in Jumbo's page data; Jumbo's online prices are national, not per store. A path Jumbo does not have is a charged 404. 1 credit a call. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A category path (categories subcategories[].category, e.g. koffie-en-thee or koffie-en-thee/koffiebonen) or a jumbo.com/producten/... category link.
+            brand: One brand, as the brand facet returns it (facets key Merken, values[].apply.brand).
+            on_offer: true: the products the shop lists as on offer (its Aanbiedingen filter).
+            filters: Up to 10 attribute filters as the facets return them ("Group:Value", values[].apply.filters), e.g. Dieetvoorkeur:Biologisch or Lactosevrije melk:Ja. Values of one group widen the list; different groups narrow it.
+            sort: popularity (default), price_asc, price_desc or unit_price_asc (price per kg / l / piece, low to high): the shop's own four orders.
+            page: Page (default 1), 24 products a page; total_pages says how deep the list goes.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("jumbo_category", {"category": category, "brand": brand, "on_offer": on_offer, "filters": filters, "sort": sort, "page": page}, extra)
+
+    def stores(
+        self,
+        city: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Jumbo stores within 10 km of a Dutch town or city centre, as Jumbo's city page lists them (Jumbo Supermarkten online groceries: jumbo.com (the Netherlands, prices in EUR, product text in Dutch). Scavio fetches the public Jumbo page on request.): store, country (nl), currency (EUR), language (nl-NL), city, url, center {latitude, longitude}, radius_km, total, count, stores [{position, store_id, name, address {street, house_number, city}, location_type, in_store, home_delivery, collection, hours [{day, closed, opens, closes}] (Dutch local time), holiday_hours [{date, closed, opens, closes, reason}], store_page}], notes. A place Jumbo has no city page for is a charged 404. 1 credit a call. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            city: A Dutch town or city (e.g. Eindhoven, Den Haag, Utrecht) or a jumbo.com/winkel/<city> link.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("jumbo_stores", {"city": city}, extra)
+
+    def store(
+        self,
+        store_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Jumbo store by store id or link (Jumbo Supermarkten online groceries: jumbo.com (the Netherlands, prices in EUR, product text in Dutch). Scavio fetches the public Jumbo page on request.): store, country (nl), currency (EUR), language (nl-NL), store_id, name, address {street, house_number, postal_code, city}, latitude, longitude, phone (the store's published line), location_type, facilities {flowers, liquor_service, pharmacy, self_scan, self_checkout, wifi, parking, pick_up_type, ...}, in_store, home_delivery, collection, hours [{day, closed, opens, closes}] (Dutch local time), holiday_hours [{date, closed, opens, closes, reason}] (dated exceptions such as Kerstavond), store_page, notes. A store id Jumbo does not have is a charged 404. 1 credit a call. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            store_id: A Jumbo store id (stores[].store_id).
+            url: Or the store's link with its store id (stores[].store_page: https://www.jumbo.com/winkel/<city>/<store>?storeId=<id>).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("jumbo_store", {"store_id": store_id, "url": url}, extra)
+
+class _JbHifiNamespace:
+    """JB Hi-Fi (jbhifi.com.au, AUD, and jbhifi.co.nz, NZD) search, product, store_stock, stores, category, brand, deals, categories, catalogues, suggestions and reviews endpoints; prices with the was price only when JB Hi-Fi shows one, in stock and on display flags per store (no unit counts). SKUs and store ids differ per market. 1 credit; store_stock by postcode and reviews by sku 2."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        page: Optional[int] = None,
+        page_size: Optional[Literal[36, 72, 100]] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "newest", "oldest", "name_asc", "name_desc", "rating_desc"]] = None,
+        brand: Optional[str] = None,
+        filters: Optional[dict[str, Any]] = None,
+        country: Optional[Literal["au", "nz"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search the products of JB Hi-Fi (jbhifi.com.au and jbhifi.co.nz, the Australian and New Zealand consumer electronics retailer). Scavio fetches the public JB Hi-Fi page on request. country au (AUD, default) or nz (NZD), English. Paging (pages 1-8, 36, 72 or 100 a page), eight sorts and the listing's own facet filters (brand, filters). Returns query, page, page_size, sort, filters_applied, total, total_pages, has_more, count, items [{position, sku, handle, url, title, brand, model_number, ean, price, price_excluding_gst, was_price, price_after_cashback, cashback_amount, currency, labels (JB Hi-Fi's tags, verbatim), promotion_ends_at, availability {overall_status, statement, delivery_status, click_and_collect_status, in_store_status, can_buy_online ...}, in_stock_store_count, marketplace, seller, rating, review_count, category, image, key_features, variants}], facets {name: [{value, count}]}, price_range, redirected_to, market, notes. Prices are as JB Hi-Fi shows them, GST included; was_price is the struck-through price as shown by JB Hi-Fi and is null when the page shows none (no saving is computed). 1 credit. Failed calls and refused inputs are not charged; a not-found is charged. Not offered: unit counts per store (JB Hi-Fi shows none), questions and answers, member (Perks) prices.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords (required).
+            page: Page, 1-8 (default 1).
+            page_size: 36 (default), 72 or 100 products a page.
+            sort: relevance (default), price_asc, price_desc, newest, oldest, name_asc, name_desc, rating_desc.
+            brand: Products of this brand (facets.Brand[].value).
+            filters: Facet filters as the listing's facets name them: { name: value or [values] } (e.g. Category, "Sold by", "Screen Size (Inches)").
+            country: au (jbhifi.com.au, AUD, default) or nz (jbhifi.co.nz, NZD). A JB Hi-Fi link sets it. SKUs and store ids differ between the two.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("jbhifi_search", {"query": query, "page": page, "page_size": page_size, "sort": sort, "brand": brand, "filters": filters, "country": country}, extra)
+
+    def product(
+        self,
+        handle: Optional[str] = None,
+        *,
+        sku: Optional[Union[str, int]] = None,
+        url: Optional[str] = None,
+        country: Optional[Literal["au", "nz"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product of JB Hi-Fi (jbhifi.com.au and jbhifi.co.nz, the Australian and New Zealand consumer electronics retailer). Scavio fetches the public JB Hi-Fi page on request. country au (AUD, default) or nz (NZD), English. By handle, SKU or link: sku, handle, url, name, brand, model_number, ean, condition, price, price_excluding_gst, was_price, price_after_cashback, cashback_amount, currency, on_promotion, labels, promotion {name, label, starts_at, ends_at}, offers [{type, sub_type, label, heading, starts_at, ends_at}] (special and bonus offers as listed), bonus_skus, availability {overall_status, statement, delivery_status, click_and_collect_status, in_store_status, can_buy_online, can_pre_order ...}, limit_per_order, release_date, stores {in_stock_count, on_display_count, in_stock_by_state, in_stock_store_ids, on_display_store_ids}, rating, review_count, marketplace, seller, marketplace_seller, key_features, specs [{name, value}], category, images, variants [{sku, options, price, handle, url}], market, notes. Prices are as JB Hi-Fi shows them, GST included; was_price is the struck-through price as shown by JB Hi-Fi and is null when the page shows none (no saving is computed). An unknown product is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            handle: A product handle (items[].handle; the end of a product link). Send handle, sku or url.
+            sku: A JB Hi-Fi SKU (items[].sku) of the market in country.
+            url: A jbhifi.com.au or jbhifi.co.nz product link (sets country).
+            country: au (jbhifi.com.au, AUD, default) or nz (jbhifi.co.nz, NZD). A JB Hi-Fi link sets it. SKUs and store ids differ between the two.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("jbhifi_product", {"handle": handle, "sku": sku, "url": url, "country": country}, extra)
+
+    def store_stock(
+        self,
+        handle: Optional[str] = None,
+        store_id: Optional[Union[str, int, list[Union[str, int]]]] = None,
+        *,
+        sku: Optional[Union[str, int]] = None,
+        url: Optional[str] = None,
+        country: Optional[Literal["au", "nz"]] = None,
+        postcode: Optional[Union[str, int]] = None,
+        limit: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product at JB Hi-Fi stores, from JB Hi-Fi (jbhifi.com.au and jbhifi.co.nz, the Australian and New Zealand consumer electronics retailer). Scavio fetches the public JB Hi-Fi page on request. country au (AUD, default) or nz (NZD), English. By store ids (up to 20) or the stores nearest a postcode: per store store_id, name, type, suburb, state, postcode, distance_km, in_stock, on_display (JB Hi-Fi's per-store flags; no unit counts). Returns sku, handle, name, url, price, was_price, currency, availability (national delivery, store pickup, in store), marketplace, in_stock_count, on_display_count, postcode, center, count, in_stock_here, stores, market, notes. A Marketplace item has no store availability (flags null). By store_id 1 credit; by postcode 2 (the product page and the store finder). An unknown product is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit by store_id, 2 with a postcode (the product page plus the store finder).
+        credits_used in the response is the exact charge. Returns the API response as a dict.
+
+        Args:
+            handle: A product handle (items[].handle; the end of a product link). Send handle, sku or url.
+            store_id: 1-20 JB Hi-Fi store ids (stores[].store_id) of the market: a list, a number or comma-separated. Send store_id or postcode.
+            sku: A JB Hi-Fi SKU (items[].sku) of the market in country.
+            url: A jbhifi.com.au or jbhifi.co.nz product link (sets country).
+            country: au (jbhifi.com.au, AUD, default) or nz (jbhifi.co.nz, NZD). A JB Hi-Fi link sets it. SKUs and store ids differ between the two.
+            postcode: A 4-digit postcode: the stores nearest it.
+            limit: With postcode: stores to return, 1-50 (default 10).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("jbhifi_store_stock", {"handle": handle, "store_id": store_id, "sku": sku, "url": url, "country": country, "postcode": postcode, "limit": limit}, extra)
+
+    def stores(
+        self,
+        *,
+        postcode: Optional[Union[str, int]] = None,
+        state: Optional[str] = None,
+        type: Optional[Literal["store", "home", "warehouse"]] = None,
+        limit: Optional[int] = None,
+        country: Optional[Literal["au", "nz"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """JB Hi-Fi stores of one country (JB Hi-Fi (jbhifi.com.au and jbhifi.co.nz, the Australian and New Zealand consumer electronics retailer). Scavio fetches the public JB Hi-Fi page on request. country au (AUD, default) or nz (NZD), English.), nearest a postcode or all, filtered by state or type: store_id, name, type (Store, Home, Warehouse), address, phone, latitude, longitude, distance_km, time_zone, hours, hours_this_week, hours_changes (public holidays and special hours), click_and_collect, in_store_pickup, delivery, region_type, categories_ranged. Returns postcode, center, filters_applied, total_stores, matched, count, stores, market, notes. An unknown postcode is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            postcode: A 4-digit postcode: stores sorted nearest it, with distance_km. Without it, every store of the market.
+            state: Australia: ACT, NSW, NT, QLD, SA, TAS, VIC or WA. New Zealand: North Island or South Island.
+            type: store, home (JB Hi-Fi Home) or warehouse.
+            limit: Stores to return, 1-300 (default 20 near a postcode, else all).
+            country: au (jbhifi.com.au, AUD, default) or nz (jbhifi.co.nz, NZD). A JB Hi-Fi link sets it. SKUs and store ids differ between the two.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("jbhifi_stores", {"postcode": postcode, "state": state, "type": type, "limit": limit, "country": country}, extra)
+
+    def category(
+        self,
+        category: str,
+        *,
+        page: Optional[int] = None,
+        page_size: Optional[Literal[36, 72, 100]] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "newest", "oldest", "name_asc", "name_desc", "rating_desc"]] = None,
+        brand: Optional[str] = None,
+        filters: Optional[dict[str, Any]] = None,
+        country: Optional[Literal["au", "nz"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One collection (category) of JB Hi-Fi (jbhifi.com.au and jbhifi.co.nz, the Australian and New Zealand consumer electronics retailer). Scavio fetches the public JB Hi-Fi page on request. country au (AUD, default) or nz (NZD), English. By collection path from categories or link. Paging (pages 1-8, 36, 72 or 100 a page), eight sorts and the listing's own facet filters (brand, filters). Returns category, url, page, page_size, sort, filters_applied, total, total_pages, has_more, count, items [{position, sku, handle, url, title, brand, model_number, ean, price, price_excluding_gst, was_price, price_after_cashback, cashback_amount, currency, labels (JB Hi-Fi's tags, verbatim), promotion_ends_at, availability {overall_status, statement, delivery_status, click_and_collect_status, in_store_status, can_buy_online ...}, in_stock_store_count, marketplace, seller, rating, review_count, category, image, key_features, variants}], facets {name: [{value, count}]}, price_range, redirected_to, market, notes. Prices are as JB Hi-Fi shows them, GST included; was_price is the struck-through price as shown by JB Hi-Fi and is null when the page shows none (no saving is computed). An unknown collection is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A collection path from categories (menus[].collection) or a JB Hi-Fi collection link.
+            page: Page, 1-8 (default 1).
+            page_size: 36 (default), 72 or 100 products a page.
+            sort: relevance (default), price_asc, price_desc, newest, oldest, name_asc, name_desc, rating_desc.
+            brand: Products of this brand (facets.Brand[].value).
+            filters: Facet filters as the listing's facets name them: { name: value or [values] } (e.g. Category, "Sold by", "Screen Size (Inches)").
+            country: au (jbhifi.com.au, AUD, default) or nz (jbhifi.co.nz, NZD). A JB Hi-Fi link sets it. SKUs and store ids differ between the two.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("jbhifi_category", {"category": category, "page": page, "page_size": page_size, "sort": sort, "brand": brand, "filters": filters, "country": country}, extra)
+
+    def brand(
+        self,
+        brand: str,
+        *,
+        category: Optional[str] = None,
+        page: Optional[int] = None,
+        page_size: Optional[Literal[36, 72, 100]] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "newest", "oldest", "name_asc", "name_desc", "rating_desc"]] = None,
+        filters: Optional[dict[str, Any]] = None,
+        country: Optional[Literal["au", "nz"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One brand's products on JB Hi-Fi (jbhifi.com.au and jbhifi.co.nz, the Australian and New Zealand consumer electronics retailer). Scavio fetches the public JB Hi-Fi page on request. country au (AUD, default) or nz (NZD), English. The brand inside a collection (category), or the products listed for the brand name, with the listing's Brand filter. Returns brand, category, page, page_size, sort, filters_applied, total, total_pages, has_more, count, items [{position, sku, handle, url, title, brand, model_number, ean, price, price_excluding_gst, was_price, price_after_cashback, cashback_amount, currency, labels (JB Hi-Fi's tags, verbatim), promotion_ends_at, availability {overall_status, statement, delivery_status, click_and_collect_status, in_store_status, can_buy_online ...}, in_stock_store_count, marketplace, seller, rating, review_count, category, image, key_features, variants}], facets {name: [{value, count}]}, price_range, redirected_to, market, notes. Prices are as JB Hi-Fi shows them, GST included; was_price is the struck-through price as shown by JB Hi-Fi and is null when the page shows none (no saving is computed). 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            brand: A brand as the facets write it (facets.Brand[].value).
+            category: A collection path: the brand inside it.
+            page: Page, 1-8 (default 1).
+            page_size: 36 (default), 72 or 100 products a page.
+            sort: relevance (default), price_asc, price_desc, newest, oldest, name_asc, name_desc, rating_desc.
+            filters: Facet filters as the listing's facets name them: { name: value or [values] } (e.g. Category, "Sold by", "Screen Size (Inches)").
+            country: au (jbhifi.com.au, AUD, default) or nz (jbhifi.co.nz, NZD). A JB Hi-Fi link sets it. SKUs and store ids differ between the two.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("jbhifi_brand", {"brand": brand, "category": category, "page": page, "page_size": page_size, "sort": sort, "filters": filters, "country": country}, extra)
+
+    def deals(
+        self,
+        *,
+        deal: Optional[Literal["on_sale", "hottest", "clearance"]] = None,
+        collection: Optional[str] = None,
+        page: Optional[int] = None,
+        page_size: Optional[Literal[36, 72, 100]] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "newest", "oldest", "name_asc", "name_desc", "rating_desc"]] = None,
+        brand: Optional[str] = None,
+        filters: Optional[dict[str, Any]] = None,
+        country: Optional[Literal["au", "nz"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """JB Hi-Fi's deal collections on JB Hi-Fi (jbhifi.com.au and jbhifi.co.nz, the Australian and New Zealand consumer electronics retailer). Scavio fetches the public JB Hi-Fi page on request. country au (AUD, default) or nz (NZD), English. deal on_sale, hottest or clearance, or any deals collection path. Paging (pages 1-8, 36, 72 or 100 a page), eight sorts and the listing's own facet filters (brand, filters). Returns deal, collection, url, page, page_size, sort, filters_applied, total, total_pages, has_more, count, items [{position, sku, handle, url, title, brand, model_number, ean, price, price_excluding_gst, was_price, price_after_cashback, cashback_amount, currency, labels (JB Hi-Fi's tags, verbatim), promotion_ends_at, availability {overall_status, statement, delivery_status, click_and_collect_status, in_store_status, can_buy_online ...}, in_stock_store_count, marketplace, seller, rating, review_count, category, image, key_features, variants}], facets {name: [{value, count}]}, price_range, redirected_to, market, notes. Prices are as JB Hi-Fi shows them, GST included; was_price is the struck-through price as shown by JB Hi-Fi and is null when the page shows none (no saving is computed). 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            deal: on_sale (default), hottest or clearance. Send deal or collection.
+            collection: Any deals or clearance collection path from categories.
+            page: Page, 1-8 (default 1).
+            page_size: 36 (default), 72 or 100 products a page.
+            sort: relevance (default), price_asc, price_desc, newest, oldest, name_asc, name_desc, rating_desc.
+            brand: Products of this brand (facets.Brand[].value).
+            filters: Facet filters as the listing's facets name them: { name: value or [values] } (e.g. Category, "Sold by", "Screen Size (Inches)").
+            country: au (jbhifi.com.au, AUD, default) or nz (jbhifi.co.nz, NZD). A JB Hi-Fi link sets it. SKUs and store ids differ between the two.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("jbhifi_deals", {"deal": deal, "collection": collection, "page": page, "page_size": page_size, "sort": sort, "brand": brand, "filters": filters, "country": country}, extra)
+
+    def categories(
+        self,
+        *,
+        country: Optional[Literal["au", "nz"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The site menu of JB Hi-Fi (jbhifi.com.au and jbhifi.co.nz, the Australian and New Zealand consumer electronics retailer). Scavio fetches the public JB Hi-Fi page on request. country au (AUD, default) or nz (NZD), English. Returns count, total, collections, menus [{name, url, collection, children [...]}], market, notes. collection paths are what category, brand and deals take. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            country: au (jbhifi.com.au, AUD, default) or nz (jbhifi.co.nz, NZD). A JB Hi-Fi link sets it. SKUs and store ids differ between the two.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("jbhifi_categories", {"country": country}, extra)
+
+    def catalogues(
+        self,
+        *,
+        country: Optional[Literal["au", "nz"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The current catalogues JB Hi-Fi lists on JB Hi-Fi (jbhifi.com.au and jbhifi.co.nz, the Australian and New Zealand consumer electronics retailer). Scavio fetches the public JB Hi-Fi page on request. country au (AUD, default) or nz (NZD), English. Returns count, catalogues [{title, dates, viewer_url, cover_image}], page_url, market, notes. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            country: au (jbhifi.com.au, AUD, default) or nz (jbhifi.co.nz, NZD). A JB Hi-Fi link sets it. SKUs and store ids differ between the two.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("jbhifi_catalogues", {"country": country}, extra)
+
+    def suggestions(
+        self,
+        query: str,
+        *,
+        country: Optional[Literal["au", "nz"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """What the JB Hi-Fi search box suggests for text typed, on JB Hi-Fi (jbhifi.com.au and jbhifi.co.nz, the Australian and New Zealand consumer electronics retailer). Scavio fetches the public JB Hi-Fi page on request. country au (AUD, default) or nz (NZD), English. Returns query, count, queries [{text}], products [{title, handle, url, brand, type, price, currency, available, image}], collections [{title, collection, url}], market, notes. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: The text typed so far (2-60 characters). A SKU finds its product.
+            country: au (jbhifi.com.au, AUD, default) or nz (jbhifi.co.nz, NZD). A JB Hi-Fi link sets it. SKUs and store ids differ between the two.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("jbhifi_suggestions", {"query": query, "country": country}, extra)
+
+    def reviews(
+        self,
+        handle: Optional[str] = None,
+        *,
+        sku: Optional[Union[str, int]] = None,
+        url: Optional[str] = None,
+        country: Optional[Literal["au", "nz"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Customer reviews of one product on JB Hi-Fi (jbhifi.com.au and jbhifi.co.nz, the Australian and New Zealand consumer electronics retailer). Scavio fetches the public JB Hi-Fi page on request. country au (AUD, default) or nz (NZD), English. Most relevant order; page 1 holds 8, each further page up to 30 (pages 1-5). Returns sku, handle, name, url, page, total, total_pages, has_more, count, reviews [{id, rating, title, text, submitted_at, recommended, pros, cons, helpful_votes, unhelpful_votes, photo_count, video_count, secondary_ratings, badges, syndicated, product_sku, product_name, retailer_responses}], rating, rating_count, recommended_count, not_recommended_count, rating_distribution, market, notes. No reviewer names, ids or locations. An unknown product is a charged 404. 1 credit (by SKU 2). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit by handle or url, 2 by sku alone (the SKU is looked up first).
+        credits_used in the response is the exact charge. Returns the API response as a dict.
+
+        Args:
+            handle: A product handle (items[].handle; the end of a product link). Send handle, sku or url.
+            sku: A JB Hi-Fi SKU (items[].sku) of the market in country.
+            url: A jbhifi.com.au or jbhifi.co.nz product link (sets country).
+            country: au (jbhifi.com.au, AUD, default) or nz (jbhifi.co.nz, NZD). A JB Hi-Fi link sets it. SKUs and store ids differ between the two.
+            page: Page, 1-5 (default 1): page 1 holds 8 reviews, each further page up to 30.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("jbhifi_reviews", {"handle": handle, "sku": sku, "url": url, "country": country, "page": page}, extra)
+
+class _ElCorteInglesNamespace:
+    """El Corte Ingles (elcorteingles.es, Spain, and elcorteingles.pt, Portugal) search, product, store_stock, stores, categories, category, brand, deals, suggestions and reviews endpoints; prices in EUR with the PVPR (the supplier's recommended retail price) as shown, in stock and pickup flags per store (no unit counts), reviews on es only. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        country: Optional[Literal["es", "pt"]] = None,
+        sort: Optional[Literal["recommended", "best_sellers", "price_asc", "price_desc", "newest", "availability", "name_asc", "name_desc", "discount_desc", "rating_desc"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search products on El Corte Inglés (elcorteingles.es, Spain, or elcorteingles.pt, Portugal, chosen with country); prices in EUR as shown by El Corte Inglés. Scavio fetches the public page on request. by keywords with the site's sort and paging. A brand-like query is sent by the site to a brand or category page (redirected_to). Returns country, language, currency (EUR), query, sort, page_type, redirected_to, page, per_page (12), total, total_pages, has_more, count, items [{position, id (the input of product), title, brand {name, slug}, price (selling price), pvpr (the struck-through price El Corte Inglés labels PVPR: the supplier's recommended retail price, as shown; null when none), discount_percent (as shown), currency, price_range {min, max} (when variants differ), promo_texts, ean, reference, mpn, energy_class, status, available, seller {name (business name), marketplace}, categories, variant_count, variants [{colour, label, value, ean, reference, price, pvpr, discount_percent, status, available}], image, url}], sorts_available [{sort, label}], notes. Facet value counts are loaded in the browser and are not returned. Filters: use category or brand. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords.
+            country: es (default: elcorteingles.es, Spain, Spanish) or pt (elcorteingles.pt, Portugal, Portuguese). Both EUR.
+            sort: The site's sort options: recommended, best_sellers, price_asc, price_desc, newest, availability, name_asc, name_desc, discount_desc, rating_desc. Without it: the site's own order.
+            page: Page (1-300), 12 products per page.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("elcorteingles_search", {"query": query, "country": country, "sort": sort, "page": page}, extra)
+
+    def product(
+        self,
+        id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        ean: Optional[str] = None,
+        country: Optional[Literal["es", "pt"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product on El Corte Inglés (elcorteingles.es, Spain, or elcorteingles.pt, Portugal, chosen with country); prices in EUR as shown by El Corte Inglés. Scavio fetches the public page on request. by id or link, with every variant's availability: country, language, currency (EUR), id_requested, id, id_matches, title, brand, categories, breadcrumb, ean, reference, mpn, colour, variant_label, variant_value, price (selling price), pvpr (the struck-through price El Corte Inglés labels PVPR: the supplier's recommended retail price, as shown; null when none), discount_percent (as shown), currency, minimum_prices [{origin, total_price}] (as listed by the site), status, available, availability {status, available, home_delivery, store_pickup, express_2h, click_and_car, pickup_at_partner_points, delivery_date, delivery_date_exact, delivery_type}, delivery_estimate {from, to}, energy_class, seller {name, marketplace, id}, promotions [{title, details, badge}], specs [{name, value}], returns {policy, costs}, financing [{type, min_annual_rate, max_annual_rate}], insurance {name, sold_by, price, years, following_yearly_price}, manufacturer {legal_name}, variant_count, variants [{colour, label, value, ean, reference, price, pvpr, discount_percent, status, available, availability}], images, url, notes. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: A product id (items[].id): A followed by digits, or MP_<seller>_<EAN> for a marketplace item.
+            url: A product link from elcorteingles.es or elcorteingles.pt, instead of id (the link decides the country and, when it carries an EAN, the variant).
+            ean: A variant's EAN (variants[].ean) to pick one size or colour.
+            country: es (default: elcorteingles.es, Spain, Spanish) or pt (elcorteingles.pt, Portugal, Portuguese). Both EUR.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("elcorteingles_product", {"id": id, "url": url, "ean": ean, "country": country}, extra)
+
+    def store_stock(
+        self,
+        id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        ean: Optional[str] = None,
+        country: Optional[Literal["es", "pt"]] = None,
+        province: Optional[Union[str, int]] = None,
+        store_ids: Optional[list[Union[str, int]]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Store-by-store availability of one product (or one variant, by ean) on El Corte Inglés (elcorteingles.es, Spain, or elcorteingles.pt, Portugal, chosen with country); prices in EUR as shown by El Corte Inglés. Scavio fetches the public page on request., for a province or a list of stores, as the product page shows it: country, language, currency (EUR), id_requested, id, title, ean, reference, province, store_ids, count, in_stock_count, stores [{id, name, locality, province_code, in_stock, pickup_available, pickup_date, express_2h_available, click_and_car_available, pickup_points}], notes. in_stock is the site's "stock available" at that store; unit counts are not shown by El Corte Inglés and are not returned. Spain: province or store_ids required; Portugal: both stores by default. Marketplace items are not stocked in stores (no rows). 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: A product id (items[].id): A followed by digits, or MP_<seller>_<EAN> for a marketplace item.
+            url: A product link from elcorteingles.es or elcorteingles.pt, instead of id (the link decides the country and, when it carries an EAN, the variant).
+            ean: A variant's EAN (variants[].ean) to pick one size or colour.
+            country: es (default: elcorteingles.es, Spain, Spanish) or pt (elcorteingles.pt, Portugal, Portuguese). Both EUR.
+            province: Spain: a 2-digit province code (stores[].address.province_code, e.g. 08 Barcelona, 28 Madrid). province or store_ids is required in Spain; Portugal needs neither.
+            store_ids: Store ids (stores[].id), at most 20, in at most 2 provinces per request; with province: those stores of the province.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("elcorteingles_store_stock", {"id": id, "url": url, "ean": ean, "country": country, "province": province, "store_ids": store_ids}, extra)
+
+    def stores(
+        self,
+        *,
+        country: Optional[Literal["es", "pt"]] = None,
+        province: Optional[Union[str, int]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The pickup centres of El Corte Inglés (elcorteingles.es, Spain, or elcorteingles.pt, Portugal, chosen with country); prices in EUR as shown by El Corte Inglés. Scavio fetches the public page on request. (department stores, Hipercor, supermarket and other centres the store locator lists): country, language, currency (EUR), province, count, stores [{id, name, phone (store switchboard), address {street, postal_code, locality, province_code, province_name}, latitude, longitude, hours [{day, opens, closes}], click_and_collect}], provinces [{code, name}], notes. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            country: es (default: elcorteingles.es, Spain, Spanish) or pt (elcorteingles.pt, Portugal, Portuguese). Both EUR.
+            province: Only the stores of this province (2-digit code, provinces[].code).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("elcorteingles_stores", {"country": country, "province": province}, extra)
+
+    def categories(
+        self,
+        *,
+        country: Optional[Literal["es", "pt"]] = None,
+        path: Optional[str] = None,
+        depth: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The menu tree of El Corte Inglés (elcorteingles.es, Spain, or elcorteingles.pt, Portugal, chosen with country); prices in EUR as shown by El Corte Inglés. Scavio fetches the public page on request.: country, language, currency (EUR), path, depth, parent, count, node_count, categories [{label, id, level, path (the input of category), url, external, supermarket, child_count, children}], notes. depth levels (default 2); path returns one branch. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            country: es (default: elcorteingles.es, Spain, Spanish) or pt (elcorteingles.pt, Portugal, Portuguese). Both EUR.
+            path: One branch of the tree (categories[].path). Without it: the whole tree from the top.
+            depth: How many levels to return (1-6, default 2).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("elcorteingles_categories", {"country": country, "path": path, "depth": depth}, extra)
+
+    def category(
+        self,
+        path: str,
+        *,
+        country: Optional[Literal["es", "pt"]] = None,
+        filters: Optional[dict[str, Any]] = None,
+        sort: Optional[Literal["recommended", "best_sellers", "price_asc", "price_desc", "newest", "availability", "name_asc", "name_desc", "discount_desc", "rating_desc"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A category's product listing on El Corte Inglés (elcorteingles.es, Spain, or elcorteingles.pt, Portugal, chosen with country); prices in EUR as shown by El Corte Inglés. Scavio fetches the public page on request. with the site's facet filters (brand, price, discount, delivery time, colour, energy class, rating, attributes), sort and paging: country, language, currency (EUR), path, category, filters, sort, page_type, resolved_path, page, per_page (12), total, total_pages, has_more, count, items [{position, id (the input of product), title, brand {name, slug}, price (selling price), pvpr (the struck-through price El Corte Inglés labels PVPR: the supplier's recommended retail price, as shown; null when none), discount_percent (as shown), currency, price_range {min, max} (when variants differ), promo_texts, ean, reference, mpn, energy_class, status, available, seller {name (business name), marketplace}, categories, variant_count, variants [{colour, label, value, ean, reference, price, pvpr, discount_percent, status, available}], image, url}], sorts_available [{sort, label}], notes. Facet value counts are loaded in the browser and are not returned. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            path: A category path (categories[].path); a path that already carries facet segments (brand::LG/) is taken as is.
+            country: es (default: elcorteingles.es, Spain, Spanish) or pt (elcorteingles.pt, Portugal, Portuguese). Both EUR.
+            filters: The site's facets as facet -> values (brand, price, discount, delivery_time, basic_colour, energy_classification, rating, attr.<name>), e.g. { "brand": ["LG"], "discount": ["11->21"] }; at most 6 facets.
+            sort: The site's sort options: recommended, best_sellers, price_asc, price_desc, newest, availability, name_asc, name_desc, discount_desc, rating_desc. Without it: the site's own order.
+            page: Page (1-300), 12 products per page.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("elcorteingles_category", {"path": path, "country": country, "filters": filters, "sort": sort, "page": page}, extra)
+
+    def brand(
+        self,
+        brand: str,
+        *,
+        category: Optional[str] = None,
+        country: Optional[Literal["es", "pt"]] = None,
+        filters: Optional[dict[str, Any]] = None,
+        sort: Optional[Literal["recommended", "best_sellers", "price_asc", "price_desc", "newest", "availability", "name_asc", "name_desc", "discount_desc", "rating_desc"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A brand's product listing on El Corte Inglés (elcorteingles.es, Spain, or elcorteingles.pt, Portugal, chosen with country); prices in EUR as shown by El Corte Inglés. Scavio fetches the public page on request. (/marcas/<brand>/, optionally within a category), with facet filters, sort and paging: country, language, currency (EUR), brand, brand_name, category, filters, sort, page_type, resolved_path, page, per_page (12), total, total_pages, has_more, count, items [{position, id (the input of product), title, brand {name, slug}, price (selling price), pvpr (the struck-through price El Corte Inglés labels PVPR: the supplier's recommended retail price, as shown; null when none), discount_percent (as shown), currency, price_range {min, max} (when variants differ), promo_texts, ean, reference, mpn, energy_class, status, available, seller {name (business name), marketplace}, categories, variant_count, variants [{colour, label, value, ean, reference, price, pvpr, discount_percent, status, available}], image, url}], sorts_available [{sort, label}], notes. Facet value counts are loaded in the browser and are not returned. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            brand: A brand slug (items[].brand.slug, e.g. lg, nike, el-corte-ingles) or a /marcas/<brand>/ link.
+            category: A category path within the brand (e.g. electronica or /electronica/tv/).
+            country: es (default: elcorteingles.es, Spain, Spanish) or pt (elcorteingles.pt, Portugal, Portuguese). Both EUR.
+            filters: The site's facets as facet -> values (brand, price, discount, delivery_time, basic_colour, energy_classification, rating, attr.<name>), e.g. { "brand": ["LG"], "discount": ["11->21"] }; at most 6 facets.
+            sort: The site's sort options: recommended, best_sellers, price_asc, price_desc, newest, availability, name_asc, name_desc, discount_desc, rating_desc. Without it: the site's own order.
+            page: Page (1-300), 12 products per page.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("elcorteingles_brand", {"brand": brand, "category": category, "country": country, "filters": filters, "sort": sort, "page": page}, extra)
+
+    def deals(
+        self,
+        category: str,
+        *,
+        country: Optional[Literal["es", "pt"]] = None,
+        sort: Optional[Literal["recommended", "best_sellers", "price_asc", "price_desc", "newest", "availability", "name_asc", "name_desc", "discount_desc", "rating_desc"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The discounts page of a category on El Corte Inglés (elcorteingles.es, Spain, or elcorteingles.pt, Portugal, chosen with country); prices in EUR as shown by El Corte Inglés. Scavio fetches the public page on request. (/descuentos/<category>/): products shown with a struck-through PVPR, with sort and paging: country, language, currency (EUR), category, sort, page_type, resolved_path, page, per_page (12), total, total_pages, has_more, count, items [{position, id (the input of product), title, brand {name, slug}, price (selling price), pvpr (the struck-through price El Corte Inglés labels PVPR: the supplier's recommended retail price, as shown; null when none), discount_percent (as shown), currency, price_range {min, max} (when variants differ), promo_texts, ean, reference, mpn, energy_class, status, available, seller {name (business name), marketplace}, categories, variant_count, variants [{colour, label, value, ean, reference, price, pvpr, discount_percent, status, available}], image, url}], sorts_available [{sort, label}], notes. Facet value counts are loaded in the browser and are not returned. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A category path (e.g. electronica, hogar, /electronica/tv/).
+            country: es (default: elcorteingles.es, Spain, Spanish) or pt (elcorteingles.pt, Portugal, Portuguese). Both EUR.
+            sort: The site's sort options: recommended, best_sellers, price_asc, price_desc, newest, availability, name_asc, name_desc, discount_desc, rating_desc. Without it: the site's own order.
+            page: Page (1-300), 12 products per page.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("elcorteingles_deals", {"category": category, "country": country, "sort": sort, "page": page}, extra)
+
+    def suggestions(
+        self,
+        term: str,
+        *,
+        country: Optional[Literal["es", "pt"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The search box's suggestions on El Corte Inglés (elcorteingles.es, Spain, or elcorteingles.pt, Portugal, chosen with country); prices in EUR as shown by El Corte Inglés. Scavio fetches the public page on request. for typed text: country, language, currency (EUR), term, count, keywords [{label, query, path}], brands, categories, products, notes. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            term: What a visitor has typed in the search box.
+            country: es (default: elcorteingles.es, Spain, Spanish) or pt (elcorteingles.pt, Portugal, Portuguese). Both EUR.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("elcorteingles_suggestions", {"term": term, "country": country}, extra)
+
+    def reviews(
+        self,
+        id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        page: Optional[int] = None,
+        country: Optional[Literal["es"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """El Corte Inglés (elcorteingles.es, Spain, EUR). Scavio fetches the public page on request. Customer reviews of a product on elcorteingles.es (Spain; the Portuguese site publishes no review pages): id, product_name, page, rating (average, 1-5), review_count, total_pages, has_more, count, reviews [{id, rating, title, text, date}], summary {text, disclaimer, created_at} (the site's own review summary, page 1), notes. Reviewer names and locations are never returned. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: An El Corte Inglés product id (items[].id, A followed by digits).
+            url: An elcorteingles.es product link, instead of id.
+            page: Page: 1 has the 8 newest reviews, every later page 30.
+            country: es (the Portuguese site publishes no review pages).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("elcorteingles_reviews", {"id": id, "url": url, "page": page, "country": country}, extra)
+
+class _BigWNamespace:
+    """Big W (bigw.com.au, the Australian discount department store chain) search, suggestions, product, prices, category, categories, brand, deals, stores and store_stock endpoints; prices by state with the was price and was date as shown by Big W, prices for up to 150 codes in one call, deal listings (clearance, price drop, lowest in 7 or 14 days, new, special), in, low or out of stock per store (no unit counts). Australia, AUD. 1 credit; product 2, store_stock 2 or 3."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        page: Optional[int] = None,
+        sort: Optional[Literal["relevance", "name_asc", "name_desc", "price_asc", "price_desc", "newest"]] = None,
+        in_stock: Optional[bool] = None,
+        category_id: Optional[Union[str, int]] = None,
+        brand: Optional[str] = None,
+        deal: Optional[Literal["clearance", "price_drop", "big_deal", "lowest_7_days", "lowest_14_days", "new", "special"]] = None,
+        sold_by: Optional[Literal["big_w", "marketplace"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search Big W (bigw.com.au, the Australian discount department store chain; Australian stores, AUD; Big W has no New Zealand site). Scavio fetches the public Big W page on request. Keywords, with sort (relevance, name_asc, name_desc, price_asc, price_desc, newest). Filters: in_stock, category_id, brand, deal (clearance, price_drop, big_deal, lowest_7_days, lowest_14_days, new, special) and sold_by (big_w, marketplace). Returns country, currency, query, sort, filters, redirect (the Big W page the search box would open for this term, if any) and redirect_category, total, page, page_size (48), max_page, count, has_more, items [{position, code (the input of product, prices and store_stock), name, brand, url, image, ean, gtin, mpn, barcodes [{barcode, primary, type}], price, price_max (the top of a price range across sizes / colours, else null), was_price, was_date and was_date_text, saving and saving_max, unit_price, unit_price_unit and unit_price_text (e.g. $1.35 / 100SS), price_label (e.g. PRICE DROP, 40% OFF, 1/2 PRICE, BIG DEAL, CLEARANCE), clearance, online_only_promotion, promo_labels [{type, text}], label_prices [{type, price}], rewards_offer {message, starts_at, ends_at} (all as shown by Big W, null when it shows none; Scavio computes no saving), price_state, currency (AUD), in_stock, listing_status, condition, max_quantity, sold_by (BIG W or Marketplace Seller), vendors (business names), categories [{category_id, name}], pickup, layby, collectable, deliverable, delivery {standard, express, priority, minimum_fee}, variants [{code, size, colour, listing_status}], rating (the average star rating Big W shows; review texts and counts are not returned), sponsored}], sponsored (products Big W promotes on the page, kept apart from items; often empty), facets [{filter, label, type, values [{value, count}] or min / max}] (as Big W returns them: category ids, price range, deal, brand, size, colour, sold by, condition, rating, ...), notes, suggestions. 1 credit. Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, as typed in the Big W search box.
+            page: Page (1-42), 48 items per page; Big W lists up to 2,000 results per listing.
+            sort: relevance (default), name_asc, name_desc, price_asc, price_desc or newest.
+            in_stock: true: restrict to items Big W shows as in stock.
+            category_id: Restrict to this category (categories[].category_id, e.g. 6412118).
+            brand: Restrict to this brand, as Big W lists it (items[].brand, e.g. Breville; any case).
+            deal: A deal filter: clearance, price_drop, big_deal, lowest_7_days, lowest_14_days, new or special (Big W's own deal labels).
+            sold_by: big_w (sold by Big W) or marketplace (sold by a marketplace seller).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("bigw_search", {"query": query, "page": page, "sort": sort, "in_stock": in_stock, "category_id": category_id, "brand": brand, "deal": deal, "sold_by": sold_by}, extra)
+
+    def suggestions(
+        self,
+        query: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Big W (bigw.com.au, the Australian discount department store chain; Australian stores, AUD). Scavio fetches the public Big W page on request. The search suggestions Big W shows for the start of a search: country, query, count, suggestions, redirect. 1 credit. Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: The start of a search, as typed.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("bigw_suggestions", {"query": query}, extra)
+
+    def product(
+        self,
+        code: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        state: Optional[Literal["NAT", "NSW", "VIC", "QLD", "WA", "SA", "TAS", "ACT", "NT"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Big W (bigw.com.au, the Australian discount department store chain; Australian stores, AUD). Scavio fetches the public Big W page on request. One Big W product by code or product link: country, currency, requested_code, state, code (the input of product, prices and store_stock), name, brand, url, image, ean, gtin, mpn, barcodes [{barcode, primary, type}], price, price_max (the top of a price range across sizes / colours, else null), was_price, was_date and was_date_text, saving and saving_max, unit_price, unit_price_unit and unit_price_text (e.g. $1.35 / 100SS), price_label (e.g. PRICE DROP, 40% OFF, 1/2 PRICE, BIG DEAL, CLEARANCE), clearance, online_only_promotion, promo_labels [{type, text}], label_prices [{type, price}], rewards_offer {message, starts_at, ends_at} (all as shown by Big W, null when it shows none; Scavio computes no saving), price_state, currency (AUD), in_stock, listing_status, condition, max_quantity, sold_by (BIG W or Marketplace Seller), vendors (business names), categories [{category_id, name}], pickup, layby, collectable, deliverable, delivery {standard, express, priority, minimum_fee}, variants [{code, size, colour, listing_status}], rating (the average star rating Big W shows; review texts and counts are not returned), sponsored, description (plain text, up to 1,000 characters), features, specifications [{name, value}] (article number, dimensions, weight, release date, ...), category_path, images, flags {preorder, online_only, in_store_only, home_delivery_only, delivered_by_supplier, layby, afterpay, zip_pay}, delivery_types, logistic_type, page_listing_status, base_product_code, variant_info {size, colour}, page_variants [{code, name, size, colour, listing_status}], page_read, notes. Prices come from Big W's price lookup (optionally for a state). An unknown code is a charged 404 (1 credit). 2 credits (1 when the product page does not answer and just the price fields are returned, page_read false). Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits; 1 when the product page does not answer and just the price fields are
+        returned (page_read false), and 1 for a not-found. credits_used in the response is the
+        exact charge. Returns the API response as a dict.
+
+        Args:
+            code: A Big W product code (items[].code, e.g. 6000502, or a colour group such as 1822801-blossom).
+            url: A bigw.com.au product link (https://www.bigw.com.au/product/<name>/p/<code>), instead of code.
+            state: NAT (national, default) or a state / territory: NSW, VIC, QLD, WA, SA, TAS, ACT, NT.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("bigw_product", {"code": code, "url": url, "state": state}, extra)
+
+    def prices(
+        self,
+        codes: list[Union[str, int]],
+        *,
+        state: Optional[Literal["NAT", "NSW", "VIC", "QLD", "WA", "SA", "TAS", "ACT", "NT"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Big W (bigw.com.au, the Australian discount department store chain; Australian stores, AUD). Scavio fetches the public Big W page on request. Prices of up to 150 Big W products in one call, national or for one state / territory: country, currency, state, requested, count, not_found (codes Big W returned nothing for), items [{position, code (the input of product, prices and store_stock), name, brand, url, image, ean, gtin, mpn, barcodes [{barcode, primary, type}], price, price_max (the top of a price range across sizes / colours, else null), was_price, was_date and was_date_text, saving and saving_max, unit_price, unit_price_unit and unit_price_text (e.g. $1.35 / 100SS), price_label (e.g. PRICE DROP, 40% OFF, 1/2 PRICE, BIG DEAL, CLEARANCE), clearance, online_only_promotion, promo_labels [{type, text}], label_prices [{type, price}], rewards_offer {message, starts_at, ends_at} (all as shown by Big W, null when it shows none; Scavio computes no saving), price_state, currency (AUD), in_stock, listing_status, condition, max_quantity, sold_by (BIG W or Marketplace Seller), vendors (business names), categories [{category_id, name}], pickup, layby, collectable, deliverable, delivery {standard, express, priority, minimum_fee}, variants [{code, size, colour, listing_status}], rating (the average star rating Big W shows; review texts and counts are not returned), sponsored}], notes. None found is a charged 404. 1 credit. Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            codes: 1 to 150 Big W product codes (items[].code).
+            state: NAT (national, default) or a state / territory: NSW, VIC, QLD, WA, SA, TAS, ACT, NT.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("bigw_prices", {"codes": codes, "state": state}, extra)
+
+    def category(
+        self,
+        category_id: Union[str, int],
+        *,
+        page: Optional[int] = None,
+        sort: Optional[Literal["relevance", "name_asc", "name_desc", "price_asc", "price_desc", "newest"]] = None,
+        in_stock: Optional[bool] = None,
+        brand: Optional[str] = None,
+        deal: Optional[Literal["clearance", "price_drop", "big_deal", "lowest_7_days", "lowest_14_days", "new", "special"]] = None,
+        sold_by: Optional[Literal["big_w", "marketplace"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Big W (bigw.com.au, the Australian discount department store chain; Australian stores, AUD). Scavio fetches the public Big W page on request. One Big W category's products by category id, 48 per page, with sort and filters (in_stock, brand, deal, sold_by). Returns country, currency, category_id, sort, filters, total, page, page_size (48), max_page, count, has_more, items [{position, code (the input of product, prices and store_stock), name, brand, url, image, ean, gtin, mpn, barcodes [{barcode, primary, type}], price, price_max (the top of a price range across sizes / colours, else null), was_price, was_date and was_date_text, saving and saving_max, unit_price, unit_price_unit and unit_price_text (e.g. $1.35 / 100SS), price_label (e.g. PRICE DROP, 40% OFF, 1/2 PRICE, BIG DEAL, CLEARANCE), clearance, online_only_promotion, promo_labels [{type, text}], label_prices [{type, price}], rewards_offer {message, starts_at, ends_at} (all as shown by Big W, null when it shows none; Scavio computes no saving), price_state, currency (AUD), in_stock, listing_status, condition, max_quantity, sold_by (BIG W or Marketplace Seller), vendors (business names), categories [{category_id, name}], pickup, layby, collectable, deliverable, delivery {standard, express, priority, minimum_fee}, variants [{code, size, colour, listing_status}], rating (the average star rating Big W shows; review texts and counts are not returned), sponsored}], sponsored (products Big W promotes on the page, kept apart from items; often empty), facets [{filter, label, type, values [{value, count}] or min / max}] (as Big W returns them: category ids, price range, deal, brand, size, colour, sold by, condition, rating, ...), notes. A category with no products is a charged 404. 1 credit. Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category_id: A Big W category id (categories[].category_id, e.g. 6412118 PS5) or a bigw.com.au category link (.../c/6412118).
+            page: Page (1-42), 48 items per page; Big W lists up to 2,000 results per listing.
+            sort: relevance (default), name_asc, name_desc, price_asc, price_desc or newest.
+            in_stock: true: restrict to items Big W shows as in stock.
+            brand: Restrict to this brand, as Big W lists it (items[].brand, e.g. Breville; any case).
+            deal: A deal filter: clearance, price_drop, big_deal, lowest_7_days, lowest_14_days, new or special (Big W's own deal labels).
+            sold_by: big_w (sold by Big W) or marketplace (sold by a marketplace seller).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("bigw_category", {"category_id": category_id, "page": page, "sort": sort, "in_stock": in_stock, "brand": brand, "deal": deal, "sold_by": sold_by}, extra)
+
+    def categories(
+        self,
+        *,
+        category_id: Optional[Union[str, int]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Big W (bigw.com.au, the Australian discount department store chain; Australian stores, AUD). Scavio fetches the public Big W page on request. Big W's category tree as the site's navigation lists it: country, category_id, count, categories [{category_id (the input of category), name, slug, level, parent_id, url, hidden, children [...]}]. With category_id: that category and its subcategories (an unknown id is a charged 404). 1 credit. Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category_id: A category id: that category and its subcategories. Without it: the whole tree.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("bigw_categories", {"category_id": category_id}, extra)
+
+    def brand(
+        self,
+        brand: str,
+        *,
+        page: Optional[int] = None,
+        sort: Optional[Literal["relevance", "name_asc", "name_desc", "price_asc", "price_desc", "newest"]] = None,
+        in_stock: Optional[bool] = None,
+        category_id: Optional[Union[str, int]] = None,
+        deal: Optional[Literal["clearance", "price_drop", "big_deal", "lowest_7_days", "lowest_14_days", "new", "special"]] = None,
+        sold_by: Optional[Literal["big_w", "marketplace"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Big W (bigw.com.au, the Australian discount department store chain; Australian stores, AUD). Scavio fetches the public Big W page on request. One brand's products at Big W, 48 per page, with sort and filters (in_stock, category_id, deal, sold_by). Returns country, currency, brand, sort, filters, total, page, page_size (48), max_page, count, has_more, items [{position, code (the input of product, prices and store_stock), name, brand, url, image, ean, gtin, mpn, barcodes [{barcode, primary, type}], price, price_max (the top of a price range across sizes / colours, else null), was_price, was_date and was_date_text, saving and saving_max, unit_price, unit_price_unit and unit_price_text (e.g. $1.35 / 100SS), price_label (e.g. PRICE DROP, 40% OFF, 1/2 PRICE, BIG DEAL, CLEARANCE), clearance, online_only_promotion, promo_labels [{type, text}], label_prices [{type, price}], rewards_offer {message, starts_at, ends_at} (all as shown by Big W, null when it shows none; Scavio computes no saving), price_state, currency (AUD), in_stock, listing_status, condition, max_quantity, sold_by (BIG W or Marketplace Seller), vendors (business names), categories [{category_id, name}], pickup, layby, collectable, deliverable, delivery {standard, express, priority, minimum_fee}, variants [{code, size, colour, listing_status}], rating (the average star rating Big W shows; review texts and counts are not returned), sponsored}], sponsored (products Big W promotes on the page, kept apart from items; often empty), facets [{filter, label, type, values [{value, count}] or min / max}] (as Big W returns them: category ids, price range, deal, brand, size, colour, sold by, condition, rating, ...), notes. A brand with no products is a charged 404. 1 credit. Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            brand: A brand name as Big W lists it (items[].brand or the brand facet, e.g. Breville, LEGO; any case).
+            page: Page (1-42), 48 items per page; Big W lists up to 2,000 results per listing.
+            sort: relevance (default), name_asc, name_desc, price_asc, price_desc or newest.
+            in_stock: true: restrict to items Big W shows as in stock.
+            category_id: Restrict to this category (categories[].category_id, e.g. 6412118).
+            deal: A deal filter: clearance, price_drop, big_deal, lowest_7_days, lowest_14_days, new or special (Big W's own deal labels).
+            sold_by: big_w (sold by Big W) or marketplace (sold by a marketplace seller).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("bigw_brand", {"brand": brand, "page": page, "sort": sort, "in_stock": in_stock, "category_id": category_id, "deal": deal, "sold_by": sold_by}, extra)
+
+    def deals(
+        self,
+        type: Literal["clearance", "price_drop", "big_deal", "lowest_7_days", "lowest_14_days", "new", "special"],
+        *,
+        page: Optional[int] = None,
+        sort: Optional[Literal["relevance", "name_asc", "name_desc", "price_asc", "price_desc", "newest"]] = None,
+        in_stock: Optional[bool] = None,
+        category_id: Optional[Union[str, int]] = None,
+        brand: Optional[str] = None,
+        sold_by: Optional[Literal["big_w", "marketplace"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Big W (bigw.com.au, the Australian discount department store chain; Australian stores, AUD). Scavio fetches the public Big W page on request. Big W products under one of its deal labels, 48 per page: clearance, price_drop, big_deal, lowest_7_days, lowest_14_days, new or special, optionally within a category or brand. Labels, was prices and savings are returned as shown by Big W. The printed catalogue is not covered. Returns country, currency, type, deal_label, sort, filters, total, page, page_size (48), max_page, count, has_more, items [{position, code (the input of product, prices and store_stock), name, brand, url, image, ean, gtin, mpn, barcodes [{barcode, primary, type}], price, price_max (the top of a price range across sizes / colours, else null), was_price, was_date and was_date_text, saving and saving_max, unit_price, unit_price_unit and unit_price_text (e.g. $1.35 / 100SS), price_label (e.g. PRICE DROP, 40% OFF, 1/2 PRICE, BIG DEAL, CLEARANCE), clearance, online_only_promotion, promo_labels [{type, text}], label_prices [{type, price}], rewards_offer {message, starts_at, ends_at} (all as shown by Big W, null when it shows none; Scavio computes no saving), price_state, currency (AUD), in_stock, listing_status, condition, max_quantity, sold_by (BIG W or Marketplace Seller), vendors (business names), categories [{category_id, name}], pickup, layby, collectable, deliverable, delivery {standard, express, priority, minimum_fee}, variants [{code, size, colour, listing_status}], rating (the average star rating Big W shows; review texts and counts are not returned), sponsored}], sponsored (products Big W promotes on the page, kept apart from items; often empty), facets [{filter, label, type, values [{value, count}] or min / max}] (as Big W returns them: category ids, price range, deal, brand, size, colour, sold by, condition, rating, ...), notes. No products is a charged 404. 1 credit. Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            type: clearance (Clearance), price_drop (Price Drop), big_deal (Big Deal), lowest_7_days (Lowest price in 7 days), lowest_14_days (Lowest price in 14 days), new (New) or special (Special): Big W's own deal labels.
+            page: Page (1-42), 48 items per page; Big W lists up to 2,000 results per listing.
+            sort: relevance (default), name_asc, name_desc, price_asc, price_desc or newest.
+            in_stock: true: restrict to items Big W shows as in stock.
+            category_id: Restrict to this category (categories[].category_id, e.g. 6412118).
+            brand: Restrict to this brand, as Big W lists it (items[].brand, e.g. Breville; any case).
+            sold_by: big_w (sold by Big W) or marketplace (sold by a marketplace seller).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("bigw_deals", {"type": type, "page": page, "sort": sort, "in_stock": in_stock, "category_id": category_id, "brand": brand, "sold_by": sold_by}, extra)
+
+    def stores(
+        self,
+        postcode: Optional[Union[str, int]] = None,
+        *,
+        suburb: Optional[str] = None,
+        latitude: Optional[float] = None,
+        longitude: Optional[float] = None,
+        max: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Big W (bigw.com.au, the Australian discount department store chain; Australian stores, AUD). Scavio fetches the public Big W page on request. The Big W stores nearest an Australian postcode, suburb or point (up to 50), sorted by distance: country, location {postcode, suburb, state, latitude, longitude}, max, total_stores, count, stores [{position, store_id (the input of store_stock), name, address {street, suburb, state, postcode}, latitude, longitude, phone (the store's own line), opening_hours [{day, hours}], trading_hours [[{day, hours}]], services, distance_km}], notes. An unknown postcode or suburb is a charged 404. 1 credit. Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            postcode: A 4-digit Australian postcode.
+            suburb: An Australian suburb name, instead of postcode.
+            latitude: Latitude, with longitude, instead of postcode.
+            longitude: Longitude, with latitude.
+            max: How many stores (1-50, default 10).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("bigw_stores", {"postcode": postcode, "suburb": suburb, "latitude": latitude, "longitude": longitude, "max": max}, extra)
+
+    def store_stock(
+        self,
+        code: Union[str, int],
+        store_id: Union[str, int, list[Union[str, int]]],
+        *,
+        delivery_postcode: Optional[Union[str, int]] = None,
+        delivery_suburb: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Big W (bigw.com.au, the Australian discount department store chain; Australian stores, AUD). Scavio fetches the public Big W page on request. Whether one Big W product is in stock at up to 10 stores, with pickup and, for a delivery postcode, the delivery options and estimates, as the product page shows them: country, code, store_ids, delivery_location {postcode, suburb, suburb_looked_up}, count, in_stock_count, stores [{store_id, in_store_status (inStock, lowStock or outOfStock), in_store_available, pickup_available, pickup_drive_up, pickup_service_desk, pickup_capacity, listed}], delivery [{option, method, available, estimate, from_date, to_date, postcode, suburb}], minimum_delivery_fee, notes. Big W shows no unit counts. 2 credits; 3 with a delivery_postcode and no delivery_suburb (the suburb is looked up first). Billed on what the request spent (credits_used). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits; 3 with a delivery_postcode and no delivery_suburb (the suburb is looked
+        up first). credits_used in the response is the exact charge. Returns the API response as
+        a dict.
+
+        Args:
+            code: A Big W product code (items[].code).
+            store_id: 1 to 10 Big W store ids (stores[].store_id, e.g. 0130).
+            delivery_postcode: A 4-digit Australian postcode: adds the delivery options and estimates for it.
+            delivery_suburb: The suburb of delivery_postcode. Without it, the suburb Big W lists at the top for the postcode is used (3 credits instead of 2).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("bigw_store_stock", {"code": code, "store_id": store_id, "delivery_postcode": delivery_postcode, "delivery_suburb": delivery_suburb}, extra)

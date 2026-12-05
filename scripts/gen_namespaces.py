@@ -1224,6 +1224,96 @@ _NS_META = {
         "no private seller names or contact details. 1 credit (seller_listings page 2 and later "
         "up to 2)."
     ),
+    "cdiscount": (
+        "Cdiscount",
+        "Cdiscount (cdiscount.com, the French store and marketplace) search, product, offers, "
+        "category and seller endpoints; prices in EUR with the strike price and its label as shown "
+        "by Cdiscount (Prix de comparaison, Prix le + bas sur 30j), marketplace offers with their "
+        "sellers, a seller's shop with its legal details (a sole trader's legal form only). Search "
+        "is in the site's own order. France, EUR. 2 credits; offers 5."
+    ),
+    "otto": (
+        "Otto",
+        "OTTO (otto.de, Germany) search, filters, category, categories, deals, product, reviews, "
+        "suggestions and seller endpoints; prices in EUR with the UVP and reductions as shown by "
+        "OTTO, OTTO's own sorts and facets, campaign deals and marketplace seller details. "
+        "Germany, EUR. 1 credit; product 2."
+    ),
+    "mediamarkt": (
+        "MediaMarkt",
+        "MediaMarkt and Saturn (and MediaWorld in Italy) search, category, categories, product, "
+        "deals, brand, stores and store endpoints across 10 countries (de, at, nl, be, ch, it, es, "
+        "pl, hu, tr; site mediamarkt or saturn); local prices with the strike price as shown by "
+        "the retailer, store addresses and hours. No store stock and no search suggestions. 1 "
+        "credit; Spain 2."
+    ),
+    "fnac": (
+        "Fnac",
+        "Fnac (fnac.com, fnac.be in French and Dutch, fnac.pt, fnac.es, fnac.ch) search, category, "
+        "categories, deals, product, offers, reviews, store_stock and stores endpoints; prices "
+        "with the strike price as shown by Fnac, marketplace offers (used-offer seller names "
+        "withheld), store stock near a point or postcode. EUR; CHF on fnac.ch. 1 credit; reviews "
+        "2."
+    ),
+    "darty": (
+        "Darty",
+        "Darty (darty.com, France) search, category, categories, deals, product, offers, reviews, "
+        "store_stock, store, stores and suggestions endpoints; prices with the strike price and "
+        "its label as shown by Darty, marketplace offers, reviews after purchase or long term, "
+        "click and collect availability near a French postcode. France, EUR. 1 credit; offers 2."
+    ),
+    "currys": (
+        "Currys",
+        "Currys (currys.co.uk, GBP, and currys.ie, EUR) search, category, product, reviews, "
+        "stores, suggestions and categories endpoints; prices with was and save texts verbatim "
+        "with the date window Currys shows, stores near a latitude and longitude. No delivery or "
+        "store stock. country gb or ie. 1 credit; search 2."
+    ),
+    "pccomponentes": (
+        "PcComponentes",
+        "PcComponentes (pccomponentes.com and its pt, fr, it, de and be storefronts) search, "
+        "product, reviews, categories, category, brand, deals and seller endpoints; prices in EUR "
+        "with the strike price and the site's own 30, 60 and 90-day lows as shown, marketplace "
+        "offers and Spain store stock on product. Deals on es only. 1 credit each."
+    ),
+    "albertheijn": (
+        "AlbertHeijn",
+        "Albert Heijn (ah.nl, the Netherlands, and ah.be, Belgium) search, product, bonus, "
+        "bonus_group, categories, category, stores and store endpoints; prices in EUR with Bonus "
+        "prices as shown by Albert Heijn (this week and next week), the Gall & Gall card price as "
+        "member_price, stores by city. country nl or be. 1 credit each."
+    ),
+    "jumbo": (
+        "Jumbo",
+        "Jumbo Supermarkten (jumbo.com, the Dutch supermarket chain) search, product, offers, "
+        "offer, categories, category, stores and store endpoints; prices in EUR with offers as "
+        "shown by Jumbo, stores by city. The Netherlands, EUR. 1 credit each."
+    ),
+    "jbhifi": (
+        "JbHifi",
+        "JB Hi-Fi (jbhifi.com.au, AUD, and jbhifi.co.nz, NZD) search, product, store_stock, "
+        "stores, category, brand, deals, categories, catalogues, suggestions and reviews "
+        "endpoints; prices with the was price only when JB Hi-Fi shows one, in stock and on "
+        "display flags per store (no unit counts). SKUs and store ids differ per market. 1 "
+        "credit; store_stock by postcode and reviews by sku 2."
+    ),
+    "elcorteingles": (
+        "ElCorteIngles",
+        "El Corte Ingles (elcorteingles.es, Spain, and elcorteingles.pt, Portugal) search, "
+        "product, store_stock, stores, categories, category, brand, deals, suggestions and reviews "
+        "endpoints; prices in EUR with the PVPR (the supplier's recommended retail price) as "
+        "shown, in stock and pickup flags per store (no unit counts), reviews on es only. 1 credit "
+        "each."
+    ),
+    "bigw": (
+        "BigW",
+        "Big W (bigw.com.au, the Australian discount department store chain) search, suggestions, "
+        "product, prices, category, categories, brand, deals, stores and store_stock endpoints; "
+        "prices by state with the was price and was date as shown by Big W, prices for up to 150 "
+        "codes in one call, deal listings (clearance, price drop, lowest in 7 or 14 days, new, "
+        "special), in, low or out of stock per store (no unit counts). Australia, AUD. 1 credit; "
+        "product 2, store_stock 2 or 3."
+    ),
 }
 
 _HEADER = '''# This file is auto-generated by scripts/gen_namespaces.py from scavio/_spec.py.
