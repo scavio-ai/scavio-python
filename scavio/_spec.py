@@ -63586,6 +63586,490 @@ _WHATNOT_ENDPOINTS: tuple[Endpoint, ...] = (
     ),
 )
 
+# ====== gap batch 14 2026-12-05: Grailed ======
+# From backend src/routes/grailed.ts (each OpenAPI description is the summary, prefixed with the site line, and
+# each schema field description the param doc, verbatim) and src/lib/credit-costs.ts grailedCreditCost (1 credit;
+# search pages 6-10 2, 11-15 3, 16-20 4, 21-25 5; seller_listings by seller_id 2; both carried as credits_note).
+# Timeout floor 180 s, the client timeout the route text asks for. listing and similar take listing_id or url,
+# seller and seller_listings seller_id, listing_id or url (one_of; the server rejects more than one).
+
+_GRAILED_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="grailed_search",
+        namespace="grailed",
+        method="search",
+        http="POST",
+        path="/api/v1/grailed/search",
+        summary=(
+            "Grailed (grailed.com, the menswear and womenswear resale marketplace for designer, "
+            "streetwear and vintage clothing). Scavio fetches the public Grailed page on request; "
+            "data as shown by Grailed. Search Grailed listings for sale: items (id, title, url, "
+            "price, price_drops (earlier prices, as shown), dropped, price_updated_at, designers, "
+            "designer_names, category, category_path, size, category_size, department, condition, "
+            "color, country_of_origin, styles, strata, badges, buy_now, make_offer, location (ships "
+            "from), shipping, photo_count, cover_photo, follower_count, created_at, bumped_at, sold, "
+            "seller {id, username, total_bought_and_sold, rating_average, rating_count, "
+            "trusted_seller}), count, total (Grailed's count of matches), total_pages, has_more, "
+            "page, facets (counts per designer, category path, size, department, condition, "
+            "ships-from location, strata, color, badge), price_range, filters. Sorts most_relevant, "
+            "latest_activity, new, heat, price_asc, price_desc. Filters: designers, category, size, "
+            "condition, department, strata, location (ships from), badges, price_min / price_max. 40 "
+            "listings per page, up to 25 pages (1,000 results per query, as on Grailed); deeper pages"
+            " take longer and cost more. Prices are US dollars as shown by Grailed (one global "
+            "storefront). shipping is each listing's shipping price per buyer region (us, ca, uk, eu,"
+            " asia, au, other), as shown by Grailed; enabled false means the seller does not ship "
+            "there. Sellers are returned by id and username with their public stats; real names, "
+            "avatars, addresses, payment details, buyer identities and sellers' free-text "
+            "descriptions are never returned. Not available: keyword search of sold listings (Grailed"
+            " requires sign-in; sold prices come from listing and seller-sales), seller profile pages"
+            " (Grailed requires sign-in; seller reads the same stats from a listing), search "
+            "suggestions. Costs 1 credit for pages 1-5, 2 for 6-10, 3 for 11-15, 4 for 16-20, 5 for "
+            "21-25. Failed calls are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "Optional[str]",
+                positional=True,
+                doc="Search keywords. Optional when a filter is sent.",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["most_relevant", "latest_activity", "new", "heat", "price_asc", "price_desc"]]',
+                doc=(
+                    "most_relevant (default), latest_activity (recently bumped or updated), new "
+                    "(newly listed), heat (trending), price_asc, price_desc."
+                ),
+            ),
+            Param(
+                "designers",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "Designer names as designers (or facets.designers) lists them, up to 20; listings"
+                    " by any of them."
+                ),
+            ),
+            Param(
+                "category",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "Category paths from categories: a top-level path (footwear, womens_tops ...) is "
+                    "expanded to all its subcategories; or subcategory paths "
+                    "(footwear.lowtop_sneakers)."
+                ),
+            ),
+            Param(
+                "size",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "Sizes as <top-level category>.<size value> (size_charts[].size_filter of "
+                    "categories), e.g. tops.m, footwear.10, bottoms.32."
+                ),
+            ),
+            Param(
+                "condition",
+                "Optional[Union[str, list[str]]]",
+                doc="Conditions: is_new, is_gently_used, is_used, is_worn, is_not_specified.",
+            ),
+            Param(
+                "department",
+                "Optional[Union[str, list[str]]]",
+                doc="menswear, womenswear.",
+            ),
+            Param(
+                "strata",
+                "Optional[Union[str, list[str]]]",
+                doc="Grailed's market sections: grailed, hype, sartorial, basic (grailed = Grails).",
+            ),
+            Param(
+                "location",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "Where the listing ships from: United States, Canada, United Kingdom, Europe, "
+                    "Asia, Australia/NZ, Other."
+                ),
+            ),
+            Param(
+                "badges",
+                "Optional[Union[str, list[str]]]",
+                doc="staff_pick, by_grailed (by_grailed = listed by Grailed).",
+            ),
+            Param(
+                "price_min",
+                "Optional[float]",
+                doc="Lowest listing price, USD.",
+            ),
+            Param(
+                "price_max",
+                "Optional[float]",
+                doc="Highest listing price, USD.",
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc=(
+                    "Page, 1-based, 40 listings each, up to 25 (1,000 results per query, as on "
+                    "Grailed). Deeper pages take longer and cost more."
+                ),
+            ),
+        ),
+        credits=1,
+        credits_note=(
+            "Costs 1 credit for pages 1-5, 2 for pages 6-10, 3 for 11-15, 4 for 16-20 and 5 for 21-25"
+            " (deeper pages take longer). credits_used in the response is the exact charge."
+        ),
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="grailed_listing",
+        namespace="grailed",
+        method="listing",
+        http="POST",
+        path="/api/v1/grailed/listing",
+        summary=(
+            "Grailed (grailed.com, the menswear and womenswear resale marketplace for designer, "
+            "streetwear and vintage clothing). Scavio fetches the public Grailed page on request; "
+            "data as shown by Grailed. One Grailed listing by id or link: id, title, url, status "
+            "(active, sold, expired), price, price_drops, dropped, price_updated_at, created_at, "
+            "sold, sold_at, sold_price, sold_shipping_price, sold_price_includes_shipping (sold price"
+            " and the shipping the buyer paid, as shown by Grailed), designers, designer_names, "
+            "collaboration, category, subcategory, category_path, department, size, pretty_size, "
+            "exact_size, condition, color, country_of_origin, styles, strata, badges, buy_now, "
+            "make_offer, was_digitally_authenticated (Grailed's own flag), shipping, measurements, "
+            "photos, follower_count, seller {id, username, location (region), location_code, "
+            "country_code, joined_at, sold_count, rating_average, rating_count, rating_tags, "
+            "total_bought_and_sold, listings_for_sale_count, follower_count, following_count, badges,"
+            " is_trusted_partner, is_managed_seller, on_vacation}, seller_rating (on a sold listing: "
+            "the buyer's rating, note, tags and date; never who left it). A removed listing is a "
+            "charged 404. Prices are US dollars as shown by Grailed (one global storefront). shipping"
+            " is each listing's shipping price per buyer region (us, ca, uk, eu, asia, au, other), as"
+            " shown by Grailed; enabled false means the seller does not ship there. Sellers are "
+            "returned by id and username with their public stats; real names, avatars, addresses, "
+            "payment details, buyer identities and sellers' free-text descriptions are never "
+            "returned. Costs 1 credit. Failed calls are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "listing_id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="Listing id (items[].id, the number in grailed.com/listings/<id>-...).",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="A grailed.com listing link (https://www.grailed.com/listings/<id>-<title>).",
+            ),
+        ),
+        one_of=(("listing_id", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="grailed_similar",
+        namespace="grailed",
+        method="similar",
+        http="POST",
+        path="/api/v1/grailed/similar",
+        summary=(
+            "Grailed (grailed.com, the menswear and womenswear resale marketplace for designer, "
+            "streetwear and vintage clothing). Scavio fetches the public Grailed page on request; "
+            "data as shown by Grailed. Listings Grailed shows as similar to one listing (by id or "
+            "link; sold listings too): listing_id, items (id, title, url, price, price_drops (earlier"
+            " prices, as shown), dropped, price_updated_at, designers, designer_names, category, "
+            "category_path, size, category_size, department, condition, color, country_of_origin, "
+            "styles, strata, badges, buy_now, make_offer, location (ships from), shipping, "
+            "photo_count, cover_photo, follower_count, created_at, bumped_at, sold, seller {id, "
+            "username, total_bought_and_sold, rating_average, rating_count, trusted_seller}), count "
+            "(up to 30). An unknown listing is a charged 404. Prices are US dollars as shown by "
+            "Grailed (one global storefront). shipping is each listing's shipping price per buyer "
+            "region (us, ca, uk, eu, asia, au, other), as shown by Grailed; enabled false means the "
+            "seller does not ship there. Costs 1 credit. Failed calls are not charged; a not-found is"
+            " charged."
+        ),
+        params=(
+            Param(
+                "listing_id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="Listing id (items[].id, the number in grailed.com/listings/<id>-...).",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="A grailed.com listing link (https://www.grailed.com/listings/<id>-<title>).",
+            ),
+        ),
+        one_of=(("listing_id", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="grailed_seller_sales",
+        namespace="grailed",
+        method="seller_sales",
+        http="POST",
+        path="/api/v1/grailed/seller-sales",
+        summary=(
+            "Grailed (grailed.com, the menswear and womenswear resale marketplace for designer, "
+            "streetwear and vintage clothing). Scavio fetches the public Grailed page on request; "
+            "data as shown by Grailed. A seller's rated sales, newest first, 25 per page, as shown by"
+            " Grailed on the seller's feedback: sales [{id, rating (1-5), note, tags, rated_at, "
+            "listing {id, title, url, designers, designer_names, size, pretty_size, category_path, "
+            "strata, price, price_drops, sold, sold_price_incl_shipping (the sold price as this feed "
+            "shows it, shipping included), created_at, cover_photo}}], count, page, has_more. Sales "
+            "without a rating do not appear. Who left a rating is never returned. An unknown seller "
+            "is a charged 404. Costs 1 credit per page. Failed calls are not charged; a not-found is "
+            "charged."
+        ),
+        params=(
+            Param(
+                "seller_id",
+                "Union[str, int]",
+                required=True,
+                doc="Seller id (seller.id of listing, items[].seller.id).",
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page, 1-based, 25 rated sales each.",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="grailed_seller",
+        namespace="grailed",
+        method="seller",
+        http="POST",
+        path="/api/v1/grailed/seller",
+        summary=(
+            "Grailed (grailed.com, the menswear and womenswear resale marketplace for designer, "
+            "streetwear and vintage clothing). Scavio fetches the public Grailed page on request; "
+            "data as shown by Grailed. A seller's public profile stats by seller_id, listing_id or "
+            "listing link: seller {id, username, location (region), location_code, country_code, "
+            "joined_at, sold_count, rating_average, rating_count, rating_tags, total_bought_and_sold,"
+            " listings_for_sale_count, follower_count, following_count, badges (trusted_seller, "
+            "quick_responder, speedy_shipper, grailed_verified), is_trusted_partner, "
+            "is_managed_seller, on_vacation}, read_from_listing_id. By seller_id the stats are read "
+            "from the seller's latest rated sale: a seller with no rated sales answers a charged 404 "
+            "(send listing_id instead). Sellers are returned by id and username with their public "
+            "stats; real names, avatars, addresses, payment details, buyer identities and sellers' "
+            "free-text descriptions are never returned. Costs 1 credit. Failed calls are not charged;"
+            " a not-found is charged."
+        ),
+        params=(
+            Param(
+                "seller_id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="Seller id (seller.id of listing, items[].seller.id).",
+            ),
+            Param(
+                "listing_id",
+                "Optional[Union[str, int]]",
+                doc="Listing id (items[].id, the number in grailed.com/listings/<id>-...).",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="A grailed.com listing link (https://www.grailed.com/listings/<id>-<title>).",
+            ),
+        ),
+        one_of=(("seller_id", "listing_id", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="grailed_seller_listings",
+        namespace="grailed",
+        method="seller_listings",
+        http="POST",
+        path="/api/v1/grailed/seller-listings",
+        summary=(
+            "Grailed (grailed.com, the menswear and womenswear resale marketplace for designer, "
+            "streetwear and vintage clothing). Scavio fetches the public Grailed page on request; "
+            "data as shown by Grailed. A seller's listings for sale by seller_id, listing_id or "
+            "listing link: the first 30 in Grailed's own order and total (the seller's listings for "
+            "sale), with seller (as seller) and items (id, title, url, price, price_drops (earlier "
+            "prices, as shown), dropped, price_updated_at, designers, designer_names, category, "
+            "category_path, size, category_size, department, condition, color, country_of_origin, "
+            "styles, strata, badges, buy_now, make_offer, location (ships from), shipping, "
+            "photo_count, cover_photo, follower_count, created_at, bumped_at, sold, seller {id, "
+            "username, total_bought_and_sold, rating_average, rating_count, trusted_seller}). There "
+            "is no next page. When the listing passed is itself for sale Grailed leaves it out of the"
+            " list and the total (excludes_listing_id). Prices are US dollars as shown by Grailed "
+            "(one global storefront). shipping is each listing's shipping price per buyer region (us,"
+            " ca, uk, eu, asia, au, other), as shown by Grailed; enabled false means the seller does "
+            "not ship there. Sellers are returned by id and username with their public stats; real "
+            "names, avatars, addresses, payment details, buyer identities and sellers' free-text "
+            "descriptions are never returned. Costs 1 credit by listing_id or url, 2 by seller_id. "
+            "Failed calls are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "seller_id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="Seller id (seller.id of listing, items[].seller.id).",
+            ),
+            Param(
+                "listing_id",
+                "Optional[Union[str, int]]",
+                doc="Listing id (items[].id, the number in grailed.com/listings/<id>-...).",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="A grailed.com listing link (https://www.grailed.com/listings/<id>-<title>).",
+            ),
+        ),
+        one_of=(("seller_id", "listing_id", "url"),),
+        credits=1,
+        credits_note=(
+            "Costs 1 credit by listing_id or url, 2 by seller_id. credits_used in the response is the"
+            " exact charge."
+        ),
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="grailed_designer",
+        namespace="grailed",
+        method="designer",
+        http="POST",
+        path="/api/v1/grailed/designer",
+        summary=(
+            "Grailed (grailed.com, the menswear and womenswear resale marketplace for designer, "
+            "streetwear and vintage clothing). Scavio fetches the public Grailed page on request; "
+            "data as shown by Grailed. A designer's page on Grailed by slug (optionally its menswear "
+            "/ womenswear or category page): designer {id, name, slug, departments}, title, bio, "
+            "follower_count (main page), total (listings for sale), the first 40 listings in "
+            "Grailed's default order (items: id, title, url, price, price_drops (earlier prices, as "
+            "shown), dropped, price_updated_at, designers, designer_names, category, category_path, "
+            "size, category_size, department, condition, color, country_of_origin, styles, strata, "
+            "badges, buy_now, make_offer, location (ships from), shipping, photo_count, cover_photo, "
+            "follower_count, created_at, bumped_at, sold, seller {id, username, "
+            "total_bought_and_sold, rating_average, rating_count, trusted_seller}), count, facets, "
+            "price_range, related_pages. Designer pages ignore sort: use search with designers for "
+            "other orders and deeper pages. An unknown designer is a charged 404. Prices are US "
+            "dollars as shown by Grailed (one global storefront). shipping is each listing's shipping"
+            " price per buyer region (us, ca, uk, eu, asia, au, other), as shown by Grailed; enabled "
+            "false means the seller does not ship there. Costs 1 credit. Failed calls are not "
+            "charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "slug",
+                "str",
+                required=True,
+                doc="Designer slug (designers[].slug), e.g. rick-owens, maison-margiela, supreme.",
+            ),
+            Param(
+                "department",
+                'Optional[Literal["menswear", "womenswear"]]',
+                doc="menswear or womenswear: the designer's department page.",
+            ),
+            Param(
+                "category",
+                "Optional[str]",
+                doc=(
+                    "A category slug from categories (footwear, tops, low-top-sneakers, boots ...): "
+                    "the designer's page for that category."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="grailed_category",
+        namespace="grailed",
+        method="category",
+        http="POST",
+        path="/api/v1/grailed/category",
+        summary=(
+            "Grailed (grailed.com, the menswear and womenswear resale marketplace for designer, "
+            "streetwear and vintage clothing). Scavio fetches the public Grailed page on request; "
+            "data as shown by Grailed. A category page on Grailed by slug (department womenswear for "
+            "women's categories): category {slug, title, department, category_paths}, total (listings"
+            " for sale), the first 40 listings in Grailed's default order (items: id, title, url, "
+            "price, price_drops (earlier prices, as shown), dropped, price_updated_at, designers, "
+            "designer_names, category, category_path, size, category_size, department, condition, "
+            "color, country_of_origin, styles, strata, badges, buy_now, make_offer, location (ships "
+            "from), shipping, photo_count, cover_photo, follower_count, created_at, bumped_at, sold, "
+            "seller {id, username, total_bought_and_sold, rating_average, rating_count, "
+            "trusted_seller}), count, facets, price_range. Use search with category for other orders "
+            "and deeper pages. An unknown category is a charged 404. Prices are US dollars as shown "
+            "by Grailed (one global storefront). shipping is each listing's shipping price per buyer "
+            "region (us, ca, uk, eu, asia, au, other), as shown by Grailed; enabled false means the "
+            "seller does not ship there. Costs 1 credit. Failed calls are not charged; a not-found is"
+            " charged."
+        ),
+        params=(
+            Param(
+                "slug",
+                "str",
+                required=True,
+                doc=(
+                    "Category slug from categories (top-level or subcategory slug), e.g. "
+                    "low-top-sneakers, tops, boots."
+                ),
+            ),
+            Param(
+                "department",
+                'Optional[Literal["menswear", "womenswear"]]',
+                doc="menswear (default) or womenswear (for womens_* categories).",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="grailed_designers",
+        namespace="grailed",
+        method="designers",
+        http="POST",
+        path="/api/v1/grailed/designers",
+        summary=(
+            "Grailed (grailed.com, the menswear and womenswear resale marketplace for designer, "
+            "streetwear and vintage clothing). Scavio fetches the public Grailed page on request; "
+            "data as shown by Grailed. Every designer in Grailed's directory (about 7,300): designers"
+            " [{id, name, slug, listing_count}], count, total; query filters by name. name is the "
+            "designers filter of search, slug the input of designer. Costs 1 credit. Failed calls are"
+            " not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "Optional[str]",
+                positional=True,
+                doc="Designers whose name contains this text.",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="grailed_categories",
+        namespace="grailed",
+        method="categories",
+        http="POST",
+        path="/api/v1/grailed/categories",
+        summary=(
+            "Grailed (grailed.com, the menswear and womenswear resale marketplace for designer, "
+            "streetwear and vintage clothing). Scavio fetches the public Grailed page on request; "
+            "data as shown by Grailed. Grailed's category tree and size charts: categories [{path, "
+            "slug, name, department, subcategories [{path, slug, name, department}]}], size_charts "
+            "{<top-level path>: [{value, text, short_text, size_filter}]}, count. path is the "
+            "category filter of search, slug the input of category, size_filter the size filter of "
+            "search. Costs 1 credit. Failed calls are not charged; a not-found is charged."
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -81255,6 +81739,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_BONANZA_ENDPOINTS,
     *_DISCOGS_ENDPOINTS,
     *_WHATNOT_ENDPOINTS,
+    *_GRAILED_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -88303,6 +88788,7 @@ NAMESPACES: tuple[str, ...] = (
     "bonanza",
     "discogs",
     "whatnot",
+    "grailed",
 )
 
 

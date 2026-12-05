@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -178,6 +178,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Bonanza Marketplace Listings, Sold Listings, Booths, Seller Feedback and Coupons (10 endpoints) | Yes | No | No | No |
 | Discogs Releases, Masters, Artists, Labels, Marketplace Listings, Sellers and Feedback (10 endpoints) | Yes | No | No | No |
 | Whatnot Live Shopping Listings, Live Shows, Categories, Sellers and Seller Reviews (10 endpoints) | Yes | No | No | No |
+| Grailed Listings, Sold Listings, Seller Sales, Sellers, Designers and Categories (10 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -11006,6 +11007,96 @@ reviewer names. A seller search for "sneakers" returned 23 sellers and
 left out 1 account without sales. Failed calls and refused inputs are not
 charged; a not-found is charged.
 
+### 206. Menswear resale -- Grailed listings, sold prices, sellers and designers
+
+Grailed (grailed.com, the menswear and womenswear resale marketplace for
+designer, streetwear and vintage clothing; one global storefront, prices
+in US dollars as shown by Grailed). Search listings for sale (40 a page,
+pages 1-25, 1,000 results per query as on Grailed; sorts most_relevant,
+latest_activity, new, heat, price_asc, price_desc; filters designers,
+category, size, condition, department, strata, location (ships from),
+badges and price_min / price_max) with Grailed's total, facets and price
+range. One listing (by `listing_id` or `url`) with its price, earlier
+prices, size, condition, designers, category, photos, the shipping price
+per buyer region and the seller's public stats; on a sold listing
+`sold_price` and `sold_shipping_price` as shown by Grailed, and the
+seller rating left on it without who left it. Up to 30 similar listings.
+A seller's rated sales, newest first, 25 a page: rating, note and tags,
+date and the listing with `sold_price_incl_shipping` as the feed shows
+it; sales without a rating do not appear. A seller's public stats (by
+`seller_id`, `listing_id` or `url`; by `seller_id` the seller needs at
+least one rated sale, otherwise a charged 404 asks for a `listing_id`)
+and a seller's listings for sale (the first 30 and the total; there is
+no next page). A designer's page (bio, followers, total and the first 40
+listings; designer pages ignore sort, so use `search` with `designers`
+for other orders and deeper pages), a category page (total and the first
+40 listings), Grailed's designer directory (7,315 designers, filtered by
+`query`) and the category tree with size charts. Sellers are returned by
+id and username with their public stats; real names, avatars, addresses,
+payment details, buyer identities and listing descriptions are never
+returned. Keyword search of sold listings and seller profile pages need
+a Grailed sign-in and are not available. Grailed has no public API. Namespace `grailed`, 10 endpoints: `search`,
+`listing`, `similar`, `seller_sales`, `seller`, `seller_listings`,
+`designer`, `category`, `designers`, `categories`. Credits: 1 per call;
+`search` pages 6-10 2, 11-15 3, 16-20 4 and 21-25 5; `seller_listings` by
+`seller_id` 2 (by `listing_id` or `url` 1). The request timeout is raised
+to at least 180s. See the [Grailed API
+page](https://scavio.dev/grailed-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/grailed-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+gr = client.grailed
+res = gr.search("rick owens geobasket", sort="price_asc")["data"]
+print(res["total"], res["total_pages"], res["count"], res["has_more"], res["price_range"])
+for it in res["items"][:2]:
+    print(it["title"], it["price"], it["designer_names"], it["size"], it["condition"], it["location"])
+item = gr.listing(106008416)["data"]
+print(item["title"], item["status"], item["price"], item["sold_price"], item["sold_shipping_price"])
+print(item["condition"], item["shipping"]["us"], item["seller"]["rating_average"], item["seller"]["rating_count"])
+similar = gr.similar(114379905)["data"]
+print(similar["count"], [(i["title"], i["price"]) for i in similar["items"][:2]])
+sales = gr.seller_sales(11211389)["data"]
+for s in sales["sales"][:2]:
+    print(s["rating"], s["tags"], s["rated_at"], s["listing"]["title"], s["listing"]["sold_price_incl_shipping"])
+seller = gr.seller(listing_id=114379905)["data"]["seller"]
+print(seller["location"], seller["sold_count"], seller["rating_average"], seller["rating_count"], seller["badges"])
+shop = gr.seller_listings(listing_id=114379905)["data"]
+print(shop["total"], shop["count"], [(i["title"], i["price"]) for i in shop["items"][:2]])
+designer = gr.designer("rick-owens")["data"]
+print(designer["designer"]["name"], designer["follower_count"], designer["total"], designer["count"])
+cat = gr.category("low-top-sneakers")["data"]
+print(cat["category"]["category_paths"], cat["total"], cat["count"], cat["facets"]["designers"][:3])
+print(gr.designers("margiela")["data"]["designers"])
+tree = gr.categories()["data"]
+print(tree["count"], [(c["path"], len(c["subcategories"])) for c in tree["categories"][:3]])
+print(tree["size_charts"]["footwear"][0])
+```
+
+Captured in December 2026: "rick owens geobasket" sorted by price,
+lowest first, counted 1,152 listings for sale over 25 pages of 40, priced
+from USD 162 to USD 14,321; the first was a worn pair in size 8 at USD
+162, shipping from Asia. Listing 106008416, an Eastpak x Walter Van
+Beirendonck mini bag in new condition, was sold: `sold_price` USD 220 and
+`sold_shipping_price` USD 39 as shown by Grailed, from a seller rated 5
+over 48 ratings. Listing 114379905 had 30 similar listings, the first two
+Maison Margiela Replica GAT low tops at USD 699. The rated sales of seller
+11211389 returned 25 a page, newest first; the first was that same bag at
+USD 259 with shipping included as the feed shows it, rated 5 with the
+tags item-as-described and fast-shipper, without who left the rating. The
+seller of listing 114379905 showed 5,845 sales and a 4.9 average over
+2,328 ratings, and its listings for sale returned the first 30 of 3,421
+(the listing passed is left out of both). The rick-owens designer page
+counted 59,345 listings for sale and 1,320,163 followers and returned the
+first 40; the low-top-sneakers category counted 313,215, with Nike first
+in the designer facet at 39,381. "margiela" matched 1 of 7,315 designers
+(Maison Margiela, 48,462 listings), and the category tree held 14
+top-level categories (6 menswear, 8 womenswear) with their size charts.
+Failed calls and refused inputs are not charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -11298,6 +11389,7 @@ Scavio works with popular AI/LLM frameworks:
 | Bonanza (`bonanza`) | `search`, `sold`, `filters`, `listing`, `categories`, `category`, `booth`, `seller_feedback`, `suggestions`, `deals`; one US marketplace in USD, optional display `currency` (Bonanza's conversion); 60 listings a page, up to page 167 (page 1 only with price, free-shipping or `traits` filters); `search`, `sold` and `filters` by `query` or `category_id`; `listing` by `listing_id` or `url`; `sold` has no sale dates | 1; `listing` with `include_description` and `booth` with `include_profile` 2 |
 | Discogs (`discogs`) | `search`, `release`, `master`, `release_listings`, `listing`, `marketplace_search`, `artist`, `label`, `seller`, `seller_feedback`; one global site, visitor figures in USD, offers in the seller's currency; `search` 25 a page up to page 400, by `query` or a filter; ids or `url` on `release`, `master`, `release_listings`, `listing`, `artist`, `label`; first 40 versions, first 25 of a discography, first 25 marketplace search listings | 1 |
 | Whatnot (`whatnot`) | `search`, `listing`, `shows`, `category_shows`, `show`, `categories`, `seller`, `seller_shop`, `seller_reviews`, `seller_search`; live-shopping marketplace, prices in the listing's own currency; `country` us (default), gb, ca, de, au, fr, nl or at on `search` and `listing`; first page of every list only (24 a page, a seller's shop 20); `listing` and `show` by `id` or `url`; `seller`, `seller_shop` and `seller_reviews` by `username` or `url` | 1; `search` and `listing` outside us 2 |
+| Grailed (`grailed`) | `search`, `listing`, `similar`, `seller_sales`, `seller`, `seller_listings`, `designer`, `category`, `designers`, `categories`; one global storefront, prices in USD as shown by Grailed; `search` 40 a page up to page 25; `listing` and `similar` by `listing_id` or `url`; `seller` and `seller_listings` by `seller_id`, `listing_id` or `url`; `seller_sales` by `seller_id`, 25 rated sales a page; first 30 of a seller's listings, first 40 of a designer or category page | 1; `search` pages 6-25 2 to 5 by page band; `seller_listings` by `seller_id` 2 |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -11369,6 +11461,16 @@ for field-level details.
   only (Whatnot has no page parameter); display name and bio for business
   sellers only; seller reviews without reviewer names. The request timeout
   is raised to at least 180s on every `whatnot` endpoint. No other method
+  changed.
+- **New namespace** (sync and async), 10 endpoints: `grailed` (Grailed, the
+  menswear and womenswear resale marketplace: search, listing, similar,
+  seller_sales, seller, seller_listings, designer, category, designers,
+  categories; 1 credit, search pages 6-25 2 to 5 by page band,
+  seller_listings by seller_id 2). Prices in US dollars as shown by
+  Grailed; sold prices on a listing and on a seller's rated sales as shown
+  by Grailed, never who left a rating; the first 30 of a seller's listings
+  and the first 40 of a designer or category page. The request timeout is
+  raised to at least 180s on every `grailed` endpoint. No other method
   changed.
 
 ### Changed in 0.121.0

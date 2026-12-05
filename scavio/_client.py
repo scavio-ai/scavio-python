@@ -104,6 +104,7 @@ from ._namespaces_sync import (
     _GoogleAdsNamespace,
     _GoogleNamespace,
     _GooglePlayNamespace,
+    _GrailedNamespace,
     _HarborFreightNamespace,
     _HebNamespace,
     _HemaNamespace,
@@ -537,6 +538,7 @@ class ScavioClient:
         self.bonanza = _BonanzaNamespace(self)
         self.discogs = _DiscogsNamespace(self)
         self.whatnot = _WhatnotNamespace(self)
+        self.grailed = _GrailedNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

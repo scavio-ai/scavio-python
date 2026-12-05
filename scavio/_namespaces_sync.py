@@ -243,6 +243,7 @@ __all__ = [
     "_BonanzaNamespace",
     "_DiscogsNamespace",
     "_WhatnotNamespace",
+    "_GrailedNamespace",
 ]
 
 class _GoogleNamespace:
@@ -45699,3 +45700,212 @@ class _WhatnotNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("whatnot_seller_search", {"query": query}, extra)
+
+class _GrailedNamespace:
+    """Grailed (grailed.com, the menswear and womenswear resale marketplace for designer, streetwear and vintage clothing) search, listing, similar, seller_sales, seller, seller_listings, designer, category, designers and categories endpoints; values as shown by Grailed in US dollars (one global storefront), sold prices on listings and a seller's rated sales as shown by Grailed, sellers by id and username with their public stats, and never who left a rating. 1 credit each; search pages 6-25 2 to 5 by page band, seller_listings by seller_id 2."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: Optional[str] = None,
+        *,
+        sort: Optional[Literal["most_relevant", "latest_activity", "new", "heat", "price_asc", "price_desc"]] = None,
+        designers: Optional[Union[str, list[str]]] = None,
+        category: Optional[Union[str, list[str]]] = None,
+        size: Optional[Union[str, list[str]]] = None,
+        condition: Optional[Union[str, list[str]]] = None,
+        department: Optional[Union[str, list[str]]] = None,
+        strata: Optional[Union[str, list[str]]] = None,
+        location: Optional[Union[str, list[str]]] = None,
+        badges: Optional[Union[str, list[str]]] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Grailed (grailed.com, the menswear and womenswear resale marketplace for designer, streetwear and vintage clothing). Scavio fetches the public Grailed page on request; data as shown by Grailed. Search Grailed listings for sale: items (id, title, url, price, price_drops (earlier prices, as shown), dropped, price_updated_at, designers, designer_names, category, category_path, size, category_size, department, condition, color, country_of_origin, styles, strata, badges, buy_now, make_offer, location (ships from), shipping, photo_count, cover_photo, follower_count, created_at, bumped_at, sold, seller {id, username, total_bought_and_sold, rating_average, rating_count, trusted_seller}), count, total (Grailed's count of matches), total_pages, has_more, page, facets (counts per designer, category path, size, department, condition, ships-from location, strata, color, badge), price_range, filters. Sorts most_relevant, latest_activity, new, heat, price_asc, price_desc. Filters: designers, category, size, condition, department, strata, location (ships from), badges, price_min / price_max. 40 listings per page, up to 25 pages (1,000 results per query, as on Grailed); deeper pages take longer and cost more. Prices are US dollars as shown by Grailed (one global storefront). shipping is each listing's shipping price per buyer region (us, ca, uk, eu, asia, au, other), as shown by Grailed; enabled false means the seller does not ship there. Sellers are returned by id and username with their public stats; real names, avatars, addresses, payment details, buyer identities and sellers' free-text descriptions are never returned. Not available: keyword search of sold listings (Grailed requires sign-in; sold prices come from listing and seller-sales), seller profile pages (Grailed requires sign-in; seller reads the same stats from a listing), search suggestions. Costs 1 credit for pages 1-5, 2 for 6-10, 3 for 11-15, 4 for 16-20, 5 for 21-25. Failed calls are not charged; a not-found is charged.
+
+        Costs 1 credit for pages 1-5, 2 for pages 6-10, 3 for 11-15, 4 for 16-20 and 5 for 21-25
+        (deeper pages take longer). credits_used in the response is the exact charge. Returns
+        the API response as a dict.
+
+        Args:
+            query: Search keywords. Optional when a filter is sent.
+            sort: most_relevant (default), latest_activity (recently bumped or updated), new (newly listed), heat (trending), price_asc, price_desc.
+            designers: Designer names as designers (or facets.designers) lists them, up to 20; listings by any of them.
+            category: Category paths from categories: a top-level path (footwear, womens_tops ...) is expanded to all its subcategories; or subcategory paths (footwear.lowtop_sneakers).
+            size: Sizes as <top-level category>.<size value> (size_charts[].size_filter of categories), e.g. tops.m, footwear.10, bottoms.32.
+            condition: Conditions: is_new, is_gently_used, is_used, is_worn, is_not_specified.
+            department: menswear, womenswear.
+            strata: Grailed's market sections: grailed, hype, sartorial, basic (grailed = Grails).
+            location: Where the listing ships from: United States, Canada, United Kingdom, Europe, Asia, Australia/NZ, Other.
+            badges: staff_pick, by_grailed (by_grailed = listed by Grailed).
+            price_min: Lowest listing price, USD.
+            price_max: Highest listing price, USD.
+            page: Page, 1-based, 40 listings each, up to 25 (1,000 results per query, as on Grailed). Deeper pages take longer and cost more.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("grailed_search", {"query": query, "sort": sort, "designers": designers, "category": category, "size": size, "condition": condition, "department": department, "strata": strata, "location": location, "badges": badges, "price_min": price_min, "price_max": price_max, "page": page}, extra)
+
+    def listing(
+        self,
+        listing_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Grailed (grailed.com, the menswear and womenswear resale marketplace for designer, streetwear and vintage clothing). Scavio fetches the public Grailed page on request; data as shown by Grailed. One Grailed listing by id or link: id, title, url, status (active, sold, expired), price, price_drops, dropped, price_updated_at, created_at, sold, sold_at, sold_price, sold_shipping_price, sold_price_includes_shipping (sold price and the shipping the buyer paid, as shown by Grailed), designers, designer_names, collaboration, category, subcategory, category_path, department, size, pretty_size, exact_size, condition, color, country_of_origin, styles, strata, badges, buy_now, make_offer, was_digitally_authenticated (Grailed's own flag), shipping, measurements, photos, follower_count, seller {id, username, location (region), location_code, country_code, joined_at, sold_count, rating_average, rating_count, rating_tags, total_bought_and_sold, listings_for_sale_count, follower_count, following_count, badges, is_trusted_partner, is_managed_seller, on_vacation}, seller_rating (on a sold listing: the buyer's rating, note, tags and date; never who left it). A removed listing is a charged 404. Prices are US dollars as shown by Grailed (one global storefront). shipping is each listing's shipping price per buyer region (us, ca, uk, eu, asia, au, other), as shown by Grailed; enabled false means the seller does not ship there. Sellers are returned by id and username with their public stats; real names, avatars, addresses, payment details, buyer identities and sellers' free-text descriptions are never returned. Costs 1 credit. Failed calls are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            listing_id: Listing id (items[].id, the number in grailed.com/listings/<id>-...).
+            url: A grailed.com listing link (https://www.grailed.com/listings/<id>-<title>).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("grailed_listing", {"listing_id": listing_id, "url": url}, extra)
+
+    def similar(
+        self,
+        listing_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Grailed (grailed.com, the menswear and womenswear resale marketplace for designer, streetwear and vintage clothing). Scavio fetches the public Grailed page on request; data as shown by Grailed. Listings Grailed shows as similar to one listing (by id or link; sold listings too): listing_id, items (id, title, url, price, price_drops (earlier prices, as shown), dropped, price_updated_at, designers, designer_names, category, category_path, size, category_size, department, condition, color, country_of_origin, styles, strata, badges, buy_now, make_offer, location (ships from), shipping, photo_count, cover_photo, follower_count, created_at, bumped_at, sold, seller {id, username, total_bought_and_sold, rating_average, rating_count, trusted_seller}), count (up to 30). An unknown listing is a charged 404. Prices are US dollars as shown by Grailed (one global storefront). shipping is each listing's shipping price per buyer region (us, ca, uk, eu, asia, au, other), as shown by Grailed; enabled false means the seller does not ship there. Costs 1 credit. Failed calls are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            listing_id: Listing id (items[].id, the number in grailed.com/listings/<id>-...).
+            url: A grailed.com listing link (https://www.grailed.com/listings/<id>-<title>).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("grailed_similar", {"listing_id": listing_id, "url": url}, extra)
+
+    def seller_sales(
+        self,
+        seller_id: Union[str, int],
+        *,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Grailed (grailed.com, the menswear and womenswear resale marketplace for designer, streetwear and vintage clothing). Scavio fetches the public Grailed page on request; data as shown by Grailed. A seller's rated sales, newest first, 25 per page, as shown by Grailed on the seller's feedback: sales [{id, rating (1-5), note, tags, rated_at, listing {id, title, url, designers, designer_names, size, pretty_size, category_path, strata, price, price_drops, sold, sold_price_incl_shipping (the sold price as this feed shows it, shipping included), created_at, cover_photo}}], count, page, has_more. Sales without a rating do not appear. Who left a rating is never returned. An unknown seller is a charged 404. Costs 1 credit per page. Failed calls are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            seller_id: Seller id (seller.id of listing, items[].seller.id).
+            page: Page, 1-based, 25 rated sales each.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("grailed_seller_sales", {"seller_id": seller_id, "page": page}, extra)
+
+    def seller(
+        self,
+        seller_id: Optional[Union[str, int]] = None,
+        *,
+        listing_id: Optional[Union[str, int]] = None,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Grailed (grailed.com, the menswear and womenswear resale marketplace for designer, streetwear and vintage clothing). Scavio fetches the public Grailed page on request; data as shown by Grailed. A seller's public profile stats by seller_id, listing_id or listing link: seller {id, username, location (region), location_code, country_code, joined_at, sold_count, rating_average, rating_count, rating_tags, total_bought_and_sold, listings_for_sale_count, follower_count, following_count, badges (trusted_seller, quick_responder, speedy_shipper, grailed_verified), is_trusted_partner, is_managed_seller, on_vacation}, read_from_listing_id. By seller_id the stats are read from the seller's latest rated sale: a seller with no rated sales answers a charged 404 (send listing_id instead). Sellers are returned by id and username with their public stats; real names, avatars, addresses, payment details, buyer identities and sellers' free-text descriptions are never returned. Costs 1 credit. Failed calls are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            seller_id: Seller id (seller.id of listing, items[].seller.id).
+            listing_id: Listing id (items[].id, the number in grailed.com/listings/<id>-...).
+            url: A grailed.com listing link (https://www.grailed.com/listings/<id>-<title>).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("grailed_seller", {"seller_id": seller_id, "listing_id": listing_id, "url": url}, extra)
+
+    def seller_listings(
+        self,
+        seller_id: Optional[Union[str, int]] = None,
+        *,
+        listing_id: Optional[Union[str, int]] = None,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Grailed (grailed.com, the menswear and womenswear resale marketplace for designer, streetwear and vintage clothing). Scavio fetches the public Grailed page on request; data as shown by Grailed. A seller's listings for sale by seller_id, listing_id or listing link: the first 30 in Grailed's own order and total (the seller's listings for sale), with seller (as seller) and items (id, title, url, price, price_drops (earlier prices, as shown), dropped, price_updated_at, designers, designer_names, category, category_path, size, category_size, department, condition, color, country_of_origin, styles, strata, badges, buy_now, make_offer, location (ships from), shipping, photo_count, cover_photo, follower_count, created_at, bumped_at, sold, seller {id, username, total_bought_and_sold, rating_average, rating_count, trusted_seller}). There is no next page. When the listing passed is itself for sale Grailed leaves it out of the list and the total (excludes_listing_id). Prices are US dollars as shown by Grailed (one global storefront). shipping is each listing's shipping price per buyer region (us, ca, uk, eu, asia, au, other), as shown by Grailed; enabled false means the seller does not ship there. Sellers are returned by id and username with their public stats; real names, avatars, addresses, payment details, buyer identities and sellers' free-text descriptions are never returned. Costs 1 credit by listing_id or url, 2 by seller_id. Failed calls are not charged; a not-found is charged.
+
+        Costs 1 credit by listing_id or url, 2 by seller_id. credits_used in the response is the
+        exact charge. Returns the API response as a dict.
+
+        Args:
+            seller_id: Seller id (seller.id of listing, items[].seller.id).
+            listing_id: Listing id (items[].id, the number in grailed.com/listings/<id>-...).
+            url: A grailed.com listing link (https://www.grailed.com/listings/<id>-<title>).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("grailed_seller_listings", {"seller_id": seller_id, "listing_id": listing_id, "url": url}, extra)
+
+    def designer(
+        self,
+        slug: str,
+        *,
+        department: Optional[Literal["menswear", "womenswear"]] = None,
+        category: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Grailed (grailed.com, the menswear and womenswear resale marketplace for designer, streetwear and vintage clothing). Scavio fetches the public Grailed page on request; data as shown by Grailed. A designer's page on Grailed by slug (optionally its menswear / womenswear or category page): designer {id, name, slug, departments}, title, bio, follower_count (main page), total (listings for sale), the first 40 listings in Grailed's default order (items: id, title, url, price, price_drops (earlier prices, as shown), dropped, price_updated_at, designers, designer_names, category, category_path, size, category_size, department, condition, color, country_of_origin, styles, strata, badges, buy_now, make_offer, location (ships from), shipping, photo_count, cover_photo, follower_count, created_at, bumped_at, sold, seller {id, username, total_bought_and_sold, rating_average, rating_count, trusted_seller}), count, facets, price_range, related_pages. Designer pages ignore sort: use search with designers for other orders and deeper pages. An unknown designer is a charged 404. Prices are US dollars as shown by Grailed (one global storefront). shipping is each listing's shipping price per buyer region (us, ca, uk, eu, asia, au, other), as shown by Grailed; enabled false means the seller does not ship there. Costs 1 credit. Failed calls are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            slug: Designer slug (designers[].slug), e.g. rick-owens, maison-margiela, supreme.
+            department: menswear or womenswear: the designer's department page.
+            category: A category slug from categories (footwear, tops, low-top-sneakers, boots ...): the designer's page for that category.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("grailed_designer", {"slug": slug, "department": department, "category": category}, extra)
+
+    def category(
+        self,
+        slug: str,
+        *,
+        department: Optional[Literal["menswear", "womenswear"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Grailed (grailed.com, the menswear and womenswear resale marketplace for designer, streetwear and vintage clothing). Scavio fetches the public Grailed page on request; data as shown by Grailed. A category page on Grailed by slug (department womenswear for women's categories): category {slug, title, department, category_paths}, total (listings for sale), the first 40 listings in Grailed's default order (items: id, title, url, price, price_drops (earlier prices, as shown), dropped, price_updated_at, designers, designer_names, category, category_path, size, category_size, department, condition, color, country_of_origin, styles, strata, badges, buy_now, make_offer, location (ships from), shipping, photo_count, cover_photo, follower_count, created_at, bumped_at, sold, seller {id, username, total_bought_and_sold, rating_average, rating_count, trusted_seller}), count, facets, price_range. Use search with category for other orders and deeper pages. An unknown category is a charged 404. Prices are US dollars as shown by Grailed (one global storefront). shipping is each listing's shipping price per buyer region (us, ca, uk, eu, asia, au, other), as shown by Grailed; enabled false means the seller does not ship there. Costs 1 credit. Failed calls are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            slug: Category slug from categories (top-level or subcategory slug), e.g. low-top-sneakers, tops, boots.
+            department: menswear (default) or womenswear (for womens_* categories).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("grailed_category", {"slug": slug, "department": department}, extra)
+
+    def designers(
+        self,
+        query: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Grailed (grailed.com, the menswear and womenswear resale marketplace for designer, streetwear and vintage clothing). Scavio fetches the public Grailed page on request; data as shown by Grailed. Every designer in Grailed's directory (about 7,300): designers [{id, name, slug, listing_count}], count, total; query filters by name. name is the designers filter of search, slug the input of designer. Costs 1 credit. Failed calls are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Designers whose name contains this text.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("grailed_designers", {"query": query}, extra)
+
+    def categories(
+        self,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Grailed (grailed.com, the menswear and womenswear resale marketplace for designer, streetwear and vintage clothing). Scavio fetches the public Grailed page on request; data as shown by Grailed. Grailed's category tree and size charts: categories [{path, slug, name, department, subcategories [{path, slug, name, department}]}], size_charts {<top-level path>: [{value, text, short_text, size_filter}]}, count. path is the category filter of search, slug the input of category, size_filter the size filter of search. Costs 1 credit. Failed calls are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("grailed_categories", {}, extra)

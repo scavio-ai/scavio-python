@@ -760,6 +760,8 @@ BODY_PRICED_KEYS = {
     "bonanza_booth",
     "whatnot_search",
     "whatnot_listing",
+    "grailed_search",
+    "grailed_seller_listings",
 }
 
 
@@ -16327,5 +16329,324 @@ def test_gap14_whatnot_docstrings_state_the_credits(module):
         doc = getattr(cls, method).__doc__
         if method in ("search", "listing"):
             assert "Costs 1 credit as a US visitor; 2 with country set to another market" in doc
+        else:
+            assert "Costs 1 credit. Returns" in doc, method
+
+
+# --- gap batch 14 2026-12-05: Grailed ---
+
+GAP14_GRAILED = {
+    "search": ("search", 1, 180.0),
+    "listing": ("listing", 1, 180.0),
+    "similar": ("similar", 1, 180.0),
+    "seller_sales": ("seller-sales", 1, 180.0),
+    "seller": ("seller", 1, 180.0),
+    "seller_listings": ("seller-listings", 1, 180.0),
+    "designer": ("designer", 1, 180.0),
+    "category": ("category", 1, 180.0),
+    "designers": ("designers", 1, 180.0),
+    "categories": ("categories", 1, 180.0),
+}
+GAP14_GRAILED_ONE_OF = {
+    "grailed_listing": (("listing_id", "url"),),
+    "grailed_similar": (("listing_id", "url"),),
+    "grailed_seller": (("seller_id", "listing_id", "url"),),
+    "grailed_seller_listings": (("seller_id", "listing_id", "url"),),
+}
+GAP14_GRAILED_LIST = "Optional[Union[str, list[str]]]"
+
+
+def test_gap14_grailed_paths_credits_timeouts():
+    """Every endpoint: path, credits, timeout floor, one-of and copy rules."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "grailed"}
+    assert sorted(eps) == sorted(GAP14_GRAILED)
+    for method, (segment, credits, floor) in GAP14_GRAILED.items():
+        ep = eps[method]
+        assert ep.key == f"grailed_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/grailed/{segment}", ep.key
+        assert ep.credits == credits, ep.key
+        assert (ep.credits_note is not None) == (method in ("search", "seller_listings")), ep.key
+        assert ep.min_timeout == floor, ep.key
+        assert tuple(tuple(g) for g in ep.one_of) == GAP14_GRAILED_ONE_OF.get(ep.key, ()), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset|machine learning)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        # "authenticated" and "verified" are only ever Grailed's own field and badge names.
+        fields = text.replace("was_digitally_authenticated", "").replace("grailed_verified", "")
+        banned_words = (
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "allow 180",
+            "scrape.do",
+            "market value",
+            "resale value",
+            "authentic",
+            "verified",
+            "real price",
+            "cheapest",
+            "deep link",
+        )
+        for word in banned_words:
+            assert word not in fields, (ep.key, word)
+        assert "fetches the public grailed page" in text, ep.key
+        assert "1 credit" in text, ep.key
+
+
+def test_gap14_grailed_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "grailed"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    def first_positional(ep):
+        return ep.positional_optional_params[0].name
+
+    assert req(eps["seller_sales"]) == ["seller_id"]
+    assert req(eps["designer"]) == ["slug"]
+    assert req(eps["category"]) == ["slug"]
+    no_required = (
+        "search",
+        "listing",
+        "similar",
+        "seller",
+        "seller_listings",
+        "designers",
+        "categories",
+    )
+    for method in no_required:
+        assert req(eps[method]) == [], method
+    assert first_positional(eps["search"]) == "query"
+    assert first_positional(eps["designers"]) == "query"
+    for method in ("listing", "similar"):
+        assert first_positional(eps[method]) == "listing_id", method
+        assert names(eps[method]) == {"listing_id", "url"}, method
+    for method in ("seller", "seller_listings"):
+        assert first_positional(eps[method]) == "seller_id", method
+        assert names(eps[method]) == {"seller_id", "listing_id", "url"}, method
+    assert names(eps["categories"]) == set()
+    assert names(eps["search"]) == {
+        "query",
+        "sort",
+        "designers",
+        "category",
+        "size",
+        "condition",
+        "department",
+        "strata",
+        "location",
+        "badges",
+        "price_min",
+        "price_max",
+        "page",
+    }
+    assert names(eps["seller_sales"]) == {"seller_id", "page"}
+    assert names(eps["designer"]) == {"slug", "department", "category"}
+    assert names(eps["category"]) == {"slug", "department"}
+    assert names(eps["designers"]) == {"query"}
+    assert ann(eps["search"], "sort") == (
+        'Optional[Literal["most_relevant", "latest_activity", "new", "heat", "price_asc", '
+        '"price_desc"]]'
+    )
+    list_fields = (
+        "designers",
+        "category",
+        "size",
+        "condition",
+        "department",
+        "strata",
+        "location",
+        "badges",
+    )
+    for field in list_fields:
+        assert ann(eps["search"], field) == GAP14_GRAILED_LIST, field
+    assert ann(eps["search"], "price_min") == "Optional[float]"
+    assert ann(eps["search"], "page") == "Optional[int]"
+    assert ann(eps["listing"], "listing_id") == "Optional[Union[str, int]]"
+    assert ann(eps["seller_sales"], "seller_id") == "Union[str, int]"
+    for method in ("designer", "category"):
+        assert ann(eps[method], "department") == 'Optional[Literal["menswear", "womenswear"]]'
+    assert eps["search"].credits_note.startswith(
+        "Costs 1 credit for pages 1-5, 2 for pages 6-10, 3 for 11-15, 4 for 16-20 and 5 for 21-25"
+    )
+    assert eps["seller_listings"].credits_note.startswith(
+        "Costs 1 credit by listing_id or url, 2 by seller_id."
+    )
+    assert "Who left a rating is never returned" in eps["seller_sales"].summary
+    assert "never who left it" in eps["listing"].summary
+    assert "the first 30" in eps["seller_listings"].summary
+    assert "Designer pages ignore sort" in eps["designer"].summary
+    assert "Prices are US dollars as shown by Grailed" in eps["search"].summary
+
+
+GAP14_GRAILED_WIRE = [
+    ("search", {"query": "rick owens geobasket"}),
+    (
+        "search",
+        {
+            "query": "rick owens geobasket",
+            "sort": "price_asc",
+            "designers": ["Rick Owens"],
+            "category": "footwear.hitop_sneakers",
+            "size": ["footwear.10", "footwear.10.5"],
+            "condition": ["is_new", "is_gently_used"],
+            "department": "menswear",
+            "strata": "grailed",
+            "location": ["United States", "Europe"],
+            "badges": "staff_pick",
+            "price_min": 100,
+            "price_max": 900.5,
+            "page": 7,
+        },
+    ),
+    ("search", {"designers": "Maison Margiela", "page": 2}),
+    ("listing", {"listing_id": 106008416}),
+    ("listing", {"listing_id": "106008416"}),
+    ("listing", {"url": "https://www.grailed.com/listings/106008416-eastpak-walter-mini-bag"}),
+    ("similar", {"listing_id": 114379905}),
+    ("similar", {"url": "https://www.grailed.com/listings/114379905-maison-margiela-gat"}),
+    ("seller_sales", {"seller_id": 11211389}),
+    ("seller_sales", {"seller_id": "11211389", "page": 3}),
+    ("seller", {"seller_id": 11211389}),
+    ("seller", {"listing_id": 114379905}),
+    ("seller", {"url": "https://www.grailed.com/listings/114379905-maison-margiela-gat"}),
+    ("seller_listings", {"seller_id": 1312547}),
+    ("seller_listings", {"listing_id": 114379905}),
+    ("designer", {"slug": "rick-owens"}),
+    ("designer", {"slug": "rick-owens", "department": "womenswear", "category": "footwear"}),
+    ("category", {"slug": "low-top-sneakers"}),
+    ("category", {"slug": "womens-tops", "department": "womenswear"}),
+    ("designers", {}),
+    ("designers", {"query": "margiela"}),
+    ("categories", {}),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs"), GAP14_GRAILED_WIRE)
+def test_gap14_grailed_wire(method, kwargs, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.grailed, method)(**kwargs)
+    segment, _credits, floor = GAP14_GRAILED[method]
+    assert seen == [(f"/api/v1/grailed/{segment}", kwargs, floor)]
+
+
+def test_gap14_grailed_every_endpoint_has_a_wire_case():
+    assert {m for m, _ in GAP14_GRAILED_WIRE} == set(GAP14_GRAILED)
+
+
+def test_gap14_grailed_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    gr = client.grailed
+    gr.search("rick owens geobasket", sort="price_asc")
+    gr.listing(106008416)
+    gr.similar(114379905)
+    gr.seller_sales(11211389)
+    gr.seller(listing_id=114379905)
+    gr.seller_listings(listing_id=114379905)
+    gr.designer("rick-owens")
+    gr.category("low-top-sneakers")
+    gr.designers("margiela")
+    gr.categories()
+    gr.seller(11211389)
+    assert seen == [
+        ("/api/v1/grailed/search", {"query": "rick owens geobasket", "sort": "price_asc"}),
+        ("/api/v1/grailed/listing", {"listing_id": 106008416}),
+        ("/api/v1/grailed/similar", {"listing_id": 114379905}),
+        ("/api/v1/grailed/seller-sales", {"seller_id": 11211389}),
+        ("/api/v1/grailed/seller", {"listing_id": 114379905}),
+        ("/api/v1/grailed/seller-listings", {"listing_id": 114379905}),
+        ("/api/v1/grailed/designer", {"slug": "rick-owens"}),
+        ("/api/v1/grailed/category", {"slug": "low-top-sneakers"}),
+        ("/api/v1/grailed/designers", {"query": "margiela"}),
+        ("/api/v1/grailed/categories", {}),
+        ("/api/v1/grailed/seller", {"seller_id": 11211389}),
+    ]
+
+
+def test_gap14_grailed_one_of_is_enforced():
+    client = ScavioClient(api_key="sk_test")
+    for method in ("listing", "similar", "seller", "seller_listings"):
+        with pytest.raises(ScavioError):
+            getattr(client.grailed, method)()
+    with pytest.raises(ScavioError):
+        client.grailed.seller(11211389, listing_id=114379905)
+    with pytest.raises(ScavioError):
+        client.grailed.listing(106008416, url="https://www.grailed.com/listings/106008416")
+
+
+def test_gap14_grailed_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    client = AsyncScavioClient(api_key="sk_test")
+    asyncio.run(client.grailed.search("rick owens geobasket", page=6))
+    asyncio.run(client.grailed.categories())
+    asyncio.run(client.grailed.seller_sales(11211389, page=2))
+    assert seen == [
+        ("/api/v1/grailed/search", {"query": "rick owens geobasket", "page": 6}, 180.0),
+        ("/api/v1/grailed/categories", {}, 180.0),
+        ("/api/v1/grailed/seller-sales", {"seller_id": 11211389, "page": 2}, 180.0),
+    ]
+
+
+def test_gap14_grailed_keeps_a_longer_client_timeout(monkeypatch):
+    seen: list[float] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(timeout)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ScavioClient(api_key="sk_test", timeout=300.0).grailed.listing(106008416)
+    assert seen == [300.0]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap14_grailed_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_GrailedNamespace", None) or mod._AsyncGrailedNamespace
+    for method in GAP14_GRAILED:
+        doc = getattr(cls, method).__doc__
+        if method == "search":
+            assert "Costs 1 credit for pages 1-5, 2 for pages 6-10" in doc
+        elif method == "seller_listings":
+            assert "Costs 1 credit by listing_id or url, 2 by seller_id." in doc
         else:
             assert "Costs 1 credit. Returns" in doc, method
