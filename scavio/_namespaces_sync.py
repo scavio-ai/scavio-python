@@ -237,6 +237,7 @@ __all__ = [
     "_BigWNamespace",
     "_GoatNamespace",
     "_StockXNamespace",
+    "_SsenseNamespace",
 ]
 
 class _GoogleNamespace:
@@ -44113,3 +44114,207 @@ class _StockXNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("stockx_filters", {"category": category}, extra)
+
+class _SsenseNamespace:
+    """SSENSE (ssense.com, luxury and designer fashion; 36 storefront countries, each with the currency SSENSE shows for it, and language where a country has two) search, product, designer, category, sale, designers and categories endpoints; price, sale price, price_source and final_sale as shown by SSENSE, stock per size (exact units where the page shows them), garment measurements, designers and the category tree with product counts. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        gender: Literal["men", "women", "everything-else"],
+        *,
+        designer: Optional[str] = None,
+        category: Optional[str] = None,
+        sale: Optional[bool] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "discount_desc", "discount_asc", "popularity", "newest"]] = None,
+        page: Optional[int] = None,
+        color: Optional[str] = None,
+        size: Optional[str] = None,
+        country: Optional[str] = None,
+        language: Optional[Literal["en", "fr", "ja", "ko", "zh"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search SSENSE (ssense.com, luxury and designer fashion) for one of its 36 storefront countries (country, default us; language where a country has two). Scavio fetches the public SSENSE page on request. Keywords within a department, optionally within one designer, one category or the sale, with sort (relevance, price_asc, price_desc, discount_desc, discount_asc, popularity = Trending, newest = Latest arrivals), color and size (checked against the listing's own filter). Returns country, language, locale, currency (as SSENSE shows it for the country), gender, query, designer, category, sale, sort, filters {color, size}, page, page_size (120), total (null when SSENSE shows only the number of pages), total_pages, count, has_more, items [{position, id (the input of product), name, brand {id, name, slug}, style_code, url, image, price, regular_price, sale_price, price_source (full_price or markdown), final_sale, currency (as shown by SSENSE for the country; null where the page does not show them), in_stock, category_ids, gender}], facets {sizes [{key, count}], colors [{key, count}], sale_count} (the listing's own size and colour filters: the inputs of size and color), notes. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, as typed in the SSENSE search box.
+            gender: SSENSE department: men, women or everything-else (SSENSE's Everything Else department).
+            designer: Restrict to one designer (designers[].slug, e.g. rick-owens).
+            category: Restrict to one category (categories[].slug for the same country and language, e.g. sneakers).
+            sale: true: search the sale only.
+            sort: relevance, price_asc, price_desc, discount_desc, discount_asc, popularity (SSENSE's Trending) or newest (Latest arrivals). Omit for SSENSE's default order.
+            page: Page (1-500), 120 products per page.
+            color: A colour as the storefront lists it (facets.colors[].key, e.g. black; French storefronts: noir; English names are also taken on the French and Japanese storefronts). A colour SSENSE does not list for the listing is refused (400, not charged).
+            size: A size as the listing's size filter shows it (facets.sizes[].key, e.g. 43, M, UNI). A size SSENSE does not list for the listing is refused (400, not charged).
+            country: The SSENSE storefront country (default us): us, ca, gb, au, fr, de, it, es, nl, at, ch, dk, se, no, ie, jp, kr, cn, hk, tw, sg, my, th, ph, vn, in, nz, ae, sa, bh, om, il, mx, ar, co, pr. It sets the currency and the prices SSENSE shows.
+            language: Storefront language where a country has two: ca and ch en | fr, jp en | ja, kr en | ko, cn en | zh (default en; France is fr only). Text comes back in that language.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("ssense_search", {"query": query, "gender": gender, "designer": designer, "category": category, "sale": sale, "sort": sort, "page": page, "color": color, "size": size, "country": country, "language": language}, extra)
+
+    def product(
+        self,
+        id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[str] = None,
+        language: Optional[Literal["en", "fr", "ja", "ko", "zh"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """SSENSE (ssense.com, luxury and designer fashion; 36 storefront countries, each with the currency SSENSE shows for it). Scavio fetches the public SSENSE page on request. One SSENSE product by id or link, for the chosen country: country, language, locale, currency (as SSENSE shows it for the country), requested_id, id, name, brand {id, name, slug}, gender, style_code, url, price, regular_price, sale_price, price_source (full_price or markdown), final_sale, currency (as shown by SSENSE for the country; null where the page does not show them), discount_percent (as shown, else null), in_stock, stock_detail (units: exact units per size; in_stock_low_stock: in stock per size plus the low-stock number SSENSE shows), color, composition, description (plain text, up to 1,000 characters), country_of_origin, category {id, name, slug}, category_ids, images, created_at, model_size_worn, variants [{sku, gtin, size, size_system, in_stock, stock_units, low_stock, measurements [{name, cm, inch}] (garment measurements)}], notes. An unknown id is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: An SSENSE product id (items[].id, e.g. 19660831).
+            url: An ssense.com product link, instead of id. Its storefront (e.g. fr-ca) is used when country is not sent.
+            country: The SSENSE storefront country (default us): us, ca, gb, au, fr, de, it, es, nl, at, ch, dk, se, no, ie, jp, kr, cn, hk, tw, sg, my, th, ph, vn, in, nz, ae, sa, bh, om, il, mx, ar, co, pr. It sets the currency and the prices SSENSE shows.
+            language: Storefront language where a country has two: ca and ch en | fr, jp en | ja, kr en | ko, cn en | zh (default en; France is fr only). Text comes back in that language.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("ssense_product", {"id": id, "url": url, "country": country, "language": language}, extra)
+
+    def designer(
+        self,
+        designer: str,
+        gender: Literal["men", "women", "everything-else"],
+        *,
+        sale: Optional[bool] = None,
+        category: Optional[str] = None,
+        query: Optional[str] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "discount_desc", "discount_asc", "popularity", "newest"]] = None,
+        page: Optional[int] = None,
+        color: Optional[str] = None,
+        size: Optional[str] = None,
+        country: Optional[str] = None,
+        language: Optional[Literal["en", "fr", "ja", "ko", "zh"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One designer's products at SSENSE (ssense.com, luxury and designer fashion) for one of its 36 storefront countries (country, default us; language where a country has two). Scavio fetches the public SSENSE page on request. By designer slug and department, optionally on sale only, within a category, or with keywords; sort (relevance, price_asc, price_desc, discount_desc, discount_asc, popularity = Trending, newest = Latest arrivals), color and size (checked against the listing's own filter). Returns country, language, locale, currency (as SSENSE shows it for the country), gender, designer, category, sale, query, sort, filters {color, size}, page, page_size (120), total (null when SSENSE shows only the number of pages), total_pages, count, has_more, items [{position, id (the input of product), name, brand {id, name, slug}, style_code, url, image, price, regular_price, sale_price, price_source (full_price or markdown), final_sale, currency (as shown by SSENSE for the country; null where the page does not show them), in_stock, category_ids, gender}], facets {sizes [{key, count}], colors [{key, count}], sale_count} (the listing's own size and colour filters: the inputs of size and color), notes. An unknown designer is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            designer: A designer slug (designers[].slug, e.g. acne-studios) or an ssense.com designer link.
+            gender: SSENSE department: men, women or everything-else (SSENSE's Everything Else department).
+            sale: true: the designer's sale products only.
+            category: Restrict to one category (categories[].slug).
+            query: Keywords within the designer's products.
+            sort: relevance, price_asc, price_desc, discount_desc, discount_asc, popularity (SSENSE's Trending) or newest (Latest arrivals). Omit for SSENSE's default order.
+            page: Page (1-500), 120 products per page.
+            color: A colour as the storefront lists it (facets.colors[].key, e.g. black; French storefronts: noir; English names are also taken on the French and Japanese storefronts). A colour SSENSE does not list for the listing is refused (400, not charged).
+            size: A size as the listing's size filter shows it (facets.sizes[].key, e.g. 43, M, UNI). A size SSENSE does not list for the listing is refused (400, not charged).
+            country: The SSENSE storefront country (default us): us, ca, gb, au, fr, de, it, es, nl, at, ch, dk, se, no, ie, jp, kr, cn, hk, tw, sg, my, th, ph, vn, in, nz, ae, sa, bh, om, il, mx, ar, co, pr. It sets the currency and the prices SSENSE shows.
+            language: Storefront language where a country has two: ca and ch en | fr, jp en | ja, kr en | ko, cn en | zh (default en; France is fr only). Text comes back in that language.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("ssense_designer", {"designer": designer, "gender": gender, "sale": sale, "category": category, "query": query, "sort": sort, "page": page, "color": color, "size": size, "country": country, "language": language}, extra)
+
+    def category(
+        self,
+        category: str,
+        gender: Literal["men", "women", "everything-else"],
+        *,
+        query: Optional[str] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "discount_desc", "discount_asc", "popularity", "newest"]] = None,
+        page: Optional[int] = None,
+        color: Optional[str] = None,
+        size: Optional[str] = None,
+        country: Optional[str] = None,
+        language: Optional[Literal["en", "fr", "ja", "ko", "zh"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One category's products at SSENSE (ssense.com, luxury and designer fashion) for one of its 36 storefront countries (country, default us; language where a country has two). Scavio fetches the public SSENSE page on request. By category slug (any level of the tree) and department, optionally with keywords; sort (relevance, price_asc, price_desc, discount_desc, discount_asc, popularity = Trending, newest = Latest arrivals), color and size (checked against the listing's own filter). Returns country, language, locale, currency (as SSENSE shows it for the country), gender, category, query, sort, filters {color, size}, page, page_size (120), total (null when SSENSE shows only the number of pages), total_pages, count, has_more, items [{position, id (the input of product), name, brand {id, name, slug}, style_code, url, image, price, regular_price, sale_price, price_source (full_price or markdown), final_sale, currency (as shown by SSENSE for the country; null where the page does not show them), in_stock, category_ids, gender}], facets {sizes [{key, count}], colors [{key, count}], sale_count} (the listing's own size and colour filters: the inputs of size and color), notes. An unknown category is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A category slug for the same country and language (categories[].slug at any level, e.g. sneakers, bags, hoodies-zipups; French storefronts: French slugs such as sacs).
+            gender: SSENSE department: men, women or everything-else (SSENSE's Everything Else department).
+            query: Keywords within the category.
+            sort: relevance, price_asc, price_desc, discount_desc, discount_asc, popularity (SSENSE's Trending) or newest (Latest arrivals). Omit for SSENSE's default order.
+            page: Page (1-500), 120 products per page.
+            color: A colour as the storefront lists it (facets.colors[].key, e.g. black; French storefronts: noir; English names are also taken on the French and Japanese storefronts). A colour SSENSE does not list for the listing is refused (400, not charged).
+            size: A size as the listing's size filter shows it (facets.sizes[].key, e.g. 43, M, UNI). A size SSENSE does not list for the listing is refused (400, not charged).
+            country: The SSENSE storefront country (default us): us, ca, gb, au, fr, de, it, es, nl, at, ch, dk, se, no, ie, jp, kr, cn, hk, tw, sg, my, th, ph, vn, in, nz, ae, sa, bh, om, il, mx, ar, co, pr. It sets the currency and the prices SSENSE shows.
+            language: Storefront language where a country has two: ca and ch en | fr, jp en | ja, kr en | ko, cn en | zh (default en; France is fr only). Text comes back in that language.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("ssense_category", {"category": category, "gender": gender, "query": query, "sort": sort, "page": page, "color": color, "size": size, "country": country, "language": language}, extra)
+
+    def sale(
+        self,
+        gender: Literal["men", "women", "everything-else"],
+        *,
+        category: Optional[str] = None,
+        query: Optional[str] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "discount_desc", "discount_asc", "popularity", "newest"]] = None,
+        page: Optional[int] = None,
+        color: Optional[str] = None,
+        size: Optional[str] = None,
+        country: Optional[str] = None,
+        language: Optional[Literal["en", "fr", "ja", "ko", "zh"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The sale of one department at SSENSE (ssense.com, luxury and designer fashion) for one of its 36 storefront countries (country, default us; language where a country has two). Scavio fetches the public SSENSE page on request. Optionally within one category or with keywords; sort (relevance, price_asc, price_desc, discount_desc, discount_asc, popularity = Trending, newest = Latest arrivals), color and size (checked against the listing's own filter). Sale prices and labels as shown by SSENSE. Returns country, language, locale, currency (as SSENSE shows it for the country), gender, category, query, sort, filters {color, size}, page, page_size (120), total (null when SSENSE shows only the number of pages), total_pages, count, has_more, items [{position, id (the input of product), name, brand {id, name, slug}, style_code, url, image, price, regular_price, sale_price, price_source (full_price or markdown), final_sale, currency (as shown by SSENSE for the country; null where the page does not show them), in_stock, category_ids, gender}], facets {sizes [{key, count}], colors [{key, count}], sale_count} (the listing's own size and colour filters: the inputs of size and color), notes. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            gender: SSENSE department: men, women or everything-else (SSENSE's Everything Else department).
+            category: Restrict the sale to one category (categories[].slug).
+            query: Keywords within the sale.
+            sort: relevance, price_asc, price_desc, discount_desc, discount_asc, popularity (SSENSE's Trending) or newest (Latest arrivals). Omit for SSENSE's default order.
+            page: Page (1-500), 120 products per page.
+            color: A colour as the storefront lists it (facets.colors[].key, e.g. black; French storefronts: noir; English names are also taken on the French and Japanese storefronts). A colour SSENSE does not list for the listing is refused (400, not charged).
+            size: A size as the listing's size filter shows it (facets.sizes[].key, e.g. 43, M, UNI). A size SSENSE does not list for the listing is refused (400, not charged).
+            country: The SSENSE storefront country (default us): us, ca, gb, au, fr, de, it, es, nl, at, ch, dk, se, no, ie, jp, kr, cn, hk, tw, sg, my, th, ph, vn, in, nz, ae, sa, bh, om, il, mx, ar, co, pr. It sets the currency and the prices SSENSE shows.
+            language: Storefront language where a country has two: ca and ch en | fr, jp en | ja, kr en | ko, cn en | zh (default en; France is fr only). Text comes back in that language.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("ssense_sale", {"gender": gender, "category": category, "query": query, "sort": sort, "page": page, "color": color, "size": size, "country": country, "language": language}, extra)
+
+    def designers(
+        self,
+        gender: Literal["men", "women", "everything-else"],
+        *,
+        country: Optional[str] = None,
+        language: Optional[Literal["en", "fr", "ja", "ko", "zh"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """SSENSE (ssense.com, luxury and designer fashion; 36 storefront countries, each with the currency SSENSE shows for it). Scavio fetches the public SSENSE page on request. Every designer in SSENSE's designer filter for one department and country: country, language, locale, currency (as SSENSE shows it for the country), gender, count, designers [{id, name, slug (the input of designer), product_count (null when the page shows no counts)}] sorted by name, notes. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            gender: SSENSE department: men, women or everything-else (SSENSE's Everything Else department).
+            country: The SSENSE storefront country (default us): us, ca, gb, au, fr, de, it, es, nl, at, ch, dk, se, no, ie, jp, kr, cn, hk, tw, sg, my, th, ph, vn, in, nz, ae, sa, bh, om, il, mx, ar, co, pr. It sets the currency and the prices SSENSE shows.
+            language: Storefront language where a country has two: ca and ch en | fr, jp en | ja, kr en | ko, cn en | zh (default en; France is fr only). Text comes back in that language.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("ssense_designers", {"gender": gender, "country": country, "language": language}, extra)
+
+    def categories(
+        self,
+        gender: Literal["men", "women", "everything-else"],
+        *,
+        country: Optional[str] = None,
+        language: Optional[Literal["en", "fr", "ja", "ko", "zh"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """SSENSE (ssense.com, luxury and designer fashion; 36 storefront countries, each with the currency SSENSE shows for it). Scavio fetches the public SSENSE page on request. SSENSE's category tree for one department and country, with the product count SSENSE shows for each: country, language, locale, currency (as SSENSE shows it for the country), gender, count, categories [{id, name, slug (the input of category), level, product_count, children [...]}], notes. Names and slugs are the storefront's own (French on French storefronts). 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            gender: SSENSE department: men, women or everything-else (SSENSE's Everything Else department).
+            country: The SSENSE storefront country (default us): us, ca, gb, au, fr, de, it, es, nl, at, ch, dk, se, no, ie, jp, kr, cn, hk, tw, sg, my, th, ph, vn, in, nz, ae, sa, bh, om, il, mx, ar, co, pr. It sets the currency and the prices SSENSE shows.
+            language: Storefront language where a country has two: ca and ch en | fr, jp en | ja, kr en | ko, cn en | zh (default en; France is fr only). Text comes back in that language.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("ssense_categories", {"gender": gender, "country": country, "language": language}, extra)

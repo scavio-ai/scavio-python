@@ -14548,3 +14548,214 @@ def test_gap14_stockx_docstrings_state_the_credits(module):
     assert "Costs 2 credits with style_id" in cls.market.__doc__
     for method in ("search", "product", "category", "brand", "filters"):
         assert "Costs 2 credits. Returns" in getattr(cls, method).__doc__, method
+
+
+# --- gap batch 14 2026-12-05: SSENSE ---
+
+GAP14_SSENSE = {
+    "search": ("search", 1, 180.0),
+    "product": ("product", 1, 180.0),
+    "designer": ("designer", 1, 180.0),
+    "category": ("category", 1, 180.0),
+    "sale": ("sale", 1, 180.0),
+    "designers": ("designers", 1, 180.0),
+    "categories": ("categories", 1, 180.0),
+}
+GAP14_SSENSE_ONE_OF = {"ssense_product": (("id", "url"),)}
+GAP14_SSENSE_GENDER = 'Literal["men", "women", "everything-else"]'
+GAP14_SSENSE_SORTS = (
+    'Optional[Literal["relevance", "price_asc", "price_desc", "discount_desc", '
+    '"discount_asc", "popularity", "newest"]]'
+)
+GAP14_SSENSE_LANGUAGES = 'Optional[Literal["en", "fr", "ja", "ko", "zh"]]'
+
+
+def test_gap14_ssense_paths_credits_timeouts():
+    """Every endpoint: path, credits, timeout floor, one-of and copy rules."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "ssense"}
+    assert sorted(eps) == sorted(GAP14_SSENSE)
+    for method, (segment, credits, floor) in GAP14_SSENSE.items():
+        ep = eps[method]
+        assert ep.key == f"ssense_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/ssense/{segment}", ep.key
+        assert ep.credits == credits, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.min_timeout == floor, ep.key
+        assert tuple(tuple(g) for g in ep.one_of) == GAP14_SSENSE_ONE_OF.get(ep.key, ()), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database)\b"
+        assert not re.search(ai, text), ep.key
+        banned_words = (
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "next.js",
+            "scrape.do",
+        )
+        for word in banned_words:
+            assert word not in text, (ep.key, word)
+        claims = ("market value", "resale value", "authentic", "verified", "real price", "cheapest")
+        for claim in claims:
+            assert claim not in text, (ep.key, claim)
+        assert "ssense.com/" not in text, ep.key
+        assert "fetches the public ssense page" in text, ep.key
+        assert "1 credit." in text, ep.key
+
+
+def test_gap14_ssense_required_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "ssense"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    assert req(eps["search"]) == ["query", "gender"]
+    assert req(eps["designer"]) == ["designer", "gender"]
+    assert req(eps["category"]) == ["category", "gender"]
+    for method in ("sale", "designers", "categories"):
+        assert req(eps[method]) == ["gender"], method
+    assert req(eps["product"]) == []
+    assert eps["product"].positional_optional_params[0].name == "id"
+    assert {p.name for p in eps["product"].params} == {"id", "url", "country", "language"}
+    assert ann(eps["product"], "id") == "Optional[Union[str, int]]"
+    for method in ("designers", "categories"):
+        assert {p.name for p in eps[method].params} == {"gender", "country", "language"}, method
+    for method in ("search", "designer", "category", "sale"):
+        assert ann(eps[method], "sort") == GAP14_SSENSE_SORTS, method
+        assert ann(eps[method], "page") == "Optional[int]", method
+        assert ann(eps[method], "color") == "Optional[str]", method
+        assert ann(eps[method], "size") == "Optional[str]", method
+    for method in GAP14_SSENSE:
+        assert ann(eps[method], "country") == "Optional[str]", method
+        assert ann(eps[method], "language") == GAP14_SSENSE_LANGUAGES, method
+        if method != "product":
+            assert ann(eps[method], "gender") == GAP14_SSENSE_GENDER, method
+    assert ann(eps["search"], "sale") == "Optional[bool]"
+    assert ann(eps["designer"], "sale") == "Optional[bool]"
+    assert "as shown by SSENSE" in eps["sale"].summary
+    assert "null when SSENSE shows only the number of pages" in eps["search"].summary
+    assert "stock_detail" in eps["product"].summary
+
+
+GAP14_SSENSE_WIRE = [
+    ("search", {"query": "hoodie", "gender": "men"}),
+    ("search", {"query": "hoodie", "gender": "men", "sort": "price_desc"}),
+    (
+        "search",
+        {
+            "query": "sneakers",
+            "gender": "women",
+            "designer": "rick-owens",
+            "category": "sneakers",
+            "sale": True,
+            "color": "black",
+            "size": "38",
+            "page": 2,
+            "country": "ca",
+            "language": "fr",
+        },
+    ),
+    ("product", {"id": "19660831"}),
+    ("product", {"id": 19660831, "country": "gb"}),
+    ("product", {"url": "https://www.ssense.com/en-us/men/product/vetements/x/19660831"}),
+    ("designer", {"designer": "acne-studios", "gender": "women"}),
+    ("designer", {"designer": "acne-studios", "gender": "men", "sale": True, "sort": "newest"}),
+    ("category", {"category": "sneakers", "gender": "men"}),
+    ("category", {"category": "sacs", "gender": "women", "country": "fr", "query": "cuir"}),
+    ("sale", {"gender": "women", "sort": "discount_desc"}),
+    ("sale", {"gender": "everything-else", "category": "home", "page": 3}),
+    ("designers", {"gender": "men"}),
+    ("designers", {"gender": "women", "country": "jp", "language": "ja"}),
+    ("categories", {"gender": "women"}),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs"), GAP14_SSENSE_WIRE)
+def test_gap14_ssense_wire(method, kwargs, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.ssense, method)(**kwargs)
+    segment, _credits, floor = GAP14_SSENSE[method]
+    assert seen == [(f"/api/v1/ssense/{segment}", kwargs, floor)]
+
+
+def test_gap14_ssense_every_endpoint_has_a_wire_case():
+    assert {m for m, _ in GAP14_SSENSE_WIRE} == set(GAP14_SSENSE)
+
+
+def test_gap14_ssense_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    client.ssense.search("hoodie", "men", sort="price_desc")
+    client.ssense.product("19660831")
+    client.ssense.designer("acne-studios", "women")
+    client.ssense.category("sneakers", "men", page=2)
+    client.ssense.sale("women")
+    client.ssense.designers("men")
+    client.ssense.categories("women", country="gb")
+    assert seen == [
+        ("/api/v1/ssense/search", {"query": "hoodie", "gender": "men", "sort": "price_desc"}),
+        ("/api/v1/ssense/product", {"id": "19660831"}),
+        ("/api/v1/ssense/designer", {"designer": "acne-studios", "gender": "women"}),
+        ("/api/v1/ssense/category", {"category": "sneakers", "gender": "men", "page": 2}),
+        ("/api/v1/ssense/sale", {"gender": "women"}),
+        ("/api/v1/ssense/designers", {"gender": "men"}),
+        ("/api/v1/ssense/categories", {"gender": "women", "country": "gb"}),
+    ]
+
+
+def test_gap14_ssense_one_of_is_enforced():
+    client = ScavioClient(api_key="sk_test")
+    with pytest.raises(ScavioError):
+        client.ssense.product()
+    with pytest.raises(ScavioError):
+        client.ssense.product(country="gb")
+
+
+def test_gap14_ssense_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    client = AsyncScavioClient(api_key="sk_test")
+    asyncio.run(client.ssense.product("19660831"))
+    asyncio.run(client.ssense.categories("women"))
+    assert seen == [
+        ("/api/v1/ssense/product", {"id": "19660831"}, 180.0),
+        ("/api/v1/ssense/categories", {"gender": "women"}, 180.0),
+    ]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap14_ssense_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_SsenseNamespace", None) or mod._AsyncSsenseNamespace
+    for method in GAP14_SSENSE:
+        assert "Costs 1 credit. Returns" in getattr(cls, method).__doc__, method

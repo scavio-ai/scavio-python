@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -172,6 +172,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Big W Australia Prices by State, Deals and Store Stock (10 endpoints) | Yes | No | No | No |
 | GOAT Sneaker and Apparel Size Prices by Condition, Recent Sales and Catalogue (8 endpoints) | Yes | No | No | No |
 | StockX Sneaker, Apparel and Collectibles Lowest Ask, Highest Bid and Last Sale by Size (6 endpoints) | Yes | No | No | No |
+| SSENSE Designer Fashion Prices, Sale Prices and Stock per Size in 36 Countries (7 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -10508,6 +10509,69 @@ sale of 234 USD, 1,197 sales over the year at a price premium of 0.017 and 239
 sales in the last 72 hours. Failed calls and refused inputs are not charged;
 a not-found is charged.
 
+### 200. Luxury and designer fashion -- SSENSE prices, sale prices and stock per size
+
+SSENSE (ssense.com, the luxury and designer fashion retailer). 36 storefront
+countries, chosen with `country` (default us), each in the currency SSENSE
+shows for it, with `language` where a country has two (ca and ch en or fr, jp
+en or ja, kr en or ko, cn en or zh); text comes back in that language as the
+storefront shows it, not translated. Prices and sale depth differ by country.
+Search by keywords within a department (`gender`: men, women or
+everything-else), optionally within one designer, one category or the sale;
+one designer's products; one category's products; the sale; every designer in
+SSENSE's designer filter; and the category tree with the product count SSENSE
+shows for each. Seven sorts, and `color` and `size` filters checked against the
+listing's own filter (an unknown size or colour is refused with a 400, not
+charged). Price, regular price, sale price, `price_source` (full_price or
+markdown) and `final_sale` are returned as shown by SSENSE; Scavio computes no
+discount. One product returns stock per size: exact units where the page shows
+them, otherwise in stock plus the low-stock number SSENSE shows
+(`stock_detail` says which), with garment measurements per size. A listing's
+`total` can be null when SSENSE shows only the number of pages
+(`total_pages`). SSENSE shows no reviews, so none are returned. SSENSE offers
+no public API. Namespace `ssense`, 7 endpoints: `search`, `product`,
+`designer`, `category`, `sale`, `designers`, `categories`. Credits: 1 per call.
+The request timeout is raised to at least 180s. See the [SSENSE API
+page](https://scavio.dev/ssense-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/ssense-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+ssense = client.ssense
+res = ssense.search("hoodie", "men", sort="price_desc")["data"]
+print(res["currency"], res["total"], res["total_pages"], res["count"], res["facets"]["sale_count"])
+for it in res["items"][:3]:
+    print(it["id"], it["brand"]["name"], it["name"], it["price"], it["regular_price"], it["sale_price"])
+item = ssense.product("19660831")["data"]
+print(item["brand"]["name"], item["name"], item["style_code"], item["currency"])
+print(item["price"], item["regular_price"], item["sale_price"], item["price_source"], item["final_sale"])
+print(item["stock_detail"], [(v["size"], v["in_stock"], v["low_stock"]) for v in item["variants"]])
+sale = ssense.sale("women", sort="discount_desc")["data"]
+print(sale["total"], sale["items"][0]["price"], sale["items"][0]["regular_price"], sale["items"][0]["final_sale"])
+cats = ssense.categories("women")["data"]["categories"]
+print([(c["slug"], c["product_count"]) for c in cats])
+designers = ssense.designers("men")["data"]
+print(designers["count"], designers["designers"][0]["slug"])
+```
+
+Captured in December 2026 on the US storefront (USD): "hoodie" in the men's
+department sorted by price, high to low, returned 120 products on page 1 of
+11 with `total` null (SSENSE showed only the page count) and a sale count of
+1,004; it led with a TOM FORD jacket at 3,390 USD, and the third row, a Rick
+Owens jacket, showed 2,673 USD against a regular price of 2,970 USD. Product
+19660831, a VETEMENTS hoodie (style code 262669M202006), showed 655 USD
+against a regular price of 1,310 USD, `price_source` markdown and
+`final_sale` false; `stock_detail` was in_stock_low_stock, with sizes XS to
+XL in stock and low-stock numbers of 3, 2, 1 and 3 on XS to L. The women's
+sale sorted by deepest discount counted 15,878 products and led with a 29 USD
+T-shirt regularly 195 USD, marked final sale. The women's category tree
+listed clothing (13,973 products), accessories (4,268), shoes (4,249) and bags
+(2,676); the men's designer filter listed 342 designers. Failed calls and
+refused inputs are not charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -10794,6 +10858,7 @@ Scavio works with popular AI/LLM frameworks:
 | Big W (`bigw`) | `search`, `suggestions`, `product`, `prices`, `category`, `categories`, `brand`, `deals`, `stores`, `store_stock`; Australia, AUD; `state` for state prices; 48 a page, up to page 42; `prices` up to 150 `codes`; `store_stock` up to 10 stores, flags only | 1; `product` 2; `store_stock` 2 or 3 |
 | GOAT (`goat`) | `search`, `product`, `prices`, `sales`, `brands`, `categories`, `related`, `countries`; one global catalogue, English product text; `country` (GOAT's codes, UK for Britain) and `currency` (14); 12 a page, up to page 100; `product` by `product_id`, `slug` or `url`; `sales` in USD in every market, by `slug` with `cursor` | 1; `product` 2; `countries` 0 |
 | StockX (`stockx`) | `search`, `product`, `market`, `category`, `brand`, `filters`; US market only, USD; 40 a page, up to page 25 (StockX caps a listing at 1,000); `product` and `market` by `url_key` or `url`, `market` also by `style_id` + `size_type`; `sizes` as StockX labels them | 2; `market` 4 by `url_key` or `url` alone, +2 for a second size page |
+| SSENSE (`ssense`) | `search`, `product`, `designer`, `category`, `sale`, `designers`, `categories`; 36 countries (`country`, default us) in the currency SSENSE shows, `language` where a country has two; `gender` men, women or everything-else; 120 a page, up to page 500; `product` by `id` or `url`; `color` and `size` from the listing's own filter | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -10818,6 +10883,12 @@ for field-level details.
   asks per shipping speed and the annual, 90-day and 72-hour figures per size
   as shown by StockX. The request timeout is raised to at least 180s on every
   `stockx` endpoint. No other method changed.
+- **New namespace** (sync and async), 7 endpoints: `ssense` (SSENSE, 36
+  storefront countries: search, product, designer, category, sale, designers,
+  categories; 1 credit each). Price, regular price, sale price,
+  `price_source` and `final_sale` as shown by SSENSE in the market currency,
+  stock per size and garment measurements. The request timeout is raised to
+  at least 180s on every `ssense` endpoint. No other method changed.
 
 ### Changed in 0.121.0
 
