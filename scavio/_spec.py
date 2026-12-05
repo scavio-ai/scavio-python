@@ -62575,6 +62575,551 @@ _BONANZA_ENDPOINTS: tuple[Endpoint, ...] = (
     ),
 )
 
+# ====== gap batch 14 2026-12-05: Discogs ======
+# From backend src/routes/discogs.ts (each OpenAPI description is the summary, prefixed with the site line where
+# the route text lacks it, and each schema field description the param doc, verbatim; the search sort doc says
+# 'highest have count' for the route's have_desc wording) and src/lib/credit-costs.ts discogsCreditCost (1 credit
+# on every endpoint). Timeout floor 180 s, the client timeout the route text asks for. search needs a query or
+# one filter and marketplace_search a query or one filter (one_of); release, master, release_listings, listing,
+# artist and label take the id or url (one_of; with both the id is used).
+
+_DISCOGS_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="discogs_search",
+        namespace="discogs",
+        method="search",
+        http="POST",
+        path="/api/v1/discogs/search",
+        summary=(
+            "Discogs (discogs.com, the music database and record marketplace; one global site; "
+            "visitor figures in USD). Scavio fetches the public Discogs page on request; values are "
+            "returned as shown by Discogs. Search the Discogs database by keywords and filters: type "
+            "(all, release, master, artist, label), format, genre, style, country, year, decade, sort"
+            " and page (25 per page). Returns query, type, filters, sort, page, per_page, total, "
+            "total_pages, has_more, count, results [{type, ... release: release_id, title, url, "
+            "artists [{name, artist_id, name_variation, join}], released, country, formats [{name, "
+            "quantity, descriptions, text}], labels [{name, catalog_number, role, label_id}], "
+            "master_id, image; master: master_id, title, url, artists, released, formats, labels, "
+            "key_release_id; artist / label: artist_id or label_id, name, url, profile, image}], "
+            "facets [{name (genre, style, format_name, format_description, country, decade, year, "
+            "type), values [{value, count}]}], notes. Search rows carry no prices. Discogs' search "
+            "page is slow (often 5-35 s). 1 credit. Failed calls and refused inputs are not charged; "
+            "a not-found is charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "Keywords, as typed in the Discogs search box (artist, title, label, catalogue "
+                    "number, barcode)."
+                ),
+            ),
+            Param(
+                "type",
+                'Optional[Literal["all", "release", "master", "artist", "label"]]',
+                doc="all (default), release, master, artist or label.",
+            ),
+            Param(
+                "format",
+                "Optional[str]",
+                doc="A format as Discogs lists it in facets (e.g. Vinyl, CD, Cassette).",
+            ),
+            Param(
+                "genre",
+                "Optional[str]",
+                doc="A genre as Discogs lists it (e.g. Rock, Electronic, Jazz).",
+            ),
+            Param(
+                "style",
+                "Optional[str]",
+                doc="A style as Discogs lists it (e.g. House, Grunge).",
+            ),
+            Param(
+                "country",
+                "Optional[str]",
+                doc="A release country as Discogs lists it (e.g. UK, US, Germany).",
+            ),
+            Param(
+                "year",
+                "Optional[int]",
+                doc="A release year.",
+            ),
+            Param(
+                "decade",
+                "Optional[int]",
+                doc="A decade's first year (e.g. 1990).",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "title_asc", "title_desc", "year_asc", "year_desc", "have_desc", "want_desc"]]',
+                doc=(
+                    "relevance (default), title_asc, title_desc, year_asc, year_desc, have_desc "
+                    "(highest have count) or want_desc (most wanted)."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-400).",
+            ),
+        ),
+        one_of=(("query", "format", "genre", "style", "country", "year", "decade"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="discogs_release",
+        namespace="discogs",
+        method="release",
+        http="POST",
+        path="/api/v1/discogs/release",
+        summary=(
+            "Discogs (discogs.com, the music database and record marketplace; one global site; "
+            "visitor figures in USD). Scavio fetches the public Discogs page on request; values are "
+            "returned as shown by Discogs. One Discogs release by id or link: release_id, title, url,"
+            " artists, country, released, genres, styles, formats, labels [{name, catalog_number, "
+            "role, label_id}] (the label plus the companies: pressed by, distributed by, ...), "
+            "identifiers [{type (BARCODE, MATRIX_RUNOUT, LABEL_CODE, PRICE_CODE, ...), description, "
+            "value}], tracklist [{position, title, duration_seconds, type, artists, credits, "
+            "sub_tracks}], credits [{name, role, name_variation, artist_id, tracks}], release_notes, "
+            "master_id, data_quality, blocked_from_sale, community {have, want, rating_average, "
+            "rating_count}, marketplace {for_sale_count, lowest_price, currency USD}, statistics "
+            "{last_sold, lowest_sold, median_sold, highest_sold, currency USD} (the release page's "
+            "Statistics box as shown by Discogs), image, image_count, videos, reviews_count, notes. "
+            "The full sales history needs a Discogs login and is not returned. 1 credit. Failed calls"
+            " and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "release_id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="A Discogs release id (e.g. 249504), or its discogs.com link.",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="A discogs.com release link, instead of the id.",
+            ),
+        ),
+        one_of=(("release_id", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="discogs_master",
+        namespace="discogs",
+        method="master",
+        http="POST",
+        path="/api/v1/discogs/master",
+        summary=(
+            "Discogs (discogs.com, the music database and record marketplace; one global site; "
+            "visitor figures in USD). Scavio fetches the public Discogs page on request; values are "
+            "returned as shown by Discogs. One Discogs master release (the group of all versions of a"
+            " recording) by id or link: master_id, title, url, artists, year, genres, styles, "
+            "master_notes, key_release, tracklist, community {have, want, rating_average, "
+            "rating_count}, marketplace {for_sale_count, lowest_price, currency USD} (as shown by "
+            "Discogs), versions_total, versions_count, versions [{release_id, title, url, artists "
+            "[{name, artist_id, name_variation, join}], released, country, formats [{name, quantity, "
+            "descriptions, text}], labels [{name, catalog_number, role, label_id}], master_id, "
+            "image}] (the first 40 versions, oldest first), videos, reviews_count, notes. Deeper "
+            "versions: search with type release. 1 credit. Failed calls and refused inputs are not "
+            "charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "master_id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="A Discogs master release id (e.g. 96559), or its discogs.com link.",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="A discogs.com master link, instead of the id.",
+            ),
+        ),
+        one_of=(("master_id", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="discogs_release_listings",
+        namespace="discogs",
+        method="release_listings",
+        http="POST",
+        path="/api/v1/discogs/release-listings",
+        summary=(
+            "Discogs (discogs.com, the music database and record marketplace; one global site; "
+            "visitor figures in USD). Scavio fetches the public Discogs page on request; values are "
+            "returned as shown by Discogs. The marketplace offers for one Discogs release, as its For"
+            " Sale page lists them: sort, page, per_page (25, 50, 100 or 250) and filters "
+            "(ships_from, condition, currency). Returns release_id, release_title, sort, page, "
+            "per_page, filters, total, from, to, has_more, count, listings [{listing_id, url, title, "
+            "release_id, labels, catalog_number, media_condition, sleeve_condition, comments (the "
+            "seller's comments), price and currency (the seller's own currency), price_text, shipping"
+            " and shipping_text, about_total_usd (the 'about $X' figure Discogs shows: price plus "
+            "shipping, converted to USD by Discogs), seller {username, seller_id, rating_percent, "
+            "ratings_count}, ships_from, release_community {rating_average, have, want}}], facets "
+            "[{name (Price Range, Media Condition, Ships From, Currency, ...), values [{value, "
+            "count}]}], notes. An unknown release is a charged 404. 1 credit. Failed calls and "
+            "refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "release_id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="A Discogs release id (e.g. 249504), or its discogs.com link.",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="A discogs.com release link, instead of the id.",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["listed_newest", "listed_oldest", "condition_best", "condition_worst", "seller_asc", "seller_desc", "price_asc", "price_desc"]]',
+                doc=(
+                    "listed_newest, listed_oldest, condition_best, condition_worst, seller_asc, "
+                    "seller_desc, price_asc or price_desc. Without it: Discogs' default order."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-2000).",
+            ),
+            Param(
+                "per_page",
+                "Optional[int]",
+                doc="Rows per page: 25, 50, 100, 250 (default 25).",
+            ),
+            Param(
+                "ships_from",
+                "Optional[str]",
+                doc=(
+                    "A seller country as Discogs writes it (e.g. United Kingdom, Germany, United "
+                    "States)."
+                ),
+            ),
+            Param(
+                "condition",
+                'Optional[Literal["mint", "near_mint", "very_good_plus", "very_good", "good_plus", "good", "fair", "poor"]]',
+                doc=(
+                    "A media grade: mint, near_mint, very_good_plus, very_good, good_plus, good, fair"
+                    " or poor."
+                ),
+            ),
+            Param(
+                "currency",
+                'Optional[Literal["USD", "GBP", "EUR", "CAD", "AUD", "JPY", "CHF", "MXN", "BRL", "NZD", "SEK", "ZAR"]]',
+                doc="Only offers priced in this seller currency.",
+            ),
+        ),
+        one_of=(("release_id", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="discogs_listing",
+        namespace="discogs",
+        method="listing",
+        http="POST",
+        path="/api/v1/discogs/listing",
+        summary=(
+            "Discogs (discogs.com, the music database and record marketplace; one global site; "
+            "visitor figures in USD). Scavio fetches the public Discogs page on request; values are "
+            "returned as shown by Discogs. One Discogs marketplace listing by id or link "
+            "(/sell/item/<id>): listing_id, url, media_condition, sleeve_condition, price, currency "
+            "(the seller's currency), shipping {price, currency, price_usd, free_shipping_minimum}, "
+            "listed_at, comments, offers_allowed, is_deal, available, photo_count, seller {username, "
+            "seller_id, rating_percent, ratings_count}, ships_from, release {release_id, title, url, "
+            "artists [{name, artist_id, name_variation, join}], released, country, formats [{name, "
+            "quantity, descriptions, text}], labels [{name, catalog_number, role, label_id}], "
+            "master_id, image, format_summary, master_id, community {rating_average, rating_count}, "
+            "for_sale_count, identifiers}, tracklist, seller_feedback_total, seller_recent_feedback "
+            "[{rating, comment, date}], notes. A sold or removed listing is a charged 404. 1 credit. "
+            "Failed calls and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "listing_id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="A Discogs marketplace listing id (e.g. 3528577817), or its discogs.com link.",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="A discogs.com marketplace listing (/sell/item/<id>) link, instead of the id.",
+            ),
+        ),
+        one_of=(("listing_id", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="discogs_marketplace_search",
+        namespace="discogs",
+        method="marketplace_search",
+        http="POST",
+        path="/api/v1/discogs/marketplace-search",
+        summary=(
+            "Discogs (discogs.com, the music database and record marketplace; one global site; "
+            "visitor figures in USD). Scavio fetches the public Discogs page on request; values are "
+            "returned as shown by Discogs. Search the Discogs marketplace (items for sale from every "
+            "seller) by keywords and filters: format, condition (media grade), ships_from, style, "
+            "sort (price_asc, price_desc, listed_newest, listed_oldest). Returns the first 25 "
+            "listings of the result with the total: query, filters, sort, total, count, "
+            "more_on_discogs, listings [{listing_id, url, media_condition, sleeve_condition, price, "
+            "currency (the seller's currency), shipping {price, currency, price_usd, "
+            "free_shipping_minimum}, listed_at, comments, offers_allowed, is_deal, available, "
+            "photo_count, seller {username, seller_id, rating_percent, ratings_count}, ships_from, "
+            "price_usd, release {release_id, title, url, artists, released, country, format_summary, "
+            "labels, image}}], facets [{name (currency, formatName, formatDescription, genre, style, "
+            "mediaCondition, sleeveCondition, shipsFrom, shipsFromRegion, year, ...), values [{value,"
+            " count}]}], price_buckets and year_buckets [{from, to, count}], notes. Later pages are "
+            "not available; use release_listings for every offer on one release. 1 credit. Failed "
+            "calls and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "query",
+                "Optional[str]",
+                positional=True,
+                doc="Keywords (artist, title, label, catalogue number).",
+            ),
+            Param(
+                "format",
+                "Optional[str]",
+                doc="A format as Discogs lists it (e.g. Vinyl, CD, Cassette).",
+            ),
+            Param(
+                "condition",
+                'Optional[Literal["mint", "near_mint", "very_good_plus", "very_good", "good_plus", "good", "fair", "poor"]]',
+                doc=(
+                    "A media grade: mint, near_mint, very_good_plus, very_good, good_plus, good, fair"
+                    " or poor."
+                ),
+            ),
+            Param(
+                "ships_from",
+                "Optional[str]",
+                doc="A seller country as Discogs writes it (e.g. United States).",
+            ),
+            Param(
+                "style",
+                "Optional[str]",
+                doc="A style as Discogs lists it (e.g. Techno).",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["price_asc", "price_desc", "listed_newest", "listed_oldest"]]',
+                doc=(
+                    "price_asc, price_desc, listed_newest or listed_oldest. Without it: newest "
+                    "listings first."
+                ),
+            ),
+        ),
+        one_of=(("query", "format", "condition", "ships_from", "style"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="discogs_artist",
+        namespace="discogs",
+        method="artist",
+        http="POST",
+        path="/api/v1/discogs/artist",
+        summary=(
+            "Discogs (discogs.com, the music database and record marketplace; one global site; "
+            "visitor figures in USD). Scavio fetches the public Discogs page on request; values are "
+            "returned as shown by Discogs. One Discogs artist by id or link: artist_id, name, "
+            "real_name, url, profile, urls, name_variations, aliases, groups, members [{artist_id, "
+            "name, active}], image, image_count, marketplace {for_sale_count}, discography_stats "
+            "{releases, appearances, unofficial, credits: {count, types [{value, count}]}}, "
+            "discography_total, discography_count, discography [{release_type, versions_count, "
+            "release {release_id, title, url, artists [{name, artist_id, name_variation, join}], "
+            "released, country, formats [{name, quantity, descriptions, text}], labels [{name, "
+            "catalog_number, role, label_id}], master_id, image}}] (the first 25 main releases, "
+            "oldest first), discography_formats, videos, notes. Deeper discography: search with type "
+            "release. 1 credit. Failed calls and refused inputs are not charged; a not-found is "
+            "charged."
+        ),
+        params=(
+            Param(
+                "artist_id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="A Discogs artist id (e.g. 72872), or its discogs.com link.",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="A discogs.com artist link, instead of the id.",
+            ),
+        ),
+        one_of=(("artist_id", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="discogs_label",
+        namespace="discogs",
+        method="label",
+        http="POST",
+        path="/api/v1/discogs/label",
+        summary=(
+            "Discogs (discogs.com, the music database and record marketplace; one global site; "
+            "visitor figures in USD). Scavio fetches the public Discogs page on request; values are "
+            "returned as shown by Discogs. One Discogs label by id or link: label_id, name, url, "
+            "profile, contact_info, manufacturer_contact, manufacturer_eu_contact (the label's "
+            "business contacts as Discogs lists them), parent_label, sub_labels [{label_id, name}], "
+            "urls, data_quality, image, image_count, marketplace {for_sale_count}, releases_total, "
+            "releases_count, releases [{catalog_number, versions_count, release {release_id, title, "
+            "url, artists [{name, artist_id, name_variation, join}], released, country, formats "
+            "[{name, quantity, descriptions, text}], labels [{name, catalog_number, role, label_id}],"
+            " master_id, image}}] (the first 25 by catalogue number), facets {country, format, genre,"
+            " role, year}, reviews_count, notes. Deeper: search with type release. 1 credit. Failed "
+            "calls and refused inputs are not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "label_id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="A Discogs label id (e.g. 895), or its discogs.com link.",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="A discogs.com label link, instead of the id.",
+            ),
+        ),
+        one_of=(("label_id", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="discogs_seller",
+        namespace="discogs",
+        method="seller",
+        http="POST",
+        path="/api/v1/discogs/seller",
+        summary=(
+            "Discogs (discogs.com, the music database and record marketplace; one global site; "
+            "visitor figures in USD). Scavio fetches the public Discogs page on request; values are "
+            "returned as shown by Discogs. A Discogs seller's storefront by username: username, "
+            "seller_id, rating_percent, ratings_count, payment_methods, ships_from, business_seller, "
+            "business_name and business_id (from the Business Seller block Discogs shows for "
+            "registered traders), inventory_total, sort, page, per_page (25, 50, 100 or 250), filters"
+            " (format, genre, style), from, to, has_more, count, listings [{listing_id, url, title, "
+            "release_id, labels, catalog_number, media_condition, sleeve_condition, comments (the "
+            "seller's comments), price and currency (the seller's own currency), price_text, shipping"
+            " and shipping_text, about_total_usd (the 'about $X' figure Discogs shows: price plus "
+            "shipping, converted to USD by Discogs), seller {username, seller_id, rating_percent, "
+            "ratings_count}, ships_from, release_community {rating_average, have, want}}], facets "
+            "[{name (Format, Price Range, Genre, Style, Format Description, Media Condition, Year), "
+            "values [{value, count}]}], notes. No avatar, location, street address, phone or seller "
+            "terms. An unknown seller is a charged 404. 1 credit. Failed calls and refused inputs are"
+            " not charged; a not-found is charged."
+        ),
+        params=(
+            Param(
+                "username",
+                "str",
+                required=True,
+                doc=(
+                    "A Discogs seller username (offers' seller.username), or the seller's discogs.com"
+                    " link."
+                ),
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["listed_newest", "listed_oldest", "condition_best", "condition_worst", "seller_asc", "seller_desc", "price_asc", "price_desc", "artist_asc", "artist_desc", "title_asc", "title_desc", "label_asc", "label_desc"]]',
+                doc=(
+                    "listed_newest, listed_oldest, condition_best, condition_worst, artist_asc, "
+                    "artist_desc, title_asc, title_desc, label_asc, label_desc, seller_asc, "
+                    "seller_desc, price_asc or price_desc."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-2000).",
+            ),
+            Param(
+                "per_page",
+                "Optional[int]",
+                doc="Rows per page: 25, 50, 100, 250 (default 25).",
+            ),
+            Param(
+                "format",
+                "Optional[str]",
+                doc="A format from the storefront's facets (e.g. Vinyl, CD).",
+            ),
+            Param(
+                "genre",
+                "Optional[str]",
+                doc="A genre from the storefront's facets (e.g. Electronic).",
+            ),
+            Param(
+                "style",
+                "Optional[str]",
+                doc="A style from the storefront's facets (e.g. House).",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="discogs_seller_feedback",
+        namespace="discogs",
+        method="seller_feedback",
+        http="POST",
+        path="/api/v1/discogs/seller-feedback",
+        summary=(
+            "Discogs (discogs.com, the music database and record marketplace; one global site; "
+            "visitor figures in USD). Scavio fetches the public Discogs page on request; values are "
+            "returned as shown by Discogs. A Discogs seller's feedback by username, optionally one "
+            "rating (positive, neutral, negative), 50 per page: username, seller_id, rating_percent, "
+            "ratings_count, payment_methods, ships_from, joined, joined_text, counts {all, positive, "
+            "neutral, negative}, recent {positive, neutral, negative: {months_3, months_6, "
+            "months_12}} (unfiltered view), rating_filter, page, total, from, to, has_more, count, "
+            "feedback [{rating, order_date, order_date_text, item_count, comment, feedback_date, "
+            "feedback_date_text}], notes. Buyer names and buyer ratings are not returned. An unknown "
+            "seller is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a "
+            "not-found is charged."
+        ),
+        params=(
+            Param(
+                "username",
+                "str",
+                required=True,
+                doc=(
+                    "A Discogs seller username (offers' seller.username), or the seller's discogs.com"
+                    " link."
+                ),
+            ),
+            Param(
+                "rating",
+                'Optional[Literal["positive", "neutral", "negative"]]',
+                doc="positive, neutral or negative. Without it: all feedback.",
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-2000).",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -80242,6 +80787,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_VESTIAIRE_ENDPOINTS,
     *_EBID_ENDPOINTS,
     *_BONANZA_ENDPOINTS,
+    *_DISCOGS_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -87288,6 +87834,7 @@ NAMESPACES: tuple[str, ...] = (
     "vestiaire",
     "ebid",
     "bonanza",
+    "discogs",
 )
 
 

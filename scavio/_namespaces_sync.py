@@ -241,6 +241,7 @@ __all__ = [
     "_VestiaireNamespace",
     "_EbidNamespace",
     "_BonanzaNamespace",
+    "_DiscogsNamespace",
 ]
 
 class _GoogleNamespace:
@@ -45262,3 +45263,237 @@ class _BonanzaNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("bonanza_deals", {"query": query, "category_id": category_id, "sort": sort, "page": page, "min_price": min_price, "max_price": max_price, "free_shipping": free_shipping, "traits": traits, "currency": currency}, extra)
+
+class _DiscogsNamespace:
+    """Discogs (discogs.com, the music database and record marketplace; one global site; visitor figures in USD) search, release, master, release_listings, listing, marketplace_search, artist, label, seller and seller_feedback endpoints; values as shown by Discogs, with a release's Statistics box (last sold date, lowest / median / highest sold) as shown by Discogs, the first 40 versions of a master, the first 25 of an artist's or label's discography, the first 25 marketplace search listings, offers in the seller's own currency with Discogs' USD conversion, seller storefronts and feedback without buyer names. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: Optional[str] = None,
+        *,
+        type: Optional[Literal["all", "release", "master", "artist", "label"]] = None,
+        format: Optional[str] = None,
+        genre: Optional[str] = None,
+        style: Optional[str] = None,
+        country: Optional[str] = None,
+        year: Optional[int] = None,
+        decade: Optional[int] = None,
+        sort: Optional[Literal["relevance", "title_asc", "title_desc", "year_asc", "year_desc", "have_desc", "want_desc"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Discogs (discogs.com, the music database and record marketplace; one global site; visitor figures in USD). Scavio fetches the public Discogs page on request; values are returned as shown by Discogs. Search the Discogs database by keywords and filters: type (all, release, master, artist, label), format, genre, style, country, year, decade, sort and page (25 per page). Returns query, type, filters, sort, page, per_page, total, total_pages, has_more, count, results [{type, ... release: release_id, title, url, artists [{name, artist_id, name_variation, join}], released, country, formats [{name, quantity, descriptions, text}], labels [{name, catalog_number, role, label_id}], master_id, image; master: master_id, title, url, artists, released, formats, labels, key_release_id; artist / label: artist_id or label_id, name, url, profile, image}], facets [{name (genre, style, format_name, format_description, country, decade, year, type), values [{value, count}]}], notes. Search rows carry no prices. Discogs' search page is slow (often 5-35 s). 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, as typed in the Discogs search box (artist, title, label, catalogue number, barcode).
+            type: all (default), release, master, artist or label.
+            format: A format as Discogs lists it in facets (e.g. Vinyl, CD, Cassette).
+            genre: A genre as Discogs lists it (e.g. Rock, Electronic, Jazz).
+            style: A style as Discogs lists it (e.g. House, Grunge).
+            country: A release country as Discogs lists it (e.g. UK, US, Germany).
+            year: A release year.
+            decade: A decade's first year (e.g. 1990).
+            sort: relevance (default), title_asc, title_desc, year_asc, year_desc, have_desc (highest have count) or want_desc (most wanted).
+            page: Page (1-400).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("discogs_search", {"query": query, "type": type, "format": format, "genre": genre, "style": style, "country": country, "year": year, "decade": decade, "sort": sort, "page": page}, extra)
+
+    def release(
+        self,
+        release_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Discogs (discogs.com, the music database and record marketplace; one global site; visitor figures in USD). Scavio fetches the public Discogs page on request; values are returned as shown by Discogs. One Discogs release by id or link: release_id, title, url, artists, country, released, genres, styles, formats, labels [{name, catalog_number, role, label_id}] (the label plus the companies: pressed by, distributed by, ...), identifiers [{type (BARCODE, MATRIX_RUNOUT, LABEL_CODE, PRICE_CODE, ...), description, value}], tracklist [{position, title, duration_seconds, type, artists, credits, sub_tracks}], credits [{name, role, name_variation, artist_id, tracks}], release_notes, master_id, data_quality, blocked_from_sale, community {have, want, rating_average, rating_count}, marketplace {for_sale_count, lowest_price, currency USD}, statistics {last_sold, lowest_sold, median_sold, highest_sold, currency USD} (the release page's Statistics box as shown by Discogs), image, image_count, videos, reviews_count, notes. The full sales history needs a Discogs login and is not returned. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            release_id: A Discogs release id (e.g. 249504), or its discogs.com link.
+            url: A discogs.com release link, instead of the id.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("discogs_release", {"release_id": release_id, "url": url}, extra)
+
+    def master(
+        self,
+        master_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Discogs (discogs.com, the music database and record marketplace; one global site; visitor figures in USD). Scavio fetches the public Discogs page on request; values are returned as shown by Discogs. One Discogs master release (the group of all versions of a recording) by id or link: master_id, title, url, artists, year, genres, styles, master_notes, key_release, tracklist, community {have, want, rating_average, rating_count}, marketplace {for_sale_count, lowest_price, currency USD} (as shown by Discogs), versions_total, versions_count, versions [{release_id, title, url, artists [{name, artist_id, name_variation, join}], released, country, formats [{name, quantity, descriptions, text}], labels [{name, catalog_number, role, label_id}], master_id, image}] (the first 40 versions, oldest first), videos, reviews_count, notes. Deeper versions: search with type release. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            master_id: A Discogs master release id (e.g. 96559), or its discogs.com link.
+            url: A discogs.com master link, instead of the id.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("discogs_master", {"master_id": master_id, "url": url}, extra)
+
+    def release_listings(
+        self,
+        release_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        sort: Optional[Literal["listed_newest", "listed_oldest", "condition_best", "condition_worst", "seller_asc", "seller_desc", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        per_page: Optional[int] = None,
+        ships_from: Optional[str] = None,
+        condition: Optional[Literal["mint", "near_mint", "very_good_plus", "very_good", "good_plus", "good", "fair", "poor"]] = None,
+        currency: Optional[Literal["USD", "GBP", "EUR", "CAD", "AUD", "JPY", "CHF", "MXN", "BRL", "NZD", "SEK", "ZAR"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Discogs (discogs.com, the music database and record marketplace; one global site; visitor figures in USD). Scavio fetches the public Discogs page on request; values are returned as shown by Discogs. The marketplace offers for one Discogs release, as its For Sale page lists them: sort, page, per_page (25, 50, 100 or 250) and filters (ships_from, condition, currency). Returns release_id, release_title, sort, page, per_page, filters, total, from, to, has_more, count, listings [{listing_id, url, title, release_id, labels, catalog_number, media_condition, sleeve_condition, comments (the seller's comments), price and currency (the seller's own currency), price_text, shipping and shipping_text, about_total_usd (the 'about $X' figure Discogs shows: price plus shipping, converted to USD by Discogs), seller {username, seller_id, rating_percent, ratings_count}, ships_from, release_community {rating_average, have, want}}], facets [{name (Price Range, Media Condition, Ships From, Currency, ...), values [{value, count}]}], notes. An unknown release is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            release_id: A Discogs release id (e.g. 249504), or its discogs.com link.
+            url: A discogs.com release link, instead of the id.
+            sort: listed_newest, listed_oldest, condition_best, condition_worst, seller_asc, seller_desc, price_asc or price_desc. Without it: Discogs' default order.
+            page: Page (1-2000).
+            per_page: Rows per page: 25, 50, 100, 250 (default 25).
+            ships_from: A seller country as Discogs writes it (e.g. United Kingdom, Germany, United States).
+            condition: A media grade: mint, near_mint, very_good_plus, very_good, good_plus, good, fair or poor.
+            currency: Only offers priced in this seller currency.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("discogs_release_listings", {"release_id": release_id, "url": url, "sort": sort, "page": page, "per_page": per_page, "ships_from": ships_from, "condition": condition, "currency": currency}, extra)
+
+    def listing(
+        self,
+        listing_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Discogs (discogs.com, the music database and record marketplace; one global site; visitor figures in USD). Scavio fetches the public Discogs page on request; values are returned as shown by Discogs. One Discogs marketplace listing by id or link (/sell/item/<id>): listing_id, url, media_condition, sleeve_condition, price, currency (the seller's currency), shipping {price, currency, price_usd, free_shipping_minimum}, listed_at, comments, offers_allowed, is_deal, available, photo_count, seller {username, seller_id, rating_percent, ratings_count}, ships_from, release {release_id, title, url, artists [{name, artist_id, name_variation, join}], released, country, formats [{name, quantity, descriptions, text}], labels [{name, catalog_number, role, label_id}], master_id, image, format_summary, master_id, community {rating_average, rating_count}, for_sale_count, identifiers}, tracklist, seller_feedback_total, seller_recent_feedback [{rating, comment, date}], notes. A sold or removed listing is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            listing_id: A Discogs marketplace listing id (e.g. 3528577817), or its discogs.com link.
+            url: A discogs.com marketplace listing (/sell/item/<id>) link, instead of the id.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("discogs_listing", {"listing_id": listing_id, "url": url}, extra)
+
+    def marketplace_search(
+        self,
+        query: Optional[str] = None,
+        *,
+        format: Optional[str] = None,
+        condition: Optional[Literal["mint", "near_mint", "very_good_plus", "very_good", "good_plus", "good", "fair", "poor"]] = None,
+        ships_from: Optional[str] = None,
+        style: Optional[str] = None,
+        sort: Optional[Literal["price_asc", "price_desc", "listed_newest", "listed_oldest"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Discogs (discogs.com, the music database and record marketplace; one global site; visitor figures in USD). Scavio fetches the public Discogs page on request; values are returned as shown by Discogs. Search the Discogs marketplace (items for sale from every seller) by keywords and filters: format, condition (media grade), ships_from, style, sort (price_asc, price_desc, listed_newest, listed_oldest). Returns the first 25 listings of the result with the total: query, filters, sort, total, count, more_on_discogs, listings [{listing_id, url, media_condition, sleeve_condition, price, currency (the seller's currency), shipping {price, currency, price_usd, free_shipping_minimum}, listed_at, comments, offers_allowed, is_deal, available, photo_count, seller {username, seller_id, rating_percent, ratings_count}, ships_from, price_usd, release {release_id, title, url, artists, released, country, format_summary, labels, image}}], facets [{name (currency, formatName, formatDescription, genre, style, mediaCondition, sleeveCondition, shipsFrom, shipsFromRegion, year, ...), values [{value, count}]}], price_buckets and year_buckets [{from, to, count}], notes. Later pages are not available; use release_listings for every offer on one release. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords (artist, title, label, catalogue number).
+            format: A format as Discogs lists it (e.g. Vinyl, CD, Cassette).
+            condition: A media grade: mint, near_mint, very_good_plus, very_good, good_plus, good, fair or poor.
+            ships_from: A seller country as Discogs writes it (e.g. United States).
+            style: A style as Discogs lists it (e.g. Techno).
+            sort: price_asc, price_desc, listed_newest or listed_oldest. Without it: newest listings first.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("discogs_marketplace_search", {"query": query, "format": format, "condition": condition, "ships_from": ships_from, "style": style, "sort": sort}, extra)
+
+    def artist(
+        self,
+        artist_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Discogs (discogs.com, the music database and record marketplace; one global site; visitor figures in USD). Scavio fetches the public Discogs page on request; values are returned as shown by Discogs. One Discogs artist by id or link: artist_id, name, real_name, url, profile, urls, name_variations, aliases, groups, members [{artist_id, name, active}], image, image_count, marketplace {for_sale_count}, discography_stats {releases, appearances, unofficial, credits: {count, types [{value, count}]}}, discography_total, discography_count, discography [{release_type, versions_count, release {release_id, title, url, artists [{name, artist_id, name_variation, join}], released, country, formats [{name, quantity, descriptions, text}], labels [{name, catalog_number, role, label_id}], master_id, image}}] (the first 25 main releases, oldest first), discography_formats, videos, notes. Deeper discography: search with type release. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            artist_id: A Discogs artist id (e.g. 72872), or its discogs.com link.
+            url: A discogs.com artist link, instead of the id.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("discogs_artist", {"artist_id": artist_id, "url": url}, extra)
+
+    def label(
+        self,
+        label_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Discogs (discogs.com, the music database and record marketplace; one global site; visitor figures in USD). Scavio fetches the public Discogs page on request; values are returned as shown by Discogs. One Discogs label by id or link: label_id, name, url, profile, contact_info, manufacturer_contact, manufacturer_eu_contact (the label's business contacts as Discogs lists them), parent_label, sub_labels [{label_id, name}], urls, data_quality, image, image_count, marketplace {for_sale_count}, releases_total, releases_count, releases [{catalog_number, versions_count, release {release_id, title, url, artists [{name, artist_id, name_variation, join}], released, country, formats [{name, quantity, descriptions, text}], labels [{name, catalog_number, role, label_id}], master_id, image}}] (the first 25 by catalogue number), facets {country, format, genre, role, year}, reviews_count, notes. Deeper: search with type release. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            label_id: A Discogs label id (e.g. 895), or its discogs.com link.
+            url: A discogs.com label link, instead of the id.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("discogs_label", {"label_id": label_id, "url": url}, extra)
+
+    def seller(
+        self,
+        username: str,
+        *,
+        sort: Optional[Literal["listed_newest", "listed_oldest", "condition_best", "condition_worst", "seller_asc", "seller_desc", "price_asc", "price_desc", "artist_asc", "artist_desc", "title_asc", "title_desc", "label_asc", "label_desc"]] = None,
+        page: Optional[int] = None,
+        per_page: Optional[int] = None,
+        format: Optional[str] = None,
+        genre: Optional[str] = None,
+        style: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Discogs (discogs.com, the music database and record marketplace; one global site; visitor figures in USD). Scavio fetches the public Discogs page on request; values are returned as shown by Discogs. A Discogs seller's storefront by username: username, seller_id, rating_percent, ratings_count, payment_methods, ships_from, business_seller, business_name and business_id (from the Business Seller block Discogs shows for registered traders), inventory_total, sort, page, per_page (25, 50, 100 or 250), filters (format, genre, style), from, to, has_more, count, listings [{listing_id, url, title, release_id, labels, catalog_number, media_condition, sleeve_condition, comments (the seller's comments), price and currency (the seller's own currency), price_text, shipping and shipping_text, about_total_usd (the 'about $X' figure Discogs shows: price plus shipping, converted to USD by Discogs), seller {username, seller_id, rating_percent, ratings_count}, ships_from, release_community {rating_average, have, want}}], facets [{name (Format, Price Range, Genre, Style, Format Description, Media Condition, Year), values [{value, count}]}], notes. No avatar, location, street address, phone or seller terms. An unknown seller is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            username: A Discogs seller username (offers' seller.username), or the seller's discogs.com link.
+            sort: listed_newest, listed_oldest, condition_best, condition_worst, artist_asc, artist_desc, title_asc, title_desc, label_asc, label_desc, seller_asc, seller_desc, price_asc or price_desc.
+            page: Page (1-2000).
+            per_page: Rows per page: 25, 50, 100, 250 (default 25).
+            format: A format from the storefront's facets (e.g. Vinyl, CD).
+            genre: A genre from the storefront's facets (e.g. Electronic).
+            style: A style from the storefront's facets (e.g. House).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("discogs_seller", {"username": username, "sort": sort, "page": page, "per_page": per_page, "format": format, "genre": genre, "style": style}, extra)
+
+    def seller_feedback(
+        self,
+        username: str,
+        *,
+        rating: Optional[Literal["positive", "neutral", "negative"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Discogs (discogs.com, the music database and record marketplace; one global site; visitor figures in USD). Scavio fetches the public Discogs page on request; values are returned as shown by Discogs. A Discogs seller's feedback by username, optionally one rating (positive, neutral, negative), 50 per page: username, seller_id, rating_percent, ratings_count, payment_methods, ships_from, joined, joined_text, counts {all, positive, neutral, negative}, recent {positive, neutral, negative: {months_3, months_6, months_12}} (unfiltered view), rating_filter, page, total, from, to, has_more, count, feedback [{rating, order_date, order_date_text, item_count, comment, feedback_date, feedback_date_text}], notes. Buyer names and buyer ratings are not returned. An unknown seller is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            username: A Discogs seller username (offers' seller.username), or the seller's discogs.com link.
+            rating: positive, neutral or negative. Without it: all feedback.
+            page: Page (1-2000).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("discogs_seller_feedback", {"username": username, "rating": rating, "page": page}, extra)

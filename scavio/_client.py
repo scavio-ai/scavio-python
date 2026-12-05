@@ -75,6 +75,7 @@ from ._namespaces_sync import (
     _DermstoreNamespace,
     _DicksNamespace,
     _DigikeyNamespace,
+    _DiscogsNamespace,
     _DiscountTireNamespace,
     _DollarGeneralNamespace,
     _DollarTreeNamespace,
@@ -533,6 +534,7 @@ class ScavioClient:
         self.vestiaire = _VestiaireNamespace(self)
         self.ebid = _EbidNamespace(self)
         self.bonanza = _BonanzaNamespace(self)
+        self.discogs = _DiscogsNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

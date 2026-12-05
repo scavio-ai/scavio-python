@@ -15668,3 +15668,366 @@ def test_gap14_bonanza_docstrings_state_the_credits(module):
             assert "Costs 1 credit; 2 with include_profile" in doc, method
         else:
             assert "Costs 1 credit. Returns" in doc, method
+
+
+# --- gap batch 14 2026-12-05: Discogs ---
+
+GAP14_DISCOGS = {
+    "search": ("search", 1, 180.0),
+    "release": ("release", 1, 180.0),
+    "master": ("master", 1, 180.0),
+    "release_listings": ("release-listings", 1, 180.0),
+    "listing": ("listing", 1, 180.0),
+    "marketplace_search": ("marketplace-search", 1, 180.0),
+    "artist": ("artist", 1, 180.0),
+    "label": ("label", 1, 180.0),
+    "seller": ("seller", 1, 180.0),
+    "seller_feedback": ("seller-feedback", 1, 180.0),
+}
+GAP14_DISCOGS_ONE_OF = {
+    "discogs_search": (("query", "format", "genre", "style", "country", "year", "decade"),),
+    "discogs_release": (("release_id", "url"),),
+    "discogs_master": (("master_id", "url"),),
+    "discogs_release_listings": (("release_id", "url"),),
+    "discogs_listing": (("listing_id", "url"),),
+    "discogs_marketplace_search": (("query", "format", "condition", "ships_from", "style"),),
+    "discogs_artist": (("artist_id", "url"),),
+    "discogs_label": (("label_id", "url"),),
+}
+GAP14_DISCOGS_CONDITIONS = (
+    'Optional[Literal["mint", "near_mint", "very_good_plus", "very_good", "good_plus", "good", '
+    '"fair", "poor"]]'
+)
+
+
+def test_gap14_discogs_paths_credits_timeouts():
+    """Every endpoint: path, credits, timeout floor, one-of and copy rules."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "discogs"}
+    assert sorted(eps) == sorted(GAP14_DISCOGS)
+    for method, (segment, credits, floor) in GAP14_DISCOGS.items():
+        ep = eps[method]
+        assert ep.key == f"discogs_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/discogs/{segment}", ep.key
+        assert ep.credits == credits, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.min_timeout == floor, ep.key
+        assert tuple(tuple(g) for g in ep.one_of) == GAP14_DISCOGS_ONE_OF.get(ep.key, ()), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset)\b"
+        )
+        # "the music database" / "the Discogs database" is how Discogs names its own catalogue;
+        # nothing else may match.
+        site_words = text.replace("the music database", "").replace("the discogs database", "")
+        assert not re.search(ai, site_words), ep.key
+        banned_words = (
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "scrape.do",
+            "market value",
+            "resale value",
+            "authentic",
+            "verified",
+            "real price",
+            "cheapest",
+            "price history",
+        )
+        for word in banned_words:
+            assert word not in text, (ep.key, word)
+        assert "fetches the public discogs page" in text, ep.key
+        assert "1 credit." in text, ep.key
+
+
+def test_gap14_discogs_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "discogs"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    def first_positional(ep):
+        return ep.positional_optional_params[0].name
+
+    assert req(eps["seller"]) == ["username"]
+    assert req(eps["seller_feedback"]) == ["username"]
+    for method in ("search", "release", "master", "release_listings", "listing"):
+        assert req(eps[method]) == [], method
+    for method in ("marketplace_search", "artist", "label"):
+        assert req(eps[method]) == [], method
+    assert first_positional(eps["search"]) == "query"
+    assert first_positional(eps["marketplace_search"]) == "query"
+    for method, field in (
+        ("release", "release_id"),
+        ("master", "master_id"),
+        ("release_listings", "release_id"),
+        ("listing", "listing_id"),
+        ("artist", "artist_id"),
+        ("label", "label_id"),
+    ):
+        assert first_positional(eps[method]) == field, method
+        assert ann(eps[method], field) == "Optional[Union[str, int]]", method
+        assert ann(eps[method], "url") == "Optional[str]", method
+    for method in ("release", "master", "listing", "artist", "label"):
+        assert len(names(eps[method])) == 2, method
+    assert names(eps["search"]) == {
+        "query",
+        "type",
+        "format",
+        "genre",
+        "style",
+        "country",
+        "year",
+        "decade",
+        "sort",
+        "page",
+    }
+    assert names(eps["release_listings"]) == {
+        "release_id",
+        "url",
+        "sort",
+        "page",
+        "per_page",
+        "ships_from",
+        "condition",
+        "currency",
+    }
+    assert names(eps["marketplace_search"]) == {
+        "query",
+        "format",
+        "condition",
+        "ships_from",
+        "style",
+        "sort",
+    }
+    assert names(eps["seller"]) == {
+        "username",
+        "sort",
+        "page",
+        "per_page",
+        "format",
+        "genre",
+        "style",
+    }
+    assert names(eps["seller_feedback"]) == {"username", "rating", "page"}
+    assert ann(eps["search"], "type") == (
+        'Optional[Literal["all", "release", "master", "artist", "label"]]'
+    )
+    assert ann(eps["search"], "year") == "Optional[int]"
+    assert ann(eps["marketplace_search"], "sort") == (
+        'Optional[Literal["price_asc", "price_desc", "listed_newest", "listed_oldest"]]'
+    )
+    for method in ("release_listings", "marketplace_search"):
+        assert ann(eps[method], "condition") == GAP14_DISCOGS_CONDITIONS, method
+    assert ann(eps["release_listings"], "currency") == (
+        'Optional[Literal["USD", "GBP", "EUR", "CAD", "AUD", "JPY", "CHF", "MXN", "BRL", "NZD", '
+        '"SEK", "ZAR"]]'
+    )
+    assert ann(eps["seller_feedback"], "rating") == (
+        'Optional[Literal["positive", "neutral", "negative"]]'
+    )
+    assert "have_desc (highest have count)" in next(
+        p.doc for p in eps["search"].params if p.name == "sort"
+    )
+    assert "Statistics box as shown by Discogs" in eps["release"].summary
+    assert "the first 40 versions" in eps["master"].summary
+    assert "the first 25 main releases" in eps["artist"].summary
+    assert "the first 25 by catalogue number" in eps["label"].summary
+    assert "Returns the first 25 listings" in eps["marketplace_search"].summary
+    assert "Later pages are not available" in eps["marketplace_search"].summary
+    assert "Buyer names and buyer ratings are not returned" in eps["seller_feedback"].summary
+    assert "No avatar, location, street address, phone or seller terms" in eps["seller"].summary
+
+
+GAP14_DISCOGS_WIRE = [
+    ("search", {"query": "nirvana nevermind"}),
+    (
+        "search",
+        {"query": "nirvana nevermind", "type": "release", "format": "Vinyl", "sort": "year_asc"},
+    ),
+    (
+        "search",
+        {"genre": "Electronic", "style": "House", "country": "UK", "decade": 1990, "page": 2},
+    ),
+    ("search", {"year": 1991, "type": "master", "sort": "have_desc"}),
+    ("release", {"release_id": "249504"}),
+    ("release", {"release_id": 249504}),
+    ("release", {"url": "https://www.discogs.com/release/249504"}),
+    ("master", {"master_id": "13814"}),
+    ("master", {"url": "https://www.discogs.com/master/13814"}),
+    ("release_listings", {"release_id": "249504"}),
+    (
+        "release_listings",
+        {
+            "release_id": 249504,
+            "sort": "price_asc",
+            "page": 2,
+            "per_page": 50,
+            "ships_from": "United Kingdom",
+            "condition": "very_good_plus",
+            "currency": "GBP",
+        },
+    ),
+    ("listing", {"listing_id": "3742297405"}),
+    ("listing", {"url": "https://www.discogs.com/sell/item/3742297405"}),
+    ("marketplace_search", {"query": "miles davis kind of blue"}),
+    (
+        "marketplace_search",
+        {
+            "query": "miles davis kind of blue",
+            "format": "Vinyl",
+            "condition": "near_mint",
+            "ships_from": "United States",
+            "sort": "price_asc",
+        },
+    ),
+    ("marketplace_search", {"style": "Techno"}),
+    ("artist", {"artist_id": "125246"}),
+    ("artist", {"url": "https://www.discogs.com/artist/125246"}),
+    ("label", {"label_id": 281}),
+    ("label", {"url": "https://www.discogs.com/label/281"}),
+    ("seller", {"username": "recordsale-de"}),
+    (
+        "seller",
+        {
+            "username": "recordsale-de",
+            "sort": "price_desc",
+            "page": 3,
+            "per_page": 100,
+            "format": "Vinyl",
+            "genre": "Electronic",
+            "style": "House",
+        },
+    ),
+    ("seller_feedback", {"username": "decks.de"}),
+    ("seller_feedback", {"username": "decks.de", "rating": "negative", "page": 2}),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs"), GAP14_DISCOGS_WIRE)
+def test_gap14_discogs_wire(method, kwargs, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.discogs, method)(**kwargs)
+    segment, _credits, floor = GAP14_DISCOGS[method]
+    assert seen == [(f"/api/v1/discogs/{segment}", kwargs, floor)]
+
+
+def test_gap14_discogs_every_endpoint_has_a_wire_case():
+    assert {m for m, _ in GAP14_DISCOGS_WIRE} == set(GAP14_DISCOGS)
+
+
+def test_gap14_discogs_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    dg = client.discogs
+    dg.search("nirvana nevermind", type="release", format="Vinyl")
+    dg.release("249504")
+    dg.master(13814)
+    dg.release_listings("249504", sort="price_asc")
+    dg.listing("3742297405")
+    dg.marketplace_search("miles davis kind of blue", format="Vinyl", sort="price_asc")
+    dg.artist("125246")
+    dg.label("281")
+    dg.seller("recordsale-de")
+    dg.seller_feedback("decks.de")
+    assert seen == [
+        (
+            "/api/v1/discogs/search",
+            {"query": "nirvana nevermind", "type": "release", "format": "Vinyl"},
+        ),
+        ("/api/v1/discogs/release", {"release_id": "249504"}),
+        ("/api/v1/discogs/master", {"master_id": 13814}),
+        ("/api/v1/discogs/release-listings", {"release_id": "249504", "sort": "price_asc"}),
+        ("/api/v1/discogs/listing", {"listing_id": "3742297405"}),
+        (
+            "/api/v1/discogs/marketplace-search",
+            {"query": "miles davis kind of blue", "format": "Vinyl", "sort": "price_asc"},
+        ),
+        ("/api/v1/discogs/artist", {"artist_id": "125246"}),
+        ("/api/v1/discogs/label", {"label_id": "281"}),
+        ("/api/v1/discogs/seller", {"username": "recordsale-de"}),
+        ("/api/v1/discogs/seller-feedback", {"username": "decks.de"}),
+    ]
+
+
+def test_gap14_discogs_one_of_is_enforced():
+    client = ScavioClient(api_key="sk_test")
+    with pytest.raises(ScavioError):
+        client.discogs.search()
+    with pytest.raises(ScavioError):
+        client.discogs.search(type="release", sort="year_asc", page=2)
+    with pytest.raises(ScavioError):
+        client.discogs.marketplace_search(sort="price_asc")
+    for method in ("release", "master", "release_listings", "listing", "artist", "label"):
+        with pytest.raises(ScavioError):
+            getattr(client.discogs, method)()
+    with pytest.raises(ScavioError):
+        client.discogs.release_listings(sort="price_asc")
+
+
+def test_gap14_discogs_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    client = AsyncScavioClient(api_key="sk_test")
+    asyncio.run(client.discogs.release("249504"))
+    asyncio.run(client.discogs.marketplace_search(style="Techno"))
+    asyncio.run(client.discogs.seller_feedback("decks.de", rating="positive"))
+    assert seen == [
+        ("/api/v1/discogs/release", {"release_id": "249504"}, 180.0),
+        ("/api/v1/discogs/marketplace-search", {"style": "Techno"}, 180.0),
+        ("/api/v1/discogs/seller-feedback", {"username": "decks.de", "rating": "positive"}, 180.0),
+    ]
+
+
+def test_gap14_discogs_keeps_a_longer_client_timeout(monkeypatch):
+    seen: list[float] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(timeout)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ScavioClient(api_key="sk_test", timeout=300.0).discogs.label("281")
+    assert seen == [300.0]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap14_discogs_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_DiscogsNamespace", None) or mod._AsyncDiscogsNamespace
+    for method in GAP14_DISCOGS:
+        assert "Costs 1 credit. Returns" in getattr(cls, method).__doc__, method

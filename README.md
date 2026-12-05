@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -176,6 +176,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Vestiaire Collective Pre-Owned Luxury Listings, Sold Listings, Sellers and Designers (10 endpoints) | Yes | No | No | No |
 | eBid Online Auction Listings, Ended Listings, Sellers, Feedback and Stores on 23 Country Sites (10 endpoints) | Yes | No | No | No |
 | Bonanza Marketplace Listings, Sold Listings, Booths, Seller Feedback and Coupons (10 endpoints) | Yes | No | No | No |
+| Discogs Releases, Masters, Artists, Labels, Marketplace Listings, Sellers and Feedback (10 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -10819,6 +10820,95 @@ kitchenaid food processor, and the coupons page featured 10 coupons across
 18 categories, such as $1 off and 10% off. Failed calls and refused inputs
 are not charged; a not-found is charged.
 
+### 204. Music database and record marketplace -- Discogs releases, marketplace listings and sellers
+
+Discogs (discogs.com, the music database and record marketplace for
+vinyl, CDs and cassettes; one global site, visitor figures in USD as shown
+by Discogs). Search the Discogs database (25 a page; `type` all, release,
+master, artist or label, with format, genre, style, country, year and
+decade filters; search rows carry no prices); one release with its
+tracklist, formats, labels and catalogue numbers, identifiers, credits,
+have / want counts, rating, the marketplace's for-sale count and lowest
+price, and the release page's Statistics box as shown by Discogs (last sold
+date and the lowest / median / highest sold price; the full sales history
+needs a Discogs login and is not returned); one master release with the
+first 40 of its versions (`versions_total` gives the full count); one
+artist or label with its profile and the first 25 of its discography
+(`discography_total` / `releases_total` give the full count; a label keeps
+the business contacts Discogs lists); the marketplace offers for one
+release (25, 50, 100 or 250 a page, filtered by ships-from country, media
+grade or seller currency), each in the seller's own currency with the
+"about $X" USD figure Discogs shows, media and sleeve condition, ships-from
+country and the seller's public username, id and rating; one marketplace
+listing; a marketplace search across every seller (the first 25 listings
+only, with the total, facets and price buckets; later pages are not
+available); a seller's storefront (rating, payment methods, ships-from
+country, inventory, listings, and the business name and registration id
+when Discogs shows a Business Seller block); and a seller's feedback (3 /
+6 / 12-month counts, rating, comment and dates, filterable by rating).
+Buyer names, avatars, seller locations and seller terms are never
+returned. Discogs runs a developer API that needs a registered app for most
+uses, with per-minute limits. Namespace `discogs`, 10 endpoints: `search`, `release`, `master`,
+`release_listings`, `listing`, `marketplace_search`, `artist`, `label`,
+`seller`, `seller_feedback`. Credits: 1 per call. The request timeout is
+raised to at least 180s. See the [Discogs API
+page](https://scavio.dev/discogs-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/discogs-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+dg = client.discogs
+res = dg.search("nirvana nevermind", type="release", format="Vinyl")["data"]
+print(res["total"], res["total_pages"], res["per_page"])
+for r in res["results"][:2]:
+    print(r["release_id"], r["title"], r["released"], r["country"], r["labels"][0]["catalog_number"])
+rel = dg.release("249504")["data"]
+print(rel["title"], rel["country"], rel["released"], rel["community"]["have"], rel["community"]["want"])
+print(rel["statistics"])
+print(rel["marketplace"]["for_sale_count"], rel["marketplace"]["lowest_price"])
+offers = dg.release_listings("249504", sort="price_asc")["data"]
+print(offers["total"], offers["has_more"])
+for o in offers["listings"][:2]:
+    print(o["price"], o["currency"], o["media_condition"], o["ships_from"], o["about_total_usd"])
+master = dg.master("13814")["data"]
+print(master["title"], master["versions_total"], master["versions_count"], master["marketplace"]["lowest_price"])
+item = dg.listing("3742297405")["data"]
+print(item["price"], item["currency"], item["shipping"]["price_usd"], item["media_condition"], item["ships_from"])
+print(item["release"]["title"], item["release"]["released"], item["seller"]["username"])
+market = dg.marketplace_search("miles davis kind of blue", format="Vinyl", sort="price_asc")["data"]
+print(market["total"], market["count"], market["more_on_discogs"], market["price_buckets"][:2])
+artist = dg.artist("125246")["data"]
+print(artist["name"], artist["discography_total"], artist["discography_count"], artist["marketplace"]["for_sale_count"])
+label = dg.label("281")["data"]
+print(label["name"], label["releases_total"], label["releases_count"], label["parent_label"]["name"])
+seller = dg.seller("recordsale-de")["data"]
+print(seller["rating_percent"], seller["ratings_count"], seller["inventory_total"], seller["business_name"])
+fb = dg.seller_feedback("decks.de")["data"]
+print(fb["counts"], fb["recent"]["negative"], [(r["rating"], r["feedback_date"]) for r in fb["feedback"][:2]])
+```
+
+Captured in December 2026: "nirvana nevermind" as vinyl releases counted
+297 results over 12 pages. Release 249504, the 1987 UK 7" of Never Gonna
+Give You Up, showed 4,200 have and 598 want, 117 copies for sale from
+$0.65, and a Statistics box of lowest $0.45, median $2.58 and highest
+$11.69 sold, as shown by Discogs; its 118 offers sorted by price started at
+GBP 0.50 (Very Good, ships from the United Kingdom, about $42.21 with
+shipping as shown by Discogs) and SEK 10. Master 13814 (Nevermind) had 893
+versions, of which the first 40 are returned, with a lowest price of $0.50.
+Listing 3742297405 was a 1969 German release of Can's Monster Movie at
+EUR 6,585.60 in Good condition, shipped from Germany. The marketplace
+search for "miles davis kind of blue" on vinyl counted 2,742 listings and
+returned the first 25. Artist 125246 (Nirvana) had 130 main releases (the
+first 25 returned) and 22,839 items for sale; label 281 (Blue Note) had
+19,846 releases under Capitol Music Group. Seller recordsale-de showed a
+99.8% rating from 399,558 ratings and 1,364,066 items, as the business
+recordsale & musicberlin GmbH; seller decks.de had 36,269 ratings (38
+negative, 7 of them in the last 12 months). Failed calls and refused
+inputs are not charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -11109,6 +11199,7 @@ Scavio works with popular AI/LLM frameworks:
 | Vestiaire Collective (`vestiaire`) | `search`, `sold`, `product`, `seller`, `seller_listings`, `brands`, `brand`, `categories`, `category`, `suggestions`; one catalogue, buyer `country` (16), `currency` (12) and `language` (10) per call; up to 60 a page (default 48), results up to offset 1,000; `product` by `id` or `url`; `category` by ids or catalog `path`; `price_range` buckets only | 1; `category` by `path` 2 |
 | eBid (`ebid`) | `search`, `completed`, `listing`, `categories`, `seller`, `seller_feedback`, `seller_listings`, `store`, `stores`, `home`; 23 country sites + `eu` hub (`country`, default uk); 59 listings a page, up to page 500; `search` and `completed` by `query` or `category`; `listing` by `id` or `url`; `completed` = ended listings, not sales | 1 each |
 | Bonanza (`bonanza`) | `search`, `sold`, `filters`, `listing`, `categories`, `category`, `booth`, `seller_feedback`, `suggestions`, `deals`; one US marketplace in USD, optional display `currency` (Bonanza's conversion); 60 listings a page, up to page 167 (page 1 only with price, free-shipping or `traits` filters); `search`, `sold` and `filters` by `query` or `category_id`; `listing` by `listing_id` or `url`; `sold` has no sale dates | 1; `listing` with `include_description` and `booth` with `include_profile` 2 |
+| Discogs (`discogs`) | `search`, `release`, `master`, `release_listings`, `listing`, `marketplace_search`, `artist`, `label`, `seller`, `seller_feedback`; one global site, visitor figures in USD, offers in the seller's currency; `search` 25 a page up to page 400, by `query` or a filter; ids or `url` on `release`, `master`, `release_listings`, `listing`, `artist`, `label`; first 40 versions, first 25 of a discography, first 25 marketplace search listings | 1 |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -11163,6 +11254,15 @@ for field-level details.
   `currency` is asked; `sold` returns listings sold within the last year
   with no sale dates. The request timeout is raised to at least 180s on
   every `bonanza` endpoint. No other method changed.
+- **New namespace** (sync and async), 10 endpoints: `discogs` (Discogs, the
+  music database and record marketplace: search, release, master,
+  release_listings, listing, marketplace_search, artist, label, seller,
+  seller_feedback; 1 credit each). Values as shown by Discogs: a release's
+  Statistics box (last sold date, lowest / median / highest sold), offers
+  in the seller's currency with Discogs' USD figure; the first 40 versions
+  of a master, the first 25 of a discography and the first 25 marketplace
+  search listings. The request timeout is raised to at least 180s on every
+  `discogs` endpoint. No other method changed.
 
 ### Changed in 0.121.0
 
