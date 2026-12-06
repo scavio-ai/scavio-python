@@ -165,6 +165,7 @@ from ._namespaces_sync import (
     _NordstromRackNamespace,
     _NotinoNamespace,
     _OfferupNamespace,
+    _OfficedepotNamespace,
     _OlxNamespace,
     _OreillyNamespace,
     _OttoNamespace,
@@ -555,6 +556,7 @@ class ScavioClient:
         self.partycity = _PartycityNamespace(self)
         self.fivebelow = _FivebelowNamespace(self)
         self.familydollar = _FamilydollarNamespace(self)
+        self.officedepot = _OfficedepotNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

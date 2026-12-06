@@ -167,6 +167,7 @@ from ._namespaces_async import (
     _AsyncNordstromRackNamespace,
     _AsyncNotinoNamespace,
     _AsyncOfferupNamespace,
+    _AsyncOfficedepotNamespace,
     _AsyncOlxNamespace,
     _AsyncOreillyNamespace,
     _AsyncOttoNamespace,
@@ -550,6 +551,7 @@ class AsyncScavioClient:
         self.partycity = _AsyncPartycityNamespace(self)
         self.fivebelow = _AsyncFivebelowNamespace(self)
         self.familydollar = _AsyncFamilydollarNamespace(self)
+        self.officedepot = _AsyncOfficedepotNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

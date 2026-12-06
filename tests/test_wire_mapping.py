@@ -19145,3 +19145,270 @@ def test_gap16_familydollar_docstrings_state_the_credits(module):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
         assert "Family Dollar (familydollar.com, the US variety store chain)" in doc, method
+
+
+# --- gap batch 16 2026-12-06: Office Depot ---
+
+GAP16_OFFICEDEPOT = {
+    "search": "search",
+    "category": "category",
+    "product": "product",
+    "reviews": "reviews",
+    "suggestions": "suggestions",
+    "store": "store",
+}
+GAP16_OFFICEDEPOT_ONE_OF = {
+    "officedepot_category": (("category", "url"),),
+    "officedepot_product": (("sku", "url"),),
+    "officedepot_reviews": (("sku", "url"),),
+}
+
+
+def test_gap16_officedepot_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 180 s floor, one-of and copy rules."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "officedepot"}
+    assert sorted(eps) == sorted(GAP16_OFFICEDEPOT)
+    for method, segment in GAP16_OFFICEDEPOT.items():
+        ep = eps[method]
+        assert ep.key == f"officedepot_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/officedepot/{segment}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.min_timeout == 180.0, ep.key
+        assert (
+            tuple(tuple(g) for g in ep.one_of) == GAP16_OFFICEDEPOT_ONE_OF.get(ep.key, ())
+        ), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset|machine learning)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        assert not re.search(r"\b(sold|popular\w*|carts?|vendor|spiders?)\b", text), ep.key
+        for word in (
+            "real price",
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "allow 180",
+            "answers in",
+            "official",
+            "discount",
+            "cheap",
+            "list_price",
+            "cost price",
+            "odp business",
+            "endeca",
+            "powerreviews",
+        ):
+            assert word not in text, (ep.key, word)
+        assert (
+            "office depot and officemax (officedepot.com, the us office supply retailer; "
+            "officemax.com is the same site), us only, prices in usd" in text
+        ), ep.key
+        assert "scavio fetches the public page on request" in text, ep.key
+    for method in ("search", "category", "product"):
+        assert "not signed in" in eps[method].summary, method
+        assert "business account contract prices are not covered" in eps[method].summary, method
+        assert "not a store's stock" in eps[method].summary, method
+    assert "no reviewer names" in eps["reviews"].summary
+    assert "No further pages" in eps["reviews"].summary
+    assert "No store stock or store prices; no store search by ZIP" in eps["store"].summary
+
+
+def test_gap16_officedepot_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "officedepot"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def pos(ep):
+        return [p.name for p in ep.positional_optional_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    def wire(ep, name):
+        return next(p.wire_field for p in ep.params if p.name == name)
+
+    listing = {"page", "sort", "filters"}
+    assert req(eps["search"]) == ["query"]
+    assert req(eps["suggestions"]) == ["query"]
+    assert req(eps["store"]) == ["store_id"]
+    for method in ("category", "product", "reviews"):
+        assert req(eps[method]) == [], method
+    assert pos(eps["category"]) == ["category"]
+    for method in ("product", "reviews"):
+        assert pos(eps[method]) == ["sku"], method
+    for method in ("search", "suggestions", "store"):
+        assert pos(eps[method]) == [], method
+    assert names(eps["search"]) == {"query"} | listing
+    assert names(eps["category"]) == {"category", "url"} | listing
+    for method in ("product", "reviews"):
+        assert names(eps[method]) == {"sku", "url"}, method
+    assert names(eps["suggestions"]) == {"query"}
+    assert names(eps["store"]) == {"store_id"}
+    for method in ("search", "suggestions"):
+        assert wire(eps[method], "query") == "query", method
+    for method in ("search", "category"):
+        assert ann(eps[method], "sort") == (
+            'Optional[Literal["relevance", "newest", "rating", "price_asc", "price_desc"]]'
+        )
+        assert ann(eps[method], "filters") == "Optional[list[str]]"
+        assert ann(eps[method], "page") == "Optional[int]"
+    assert ann(eps["category"], "category") == "Optional[Union[str, int]]"
+    assert ann(eps["product"], "sku") == "Optional[Union[str, int]]"
+    assert ann(eps["store"], "store_id") == "Union[str, int]"
+
+
+OD_SKU = "196517"
+OD_URL = "https://www.officedepot.com/a/products/196517/Boise-X-9-Multi-Use-Printer/"
+OD_CAT_URL = "https://www.officedepot.com/b/electronics/N-9021"
+GAP16_OFFICEDEPOT_WIRE = [
+    ("search", {"query": "stapler"}, {"query": "stapler"}),
+    (
+        "search",
+        {"query": "stapler", "sort": "price_asc", "page": 2, "filters": ["Brand--Swingline"]},
+        {"query": "stapler", "sort": "price_asc", "page": 2, "filters": ["Brand--Swingline"]},
+    ),
+    (
+        "category",
+        {"category": "paper/N-530715", "sort": "newest", "page": 3},
+        {"category": "paper/N-530715", "sort": "newest", "page": 3},
+    ),
+    ("category", {"category": 530715}, {"category": 530715}),
+    (
+        "category",
+        {"url": OD_CAT_URL, "filters": ["Featured_Items--On_Sale"], "sort": "price_desc"},
+        {"url": OD_CAT_URL, "filters": ["Featured_Items--On_Sale"], "sort": "price_desc"},
+    ),
+    ("product", {"sku": OD_SKU}, {"sku": OD_SKU}),
+    ("product", {"url": OD_URL}, {"url": OD_URL}),
+    ("reviews", {"sku": 196517}, {"sku": 196517}),
+    ("reviews", {"url": OD_URL}, {"url": OD_URL}),
+    ("suggestions", {"query": "toner"}, {"query": "toner"}),
+    ("store", {"store_id": "3248"}, {"store_id": "3248"}),
+    ("store", {"store_id": 3248}, {"store_id": 3248}),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs", "body"), GAP16_OFFICEDEPOT_WIRE)
+def test_gap16_officedepot_wire(method, kwargs, body, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.officedepot, method)(**kwargs)
+    assert seen == [(f"/api/v1/officedepot/{GAP16_OFFICEDEPOT[method]}", body, 180.0)]
+
+
+def test_gap16_officedepot_every_endpoint_has_a_wire_case():
+    assert {m for m, _, _ in GAP16_OFFICEDEPOT_WIRE} == set(GAP16_OFFICEDEPOT)
+
+
+def test_gap16_officedepot_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    od = ScavioClient(api_key="sk_test").officedepot
+    od.search("stapler")
+    od.category("electronics/N-9021", filters=["Featured_Items--On_Sale"], sort="price_desc")
+    od.product(OD_SKU)
+    od.reviews(OD_SKU)
+    od.suggestions("toner")
+    od.store("3248")
+    assert seen == [
+        ("/api/v1/officedepot/search", {"query": "stapler"}),
+        (
+            "/api/v1/officedepot/category",
+            {
+                "category": "electronics/N-9021",
+                "filters": ["Featured_Items--On_Sale"],
+                "sort": "price_desc",
+            },
+        ),
+        ("/api/v1/officedepot/product", {"sku": OD_SKU}),
+        ("/api/v1/officedepot/reviews", {"sku": OD_SKU}),
+        ("/api/v1/officedepot/suggestions", {"query": "toner"}),
+        ("/api/v1/officedepot/store", {"store_id": "3248"}),
+    ]
+
+
+def test_gap16_officedepot_requires_and_one_of():
+    od = ScavioClient(api_key="sk_test").officedepot
+    with pytest.raises(TypeError):
+        od.search()
+    with pytest.raises(TypeError):
+        od.suggestions()
+    with pytest.raises(TypeError):
+        od.store()
+    with pytest.raises(ScavioError):
+        od.category()
+    with pytest.raises(ScavioError):
+        od.category(sort="newest")
+    with pytest.raises(ScavioError):
+        od.product()
+    with pytest.raises(ScavioError):
+        od.reviews()
+
+
+def test_gap16_officedepot_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    client = AsyncScavioClient(api_key="sk_test")
+    asyncio.run(client.officedepot.search("stapler", sort="rating"))
+    asyncio.run(client.officedepot.product(url=OD_URL))
+    asyncio.run(client.officedepot.store(3248))
+    assert seen == [
+        ("/api/v1/officedepot/search", {"query": "stapler", "sort": "rating"}, 180.0),
+        ("/api/v1/officedepot/product", {"url": OD_URL}, 180.0),
+        ("/api/v1/officedepot/store", {"store_id": 3248}, 180.0),
+    ]
+
+
+def test_gap16_officedepot_keeps_a_longer_client_timeout(monkeypatch):
+    seen: list[float] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(timeout)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ScavioClient(api_key="sk_test", timeout=300.0).officedepot.store("3248")
+    assert seen == [300.0]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap16_officedepot_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_OfficedepotNamespace", None) or mod._AsyncOfficedepotNamespace
+    for method in GAP16_OFFICEDEPOT:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert "Office Depot and OfficeMax (officedepot.com" in doc, method

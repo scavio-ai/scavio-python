@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -187,6 +187,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Party City Products, Collections, Store Pickup, Stores, Reviews and Promotions (9 endpoints) | Yes | No | No | No |
 | Five Below Products, Categories, Stores and Store Stock (8 endpoints) | Yes | No | No | No |
 | Family Dollar Products, Store Stock, Stores, Reviews, Coupons and Weekly Ad (11 endpoints) | Yes | No | No | No |
+| Office Depot and OfficeMax Products, Categories, Reviews and Stores (6 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -11874,6 +11875,86 @@ store 1722 (Abilene, TX) had 4 flyers, the Current Ad valid December 6
 to 12, 2026 with 121 items. Failed calls and refused inputs are not
 charged; a not-found is charged.
 
+### 215. Office supplies -- Office Depot products, categories, reviews and stores
+
+Office Depot and OfficeMax share one online store (officedepot.com;
+officemax.com is the same site), US only, prices in USD. Keyword, item
+number or manufacturer number search, 24 a page up to page 100, sorted
+`relevance` (default), `newest`, `rating`, `price_asc` or
+`price_desc` and refined with up to 3 tokens in `filters`, exactly as
+an earlier answer gives them in `facets` (brand, color, availability
+and the Featured Items On Sale, Clearance and Pickup & Save); one
+category listing by id, path or link (`url`), sorted, refined and
+paged the same way, with the category's own tree (brand pages and
+deals are refinements of a category); one item by item number (`sku`)
+or product link with the price, the regular price and the site's own
+savings figures as shown, bulk price tiers, the subscription price,
+the quantity shown available online, the delivery message, the
+same-day, pickup, delivery-only, walk-in, clearance and overstock
+flags, specifications, images, breadcrumbs, alternate items, variants
+and review counts; the reviews of one item as its page shows them (the
+4 newest written reviews and the photo reviews the page loads, with
+the rating distribution; no paging, no reviewer names); what the
+search box suggests for a text (20 suggestions and categories); and
+one Office Depot or OfficeMax store by store number (address, the
+store's public phone, hours and services). Prices are as shown by
+Office Depot to a visitor who is not signed in; business account
+contract prices are not covered, and `online_quantity` is not a
+store's stock. Not offered: store stock or store prices, store search
+by ZIP or city, review paging, question and answer text. Namespace
+`officedepot`, 6 endpoints: `search`, `category`, `product`,
+`reviews`, `suggestions`, `store`. Credits: 1 per call. The request
+timeout is raised to at least 180s on every endpoint (search,
+category, product, reviews and suggestions take about 10 to 60
+seconds). See the
+[Office Depot API
+page](https://scavio.dev/officedepot-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/officedepot-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+od = client.officedepot
+found = od.search("stapler")["data"]
+print(found["total"], found["total_pages"], [f["name"] for f in found["facets"]][:4])
+for item in found["items"][:2]:
+    print(item["sku"], item["name"], item["price"], item["regular_price"], item["online_quantity"])
+deals = od.category("electronics/N-9021", filters=["Featured_Items--On_Sale"], sort="price_desc")["data"]
+print(deals["category"]["name"], deals["total"], [(i["sku"], i["price"], i["regular_price"]) for i in deals["items"][:2]])
+print([c["name"] for c in deals["categories"][:3]])
+product = od.product("196517")["data"]
+print(product["name"], product["price"], product["regular_price"], product["savings"]["text"])
+print(product["subscription"], product["online_quantity"], product["delivery_message"])
+reviews = od.reviews("196517")["data"]
+print(reviews["rating"], reviews["review_count"], reviews["total_written"], len(reviews["reviews"]))
+print(reviews["photo_reviews_total"], reviews["rating_distribution"])
+hints = od.suggestions("toner")["data"]
+print([s["text"] for s in hints["suggestions"][:3]], [(c["id"], c["name"]) for c in hints["categories"]])
+store = od.store("3248")["data"]["store"]
+print(store["brand"], store["address"]["city"], store["phone"], store["hours"][0], store["services"]["shredding"])
+```
+
+Captured in December 2026: a search for "stapler" gave a total of 120
+in 5 pages with 11 facets, led by the Swingline Standard Staplers (item
+7380230) at USD 8.99 with 27 shown available online. The Electronics
+category (`electronics/N-9021`) refined to On Sale and sorted
+`price_desc` gave a total of 283 in 12 pages, led by an Elite Screens
+120-inch projection screen (item 363348) at USD 671.99 with a regular
+price of USD 873.49, and its tree listed 12 sub-categories. Item 196517
+(Boise X-9 Multi-Use Printer & Copy Paper, 10 reams) was USD 48.99
+with a regular price of USD 71.89 and the site's own savings figure of
+$22.90 through 12/26/26, a subscription price of USD 46.54 (5%),
+9,762 shown available online and Next Business Day Delivery, rated
+4.68 from 20,121 reviews. Its reviews came as the 4 newest of 19,886
+written reviews and 50 of 217 photo reviews, with 16,555 five-star
+ratings. The suggestions for "toner" were 20, led by "brother toner",
+with 3 categories led by Ink & Toner (`1819363`). Store 3248 (Office
+Depot, Sterling, VA) listed USPS, shredding and curbside pickup.
+Failed calls and refused inputs are not charged; a not-found is
+charged.
+
 ## Error Handling
 
 ```python
@@ -12175,6 +12256,7 @@ Scavio works with popular AI/LLM frameworks:
 | Party City (`partycity`) | `search`, `suggestions`, `product`, `collections`, `collection_products`, `pickup`, `stores`, `reviews`, `deals`; partycity.com, an online store (US only, USD) with pickup at franchise stores and Party City at Staples locations; prices and `compare_at_price` as shown by Party City, online availability without unit counts; `search` 24 a page, sorted by relevance or price, facet `filters` and `in_stock`; `product` and `reviews` by `handle` or `url`; `collection_products` by collection `handle`, default order up to 250 a page or one of 8 sorts (the site's own page, 36 when measured); `pickup` by `variant_id` or `handle` / `url` with `sku`, franchise stores with the site's own availability text, no unit counts or store prices; `stores` by `zip`, `state` (with `city`) or `url`; `reviews` first 5 only, never who wrote them; `deals` the site's current promotions as shown | 1 |
 | Five Below (`fivebelow`) | `search`, `category`, `categories`, `product`, `store_stock`, `stores`, `store`, `suggestions`; fivebelow.com, US only, USD; prices as shown by Five Below and national (no store price), no was or compare-at price, `on_clearance` and `sticker` the site's own; `search` 24 a page in the site's order (no sort), total and facets; `category` by `path` or `url`, sorted `featured`, `best_seller`, `new_arrivals`, `price_asc` or `price_desc`; `categories` the category map; `product` by `slug` or `url`, every variant; `store_stock` by `slug` or `url` with `store_id`, `latitude` and `longitude` from `store`, exact units per SKU at that store and at the online ship center; `stores` by `state` (its cities), `state` and `city` or a directory `url`; `store` by `url` or `state`, `city` and `store_id`; `suggestions` up to 5 plus up to 5 searches the empty box shows | 1 |
 | Family Dollar (`familydollar`) | `search`, `category`, `categories`, `product`, `online_stock`, `store_stock`, `stores`, `store`, `reviews`, `coupons`, `weekly_ad`; familydollar.com, US only, USD; prices as shown by Family Dollar, online prices from one national list, most items out of stock online while store stock differs; `search` 48 a page with five sorts and filters (`query` optional with `deals`); `category` by `dimension_id`, id or link; `product`, `online_stock` and `reviews` by `item_id` or `url`; `store_stock` by `item_id` or `url` with `store_id` (from `stores` or `store`), exact units on hand at that store, the store's list and promo price as given and ship-to-store lines; `stores` by `zip` (12 nearest); `store` by `url` or `slug`; `reviews` the 8 newest, never who wrote them; `coupons` as listed to a visitor who is not signed in; `weekly_ad` by `store_number` and `store_id`, regional prices | 1 |
+| Office Depot (`officedepot`) | `search`, `category`, `product`, `reviews`, `suggestions`, `store`; officedepot.com (officemax.com is the same site), US only, USD; online prices as shown by Office Depot to a visitor who is not signed in, `regular_price` and the site's own savings figures as shown, business account contract prices not covered; `online_quantity` is online, not a store's stock; `search` 24 a page up to page 100, five sorts and up to 3 `filters` tokens from `facets`; `category` by id, path or `url` (brand pages and deals are refinements); `product` and `reviews` by `sku` or `url`; `reviews` the 4 newest plus the photo reviews, no paging, never who wrote them; `suggestions` 20 plus categories; `store` by store number; no store stock, store prices or store search | 1 |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -12328,6 +12410,14 @@ for field-level details.
   weekly ad needs `store_number` and `store_id` together and its prices
   are regional. The request timeout is raised to at least 180s on every
   `familydollar` endpoint. No other method changed.
+- **New namespace** (sync and async), 6 endpoints: `officedepot` (Office
+  Depot: search, category, product, reviews, suggestions, store; 1
+  credit each). officedepot.com, where Office Depot and OfficeMax share
+  one online store; US only, USD; online prices as shown by Office Depot
+  to a visitor who is not signed in; one store by store number (no store
+  stock, store prices or store search). The request timeout is raised
+  to at least 180s on every `officedepot` endpoint. No other method
+  changed.
 
 ### Changed in 0.121.0
 

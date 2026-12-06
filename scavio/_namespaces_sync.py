@@ -252,6 +252,7 @@ __all__ = [
     "_PartycityNamespace",
     "_FivebelowNamespace",
     "_FamilydollarNamespace",
+    "_OfficedepotNamespace",
 ]
 
 class _GoogleNamespace:
@@ -47814,3 +47815,121 @@ class _FamilydollarNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("familydollar_weekly_ad", {"store_number": store_number, "store_id": store_id, "zip": zip, "state": state}, extra)
+
+class _OfficedepotNamespace:
+    """Office Depot and OfficeMax (officedepot.com, the US office supply retailer; officemax.com is the same site, US only, USD): search, category, product, reviews, suggestions and store endpoints; online prices as shown by Office Depot to a visitor who is not signed in, the site's own refinements (brand, On Sale, Clearance, Pickup & Save), one item with bulk and subscription prices, the newest reviews, and one store by store number. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        page: Optional[int] = None,
+        sort: Optional[Literal["relevance", "newest", "rating", "price_asc", "price_desc"]] = None,
+        filters: Optional[list[str]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search Office Depot and OfficeMax (officedepot.com, the US office supply retailer; officemax.com is the same site), US only, prices in USD. Scavio fetches the public page on request. Keywords, sorted (relevance, newest, rating, price), refined (brand, color, availability, Featured Items such as On Sale, Clearance or Pickup & Save, any facet) and paged (24 a page, pages 1-100). Returns query, corrected_query, did_you_mean, redirected_to_category, retailer, country, currency, page, page_size, total, total_pages, has_more, count, sort, filters_applied [{facet, value, filter}], breadcrumbs [{id, name, url}], items (position, sku, name, brand, url, image, price, price_text, regular_price, regular_price_text, savings_text, unit, rating, review_count, online_quantity, clearance, new, sponsored, more_options, labels, department, category, sub_category, category_id), facets [{name, values [{label, count, filter}]}] (send filter back in filters), category_refinements [{id, name, count, path, url}], notes. Prices are Office Depot's online prices (USD) as its site shows them to a visitor who is not signed in (business account contract prices are not covered); regular_price is the regular price as shown by Office Depot. online_quantity is the quantity shown available online, not a store's stock. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, an item number or a manufacturer number, e.g. stapler.
+            page: Page (1-100), 24 items per page.
+            sort: relevance (default), newest, rating (customer rating), price_asc or price_desc: Office Depot's sort menu.
+            filters: Up to 3 refinements exactly as an earlier answer gives them in facets[].values[].filter (brand, color, availability, Featured Items such as On Sale, Clearance, Pickup & Save), e.g. Brand--Pilot.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("officedepot_search", {"query": query, "page": page, "sort": sort, "filters": filters}, extra)
+
+    def category(
+        self,
+        category: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        page: Optional[int] = None,
+        sort: Optional[Literal["relevance", "newest", "rating", "price_asc", "price_desc"]] = None,
+        filters: Optional[list[str]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Office Depot category listing by id, path or link, on Office Depot and OfficeMax (officedepot.com, the US office supply retailer; officemax.com is the same site), US only, prices in USD. Scavio fetches the public page on request. Sorted, refined and paged like search; brand pages and deals are refinements of a category (e.g. pens/Brand--Pilot/N-4520, electronics/Featured_Items--On_Sale/N-9021). Returns category {id, name, url}, retailer, country, currency, page, page_size, total, total_pages, has_more, count, sort, filters_applied [{facet, value, filter}], breadcrumbs [{id, name, url}], items (position, sku, name, brand, url, image, price, price_text, regular_price, regular_price_text, savings_text, unit, rating, review_count, online_quantity, clearance, new, sponsored, more_options, labels, department, category, sub_category, category_id), facets [{name, values [{label, count, filter}]}] (send filter back in filters), category_refinements [{id, name, count, path, url}], categories [{id, name, url, children [{id, name, url}]}] (the category's tree), notes. Prices are Office Depot's online prices (USD) as its site shows them to a visitor who is not signed in (business account contract prices are not covered); regular_price is the regular price as shown by Office Depot. online_quantity is the quantity shown available online, not a store's stock. An unknown category is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: An Office Depot category: an id (e.g. 530715 or "N-530715") or a path as category links write it after /b/ (e.g. "paper/N-530715", "pens/Brand--Pilot/N-4520", "electronics/Featured_Items--On_Sale/N-9021"). Ids come from categories, category_refinements, breadcrumbs or suggestions.
+            url: An officedepot.com category link (https://www.officedepot.com/b/...) instead of category.
+            page: Page (1-100), 24 items per page.
+            sort: relevance (default), newest, rating (customer rating), price_asc or price_desc: Office Depot's sort menu.
+            filters: Up to 3 refinements exactly as an earlier answer gives them in facets[].values[].filter (brand, color, availability, Featured Items such as On Sale, Clearance, Pickup & Save), e.g. Brand--Pilot.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("officedepot_category", {"category": category, "url": url, "page": page, "sort": sort, "filters": filters}, extra)
+
+    def product(
+        self,
+        sku: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Office Depot item by item number or link, on Office Depot and OfficeMax (officedepot.com, the US office supply retailer; officemax.com is the same site), US only, prices in USD. Scavio fetches the public page on request. Returns requested_sku, sku, name, brand, manufacturer_number, upc, url, images, breadcrumbs [{name, url, type}], price, price_text, regular_price, regular_price_text, savings {amount, text, expires, details [{type, amount, text, expires, coupon_code}]} (the site's own figures, as shown), unit, min_quantity, quantity_increment, bulk_prices, subscription {subscribable, percent_off_text, price}, online_quantity, delivery_message, delivery_days, delivery_date, same_day_delivery_eligible, store_pickup_enabled, pickup_only, delivery_only, walk_in_only, clearance, overstock, new, labels, rating, review_count, rating_distribution [{stars, count}], recommended_count, not_recommended_count, question_count, specifications [{name, value}], alternate_skus [{sku, relationships, url}], variants {style_id, attributes [{name, values}], skus [{sku, url, available, attributes}]}, notes. Prices are Office Depot's online prices (USD) as its site shows them to a visitor who is not signed in (business account contract prices are not covered); regular_price is the regular price as shown by Office Depot. online_quantity is the quantity shown available online, not a store's stock. An unknown item is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            sku: An Office Depot item number (items[].sku: digits, the number in a product link), e.g. 196517.
+            url: An officedepot.com product link (items[].url) instead of sku.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("officedepot_product", {"sku": sku, "url": url}, extra)
+
+    def reviews(
+        self,
+        sku: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The reviews of one Office Depot item as its page shows them, on Office Depot and OfficeMax (officedepot.com, the US office supply retailer; officemax.com is the same site), US only, prices in USD. Scavio fetches the public page on request. Returns requested_sku, sku, item {name, url}, rating, review_count, rating_range, rating_distribution [{stars, count}], recommended_count, not_recommended_count, question_count, answer_count, sort (newest), total_written, count, reviews (up to 4 newest) and photo_reviews_total, photo_reviews (the reviews with photos the page loads): [{id, rating, rating_range, title, text, date, recommended, syndicated, badges, secondary_ratings [{name, value, range}], helpful_votes, unhelpful_votes, photos, responses [{text, date}]}], notes. No further pages; no reviewer names, ids or locations. An unknown item is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            sku: An Office Depot item number (items[].sku: digits, the number in a product link), e.g. 196517.
+            url: An officedepot.com product link (items[].url) instead of sku.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("officedepot_reviews", {"sku": sku, "url": url}, extra)
+
+    def suggestions(
+        self,
+        query: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """What Office Depot's search box suggests for a text, on Office Depot and OfficeMax (officedepot.com, the US office supply retailer; officemax.com is the same site), US only, prices in USD. Scavio fetches the public page on request. Returns query, count, suggestions [{position, text}], categories [{id, name, url}] (send id to category), notes. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: The text typed into the search box, e.g. toner.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("officedepot_suggestions", {"query": query}, extra)
+
+    def store(
+        self,
+        store_id: Union[str, int],
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Office Depot or OfficeMax store by store number, on Office Depot and OfficeMax (officedepot.com, the US office supply retailer; officemax.com is the same site), US only, prices in USD. Scavio fetches the public page on request. Returns store {store_id, brand, address {line1, line2, city, state, zip}, phone, latitude, longitude, timezone, new_store, hours [{day, text, open, close}], services {usps, shredding, printer_services, tech_recycling, tech_trade_in, ink_refill, photo_print, self_serve_workstations, notary, furniture_showroom, printing_3d, cell_phone_repair, tech_zone, coworking, curbside_pickup}}, notes. Phones are the stores' public numbers. No store stock or store prices; no store search by ZIP. An unknown store is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            store_id: An Office Depot or OfficeMax store number (digits), e.g. 3248.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("officedepot_store", {"store_id": store_id}, extra)

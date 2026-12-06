@@ -68236,6 +68236,227 @@ _FAMILYDOLLAR_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== gap batch 16 2026-12-06: Office Depot ======
+# From backend src/routes/officedepot.ts (each OpenAPI description is the summary and each schema
+# field description the param doc; the "Answers in about 10-60 s: allow 180 s" sentence dropped,
+# the bill line read as "Costs 1 credit") and src/lib/credit-costs.ts officedepotCreditCost (1
+# credit on every endpoint). Office Depot (officedepot.com; officemax.com is the same site), US
+# only, USD; online prices as shown to a visitor who is not signed in. The wire key is query
+# (not q), so it is exposed as is. Timeout floor 180 s on every endpoint (search, category,
+# product, reviews and suggestions answer in about 10-60 s).
+
+_OFFICEDEPOT_SITE = (
+    "Office Depot and OfficeMax (officedepot.com, the US office supply retailer; officemax.com "
+    "is the same site), US only, prices in USD. Scavio fetches the public page on request."
+)
+_OFFICEDEPOT_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_OFFICEDEPOT_PRICES = (
+    "Prices are Office Depot's online prices (USD) as its site shows them to a visitor who is "
+    "not signed in (business account contract prices are not covered); regular_price is the "
+    "regular price as shown by Office Depot. online_quantity is the quantity shown available "
+    "online, not a store's stock."
+)
+_OFFICEDEPOT_ITEM = (
+    "position, sku, name, brand, url, image, price, price_text, regular_price, "
+    "regular_price_text, savings_text, unit, rating, review_count, online_quantity, clearance, "
+    "new, sponsored, more_options, labels, department, category, sub_category, category_id"
+)
+_OFFICEDEPOT_LIST = (
+    "retailer, country, currency, page, page_size, total, total_pages, has_more, count, sort, "
+    "filters_applied [{facet, value, filter}], breadcrumbs [{id, name, url}], items "
+    f"({_OFFICEDEPOT_ITEM}), facets [{{name, values [{{label, count, filter}}]}}] (send filter "
+    "back in filters), category_refinements [{id, name, count, path, url}]"
+)
+_OFFICEDEPOT_LIST_PARAMS = (
+    _int("page", "Page (1-100), 24 items per page."),
+    _lit(
+        "sort",
+        ("relevance", "newest", "rating", "price_asc", "price_desc"),
+        "relevance (default), newest, rating (customer rating), price_asc or price_desc: Office "
+        "Depot's sort menu.",
+    ),
+    _str_list(
+        "filters",
+        "Up to 3 refinements exactly as an earlier answer gives them in "
+        "facets[].values[].filter (brand, color, availability, Featured Items such as On Sale, "
+        "Clearance, Pickup & Save), e.g. Brand--Pilot.",
+    ),
+)
+_OFFICEDEPOT_SKU_DOC = (
+    "An Office Depot item number (items[].sku: digits, the number in a product link), e.g. 196517."
+)
+_OFFICEDEPOT_SKU = Param(
+    "sku", "Optional[Union[str, int]]", positional=True, doc=_OFFICEDEPOT_SKU_DOC
+)
+_OFFICEDEPOT_PRODUCT_URL = _str(
+    "url", "An officedepot.com product link (items[].url) instead of sku."
+)
+
+_OFFICEDEPOT_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="officedepot_search",
+        namespace="officedepot",
+        method="search",
+        http="POST",
+        path="/api/v1/officedepot/search",
+        summary=(
+            f"Search {_OFFICEDEPOT_SITE} Keywords, sorted (relevance, newest, rating, price), "
+            "refined (brand, color, availability, Featured Items such as On Sale, Clearance or "
+            "Pickup & Save, any facet) and paged (24 a page, pages 1-100). Returns query, "
+            f"corrected_query, did_you_mean, redirected_to_category, {_OFFICEDEPOT_LIST}, notes. "
+            f"{_OFFICEDEPOT_PRICES} {_OFFICEDEPOT_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Keywords, an item number or a manufacturer number, e.g. stapler.",
+            ),
+            *_OFFICEDEPOT_LIST_PARAMS,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="officedepot_category",
+        namespace="officedepot",
+        method="category",
+        http="POST",
+        path="/api/v1/officedepot/category",
+        summary=(
+            f"One Office Depot category listing by id, path or link, on {_OFFICEDEPOT_SITE} "
+            "Sorted, refined and paged like search; brand pages and deals are refinements of a "
+            "category (e.g. pens/Brand--Pilot/N-4520, electronics/Featured_Items--On_Sale/N-9021). "
+            f"Returns category {{id, name, url}}, {_OFFICEDEPOT_LIST}, categories [{{id, name, "
+            "url, children [{id, name, url}]}] (the category's tree), notes. "
+            f"{_OFFICEDEPOT_PRICES} An unknown category is a charged 404. {_OFFICEDEPOT_BILL}"
+        ),
+        params=(
+            Param(
+                "category",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc=(
+                    'An Office Depot category: an id (e.g. 530715 or "N-530715") or a path as '
+                    'category links write it after /b/ (e.g. "paper/N-530715", '
+                    '"pens/Brand--Pilot/N-4520", "electronics/Featured_Items--On_Sale/N-9021"). '
+                    "Ids come from categories, category_refinements, breadcrumbs or "
+                    "suggestions."
+                ),
+            ),
+            _str(
+                "url",
+                "An officedepot.com category link (https://www.officedepot.com/b/...) instead "
+                "of category.",
+            ),
+            *_OFFICEDEPOT_LIST_PARAMS,
+        ),
+        one_of=(("category", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="officedepot_product",
+        namespace="officedepot",
+        method="product",
+        http="POST",
+        path="/api/v1/officedepot/product",
+        summary=(
+            f"One Office Depot item by item number or link, on {_OFFICEDEPOT_SITE} Returns "
+            "requested_sku, sku, name, brand, manufacturer_number, upc, url, images, breadcrumbs "
+            "[{name, url, type}], price, price_text, regular_price, regular_price_text, savings "
+            "{amount, text, expires, details [{type, amount, text, expires, coupon_code}]} (the "
+            "site's own figures, as shown), unit, min_quantity, quantity_increment, bulk_prices, "
+            "subscription {subscribable, percent_off_text, price}, online_quantity, "
+            "delivery_message, delivery_days, delivery_date, same_day_delivery_eligible, "
+            "store_pickup_enabled, pickup_only, delivery_only, walk_in_only, clearance, "
+            "overstock, new, labels, rating, review_count, rating_distribution [{stars, count}], "
+            "recommended_count, not_recommended_count, question_count, specifications [{name, "
+            "value}], alternate_skus [{sku, relationships, url}], variants {style_id, attributes "
+            "[{name, values}], skus [{sku, url, available, attributes}]}, notes. "
+            f"{_OFFICEDEPOT_PRICES} An unknown item is a charged 404. {_OFFICEDEPOT_BILL}"
+        ),
+        params=(_OFFICEDEPOT_SKU, _OFFICEDEPOT_PRODUCT_URL),
+        one_of=(("sku", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="officedepot_reviews",
+        namespace="officedepot",
+        method="reviews",
+        http="POST",
+        path="/api/v1/officedepot/reviews",
+        summary=(
+            "The reviews of one Office Depot item as its page shows them, on "
+            f"{_OFFICEDEPOT_SITE} Returns requested_sku, sku, item {{name, url}}, rating, "
+            "review_count, rating_range, rating_distribution [{stars, count}], "
+            "recommended_count, not_recommended_count, question_count, answer_count, sort "
+            "(newest), total_written, count, reviews (up to 4 newest) and photo_reviews_total, "
+            "photo_reviews (the reviews with photos the page loads): [{id, rating, rating_range, "
+            "title, text, date, recommended, syndicated, badges, secondary_ratings [{name, value, "
+            "range}], helpful_votes, unhelpful_votes, photos, responses [{text, date}]}], notes. "
+            "No further pages; no reviewer names, ids or locations. An unknown item is a charged "
+            f"404. {_OFFICEDEPOT_BILL}"
+        ),
+        params=(_OFFICEDEPOT_SKU, _OFFICEDEPOT_PRODUCT_URL),
+        one_of=(("sku", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="officedepot_suggestions",
+        namespace="officedepot",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/officedepot/suggestions",
+        summary=(
+            f"What Office Depot's search box suggests for a text, on {_OFFICEDEPOT_SITE} "
+            "Returns query, count, suggestions [{position, text}], categories [{id, name, url}] "
+            f"(send id to category), notes. {_OFFICEDEPOT_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="The text typed into the search box, e.g. toner.",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="officedepot_store",
+        namespace="officedepot",
+        method="store",
+        http="POST",
+        path="/api/v1/officedepot/store",
+        summary=(
+            f"One Office Depot or OfficeMax store by store number, on {_OFFICEDEPOT_SITE} "
+            "Returns store {store_id, brand, address {line1, line2, city, state, zip}, phone, "
+            "latitude, longitude, timezone, new_store, hours [{day, text, open, close}], "
+            "services {usps, shredding, printer_services, tech_recycling, tech_trade_in, "
+            "ink_refill, photo_print, self_serve_workstations, notary, furniture_showroom, "
+            "printing_3d, cell_phone_repair, tech_zone, coworking, curbside_pickup}}, notes. "
+            "Phones are the stores' public numbers. No store stock or store prices; no store "
+            f"search by ZIP. An unknown store is a charged 404. {_OFFICEDEPOT_BILL}"
+        ),
+        params=(
+            Param(
+                "store_id",
+                "Union[str, int]",
+                required=True,
+                doc="An Office Depot or OfficeMax store number (digits), e.g. 3248.",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -85914,6 +86135,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_PARTYCITY_ENDPOINTS,
     *_FIVEBELOW_ENDPOINTS,
     *_FAMILYDOLLAR_ENDPOINTS,
+    *_OFFICEDEPOT_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -92971,6 +93193,7 @@ NAMESPACES: tuple[str, ...] = (
     "partycity",
     "fivebelow",
     "familydollar",
+    "officedepot",
 )
 
 
