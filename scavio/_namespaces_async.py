@@ -256,6 +256,7 @@ __all__ = [
     "_AsyncQuillNamespace",
     "_AsyncTjmaxxNamespace",
     "_AsyncAlbertsonsNamespace",
+    "_AsyncSkatewarehouseNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -48325,3 +48326,125 @@ class _AsyncAlbertsonsNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("albertsons_suggestions", {"query": query, "banner": banner}, extra)
+
+class _AsyncSkatewarehouseNamespace:
+    """Skate Warehouse (skatewarehouse.com, the US online skate shop; US only, USD, online only): search, category, product, reviews, brands and categories endpoints; online prices and the struck-through MSRP as shown by Skate Warehouse, the site's own sorts and filters, each product's sizes and colors with price, GTIN and the stock text exactly as shown, the product's reviews (no reviewer names), the brands and the category menu. 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: str,
+        *,
+        page: Optional[int] = None,
+        page_size: Optional[Literal[20, 50, 100]] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "name_asc", "name_desc"]] = None,
+        filters: Optional[list[dict[str, str]]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search Skate Warehouse (skatewarehouse.com, the US online skate shop), US only, prices in USD. Scavio fetches the public page on request. Keywords, sorted (relevance, price, name), filtered (brand, size, color, price range, new, clearance, best seller) and paged (20, 50 or 100 a page). Returns query, retailer, country, currency, page, page_size, total, total_pages, has_more, count, sort, filters_applied, items (position, code, color_code, name, url, image, price, price_high, price_text, msrp, msrp_text, flags (badges as shown), deal_text, options_text, rating, review_count, vendor, product_category), facets [{name, type, count, filter, values [{value, label, count, filter}]}] (send filter back in filters), notes. This is the site's full filtered list of matches: it can list more items than the site's quick search box, which sends some words straight to a category page. Prices are Skate Warehouse's online prices (USD) as its site shows them; msrp is the struck-through price as shown (the site's own footnote: MSRP or original selling price; actual sales may not have occurred at it). Scavio computes nothing from them. Online only: no store prices or store stock. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, e.g. black hoodie.
+            page: Page (1-200).
+            page_size: 20, 50 (default) or 100 items per page: the site's own page sizes.
+            sort: relevance (default), price_asc, price_desc, name_asc or name_desc: the sorts the site's filtered results offer.
+            filters: Up to 8 filters exactly as an earlier answer gives them in facets[].values[].filter or facets[].filter (Brand, Size, Color, Price, New, Clearance, Bestseller and type-specific facets), as a list of {facet, value} objects, e.g. [{"facet": "Brand", "value": "Adidas"}]. Sent unchanged (a value can contain a comma).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("skatewarehouse_search", {"query": query, "page": page, "page_size": page_size, "sort": sort, "filters": filters}, extra)
+
+    async def category(
+        self,
+        category: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        product_type: Optional[str] = None,
+        page: Optional[int] = None,
+        page_size: Optional[Literal[20, 50, 100]] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "name_asc", "name_desc"]] = None,
+        filters: Optional[list[dict[str, str]]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Skate Warehouse category, brand or clearance listing by code (e.g. SALESHOE, BONESBR) or category page (e.g. decks.html), on Skate Warehouse (skatewarehouse.com, the US online skate shop), US only, prices in USD. Scavio fetches the public page on request. Sorted, filtered and paged like search. Returns category {code, name, product_type, path, url}, retailer, country, currency, page, page_size, total, total_pages, has_more, count, sort, filters_applied, items (position, code, color_code, name, url, image, price, price_high, price_text, msrp, msrp_text, flags (badges as shown), deal_text, options_text, rating, review_count, vendor, product_category), facets [{name, type, count, filter, values [{value, label, count, filter}]}] (send filter back in filters), categories [{name, code, path, url}] (the category page's sub-category links, for category pages), notes. category.name is null for a category sent by code (names are in categories and brands). A few categories are listed as their page shows them, without filters (said in notes). Prices are Skate Warehouse's online prices (USD) as its site shows them; msrp is the struck-through price as shown (the site's own footnote: MSRP or original selling price; actual sales may not have occurred at it). Scavio computes nothing from them. Online only: no store prices or store stock. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A category code (categories[].code or brands[].code, e.g. "SALESHOE", "BONESBR", "NIKE") or a category page path (categories[].path, e.g. "decks.html", "wheels.html").
+            url: A skatewarehouse.com category link (catpage-<CODE>.html or a category page such as decks.html) instead of category.
+            product_type: The site's product type for the category (category.product_type of an earlier answer, e.g. Shoes, Wheels, Decks): adds the filters the site offers within that type (e.g. Upper Material, Sole Type).
+            page: Page (1-200).
+            page_size: 20, 50 (default) or 100 items per page: the site's own page sizes.
+            sort: relevance (default), price_asc, price_desc, name_asc or name_desc: the sorts the site's filtered results offer.
+            filters: Up to 8 filters exactly as an earlier answer gives them in facets[].values[].filter or facets[].filter (Brand, Size, Color, Price, New, Clearance, Bestseller and type-specific facets), as a list of {facet, value} objects, e.g. [{"facet": "Brand", "value": "Adidas"}]. Sent unchanged (a value can contain a comma).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("skatewarehouse_category", {"category": category, "url": url, "product_type": product_type, "page": page, "page_size": page_size, "sort": sort, "filters": filters}, extra)
+
+    async def product(
+        self,
+        code: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        color: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Skate Warehouse product by code or link (optional color), on Skate Warehouse (skatewarehouse.com, the US online skate shop), US only, prices in USD. Scavio fetches the public page on request. Returns requested_code, requested_color, code, name, style_name, full_name, brand, brand_category, product_category, season, style_number, url, image, image_count, has_360_view, price, price_high, sale_flag_text, msrp, msrp_text, you_save_text (the site's own "You Save" line, as shown), deal_text, free_shipping_text, notices, skus [{sku, name, price, in_stock_text ("Yes", a number or "6+", exactly as shown), in_stock_units (set only when a plain number is shown), gtin13, attributes [{name, value, code}]}], description_bullets, rating, review_count, rating_distribution [{stars, percent}], reviews [{rating, title, text, date, would_recommend}], notes. No reviewer names. Prices are Skate Warehouse's online prices (USD) as its site shows them; msrp is the struck-through price as shown (the site's own footnote: MSRP or original selling price; actual sales may not have occurred at it). Scavio computes nothing from them. Online only: no store prices or store stock. An unknown product is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            code: A Skate Warehouse product code (items[].code; the code in a product link's descpage-<CODE>.html), e.g. BSREDBR.
+            url: A skatewarehouse.com product link (items[].url) instead of code.
+            color: A color code (items[].color_code), as the site's product links carry it, e.g. SI.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("skatewarehouse_product", {"code": code, "url": url, "color": color}, extra)
+
+    async def reviews(
+        self,
+        code: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """All reviews of one Skate Warehouse product in one answer, on Skate Warehouse (skatewarehouse.com, the US online skate shop), US only, prices in USD. Scavio fetches the public page on request. Returns retailer, country, currency, code, name, rating, review_count, rating_distribution [{stars, percent}], count, reviews [{rating, title, text, date, would_recommend}], notes. No reviewer names or places. An unknown product is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            code: A Skate Warehouse product code (items[].code; the code in a product link's descpage-<CODE>.html), e.g. BSREDBR.
+            url: A skatewarehouse.com product link (items[].url) instead of code.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("skatewarehouse_reviews", {"code": code, "url": url}, extra)
+
+    async def brands(
+        self,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Every brand on Skate Warehouse's brands page, on Skate Warehouse (skatewarehouse.com, the US online skate shop), US only, prices in USD. Scavio fetches the public page on request. No input. Returns retailer, country, currency, count, brands [{name, code, path, url, popular}] (popular: in the page's Popular Brands block; send code to category), notes. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("skatewarehouse_brands", {}, extra)
+
+    async def categories(
+        self,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Skate Warehouse's category menu, on Skate Warehouse (skatewarehouse.com, the US online skate shop), US only, prices in USD. Scavio fetches the public page on request. No input. Returns retailer, country, currency, count, categories [{name, group, subgroup, code, path, url, on_sale}] (send code or path to category), notes. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("skatewarehouse_categories", {}, extra)

@@ -205,6 +205,7 @@ from ._namespaces_sync import (
     _SECNamespace,
     _SephoraNamespace,
     _ShopifyNamespace,
+    _SkatewarehouseNamespace,
     _SpacenkNamespace,
     _SpecsNamespace,
     _SpencersNamespace,
@@ -563,6 +564,7 @@ class ScavioClient:
         self.quill = _QuillNamespace(self)
         self.tjmaxx = _TjmaxxNamespace(self)
         self.albertsons = _AlbertsonsNamespace(self)
+        self.skatewarehouse = _SkatewarehouseNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

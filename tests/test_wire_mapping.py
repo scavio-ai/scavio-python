@@ -20322,3 +20322,307 @@ def test_gap16_albertsons_docstrings_state_the_credits(module):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
         assert "the Albertsons Companies grocery banners (Safeway, Vons, Pavilions" in doc, method
+
+
+# --- gap batch 17 2026-12-06: Skate Warehouse ---
+
+GAP17_SKATEWAREHOUSE = {
+    "search": "search",
+    "category": "category",
+    "product": "product",
+    "reviews": "reviews",
+    "brands": "brands",
+    "categories": "categories",
+}
+GAP17_SKATEWAREHOUSE_ONE_OF = {
+    "skatewarehouse_category": (("category", "url"),),
+    "skatewarehouse_product": (("code", "url"),),
+    "skatewarehouse_reviews": (("code", "url"),),
+}
+
+
+def test_gap17_skatewarehouse_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 180 s floor, one-of and copy rules."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "skatewarehouse"}
+    assert sorted(eps) == sorted(GAP17_SKATEWAREHOUSE)
+    for method, segment in GAP17_SKATEWAREHOUSE.items():
+        ep = eps[method]
+        assert ep.key == f"skatewarehouse_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/skatewarehouse/{segment}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.min_timeout == 180.0, ep.key
+        one_of = GAP17_SKATEWAREHOUSE_ONE_OF.get(ep.key, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset|machine learning)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        assert not re.search(r"\b(sold|carts?|spiders?|stack|saving|savings)\b", text), ep.key
+        for word in (
+            "tennis warehouse",
+            "running warehouse",
+            "tackle warehouse",
+            "inline warehouse",
+            "real price",
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "allow 180",
+            "answers in",
+            "official",
+            "discount",
+            "cheap",
+        ):
+            assert word not in text, (ep.key, word)
+        assert (
+            "skate warehouse (skatewarehouse.com, the us online skate shop), us only, "
+            "prices in usd" in text
+        ), ep.key
+        assert "scavio fetches the public page on request" in text, ep.key
+    for method in ("search", "category", "product"):
+        assert "msrp is the struck-through price as shown" in eps[method].summary, method
+        assert "no store prices or store stock" in eps[method].summary, method
+    product = eps["product"].summary
+    assert 'in_stock_text ("Yes", a number or "6+", exactly as shown)' in product
+    assert "in_stock_units (set only when a plain number is shown)" in product
+    assert "you_save_text (the site's own \"You Save\" line, as shown)" in product
+    assert "No reviewer names" in product
+    assert "No reviewer names or places" in eps["reviews"].summary
+    assert "quick search box" in eps["search"].summary
+
+
+def test_gap17_skatewarehouse_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "skatewarehouse"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def pos(ep):
+        return [p.name for p in ep.positional_optional_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    listing = {"page", "page_size", "sort", "filters"}
+    assert req(eps["search"]) == ["query"]
+    for method in ("category", "product", "reviews", "brands", "categories"):
+        assert req(eps[method]) == [], method
+    assert pos(eps["category"]) == ["category"]
+    for method in ("product", "reviews"):
+        assert pos(eps[method]) == ["code"], method
+    for method in ("search", "brands", "categories"):
+        assert pos(eps[method]) == [], method
+    assert names(eps["search"]) == {"query"} | listing
+    assert names(eps["category"]) == {"category", "url", "product_type"} | listing
+    assert names(eps["product"]) == {"code", "url", "color"}
+    assert names(eps["reviews"]) == {"code", "url"}
+    assert names(eps["brands"]) == set()
+    assert names(eps["categories"]) == set()
+    for ep in eps.values():
+        for p in ep.params:
+            assert p.wire_field == p.name, (ep.key, p.name)
+    for method in ("search", "category"):
+        assert ann(eps[method], "sort") == (
+            'Optional[Literal["relevance", "price_asc", "price_desc", "name_asc", "name_desc"]]'
+        )
+        assert ann(eps[method], "page_size") == "Optional[Literal[20, 50, 100]]"
+        assert ann(eps[method], "page") == "Optional[int]"
+        assert ann(eps[method], "filters") == "Optional[list[dict[str, str]]]"
+    assert ann(eps["search"], "query") == "str"
+    for method in ("product", "reviews"):
+        assert ann(eps[method], "code") == "Optional[str]", method
+        assert ann(eps[method], "url") == "Optional[str]", method
+
+
+SW_CODE = "INELSTR"
+SW_URL = "https://www.skatewarehouse.com/Independent_Stage_11_Standard_Truck/descpage-INELSTR.html"
+SW_CAT_URL = "https://www.skatewarehouse.com/decks.html"
+SW_FILTERS = [
+    {"facet": "Brand", "value": "Independent, Inc"},
+    {"facet": "Price", "value": "[* TO 19.99]"},
+    {"facet": "Clearance", "value": "true"},
+    {"facet": "Truck Sizes", "value": '8"'},
+]
+SW_ADIDAS = {"facet": "Brand", "value": "Adidas"}
+GAP17_SKATEWAREHOUSE_WIRE = [
+    ("search", {"query": "bones reds bearings"}, {"query": "bones reds bearings"}),
+    (
+        "search",
+        {
+            "query": "trucks",
+            "sort": "price_asc",
+            "page": 2,
+            "page_size": 20,
+            "filters": SW_FILTERS,
+        },
+        {
+            "query": "trucks",
+            "sort": "price_asc",
+            "page": 2,
+            "page_size": 20,
+            "filters": SW_FILTERS,
+        },
+    ),
+    (
+        "category",
+        {"category": "SALESHOE", "sort": "price_asc", "page_size": 20},
+        {"category": "SALESHOE", "sort": "price_asc", "page_size": 20},
+    ),
+    (
+        "category",
+        {"category": "decks.html", "product_type": "Decks", "page": 3, "page_size": 100},
+        {"category": "decks.html", "product_type": "Decks", "page": 3, "page_size": 100},
+    ),
+    (
+        "category",
+        {"url": SW_CAT_URL, "filters": [SW_ADIDAS], "sort": "name_desc"},
+        {"url": SW_CAT_URL, "filters": [SW_ADIDAS], "sort": "name_desc"},
+    ),
+    ("product", {"code": SW_CODE}, {"code": SW_CODE}),
+    ("product", {"code": SW_CODE, "color": "SI"}, {"code": SW_CODE, "color": "SI"}),
+    ("product", {"url": SW_URL}, {"url": SW_URL}),
+    ("reviews", {"code": "SFBNWH"}, {"code": "SFBNWH"}),
+    ("reviews", {"url": SW_URL}, {"url": SW_URL}),
+    ("brands", {}, {}),
+    ("categories", {}, {}),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs", "body"), GAP17_SKATEWAREHOUSE_WIRE)
+def test_gap17_skatewarehouse_wire(method, kwargs, body, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.skatewarehouse, method)(**kwargs)
+    assert seen == [(f"/api/v1/skatewarehouse/{GAP17_SKATEWAREHOUSE[method]}", body, 180.0)]
+
+
+def test_gap17_skatewarehouse_every_endpoint_has_a_wire_case():
+    assert {m for m, _, _ in GAP17_SKATEWAREHOUSE_WIRE} == set(GAP17_SKATEWAREHOUSE)
+
+
+def test_gap17_skatewarehouse_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    sw = ScavioClient(api_key="sk_test").skatewarehouse
+    sw.search("bones reds bearings", sort="price_asc")
+    sw.category("SALESHOE", page_size=20)
+    sw.product(SW_CODE, color="SI")
+    sw.reviews("SFBNWH")
+    sw.brands()
+    sw.categories()
+    assert seen == [
+        ("/api/v1/skatewarehouse/search", {"query": "bones reds bearings", "sort": "price_asc"}),
+        ("/api/v1/skatewarehouse/category", {"category": "SALESHOE", "page_size": 20}),
+        ("/api/v1/skatewarehouse/product", {"code": SW_CODE, "color": "SI"}),
+        ("/api/v1/skatewarehouse/reviews", {"code": "SFBNWH"}),
+        ("/api/v1/skatewarehouse/brands", {}),
+        ("/api/v1/skatewarehouse/categories", {}),
+    ]
+
+
+def test_gap17_skatewarehouse_filters_sent_unchanged(monkeypatch):
+    """{facet, value} objects go out as given: a value with a comma is never split."""
+    seen: list[dict] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(json)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    filters = [
+        {"facet": "Brand", "value": "Independent, Inc"},
+        {"facet": "Brand", "value": "Bones Bearings"},
+        {"facet": "Size", "value": "8, 8.5"},
+    ]
+    ScavioClient(api_key="sk_test").skatewarehouse.search("trucks", filters=filters)
+    assert seen == [{"query": "trucks", "filters": filters}]
+    assert seen[0]["filters"][0]["value"] == "Independent, Inc"
+    assert len(seen[0]["filters"]) == 3
+
+
+def test_gap17_skatewarehouse_requires_and_one_of():
+    sw = ScavioClient(api_key="sk_test").skatewarehouse
+    with pytest.raises(TypeError):
+        sw.search()
+    with pytest.raises(ScavioError):
+        sw.category()
+    with pytest.raises(ScavioError):
+        sw.category(product_type="Shoes")
+    with pytest.raises(ScavioError):
+        sw.product()
+    with pytest.raises(ScavioError):
+        sw.product(color="SI")
+    with pytest.raises(ScavioError):
+        sw.reviews()
+
+
+def test_gap17_skatewarehouse_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    client = AsyncScavioClient(api_key="sk_test")
+    asyncio.run(client.skatewarehouse.search("black hoodie", filters=SW_FILTERS[:1]))
+    asyncio.run(client.skatewarehouse.product(url=SW_URL))
+    asyncio.run(client.skatewarehouse.brands())
+    assert seen == [
+        (
+            "/api/v1/skatewarehouse/search",
+            {"query": "black hoodie", "filters": SW_FILTERS[:1]},
+            180.0,
+        ),
+        ("/api/v1/skatewarehouse/product", {"url": SW_URL}, 180.0),
+        ("/api/v1/skatewarehouse/brands", {}, 180.0),
+    ]
+
+
+def test_gap17_skatewarehouse_keeps_a_longer_client_timeout(monkeypatch):
+    seen: list[float] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(timeout)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ScavioClient(api_key="sk_test", timeout=300.0).skatewarehouse.categories()
+    assert seen == [300.0]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap17_skatewarehouse_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_SkatewarehouseNamespace", None) or mod._AsyncSkatewarehouseNamespace
+    for method in GAP17_SKATEWAREHOUSE:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert "Skate Warehouse (skatewarehouse.com, the US online skate shop)" in doc, method

@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -191,6 +191,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Quill Products, Categories, Hot Deals and Reviews (6 endpoints) | Yes | No | No | No |
 | T.J. Maxx Products, Categories and Stores (7 endpoints) | Yes | No | No | No |
 | Albertsons, Safeway, Vons, Jewel-Osco and 8 more banners: Products, Departments, Stores, Weekly Ad and Suggestions (6 endpoints) | Yes | No | No | No |
+| Skate Warehouse Products, Categories, Brands and Reviews (6 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -12224,6 +12225,95 @@ starting with cheese (Dairy, Eggs & Cheese, Lucerne), cheesecake and
 cheese slices. Failed calls and refused inputs are not charged; a
 not-found is charged.
 
+### 219. Skateboarding -- Skate Warehouse products, categories, brands and reviews
+
+Skate Warehouse (skatewarehouse.com, the US online skate shop), US
+only, prices in USD, online only (no store prices or store stock).
+Keyword search, 20, 50 (default) or 100 a page (`page_size`) up to page
+200, sorted `relevance` (default), `price_asc`, `price_desc`,
+`name_asc` or `name_desc` and filtered with up to 8 `filters`: a list
+of `{facet, value}` objects exactly as an earlier answer gives them in
+`facets` (Brand, Size, Color, Price, New, Clearance, Bestseller and
+type-specific facets, each value with its count), sent unchanged (a
+value can contain a comma). Search returns the site's full filtered
+list of matches, which can hold more items than the site's quick
+search box, since that box sends some words straight to a category
+page. One category, brand or clearance listing by code (`category`,
+e.g. `SALESHOE`, `BONESBR`), category page (`decks.html`) or link
+(`url`), sorted, filtered and paged the same way, with the page's own
+sub-category links; `product_type` (for example `Shoes`, `Wheels`,
+`Decks`) adds the filters the site offers within that type, and
+`category.name` is null for a category sent by code. One product by
+`code` or link (optional `color`) with every size and color the page
+offers to buy: price, GTIN-13 and the stock text exactly as shown
+(`in_stock_text` is "Yes", a number or "6+"; `in_stock_units` is set
+only when a plain number is shown), plus the MSRP and the site's own
+"You Save" line as shown, the sale badge, the deal line, the style
+number, the season code, the description bullets, the rating, the star
+distribution and the reviews. All of a product's reviews in one answer
+(rating, title, text, date, the site's own "Would Recommend" mark;
+never reviewer names or places). Every brand on the brands page (149
+in December 2026) and the category menu. Prices are as shown by Skate
+Warehouse; Scavio computes no saving of its own. Namespace
+`skatewarehouse`, 6 endpoints: `search`, `category`, `product`,
+`reviews`, `brands`, `categories`. Credits: 1 per call. The request
+timeout is raised to at least 180s on every endpoint (most calls answer
+in a few seconds). See the
+[Skate Warehouse API
+page](https://scavio.dev/skatewarehouse-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/skatewarehouse-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+sw = client.skatewarehouse
+found = sw.search("bones reds bearings", sort="price_asc", page_size=20)["data"]
+print(found["total"], found["total_pages"], [f["name"] for f in found["facets"]])
+for item in found["items"][:3]:
+    print(item["code"], item["name"], item["price_text"], item["flags"], item["rating"])
+brand = found["facets"][1]["values"][0]["filter"]  # {"facet": "Brand", "value": "Bones Bearings"}
+print(sw.search("bones reds bearings", filters=[brand])["data"]["filters_applied"])
+shoes = sw.category("SALESHOE", sort="price_asc", page_size=20)["data"]
+print(shoes["category"]["code"], shoes["total"], shoes["total_pages"])
+for item in shoes["items"][:2]:
+    print(item["name"], item["price_text"], item["msrp_text"], item["flags"])
+truck = sw.product("INELSTR", color="SI")["data"]
+print(truck["full_name"], truck["brand"], truck["price"], truck["price_high"], truck["style_number"])
+for sku in truck["skus"]:
+    print(sku["sku"], sku["price"], sku["in_stock_text"], sku["in_stock_units"], sku["gtin13"])
+wheels = sw.reviews("SFBNWH")["data"]
+print(wheels["name"], wheels["rating"], wheels["review_count"])
+for r in wheels["reviews"]:
+    print(r["rating"], r["title"], r["date"], r["would_recommend"])
+brands = sw.brands()["data"]
+print(brands["count"], [b["name"] for b in brands["brands"] if b["popular"]][:5])
+menu = sw.categories()["data"]
+print(menu["count"], [(c["name"], c["group"], c["code"] or c["path"]) for c in menu["categories"][:4]])
+```
+
+Captured in December 2026: a search for "bones reds bearings" sorted
+`price_asc` (20 a page) gave a total of 7 on one page with 3 facets
+(Bestseller, Brand, Price), from a Bones Swiss Type Filled Sticker Red
+at $2.99 to Bones Ceramic Super Reds Bearings at $79.95; Bones Reds
+Bearings (code BSREDBR) read $24.95 with the Best Seller badge, rated 5
+from 3 reviews. The SALESHOE category sorted
+`price_asc` gave a total of 34 in 2 pages of 20, led by Adidas Campus
+ADV Shoes Cardboard/Black/White at $40.00 with an MSRP of $100.00 as
+shown and the site's badge "Clearance -60%". Product INELSTR in color
+SI, the Independent Stage 11 Standard Truck Silver (style number
+33131982, season 26Q2-C1), read $20.95 to $30.95 across 6 truck sizes
+from 7.75" to 9", each with the stock text "6+" as shown (so
+`in_stock_units` is null) and its GTIN-13, with the notice "Trucks
+sold individually. For a pair (2 trucks) please select Quantity 2.".
+Spitfire Burners Wheels (SFBNWH) had 2 reviews, both 5 stars. The
+brands page listed 149 brands, 12 of them in its Popular Brands block,
+led by Independent, Nike SB and Spitfire, and the category menu 47
+links, from the Holiday Gift Guide and Clearance to Decks (`decks.html`)
+and Complete Skateboards. Failed calls and refused inputs are not
+charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -12529,6 +12619,7 @@ Scavio works with popular AI/LLM frameworks:
 | Quill (`quill`) | `search`, `category`, `deals`, `product`, `reviews`, `suggestions`; quill.com, US only, USD, online only (no stores); online prices, `was_price` and `percent_off_text` as shown by Quill to a visitor who is not signed in, Rewards+ member and business account prices not covered; `search` 24 a page up to page 100, five sorts and up to 5 `filters` tokens from `facets` (sent as is); `category` by path or `url` (`cbc`, `cbk`, `cbl`, `cbd` listings or a `cbu` department page); `deals` the first page of Hot Deals (up to 48), the deal price as shown on that page; `product` and `reviews` by `sku` or `url`; `reviews` 10 a page with four sorts, never who wrote them; `suggestions` keywords and top products | 1 |
 | T.J. Maxx (`tjmaxx`) | `search`, `category`, `categories`, `product`, `reveal_brand`, `stores`, `store`; tjmaxx.tjx.com, US only, USD, online assortment only (no store prices, store stock or pickup); online prices, `original_price` and the Compare At price as shown by T.J. Maxx; `search` up to 180 a page up to page 200, six sorts and up to 8 `filters` ids from `facets` (sent as a list); `category` by path, N- id or `url` (clearance and new arrivals included); `categories` the main menu; `product` by `style_id` or `url` (optional `color_id`) with the exact units shown as available online per SKU; `reveal_brand` the brand behind a hidden-brand tile; `stores` the directory (US incl. Puerto Rico) by `state`, `city`, `zip` start and `features`, no distance search; `store` by `store_id` or `url` | 1 |
 | Albertsons Companies banners (`albertsons`) | `product`, `department`, `categories`, `stores`, `weekly_ad`, `suggestions`; `banner` safeway (default), vons, pavilions, albertsons, jewelosco, acmemarkets, shaws, starmarket, tomthumb, randalls, carrsqc or haggen; US only, USD; prices as shown by the banner's site to a visitor who is not signed in, the promotion with its own label (Club Card, Member or Sale Price), text and end date; `product` by `product_id` or `url`, priced at the banner's default store (`store_id` in the answer); `department` by `department` or `url` with `store_id`, that store's carousels and aisles; `categories` the departments (with `store_id`, their ids); `stores` by `zip`, nearest first; `weekly_ad` the banner's default store's ad only (no `store_id`); `suggestions` by `query`; no keyword search, deals listings or coupons | 1 |
+| Skate Warehouse (`skatewarehouse`) | `search`, `category`, `product`, `reviews`, `brands`, `categories`; skatewarehouse.com, US only, USD, online only (no store prices or store stock); online prices and the struck-through MSRP as shown by Skate Warehouse; `search` 20, 50 or 100 a page up to page 200, five sorts and up to 8 `filters` as `{facet, value}` objects from `facets` (sent unchanged); `category` by code, category page or `url` (optional `product_type`); `product` by `code` or `url` (optional `color`) with every SKU's price, GTIN-13 and the stock text as shown (`in_stock_units` only for a plain number); `reviews` by `code` or `url`, every review in one answer, no reviewer names; `brands` the brands page; `categories` the menu | 1 |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -12717,6 +12808,15 @@ for field-level details.
   takes a `store_id`. No keyword search, deals listings or coupons.
   The request timeout is raised to at least 180s on every `albertsons`
   endpoint. No other method changed.
+- **New namespace** (sync and async), 6 endpoints: `skatewarehouse`
+  (Skate Warehouse: search, category, product, reviews, brands,
+  categories; 1 credit each). skatewarehouse.com, US only, USD, online
+  only; prices and the struck-through MSRP as shown by Skate Warehouse;
+  `filters` are `{facet, value}` objects sent unchanged; per-SKU price,
+  GTIN-13 and stock text exactly as shown ("Yes", a number or "6+");
+  reviews never name who wrote them. The request timeout is raised to
+  at least 180s on every `skatewarehouse` endpoint. No other method
+  changed.
 
 ### Changed in 0.121.0
 

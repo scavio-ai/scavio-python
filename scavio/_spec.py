@@ -69170,6 +69170,233 @@ _ALBERTSONS_ENDPOINTS: tuple[Endpoint, ...] = (
     ),
 )
 
+# ====== gap batch 17 2026-12-06: Skate Warehouse ======
+# From backend src/routes/skatewarehouse.ts (each OpenAPI description is the summary and each schema
+# field description the param doc; the "Answers in about 3-10 s ... allow 180 s" sentence dropped, the
+# bill line read as "Costs 1 credit") and src/lib/credit-costs.ts skatewarehouseCreditCost (1 credit on
+# every endpoint). Skate Warehouse (skatewarehouse.com), US only, USD, online only. The wire key is
+# query (not q), so it is exposed as is. filters are {facet, value} objects sent unchanged as a list
+# (a value can contain a comma). Timeout floor 180 s on every endpoint.
+
+_SKATEWAREHOUSE_SITE = (
+    "Skate Warehouse (skatewarehouse.com, the US online skate shop), US only, prices in USD. "
+    "Scavio fetches the public page on request."
+)
+_SKATEWAREHOUSE_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_SKATEWAREHOUSE_PRICES = (
+    "Prices are Skate Warehouse's online prices (USD) as its site shows them; msrp is the "
+    "struck-through price as shown (the site's own footnote: MSRP or original selling price; "
+    "actual sales may not have occurred at it). Scavio computes nothing from them. Online "
+    "only: no store prices or store stock."
+)
+_SKATEWAREHOUSE_ITEM = (
+    "position, code, color_code, name, url, image, price, price_high, price_text, msrp, "
+    "msrp_text, flags (badges as shown), deal_text, options_text, rating, review_count, vendor, "
+    "product_category"
+)
+_SKATEWAREHOUSE_LIST = (
+    "retailer, country, currency, page, page_size, total, total_pages, has_more, count, sort, "
+    f"filters_applied, items ({_SKATEWAREHOUSE_ITEM}), facets [{{name, type, count, filter, "
+    "values [{value, label, count, filter}]}] (send filter back in filters)"
+)
+_SKATEWAREHOUSE_LIST_PARAMS = (
+    _int("page", "Page (1-200)."),
+    _ilit(
+        "page_size",
+        (20, 50, 100),
+        "20, 50 (default) or 100 items per page: the site's own page sizes.",
+    ),
+    _lit(
+        "sort",
+        ("relevance", "price_asc", "price_desc", "name_asc", "name_desc"),
+        "relevance (default), price_asc, price_desc, name_asc or name_desc: the sorts the "
+        "site's filtered results offer.",
+    ),
+    Param(
+        "filters",
+        "Optional[list[dict[str, str]]]",
+        doc=(
+            "Up to 8 filters exactly as an earlier answer gives them in "
+            "facets[].values[].filter or facets[].filter (Brand, Size, Color, Price, New, "
+            "Clearance, Bestseller and type-specific facets), as a list of {facet, value} "
+            'objects, e.g. [{"facet": "Brand", "value": "Adidas"}]. Sent unchanged (a value '
+            "can contain a comma)."
+        ),
+    ),
+)
+_SKATEWAREHOUSE_CODE = Param(
+    "code",
+    "Optional[str]",
+    positional=True,
+    doc=(
+        "A Skate Warehouse product code (items[].code; the code in a product link's "
+        "descpage-<CODE>.html), e.g. BSREDBR."
+    ),
+)
+_SKATEWAREHOUSE_PRODUCT_URL = _str(
+    "url", "A skatewarehouse.com product link (items[].url) instead of code."
+)
+
+_SKATEWAREHOUSE_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="skatewarehouse_search",
+        namespace="skatewarehouse",
+        method="search",
+        http="POST",
+        path="/api/v1/skatewarehouse/search",
+        summary=(
+            f"Search {_SKATEWAREHOUSE_SITE} Keywords, sorted (relevance, price, name), filtered "
+            "(brand, size, color, price range, new, clearance, best seller) and paged (20, 50 or "
+            f"100 a page). Returns query, {_SKATEWAREHOUSE_LIST}, notes. This is the site's "
+            "full filtered list of matches: it can list more items than the site's quick search "
+            "box, which sends some words straight to a category page. "
+            f"{_SKATEWAREHOUSE_PRICES} {_SKATEWAREHOUSE_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Keywords, e.g. black hoodie.",
+            ),
+            *_SKATEWAREHOUSE_LIST_PARAMS,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="skatewarehouse_category",
+        namespace="skatewarehouse",
+        method="category",
+        http="POST",
+        path="/api/v1/skatewarehouse/category",
+        summary=(
+            "One Skate Warehouse category, brand or clearance listing by code (e.g. SALESHOE, "
+            f"BONESBR) or category page (e.g. decks.html), on {_SKATEWAREHOUSE_SITE} Sorted, "
+            "filtered and paged like search. Returns category {code, name, product_type, path, "
+            f"url}}, {_SKATEWAREHOUSE_LIST}, categories [{{name, code, path, url}}] (the category "
+            "page's sub-category links, for category pages), notes. category.name is null for a "
+            "category sent by code (names are in categories and brands). A few categories are "
+            "listed as their page shows them, without filters (said in notes). "
+            f"{_SKATEWAREHOUSE_PRICES} {_SKATEWAREHOUSE_BILL}"
+        ),
+        params=(
+            Param(
+                "category",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A category code (categories[].code or brands[].code, e.g. \"SALESHOE\", "
+                    '"BONESBR", "NIKE") or a category page path (categories[].path, e.g. '
+                    '"decks.html", "wheels.html").'
+                ),
+            ),
+            _str(
+                "url",
+                "A skatewarehouse.com category link (catpage-<CODE>.html or a category page such "
+                "as decks.html) instead of category.",
+            ),
+            _str(
+                "product_type",
+                "The site's product type for the category (category.product_type of an earlier "
+                "answer, e.g. Shoes, Wheels, Decks): adds the filters the site offers within that "
+                "type (e.g. Upper Material, Sole Type).",
+            ),
+            *_SKATEWAREHOUSE_LIST_PARAMS,
+        ),
+        one_of=(("category", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="skatewarehouse_product",
+        namespace="skatewarehouse",
+        method="product",
+        http="POST",
+        path="/api/v1/skatewarehouse/product",
+        summary=(
+            "One Skate Warehouse product by code or link (optional color), on "
+            f"{_SKATEWAREHOUSE_SITE} Returns requested_code, requested_color, code, name, "
+            "style_name, full_name, brand, brand_category, product_category, season, "
+            "style_number, url, image, image_count, has_360_view, price, price_high, "
+            "sale_flag_text, msrp, msrp_text, you_save_text (the site's own \"You Save\" line, as "
+            "shown), deal_text, free_shipping_text, notices, skus [{sku, name, price, "
+            'in_stock_text ("Yes", a number or "6+", exactly as shown), in_stock_units (set only '
+            "when a plain number is shown), gtin13, attributes [{name, value, code}]}], "
+            "description_bullets, rating, review_count, rating_distribution [{stars, percent}], "
+            "reviews [{rating, title, text, date, would_recommend}], notes. No reviewer names. "
+            f"{_SKATEWAREHOUSE_PRICES} An unknown product is a charged 404. "
+            f"{_SKATEWAREHOUSE_BILL}"
+        ),
+        params=(
+            _SKATEWAREHOUSE_CODE,
+            _SKATEWAREHOUSE_PRODUCT_URL,
+            _str(
+                "color",
+                "A color code (items[].color_code), as the site's product links carry it, e.g. "
+                "SI.",
+            ),
+        ),
+        one_of=(("code", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="skatewarehouse_reviews",
+        namespace="skatewarehouse",
+        method="reviews",
+        http="POST",
+        path="/api/v1/skatewarehouse/reviews",
+        summary=(
+            "All reviews of one Skate Warehouse product in one answer, on "
+            f"{_SKATEWAREHOUSE_SITE} Returns retailer, country, currency, code, name, rating, "
+            "review_count, rating_distribution [{stars, percent}], count, reviews [{rating, "
+            "title, text, date, would_recommend}], notes. No reviewer names or places. An "
+            f"unknown product is a charged 404. {_SKATEWAREHOUSE_BILL}"
+        ),
+        params=(
+            _SKATEWAREHOUSE_CODE,
+            _SKATEWAREHOUSE_PRODUCT_URL,
+        ),
+        one_of=(("code", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="skatewarehouse_brands",
+        namespace="skatewarehouse",
+        method="brands",
+        http="POST",
+        path="/api/v1/skatewarehouse/brands",
+        summary=(
+            f"Every brand on Skate Warehouse's brands page, on {_SKATEWAREHOUSE_SITE} No input. "
+            "Returns retailer, country, currency, count, brands [{name, code, path, url, "
+            "popular}] (popular: in the page's Popular Brands block; send code to category), "
+            f"notes. {_SKATEWAREHOUSE_BILL}"
+        ),
+        params=(),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="skatewarehouse_categories",
+        namespace="skatewarehouse",
+        method="categories",
+        http="POST",
+        path="/api/v1/skatewarehouse/categories",
+        summary=(
+            f"Skate Warehouse's category menu, on {_SKATEWAREHOUSE_SITE} No input. Returns "
+            "retailer, country, currency, count, categories [{name, group, subgroup, code, path, "
+            "url, on_sale}] (send code or path to category), notes. "
+            f"{_SKATEWAREHOUSE_BILL}"
+        ),
+        params=(),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -86852,6 +87079,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_QUILL_ENDPOINTS,
     *_TJMAXX_ENDPOINTS,
     *_ALBERTSONS_ENDPOINTS,
+    *_SKATEWAREHOUSE_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -93913,6 +94141,7 @@ NAMESPACES: tuple[str, ...] = (
     "quill",
     "tjmaxx",
     "albertsons",
+    "skatewarehouse",
 )
 
 
