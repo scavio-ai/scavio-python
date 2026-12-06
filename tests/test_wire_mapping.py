@@ -17711,7 +17711,7 @@ GAP16_HOTTOPIC_ONE_OF = {
 
 
 def test_gap16_hottopic_paths_credits_timeouts():
-    """Every endpoint: path, 1 credit, 120 s floor, one-of and copy rules."""
+    """Every endpoint: path, 1 credit, 180 s floor, one-of and copy rules."""
     eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "hottopic"}
     assert sorted(eps) == sorted(GAP16_HOTTOPIC)
     for method, segment in GAP16_HOTTOPIC.items():
@@ -17721,7 +17721,7 @@ def test_gap16_hottopic_paths_credits_timeouts():
         assert ep.path == f"/api/v1/hottopic/{segment}", ep.key
         assert ep.credits == 1, ep.key
         assert ep.credits_note is None, ep.key
-        assert ep.min_timeout == 120.0, ep.key
+        assert ep.min_timeout == 180.0, ep.key
         assert tuple(tuple(g) for g in ep.one_of) == GAP16_HOTTOPIC_ONE_OF.get(ep.key, ()), ep.key
         assert all(p.doc for p in ep.params), ep.key
         assert ep.params[-1].name == "brand" or method in ("search", "category"), ep.key
@@ -17869,7 +17869,7 @@ def test_gap16_hottopic_wire(method, kwargs, monkeypatch):
     monkeypatch.setattr("scavio._client.sync_request", fake_request)
     client = ScavioClient(api_key="sk_test")
     getattr(client.hottopic, method)(**kwargs)
-    assert seen == [(f"/api/v1/hottopic/{GAP16_HOTTOPIC[method]}", kwargs, 120.0)]
+    assert seen == [(f"/api/v1/hottopic/{GAP16_HOTTOPIC[method]}", kwargs, 180.0)]
 
 
 def test_gap16_hottopic_every_endpoint_has_a_wire_case():
@@ -17943,9 +17943,9 @@ def test_gap16_hottopic_async_wire(monkeypatch):
     asyncio.run(client.hottopic.store_stock("36606204", zip="11234"))
     asyncio.run(client.hottopic.reviews(PID))
     assert seen == [
-        ("/api/v1/hottopic/search", {"query": "funko", "brand": "boxlunch"}, 120.0),
-        ("/api/v1/hottopic/store-stock", {"pid": "36606204", "zip": "11234"}, 120.0),
-        ("/api/v1/hottopic/reviews", {"pid": PID}, 120.0),
+        ("/api/v1/hottopic/search", {"query": "funko", "brand": "boxlunch"}, 180.0),
+        ("/api/v1/hottopic/store-stock", {"pid": "36606204", "zip": "11234"}, 180.0),
+        ("/api/v1/hottopic/reviews", {"pid": PID}, 180.0),
     ]
 
 

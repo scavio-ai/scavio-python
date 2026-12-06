@@ -66394,7 +66394,7 @@ _SHOPIFY_ENDPOINTS: tuple[Endpoint, ...] = (
 # schema field description the param doc, verbatim; the reviews latency sentence dropped,
 # the bill line read as "Costs 1 credit") and src/lib/credit-costs.ts hottopicCreditCost
 # (1 credit on every endpoint). brand = hottopic (default) | boxlunch on every endpoint; ids
-# are per brand. US store, USD. Timeout floor 120 s on every endpoint (a retried call can
+# are per brand. US store, USD. Timeout floor 180 s on every endpoint (a retried call can
 # pass the 30 s default; reviews answer in 30-80 s).
 
 _HOTTOPIC_ENDPOINTS: tuple[Endpoint, ...] = (
@@ -66483,7 +66483,7 @@ _HOTTOPIC_ENDPOINTS: tuple[Endpoint, ...] = (
             ),
         ),
         credits=1,
-        min_timeout=120.0,
+        min_timeout=180.0,
     ),
     Endpoint(
         key="hottopic_category",
@@ -66585,7 +66585,7 @@ _HOTTOPIC_ENDPOINTS: tuple[Endpoint, ...] = (
         ),
         one_of=(("path", "url", "category_id"),),
         credits=1,
-        min_timeout=120.0,
+        min_timeout=180.0,
     ),
     Endpoint(
         key="hottopic_categories",
@@ -66609,7 +66609,7 @@ _HOTTOPIC_ENDPOINTS: tuple[Endpoint, ...] = (
             ),
         ),
         credits=1,
-        min_timeout=120.0,
+        min_timeout=180.0,
     ),
     Endpoint(
         key="hottopic_product",
@@ -66661,7 +66661,7 @@ _HOTTOPIC_ENDPOINTS: tuple[Endpoint, ...] = (
         ),
         one_of=(("pid", "url"),),
         credits=1,
-        min_timeout=120.0,
+        min_timeout=180.0,
     ),
     Endpoint(
         key="hottopic_suggestions",
@@ -66690,7 +66690,7 @@ _HOTTOPIC_ENDPOINTS: tuple[Endpoint, ...] = (
             ),
         ),
         credits=1,
-        min_timeout=120.0,
+        min_timeout=180.0,
     ),
     Endpoint(
         key="hottopic_stores",
@@ -66738,7 +66738,7 @@ _HOTTOPIC_ENDPOINTS: tuple[Endpoint, ...] = (
         ),
         one_of=(("zip", "latitude"),),
         credits=1,
-        min_timeout=120.0,
+        min_timeout=180.0,
     ),
     Endpoint(
         key="hottopic_store_stock",
@@ -66807,7 +66807,7 @@ _HOTTOPIC_ENDPOINTS: tuple[Endpoint, ...] = (
         ),
         one_of=(("pid", "url"), ("zip", "latitude"),),
         credits=1,
-        min_timeout=120.0,
+        min_timeout=180.0,
     ),
     Endpoint(
         key="hottopic_reviews",
@@ -66855,7 +66855,7 @@ _HOTTOPIC_ENDPOINTS: tuple[Endpoint, ...] = (
         ),
         one_of=(("pid", "url"),),
         credits=1,
-        min_timeout=120.0,
+        min_timeout=180.0,
     ),
 )
 

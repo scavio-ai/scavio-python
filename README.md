@@ -11446,7 +11446,7 @@ price sort may not follow the promotional price. Hot Topic publishes no
 public API. Namespace `hottopic`, 8 endpoints: `search`, `category`,
 `categories`, `product`, `suggestions`, `stores`, `store_stock`,
 `reviews`. Credits: 1 per call. The request timeout is raised to at
-least 120s (reviews take 30 to 80 seconds). See the [Hot Topic API
+least 180s (reviews take 30 to 80 seconds). See the [Hot Topic API
 page](https://scavio.dev/hottopic-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
 and the
 [docs](https://scavio.dev/docs/hottopic-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
@@ -11918,7 +11918,7 @@ for field-level details.
   credit each). US store, prices in USD as shown by Hot Topic / BoxLunch,
   promotions as the site's own text; store availability without unit
   counts; reviews never name who wrote them. The request timeout is
-  raised to at least 120s on every `hottopic` endpoint. No other method
+  raised to at least 180s on every `hottopic` endpoint. No other method
   changed.
 
 ### Changed in 0.121.0
