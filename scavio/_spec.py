@@ -66860,6 +66860,333 @@ _HOTTOPIC_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== gap batch 16 2026-12-06: Spencer's + Spirit Halloween ======
+# From backend src/routes/spencers.ts (each OpenAPI description is the summary and each
+# schema field description the param doc, verbatim; the latency / "allow 180 s" sentences
+# dropped, the bill line read as "Costs 1 credit") and src/lib/credit-costs.ts
+# spencersCreditCost (1 credit on every endpoint). brand = spencers (default) |
+# spirithalloween on every endpoint; ids are per brand. US store, USD, prices national.
+# Timeout floor 180 s on every endpoint (stores, store-stock and reviews answer in up to
+# 15, 20 and 45 s; a retried call can pass the 30 s default).
+
+_SPENCERS_SITE = (
+    "Spencer's and Spirit Halloween (spencersonline.com and spirithalloween.com, one company): "
+    "brand picks the store (spencers default, spirithalloween). Scavio fetches the public page "
+    "on request. US store, prices in USD; ids are per brand."
+)
+_SPENCERS_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_SPENCERS_PRICES = (
+    "price and original_price are the prices as shown by Spencer's / Spirit Halloween (on_sale "
+    "when the price is below the original price); promotions are the site's own text and are "
+    "never applied to a price."
+)
+_SPENCERS_ITEM = (
+    "product_id, sku, style_sku, name, url, image, price, original_price, on_sale, "
+    "online_stock_units, rating, review_count, size, gender, age_group, product_type, "
+    "product_brand, categories, category_ids, promotions"
+)
+_SPENCERS_GRID = (
+    f"page, page_size, total, total_pages, has_more, count, items [{_SPENCERS_ITEM}], facets "
+    "[{name, label, options [{value, count}]}], sort_options, notes"
+)
+_SPENCERS_BRAND = Param(
+    "brand",
+    'Optional[Literal["spencers", "spirithalloween"]]',
+    doc="spencers (default; spencersonline.com) or spirithalloween (spirithalloween.com).",
+)
+_SPENCERS_PRODUCT_ID = Param(
+    "product_id",
+    "Optional[str]",
+    positional=True,
+    doc="A product id: items[].product_id of search, or the number in a product link.",
+)
+_SPENCERS_PRODUCT_URL = Param(
+    "url",
+    "Optional[str]",
+    doc=(
+        "Or a product link, e.g. "
+        "https://www.spencersonline.com/product/16-inch-black-base-magma-lava-lamp/175091.uts "
+        "(sets brand)."
+    ),
+)
+_SPENCERS_GRID_PARAMS: tuple[Param, ...] = (
+    _SPENCERS_BRAND,
+    Param(
+        "sort",
+        'Optional[Literal["featured", "newest", "top_rated", "price_asc", "price_desc", "best_sellers"]]',
+        doc=(
+            "featured, newest, top_rated, price_asc, price_desc or best_sellers (the site's "
+            "sorts). Omitted: the site's default order."
+        ),
+    ),
+    Param("page", "Optional[int]", doc="Page, from 1."),
+    Param(
+        "page_size",
+        "Optional[Literal[24, 48]]",
+        doc="Items per page: 24 or 48 (default 48), the site's own page sizes.",
+    ),
+    Param(
+        "filters",
+        "Optional[dict[str, str]]",
+        doc=(
+            "Facet filters as facet name to one value, both from an answer's facets (e.g. "
+            "size_display_name, license_display_name, color_display_name, gender_display_name, "
+            "product_classification). Up to 5."
+        ),
+    ),
+    Param("in_stock", "Optional[bool]", doc="true: items in stock online only."),
+)
+
+_SPENCERS_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="spencers_search",
+        namespace="spencers",
+        method="search",
+        http="POST",
+        path="/api/v1/spencers/search",
+        summary=(
+            f"Keyword search on {_SPENCERS_SITE} Facet filters (size, license, color, gender, "
+            "product type and more, from facets), in_stock, the site's six sorts, 24 or 48 per "
+            "page. A keyword the site answers with a category page returns that category's items "
+            f"(redirected_to). Returns brand, query, redirected_to, sort, {_SPENCERS_GRID}. "
+            f"{_SPENCERS_PRICES} {_SPENCERS_BILL}"
+        ),
+        params=(
+            Param("query", "str", required=True, doc="Keywords."),
+            *_SPENCERS_GRID_PARAMS,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="spencers_category",
+        namespace="spencers",
+        method="category",
+        http="POST",
+        path="/api/v1/spencers/category",
+        summary=(
+            "The items of one category (a path, link or number from categories: departments, "
+            "licenses and fandoms, sale and clearance with their price buckets) on "
+            f"{_SPENCERS_SITE} Same filters and sorts as search. Returns brand, category_id, "
+            f"path, url, {_SPENCERS_GRID}. {_SPENCERS_PRICES} An unknown category is a charged "
+            f"404. {_SPENCERS_BILL}"
+        ),
+        params=(
+            Param(
+                "path",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A category path from categories (departments, licenses, sale and "
+                    "clearance)."
+                ),
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc=(
+                    "Or a category link, e.g. "
+                    "https://www.spencersonline.com/category/clearance/3257.uts (sets brand)."
+                ),
+            ),
+            Param(
+                "category_id",
+                "Optional[str]",
+                doc="Or a category number (categories[].category_id, e.g. 310).",
+            ),
+            *_SPENCERS_GRID_PARAMS,
+        ),
+        one_of=(("path", "url", "category_id"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="spencers_categories",
+        namespace="spencers",
+        method="categories",
+        http="POST",
+        path="/api/v1/spencers/categories",
+        summary=(
+            f"The site menu of {_SPENCERS_SITE} section_count, category_count, categories "
+            "[{name, category_id, path, url, children [...]}], notes. A path or category_id goes "
+            f"to category. {_SPENCERS_BILL}"
+        ),
+        params=(_SPENCERS_BRAND,),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="spencers_product",
+        namespace="spencers",
+        method="product",
+        http="POST",
+        path="/api/v1/spencers/product",
+        summary=(
+            f"One product with every color and size on {_SPENCERS_SITE} product_id, master_sku, "
+            "name, url, product_brand, category, license, breadcrumbs, price, price_max, "
+            "original_price, on_sale, on_clearance, online_only, print_on_demand, "
+            "ship_to_me_units, fulfillment {ship_to_me, pickup_in_store, same_day_delivery}, "
+            "rating, review_count, details, images, variant_count, variants [{variant_id, sku, "
+            "color, size, price, original_price, on_sale, ship_to_me_units, availability, online, "
+            f"pickup_in_store, ship_to_store, always_in_stock}}], notes. {_SPENCERS_PRICES} A dead "
+            f"id is a charged 404. {_SPENCERS_BILL}"
+        ),
+        params=(_SPENCERS_PRODUCT_ID, _SPENCERS_PRODUCT_URL, _SPENCERS_BRAND),
+        one_of=(("product_id", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="spencers_suggestions",
+        namespace="spencers",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/spencers/suggestions",
+        summary=(
+            f"The search box's suggestions on {_SPENCERS_SITE} count, suggestions, did_you_mean, "
+            "redirect_url, total_products, products [{product_id, name, url, image, price, "
+            "original_price, rating, review_count}], categories [{name, category_id, path, url}], "
+            f"notes. {_SPENCERS_BILL}"
+        ),
+        params=(
+            Param("query", "str", required=True, doc="What has been typed so far."),
+            _SPENCERS_BRAND,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="spencers_stores",
+        namespace="spencers",
+        method="stores",
+        http="POST",
+        path="/api/v1/spencers/stores",
+        summary=(
+            f"The brand's stores from its store locator on {_SPENCERS_SITE} By zip (stores of the "
+            "nearest cities in the ZIP's state within radius, nearest first), by state (its "
+            "cities) or by state and city / a locator link (that city's stores). Stores: "
+            "store_id, name, address_lines, city, state, postal_code, country, latitude, "
+            "longitude, phone, hours [{day, open, close}], open_date, planned_open_date, "
+            "planned_close_date, url, distance_mi (zip only). Spirit Halloween stores are "
+            "seasonal (off-season only its Spirit Christmas pop-ups are listed). "
+            f"{_SPENCERS_BILL}"
+        ),
+        params=(
+            Param(
+                "zip",
+                "Optional[str]",
+                positional=True,
+                doc="A 5-digit US ZIP code.",
+            ),
+            Param(
+                "radius",
+                "Optional[Literal[10, 25, 50, 100]]",
+                doc="With zip: miles, 10, 25, 50 (default) or 100.",
+            ),
+            Param(
+                "state",
+                "Optional[str]",
+                doc="Or a 2-letter state (Spencer's also Canadian provinces): its cities.",
+            ),
+            Param(
+                "city",
+                "Optional[str]",
+                doc="With state: one city's stores, e.g. Aurora.",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc=(
+                    "Or a store locator state or city page link, e.g. "
+                    "https://stores.spencersonline.com/il/aurora/ (sets brand)."
+                ),
+            ),
+            _SPENCERS_BRAND,
+        ),
+        one_of=(("zip", "state", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="spencers_store_stock",
+        namespace="spencers",
+        method="store_stock",
+        http="POST",
+        path="/api/v1/spencers/store-stock",
+        summary=(
+            f"Store pickup for one product near a ZIP or a city on {_SPENCERS_SITE} As the "
+            "product page's store picker shows it: stores [{store_id, name, mall, address_lines, "
+            "city, state, zip, distance_mi, status, available, pickup_text}] (up to 10 nearest, "
+            "for one variant), store_units {store_id, store_name, variants [{variant_id, sku, "
+            "color, size, state, units, message, low_stock_message}]} (exact units per variant at"
+            " one store), same_day_delivery {available, store_id, store_name, city, state, zip, "
+            "stores_in_range} (zip only), message, notes. Spirit Halloween pickup runs only while"
+            " its Halloween stores are open (about August to October); off-season the answer is "
+            f"empty. {_SPENCERS_BILL}"
+        ),
+        params=(
+            _SPENCERS_PRODUCT_ID,
+            _SPENCERS_PRODUCT_URL,
+            Param("zip", "Optional[str]", doc="A 5-digit US ZIP code."),
+            Param(
+                "address",
+                "Optional[str]",
+                doc='Or a city and state, e.g. "Dallas, TX".',
+            ),
+            Param(
+                "variant_id",
+                "Optional[str]",
+                doc=(
+                    "The variant (color and size) to check: product variants[].variant_id. "
+                    "Default: the first variant."
+                ),
+            ),
+            Param(
+                "store_id",
+                "Optional[str]",
+                doc=(
+                    "The store for store_units: a stores[].store_id. Default: the nearest store "
+                    "with the item."
+                ),
+            ),
+            _SPENCERS_BRAND,
+        ),
+        one_of=(("product_id", "url"), ("zip", "address")),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="spencers_reviews",
+        namespace="spencers",
+        method="reviews",
+        http="POST",
+        path="/api/v1/spencers/reviews",
+        summary=(
+            "One page (6, newest first) of a product's reviews with the review summary on "
+            f"{_SPENCERS_SITE} total_reviews, rating_count, average_rating, rating_distribution, "
+            "recommended_ratio, sub_ratings, page, page_size, pages_total, has_more, count, "
+            "reviews [{id, rating, title, text, created_at, recommended, helpful_votes, "
+            "not_helpful_votes, verified_buyer, staff_reviewer, sub_ratings, photo_count}], "
+            "notes. No reviewer names, nicknames, locations or photo captions. A dead id is a "
+            f"charged 404. {_SPENCERS_BILL}"
+        ),
+        params=(
+            _SPENCERS_PRODUCT_ID,
+            _SPENCERS_PRODUCT_URL,
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Review page (6 per page), 1 to 10.",
+            ),
+            _SPENCERS_BRAND,
+        ),
+        one_of=(("product_id", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -84534,6 +84861,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_REVERB_ENDPOINTS,
     *_SHOPIFY_ENDPOINTS,
     *_HOTTOPIC_ENDPOINTS,
+    *_SPENCERS_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -91587,6 +91915,7 @@ NAMESPACES: tuple[str, ...] = (
     "reverb",
     "shopify",
     "hottopic",
+    "spencers",
 )
 
 

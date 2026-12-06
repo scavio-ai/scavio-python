@@ -203,6 +203,7 @@ from ._namespaces_async import (
     _AsyncShopifyNamespace,
     _AsyncSpacenkNamespace,
     _AsyncSpecsNamespace,
+    _AsyncSpencersNamespace,
     _AsyncSportchekNamespace,
     _AsyncSsenseNamespace,
     _AsyncStaplesNamespace,
@@ -542,6 +543,7 @@ class AsyncScavioClient:
         self.reverb = _AsyncReverbNamespace(self)
         self.shopify = _AsyncShopifyNamespace(self)
         self.hottopic = _AsyncHottopicNamespace(self)
+        self.spencers = _AsyncSpencersNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

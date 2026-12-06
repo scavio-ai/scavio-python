@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -183,6 +183,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Reverb Listings, Catalog Products, Price Guide, Shops, Seller Feedback and Product Reviews (15 endpoints) | Yes | No | No | No |
 | Shopify Store Products, Collections, Search, Suggestions and Recommendations for any store built on Shopify (8 endpoints) | Yes | No | No | No |
 | Hot Topic and BoxLunch Products, Categories, Stores, Store Stock and Reviews (8 endpoints) | Yes | No | No | No |
+| Spencer's and Spirit Halloween Products, Categories, Stores, Store Stock and Reviews (8 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -11504,6 +11505,101 @@ hoodie had 6 ratings (5 with text) averaging 5, and the 5 newest came
 back, the latest dated 2026-12-02 from a verified purchaser. Failed
 calls and refused inputs are not charged; a not-found is charged.
 
+### 211. Gifts and costumes -- Spencer's and Spirit Halloween products, store stock and reviews
+
+Spencer's and Spirit Halloween (spencersonline.com and
+spirithalloween.com, one company), the US store, prices in USD and the
+same online and in every store. `brand` picks the store on every
+endpoint: `spencers` (the default) or `spirithalloween`; product,
+category and store ids are per brand. Keyword search and category pages
+(departments, licenses and fandoms, sale and clearance; a `path` from
+`categories`, a category link or a `category_id`), 24 or 48 a page, in
+the site's six sorts (featured, newest, top_rated, price_asc,
+price_desc, best_sellers) with `filters` (one value per facet, names and
+values from an answer's `facets`, up to 5) and `in_stock`; a keyword the
+site answers with a category page returns that category's items
+(`redirected_to`); the site menu; one product by `product_id` or product
+`url` with every color and size (variants with their own price, original
+price, ship-to-me units and availability, and which delivery options the
+page offers); the search box's suggestions with its top products and
+categories; the brand's stores from its store locator by `zip` (the
+stores of the nearest cities in the ZIP's state within 10, 25, 50 or 100
+miles; stores across a state line are not included), by `state` (its
+cities), by `state` and `city` or by a locator link; store pickup for
+one product near a ZIP or a city as the product page's store picker
+shows it (up to 10 nearest stores for one variant, the exact units per
+variant at one store, and the same-day delivery check with a ZIP); and
+one page (6, newest first, up to page 10) of a product's reviews with
+the review summary, never the reviewer's name, nickname, location or
+photo captions. `price` and `original_price` are the prices as shown by
+Spencer's / Spirit Halloween, `on_sale` marks a price below the original
+price, and `promotions` are the site's own text, never applied to a
+price. Spirit Halloween stores are seasonal: store pickup runs only
+while its Halloween stores are open (about August to October), and
+off-season the store locator lists its Spirit Christmas pop-ups with
+their planned open and close dates. No public developer API is offered
+for either store. Namespace `spencers`, 8 endpoints: `search`,
+`category`, `categories`, `product`, `suggestions`, `stores`,
+`store_stock`, `reviews`. Credits: 1 per call. The request timeout is
+raised to at least 180s (stores, store stock and reviews take up to 15,
+20 and 45 seconds). See the [Spencer's API
+page](https://scavio.dev/spencers-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/spencers-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+sp = client.spencers
+found = sp.search("hoodie", page_size=24)["data"]
+print(found["total"], found["total_pages"], found["count"], [f["name"] for f in found["facets"]])
+for item in found["items"][:2]:
+    print(item["product_id"], item["name"], item["price"], item["original_price"], item["on_sale"])
+lamps = sp.category(category_id="310", sort="price_desc", page_size=24)["data"]
+print(lamps["total"], lamps["total_pages"], [(i["name"], i["price"]) for i in lamps["items"][:2]])
+menu = sp.categories(brand="spirithalloween")["data"]
+print(menu["section_count"], menu["category_count"], [c["name"] for c in menu["categories"][:3]])
+product = sp.product("279305")["data"]
+print(product["name"], product["price"], product["original_price"], product["rating"])
+print(product["ship_to_me_units"], product["fulfillment"], product["variant_count"])
+print([(v["variant_id"], v["size"], v["ship_to_me_units"], v["availability"]) for v in product["variants"]])
+hints = sp.suggestions("lava")["data"]
+print(hints["suggestions"], hints["total_products"], [c["name"] for c in hints["categories"][:2]])
+stores = sp.stores("60504", radius=25)["data"]
+print(stores["count"], [(s["store_id"], s["name"], s["city"], s["distance_mi"]) for s in stores["stores"]])
+stock = sp.store_stock("175091", zip="33101")["data"]
+print(stock["count"], stock["available_count"], stock["store_units"], stock["same_day_delivery"])
+for s in stock["stores"][:2]:
+    print(s["store_id"], s["name"], s["city"], s["distance_mi"], s["available"], s["pickup_text"])
+reviews = sp.reviews("175091")["data"]
+print(reviews["total_reviews"], reviews["rating_count"], reviews["average_rating"], reviews["pages_total"])
+print([(r["rating"], r["created_at"], r["verified_buyer"]) for r in reviews["reviews"][:2]])
+```
+
+Captured in December 2026 on Spencer's unless noted: a search for
+"hoodie" gave 124 results in 6 pages of 24, with five filters (color,
+price, license, size, product type). The Lava Lamps category (310) by
+price_desc held 64 items; its first, the 16.3 Inch Opalescent Pearl Lava
+Lamp, was USD 49.99 with an original price of USD 49.99 (not on sale),
+a 4.7 rating from 16 reviews and 266 units online as the site's search
+index lists them. The Spirit Halloween menu had 11 sections and 753
+category links, beginning with Christmas, Gifting and Halloween
+Costumes. Product 279305, the Sleep Token Hoodie, was USD 49.99 with a
+5 rating from 6 reviews and 413 units to ship; its 4 sizes were all
+in_stock, the XXL size with 9 units to ship, and the page offered ship to
+me, store pickup and same-day delivery. The suggestions for "lava" were
+5 terms led by "lava lamp", with 65 matching products and the Lava
+Lamps category first. Within 25 miles of ZIP 60504 there were 4
+Spencer's stores, nearest Fox Valley Mall in Aurora (store 00889) at
+1.75 miles. Product 175091, the 16 Inch Black Base Magma Lava Lamp, near
+ZIP 33101 was available for pickup at all 8 stores listed; the nearest,
+Dolphin in Miami (store 00622, 11.59 miles), showed 9 units of the
+variant, and no store was in same-day delivery range. The lamp had 74
+reviews and 84 ratings averaging 4.99 in 13 pages, the newest dated
+2026-05-09 from a verified buyer. Failed calls and refused inputs are
+not charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -11801,6 +11897,7 @@ Scavio works with popular AI/LLM frameworks:
 | Reverb (`reverb`) | `search`, `listing`, `product`, `product_listings`, `price_guide_search`, `price_guide`, `price_guide_transactions`, `price_guide_history`, `shop`, `shop_listings`, `seller_feedback`, `product_reviews`, `suggestions`, `brands`, `categories`; one global store priced for the buyer by `currency` (USD, GBP, EUR, JPY, AUD, CAD), `shipping_region` and `language`; `search` 60 a page up to page 166; `listing` by `id` or `url`; `product`, `product_listings`, `shop`, `shop_listings` and `seller_feedback` by `slug` or `url`; `product_reviews` by `product_id`, `slug` or `url`; Price Guide by `price_guide_id`, Reverb's estimated value as shown by Reverb; private shops by shop id and slug only | 1; `listing` 2 (1 sold or ended), `shop` and `seller_feedback` 2, `product_reviews` by `slug` or `url` 2 |
 | Shopify stores (`shopify`) | `store`, `products`, `product`, `collections`, `collection_products`, `search`, `suggestions`, `recommendations`; any store built on Shopify by its bare `domain` (required first); `country` on every endpoint for one market, `market.currency` the currency the store answered in; `products` and `collections` up to 250 a page, `page` times `limit` at most 25,000; `product` by `handle` or `url`; `collection_products` in the store's order or one of 8 sorts; `search` up to page 100, no total; `suggestions` and `recommendations` up to 10; `recommendations` by `product_id` or `handle`; availability true or false only | 1 |
 | Hot Topic + BoxLunch (`hottopic`) | `search`, `category`, `categories`, `product`, `suggestions`, `stores`, `store_stock`, `reviews`; `brand` hottopic (default) or boxlunch on every endpoint, ids per brand; US store, prices in USD as shown by Hot Topic / BoxLunch, promotions as the site's own text; `search` and `category` up to 120 a page with the site's six sorts and filters; `category` by `path`, `url` or `category_id`; `product`, `store_stock` and `reviews` by `pid` or `url`; `stores` and `store_stock` by `zip` or `latitude` and `longitude`; store availability without unit counts; the newest 8 reviews, never who wrote them | 1 |
+| Spencer's + Spirit Halloween (`spencers`) | `search`, `category`, `categories`, `product`, `suggestions`, `stores`, `store_stock`, `reviews`; `brand` spencers (default) or spirithalloween on every endpoint, ids per brand; US store, prices in USD as shown by Spencer's / Spirit Halloween, promotions as the site's own text; `search` and `category` 24 or 48 a page with the site's six sorts, facet `filters` and `in_stock`; `category` by `path`, `url` or `category_id`; `product`, `store_stock` and `reviews` by `product_id` or `url`; `stores` by `zip`, `state` (with `city`) or `url`; `store_stock` by `zip` or `address`, exact units per variant at one store; Spirit Halloween stores are seasonal; reviews 6 a page up to page 10, never who wrote them | 1 |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -11920,6 +12017,15 @@ for field-level details.
   counts; reviews never name who wrote them. The request timeout is
   raised to at least 180s on every `hottopic` endpoint. No other method
   changed.
+- **New namespace** (sync and async), 8 endpoints: `spencers`
+  (Spencer's and Spirit Halloween, `brand` spencers or spirithalloween:
+  search, category, categories, product, suggestions, stores,
+  store_stock, reviews; 1 credit each). US store, prices in USD as shown
+  by Spencer's / Spirit Halloween, promotions as the site's own text;
+  store pickup with exact units per variant at one store; Spirit
+  Halloween stores are seasonal; reviews never name who wrote them. The
+  request timeout is raised to at least 180s on every `spencers`
+  endpoint. No other method changed.
 
 ### Changed in 0.121.0
 

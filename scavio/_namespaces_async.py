@@ -248,6 +248,7 @@ __all__ = [
     "_AsyncReverbNamespace",
     "_AsyncShopifyNamespace",
     "_AsyncHottopicNamespace",
+    "_AsyncSpencersNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -47021,3 +47022,199 @@ class _AsyncHottopicNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("hottopic_reviews", {"pid": pid, "url": url, "brand": brand}, extra)
+
+class _AsyncSpencersNamespace:
+    """Spencer's and Spirit Halloween (one company; brand = spencers, the default, or spirithalloween on every endpoint): search, category, categories, product, suggestions, stores, store_stock and reviews endpoints; US store, prices in USD as shown by Spencer's / Spirit Halloween, promotions as the site's own text, exact units per variant at one store, ids per brand. Spirit Halloween stores are seasonal. 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: str,
+        *,
+        brand: Optional[Literal["spencers", "spirithalloween"]] = None,
+        sort: Optional[Literal["featured", "newest", "top_rated", "price_asc", "price_desc", "best_sellers"]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[Literal[24, 48]] = None,
+        filters: Optional[dict[str, str]] = None,
+        in_stock: Optional[bool] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Keyword search on Spencer's and Spirit Halloween (spencersonline.com and spirithalloween.com, one company): brand picks the store (spencers default, spirithalloween). Scavio fetches the public page on request. US store, prices in USD; ids are per brand. Facet filters (size, license, color, gender, product type and more, from facets), in_stock, the site's six sorts, 24 or 48 per page. A keyword the site answers with a category page returns that category's items (redirected_to). Returns brand, query, redirected_to, sort, page, page_size, total, total_pages, has_more, count, items [product_id, sku, style_sku, name, url, image, price, original_price, on_sale, online_stock_units, rating, review_count, size, gender, age_group, product_type, product_brand, categories, category_ids, promotions], facets [{name, label, options [{value, count}]}], sort_options, notes. price and original_price are the prices as shown by Spencer's / Spirit Halloween (on_sale when the price is below the original price); promotions are the site's own text and are never applied to a price. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords.
+            brand: spencers (default; spencersonline.com) or spirithalloween (spirithalloween.com).
+            sort: featured, newest, top_rated, price_asc, price_desc or best_sellers (the site's sorts). Omitted: the site's default order.
+            page: Page, from 1.
+            page_size: Items per page: 24 or 48 (default 48), the site's own page sizes.
+            filters: Facet filters as facet name to one value, both from an answer's facets (e.g. size_display_name, license_display_name, color_display_name, gender_display_name, product_classification). Up to 5.
+            in_stock: true: items in stock online only.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("spencers_search", {"query": query, "brand": brand, "sort": sort, "page": page, "page_size": page_size, "filters": filters, "in_stock": in_stock}, extra)
+
+    async def category(
+        self,
+        path: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        category_id: Optional[str] = None,
+        brand: Optional[Literal["spencers", "spirithalloween"]] = None,
+        sort: Optional[Literal["featured", "newest", "top_rated", "price_asc", "price_desc", "best_sellers"]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[Literal[24, 48]] = None,
+        filters: Optional[dict[str, str]] = None,
+        in_stock: Optional[bool] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The items of one category (a path, link or number from categories: departments, licenses and fandoms, sale and clearance with their price buckets) on Spencer's and Spirit Halloween (spencersonline.com and spirithalloween.com, one company): brand picks the store (spencers default, spirithalloween). Scavio fetches the public page on request. US store, prices in USD; ids are per brand. Same filters and sorts as search. Returns brand, category_id, path, url, page, page_size, total, total_pages, has_more, count, items [product_id, sku, style_sku, name, url, image, price, original_price, on_sale, online_stock_units, rating, review_count, size, gender, age_group, product_type, product_brand, categories, category_ids, promotions], facets [{name, label, options [{value, count}]}], sort_options, notes. price and original_price are the prices as shown by Spencer's / Spirit Halloween (on_sale when the price is below the original price); promotions are the site's own text and are never applied to a price. An unknown category is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            path: A category path from categories (departments, licenses, sale and clearance).
+            url: Or a category link, e.g. https://www.spencersonline.com/category/clearance/3257.uts (sets brand).
+            category_id: Or a category number (categories[].category_id, e.g. 310).
+            brand: spencers (default; spencersonline.com) or spirithalloween (spirithalloween.com).
+            sort: featured, newest, top_rated, price_asc, price_desc or best_sellers (the site's sorts). Omitted: the site's default order.
+            page: Page, from 1.
+            page_size: Items per page: 24 or 48 (default 48), the site's own page sizes.
+            filters: Facet filters as facet name to one value, both from an answer's facets (e.g. size_display_name, license_display_name, color_display_name, gender_display_name, product_classification). Up to 5.
+            in_stock: true: items in stock online only.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("spencers_category", {"path": path, "url": url, "category_id": category_id, "brand": brand, "sort": sort, "page": page, "page_size": page_size, "filters": filters, "in_stock": in_stock}, extra)
+
+    async def categories(
+        self,
+        *,
+        brand: Optional[Literal["spencers", "spirithalloween"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The site menu of Spencer's and Spirit Halloween (spencersonline.com and spirithalloween.com, one company): brand picks the store (spencers default, spirithalloween). Scavio fetches the public page on request. US store, prices in USD; ids are per brand. section_count, category_count, categories [{name, category_id, path, url, children [...]}], notes. A path or category_id goes to category. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            brand: spencers (default; spencersonline.com) or spirithalloween (spirithalloween.com).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("spencers_categories", {"brand": brand}, extra)
+
+    async def product(
+        self,
+        product_id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        brand: Optional[Literal["spencers", "spirithalloween"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product with every color and size on Spencer's and Spirit Halloween (spencersonline.com and spirithalloween.com, one company): brand picks the store (spencers default, spirithalloween). Scavio fetches the public page on request. US store, prices in USD; ids are per brand. product_id, master_sku, name, url, product_brand, category, license, breadcrumbs, price, price_max, original_price, on_sale, on_clearance, online_only, print_on_demand, ship_to_me_units, fulfillment {ship_to_me, pickup_in_store, same_day_delivery}, rating, review_count, details, images, variant_count, variants [{variant_id, sku, color, size, price, original_price, on_sale, ship_to_me_units, availability, online, pickup_in_store, ship_to_store, always_in_stock}], notes. price and original_price are the prices as shown by Spencer's / Spirit Halloween (on_sale when the price is below the original price); promotions are the site's own text and are never applied to a price. A dead id is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            product_id: A product id: items[].product_id of search, or the number in a product link.
+            url: Or a product link, e.g. https://www.spencersonline.com/product/16-inch-black-base-magma-lava-lamp/175091.uts (sets brand).
+            brand: spencers (default; spencersonline.com) or spirithalloween (spirithalloween.com).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("spencers_product", {"product_id": product_id, "url": url, "brand": brand}, extra)
+
+    async def suggestions(
+        self,
+        query: str,
+        *,
+        brand: Optional[Literal["spencers", "spirithalloween"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The search box's suggestions on Spencer's and Spirit Halloween (spencersonline.com and spirithalloween.com, one company): brand picks the store (spencers default, spirithalloween). Scavio fetches the public page on request. US store, prices in USD; ids are per brand. count, suggestions, did_you_mean, redirect_url, total_products, products [{product_id, name, url, image, price, original_price, rating, review_count}], categories [{name, category_id, path, url}], notes. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: What has been typed so far.
+            brand: spencers (default; spencersonline.com) or spirithalloween (spirithalloween.com).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("spencers_suggestions", {"query": query, "brand": brand}, extra)
+
+    async def stores(
+        self,
+        zip: Optional[str] = None,
+        *,
+        radius: Optional[Literal[10, 25, 50, 100]] = None,
+        state: Optional[str] = None,
+        city: Optional[str] = None,
+        url: Optional[str] = None,
+        brand: Optional[Literal["spencers", "spirithalloween"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The brand's stores from its store locator on Spencer's and Spirit Halloween (spencersonline.com and spirithalloween.com, one company): brand picks the store (spencers default, spirithalloween). Scavio fetches the public page on request. US store, prices in USD; ids are per brand. By zip (stores of the nearest cities in the ZIP's state within radius, nearest first), by state (its cities) or by state and city / a locator link (that city's stores). Stores: store_id, name, address_lines, city, state, postal_code, country, latitude, longitude, phone, hours [{day, open, close}], open_date, planned_open_date, planned_close_date, url, distance_mi (zip only). Spirit Halloween stores are seasonal (off-season only its Spirit Christmas pop-ups are listed). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            zip: A 5-digit US ZIP code.
+            radius: With zip: miles, 10, 25, 50 (default) or 100.
+            state: Or a 2-letter state (Spencer's also Canadian provinces): its cities.
+            city: With state: one city's stores, e.g. Aurora.
+            url: Or a store locator state or city page link, e.g. https://stores.spencersonline.com/il/aurora/ (sets brand).
+            brand: spencers (default; spencersonline.com) or spirithalloween (spirithalloween.com).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("spencers_stores", {"zip": zip, "radius": radius, "state": state, "city": city, "url": url, "brand": brand}, extra)
+
+    async def store_stock(
+        self,
+        product_id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        zip: Optional[str] = None,
+        address: Optional[str] = None,
+        variant_id: Optional[str] = None,
+        store_id: Optional[str] = None,
+        brand: Optional[Literal["spencers", "spirithalloween"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Store pickup for one product near a ZIP or a city on Spencer's and Spirit Halloween (spencersonline.com and spirithalloween.com, one company): brand picks the store (spencers default, spirithalloween). Scavio fetches the public page on request. US store, prices in USD; ids are per brand. As the product page's store picker shows it: stores [{store_id, name, mall, address_lines, city, state, zip, distance_mi, status, available, pickup_text}] (up to 10 nearest, for one variant), store_units {store_id, store_name, variants [{variant_id, sku, color, size, state, units, message, low_stock_message}]} (exact units per variant at one store), same_day_delivery {available, store_id, store_name, city, state, zip, stores_in_range} (zip only), message, notes. Spirit Halloween pickup runs only while its Halloween stores are open (about August to October); off-season the answer is empty. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            product_id: A product id: items[].product_id of search, or the number in a product link.
+            url: Or a product link, e.g. https://www.spencersonline.com/product/16-inch-black-base-magma-lava-lamp/175091.uts (sets brand).
+            zip: A 5-digit US ZIP code.
+            address: Or a city and state, e.g. "Dallas, TX".
+            variant_id: The variant (color and size) to check: product variants[].variant_id. Default: the first variant.
+            store_id: The store for store_units: a stores[].store_id. Default: the nearest store with the item.
+            brand: spencers (default; spencersonline.com) or spirithalloween (spirithalloween.com).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("spencers_store_stock", {"product_id": product_id, "url": url, "zip": zip, "address": address, "variant_id": variant_id, "store_id": store_id, "brand": brand}, extra)
+
+    async def reviews(
+        self,
+        product_id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        page: Optional[int] = None,
+        brand: Optional[Literal["spencers", "spirithalloween"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One page (6, newest first) of a product's reviews with the review summary on Spencer's and Spirit Halloween (spencersonline.com and spirithalloween.com, one company): brand picks the store (spencers default, spirithalloween). Scavio fetches the public page on request. US store, prices in USD; ids are per brand. total_reviews, rating_count, average_rating, rating_distribution, recommended_ratio, sub_ratings, page, page_size, pages_total, has_more, count, reviews [{id, rating, title, text, created_at, recommended, helpful_votes, not_helpful_votes, verified_buyer, staff_reviewer, sub_ratings, photo_count}], notes. No reviewer names, nicknames, locations or photo captions. A dead id is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            product_id: A product id: items[].product_id of search, or the number in a product link.
+            url: Or a product link, e.g. https://www.spencersonline.com/product/16-inch-black-base-magma-lava-lamp/175091.uts (sets brand).
+            page: Review page (6 per page), 1 to 10.
+            brand: spencers (default; spencersonline.com) or spirithalloween (spirithalloween.com).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("spencers_reviews", {"product_id": product_id, "url": url, "page": page, "brand": brand}, extra)

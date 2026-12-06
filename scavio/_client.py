@@ -201,6 +201,7 @@ from ._namespaces_sync import (
     _ShopifyNamespace,
     _SpacenkNamespace,
     _SpecsNamespace,
+    _SpencersNamespace,
     _SportchekNamespace,
     _SsenseNamespace,
     _StaplesNamespace,
@@ -547,6 +548,7 @@ class ScavioClient:
         self.reverb = _ReverbNamespace(self)
         self.shopify = _ShopifyNamespace(self)
         self.hottopic = _HottopicNamespace(self)
+        self.spencers = _SpencersNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------
