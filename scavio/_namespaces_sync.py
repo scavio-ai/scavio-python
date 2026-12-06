@@ -250,6 +250,7 @@ __all__ = [
     "_HottopicNamespace",
     "_SpencersNamespace",
     "_PartycityNamespace",
+    "_FivebelowNamespace",
 ]
 
 class _GoogleNamespace:
@@ -47402,3 +47403,161 @@ class _PartycityNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("partycity_deals", {}, extra)
+
+class _FivebelowNamespace:
+    """Five Below (fivebelow.com, US only, USD): search, category, categories, product, store_stock, stores, store and suggestions endpoints; prices as shown by Five Below (national, no store price), exact units per SKU at one store and at the online ship center via stores -> store -> store_stock. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Five Below's product search on Five Below (fivebelow.com), US only, prices in USD. Scavio fetches the public page on request. 24 per page in the site's order (the search page has no sort menu). Returns query, redirected_to_category (when the site answers a keyword with a category page), page, page_size, total, total_pages, has_more, count, products [{position, slug, name, url, department, class, price, price_max, currency, on_clearance, sticker, order_limit, pickup_eligible, local_delivery, in_stock_online, image, variant_count, variants [{sku, style, size, price, price_state, sticker, in_stock_online, image}]}], facets [{name, values [{value, count}]}], notes. total is the online listing (items available to ship). in_stock_online is a flag, not a unit count: exact units come from store_stock. Prices are as shown by Five Below and national (no store price); the site shows no was or compare-at price: on_clearance is its own clearance flag and sticker its own multi-buy text (e.g. "4 for $5"). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, as typed in Five Below's search box.
+            page: Page (1-42), 24 per page.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("fivebelow_search", {"query": query, "page": page}, extra)
+
+    def category(
+        self,
+        path: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        page: Optional[int] = None,
+        sort: Optional[Literal["featured", "best_seller", "new_arrivals", "price_asc", "price_desc"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One category's products by path (from categories) on Five Below (fivebelow.com), US only, prices in USD. Scavio fetches the public page on request. 24 per page, sorted featured (default), best_seller, new_arrivals, price_asc or price_desc (the site's own sort menu). Returns path, url, name, sort, page, page_size, total, total_pages, has_more, count, products [{position, slug, name, url, department, class, price, price_max, currency, on_clearance, sticker, order_limit, pickup_eligible, local_delivery, in_stock_online, image, variant_count, variants [{sku, style, size, price, price_state, sticker, in_stock_online, image}]}], facets, notes. The Clearance category lists the items the site marks on_clearance. Prices are as shown by Five Below and national (no store price); the site shows no was or compare-at price: on_clearance is its own clearance flag and sticker its own multi-buy text (e.g. "4 for $5"). An unknown path is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            path: A category path: categories[].path (the part of a category link after /categories/), e.g. tech/headphone-shop.
+            url: Or a category link, e.g. https://www.fivebelow.com/categories/tech/headphone-shop.
+            page: Page (1-42), 24 per page.
+            sort: featured (default), best_seller, new_arrivals, price_asc or price_desc: the category page's own sort menu.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("fivebelow_category", {"path": path, "url": url, "page": page, "sort": sort}, extra)
+
+    def categories(
+        self,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Five Below's category map on Five Below (fivebelow.com), US only, prices in USD. Scavio fetches the public page on request. count, categories [{path, name, title, level, parent_path, url, featured_page}], notes. Send a path to category. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("fivebelow_categories", {}, extra)
+
+    def product(
+        self,
+        slug: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product by slug or link on Five Below (fivebelow.com), US only, prices in USD. Scavio fetches the public page on request. requested_slug, product {slug, name, url, brand, department, sub_department, class, style_number, price_min, price_max, currency, on_clearance, description (bullet points), categories [{name, level}], variant_count, variants [{sku, upc, price, currency, color, style, size, product_state, price_state, on_clearance, sticker, order_limit, release_date, pickup_eligible, local_delivery, age, flavor, images}]}, notes. sku is Five Below's item number. Prices are as shown by Five Below and national (no store price); the site shows no was or compare-at price: on_clearance is its own clearance flag and sticker its own multi-buy text (e.g. "4 for $5"). No reviews (the site has none). An unknown slug is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            slug: A product slug: products[].slug of search or category, or the last part of a product link.
+            url: Or a Five Below product link, e.g. https://www.fivebelow.com/products/bluetooth-elite-wireless-headphones-with-mic.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("fivebelow_product", {"slug": slug, "url": url}, extra)
+
+    def store_stock(
+        self,
+        store_id: Union[str, int],
+        latitude: float,
+        longitude: float,
+        *,
+        slug: Optional[str] = None,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Exact units per SKU of one product at one Five Below store and at the online ship center, as Five Below's product page shows them, on Five Below (fivebelow.com), US only, prices in USD. Scavio fetches the public page on request. Send the product slug (or link) with store_id, latitude and longitude from store (stores -> store -> store_stock). Returns product {slug, name, url, style_number}, store {store_id, name, address_line, city, state, postal_code, country, phone, latitude, longitude, pickup_eligible, same_day_delivery, timezone, url}, ship_center {id, name}, count, variants [{sku, color, style, size, price, store_units, store_in_stock, ship_center_units, ship_center_in_stock}], notes. One store per request; stores near a ZIP code are not offered. An unknown slug, or coordinates where the site answers another store, is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            store_id: A store number: store.store_id (or stores[].store_id), e.g. 8116.
+            latitude: The store's latitude: store.latitude.
+            longitude: The store's longitude: store.longitude.
+            slug: A product slug: products[].slug of search or category, or the last part of a product link.
+            url: Or a Five Below product link, e.g. https://www.fivebelow.com/products/bluetooth-elite-wireless-headphones-with-mic.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("fivebelow_store_stock", {"store_id": store_id, "latitude": latitude, "longitude": longitude, "slug": slug, "url": url}, extra)
+
+    def stores(
+        self,
+        state: Optional[str] = None,
+        *,
+        city: Optional[str] = None,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Five Below's store directory on Five Below (fivebelow.com), US only, prices in USD. Scavio fetches the public page on request. By state: its cities [{name, slug, url}]. By state and city (or a directory link): stores [{store_id, name, location_name, address_line1, address_line2, city, state, postal_code, country, phone, timezone, hours [{day, open, close, closed}], url}]. Returns state, city, count, cities, stores, notes. Phones are the stores' public numbers. An unknown state or city is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            state: A 2-letter US state: its cities with a store.
+            city: With state: that city's stores, e.g. Dallas.
+            url: Or a store directory state or city page, e.g. https://locations.fivebelow.com/tx/dallas.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("fivebelow_stores", {"state": state, "city": city, "url": url}, extra)
+
+    def store(
+        self,
+        url: Optional[str] = None,
+        *,
+        state: Optional[str] = None,
+        city: Optional[str] = None,
+        store_id: Optional[Union[str, int]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Five Below store by its page link (stores[].url) or by state, city and store_id on Five Below (fivebelow.com), US only, prices in USD. Scavio fetches the public page on request. store {store_id, name, location_name, store_name, address_line1, address_line2, city, state, postal_code, country, phone, latitude, longitude, timezone, hours, holiday_hours [{date, open, close, closed}], hours_note, services, pickup_in_store, same_day_delivery, helium_balloons, open_date, coming_soon, closed, url}, notes. Use store_id, latitude and longitude with store_stock. An unknown store is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A store page: stores[].url, e.g. https://locations.fivebelow.com/ny/astoria/22-23-31st-street.
+            state: Or state, city and store_id together: a 2-letter US state.
+            city: With state and store_id: the store's city.
+            store_id: With state and city: A store number: stores[].store_id.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("fivebelow_store", {"url": url, "state": state, "city": city, "store_id": store_id}, extra)
+
+    def suggestions(
+        self,
+        query: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Five Below's search-box suggestions on Five Below (fivebelow.com), US only, prices in USD. Scavio fetches the public page on request. query, count, suggestions [{position, text}] (up to 5 for the text typed), trending [{position, text}] (up to 5 searches the box shows when empty), notes. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: What has been typed so far.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("fivebelow_suggestions", {"query": query}, extra)

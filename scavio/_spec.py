@@ -67526,6 +67526,296 @@ _PARTYCITY_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== gap batch 16 2026-12-06: Five Below ======
+# From backend src/routes/fivebelow.ts (each OpenAPI description is the summary and each schema
+# field description the param doc, verbatim; the "Answers take ... allow 180 s" sentence dropped,
+# the bill line read as "Costs 1 credit") and src/lib/credit-costs.ts fivebelowCreditCost (1 credit
+# on every endpoint). Five Below (fivebelow.com), US only, USD; prices national. Timeout floor
+# 180 s on every endpoint (search, category, suggestions and store_stock answer in up to ~40 s).
+
+_FIVEBELOW_SITE = (
+    "Five Below (fivebelow.com), US only, prices in USD. Scavio fetches the public page on "
+    "request."
+)
+_FIVEBELOW_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_FIVEBELOW_PRICES = (
+    "Prices are as shown by Five Below and national (no store price); the site shows no was or "
+    "compare-at price: on_clearance is its own clearance flag and sticker its own multi-buy text "
+    '(e.g. "4 for $5").'
+)
+_FIVEBELOW_ROW = (
+    "position, slug, name, url, department, class, price, price_max, currency, on_clearance, "
+    "sticker, order_limit, pickup_eligible, local_delivery, in_stock_online, image, "
+    "variant_count, variants [{sku, style, size, price, price_state, sticker, in_stock_online, "
+    "image}]"
+)
+_FIVEBELOW_SORTS = "featured (default), best_seller, new_arrivals, price_asc or price_desc"
+_FIVEBELOW_PAGE = Param("page", "Optional[int]", doc="Page (1-42), 24 per page.")
+_FIVEBELOW_SLUG_DOC = (
+    "A product slug: products[].slug of search or category, or the last part of a product link."
+)
+_FIVEBELOW_PRODUCT_URL = Param(
+    "url",
+    "Optional[str]",
+    doc=(
+        "Or a Five Below product link, e.g. "
+        "https://www.fivebelow.com/products/bluetooth-elite-wireless-headphones-with-mic."
+    ),
+)
+_FIVEBELOW_STORE_ID_DOC = "A store number: stores[].store_id."
+
+_FIVEBELOW_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="fivebelow_search",
+        namespace="fivebelow",
+        method="search",
+        http="POST",
+        path="/api/v1/fivebelow/search",
+        summary=(
+            f"Five Below's product search on {_FIVEBELOW_SITE} 24 per page in the site's order "
+            "(the search page has no sort menu). Returns query, redirected_to_category (when the "
+            "site answers a keyword with a category page), page, page_size, total, total_pages, "
+            f"has_more, count, products [{{{_FIVEBELOW_ROW}}}], facets [{{name, values [{{value, "
+            "count}]}], notes. total is the online listing (items available to ship). "
+            "in_stock_online is a flag, not a unit count: exact units come from store_stock. "
+            f"{_FIVEBELOW_PRICES} {_FIVEBELOW_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Keywords, as typed in Five Below's search box.",
+            ),
+            _FIVEBELOW_PAGE,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="fivebelow_category",
+        namespace="fivebelow",
+        method="category",
+        http="POST",
+        path="/api/v1/fivebelow/category",
+        summary=(
+            f"One category's products by path (from categories) on {_FIVEBELOW_SITE} 24 per "
+            f"page, sorted {_FIVEBELOW_SORTS} (the site's own sort menu). Returns path, url, "
+            "name, sort, page, page_size, total, total_pages, has_more, count, products "
+            f"[{{{_FIVEBELOW_ROW}}}], facets, notes. The Clearance category lists the items the "
+            f"site marks on_clearance. {_FIVEBELOW_PRICES} An unknown path is a charged 404. "
+            f"{_FIVEBELOW_BILL}"
+        ),
+        params=(
+            Param(
+                "path",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A category path: categories[].path (the part of a category link after "
+                    "/categories/), e.g. tech/headphone-shop."
+                ),
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc=(
+                    "Or a category link, e.g. "
+                    "https://www.fivebelow.com/categories/tech/headphone-shop."
+                ),
+            ),
+            _FIVEBELOW_PAGE,
+            Param(
+                "sort",
+                'Optional[Literal["featured", "best_seller", "new_arrivals", "price_asc", "price_desc"]]',
+                doc=f"{_FIVEBELOW_SORTS}: the category page's own sort menu.",
+            ),
+        ),
+        one_of=(("path", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="fivebelow_categories",
+        namespace="fivebelow",
+        method="categories",
+        http="POST",
+        path="/api/v1/fivebelow/categories",
+        summary=(
+            f"Five Below's category map on {_FIVEBELOW_SITE} count, categories [{{path, name, "
+            "title, level, parent_path, url, featured_page}], notes. Send a path to category. "
+            f"{_FIVEBELOW_BILL}"
+        ),
+        params=(),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="fivebelow_product",
+        namespace="fivebelow",
+        method="product",
+        http="POST",
+        path="/api/v1/fivebelow/product",
+        summary=(
+            f"One product by slug or link on {_FIVEBELOW_SITE} requested_slug, product {{slug, "
+            "name, url, brand, department, sub_department, class, style_number, price_min, "
+            "price_max, currency, on_clearance, description (bullet points), categories [{name, "
+            "level}], variant_count, variants [{sku, upc, price, currency, color, style, size, "
+            "product_state, price_state, on_clearance, sticker, order_limit, release_date, "
+            "pickup_eligible, local_delivery, age, flavor, images}]}, notes. sku is Five Below's "
+            f"item number. {_FIVEBELOW_PRICES} No reviews (the site has none). An unknown slug is "
+            f"a charged 404. {_FIVEBELOW_BILL}"
+        ),
+        params=(
+            Param("slug", "Optional[str]", positional=True, doc=_FIVEBELOW_SLUG_DOC),
+            _FIVEBELOW_PRODUCT_URL,
+        ),
+        one_of=(("slug", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="fivebelow_store_stock",
+        namespace="fivebelow",
+        method="store_stock",
+        http="POST",
+        path="/api/v1/fivebelow/store-stock",
+        summary=(
+            "Exact units per SKU of one product at one Five Below store and at the online ship "
+            f"center, as Five Below's product page shows them, on {_FIVEBELOW_SITE} Send the "
+            "product slug (or link) with store_id, latitude and longitude from store (stores -> "
+            "store -> store_stock). Returns product {slug, name, url, style_number}, store "
+            "{store_id, name, address_line, city, state, postal_code, country, phone, latitude, "
+            "longitude, pickup_eligible, same_day_delivery, timezone, url}, ship_center {id, "
+            "name}, count, variants [{sku, color, style, size, price, store_units, "
+            "store_in_stock, ship_center_units, ship_center_in_stock}], notes. One store per "
+            "request; stores near a ZIP code are not offered. An unknown slug, or coordinates "
+            "where the site answers another store, is a charged 404. "
+            f"{_FIVEBELOW_BILL}"
+        ),
+        params=(
+            Param(
+                "store_id",
+                "Union[str, int]",
+                required=True,
+                doc="A store number: store.store_id (or stores[].store_id), e.g. 8116.",
+            ),
+            Param(
+                "latitude",
+                "float",
+                required=True,
+                doc="The store's latitude: store.latitude.",
+            ),
+            Param(
+                "longitude",
+                "float",
+                required=True,
+                doc="The store's longitude: store.longitude.",
+            ),
+            Param("slug", "Optional[str]", doc=_FIVEBELOW_SLUG_DOC),
+            _FIVEBELOW_PRODUCT_URL,
+        ),
+        one_of=(("slug", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="fivebelow_stores",
+        namespace="fivebelow",
+        method="stores",
+        http="POST",
+        path="/api/v1/fivebelow/stores",
+        summary=(
+            f"Five Below's store directory on {_FIVEBELOW_SITE} By state: its cities [{{name, "
+            "slug, url}]. By state and city (or a directory link): stores [{store_id, name, "
+            "location_name, address_line1, address_line2, city, state, postal_code, country, "
+            "phone, timezone, hours [{day, open, close, closed}], url}]. Returns state, city, "
+            "count, cities, stores, notes. Phones are the stores' public numbers. An unknown "
+            f"state or city is a charged 404. {_FIVEBELOW_BILL}"
+        ),
+        params=(
+            Param(
+                "state",
+                "Optional[str]",
+                positional=True,
+                doc="A 2-letter US state: its cities with a store.",
+            ),
+            Param("city", "Optional[str]", doc="With state: that city's stores, e.g. Dallas."),
+            Param(
+                "url",
+                "Optional[str]",
+                doc=(
+                    "Or a store directory state or city page, e.g. "
+                    "https://locations.fivebelow.com/tx/dallas."
+                ),
+            ),
+        ),
+        one_of=(("state", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="fivebelow_store",
+        namespace="fivebelow",
+        method="store",
+        http="POST",
+        path="/api/v1/fivebelow/store",
+        summary=(
+            "One Five Below store by its page link (stores[].url) or by state, city and store_id "
+            f"on {_FIVEBELOW_SITE} store {{store_id, name, location_name, store_name, "
+            "address_line1, address_line2, city, state, postal_code, country, phone, latitude, "
+            "longitude, timezone, hours, holiday_hours [{date, open, close, closed}], hours_note,"
+            " services, pickup_in_store, same_day_delivery, helium_balloons, open_date, "
+            "coming_soon, closed, url}, notes. Use store_id, latitude and longitude with "
+            f"store_stock. An unknown store is a charged 404. {_FIVEBELOW_BILL}"
+        ),
+        params=(
+            Param(
+                "url",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A store page: stores[].url, e.g. "
+                    "https://locations.fivebelow.com/ny/astoria/22-23-31st-street."
+                ),
+            ),
+            Param(
+                "state",
+                "Optional[str]",
+                doc="Or state, city and store_id together: a 2-letter US state.",
+            ),
+            Param("city", "Optional[str]", doc="With state and store_id: the store's city."),
+            Param(
+                "store_id",
+                "Optional[Union[str, int]]",
+                doc=f"With state and city: {_FIVEBELOW_STORE_ID_DOC}",
+            ),
+        ),
+        one_of=(("url", "state"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="fivebelow_suggestions",
+        namespace="fivebelow",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/fivebelow/suggestions",
+        summary=(
+            f"Five Below's search-box suggestions on {_FIVEBELOW_SITE} query, count, suggestions "
+            "[{position, text}] (up to 5 for the text typed), trending [{position, text}] (up to "
+            "5 searches the box shows when empty), notes. "
+            f"{_FIVEBELOW_BILL}"
+        ),
+        params=(
+            Param("query", "str", required=True, doc="What has been typed so far."),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -85202,6 +85492,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_HOTTOPIC_ENDPOINTS,
     *_SPENCERS_ENDPOINTS,
     *_PARTYCITY_ENDPOINTS,
+    *_FIVEBELOW_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -92257,6 +92548,7 @@ NAMESPACES: tuple[str, ...] = (
     "hottopic",
     "spencers",
     "partycity",
+    "fivebelow",
 )
 
 

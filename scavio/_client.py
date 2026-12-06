@@ -93,6 +93,7 @@ from ._namespaces_sync import (
     _FanaticsNamespace,
     _FashionnovaNamespace,
     _FergusonNamespace,
+    _FivebelowNamespace,
     _FnacNamespace,
     _FootlockerNamespace,
     _G2Namespace,
@@ -551,6 +552,7 @@ class ScavioClient:
         self.hottopic = _HottopicNamespace(self)
         self.spencers = _SpencersNamespace(self)
         self.partycity = _PartycityNamespace(self)
+        self.fivebelow = _FivebelowNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

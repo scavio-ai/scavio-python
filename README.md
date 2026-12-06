@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -185,6 +185,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Hot Topic and BoxLunch Products, Categories, Stores, Store Stock and Reviews (8 endpoints) | Yes | No | No | No |
 | Spencer's and Spirit Halloween Products, Categories, Stores, Store Stock and Reviews (8 endpoints) | Yes | No | No | No |
 | Party City Products, Collections, Store Pickup, Stores, Reviews and Promotions (9 endpoints) | Yes | No | No | No |
+| Five Below Products, Categories, Stores and Store Stock (8 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -11690,6 +11691,89 @@ Staples Dallas (store S1750) at 5.9 miles. The 34in Number Balloon had
 valid from November 9, 2026 through December 31, 2026. Failed calls and
 refused inputs are not charged; a not-found is charged.
 
+### 213. Variety store -- Five Below products, categories, stores and store stock
+
+Five Below (fivebelow.com), US only, prices in USD. Five Below's own
+product search, 24 a page in the site's order (the search page has no
+sort menu), with the total, total pages and facets (when the site
+answers a keyword with a category page, `redirected_to_category` names
+it); one category's products by `path` (from `categories`) or category
+`url`, 24 a page, sorted `featured` (default), `best_seller`,
+`new_arrivals`, `price_asc` or `price_desc` (the category page's own
+sort menu; Clearance is a category); the site's category map (650
+paths); one product by `slug` or product `url` with every variant
+(sku, which is Five Below's item number, UPC, price, color, style,
+size, the site's product and price state, order limit, release date);
+exact units per SKU of one product at one store and at the online ship
+center, as Five Below's product page shows them; the store directory
+(by `state` its cities, by `state` and `city` or a directory link its
+stores, with the stores' public phones and weekly hours); one store by
+its page link or by `state`, `city` and `store_id` (address, phone,
+coordinates, weekly and holiday hours, services); and the search box's
+suggestions (up to 5) with the up to 5 searches it shows when empty.
+Prices are as shown by Five Below and national (no store price); the
+site shows no was or compare-at price: `on_clearance` is its own
+clearance flag and `sticker` its own multi-buy text. `in_stock_online`
+is a flag, not a unit count. Store stock is a two-step flow: `stores`
+-> `store` -> `store_stock` with the store's `store_id`, `latitude` and
+`longitude`; one store per request, stores near a ZIP code are not
+offered, and coordinates where the site answers another store are a
+charged 404 that names it. Namespace `fivebelow`, 8 endpoints:
+`search`, `category`, `categories`, `product`, `store_stock`, `stores`,
+`store`, `suggestions`. Credits: 1 per call. The request timeout is
+raised to at least 180s on every endpoint (search, category,
+suggestions and store stock take up to about 40 seconds). See the
+[Five Below API
+page](https://scavio.dev/fivebelow-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/fivebelow-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+fb = client.fivebelow
+found = fb.search("headphones")["data"]
+print(found["total"], found["total_pages"], found["count"], [f["name"] for f in found["facets"]])
+for item in found["products"][:2]:
+    print(item["slug"], item["name"], item["price"], item["currency"], item["in_stock_online"])
+rows = fb.category("tech/headphone-shop", sort="price_asc")["data"]
+print(rows["name"], rows["total"], rows["has_more"], [(r["name"], r["price"]) for r in rows["products"][:2]])
+cats = fb.categories()["data"]
+print(cats["count"], [(c["path"], c["level"]) for c in cats["categories"][:3]])
+product = fb.product("bluetooth-elite-wireless-headphones-with-mic")["data"]["product"]
+print(product["name"], product["style_number"], product["price_min"], product["variant_count"])
+print([(v["sku"], v["upc"], v["color"], v["price"]) for v in product["variants"][:3]])
+city = fb.stores("TX", city="Dallas")["data"]
+print(city["count"], [(s["store_id"], s["location_name"], s["url"]) for s in city["stores"]])
+store = fb.store("https://locations.fivebelow.com/ny/astoria/22-23-31st-street")["data"]["store"]
+print(store["store_id"], store["store_name"], store["phone"], store["services"])
+stock = fb.store_stock(
+    store["store_id"], store["latitude"], store["longitude"],
+    slug="bluetooth-elite-wireless-headphones-with-mic",
+)["data"]
+print(stock["store"]["name"], stock["ship_center"]["name"], stock["count"])
+print([(v["sku"], v["style"], v["store_units"], v["ship_center_units"]) for v in stock["variants"][:3]])
+hints = fb.suggestions("slime")["data"]
+print([s["text"] for s in hints["suggestions"]], [t["text"] for t in hints["trending"]])
+```
+
+Captured in December 2026: a search for "headphones" gave a total of
+137 in 6 pages, 24 on the first page with 10 facets; its first row,
+the Bluetooth Elite Wireless Headphones With Mic, was USD 8 with 17
+variants. The Headphones category (`tech/headphone-shop`) by
+`price_asc` gave a total of 98, led by the Silicone Headphone
+Accessory at USD 3. The category map listed 650 paths. The headphones
+product (style number 9097983, brand bass jaxx) had 17 variants at USD
+8. At store 8116 (31st St Queens NY, Astoria, NY) the Black variant
+(sku 9097984) showed 9 units at the store and 84 at Ship Center
+Indiana; 3 of the 17 SKUs had units at that store. The Dallas, TX
+directory page listed 7 stores. Store 8116 listed buy online and pick
+up in store, helium inflated balloons and same day delivery, open
+since 2023-10-06. The suggestions for "slime" were led by "slime kit",
+and the empty box showed 5 searches led by "christmas". Failed calls
+and refused inputs are not charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -11989,6 +12073,7 @@ Scavio works with popular AI/LLM frameworks:
 | Hot Topic + BoxLunch (`hottopic`) | `search`, `category`, `categories`, `product`, `suggestions`, `stores`, `store_stock`, `reviews`; `brand` hottopic (default) or boxlunch on every endpoint, ids per brand; US store, prices in USD as shown by Hot Topic / BoxLunch, promotions as the site's own text; `search` and `category` up to 120 a page with the site's six sorts and filters; `category` by `path`, `url` or `category_id`; `product`, `store_stock` and `reviews` by `pid` or `url`; `stores` and `store_stock` by `zip` or `latitude` and `longitude`; store availability without unit counts; the newest 8 reviews, never who wrote them | 1 |
 | Spencer's + Spirit Halloween (`spencers`) | `search`, `category`, `categories`, `product`, `suggestions`, `stores`, `store_stock`, `reviews`; `brand` spencers (default) or spirithalloween on every endpoint, ids per brand; US store, prices in USD as shown by Spencer's / Spirit Halloween, promotions as the site's own text; `search` and `category` 24 or 48 a page with the site's six sorts, facet `filters` and `in_stock`; `category` by `path`, `url` or `category_id`; `product`, `store_stock` and `reviews` by `product_id` or `url`; `stores` by `zip`, `state` (with `city`) or `url`; `store_stock` by `zip` or `address`, exact units per variant at one store; Spirit Halloween stores are seasonal; reviews 6 a page up to page 10, never who wrote them | 1 |
 | Party City (`partycity`) | `search`, `suggestions`, `product`, `collections`, `collection_products`, `pickup`, `stores`, `reviews`, `deals`; partycity.com, an online store (US only, USD) with pickup at franchise stores and Party City at Staples locations; prices and `compare_at_price` as shown by Party City, online availability without unit counts; `search` 24 a page, sorted by relevance or price, facet `filters` and `in_stock`; `product` and `reviews` by `handle` or `url`; `collection_products` by collection `handle`, default order up to 250 a page or one of 8 sorts (the site's own page, 36 when measured); `pickup` by `variant_id` or `handle` / `url` with `sku`, franchise stores with the site's own availability text, no unit counts or store prices; `stores` by `zip`, `state` (with `city`) or `url`; `reviews` first 5 only, never who wrote them; `deals` the site's current promotions as shown | 1 |
+| Five Below (`fivebelow`) | `search`, `category`, `categories`, `product`, `store_stock`, `stores`, `store`, `suggestions`; fivebelow.com, US only, USD; prices as shown by Five Below and national (no store price), no was or compare-at price, `on_clearance` and `sticker` the site's own; `search` 24 a page in the site's order (no sort), total and facets; `category` by `path` or `url`, sorted `featured`, `best_seller`, `new_arrivals`, `price_asc` or `price_desc`; `categories` the category map; `product` by `slug` or `url`, every variant; `store_stock` by `slug` or `url` with `store_id`, `latitude` and `longitude` from `store`, exact units per SKU at that store and at the online ship center; `stores` by `state` (its cities), `state` and `city` or a directory `url`; `store` by `url` or `state`, `city` and `store_id`; `suggestions` up to 5 plus up to 5 searches the empty box shows | 1 |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -12125,6 +12210,14 @@ for field-level details.
   Party City; store pickup without unit counts or store prices; reviews
   never name who wrote them. The request timeout is raised to at least
   180s on every `partycity` endpoint. No other method changed.
+- **New namespace** (sync and async), 8 endpoints: `fivebelow` (Five
+  Below: search, category, categories, product, store_stock, stores,
+  store, suggestions; 1 credit each). fivebelow.com, US only, USD;
+  prices as shown by Five Below and national; exact units per SKU at
+  one store and at the online ship center via `stores` -> `store` ->
+  `store_stock` (the store's `store_id`, `latitude` and `longitude`).
+  The request timeout is raised to at least 180s on every `fivebelow`
+  endpoint. No other method changed.
 
 ### Changed in 0.121.0
 

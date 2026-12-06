@@ -18533,3 +18533,265 @@ def test_gap16_partycity_docstrings_state_the_credits(module):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
         assert "Party City (partycity.com)" in doc, method
+
+
+# --- gap batch 16 2026-12-06: Five Below ---
+
+GAP16_FIVEBELOW = {
+    "search": "search",
+    "category": "category",
+    "categories": "categories",
+    "product": "product",
+    "store_stock": "store-stock",
+    "stores": "stores",
+    "store": "store",
+    "suggestions": "suggestions",
+}
+GAP16_FIVEBELOW_ONE_OF = {
+    "fivebelow_category": (("path", "url"),),
+    "fivebelow_product": (("slug", "url"),),
+    "fivebelow_store_stock": (("slug", "url"),),
+    "fivebelow_stores": (("state", "url"),),
+    "fivebelow_store": (("url", "state"),),
+}
+
+
+def test_gap16_fivebelow_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 180 s floor, one-of and copy rules."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "fivebelow"}
+    assert sorted(eps) == sorted(GAP16_FIVEBELOW)
+    for method, segment in GAP16_FIVEBELOW.items():
+        ep = eps[method]
+        assert ep.key == f"fivebelow_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/fivebelow/{segment}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.min_timeout == 180.0, ep.key
+        assert tuple(tuple(g) for g in ep.one_of) == GAP16_FIVEBELOW_ONE_OF.get(ep.key, ()), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset|machine learning)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        assert not re.search(r"\b(sold|popular\w*|carts?|vendor|spiders?)\b", text), ep.key
+        for word in (
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "allow 180",
+            "answers take",
+            "official",
+            "saving",
+            "discount",
+            "cheap",
+        ):
+            assert word not in text, (ep.key, word)
+        assert "five below (fivebelow.com), us only, prices in usd" in text, ep.key
+        assert "scavio fetches the public page on request" in text, ep.key
+    assert "exact units per sku" in eps["store_stock"].summary.lower()
+    assert "stores -> store -> store_stock" in eps["store_stock"].summary
+    assert "another store, is a charged 404" in eps["store_stock"].summary
+    assert "no sort menu" in eps["search"].summary
+    assert "redirected_to_category" in eps["search"].summary
+    assert "the site's own sort menu" in eps["category"].summary
+    assert "No reviews" in eps["product"].summary
+    for method in ("search", "category", "product"):
+        assert "as shown by Five Below and national" in eps[method].summary, method
+
+
+def test_gap16_fivebelow_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "fivebelow"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def pos(ep):
+        return [p.name for p in ep.positional_optional_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    assert req(eps["search"]) == ["query"]
+    assert req(eps["suggestions"]) == ["query"]
+    assert req(eps["store_stock"]) == ["store_id", "latitude", "longitude"]
+    for method in ("category", "categories", "product", "stores", "store"):
+        assert req(eps[method]) == [], method
+    assert pos(eps["category"]) == ["path"]
+    assert pos(eps["product"]) == ["slug"]
+    assert pos(eps["stores"]) == ["state"]
+    assert pos(eps["store"]) == ["url"]
+    assert pos(eps["store_stock"]) == []
+    assert names(eps["search"]) == {"query", "page"}
+    assert names(eps["category"]) == {"path", "url", "page", "sort"}
+    assert names(eps["categories"]) == set()
+    assert names(eps["product"]) == {"slug", "url"}
+    assert names(eps["store_stock"]) == {"slug", "url", "store_id", "latitude", "longitude"}
+    assert names(eps["stores"]) == {"state", "city", "url"}
+    assert names(eps["store"]) == {"url", "state", "city", "store_id"}
+    assert names(eps["suggestions"]) == {"query"}
+    assert ann(eps["category"], "sort") == (
+        'Optional[Literal["featured", "best_seller", "new_arrivals", "price_asc", "price_desc"]]'
+    )
+    assert ann(eps["search"], "page") == "Optional[int]"
+    assert ann(eps["store_stock"], "store_id") == "Union[str, int]"
+    assert ann(eps["store_stock"], "latitude") == "float"
+    assert ann(eps["store_stock"], "longitude") == "float"
+    assert ann(eps["store"], "store_id") == "Optional[Union[str, int]]"
+
+
+FB_SLUG = "bluetooth-elite-wireless-headphones-with-mic"
+FB_URL = "https://www.fivebelow.com/products/bluetooth-elite-wireless-headphones-with-mic"
+FB_STORE_URL = "https://locations.fivebelow.com/ny/astoria/22-23-31st-street"
+GAP16_FIVEBELOW_WIRE = [
+    ("search", {"query": "headphones"}),
+    ("search", {"query": "headphones", "page": 2}),
+    ("category", {"path": "tech/headphone-shop"}),
+    ("category", {"path": "tech/headphone-shop", "sort": "price_asc", "page": 2}),
+    ("category", {"url": "https://www.fivebelow.com/categories/tech/headphone-shop"}),
+    ("categories", {}),
+    ("product", {"slug": FB_SLUG}),
+    ("product", {"url": FB_URL}),
+    (
+        "store_stock",
+        {"slug": FB_SLUG, "store_id": "8116", "latitude": 40.775507, "longitude": -73.91115},
+    ),
+    (
+        "store_stock",
+        {"url": FB_URL, "store_id": 8116, "latitude": 40.775507, "longitude": -73.91115},
+    ),
+    ("stores", {"state": "TX"}),
+    ("stores", {"state": "TX", "city": "Dallas"}),
+    ("stores", {"url": "https://locations.fivebelow.com/tx/dallas"}),
+    ("store", {"url": FB_STORE_URL}),
+    ("store", {"state": "NY", "city": "Astoria", "store_id": "8116"}),
+    ("suggestions", {"query": "slime"}),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs"), GAP16_FIVEBELOW_WIRE)
+def test_gap16_fivebelow_wire(method, kwargs, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.fivebelow, method)(**kwargs)
+    assert seen == [(f"/api/v1/fivebelow/{GAP16_FIVEBELOW[method]}", kwargs, 180.0)]
+
+
+def test_gap16_fivebelow_every_endpoint_has_a_wire_case():
+    assert {m for m, _ in GAP16_FIVEBELOW_WIRE} == set(GAP16_FIVEBELOW)
+
+
+def test_gap16_fivebelow_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    fb = ScavioClient(api_key="sk_test").fivebelow
+    fb.search("headphones")
+    fb.category("tech/headphone-shop", sort="price_asc")
+    fb.categories()
+    fb.product(FB_SLUG)
+    fb.store_stock("8116", 40.775507, -73.91115, slug=FB_SLUG)
+    fb.stores("TX", city="Dallas")
+    fb.store(FB_STORE_URL)
+    fb.suggestions("slime")
+    assert seen == [
+        ("/api/v1/fivebelow/search", {"query": "headphones"}),
+        ("/api/v1/fivebelow/category", {"path": "tech/headphone-shop", "sort": "price_asc"}),
+        ("/api/v1/fivebelow/categories", {}),
+        ("/api/v1/fivebelow/product", {"slug": FB_SLUG}),
+        (
+            "/api/v1/fivebelow/store-stock",
+            {"store_id": "8116", "latitude": 40.775507, "longitude": -73.91115, "slug": FB_SLUG},
+        ),
+        ("/api/v1/fivebelow/stores", {"state": "TX", "city": "Dallas"}),
+        ("/api/v1/fivebelow/store", {"url": FB_STORE_URL}),
+        ("/api/v1/fivebelow/suggestions", {"query": "slime"}),
+    ]
+
+
+def test_gap16_fivebelow_requires_and_one_of():
+    fb = ScavioClient(api_key="sk_test").fivebelow
+    with pytest.raises(TypeError):
+        fb.search()
+    with pytest.raises(TypeError):
+        fb.suggestions()
+    with pytest.raises(TypeError):
+        fb.store_stock(slug=FB_SLUG)
+    with pytest.raises(ScavioError):
+        fb.store_stock("8116", 40.775507, -73.91115)
+    with pytest.raises(ScavioError):
+        fb.category(sort="price_asc")
+    with pytest.raises(ScavioError):
+        fb.product()
+    with pytest.raises(ScavioError):
+        fb.stores(city="Dallas")
+    with pytest.raises(ScavioError):
+        fb.store(store_id="8116")
+
+
+def test_gap16_fivebelow_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    client = AsyncScavioClient(api_key="sk_test")
+    asyncio.run(client.fivebelow.search("headphones"))
+    asyncio.run(client.fivebelow.store_stock(8116, 40.775507, -73.91115, slug=FB_SLUG))
+    asyncio.run(client.fivebelow.categories())
+    assert seen == [
+        ("/api/v1/fivebelow/search", {"query": "headphones"}, 180.0),
+        (
+            "/api/v1/fivebelow/store-stock",
+            {"store_id": 8116, "latitude": 40.775507, "longitude": -73.91115, "slug": FB_SLUG},
+            180.0,
+        ),
+        ("/api/v1/fivebelow/categories", {}, 180.0),
+    ]
+
+
+def test_gap16_fivebelow_keeps_a_longer_client_timeout(monkeypatch):
+    seen: list[float] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(timeout)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ScavioClient(api_key="sk_test", timeout=300.0).fivebelow.suggestions("slime")
+    assert seen == [300.0]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap16_fivebelow_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_FivebelowNamespace", None) or mod._AsyncFivebelowNamespace
+    for method in GAP16_FIVEBELOW:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert "Five Below (fivebelow.com)" in doc, method
