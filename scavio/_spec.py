@@ -67545,9 +67545,18 @@ _FIVEBELOW_PRICES = (
 )
 _FIVEBELOW_ROW = (
     "position, slug, name, url, department, class, price, price_max, currency, on_clearance, "
-    "sticker, order_limit, pickup_eligible, local_delivery, in_stock_online, image, "
-    "variant_count, variants [{sku, style, size, price, price_state, sticker, in_stock_online, "
-    "image}]"
+    "sticker, order_limit, avg_units_sold_past_7_days, avg_units_sold_past_14_days, "
+    "pickup_eligible, local_delivery, in_stock_online, image, variant_count, variants [{sku, "
+    "style, size, price, price_state, sticker, in_stock_online, image}]"
+)
+_FIVEBELOW_UNITS = (
+    "avg_units_sold_past_7_days / avg_units_sold_past_14_days: Five Below's own published "
+    "average units sold over the past 7 / 14 days, as given by the site; Scavio derives nothing "
+    "from them. A number, or null when the site gives none."
+)
+_FIVEBELOW_UNITS_ROWS = (
+    f"{_FIVEBELOW_UNITS} A listing normally carries only the 7-day figure "
+    "(avg_units_sold_past_14_days is then null); product has both."
 )
 _FIVEBELOW_SORTS = "featured (default), best_seller, new_arrivals, price_asc or price_desc"
 _FIVEBELOW_PAGE = Param("page", "Optional[int]", doc="Page (1-42), 24 per page.")
@@ -67578,7 +67587,7 @@ _FIVEBELOW_ENDPOINTS: tuple[Endpoint, ...] = (
             f"has_more, count, products [{{{_FIVEBELOW_ROW}}}], facets [{{name, values [{{value, "
             "count}]}], notes. total is the online listing (items available to ship). "
             "in_stock_online is a flag, not a unit count: exact units come from store_stock. "
-            f"{_FIVEBELOW_PRICES} {_FIVEBELOW_BILL}"
+            f"{_FIVEBELOW_UNITS_ROWS} {_FIVEBELOW_PRICES} {_FIVEBELOW_BILL}"
         ),
         params=(
             Param(
@@ -67603,7 +67612,8 @@ _FIVEBELOW_ENDPOINTS: tuple[Endpoint, ...] = (
             f"page, sorted {_FIVEBELOW_SORTS} (the site's own sort menu). Returns path, url, "
             "name, sort, page, page_size, total, total_pages, has_more, count, products "
             f"[{{{_FIVEBELOW_ROW}}}], facets, notes. The Clearance category lists the items the "
-            f"site marks on_clearance. {_FIVEBELOW_PRICES} An unknown path is a charged 404. "
+            f"site marks on_clearance. {_FIVEBELOW_UNITS_ROWS} {_FIVEBELOW_PRICES} An unknown "
+            "path is a charged 404. "
             f"{_FIVEBELOW_BILL}"
         ),
         params=(
@@ -67659,11 +67669,13 @@ _FIVEBELOW_ENDPOINTS: tuple[Endpoint, ...] = (
         summary=(
             f"One product by slug or link on {_FIVEBELOW_SITE} requested_slug, product {{slug, "
             "name, url, brand, department, sub_department, class, style_number, price_min, "
-            "price_max, currency, on_clearance, description (bullet points), categories [{name, "
+            "price_max, currency, on_clearance, avg_units_sold_past_7_days, "
+            "avg_units_sold_past_14_days, description (bullet points), categories [{name, "
             "level}], variant_count, variants [{sku, upc, price, currency, color, style, size, "
             "product_state, price_state, on_clearance, sticker, order_limit, release_date, "
             "pickup_eligible, local_delivery, age, flavor, images}]}, notes. sku is Five Below's "
-            f"item number. {_FIVEBELOW_PRICES} No reviews (the site has none). An unknown slug is "
+            f"item number. {_FIVEBELOW_UNITS} {_FIVEBELOW_PRICES} No reviews (the site has none). "
+            "An unknown slug is "
             f"a charged 404. {_FIVEBELOW_BILL}"
         ),
         params=(

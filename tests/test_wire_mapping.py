@@ -18577,7 +18577,18 @@ def test_gap16_fivebelow_paths_credits_timeouts():
             r"dataset|machine learning)\b"
         )
         assert not re.search(ai, text), ep.key
-        assert not re.search(r"\b(sold|popular\w*|carts?|vendor|spiders?)\b", text), ep.key
+        banned = r"\b(popular\w*|carts?|vendor|spiders?|estimates?|rank\w*)\b"
+        assert not re.search(banned, text), ep.key
+        # "sold" only as Five Below's own published units-sold figures, returned as given.
+        assert not re.search(r"(?<!units )\bsold\b", text), ep.key
+        if method in ("search", "category", "product"):
+            assert (
+                "five below's own published average units sold over the past 7 / 14 days, "
+                "as given by the site; scavio derives nothing from them"
+            ) in text, ep.key
+            assert "avg_units_sold_past_7_days, avg_units_sold_past_14_days" in text, ep.key
+        else:
+            assert "units sold" not in text, ep.key
         for word in (
             "real-time",
             "real time",
