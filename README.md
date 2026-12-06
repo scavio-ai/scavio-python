@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -192,6 +192,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | T.J. Maxx Products, Categories and Stores (7 endpoints) | Yes | No | No | No |
 | Albertsons, Safeway, Vons, Jewel-Osco and 8 more banners: Products, Departments, Stores, Weekly Ad and Suggestions (6 endpoints) | Yes | No | No | No |
 | Skate Warehouse Products, Categories, Brands and Reviews (6 endpoints) | Yes | No | No | No |
+| Books-A-Million Books, Bargains, Store Stock, Stores, Lists and Reviews (7 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -12314,6 +12315,111 @@ links, from the Holiday Gift Guide and Clearance to Decks (`decks.html`)
 and Complete Skateboards. Failed calls and refused inputs are not
 charged; a not-found is charged.
 
+### 220. Books -- Books-A-Million books, bargains, store stock, lists and reviews
+
+Books-A-Million (booksamillion.com, the US bookstore chain), US only,
+prices in USD. Keyword search (a title, an author or an ISBN), 20 a
+page up to page 500, sorted `relevance` (default), `bestseller`,
+`release_date`, `price_asc` or `price_desc` and filtered with up to 6
+`filters`: a list of `{facet, value}` objects exactly as an earlier
+answer gives them in `facets` (product type, subject, author, format,
+series, price range, age range, language, new releases, each value with
+its count), one value per facet, sent unchanged (a value can contain a
+comma, e.g. the author `Frost, Mark`); `in_stores_only=True` keeps the
+items the site marks as available in its stores. The site counts at
+most 10,000 results (`total_capped` says when that cap is hit). `deals`
+is the same search on the site's Bargains product type (equal to
+`search` with the filter `product_type` = `Bargains`, so a
+`product_type` filter is refused there), bestselling first, with the
+struck-through retail price as shown. One product by `id` (ISBN-13,
+ISBN-10 or the site's id), `isbn` or link (`url`) with the price shown,
+the online, in-store, Millionaire's Club and retail prices and the
+site's own `savings_pct` / `savings_amt` as shown by Books-A-Million
+(online and in-store prices can differ for the same book), ISBN-13,
+ISBN-10, UPC, format, publisher, dates, dimensions, page count, other
+formats, subject paths, online availability, promotions and notices.
+`store_stock` gives the exact copies on hand (`units_on_hand`) at the
+stores within 50 miles of a US ZIP, with each store's status line,
+address, phone, hours and distance; `stores` the stores near a ZIP. The
+site's store locator lists at most 5 stores even when it counts more
+(`total_results` is its count, `count` the stores listed), and
+`units_on_hand` is null for items where the site shows no unit counts
+(some non-book items). `lists` reads a curated list (bestsellers, coming
+soon, staff and seasonal picks) by name or link, every item in the
+site's order. `reviews` gives 10 reviews a page, newest first, with the review summary
+(average, counts, star histogram, share who recommend it, tags); never
+reviewer names or places. Scavio computes no saving of its own.
+Namespace `booksamillion`, 7 endpoints: `search`, `deals`, `product`,
+`store_stock`, `stores`, `lists`, `reviews`. Credits: 1 per call. The
+request timeout is raised to at least 180s on every endpoint (search
+and reviews can take about 15-35 seconds). See the
+[Books-A-Million API
+page](https://scavio.dev/booksamillion-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/booksamillion-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+bam = client.booksamillion
+found = bam.search(
+    "cookbook",
+    filters=[
+        {"facet": "product_type", "value": "Books"},
+        {"facet": "bisac_descriptions", "value": "Courses & Dishes - General"},
+    ],
+    in_stores_only=True,
+)["data"]
+print(found["total"], found["total_capped"], found["total_pages"], [f["name"] for f in found["facets"]])
+for item in found["items"][:3]:
+    print(item["id"], item["title"], item["format"], item["price"], item["availability_text"])
+deals = bam.deals(filters=[{"facet": "bisac_descriptions", "value": "Fantasy - General"}])["data"]
+for item in deals["items"][:3]:
+    print(item["title"], item["format"], item["price"], item["retail_price"])
+author = deals["facets"][1]["values"][0]["filter"]  # {"facet": "authors", "value": "Frost, Mark"}
+print(bam.deals(filters=[author])["data"]["filters_applied"])
+book = bam.product("9780593201886")["data"]
+print(book["title"], book["online_price"], book["store_price"], book["club_price"], book["retail_price"])
+print(book["saving_text"], book["savings_pct"], book["savings_amt"], book["notices"])
+stock = bam.store_stock("32801", id="9780441172719")["data"]
+print(stock["total_results"], stock["count"], stock["stores_with_units"])
+for s in stock["stores"]:
+    print(s["store_id"], s["short_name"], s["distance_mi"], s["availability"], s["units_on_hand"])
+near = bam.stores("30303")["data"]
+print(near["total_results"], [(s["short_name"], s["phone"], s["hours"]) for s in near["stores"][:2]])
+fiction = bam.lists("bestfiction")["data"]
+print(fiction["name"], fiction["count"], [(i["title"], i["price"], i["saving_text"]) for i in fiction["items"][:3]])
+reviews = bam.reviews("9780441172719")["data"]
+print(reviews["summary"]["average_rating"], reviews["summary"]["review_count"], reviews["total_pages"])
+for r in reviews["reviews"][:3]:
+    print(r["rating"], r["title"], r["created_at"], r["would_recommend"], r["verified_buyer"])
+```
+
+Captured in December 2026: a search for "cookbook" filtered to
+`product_type` Books and the subject "Courses & Dishes - General", with
+`in_stores_only=True`, gave a total of 189 in 10 pages of 20 with 6
+facets (New Releases, Format, Series, Author, Price Range, Language),
+led by Best of the Best from Bell's Best Cookbook (paperback, $17.95,
+"In Stock") and Tasting History (hardcover, $32.50). The bargain books
+in "Fantasy - General" were 7, bestselling first, led by Alliance: The
+Paladin Prophecy Book 2 (Bargain - Paperback) at $3.97 with the retail
+price $9.99 struck through, and its Author facet listed the value
+"Frost, Mark". Frank Herbert's Dune Saga 6-Book Boxed Set
+(9780593201886) read $89.60 online and for Millionaire's Club members,
+$112.00 in stores and $112.00 retail, with the site's "Save 20%"
+($22.40) and the notice "Item may not be eligible for special
+discounts or coupons.". For Dune (9780441172719) near ZIP 32801 the
+locator counted 6 stores and listed 5, 4 of them with copies: 0 at
+Kissimmee (The Loop), 14.19 miles away ("OUT OF STOCK"), 3 at Orlando
+(Posner Commons), 4 at Leesburg, 3 at Merritt Island and 3 at Viera.
+Near ZIP 30303 it counted 7 stores and listed 5, nearest Sandy Springs
+at 8.82 miles. The Bestselling Fiction list held 63 items, led by A
+Court of Splintered Harmony (hardcover, $24.00, "Save 25%"). Dune had
+an average rating of 4.78 from 50 ratings and 43 reviews (5 pages of
+10). Failed calls and refused inputs are not charged; a not-found is
+charged.
+
 ## Error Handling
 
 ```python
@@ -12620,6 +12726,7 @@ Scavio works with popular AI/LLM frameworks:
 | T.J. Maxx (`tjmaxx`) | `search`, `category`, `categories`, `product`, `reveal_brand`, `stores`, `store`; tjmaxx.tjx.com, US only, USD, online assortment only (no store prices, store stock or pickup); online prices, `original_price` and the Compare At price as shown by T.J. Maxx; `search` up to 180 a page up to page 200, six sorts and up to 8 `filters` ids from `facets` (sent as a list); `category` by path, N- id or `url` (clearance and new arrivals included); `categories` the main menu; `product` by `style_id` or `url` (optional `color_id`) with the exact units shown as available online per SKU; `reveal_brand` the brand behind a hidden-brand tile; `stores` the directory (US incl. Puerto Rico) by `state`, `city`, `zip` start and `features`, no distance search; `store` by `store_id` or `url` | 1 |
 | Albertsons Companies banners (`albertsons`) | `product`, `department`, `categories`, `stores`, `weekly_ad`, `suggestions`; `banner` safeway (default), vons, pavilions, albertsons, jewelosco, acmemarkets, shaws, starmarket, tomthumb, randalls, carrsqc or haggen; US only, USD; prices as shown by the banner's site to a visitor who is not signed in, the promotion with its own label (Club Card, Member or Sale Price), text and end date; `product` by `product_id` or `url`, priced at the banner's default store (`store_id` in the answer); `department` by `department` or `url` with `store_id`, that store's carousels and aisles; `categories` the departments (with `store_id`, their ids); `stores` by `zip`, nearest first; `weekly_ad` the banner's default store's ad only (no `store_id`); `suggestions` by `query`; no keyword search, deals listings or coupons | 1 |
 | Skate Warehouse (`skatewarehouse`) | `search`, `category`, `product`, `reviews`, `brands`, `categories`; skatewarehouse.com, US only, USD, online only (no store prices or store stock); online prices and the struck-through MSRP as shown by Skate Warehouse; `search` 20, 50 or 100 a page up to page 200, five sorts and up to 8 `filters` as `{facet, value}` objects from `facets` (sent unchanged); `category` by code, category page or `url` (optional `product_type`); `product` by `code` or `url` (optional `color`) with every SKU's price, GTIN-13 and the stock text as shown (`in_stock_units` only for a plain number); `reviews` by `code` or `url`, every review in one answer, no reviewer names; `brands` the brands page; `categories` the menu | 1 |
+| Books-A-Million (`booksamillion`) | `search`, `deals`, `product`, `store_stock`, `stores`, `lists`, `reviews`; booksamillion.com, US only, USD; prices as shown by Books-A-Million (online, in-store, Millionaire's Club and retail, with the site's own savings; online and in-store prices can differ); `search` 20 a page up to page 500, five sorts, up to 6 `filters` as `{facet, value}` objects from `facets` (sent unchanged) and `in_stores_only`, the site's total capped at 10,000 (`total_capped`); `deals` the Bargains product type; `product` by `id`, `isbn` or `url`; `store_stock` exact `units_on_hand` per store within 50 miles of a `zip` (the locator lists at most 5 stores); `stores` near a `zip`; `lists` by `list` or `url`; `reviews` 10 a page, no reviewer names | 1 |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -12817,6 +12924,15 @@ for field-level details.
   reviews never name who wrote them. The request timeout is raised to
   at least 180s on every `skatewarehouse` endpoint. No other method
   changed.
+- **New namespace** (sync and async), 7 endpoints: `booksamillion`
+  (Books-A-Million: search, deals, product, store_stock, stores, lists,
+  reviews; 1 credit each). booksamillion.com, US only, USD; prices and
+  the site's own savings as shown by Books-A-Million (online, in-store,
+  Millionaire's Club and retail); `filters` are `{facet, value}` objects
+  sent unchanged; `store_stock` gives the exact copies on hand per store
+  near a ZIP; reviews never name who wrote them. The request timeout is
+  raised to at least 180s on every `booksamillion` endpoint. No other
+  method changed.
 
 ### Changed in 0.121.0
 

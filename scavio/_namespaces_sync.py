@@ -257,6 +257,7 @@ __all__ = [
     "_TjmaxxNamespace",
     "_AlbertsonsNamespace",
     "_SkatewarehouseNamespace",
+    "_BooksamillionNamespace",
 ]
 
 class _GoogleNamespace:
@@ -48448,3 +48449,154 @@ class _SkatewarehouseNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("skatewarehouse_categories", {}, extra)
+
+class _BooksamillionNamespace:
+    """Books-A-Million (booksamillion.com, the US bookstore chain; US only, USD): search, deals, product, store_stock, stores, lists and reviews endpoints; prices as shown by Books-A-Million (online, in-store, Millionaire's Club and retail, with the site's own savings), the site's own sorts and filters, the bargain books, the copies on hand at its stores near a ZIP, store details, its curated lists and a product's reviews (no reviewer names). 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        sort: Optional[Literal["relevance", "bestseller", "release_date", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        filters: Optional[list[dict[str, str]]] = None,
+        in_stores_only: Optional[bool] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search Books-A-Million (booksamillion.com, the US bookstore chain), US only, prices in USD. Scavio fetches the public Books-A-Million pages on request. Keywords, sorted (relevance, bestselling, release date, price), filtered (product type, subject, author, format, series, price range, age range, language, new releases, available in stores) and paged (20 a page). Returns retailer, country, currency, query, page, page_size (20), total (the site's count, capped at 10,000 by the site: total_capped), total_pages, has_more, count, sort, filters_applied, in_stores_only, items (position, id, isbn13, title, format, authors, availability_text, availability_detail, price, retail_price, publish_date, url, image), facets [{name, facet, values [{value, label, count, filter}]}] (send filter back in filters), notes. Prices are Books-A-Million's own in USD, as its site shows them; online and in-store prices can differ. Scavio computes nothing from them. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, a title, an author or an ISBN, e.g. dune.
+            sort: relevance (default), bestseller, release_date, price_asc or price_desc: the site's sort menu.
+            page: Page (1-500), 20 items a page.
+            filters: Up to 6 filters, one value per facet, exactly as an earlier answer gives them in facets[].values[].filter (product_type, bisac_descriptions, authors, binding, series, our_price, age_range, content_lang, new_releases and others), as a list of {facet, value} objects, e.g. [{"facet": "product_type", "value": "Books"}]. Sent unchanged (a value can contain a comma).
+            in_stores_only: True: items the site marks as available in its stores (its "Available In Stores" switch).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("booksamillion_search", {"query": query, "sort": sort, "page": page, "filters": filters, "in_stores_only": in_stores_only}, extra)
+
+    def deals(
+        self,
+        query: Optional[str] = None,
+        *,
+        sort: Optional[Literal["relevance", "bestseller", "release_date", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        filters: Optional[list[dict[str, str]]] = None,
+        in_stores_only: Optional[bool] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Books-A-Million's bargain books: the site's search filtered to its Bargains product type (the same as search with the filter product_type = Bargains; a product_type filter is refused here), bestselling first, with the retail price struck through as shown, on Books-A-Million (booksamillion.com, the US bookstore chain), US only, prices in USD. Scavio fetches the public Books-A-Million pages on request. Sorted, filtered (subject, format, author) and paged like search. Returns retailer, country, currency, query, page, page_size (20), total (the site's count, capped at 10,000 by the site: total_capped), total_pages, has_more, count, sort, filters_applied, in_stores_only, items (position, id, isbn13, title, format, authors, availability_text, availability_detail, price, retail_price, publish_date, url, image), facets [{name, facet, values [{value, label, count, filter}]}] (send filter back in filters), notes. Prices are Books-A-Million's own in USD, as its site shows them; online and in-store prices can differ. Scavio computes nothing from them. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords within the bargain books (default "Bargains", as the site's own bargain links search).
+            sort: bestseller (default), relevance, release_date, price_asc or price_desc: the site's sort menu.
+            page: Page (1-500), 20 items a page.
+            filters: Up to 6 filters, one value per facet, exactly as an earlier answer gives them in facets[].values[].filter (product_type, bisac_descriptions, authors, binding, series, our_price, age_range, content_lang, new_releases and others), as a list of {facet, value} objects, e.g. [{"facet": "product_type", "value": "Books"}]. Sent unchanged (a value can contain a comma).
+            in_stores_only: True: items the site marks as available in its stores (its "Available In Stores" switch).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("booksamillion_deals", {"query": query, "sort": sort, "page": page, "filters": filters, "in_stores_only": in_stores_only}, extra)
+
+    def product(
+        self,
+        id: Optional[str] = None,
+        *,
+        isbn: Optional[str] = None,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Books-A-Million product by id (ISBN-13, ISBN-10 or the site's id) or link, on Books-A-Million (booksamillion.com, the US bookstore chain), US only, prices in USD. Scavio fetches the public Books-A-Million pages on request. Returns requested_id, id, title, authors, format, image, url, our_price, online_price, store_price, club_price (Millionaire's Club member price), retail_price, savings_pct, savings_amt, club_savings_pct, club_savings_amt (the site's own, as shown), price_text, retail_price_text, saving_text, promotions, notices, availability_text (online), isbn13, isbn10, upc, publisher, publish_date, release_date, dimensions, shipping_weight, page_count, details [{name, value}], other_formats [{format, id, price, url, current}], marketplace_text, categories [{path, subject}], notes. Prices are Books-A-Million's own in USD, as its site shows them; online and in-store prices can differ. Scavio computes nothing from them. An unknown product is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: A Books-A-Million product id: an ISBN-13 or ISBN-10 for books, or the id in a product link (items[].id, e.g. K9337369057699 for a movie), e.g. 9780441172719.
+            isbn: Same as id (an ISBN-13 or ISBN-10).
+            url: A booksamillion.com product link (items[].url) instead of id.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("booksamillion_product", {"id": id, "isbn": isbn, "url": url}, extra)
+
+    def store_stock(
+        self,
+        zip: str,
+        *,
+        id: Optional[str] = None,
+        isbn: Optional[str] = None,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Copies on hand at the Books-A-Million stores within 50 miles of a US ZIP for one product (ISBN-13, ISBN-10 or the site's id), as the product page's In-Store Pickup check shows them, on Books-A-Million (booksamillion.com, the US bookstore chain), US only, prices in USD. Scavio fetches the public Books-A-Million pages on request. Returns requested_id, id, zip, radius_mi, product {pid, sku, title, authors, retail_price, page_count, publish_date, is_isbn, url, image}, total_results, count, stores_with_units, stores [{store_id, name, short_name, address {line1, line2, city, state, postal_code, country}, latitude, longitude, phone, hours, time_zone, distance_mi, availability, availability_details, units_on_hand}], notes. units_on_hand is the store's count exactly as the site gives it (null when the site shows no unit counts, as for some non-book items). total_results is the site's own count within 50 miles; its store locator lists at most 5 stores (count) even when it counts more. An unknown product or ZIP is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            zip: A 5-digit US ZIP code, e.g. 35203.
+            id: A Books-A-Million product id: an ISBN-13 or ISBN-10 for books, or the id in a product link (items[].id, e.g. K9337369057699 for a movie), e.g. 9780441172719.
+            isbn: Same as id (an ISBN-13 or ISBN-10).
+            url: A booksamillion.com product link (items[].url) instead of id.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("booksamillion_store_stock", {"zip": zip, "id": id, "isbn": isbn, "url": url}, extra)
+
+    def stores(
+        self,
+        zip: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Books-A-Million stores within 50 miles of a US ZIP, nearest first, on Books-A-Million (booksamillion.com, the US bookstore chain), US only, prices in USD. Scavio fetches the public Books-A-Million pages on request. Returns zip, radius_mi, total_results, count, stores [{store_id, name, short_name, address {line1, line2, city, state, postal_code, country}, latitude, longitude, phone, hours, time_zone, distance_mi}], notes. total_results is the site's own count within 50 miles; its store locator lists at most 5 stores (count) even when it counts more. An unknown ZIP is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            zip: A 5-digit US ZIP code, e.g. 35203.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("booksamillion_stores", {"zip": zip}, extra)
+
+    def lists(
+        self,
+        list: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Books-A-Million curated list (bestsellers, coming soon, staff and seasonal picks) by name or link, every item in the site's order, on Books-A-Million (booksamillion.com, the US bookstore chain), US only, prices in USD. Scavio fetches the public Books-A-Million pages on request. Returns list, url, name, heading, count, items [{position, id, title, authors, format, price, saving_text, url, image}], notes. Prices are Books-A-Million's own in USD, as its site shows them; online and in-store prices can differ. Scavio computes nothing from them. An unknown list is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            list: A Books-A-Million list name as its links write it (features?cat=<list>): e.g. "bestfiction", "bestnonfiction", "bestkids", "bestteen", "upcoming-kids", "upcoming-teen", "manga-boxed".
+            url: A booksamillion.com list link (https://www.booksamillion.com/features?cat=<list>) instead of list.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("booksamillion_lists", {"list": list, "url": url}, extra)
+
+    def reviews(
+        self,
+        id: Optional[str] = None,
+        *,
+        isbn: Optional[str] = None,
+        url: Optional[str] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Customer reviews of one Books-A-Million product (ISBN-13, ISBN-10 or the site's id), 10 a page, newest first, on Books-A-Million (booksamillion.com, the US bookstore chain), US only, prices in USD. Scavio fetches the public Books-A-Million pages on request. Returns requested_id, id, page, page_size, total, total_pages, has_more, count, summary {average_rating, rating_count, review_count, rating_histogram, recommended_ratio, tags}, reviews [{review_id, rating, title, text, created_at, would_recommend, verified_buyer, staff_reviewer, disclosure, helpful_votes, not_helpful_votes, photo_count}], notes. No reviewer names or places. An unknown product is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: A Books-A-Million product id: an ISBN-13 or ISBN-10 for books, or the id in a product link (items[].id, e.g. K9337369057699 for a movie), e.g. 9780441172719.
+            isbn: Same as id (an ISBN-13 or ISBN-10).
+            url: A booksamillion.com product link (items[].url) instead of id.
+            page: Review page (1-200), 10 reviews a page (default 1).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("booksamillion_reviews", {"id": id, "isbn": isbn, "url": url, "page": page}, extra)

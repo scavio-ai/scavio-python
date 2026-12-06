@@ -20626,3 +20626,329 @@ def test_gap17_skatewarehouse_docstrings_state_the_credits(module):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
         assert "Skate Warehouse (skatewarehouse.com, the US online skate shop)" in doc, method
+
+
+# --- gap batch 17 2026-12-06: Books-A-Million ---
+
+GAP17_BOOKSAMILLION = {
+    "search": "search",
+    "deals": "deals",
+    "product": "product",
+    "store_stock": "store-stock",
+    "stores": "stores",
+    "lists": "lists",
+    "reviews": "reviews",
+}
+GAP17_BOOKSAMILLION_ONE_OF = {
+    "booksamillion_product": (("id", "isbn", "url"),),
+    "booksamillion_store_stock": (("id", "isbn", "url"),),
+    "booksamillion_reviews": (("id", "isbn", "url"),),
+    "booksamillion_lists": (("list", "url"),),
+}
+
+
+def test_gap17_booksamillion_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 180 s floor, one-of and copy rules."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "booksamillion"}
+    assert sorted(eps) == sorted(GAP17_BOOKSAMILLION)
+    for method, segment in GAP17_BOOKSAMILLION.items():
+        ep = eps[method]
+        assert ep.key == f"booksamillion_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/booksamillion/{segment}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.min_timeout == 180.0, ep.key
+        one_of = GAP17_BOOKSAMILLION_ONE_OF.get(ep.key, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset|machine learning)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        for word in (
+            "2nd & charles",
+            "market value",
+            "real price",
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "allow 180",
+            "answers in",
+            "official",
+            "discount",
+            "cheap",
+            "up to 25",
+        ):
+            assert word not in text, (ep.key, word)
+        assert (
+            "books-a-million (booksamillion.com, the us bookstore chain), us only, prices in usd"
+            in text
+        ), ep.key
+        assert "scavio fetches the public books-a-million pages on request" in text, ep.key
+    for method in ("search", "deals", "product", "lists"):
+        summary = eps[method].summary
+        assert "online and in-store prices can differ. Scavio computes nothing" in summary, method
+    for method in ("search", "deals"):
+        assert "capped at 10,000 by the site: total_capped" in eps[method].summary, method
+    assert "the same as search with the filter product_type = Bargains" in eps["deals"].summary
+    assert "a product_type filter is refused here" in eps["deals"].summary
+    product = eps["product"].summary
+    for field in (
+        "our_price",
+        "online_price",
+        "store_price",
+        "club_price (Millionaire's Club member price)",
+        "retail_price",
+        "savings_pct",
+        "savings_amt",
+        "club_savings_pct",
+        "club_savings_amt",
+    ):
+        assert field in product, field
+    stock = eps["store_stock"].summary
+    assert "units_on_hand" in stock
+    assert "null when the site shows no unit counts" in stock
+    for method in ("store_stock", "stores"):
+        assert "lists at most 5 stores (count) even when it counts more" in eps[method].summary
+        assert "within 50 miles of a US ZIP" in eps[method].summary
+    assert "No reviewer names or places" in eps["reviews"].summary
+
+
+def test_gap17_booksamillion_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "booksamillion"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def pos(ep):
+        return [p.name for p in ep.positional_optional_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    listing = {"page", "sort", "filters", "in_stores_only"}
+    assert req(eps["search"]) == ["query"]
+    assert req(eps["store_stock"]) == ["zip"]
+    assert req(eps["stores"]) == ["zip"]
+    for method in ("deals", "product", "lists", "reviews"):
+        assert req(eps[method]) == [], method
+    assert pos(eps["deals"]) == ["query"]
+    assert pos(eps["lists"]) == ["list"]
+    for method in ("product", "reviews"):
+        assert pos(eps[method]) == ["id"], method
+    for method in ("search", "store_stock", "stores"):
+        assert pos(eps[method]) == [], method
+    assert names(eps["search"]) == {"query"} | listing
+    assert names(eps["deals"]) == {"query"} | listing
+    assert names(eps["product"]) == {"id", "isbn", "url"}
+    assert names(eps["store_stock"]) == {"zip", "id", "isbn", "url"}
+    assert names(eps["stores"]) == {"zip"}
+    assert names(eps["lists"]) == {"list", "url"}
+    assert names(eps["reviews"]) == {"id", "isbn", "url", "page"}
+    for ep in eps.values():
+        for p in ep.params:
+            assert p.wire_field == p.name, (ep.key, p.name)
+    for method in ("search", "deals"):
+        assert ann(eps[method], "sort") == (
+            'Optional[Literal["relevance", "bestseller", "release_date", "price_asc", '
+            '"price_desc"]]'
+        )
+        assert ann(eps[method], "page") == "Optional[int]"
+        assert ann(eps[method], "filters") == "Optional[list[dict[str, str]]]"
+        assert ann(eps[method], "in_stores_only") == "Optional[bool]"
+    assert ann(eps["search"], "query") == "str"
+    assert ann(eps["deals"], "query") == "Optional[str]"
+    assert ann(eps["store_stock"], "zip") == "str"
+    assert ann(eps["stores"], "zip") == "str"
+    assert ann(eps["reviews"], "page") == "Optional[int]"
+    for method in ("product", "store_stock", "reviews"):
+        for name in ("id", "isbn", "url"):
+            assert ann(eps[method], name) == "Optional[str]", (method, name)
+
+
+BAM_ID = "9780441172719"
+BAM_URL = "https://www.booksamillion.com/p/Dune/Frank-Herbert/9780441172719"
+BAM_LIST_URL = "https://www.booksamillion.com/features?cat=bestfiction"
+BAM_FILTERS = [
+    {"facet": "product_type", "value": "Books"},
+    {"facet": "bisac_descriptions", "value": "Courses & Dishes - General"},
+]
+BAM_AUTHOR = {"facet": "authors", "value": "Frost, Mark"}
+GAP17_BOOKSAMILLION_WIRE = [
+    ("search", {"query": "dune"}, {"query": "dune"}),
+    (
+        "search",
+        {
+            "query": "cookbook",
+            "sort": "price_asc",
+            "page": 2,
+            "filters": BAM_FILTERS,
+            "in_stores_only": True,
+        },
+        {
+            "query": "cookbook",
+            "sort": "price_asc",
+            "page": 2,
+            "filters": BAM_FILTERS,
+            "in_stores_only": True,
+        },
+    ),
+    ("deals", {}, {}),
+    (
+        "deals",
+        {"query": "fantasy", "sort": "release_date", "filters": [BAM_AUTHOR], "page": 3},
+        {"query": "fantasy", "sort": "release_date", "filters": [BAM_AUTHOR], "page": 3},
+    ),
+    ("product", {"id": "9780593201886"}, {"id": "9780593201886"}),
+    ("product", {"isbn": "0441172717"}, {"isbn": "0441172717"}),
+    ("product", {"url": BAM_URL}, {"url": BAM_URL}),
+    ("store_stock", {"zip": "32801", "id": BAM_ID}, {"zip": "32801", "id": BAM_ID}),
+    ("store_stock", {"zip": "35203", "url": BAM_URL}, {"zip": "35203", "url": BAM_URL}),
+    ("stores", {"zip": "30303"}, {"zip": "30303"}),
+    ("lists", {"list": "bestfiction"}, {"list": "bestfiction"}),
+    ("lists", {"url": BAM_LIST_URL}, {"url": BAM_LIST_URL}),
+    ("reviews", {"id": BAM_ID}, {"id": BAM_ID}),
+    ("reviews", {"isbn": BAM_ID, "page": 2}, {"isbn": BAM_ID, "page": 2}),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs", "body"), GAP17_BOOKSAMILLION_WIRE)
+def test_gap17_booksamillion_wire(method, kwargs, body, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.booksamillion, method)(**kwargs)
+    assert seen == [(f"/api/v1/booksamillion/{GAP17_BOOKSAMILLION[method]}", body, 180.0)]
+
+
+def test_gap17_booksamillion_every_endpoint_has_a_wire_case():
+    assert {m for m, _, _ in GAP17_BOOKSAMILLION_WIRE} == set(GAP17_BOOKSAMILLION)
+
+
+def test_gap17_booksamillion_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    bam = ScavioClient(api_key="sk_test").booksamillion
+    bam.search("cookbook", sort="bestseller")
+    bam.deals("fantasy")
+    bam.product("9780593201886")
+    bam.store_stock("32801", id=BAM_ID)
+    bam.stores("30303")
+    bam.lists("bestfiction")
+    bam.reviews(BAM_ID, page=2)
+    assert seen == [
+        ("/api/v1/booksamillion/search", {"query": "cookbook", "sort": "bestseller"}),
+        ("/api/v1/booksamillion/deals", {"query": "fantasy"}),
+        ("/api/v1/booksamillion/product", {"id": "9780593201886"}),
+        ("/api/v1/booksamillion/store-stock", {"zip": "32801", "id": BAM_ID}),
+        ("/api/v1/booksamillion/stores", {"zip": "30303"}),
+        ("/api/v1/booksamillion/lists", {"list": "bestfiction"}),
+        ("/api/v1/booksamillion/reviews", {"id": BAM_ID, "page": 2}),
+    ]
+
+
+def test_gap17_booksamillion_filters_sent_unchanged(monkeypatch):
+    """{facet, value} objects go out as given: a value with a comma is never split."""
+    seen: list[dict] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(json)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    filters = [
+        {"facet": "authors", "value": "Frost, Mark"},
+        {"facet": "binding", "value": "Bargain - Paperback"},
+        {"facet": "our_price", "value": "10-25"},
+    ]
+    ScavioClient(api_key="sk_test").booksamillion.deals(filters=filters)
+    assert seen == [{"filters": filters}]
+    assert seen[0]["filters"][0]["value"] == "Frost, Mark"
+    assert len(seen[0]["filters"]) == 3
+
+
+def test_gap17_booksamillion_requires_and_one_of():
+    bam = ScavioClient(api_key="sk_test").booksamillion
+    with pytest.raises(TypeError):
+        bam.search()
+    with pytest.raises(TypeError):
+        bam.stores()
+    with pytest.raises(TypeError):
+        bam.store_stock(id=BAM_ID)
+    with pytest.raises(ScavioError):
+        bam.store_stock("32801")
+    with pytest.raises(ScavioError):
+        bam.product()
+    with pytest.raises(ScavioError):
+        bam.reviews(page=2)
+    with pytest.raises(ScavioError):
+        bam.lists()
+
+
+def test_gap17_booksamillion_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    client = AsyncScavioClient(api_key="sk_test")
+    asyncio.run(client.booksamillion.search("cookbook", filters=BAM_FILTERS, in_stores_only=True))
+    asyncio.run(client.booksamillion.store_stock("32801", isbn=BAM_ID))
+    asyncio.run(client.booksamillion.lists(url=BAM_LIST_URL))
+    assert seen == [
+        (
+            "/api/v1/booksamillion/search",
+            {"query": "cookbook", "filters": BAM_FILTERS, "in_stores_only": True},
+            180.0,
+        ),
+        ("/api/v1/booksamillion/store-stock", {"zip": "32801", "isbn": BAM_ID}, 180.0),
+        ("/api/v1/booksamillion/lists", {"url": BAM_LIST_URL}, 180.0),
+    ]
+
+
+def test_gap17_booksamillion_keeps_a_longer_client_timeout(monkeypatch):
+    seen: list[float] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(timeout)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ScavioClient(api_key="sk_test", timeout=300.0).booksamillion.stores("30303")
+    assert seen == [300.0]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap17_booksamillion_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_BooksamillionNamespace", None) or mod._AsyncBooksamillionNamespace
+    for method in GAP17_BOOKSAMILLION:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert "Books-A-Million (booksamillion.com, the US bookstore chain)" in doc, method

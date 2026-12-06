@@ -69397,6 +69397,263 @@ _SKATEWAREHOUSE_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== gap batch 17 2026-12-06: Books-A-Million ======
+# From backend src/routes/booksamillion.ts (each OpenAPI description is the summary and each schema field
+# description the param doc; the "Answers in about ... allow 180 s" sentences dropped, the bill line read as
+# "Costs 1 credit") and src/lib/credit-costs.ts booksamillionCreditCost (1 credit on every endpoint).
+# Books-A-Million (booksamillion.com), US only, USD. The wire key is query (not q), so it is exposed as is.
+# filters are {facet, value} objects sent unchanged as a list (a value can contain a comma). product and
+# reviews take id (positional), isbn or url; store_stock takes zip (required) and id, isbn or url (one_of;
+# with id and url naming different products the server answers 400). Timeout floor 180 s on every endpoint.
+
+_BAM_SITE = (
+    "Books-A-Million (booksamillion.com, the US bookstore chain), US only, prices in USD. "
+    "Scavio fetches the public Books-A-Million pages on request."
+)
+_BAM_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_BAM_PRICES = (
+    "Prices are Books-A-Million's own in USD, as its site shows them; online and in-store prices "
+    "can differ. Scavio computes nothing from them."
+)
+_BAM_ITEM = (
+    "position, id, isbn13, title, format, authors, availability_text, availability_detail, price, "
+    "retail_price, publish_date, url, image"
+)
+_BAM_LIST = (
+    "retailer, country, currency, query, page, page_size (20), total (the site's count, capped at "
+    "10,000 by the site: total_capped), total_pages, has_more, count, sort, filters_applied, "
+    f"in_stores_only, items ({_BAM_ITEM}), facets [{{name, facet, values [{{value, label, count, "
+    "filter}]}] (send filter back in filters), notes"
+)
+_BAM_STORE = (
+    "store_id, name, short_name, address {line1, line2, city, state, postal_code, country}, "
+    "latitude, longitude, phone, hours, time_zone, distance_mi"
+)
+_BAM_LOCATOR = (
+    "total_results is the site's own count within 50 miles; its store locator lists at most 5 "
+    "stores (count) even when it counts more."
+)
+_BAM_LIST_PARAMS = (
+    _int("page", "Page (1-500), 20 items a page."),
+    Param(
+        "filters",
+        "Optional[list[dict[str, str]]]",
+        doc=(
+            "Up to 6 filters, one value per facet, exactly as an earlier answer gives them in "
+            "facets[].values[].filter (product_type, bisac_descriptions, authors, binding, series, "
+            "our_price, age_range, content_lang, new_releases and others), as a list of {facet, "
+            'value} objects, e.g. [{"facet": "product_type", "value": "Books"}]. Sent unchanged (a '
+            "value can contain a comma)."
+        ),
+    ),
+    _bool(
+        "in_stores_only",
+        'True: items the site marks as available in its stores (its "Available In Stores" '
+        "switch).",
+    ),
+)
+_BAM_SORT_CHOICES = ("relevance", "bestseller", "release_date", "price_asc", "price_desc")
+_BAM_ID = Param(
+    "id",
+    "Optional[str]",
+    positional=True,
+    doc=(
+        "A Books-A-Million product id: an ISBN-13 or ISBN-10 for books, or the id in a product "
+        "link (items[].id, e.g. K9337369057699 for a movie), e.g. 9780441172719."
+    ),
+)
+_BAM_ID_KW = Param("id", "Optional[str]", doc=_BAM_ID.doc)
+_BAM_ISBN = _str("isbn", "Same as id (an ISBN-13 or ISBN-10).")
+_BAM_URL = _str("url", "A booksamillion.com product link (items[].url) instead of id.")
+_BAM_ZIP = Param("zip", "str", required=True, doc="A 5-digit US ZIP code, e.g. 35203.")
+
+_BOOKSAMILLION_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="booksamillion_search",
+        namespace="booksamillion",
+        method="search",
+        http="POST",
+        path="/api/v1/booksamillion/search",
+        summary=(
+            f"Search {_BAM_SITE} Keywords, sorted (relevance, bestselling, release date, price), "
+            "filtered (product type, subject, author, format, series, price range, age range, "
+            "language, new releases, available in stores) and paged (20 a page). Returns "
+            f"{_BAM_LIST}. {_BAM_PRICES} {_BAM_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Keywords, a title, an author or an ISBN, e.g. dune.",
+            ),
+            _lit(
+                "sort",
+                _BAM_SORT_CHOICES,
+                "relevance (default), bestseller, release_date, price_asc or price_desc: the "
+                "site's sort menu.",
+            ),
+            *_BAM_LIST_PARAMS,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="booksamillion_deals",
+        namespace="booksamillion",
+        method="deals",
+        http="POST",
+        path="/api/v1/booksamillion/deals",
+        summary=(
+            "Books-A-Million's bargain books: the site's search filtered to its Bargains product "
+            "type (the same as search with the filter product_type = Bargains; a product_type "
+            "filter is refused here), bestselling first, with the retail price struck through as "
+            f"shown, on {_BAM_SITE} Sorted, filtered (subject, format, author) and paged like "
+            f"search. Returns {_BAM_LIST}. {_BAM_PRICES} {_BAM_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    'Keywords within the bargain books (default "Bargains", as the site\'s own '
+                    "bargain links search)."
+                ),
+            ),
+            _lit(
+                "sort",
+                _BAM_SORT_CHOICES,
+                "bestseller (default), relevance, release_date, price_asc or price_desc: the "
+                "site's sort menu.",
+            ),
+            *_BAM_LIST_PARAMS,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="booksamillion_product",
+        namespace="booksamillion",
+        method="product",
+        http="POST",
+        path="/api/v1/booksamillion/product",
+        summary=(
+            "One Books-A-Million product by id (ISBN-13, ISBN-10 or the site's id) or link, on "
+            f"{_BAM_SITE} Returns requested_id, id, title, authors, format, image, url, "
+            "our_price, online_price, store_price, club_price (Millionaire's Club member price), "
+            "retail_price, savings_pct, savings_amt, club_savings_pct, club_savings_amt (the "
+            "site's own, as shown), price_text, retail_price_text, saving_text, promotions, "
+            "notices, availability_text (online), isbn13, isbn10, upc, publisher, publish_date, "
+            "release_date, dimensions, shipping_weight, page_count, details [{name, value}], "
+            "other_formats [{format, id, price, url, current}], marketplace_text, categories "
+            f"[{{path, subject}}], notes. {_BAM_PRICES} An unknown product is a charged 404. "
+            f"{_BAM_BILL}"
+        ),
+        params=(_BAM_ID, _BAM_ISBN, _BAM_URL),
+        one_of=(("id", "isbn", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="booksamillion_store_stock",
+        namespace="booksamillion",
+        method="store_stock",
+        http="POST",
+        path="/api/v1/booksamillion/store-stock",
+        summary=(
+            "Copies on hand at the Books-A-Million stores within 50 miles of a US ZIP for one "
+            "product (ISBN-13, ISBN-10 or the site's id), as the product page's In-Store Pickup "
+            f"check shows them, on {_BAM_SITE} Returns requested_id, id, zip, radius_mi, product "
+            "{pid, sku, title, authors, retail_price, page_count, publish_date, is_isbn, url, "
+            "image}, total_results, count, stores_with_units, stores "
+            f"[{{{_BAM_STORE}, availability, availability_details, units_on_hand}}], notes. "
+            "units_on_hand is the store's count exactly as the site gives it (null when the site "
+            f"shows no unit counts, as for some non-book items). {_BAM_LOCATOR} An unknown "
+            f"product or ZIP is a charged 404. {_BAM_BILL}"
+        ),
+        params=(_BAM_ZIP, _BAM_ID_KW, _BAM_ISBN, _BAM_URL),
+        one_of=(("id", "isbn", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="booksamillion_stores",
+        namespace="booksamillion",
+        method="stores",
+        http="POST",
+        path="/api/v1/booksamillion/stores",
+        summary=(
+            f"Books-A-Million stores within 50 miles of a US ZIP, nearest first, on {_BAM_SITE} "
+            f"Returns zip, radius_mi, total_results, count, stores [{{{_BAM_STORE}}}], notes. "
+            f"{_BAM_LOCATOR} An unknown ZIP is a charged 404. {_BAM_BILL}"
+        ),
+        params=(_BAM_ZIP,),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="booksamillion_lists",
+        namespace="booksamillion",
+        method="lists",
+        http="POST",
+        path="/api/v1/booksamillion/lists",
+        summary=(
+            "One Books-A-Million curated list (bestsellers, coming soon, staff and seasonal "
+            f"picks) by name or link, every item in the site's order, on {_BAM_SITE} Returns "
+            "list, url, name, heading, count, items [{position, id, title, authors, format, "
+            f"price, saving_text, url, image}}], notes. {_BAM_PRICES} An unknown list is a "
+            f"charged 404. {_BAM_BILL}"
+        ),
+        params=(
+            Param(
+                "list",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A Books-A-Million list name as its links write it (features?cat=<list>): "
+                    'e.g. "bestfiction", "bestnonfiction", "bestkids", "bestteen", '
+                    '"upcoming-kids", "upcoming-teen", "manga-boxed".'
+                ),
+            ),
+            _str(
+                "url",
+                "A booksamillion.com list link (https://www.booksamillion.com/features?cat=<list>) "
+                "instead of list.",
+            ),
+        ),
+        one_of=(("list", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="booksamillion_reviews",
+        namespace="booksamillion",
+        method="reviews",
+        http="POST",
+        path="/api/v1/booksamillion/reviews",
+        summary=(
+            "Customer reviews of one Books-A-Million product (ISBN-13, ISBN-10 or the site's id), "
+            f"10 a page, newest first, on {_BAM_SITE} Returns requested_id, id, page, page_size, "
+            "total, total_pages, has_more, count, summary {average_rating, rating_count, "
+            "review_count, rating_histogram, recommended_ratio, tags}, reviews [{review_id, "
+            "rating, title, text, created_at, would_recommend, verified_buyer, staff_reviewer, "
+            "disclosure, helpful_votes, not_helpful_votes, photo_count}], notes. No reviewer "
+            f"names or places. An unknown product is a charged 404. {_BAM_BILL}"
+        ),
+        params=(
+            _BAM_ID,
+            _BAM_ISBN,
+            _BAM_URL,
+            _int("page", "Review page (1-200), 10 reviews a page (default 1)."),
+        ),
+        one_of=(("id", "isbn", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -87080,6 +87337,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_TJMAXX_ENDPOINTS,
     *_ALBERTSONS_ENDPOINTS,
     *_SKATEWAREHOUSE_ENDPOINTS,
+    *_BOOKSAMILLION_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -94142,6 +94400,7 @@ NAMESPACES: tuple[str, ...] = (
     "tjmaxx",
     "albertsons",
     "skatewarehouse",
+    "booksamillion",
 )
 
 

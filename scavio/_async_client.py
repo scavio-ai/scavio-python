@@ -42,6 +42,7 @@ from ._namespaces_async import (
     _AsyncBolcomNamespace,
     _AsyncBonanzaNamespace,
     _AsyncBookingNamespace,
+    _AsyncBooksamillionNamespace,
     _AsyncBootsNamespace,
     _AsyncBoticarioNamespace,
     _AsyncBringatrailerNamespace,
@@ -560,6 +561,7 @@ class AsyncScavioClient:
         self.tjmaxx = _AsyncTjmaxxNamespace(self)
         self.albertsons = _AsyncAlbertsonsNamespace(self)
         self.skatewarehouse = _AsyncSkatewarehouseNamespace(self)
+        self.booksamillion = _AsyncBooksamillionNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------
