@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -196,6 +196,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Disney Store Search, Listings, Products, Availability, Suggestions, Reviews and Menu (7 endpoints) | Yes | No | No | No |
 | Build-A-Bear Search, Listings, Products, Workshops, Workshop Availability, Suggestions and Menu (7 endpoints) | Yes | No | No | No |
 | Hallmark Search, Listings, Products, Stores, Store Availability, Reviews, Suggestions and Menu (8 endpoints) | Yes | No | No | No |
+| Entertainment Earth Search, Listings, Products, Categories, Deals, Drop Zone and Suggestions (7 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -12697,6 +12698,103 @@ on Snoopy The Perfect Gift Ornament at $20.99, and the Snoopy category.
 The menu held 8 sections and 272 links. Failed calls and refused inputs
 are not charged; a not-found is charged.
 
+### 224. Collectibles, action figures and pre-orders -- Entertainment Earth search, listings, products, categories, deals, Drop Zone and suggestions
+
+Entertainment Earth (entertainmentearth.com, the US store), prices in
+USD (`country` takes `us` only). Keyword search and listing pages (a
+theme, product type, company, character, collection or shop page, or a
+combination, by `path` such as `/s/godzilla/t` or by link) share the
+same controls: the site's seven sorts (`best_sellers`, `price_asc`,
+`price_desc`, `newly_added`, `hot_off_the_truck`, `name_asc`,
+`name_desc`; omitted, the site's default order), `page`, `page_size` of
+60 (default), 99 or 198 (the site's own page sizes), `availability`
+(`in_stock` or `pre_order`) and up to 8 `filters` as a dict of facet
+names to one value or a list of values (several values of one facet
+match any of them), with the names and values from an answer's `facets`
+(`facets[].attribute`, e.g. `Theme`, `Product Type` or `Company`, and
+`options[].value`, each with the site's own count). Values are plain
+text as the facets show them, e.g. `Monsters, Inc.` or `Vinyl Figures`,
+and are sent unchanged: a value with a comma is one value and is never
+split. `applied_filters` is the site's own echo of what it applied; a
+value the site ignored gets a note. A keyword the site answers with one
+of its landing pages returns that page's items and its `landing_page`;
+an item number can land straight on its `product`. Each item carries
+the price and the was price as shown, the site's own stock words
+(`availability`, e.g. In Stock, Sold Out or Estimated to Arrive in
+February 2027), the pre-order `arrival_month` exactly as shown (a month
+and year, never a day) and the site's company, theme, product type and
+character labels. `product` by item number (`sku`) or link gives the
+price, the was price and the site's own savings words as shown, stock
+and pre-order flags, sizes for apparel, the UPC, company, theme, type,
+character, collection, studio, age, country of origin, package size and
+weight, the site's shipping notes and its related items; the site shows
+no reviews. `categories` returns the site's A-Z pages of companies,
+themes, product types or characters (`kind`; `letter` `top` for its Top
+100, `all`, a letter or `#`) with each category's item count as shown.
+`deals` returns the site's deals page with its current offers, or with
+`section="not_mint"` its discounted Not Mint listing with struck
+prices (sorts, paging, filters and availability apply to `not_mint`
+only). `drop_zone` returns the site's Drop Zone launch calendar with the
+date and time (Pacific Time) as shown, without a year. `suggestions`
+returns the search box's own suggestions (shops, themes, collections,
+characters, companies and items); a suggestion's count is the site's own
+field and is not always the listing's total. Prices are as shown by
+Entertainment Earth; Scavio computes no saving. Namespace
+`entertainmentearth`, 7 endpoints: `search`, `listing`, `product`,
+`categories`, `deals`, `drop_zone`, `suggestions`. Credits: 1 per call.
+The request timeout is raised to at least 180s on every endpoint (most
+calls answer in 3 to 15 seconds). See the [Entertainment Earth API
+page](https://scavio.dev/entertainmentearth-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/entertainmentearth-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+ee = client.entertainmentearth
+found = ee.search("black series", sort="price_desc", page_size=99)["data"]
+print(found["total"], found["has_more"], found["landing_page"], [f["attribute"] for f in found["facets"]])
+for item in found["items"][:3]:
+    print(item["sku"], item["name"], item["price"], item["was_price"], item["availability"], item["arrival_month"])
+pops = ee.listing("/s/funko/c", filters={"Theme": "Monsters, Inc.", "Product Type": "Vinyl Figures"})["data"]
+print(pops["total"], pops["applied_filters"], [(i["name"], i["price"], i["arrival_month"]) for i in pops["items"][:3]])
+figure = ee.product("SUP82734Z")["data"]
+print(figure["name"], figure["brand"], figure["price"], figure["was_price"], figure["availability"], figure["arrival_month"])
+print(figure["upc"], figure["studio"], figure["age"], figure["country_of_origin"], figure["package"], figure["free_usa_shipping"])
+print(figure["shipping_notes"], [(s["name"], s["value"]) for s in figure["specs"][:4]], len(figure["also_bought"]))
+themes = ee.categories(kind="theme", letter="g")["data"]
+print(themes["title"], [(c["name"], c["count"], c["path"]) for c in themes["categories"][:5]])
+not_mint = ee.deals(section="not_mint", sort="price_asc")["data"]
+print(not_mint["total"], [(i["name"], i["price"], i["was_price"]) for i in not_mint["items"][:3]])
+calendar = ee.drop_zone()["data"]
+print([(d["status"], d["date"], d["time"], d["label"]) for d in calendar["drops"][:5]])
+typed = ee.suggestions("godz")["data"]
+print([(s["term"], s["type"], s["count"], s["path"], s["query"]) for s in typed["suggestions"]])
+```
+
+Captured in December 2026: "black series" sorted by price, highest
+first, returned 721 items over 11 facets, 99 to a page, led by the Men
+in Black Noisy Cricket Limited Edition 1:1 Scale Prop Replica at
+$494.99, "Estimated to Arrive in January 2027". The Funko company
+listing (`/s/funko/c`) filtered to Theme "Monsters, Inc." and Product
+Type "Vinyl Figures" held 12 items, both values echoed in
+`applied_filters`, led by the Monsters, Inc. 20th Anniversary Mike with
+Mitts Funko Pop! Vinyl Figure #1155 at $14.99, arriving March 2027.
+The Godzilla ULTIMATES! Wave 09 King Ghidorah (Minus Zero) Action Figure
+(SUP82734Z, Super7) read $195, "Estimated to Arrive in February 2027",
+UPC 840418827345, studio Toho International, age 14 +, country of origin China,
+a 3.43 lb package, free USA shipping and 20 related items. The themes
+under G listed 50 entries led by G.I. Joe with 188 items. The Not Mint
+listing, lowest price first, held 339 items, led by the Space Jam: A
+New Legacy White Mamba Funko Pop! Vinyl Figure #1089, Not Mint at $4.80
+with a was price of $11.99. The Drop Zone listed 21 launches: one
+marked "Just Dropped" with its product, then 20 dated from "Monday,
+December 7" to "Thursday, December 31" with times such as "9:00 am PT".
+"godz" suggested the Godzilla shop, the godzilla theme (count 8), a
+collection, a character and 5 items. Failed calls and refused inputs
+are not charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -13007,6 +13105,7 @@ Scavio works with popular AI/LLM frameworks:
 | Disney Store (`disneystore`) | `search`, `listing`, `product`, `availability`, `suggestions`, `reviews`, `categories`; disneystore.com, US only, USD (`country` `us`); prices and was prices as shown by Disney Store; `search` and `listing` (by `path` or `url`) up to 48 a page, four sorts, `on_sale`, `min_price` / `max_price` and up to 6 `filters` as a dict of name to value or list of values from `facets` (sent unchanged), `redirected_to` when the site sends a keyword or path to another listing; `product` by `pid` or `url` with every size and color; `availability` by `pid` or `url` (`options` for a master id): price, was price, sale end date and stock flags (no unit counts); `suggestions` by `query`; `reviews` the newest up to 8, no reviewer names; `categories` the menu | 1 |
 | Build-A-Bear (`buildabear`) | `search`, `listing`, `product`, `stores`, `store_availability`, `suggestions`, `categories`; buildabear.com, the US store, USD (`country` `us`); prices and was prices as shown by Build-A-Bear; `search` and `listing` (by `path` or `url`) up to 48 a page, six sorts, `min_price` / `max_price` and up to 8 `filters` as a dict of the site's refinement ids to a value or list of values from `facets` (sent unchanged), `redirected_to` when the site sends a keyword to a listing; `product` by `pid` (keep the leading zeros) or `url` with pickup flags, promotions and the parts of a gift set; `stores` near a `zip` or `latitude` / `longitude` (15, 30 or 50 miles; Canadian workshops listed with their country); `store_availability` yes or no per nearby workshop (no unit counts); `suggestions` by `query`; `categories` the menu; reviews are not available | 1 |
 | Hallmark (`hallmark`) | `search`, `listing`, `product`, `stores`, `store_availability`, `reviews`, `suggestions`, `categories`; hallmark.com, the US store, USD (`country` `us`); prices, was prices and the site's own discount percent as shown by Hallmark; `search` and `listing` (by `path` or `url`) up to 99 a page, eight sorts, `min_price` / `max_price` and up to 8 `filters` as a dict of the site's refinement ids to a plain-text value or list of values from `facets` (sent unchanged), `redirected_to` when the site sends a keyword to a listing; `units_available_online` is the site's own online unit count; `product` by `pid` (item number) or `url`; `stores` near a `zip` or `latitude` / `longitude`, 8 a page, the site's own 120-mile radius; `store_availability` each nearby store's status as shown (no unit counts); `reviews` 4 a page, four sorts, no reviewer names; `suggestions` by `query`; `categories` the menu; no member prices | 1 |
+| Entertainment Earth (`entertainmentearth`) | `search`, `listing`, `product`, `categories`, `deals`, `drop_zone`, `suggestions`; entertainmentearth.com, the US store, USD (`country` `us`); prices and was prices as shown by Entertainment Earth; `search` and `listing` (by `path` or `url`) 60, 99 or 198 a page, seven sorts, `availability` (`in_stock` / `pre_order`) and up to 8 `filters` as a dict of facet names to a plain-text value or list of values from `facets` (sent unchanged; `applied_filters` is the site's own echo), `landing_page` when the site sends a keyword to a landing page; `arrival_month` is the pre-order month and year as shown (never a day); `product` by `sku` (item number) or `url` with UPC, studio, age, country of origin and package size, no reviews; `categories` the A-Z pages by `kind` and `letter` with counts; `deals` the deals page or `section` `not_mint`; `drop_zone` the launch calendar (date and time as shown, no year); `suggestions` by `query` | 1 |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -13243,6 +13342,17 @@ for field-level details.
   unit counts); `reviews` never names who wrote them. The request
   timeout is raised to at least 180s on every `hallmark` endpoint. No
   other method changed.
+- **New namespace** (sync and async), 7 endpoints: `entertainmentearth`
+  (Entertainment Earth: search, listing, product, categories, deals,
+  drop_zone, suggestions; 1 credit each). entertainmentearth.com, the
+  US store, USD; prices and was prices as shown by Entertainment Earth;
+  `filters` is a dict of facet names (from `facets`) to a plain-text
+  value or a list of values, sent unchanged (a value with a comma stays
+  one value); `arrival_month` is the pre-order month and year as shown;
+  `deals` covers the deals page and the Not Mint listing; `drop_zone`
+  is the site's launch calendar. The request timeout is raised to at
+  least 180s on every `entertainmentearth` endpoint. No other method
+  changed.
 
 ### Changed in 0.121.0
 

@@ -70456,6 +70456,289 @@ _HALLMARK_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== gap batch 17 2026-12-06: Entertainment Earth ======
+# From backend src/routes/entertainmentearth.ts (each OpenAPI description is the summary and each schema field
+# description the param doc; the "allow 180 s" sentences dropped, the bill line read as "Costs 1 credit") and
+# src/lib/credit-costs.ts entertainmentearthCreditCost (1 credit on every endpoint). Entertainment Earth
+# (entertainmentearth.com, the US store), USD: country takes "us" only. The wire key is query (not q), so it is
+# exposed as is. filters is {facet name: value or [values]} sent unchanged (names are facets[].attribute such as
+# Theme or Product Type; values are plain text as the facets show them, e.g. Monsters, Inc. or Vinyl Figures; a
+# value with a comma is one value and the price band $251+ keeps its plus: never split, encode or decode).
+# page_size is the site's own 60 / 99 / 198 (int literals). listing takes path (positional) or url (one_of; the
+# server rejects both); product takes sku (positional) or url (one_of; with both naming different products the
+# server answers 400). deals: sort, page, page_size, filters and availability apply to section not_mint only (the
+# server refuses them on the deals page). The module prefix is _ENTE_ (no other namespace uses it). Timeout floor
+# 180 s on every endpoint.
+
+_ENTE_SITE = (
+    "Entertainment Earth (entertainmentearth.com, the US store), prices in USD. Scavio fetches "
+    "the public page on request."
+)
+_ENTE_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_ENTE_PRICES = (
+    "price is the price as shown by Entertainment Earth and was_price a struck price shown next "
+    "to it (null when none is shown); Scavio computes no saving from them."
+)
+_ENTE_STOCK = (
+    "availability is the site's own stock words (In Stock, Sold Out, Estimated to Arrive in "
+    "<month year>); arrival_month is the pre-order arrival month and year exactly as shown "
+    "(e.g. February 2027, never a day); stock_note is the site's own low-stock words."
+)
+_ENTE_ITEM = (
+    "sku, name, url, image, price, was_price, price_label, availability, arrival_month, "
+    "pre_order, stock_note, ribbons [{label, date}], variants [{sku, label, price, availability, "
+    "url}], free_usa_shipping, company, theme, product_type, collection, character, studio, "
+    "special_feature"
+)
+_ENTE_GRID = (
+    "sort, site_sort, availability, page, site_page, page_size, total, has_more, count, "
+    f"items [{_ENTE_ITEM}], applied_filters (the site's own echo of the refinements it applied; "
+    "a sent value the site ignored gets a note), facets [{attribute, label, options [{value, "
+    "label, count, selected}]}] (send attribute and options[].value back in filters), notes"
+)
+_ENTE_COUNTRY = _lit(
+    "country", ("us",), "us (default): the Entertainment Earth US store, prices in USD."
+)
+_ENTE_GRID_PARAMS = (
+    _lit(
+        "sort",
+        (
+            "best_sellers",
+            "price_asc",
+            "price_desc",
+            "newly_added",
+            "hot_off_the_truck",
+            "name_asc",
+            "name_desc",
+        ),
+        "best_sellers, price_asc, price_desc, newly_added, hot_off_the_truck, name_asc or "
+        "name_desc (the site's seven sorts). Omitted: the site's default order.",
+    ),
+    _int("page", "Page, from 1 (up to 200)."),
+    _ilit(
+        "page_size",
+        (60, 99, 198),
+        "Items per page: 60 (default), 99 or 198 (the site's own page sizes).",
+    ),
+    Param(
+        "filters",
+        "Optional[dict[str, Union[str, list[str]]]]",
+        doc=(
+            "The grid's own refinements: facets[].attribute of an answer (e.g. Theme, Product "
+            "Type, Company) to one options[].value or a list of values (several values of one "
+            "facet match any of them; up to 8 facets, up to 10 values each), e.g. {'Theme': "
+            "'Monsters, Inc.', 'Product Type': ['Vinyl Figures', 'Action Figures']}. Values are "
+            "plain text as the facets show them, sent exactly as given: a value with a comma is "
+            "one value, never split."
+        ),
+    ),
+    _lit(
+        "availability",
+        ("in_stock", "pre_order"),
+        "in_stock or pre_order (the site's own Show: In-Stock / Pre-Order). Omitted: all.",
+    ),
+    _ENTE_COUNTRY,
+)
+_ENTE_SKU = Param(
+    "sku",
+    "Optional[str]",
+    positional=True,
+    doc=(
+        "An Entertainment Earth item number: items[].sku of search or listing, or the code "
+        "ending a product link (e.g. HSG2286; a sized item adds its size, e.g. BWPCUNI "
+        "XXX-LARGE)."
+    ),
+)
+_ENTE_PRODUCT_URL = _str(
+    "url",
+    "Or a product link: an entertainmentearth.com product page address ending in the item "
+    "number (e.g. items[].url of search).",
+)
+
+_ENTERTAINMENTEARTH_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="entertainmentearth_search",
+        namespace="entertainmentearth",
+        method="search",
+        http="POST",
+        path="/api/v1/entertainmentearth/search",
+        summary=(
+            f"Keyword search on {_ENTE_SITE} Filters in the grid's own shape (facets[].attribute "
+            "to one plain-text value or a list, sent exactly as given), availability (in_stock / "
+            "pre_order), the site's seven sorts, 60 / 99 / 198 per page. A keyword the site "
+            "answers with one of its landing pages returns that page's items and its path "
+            "(landing_page {path, url}); an item number the site sends to its product returns "
+            "product {sku, url}. Returns store, country, currency, query, landing_page, product, "
+            f"filters, {_ENTE_GRID}. {_ENTE_PRICES} {_ENTE_STOCK} {_ENTE_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Keywords, or an item number, e.g. black series.",
+            ),
+            *_ENTE_GRID_PARAMS,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="entertainmentearth_listing",
+        namespace="entertainmentearth",
+        method="listing",
+        http="POST",
+        path="/api/v1/entertainmentearth/listing",
+        summary=(
+            "The items of one listing page (a theme, product type, company, character, "
+            f"collection or shop page, or a combination) on {_ENTE_SITE} Same filters, "
+            "availability, sorts and paging as search. Returns store, country, currency, path, "
+            f"canonical_url, filters, {_ENTE_GRID}. {_ENTE_PRICES} {_ENTE_STOCK} A path that is "
+            f"not a listing is a charged 404. {_ENTE_BILL}"
+        ),
+        params=(
+            Param(
+                "path",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A listing path as the site links it: a theme (/s/godzilla/t), product type "
+                    "(/s/vinyl-figures/p), company (/s/hasbro/c), character (/s/ghidorah/h), "
+                    "collection (.../o) or shop (/s/not-mint/s), or a combination "
+                    "(/s/godzilla/action-figures/tp)."
+                ),
+            ),
+            _str(
+                "url",
+                "Or a listing link (its own filters, page size, page and sort are kept unless "
+                "you send your own).",
+            ),
+            *_ENTE_GRID_PARAMS,
+        ),
+        one_of=(("path", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="entertainmentearth_product",
+        namespace="entertainmentearth",
+        method="product",
+        http="POST",
+        path="/api/v1/entertainmentearth/product",
+        summary=(
+            f"One product as its product page shows it on {_ENTE_SITE} Returns store, country, "
+            "currency, requested_sku, sku, name, url, brand, price, was_price, savings_text (the "
+            "site's own words next to a struck price, as shown), availability, arrival_month, "
+            "pre_order, in_stock, sold_out, sizes [{sku, label, price, selected, url}], "
+            "stock_note, free_usa_shipping, mint_condition_guaranteed, condition_notice, "
+            "shipping_notes, upc, company, theme, product_type, character, collection, studio, "
+            "age, country_of_origin, package {height, width, length, weight}, specs [{name, "
+            "value, path}], breadcrumbs, see_all, images, complete_your_collection, also_bought, "
+            f"notes. {_ENTE_PRICES} {_ENTE_STOCK} The site shows no reviews. A dead item number "
+            f"is a charged 404. {_ENTE_BILL}"
+        ),
+        params=(_ENTE_SKU, _ENTE_PRODUCT_URL, _ENTE_COUNTRY),
+        one_of=(("sku", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="entertainmentearth_categories",
+        namespace="entertainmentearth",
+        method="categories",
+        http="POST",
+        path="/api/v1/entertainmentearth/categories",
+        summary=(
+            "The site's A-Z category pages (companies, themes, product types, characters) on "
+            f"{_ENTE_SITE} Returns store, country, currency, kind, letter, title, count, "
+            "categories [{name, count, path, url, image}], letters [{letter, available}], notes. "
+            "count is each category's item count as shown (the full list, letter all, shows no "
+            f"counts or images: null there). Send a path to listing. {_ENTE_BILL}"
+        ),
+        params=(
+            _lit(
+                "kind",
+                ("company", "theme", "product_type", "character"),
+                "company (default), theme, product_type or character.",
+            ),
+            _str(
+                "letter",
+                "top (the site's Top 100, default), all, one letter a-z, or # (names starting "
+                "with a digit).",
+            ),
+            _ENTE_COUNTRY,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="entertainmentearth_deals",
+        namespace="entertainmentearth",
+        method="deals",
+        http="POST",
+        path="/api/v1/entertainmentearth/deals",
+        summary=(
+            "The site's deals page (its current offers with their own details text and the "
+            "items each shows) or, with section not_mint, its discounted Not Mint listing with "
+            f"struck prices, on {_ENTE_SITE} deals returns store, country, currency, section, "
+            f"count, sections [{{title, path, url, details, items [{_ENTE_ITEM}]}}], notes; "
+            "not_mint returns store, country, currency, section, path, filters, "
+            f"{_ENTE_GRID}. sort, page, page_size, filters and availability apply to not_mint "
+            f"only (the deals page is one page). {_ENTE_PRICES} {_ENTE_BILL}"
+        ),
+        params=(
+            _lit(
+                "section",
+                ("deals", "not_mint"),
+                "deals (default): the site's deals page and its current offers; not_mint: the "
+                "site's discounted Not Mint listing (sort, page, page_size, filters and "
+                "availability apply).",
+            ),
+            *_ENTE_GRID_PARAMS,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="entertainmentearth_drop_zone",
+        namespace="entertainmentearth",
+        method="drop_zone",
+        http="POST",
+        path="/api/v1/entertainmentearth/drop-zone",
+        summary=(
+            "The site's Drop Zone calendar of upcoming product launches on "
+            f"{_ENTE_SITE} Returns store, country, currency, count, drops [{{status, date, "
+            "time, label, titles, product {sku, url}, image}], notes. date and time (Pacific "
+            "Time) exactly as shown; the site shows no year. A launch that has happened carries "
+            f"the site's own status (e.g. Just Dropped) and its product. {_ENTE_BILL}"
+        ),
+        params=(_ENTE_COUNTRY,),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="entertainmentearth_suggestions",
+        namespace="entertainmentearth",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/entertainmentearth/suggestions",
+        summary=(
+            f"The search box's suggestions on {_ENTE_SITE} Returns store, country, currency, "
+            "query, count, suggestions [{term, type, count, path, url, query}], notes. A "
+            "suggestion with a path opens a listing; an item suggestion carries query for "
+            "search. count is the site's own count field for a suggestion and is not always the "
+            f"listing's total (listing returns that). {_ENTE_BILL}"
+        ),
+        params=(
+            Param("query", "str", required=True, doc="What has been typed so far, e.g. godz."),
+            _ENTE_COUNTRY,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -88143,6 +88426,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_DISNEYSTORE_ENDPOINTS,
     *_BUILDABEAR_ENDPOINTS,
     *_HALLMARK_ENDPOINTS,
+    *_ENTERTAINMENTEARTH_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -95209,6 +95493,7 @@ NAMESPACES: tuple[str, ...] = (
     "disneystore",
     "buildabear",
     "hallmark",
+    "entertainmentearth",
 )
 
 

@@ -261,6 +261,7 @@ __all__ = [
     "_DisneystoreNamespace",
     "_BuildabearNamespace",
     "_HallmarkNamespace",
+    "_EntertainmentearthNamespace",
 ]
 
 class _GoogleNamespace:
@@ -49143,3 +49144,169 @@ class _HallmarkNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("hallmark_categories", {"country": country}, extra)
+
+class _EntertainmentearthNamespace:
+    """Entertainment Earth (entertainmentearth.com, the US store; USD): search, listing, product, categories, deals, drop_zone and suggestions endpoints; prices and was prices as shown by Entertainment Earth, the site's own stock words and pre-order arrival month as shown, the site's seven sorts, filters with counts sent back as plain text, listing pages (themes, product types, companies, characters, collections, shops), one product with UPC, company, theme, character, studio, package size and related items, the A-Z category pages with counts, the deals page and the Not Mint listing, the Drop Zone launch calendar and the search box's suggestions. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        sort: Optional[Literal["best_sellers", "price_asc", "price_desc", "newly_added", "hot_off_the_truck", "name_asc", "name_desc"]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[Literal[60, 99, 198]] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        availability: Optional[Literal["in_stock", "pre_order"]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Keyword search on Entertainment Earth (entertainmentearth.com, the US store), prices in USD. Scavio fetches the public page on request. Filters in the grid's own shape (facets[].attribute to one plain-text value or a list, sent exactly as given), availability (in_stock / pre_order), the site's seven sorts, 60 / 99 / 198 per page. A keyword the site answers with one of its landing pages returns that page's items and its path (landing_page {path, url}); an item number the site sends to its product returns product {sku, url}. Returns store, country, currency, query, landing_page, product, filters, sort, site_sort, availability, page, site_page, page_size, total, has_more, count, items [sku, name, url, image, price, was_price, price_label, availability, arrival_month, pre_order, stock_note, ribbons [{label, date}], variants [{sku, label, price, availability, url}], free_usa_shipping, company, theme, product_type, collection, character, studio, special_feature], applied_filters (the site's own echo of the refinements it applied; a sent value the site ignored gets a note), facets [{attribute, label, options [{value, label, count, selected}]}] (send attribute and options[].value back in filters), notes. price is the price as shown by Entertainment Earth and was_price a struck price shown next to it (null when none is shown); Scavio computes no saving from them. availability is the site's own stock words (In Stock, Sold Out, Estimated to Arrive in <month year>); arrival_month is the pre-order arrival month and year exactly as shown (e.g. February 2027, never a day); stock_note is the site's own low-stock words. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, or an item number, e.g. black series.
+            sort: best_sellers, price_asc, price_desc, newly_added, hot_off_the_truck, name_asc or name_desc (the site's seven sorts). Omitted: the site's default order.
+            page: Page, from 1 (up to 200).
+            page_size: Items per page: 60 (default), 99 or 198 (the site's own page sizes).
+            filters: The grid's own refinements: facets[].attribute of an answer (e.g. Theme, Product Type, Company) to one options[].value or a list of values (several values of one facet match any of them; up to 8 facets, up to 10 values each), e.g. {'Theme': 'Monsters, Inc.', 'Product Type': ['Vinyl Figures', 'Action Figures']}. Values are plain text as the facets show them, sent exactly as given: a value with a comma is one value, never split.
+            availability: in_stock or pre_order (the site's own Show: In-Stock / Pre-Order). Omitted: all.
+            country: us (default): the Entertainment Earth US store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("entertainmentearth_search", {"query": query, "sort": sort, "page": page, "page_size": page_size, "filters": filters, "availability": availability, "country": country}, extra)
+
+    def listing(
+        self,
+        path: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        sort: Optional[Literal["best_sellers", "price_asc", "price_desc", "newly_added", "hot_off_the_truck", "name_asc", "name_desc"]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[Literal[60, 99, 198]] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        availability: Optional[Literal["in_stock", "pre_order"]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The items of one listing page (a theme, product type, company, character, collection or shop page, or a combination) on Entertainment Earth (entertainmentearth.com, the US store), prices in USD. Scavio fetches the public page on request. Same filters, availability, sorts and paging as search. Returns store, country, currency, path, canonical_url, filters, sort, site_sort, availability, page, site_page, page_size, total, has_more, count, items [sku, name, url, image, price, was_price, price_label, availability, arrival_month, pre_order, stock_note, ribbons [{label, date}], variants [{sku, label, price, availability, url}], free_usa_shipping, company, theme, product_type, collection, character, studio, special_feature], applied_filters (the site's own echo of the refinements it applied; a sent value the site ignored gets a note), facets [{attribute, label, options [{value, label, count, selected}]}] (send attribute and options[].value back in filters), notes. price is the price as shown by Entertainment Earth and was_price a struck price shown next to it (null when none is shown); Scavio computes no saving from them. availability is the site's own stock words (In Stock, Sold Out, Estimated to Arrive in <month year>); arrival_month is the pre-order arrival month and year exactly as shown (e.g. February 2027, never a day); stock_note is the site's own low-stock words. A path that is not a listing is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            path: A listing path as the site links it: a theme (/s/godzilla/t), product type (/s/vinyl-figures/p), company (/s/hasbro/c), character (/s/ghidorah/h), collection (.../o) or shop (/s/not-mint/s), or a combination (/s/godzilla/action-figures/tp).
+            url: Or a listing link (its own filters, page size, page and sort are kept unless you send your own).
+            sort: best_sellers, price_asc, price_desc, newly_added, hot_off_the_truck, name_asc or name_desc (the site's seven sorts). Omitted: the site's default order.
+            page: Page, from 1 (up to 200).
+            page_size: Items per page: 60 (default), 99 or 198 (the site's own page sizes).
+            filters: The grid's own refinements: facets[].attribute of an answer (e.g. Theme, Product Type, Company) to one options[].value or a list of values (several values of one facet match any of them; up to 8 facets, up to 10 values each), e.g. {'Theme': 'Monsters, Inc.', 'Product Type': ['Vinyl Figures', 'Action Figures']}. Values are plain text as the facets show them, sent exactly as given: a value with a comma is one value, never split.
+            availability: in_stock or pre_order (the site's own Show: In-Stock / Pre-Order). Omitted: all.
+            country: us (default): the Entertainment Earth US store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("entertainmentearth_listing", {"path": path, "url": url, "sort": sort, "page": page, "page_size": page_size, "filters": filters, "availability": availability, "country": country}, extra)
+
+    def product(
+        self,
+        sku: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product as its product page shows it on Entertainment Earth (entertainmentearth.com, the US store), prices in USD. Scavio fetches the public page on request. Returns store, country, currency, requested_sku, sku, name, url, brand, price, was_price, savings_text (the site's own words next to a struck price, as shown), availability, arrival_month, pre_order, in_stock, sold_out, sizes [{sku, label, price, selected, url}], stock_note, free_usa_shipping, mint_condition_guaranteed, condition_notice, shipping_notes, upc, company, theme, product_type, character, collection, studio, age, country_of_origin, package {height, width, length, weight}, specs [{name, value, path}], breadcrumbs, see_all, images, complete_your_collection, also_bought, notes. price is the price as shown by Entertainment Earth and was_price a struck price shown next to it (null when none is shown); Scavio computes no saving from them. availability is the site's own stock words (In Stock, Sold Out, Estimated to Arrive in <month year>); arrival_month is the pre-order arrival month and year exactly as shown (e.g. February 2027, never a day); stock_note is the site's own low-stock words. The site shows no reviews. A dead item number is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            sku: An Entertainment Earth item number: items[].sku of search or listing, or the code ending a product link (e.g. HSG2286; a sized item adds its size, e.g. BWPCUNI XXX-LARGE).
+            url: Or a product link: an entertainmentearth.com product page address ending in the item number (e.g. items[].url of search).
+            country: us (default): the Entertainment Earth US store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("entertainmentearth_product", {"sku": sku, "url": url, "country": country}, extra)
+
+    def categories(
+        self,
+        *,
+        kind: Optional[Literal["company", "theme", "product_type", "character"]] = None,
+        letter: Optional[str] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The site's A-Z category pages (companies, themes, product types, characters) on Entertainment Earth (entertainmentearth.com, the US store), prices in USD. Scavio fetches the public page on request. Returns store, country, currency, kind, letter, title, count, categories [{name, count, path, url, image}], letters [{letter, available}], notes. count is each category's item count as shown (the full list, letter all, shows no counts or images: null there). Send a path to listing. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            kind: company (default), theme, product_type or character.
+            letter: top (the site's Top 100, default), all, one letter a-z, or # (names starting with a digit).
+            country: us (default): the Entertainment Earth US store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("entertainmentearth_categories", {"kind": kind, "letter": letter, "country": country}, extra)
+
+    def deals(
+        self,
+        *,
+        section: Optional[Literal["deals", "not_mint"]] = None,
+        sort: Optional[Literal["best_sellers", "price_asc", "price_desc", "newly_added", "hot_off_the_truck", "name_asc", "name_desc"]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[Literal[60, 99, 198]] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        availability: Optional[Literal["in_stock", "pre_order"]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The site's deals page (its current offers with their own details text and the items each shows) or, with section not_mint, its discounted Not Mint listing with struck prices, on Entertainment Earth (entertainmentearth.com, the US store), prices in USD. Scavio fetches the public page on request. deals returns store, country, currency, section, count, sections [{title, path, url, details, items [sku, name, url, image, price, was_price, price_label, availability, arrival_month, pre_order, stock_note, ribbons [{label, date}], variants [{sku, label, price, availability, url}], free_usa_shipping, company, theme, product_type, collection, character, studio, special_feature]}], notes; not_mint returns store, country, currency, section, path, filters, sort, site_sort, availability, page, site_page, page_size, total, has_more, count, items [sku, name, url, image, price, was_price, price_label, availability, arrival_month, pre_order, stock_note, ribbons [{label, date}], variants [{sku, label, price, availability, url}], free_usa_shipping, company, theme, product_type, collection, character, studio, special_feature], applied_filters (the site's own echo of the refinements it applied; a sent value the site ignored gets a note), facets [{attribute, label, options [{value, label, count, selected}]}] (send attribute and options[].value back in filters), notes. sort, page, page_size, filters and availability apply to not_mint only (the deals page is one page). price is the price as shown by Entertainment Earth and was_price a struck price shown next to it (null when none is shown); Scavio computes no saving from them. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            section: deals (default): the site's deals page and its current offers; not_mint: the site's discounted Not Mint listing (sort, page, page_size, filters and availability apply).
+            sort: best_sellers, price_asc, price_desc, newly_added, hot_off_the_truck, name_asc or name_desc (the site's seven sorts). Omitted: the site's default order.
+            page: Page, from 1 (up to 200).
+            page_size: Items per page: 60 (default), 99 or 198 (the site's own page sizes).
+            filters: The grid's own refinements: facets[].attribute of an answer (e.g. Theme, Product Type, Company) to one options[].value or a list of values (several values of one facet match any of them; up to 8 facets, up to 10 values each), e.g. {'Theme': 'Monsters, Inc.', 'Product Type': ['Vinyl Figures', 'Action Figures']}. Values are plain text as the facets show them, sent exactly as given: a value with a comma is one value, never split.
+            availability: in_stock or pre_order (the site's own Show: In-Stock / Pre-Order). Omitted: all.
+            country: us (default): the Entertainment Earth US store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("entertainmentearth_deals", {"section": section, "sort": sort, "page": page, "page_size": page_size, "filters": filters, "availability": availability, "country": country}, extra)
+
+    def drop_zone(
+        self,
+        *,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The site's Drop Zone calendar of upcoming product launches on Entertainment Earth (entertainmentearth.com, the US store), prices in USD. Scavio fetches the public page on request. Returns store, country, currency, count, drops [{status, date, time, label, titles, product {sku, url}, image}], notes. date and time (Pacific Time) exactly as shown; the site shows no year. A launch that has happened carries the site's own status (e.g. Just Dropped) and its product. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            country: us (default): the Entertainment Earth US store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("entertainmentearth_drop_zone", {"country": country}, extra)
+
+    def suggestions(
+        self,
+        query: str,
+        *,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The search box's suggestions on Entertainment Earth (entertainmentearth.com, the US store), prices in USD. Scavio fetches the public page on request. Returns store, country, currency, query, count, suggestions [{term, type, count, path, url, query}], notes. A suggestion with a path opens a listing; an item suggestion carries query for search. count is the site's own count field for a suggestion and is not always the listing's total (listing returns that). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: What has been typed so far, e.g. godz.
+            country: us (default): the Entertainment Earth US store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("entertainmentearth_suggestions", {"query": query, "country": country}, extra)

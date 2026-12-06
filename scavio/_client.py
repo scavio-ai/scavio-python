@@ -90,6 +90,7 @@ from ._namespaces_sync import (
     _EdmundsNamespace,
     _ElCorteInglesNamespace,
     _EnjoeiNamespace,
+    _EntertainmentearthNamespace,
     _EstantevirtualNamespace,
     _EstatesalesNamespace,
     _ExpediaNamespace,
@@ -573,6 +574,7 @@ class ScavioClient:
         self.disneystore = _DisneystoreNamespace(self)
         self.buildabear = _BuildabearNamespace(self)
         self.hallmark = _HallmarkNamespace(self)
+        self.entertainmentearth = _EntertainmentearthNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

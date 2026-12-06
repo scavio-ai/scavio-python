@@ -22031,3 +22031,353 @@ def test_gap17_hallmark_docstrings_state_the_credits(module):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
         assert "Hallmark (hallmark.com, the US store)" in doc, method
+
+
+# --- gap batch 17 2026-12-06: Entertainment Earth ---
+
+GAP17_ENTERTAINMENTEARTH = {
+    "search": "search",
+    "listing": "listing",
+    "product": "product",
+    "categories": "categories",
+    "deals": "deals",
+    "drop_zone": "drop-zone",
+    "suggestions": "suggestions",
+}
+GAP17_ENTERTAINMENTEARTH_ONE_OF = {
+    "entertainmentearth_listing": (("path", "url"),),
+    "entertainmentearth_product": (("sku", "url"),),
+}
+
+
+def test_gap17_entertainmentearth_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 180 s floor, one-of and copy rules."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "entertainmentearth"}
+    assert sorted(eps) == sorted(GAP17_ENTERTAINMENTEARTH)
+    for method, segment in GAP17_ENTERTAINMENTEARTH.items():
+        ep = eps[method]
+        assert ep.key == f"entertainmentearth_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/entertainmentearth/{segment}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.min_timeout == 180.0, ep.key
+        one_of = GAP17_ENTERTAINMENTEARTH_ONE_OF.get(ep.key, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset|data sets?|machine learning)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        for word in (
+            "official",
+            "entertainment earth api",
+            "affiliat",
+            "partner",
+            "market value",
+            "real price",
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "allow 180",
+            "cheap",
+            "you save",
+            "https://www.entertainmentearth.com",
+        ):
+            assert word not in text, (ep.key, word)
+        assert (
+            "entertainment earth (entertainmentearth.com, the us store), prices in usd" in text
+        ), ep.key
+        assert "scavio fetches the public page on request" in text, ep.key
+        assert "failed calls and refused inputs are not charged" in text, ep.key
+        params = {p.name: p for p in ep.params}
+        assert params["country"].annotation == 'Optional[Literal["us"]]', ep.key
+    for method in ("search", "listing", "product", "deals"):
+        summary = eps[method].summary
+        assert "price is the price as shown by Entertainment Earth" in summary, method
+        assert "Scavio computes no saving" in summary, method
+    for method in ("search", "listing", "product"):
+        summary = eps[method].summary
+        assert "arrival_month" in summary, method
+        assert "never a day" in summary, method
+    for method in ("search", "listing", "deals"):
+        summary = eps[method].summary
+        assert "options [{value, label, count, selected}]" in summary, method
+        assert "applied_filters" in summary, method
+    search = eps["search"].summary
+    assert "landing_page {path, url}" in search
+    assert "product {sku, url}" in search
+    product = eps["product"].summary
+    for field in ("upc", "studio", "country_of_origin", "package {height, width, length, weight}"):
+        assert field in product, field
+    assert "The site shows no reviews" in product
+    deals = eps["deals"].summary
+    assert "apply to not_mint only" in deals
+    assert "sections [{title, path, url, details, items [" in deals
+    drops = eps["drop_zone"].summary
+    assert "drops [{status, date, time, label, titles, product {sku, url}, image}]" in drops
+    assert "the site shows no year" in drops
+    assert "not always the listing's total" in eps["suggestions"].summary
+
+
+def test_gap17_entertainmentearth_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "entertainmentearth"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def pos(ep):
+        return [p.name for p in ep.positional_optional_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    grid = {"sort", "page", "page_size", "filters", "availability", "country"}
+    assert req(eps["search"]) == ["query"]
+    assert req(eps["suggestions"]) == ["query"]
+    for method in ("listing", "product", "categories", "deals", "drop_zone"):
+        assert req(eps[method]) == [], method
+    assert pos(eps["listing"]) == ["path"]
+    assert pos(eps["product"]) == ["sku"]
+    for method in ("search", "categories", "deals", "drop_zone", "suggestions"):
+        assert pos(eps[method]) == [], method
+    assert names(eps["search"]) == {"query"} | grid
+    assert names(eps["listing"]) == {"path", "url"} | grid
+    assert names(eps["product"]) == {"sku", "url", "country"}
+    assert names(eps["categories"]) == {"kind", "letter", "country"}
+    assert names(eps["deals"]) == {"section"} | grid
+    assert names(eps["drop_zone"]) == {"country"}
+    assert names(eps["suggestions"]) == {"query", "country"}
+    for ep in eps.values():
+        for p in ep.params:
+            assert p.wire_field == p.name, (ep.key, p.name)
+    for method in ("search", "listing", "deals"):
+        assert ann(eps[method], "sort") == (
+            'Optional[Literal["best_sellers", "price_asc", "price_desc", "newly_added", '
+            '"hot_off_the_truck", "name_asc", "name_desc"]]'
+        )
+        assert ann(eps[method], "page") == "Optional[int]"
+        assert ann(eps[method], "page_size") == "Optional[Literal[60, 99, 198]]"
+        assert ann(eps[method], "filters") == "Optional[dict[str, Union[str, list[str]]]]"
+        assert ann(eps[method], "availability") == 'Optional[Literal["in_stock", "pre_order"]]'
+    assert ann(eps["deals"], "section") == 'Optional[Literal["deals", "not_mint"]]'
+    assert ann(eps["categories"], "kind") == (
+        'Optional[Literal["company", "theme", "product_type", "character"]]'
+    )
+    assert ann(eps["categories"], "letter") == "Optional[str]"
+    assert ann(eps["search"], "query") == "str"
+    assert ann(eps["suggestions"], "query") == "str"
+    for name in ("sku", "url"):
+        assert ann(eps["product"], name) == "Optional[str]", name
+    for name in ("path", "url"):
+        assert ann(eps["listing"], name) == "Optional[str]", name
+
+
+EE_SKU = "SUP82734Z"
+EE_URL = (
+    "https://www.entertainmentearth.com/product/"
+    "godzilla-ultimates-wave-09-king-ghidorah-minus-zero-action-figure/sup82734z"
+)
+EE_LIST_URL = "https://www.entertainmentearth.com/s/funko/c"
+EE_FILTERS = {"Theme": "Monsters, Inc.", "Product Type": "Vinyl Figures"}
+EE_MANY = {"Product Type": ["Vinyl Figures", "Action Figures"], "Price": "$251+"}
+GAP17_ENTERTAINMENTEARTH_WIRE = [
+    ("search", {"query": "black series"}, {"query": "black series"}),
+    (
+        "search",
+        {
+            "query": "black series",
+            "sort": "price_desc",
+            "page": 2,
+            "page_size": 99,
+            "filters": EE_MANY,
+            "availability": "pre_order",
+            "country": "us",
+        },
+        {
+            "query": "black series",
+            "sort": "price_desc",
+            "page": 2,
+            "page_size": 99,
+            "filters": EE_MANY,
+            "availability": "pre_order",
+            "country": "us",
+        },
+    ),
+    (
+        "listing",
+        {"path": "/s/funko/c", "filters": EE_FILTERS},
+        {"path": "/s/funko/c", "filters": EE_FILTERS},
+    ),
+    (
+        "listing",
+        {"url": EE_LIST_URL, "sort": "newly_added", "page_size": 198, "availability": "in_stock"},
+        {"url": EE_LIST_URL, "sort": "newly_added", "page_size": 198, "availability": "in_stock"},
+    ),
+    ("product", {"sku": EE_SKU}, {"sku": EE_SKU}),
+    ("product", {"url": EE_URL, "country": "us"}, {"url": EE_URL, "country": "us"}),
+    ("categories", {}, {}),
+    ("categories", {"kind": "theme", "letter": "g"}, {"kind": "theme", "letter": "g"}),
+    ("deals", {}, {}),
+    (
+        "deals",
+        {"section": "not_mint", "sort": "price_asc", "page": 2, "filters": EE_FILTERS},
+        {"section": "not_mint", "sort": "price_asc", "page": 2, "filters": EE_FILTERS},
+    ),
+    ("drop_zone", {}, {}),
+    ("drop_zone", {"country": "us"}, {"country": "us"}),
+    ("suggestions", {"query": "godz"}, {"query": "godz"}),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs", "body"), GAP17_ENTERTAINMENTEARTH_WIRE)
+def test_gap17_entertainmentearth_wire(method, kwargs, body, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.entertainmentearth, method)(**kwargs)
+    assert seen == [(f"/api/v1/entertainmentearth/{GAP17_ENTERTAINMENTEARTH[method]}", body, 180.0)]
+
+
+def test_gap17_entertainmentearth_every_endpoint_has_a_wire_case():
+    assert {m for m, _, _ in GAP17_ENTERTAINMENTEARTH_WIRE} == set(GAP17_ENTERTAINMENTEARTH)
+
+
+def test_gap17_entertainmentearth_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ee = ScavioClient(api_key="sk_test").entertainmentearth
+    ee.search("black series", sort="price_desc", page_size=99)
+    ee.listing("/s/funko/c", filters=EE_FILTERS)
+    ee.product(EE_SKU)
+    ee.categories(kind="theme", letter="g")
+    ee.deals(section="not_mint", sort="price_asc")
+    ee.drop_zone()
+    ee.suggestions("godz")
+    assert seen == [
+        (
+            "/api/v1/entertainmentearth/search",
+            {"query": "black series", "sort": "price_desc", "page_size": 99},
+        ),
+        ("/api/v1/entertainmentearth/listing", {"path": "/s/funko/c", "filters": EE_FILTERS}),
+        ("/api/v1/entertainmentearth/product", {"sku": EE_SKU}),
+        ("/api/v1/entertainmentearth/categories", {"kind": "theme", "letter": "g"}),
+        ("/api/v1/entertainmentearth/deals", {"section": "not_mint", "sort": "price_asc"}),
+        ("/api/v1/entertainmentearth/drop-zone", {}),
+        ("/api/v1/entertainmentearth/suggestions", {"query": "godz"}),
+    ]
+
+
+def test_gap17_entertainmentearth_filters_sent_unchanged(monkeypatch):
+    """filters go out as given: facet names with spaces and capitals, plain values unchanged
+    (an already-encoded value is not decoded either), a value with a comma is one value and
+    the price band keeps its plus."""
+    seen: list[dict] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(json)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    filters = {
+        "Theme": "Monsters, Inc.",
+        "Product Type": ["Vinyl Figures", "Action Figures"],
+        "Price": "$251+",
+        "Company": "Monsters%2C%20Inc.",
+    }
+    ScavioClient(api_key="sk_test").entertainmentearth.listing("/s/funko/c", filters=filters)
+    assert seen == [{"path": "/s/funko/c", "filters": filters}]
+    sent = seen[0]["filters"]
+    assert sent["Theme"] == "Monsters, Inc."
+    assert sent["Product Type"] == ["Vinyl Figures", "Action Figures"]
+    assert sent["Price"] == "$251+"
+    assert sent["Company"] == "Monsters%2C%20Inc."
+    assert list(sent) == ["Theme", "Product Type", "Price", "Company"]
+
+
+def test_gap17_entertainmentearth_requires_and_one_of():
+    ee = ScavioClient(api_key="sk_test").entertainmentearth
+    with pytest.raises(TypeError):
+        ee.search()
+    with pytest.raises(TypeError):
+        ee.suggestions()
+    with pytest.raises(ScavioError):
+        ee.listing()
+    with pytest.raises(ScavioError):
+        ee.listing(sort="newly_added")
+    with pytest.raises(ScavioError):
+        ee.product()
+    with pytest.raises(ScavioError):
+        ee.product(country="us")
+
+
+def test_gap17_entertainmentearth_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    client = AsyncScavioClient(api_key="sk_test")
+    asyncio.run(client.entertainmentearth.search("black series", filters=EE_FILTERS))
+    asyncio.run(client.entertainmentearth.product(EE_SKU))
+    asyncio.run(client.entertainmentearth.drop_zone())
+    asyncio.run(client.entertainmentearth.deals(section="not_mint", page=2))
+    assert seen == [
+        (
+            "/api/v1/entertainmentearth/search",
+            {"query": "black series", "filters": EE_FILTERS},
+            180.0,
+        ),
+        ("/api/v1/entertainmentearth/product", {"sku": EE_SKU}, 180.0),
+        ("/api/v1/entertainmentearth/drop-zone", {}, 180.0),
+        ("/api/v1/entertainmentearth/deals", {"section": "not_mint", "page": 2}, 180.0),
+    ]
+
+
+def test_gap17_entertainmentearth_keeps_a_longer_client_timeout(monkeypatch):
+    seen: list[float] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(timeout)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ScavioClient(api_key="sk_test", timeout=300.0).entertainmentearth.product(EE_SKU)
+    assert seen == [300.0]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap17_entertainmentearth_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = (
+        getattr(mod, "_EntertainmentearthNamespace", None) or mod._AsyncEntertainmentearthNamespace
+    )
+    for method in GAP17_ENTERTAINMENTEARTH:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert "Entertainment Earth (entertainmentearth.com, the US store)" in doc, method
