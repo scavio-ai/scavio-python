@@ -181,6 +181,7 @@ from ._namespaces_async import (
     _AsyncPoshmarkNamespace,
     _AsyncPublicstorageNamespace,
     _AsyncPublixNamespace,
+    _AsyncQuillNamespace,
     _AsyncQvcNamespace,
     _AsyncRakutenNamespace,
     _AsyncRdsaudeNamespace,
@@ -552,6 +553,7 @@ class AsyncScavioClient:
         self.fivebelow = _AsyncFivebelowNamespace(self)
         self.familydollar = _AsyncFamilydollarNamespace(self)
         self.officedepot = _AsyncOfficedepotNamespace(self)
+        self.quill = _AsyncQuillNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

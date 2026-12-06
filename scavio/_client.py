@@ -179,6 +179,7 @@ from ._namespaces_sync import (
     _PoshmarkNamespace,
     _PublicstorageNamespace,
     _PublixNamespace,
+    _QuillNamespace,
     _QvcNamespace,
     _RakutenNamespace,
     _RdsaudeNamespace,
@@ -557,6 +558,7 @@ class ScavioClient:
         self.fivebelow = _FivebelowNamespace(self)
         self.familydollar = _FamilydollarNamespace(self)
         self.officedepot = _OfficedepotNamespace(self)
+        self.quill = _QuillNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

@@ -19412,3 +19412,289 @@ def test_gap16_officedepot_docstrings_state_the_credits(module):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
         assert "Office Depot and OfficeMax (officedepot.com" in doc, method
+
+
+# --- gap batch 16 2026-12-06: Quill ---
+
+GAP16_QUILL = {
+    "search": "search",
+    "category": "category",
+    "deals": "deals",
+    "product": "product",
+    "reviews": "reviews",
+    "suggestions": "suggestions",
+}
+GAP16_QUILL_ONE_OF = {
+    "quill_category": (("category", "url"),),
+    "quill_product": (("sku", "url"),),
+    "quill_reviews": (("sku", "url"),),
+}
+
+
+def test_gap16_quill_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 180 s floor, one-of and copy rules."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "quill"}
+    assert sorted(eps) == sorted(GAP16_QUILL)
+    for method, segment in GAP16_QUILL.items():
+        ep = eps[method]
+        assert ep.key == f"quill_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/quill/{segment}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.min_timeout == 180.0, ep.key
+        assert tuple(tuple(g) for g in ep.one_of) == GAP16_QUILL_ONE_OF.get(ep.key, ()), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset|machine learning)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        assert not re.search(r"\b(sold|popular\w*|carts?|vendor|spiders?|stack)\b", text), ep.key
+        for word in (
+            "real price",
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "allow 180",
+            "answers in",
+            "official",
+            "discount",
+            "saving",
+            "cheap",
+            "staples",
+            "summary",
+        ):
+            assert word not in text, (ep.key, word)
+        assert (
+            "quill (quill.com, the us online office supply retailer), us only, prices in usd"
+            in text
+        ), ep.key
+        assert "scavio fetches the public page on request" in text, ep.key
+    for method in ("search", "category", "product"):
+        assert "not signed in" in eps[method].summary, method
+        assert "Rewards+ member and business account prices are not covered" in (
+            eps[method].summary
+        ), method
+    assert "it can differ from the item's own page" in eps["deals"].summary
+    assert "the first page only" in eps["deals"].summary
+    assert "No reviewer names" in eps["reviews"].summary
+
+
+def test_gap16_quill_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "quill"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def pos(ep):
+        return [p.name for p in ep.positional_optional_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    def wire(ep, name):
+        return next(p.wire_field for p in ep.params if p.name == name)
+
+    listing = {"page", "sort", "filters"}
+    assert req(eps["search"]) == ["query"]
+    assert req(eps["suggestions"]) == ["query"]
+    for method in ("category", "deals", "product", "reviews"):
+        assert req(eps[method]) == [], method
+    assert pos(eps["category"]) == ["category"]
+    for method in ("product", "reviews"):
+        assert pos(eps[method]) == ["sku"], method
+    for method in ("search", "deals", "suggestions"):
+        assert pos(eps[method]) == [], method
+    assert names(eps["search"]) == {"query"} | listing
+    assert names(eps["category"]) == {"category", "url"} | listing
+    assert names(eps["deals"]) == set()
+    assert names(eps["product"]) == {"sku", "url"}
+    assert names(eps["reviews"]) == {"sku", "url", "page", "sort"}
+    assert names(eps["suggestions"]) == {"query"}
+    for method in ("search", "suggestions"):
+        assert wire(eps[method], "query") == "query", method
+    for method in ("search", "category"):
+        assert ann(eps[method], "sort") == (
+            'Optional[Literal["best_match", "price_asc", "price_desc", "rating", "on_sale"]]'
+        )
+        assert ann(eps[method], "filters") == "Optional[list[str]]"
+        assert ann(eps[method], "page") == "Optional[int]"
+    assert ann(eps["reviews"], "sort") == (
+        'Optional[Literal["newest", "helpful", "rating_desc", "rating_asc"]]'
+    )
+    assert ann(eps["reviews"], "page") == "Optional[int]"
+    assert ann(eps["category"], "category") == "Optional[str]"
+    for method in ("product", "reviews"):
+        assert ann(eps[method], "sku") == "Optional[Union[str, int]]", method
+
+
+QL_SKU = "200885"
+QL_URL = (
+    "https://www.quill.com/quill-brand-copy-paper-8-1-2-x-11-92-bright-20-lb-10-reams-500-"
+    "sheets-720222/cbs/200885.html"
+)
+QL_CAT_URL = "https://www.quill.com/copy-paper/cbc/228.html"
+GAP16_QUILL_WIRE = [
+    ("search", {"query": "copy paper"}, {"query": "copy paper"}),
+    (
+        "search",
+        {"query": "copy paper", "sort": "price_asc", "page": 2, "filters": ["Brand_Hammermill"]},
+        {"query": "copy paper", "sort": "price_asc", "page": 2, "filters": ["Brand_Hammermill"]},
+    ),
+    (
+        "category",
+        {"category": "copy-paper/cbc/228", "sort": "rating", "page": 3},
+        {"category": "copy-paper/cbc/228", "sort": "rating", "page": 3},
+    ),
+    ("category", {"category": "cbu/2"}, {"category": "cbu/2"}),
+    (
+        "category",
+        {
+            "category": "copy-paper/cbc/228",
+            "filters": ["Number of Reams_8,400-Ream", "Delivery_Next day"],
+        },
+        {
+            "category": "copy-paper/cbc/228",
+            "filters": ["Number of Reams_8,400-Ream", "Delivery_Next day"],
+        },
+    ),
+    (
+        "category",
+        {"url": QL_CAT_URL, "filters": ["Delivery_Next day"], "sort": "on_sale"},
+        {"url": QL_CAT_URL, "filters": ["Delivery_Next day"], "sort": "on_sale"},
+    ),
+    ("deals", {}, {}),
+    ("product", {"sku": QL_SKU}, {"sku": QL_SKU}),
+    ("product", {"url": QL_URL}, {"url": QL_URL}),
+    ("reviews", {"sku": 200885}, {"sku": 200885}),
+    (
+        "reviews",
+        {"url": QL_URL, "page": 2, "sort": "rating_asc"},
+        {"url": QL_URL, "page": 2, "sort": "rating_asc"},
+    ),
+    ("suggestions", {"query": "toner"}, {"query": "toner"}),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs", "body"), GAP16_QUILL_WIRE)
+def test_gap16_quill_wire(method, kwargs, body, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.quill, method)(**kwargs)
+    assert seen == [(f"/api/v1/quill/{GAP16_QUILL[method]}", body, 180.0)]
+
+
+def test_gap16_quill_every_endpoint_has_a_wire_case():
+    assert {m for m, _, _ in GAP16_QUILL_WIRE} == set(GAP16_QUILL)
+
+
+def test_gap16_quill_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ql = ScavioClient(api_key="sk_test").quill
+    ql.search("copy paper")
+    ql.category("copy-paper/cbc/228", filters=["Brand_Hammermill"], sort="price_asc")
+    ql.deals()
+    ql.product(QL_SKU)
+    ql.reviews(QL_SKU, sort="helpful")
+    ql.suggestions("toner")
+    assert seen == [
+        ("/api/v1/quill/search", {"query": "copy paper"}),
+        (
+            "/api/v1/quill/category",
+            {
+                "category": "copy-paper/cbc/228",
+                "filters": ["Brand_Hammermill"],
+                "sort": "price_asc",
+            },
+        ),
+        ("/api/v1/quill/deals", {}),
+        ("/api/v1/quill/product", {"sku": QL_SKU}),
+        ("/api/v1/quill/reviews", {"sku": QL_SKU, "sort": "helpful"}),
+        ("/api/v1/quill/suggestions", {"query": "toner"}),
+    ]
+
+
+def test_gap16_quill_requires_and_one_of():
+    ql = ScavioClient(api_key="sk_test").quill
+    with pytest.raises(TypeError):
+        ql.search()
+    with pytest.raises(TypeError):
+        ql.suggestions()
+    with pytest.raises(ScavioError):
+        ql.category()
+    with pytest.raises(ScavioError):
+        ql.category(sort="price_desc")
+    with pytest.raises(ScavioError):
+        ql.product()
+    with pytest.raises(ScavioError):
+        ql.reviews()
+    with pytest.raises(ScavioError):
+        ql.reviews(page=2)
+
+
+def test_gap16_quill_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    client = AsyncScavioClient(api_key="sk_test")
+    asyncio.run(client.quill.search("copy paper", sort="on_sale"))
+    asyncio.run(client.quill.deals())
+    asyncio.run(client.quill.product(url=QL_URL))
+    asyncio.run(client.quill.reviews(200885, page=3))
+    assert seen == [
+        ("/api/v1/quill/search", {"query": "copy paper", "sort": "on_sale"}, 180.0),
+        ("/api/v1/quill/deals", {}, 180.0),
+        ("/api/v1/quill/product", {"url": QL_URL}, 180.0),
+        ("/api/v1/quill/reviews", {"sku": 200885, "page": 3}, 180.0),
+    ]
+
+
+def test_gap16_quill_keeps_a_longer_client_timeout(monkeypatch):
+    seen: list[float] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(timeout)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ScavioClient(api_key="sk_test", timeout=300.0).quill.deals()
+    assert seen == [300.0]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap16_quill_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_QuillNamespace", None) or mod._AsyncQuillNamespace
+    for method in GAP16_QUILL:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert "Quill (quill.com, the US online office supply retailer)" in doc, method

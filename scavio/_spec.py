@@ -68457,6 +68457,223 @@ _OFFICEDEPOT_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== gap batch 16 2026-12-06: Quill ======
+# From backend src/routes/quill.ts (each OpenAPI description is the summary and each schema field
+# description the param doc; the "Answers in about 3-10 s, sometimes up to 60 s: allow 180 s"
+# sentence dropped, the bill line read as "Costs 1 credit") and src/lib/credit-costs.ts
+# quillCreditCost (1 credit on every endpoint). Quill (quill.com, the US online office supply
+# retailer), US only, USD, online only (no stores); prices as shown to a visitor who is not signed
+# in. The wire key is query (not q), so it is exposed as is. deals takes no input. Timeout floor
+# 180 s on every endpoint (slow spells of 17-60 s).
+
+_QUILL_SITE = (
+    "Quill (quill.com, the US online office supply retailer), US only, prices in USD. Scavio "
+    "fetches the public page on request."
+)
+_QUILL_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_QUILL_PRICES = (
+    "Prices are Quill's online prices (USD) as its site shows them to a visitor who is not "
+    "signed in; was_price and percent_off_text are as shown by Quill. Rewards+ member and "
+    "business account prices are not covered."
+)
+_QUILL_ITEM = (
+    "position, sku, item_number, name, url, image, price, price_text, was_price, was_price_text, "
+    "percent_off_text, unit, unit_price_text, quantity_prices [{min_quantity, max_quantity, "
+    "price}], min_quantity, quantity_multiple, price_in_cart, promo_labels, subscribe_save_text, "
+    "delivery_text, availability, rating, review_count"
+)
+_QUILL_LIST = (
+    "retailer, country, currency, page, page_size, total, total_pages, has_more, count, sort, "
+    f"sort_shown, filters_applied, items ({_QUILL_ITEM}), facets [{{name, values [{{label, "
+    "count, filter, selected}]}] (send filter back in filters)"
+)
+_QUILL_LIST_PARAMS = (
+    _int("page", "Page (1-100), 24 items per page."),
+    _lit(
+        "sort",
+        ("best_match", "price_asc", "price_desc", "rating", "on_sale"),
+        "best_match (default), price_asc, price_desc, rating (highest rated) or on_sale: "
+        "Quill's sort menu.",
+    ),
+    _str_list(
+        "filters",
+        "Up to 5 refinements exactly as an earlier answer gives them in "
+        "facets[].values[].filter (brand, category, delivery speed, price range, rating, "
+        "product attributes), e.g. Brand_Hammermill.",
+    ),
+)
+_QUILL_SKU = Param(
+    "sku",
+    "Optional[Union[str, int]]",
+    positional=True,
+    doc=(
+        "A Quill SKU (items[].sku: digits, the number before .html in a product link; keep "
+        "leading zeros), e.g. 200885."
+    ),
+)
+_QUILL_PRODUCT_URL = _str("url", "A quill.com product link (items[].url) instead of sku.")
+
+_QUILL_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="quill_search",
+        namespace="quill",
+        method="search",
+        http="POST",
+        path="/api/v1/quill/search",
+        summary=(
+            f"Search {_QUILL_SITE} Keywords, sorted (best match, price, rating, on sale), refined "
+            "(brand, category, delivery speed, price range, product attributes) and paged (24 a "
+            "page, pages 1-100). Returns query, redirected_to_product {sku, url} (when Quill "
+            "answers with one product page), redirected_to_category {path, url} (when it answers "
+            f"with a category page), {_QUILL_LIST}, notes. No results is an empty answer. "
+            f"{_QUILL_PRICES} {_QUILL_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Keywords, an item number or a model number, e.g. copy paper.",
+            ),
+            *_QUILL_LIST_PARAMS,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="quill_category",
+        namespace="quill",
+        method="category",
+        http="POST",
+        path="/api/v1/quill/category",
+        summary=(
+            f"One Quill category listing (cbc, cbk, cbl, cbd) or department page (cbu) by path or "
+            f"link, on {_QUILL_SITE} Sorted, refined and paged like search; a brand within a "
+            "category is a filter (e.g. Brand_Hammermill). Returns category {type, id, name, "
+            f"path, url}}, breadcrumbs [{{name, url}}], {_QUILL_LIST}, categories [{{type, id, "
+            "name, count, url, path}] (the page's category links), notes. "
+            f"{_QUILL_PRICES} An unknown category is a charged 404. {_QUILL_BILL}"
+        ),
+        params=(
+            Param(
+                "category",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    'A Quill category as its links write it: "<slug>/<type>/<id>" (e.g. '
+                    '"copy-paper/cbc/228", "colored-copy-paper/cbk/120754", '
+                    '"office-supplies/cbu/2") or "<type>/<id>"; type is cbc, cbk, cbl, cbd '
+                    "(category listings) or cbu (a department page). Paths come from "
+                    "categories[].path, a product's breadcrumbs or redirected_to_category."
+                ),
+            ),
+            _str(
+                "url",
+                "A quill.com category link (https://www.quill.com/<slug>/<type>/<id>.html) "
+                "instead of category.",
+            ),
+            *_QUILL_LIST_PARAMS,
+        ),
+        one_of=(("category", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="quill_deals",
+        namespace="quill",
+        method="deals",
+        http="POST",
+        path="/api/v1/quill/deals",
+        summary=(
+            f"Quill's Hot Deals page, on {_QUILL_SITE} Up to 48 deals in the page's own order "
+            "(the first page only) with the deal price as shown on Quill's Hot Deals page (it can "
+            "differ from the item's own page), was_price and percent_off_text as shown; Quill "
+            "changes the selection and the total from one answer to the next. No input. Returns "
+            f"retailer, country, currency, page, page_size, total, count, items ({_QUILL_ITEM}), "
+            f"notes. {_QUILL_BILL}"
+        ),
+        params=(),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="quill_product",
+        namespace="quill",
+        method="product",
+        http="POST",
+        path="/api/v1/quill/product",
+        summary=(
+            f"One Quill item by SKU or link, on {_QUILL_SITE} Returns requested_sku, sku, "
+            "item_number, model_number, brand, name, url, images, color, price, price_text, "
+            "was_price, was_price_text, percent_off_text, currency, unit, unit_price_text, "
+            "unit_conversion, quantity_prices, min_quantity, quantity_multiple, price_in_cart, "
+            "subscribe_save {label, price, price_text}, availability, delivery_estimate, "
+            "free_shipping, shipping_transit_days {min, max}, returns {days, free}, rating, "
+            "review_count, key_specs [{name, value}], description_bullets, specifications "
+            "[{name, value}], compatible_printers [{brand, models}] (ink and toner), breadcrumbs "
+            f"[{{name, url}}], notes. {_QUILL_PRICES} An unknown item is a charged 404. "
+            f"{_QUILL_BILL}"
+        ),
+        params=(_QUILL_SKU, _QUILL_PRODUCT_URL),
+        one_of=(("sku", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="quill_reviews",
+        namespace="quill",
+        method="reviews",
+        http="POST",
+        path="/api/v1/quill/reviews",
+        summary=(
+            f"The reviews of one Quill item, 10 per page, on {_QUILL_SITE} Sorted newest, "
+            "helpful, rating_desc or rating_asc (sort_shown is the order Quill applied). Returns "
+            "sku, rating, review_count, rating_distribution [{stars, percent, count}], page, "
+            "page_size, total_pages, has_more, sort, sort_shown, count, reviews [{id, rating, "
+            "title, text, date, verified_buyer, helpful_yes, helpful_no, photos}], notes. No "
+            f"reviewer names. An unknown item is a charged 404. {_QUILL_BILL}"
+        ),
+        params=(
+            _QUILL_SKU,
+            _QUILL_PRODUCT_URL,
+            _int("page", "Page, 10 reviews per page."),
+            _lit(
+                "sort",
+                ("newest", "helpful", "rating_desc", "rating_asc"),
+                "newest (default), helpful, rating_desc or rating_asc: the review list's sort "
+                "menu.",
+            ),
+        ),
+        one_of=(("sku", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="quill_suggestions",
+        namespace="quill",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/quill/suggestions",
+        summary=(
+            f"What Quill's search box suggests for a text, on {_QUILL_SITE} Returns query, "
+            "count, keywords (send one to search), products [{position, sku, name, url, image, "
+            "price, price_text, was_price, was_price_text, quantity_prices}], notes. "
+            f"{_QUILL_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="The text typed into the search box, e.g. toner.",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -86136,6 +86353,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_FIVEBELOW_ENDPOINTS,
     *_FAMILYDOLLAR_ENDPOINTS,
     *_OFFICEDEPOT_ENDPOINTS,
+    *_QUILL_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -93194,6 +93412,7 @@ NAMESPACES: tuple[str, ...] = (
     "fivebelow",
     "familydollar",
     "officedepot",
+    "quill",
 )
 
 

@@ -253,6 +253,7 @@ __all__ = [
     "_AsyncFivebelowNamespace",
     "_AsyncFamilydollarNamespace",
     "_AsyncOfficedepotNamespace",
+    "_AsyncQuillNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -47933,3 +47934,123 @@ class _AsyncOfficedepotNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("officedepot_store", {"store_id": store_id}, extra)
+
+class _AsyncQuillNamespace:
+    """Quill (quill.com, the US online office supply retailer; US only, USD, online only): search, category, deals, product, reviews and suggestions endpoints; online prices, was prices and percent-off text as shown by Quill to a visitor who is not signed in, the site's own sorts and refinements, the first page of Hot Deals, one item with quantity price tiers, subscribe + save and specifications, and its reviews 10 a page. 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: str,
+        *,
+        page: Optional[int] = None,
+        sort: Optional[Literal["best_match", "price_asc", "price_desc", "rating", "on_sale"]] = None,
+        filters: Optional[list[str]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search Quill (quill.com, the US online office supply retailer), US only, prices in USD. Scavio fetches the public page on request. Keywords, sorted (best match, price, rating, on sale), refined (brand, category, delivery speed, price range, product attributes) and paged (24 a page, pages 1-100). Returns query, redirected_to_product {sku, url} (when Quill answers with one product page), redirected_to_category {path, url} (when it answers with a category page), retailer, country, currency, page, page_size, total, total_pages, has_more, count, sort, sort_shown, filters_applied, items (position, sku, item_number, name, url, image, price, price_text, was_price, was_price_text, percent_off_text, unit, unit_price_text, quantity_prices [{min_quantity, max_quantity, price}], min_quantity, quantity_multiple, price_in_cart, promo_labels, subscribe_save_text, delivery_text, availability, rating, review_count), facets [{name, values [{label, count, filter, selected}]}] (send filter back in filters), notes. No results is an empty answer. Prices are Quill's online prices (USD) as its site shows them to a visitor who is not signed in; was_price and percent_off_text are as shown by Quill. Rewards+ member and business account prices are not covered. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, an item number or a model number, e.g. copy paper.
+            page: Page (1-100), 24 items per page.
+            sort: best_match (default), price_asc, price_desc, rating (highest rated) or on_sale: Quill's sort menu.
+            filters: Up to 5 refinements exactly as an earlier answer gives them in facets[].values[].filter (brand, category, delivery speed, price range, rating, product attributes), e.g. Brand_Hammermill.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("quill_search", {"query": query, "page": page, "sort": sort, "filters": filters}, extra)
+
+    async def category(
+        self,
+        category: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        page: Optional[int] = None,
+        sort: Optional[Literal["best_match", "price_asc", "price_desc", "rating", "on_sale"]] = None,
+        filters: Optional[list[str]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Quill category listing (cbc, cbk, cbl, cbd) or department page (cbu) by path or link, on Quill (quill.com, the US online office supply retailer), US only, prices in USD. Scavio fetches the public page on request. Sorted, refined and paged like search; a brand within a category is a filter (e.g. Brand_Hammermill). Returns category {type, id, name, path, url}, breadcrumbs [{name, url}], retailer, country, currency, page, page_size, total, total_pages, has_more, count, sort, sort_shown, filters_applied, items (position, sku, item_number, name, url, image, price, price_text, was_price, was_price_text, percent_off_text, unit, unit_price_text, quantity_prices [{min_quantity, max_quantity, price}], min_quantity, quantity_multiple, price_in_cart, promo_labels, subscribe_save_text, delivery_text, availability, rating, review_count), facets [{name, values [{label, count, filter, selected}]}] (send filter back in filters), categories [{type, id, name, count, url, path}] (the page's category links), notes. Prices are Quill's online prices (USD) as its site shows them to a visitor who is not signed in; was_price and percent_off_text are as shown by Quill. Rewards+ member and business account prices are not covered. An unknown category is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A Quill category as its links write it: "<slug>/<type>/<id>" (e.g. "copy-paper/cbc/228", "colored-copy-paper/cbk/120754", "office-supplies/cbu/2") or "<type>/<id>"; type is cbc, cbk, cbl, cbd (category listings) or cbu (a department page). Paths come from categories[].path, a product's breadcrumbs or redirected_to_category.
+            url: A quill.com category link (https://www.quill.com/<slug>/<type>/<id>.html) instead of category.
+            page: Page (1-100), 24 items per page.
+            sort: best_match (default), price_asc, price_desc, rating (highest rated) or on_sale: Quill's sort menu.
+            filters: Up to 5 refinements exactly as an earlier answer gives them in facets[].values[].filter (brand, category, delivery speed, price range, rating, product attributes), e.g. Brand_Hammermill.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("quill_category", {"category": category, "url": url, "page": page, "sort": sort, "filters": filters}, extra)
+
+    async def deals(
+        self,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Quill's Hot Deals page, on Quill (quill.com, the US online office supply retailer), US only, prices in USD. Scavio fetches the public page on request. Up to 48 deals in the page's own order (the first page only) with the deal price as shown on Quill's Hot Deals page (it can differ from the item's own page), was_price and percent_off_text as shown; Quill changes the selection and the total from one answer to the next. No input. Returns retailer, country, currency, page, page_size, total, count, items (position, sku, item_number, name, url, image, price, price_text, was_price, was_price_text, percent_off_text, unit, unit_price_text, quantity_prices [{min_quantity, max_quantity, price}], min_quantity, quantity_multiple, price_in_cart, promo_labels, subscribe_save_text, delivery_text, availability, rating, review_count), notes. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("quill_deals", {}, extra)
+
+    async def product(
+        self,
+        sku: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Quill item by SKU or link, on Quill (quill.com, the US online office supply retailer), US only, prices in USD. Scavio fetches the public page on request. Returns requested_sku, sku, item_number, model_number, brand, name, url, images, color, price, price_text, was_price, was_price_text, percent_off_text, currency, unit, unit_price_text, unit_conversion, quantity_prices, min_quantity, quantity_multiple, price_in_cart, subscribe_save {label, price, price_text}, availability, delivery_estimate, free_shipping, shipping_transit_days {min, max}, returns {days, free}, rating, review_count, key_specs [{name, value}], description_bullets, specifications [{name, value}], compatible_printers [{brand, models}] (ink and toner), breadcrumbs [{name, url}], notes. Prices are Quill's online prices (USD) as its site shows them to a visitor who is not signed in; was_price and percent_off_text are as shown by Quill. Rewards+ member and business account prices are not covered. An unknown item is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            sku: A Quill SKU (items[].sku: digits, the number before .html in a product link; keep leading zeros), e.g. 200885.
+            url: A quill.com product link (items[].url) instead of sku.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("quill_product", {"sku": sku, "url": url}, extra)
+
+    async def reviews(
+        self,
+        sku: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        page: Optional[int] = None,
+        sort: Optional[Literal["newest", "helpful", "rating_desc", "rating_asc"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The reviews of one Quill item, 10 per page, on Quill (quill.com, the US online office supply retailer), US only, prices in USD. Scavio fetches the public page on request. Sorted newest, helpful, rating_desc or rating_asc (sort_shown is the order Quill applied). Returns sku, rating, review_count, rating_distribution [{stars, percent, count}], page, page_size, total_pages, has_more, sort, sort_shown, count, reviews [{id, rating, title, text, date, verified_buyer, helpful_yes, helpful_no, photos}], notes. No reviewer names. An unknown item is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            sku: A Quill SKU (items[].sku: digits, the number before .html in a product link; keep leading zeros), e.g. 200885.
+            url: A quill.com product link (items[].url) instead of sku.
+            page: Page, 10 reviews per page.
+            sort: newest (default), helpful, rating_desc or rating_asc: the review list's sort menu.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("quill_reviews", {"sku": sku, "url": url, "page": page, "sort": sort}, extra)
+
+    async def suggestions(
+        self,
+        query: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """What Quill's search box suggests for a text, on Quill (quill.com, the US online office supply retailer), US only, prices in USD. Scavio fetches the public page on request. Returns query, count, keywords (send one to search), products [{position, sku, name, url, image, price, price_text, was_price, was_price_text, quantity_prices}], notes. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: The text typed into the search box, e.g. toner.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("quill_suggestions", {"query": query}, extra)
