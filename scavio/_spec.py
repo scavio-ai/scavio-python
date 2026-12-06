@@ -71079,6 +71079,339 @@ _JOURNEYS_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== gap batch 17 2026-12-06: PacSun ======
+# From backend src/routes/pacsun.ts (each OpenAPI description is the summary and each schema field description the
+# param doc; the "allow 180 s" sentences dropped, the bill line read as "Costs 1 credit") and src/lib/credit-costs.ts
+# pacsunCreditCost (1 credit on every endpoint). PacSun (pacsun.com, one US store), USD: country takes "us" only. The
+# wire key is query (not q), so it is exposed as is. filters is {refinement id: value or [values]} sent unchanged
+# (ids are facets[].attribute such as brand, size or mens-shop-by-style; values are plain text as options[].value
+# gives them, e.g. Graphics & Tees; up to 6 refinements, 10 values each; a value may not contain "|": several values
+# go in a list). page_size is 1-48 (default 48). category takes path (positional) or url, store takes slug
+# (positional) or url (one_of; the server rejects both); product takes pid (positional) or url (one_of; with both
+# naming different products the server answers 400). store_stock requires zip, with sku alone or pid / url plus size
+# (one_of only enforces "at least one" of sku, pid, url; the server enforces the rest). stores takes zip (positional)
+# or latitude + longitude (one_of; the server rejects both). brand requires brand. The module prefix is _PCSN_ (no
+# other namespace uses it). Timeout floor 180 s on category, brand, product and store_stock; search, sale, stores,
+# store and suggestions keep the client's own timeout.
+
+_PCSN_SITE = (
+    "PacSun (pacsun.com, the US store; prices in USD). Scavio fetches the public page on request."
+)
+_PCSN_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_PCSN_PRICES = (
+    "price is the price as shown by PacSun and list_price the struck-through list price it shows "
+    "beside it; on_sale only says the site shows the price as reduced; promotions and badges are "
+    "the site's own lines and tags as shown (any end date in them is the site's text). Scavio "
+    "computes no saving."
+)
+_PCSN_LIKES = "likes is the site's own like count, exactly as shown."
+_PCSN_ITEM = (
+    "pid, name, brand, url, color, color_code, price, price_text, list_price, list_price_text, "
+    "on_sale, markdown_type, promotions, badges, likes, category, sizes, colors, image"
+)
+_PCSN_GRID = (
+    "sort, site_sort, page, page_size, total, total_pages, has_more, count, "
+    f"items [{_PCSN_ITEM}], applied_filters (what the site reports as applied), facets "
+    "[{attribute, label, options [{value, label, count, selected}]}] (send attribute and "
+    "options[].value back in filters), notes"
+)
+_PCSN_COUNTRY = _lit("country", ("us",), "us (default): the PacSun US store, prices in USD.")
+_PCSN_GRID_PARAMS = (
+    _lit(
+        "sort",
+        ("featured", "newest", "best_sellers", "price_asc", "price_desc"),
+        "featured, newest, best_sellers, price_asc or price_desc (the site's five sorts); "
+        "omitted = the site's default order.",
+    ),
+    _int("page", "Page, from 1 (up to 100)."),
+    _int("page_size", "Items per page, 1-48 (default 48)."),
+    Param(
+        "filters",
+        "Optional[dict[str, Union[str, list[str]]]]",
+        doc=(
+            "The grid's own refinements: facets[].attribute of an answer (e.g. brand, size, color, "
+            "gender, mens-shop-by-style) to one options[].value or a list of values (several "
+            "values of one refinement match any of them; up to 6 refinements, up to 10 values "
+            "each), e.g. {'mens-shop-by-style': 'Graphics & Tees', 'size': ['M', 'L']}. Values "
+            "are plain text as options[].value gives it; a URL-encoded value is accepted too. A "
+            "value may not contain '|': send several values as a list. The same value works on "
+            "search, category, brand and sale."
+        ),
+    ),
+    _PCSN_COUNTRY,
+)
+_PCSN_DEPARTMENT = (
+    "mens",
+    "womens",
+    "kids",
+)
+_PCSN_PID_DOC = (
+    "A PacSun product id (items[].pid of search or a listing, e.g. 0785611980010) or a variant "
+    "id (sizes[].sku of product)."
+)
+_PCSN_PRODUCT_URL = _str(
+    "url",
+    "Or a product link, e.g. https://www.pacsun.com/fear-of-god-essentials/kids-blue-classic-"
+    "raglan-hoodie-0785611980010.html.",
+)
+
+_PACSUN_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="pacsun_search",
+        namespace="pacsun",
+        method="search",
+        http="POST",
+        path="/api/v1/pacsun/search",
+        summary=(
+            f"Keyword search on {_PCSN_SITE} Up to 48 items a page, the site's five sorts, and "
+            "filters in the grid's own shape (facets[].attribute to one value or a list of "
+            "values, plain text as the facets show them). The results are the site's own "
+            "matches, which are loose: an unusual query can still return items. Returns store, "
+            f"country, currency, query, landing_page, filters, {_PCSN_GRID}. {_PCSN_PRICES} "
+            f"{_PCSN_LIKES} {_PCSN_BILL}"
+        ),
+        params=(
+            Param("query", "str", required=True, doc="Keywords, e.g. graphic tee."),
+            *_PCSN_GRID_PARAMS,
+        ),
+        credits=1,
+    ),
+    Endpoint(
+        key="pacsun_category",
+        namespace="pacsun",
+        method="category",
+        http="POST",
+        path="/api/v1/pacsun/category",
+        summary=(
+            "The items of one listing page (a category, collection or brand page as the site's "
+            f"menu links it) on {_PCSN_SITE} Same filters, sorts and paging as search. Returns "
+            f"store, country, currency, path, url, filters, {_PCSN_GRID}. {_PCSN_PRICES} "
+            f"{_PCSN_LIKES} A path that is not a listing page is a charged 404; filters that "
+            f"match nothing answer an empty page. {_PCSN_BILL}"
+        ),
+        params=(
+            Param(
+                "path",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A listing path as the site's menu links it, e.g. /mens/graphic-tees/, "
+                    "/womens/jeans/baggy/, /kids/hoodies/, /new-arrivals/mens/ or a brand page "
+                    "such as /adidas/mens/."
+                ),
+            ),
+            _str(
+                "url",
+                "Or a listing link (its own filters and sort are kept unless you send your own).",
+            ),
+            *_PCSN_GRID_PARAMS,
+        ),
+        one_of=(("path", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="pacsun_brand",
+        namespace="pacsun",
+        method="brand",
+        http="POST",
+        path="/api/v1/pacsun/brand",
+        summary=(
+            "The items of one brand page (optionally its mens, womens or kids page) on "
+            f"{_PCSN_SITE} Same filters, sorts and paging as search. Returns store, country, "
+            f"currency, brand, department, path, url, filters, {_PCSN_GRID}. {_PCSN_PRICES} "
+            f"{_PCSN_LIKES} A brand without that page is a charged 404. {_PCSN_BILL}"
+        ),
+        params=(
+            Param(
+                "brand",
+                "str",
+                required=True,
+                doc=(
+                    "The brand page's slug as the site links it (adidas, levis, north-face, "
+                    "john-galt)."
+                ),
+            ),
+            _lit(
+                "department",
+                _PCSN_DEPARTMENT,
+                "mens, womens or kids: the brand's department page (/adidas/mens/); omitted = "
+                "the brand's main page.",
+            ),
+            *_PCSN_GRID_PARAMS,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="pacsun_sale",
+        namespace="pacsun",
+        method="sale",
+        http="POST",
+        path="/api/v1/pacsun/sale",
+        summary=(
+            f"The items of the sale page (all, mens, womens or kids) on {_PCSN_SITE} Same "
+            "filters, sorts and paging as search. Returns store, country, currency, department, "
+            f"path, url, filters, {_PCSN_GRID}. {_PCSN_PRICES} {_PCSN_LIKES} {_PCSN_BILL}"
+        ),
+        params=(
+            _lit(
+                "department",
+                _PCSN_DEPARTMENT,
+                "mens, womens or kids; omitted = the whole sale page.",
+            ),
+            *_PCSN_GRID_PARAMS,
+        ),
+        credits=1,
+    ),
+    Endpoint(
+        key="pacsun_product",
+        namespace="pacsun",
+        method="product",
+        http="POST",
+        path="/api/v1/pacsun/product",
+        summary=(
+            f"One product as its page shows it on {_PCSN_SITE} Returns store, country, currency, "
+            "requested_pid, pid, name, brand, brand_url, url, color, color_code, price, "
+            "price_text, list_price, list_price_text, on_sale, promotions, badges, likes, "
+            "breadcrumbs [{name, url}], features, images, colors [{color, color_code, selected, "
+            "in_stock}], sizes [{size, size_code, sku, in_stock, selectable, availability}], "
+            f"notes. {_PCSN_PRICES} {_PCSN_LIKES} Each size's sku is its variant id (send it to "
+            "store_stock); the size picker gives stock words, never unit counts. Each color is "
+            f"its own product id. A dead product id is a charged 404. {_PCSN_BILL}"
+        ),
+        params=(
+            Param("pid", "Optional[str]", positional=True, doc=_PCSN_PID_DOC),
+            _PCSN_PRODUCT_URL,
+            _PCSN_COUNTRY,
+        ),
+        one_of=(("pid", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="pacsun_store_stock",
+        namespace="pacsun",
+        method="store_stock",
+        http="POST",
+        path="/api/v1/pacsun/store-stock",
+        summary=(
+            "The site's own in-store pickup status of one size at the stores near a ZIP code, "
+            f"on {_PCSN_SITE} Send sku (a variant id) alone, or pid / url with size. Returns "
+            "store, country, currency, pid, name, color, sku, size, size_code, zip, count, "
+            "stores_available, stores [{store_id, name, address, city, state, postal_code, "
+            "phone, distance_miles, status, available, hours}], notes. Stores are nearest "
+            "first; status is the site's own word for the size (e.g. Available, Out of Stock) "
+            "and available only says the status reads Available: there are no unit counts. "
+            "phone is the store's published phone. A size the product does not offer is a "
+            f"charged 404 that lists its sizes. {_PCSN_BILL}"
+        ),
+        params=(
+            Param(
+                "zip", "str", required=True, doc="A US ZIP code, e.g. 92627: the stores near it."
+            ),
+            _str(
+                "sku",
+                "A variant id (sizes[].sku of product, e.g. 0979708): one size of one product. "
+                "Send it alone.",
+            ),
+            Param("pid", "Optional[str]", doc=_PCSN_PID_DOC),
+            _PCSN_PRODUCT_URL,
+            _str(
+                "size",
+                "With pid or url: the size as the product's size picker shows it (sizes[].size, "
+                "e.g. MED or KIDS 8) or its size_code.",
+            ),
+            _PCSN_COUNTRY,
+        ),
+        one_of=(("sku", "pid", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="pacsun_stores",
+        namespace="pacsun",
+        method="stores",
+        http="POST",
+        path="/api/v1/pacsun/stores",
+        summary=(
+            "The stores the site's store finder lists near a ZIP code or a point, on "
+            f"{_PCSN_SITE} Returns store, country, currency, zip, latitude, longitude, radius, "
+            "count, stores [{store_id, name, slug, url, address, city, state, postal_code, "
+            "phone, latitude, longitude, distance_miles, hours}], notes. phone is the store's "
+            f"published phone; send slug to store for one store's page. {_PCSN_BILL}"
+        ),
+        params=(
+            Param(
+                "zip",
+                "Optional[str]",
+                positional=True,
+                doc="A US ZIP code (searched from its center point), e.g. 60601.",
+            ),
+            _float("latitude", "Or a point: latitude, with longitude."),
+            _float("longitude", "Longitude, with latitude."),
+            _ilit(
+                "radius",
+                (15, 30, 50, 100, 300),
+                "Miles: 15, 30 (default), 50, 100 or 300 (the store finder's own choices).",
+            ),
+            _PCSN_COUNTRY,
+        ),
+        one_of=(("zip", "latitude"),),
+        credits=1,
+    ),
+    Endpoint(
+        key="pacsun_store",
+        namespace="pacsun",
+        method="store",
+        http="POST",
+        path="/api/v1/pacsun/store",
+        summary=(
+            f"One store as its page shows it on {_PCSN_SITE} Returns store, country, currency, "
+            "store_id, name, title, slug, url, address, city, state, postal_code, phone, "
+            "latitude, longitude, in_store_pickup, hours [{day, hours}], notes. phone is the "
+            f"store's published phone. A dead slug is a charged 404. {_PCSN_BILL}"
+        ),
+        params=(
+            Param(
+                "slug",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A store's slug (stores[].slug of stores), e.g. "
+                    "dulles-towne-center-sterling-va-0358."
+                ),
+            ),
+            _str(
+                "url",
+                "Or a store link, e.g. "
+                "https://www.pacsun.com/store/dulles-towne-center-sterling-va-0358.",
+            ),
+            _PCSN_COUNTRY,
+        ),
+        one_of=(("slug", "url"),),
+        credits=1,
+    ),
+    Endpoint(
+        key="pacsun_suggestions",
+        namespace="pacsun",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/pacsun/suggestions",
+        summary=(
+            f"The search box's own suggestions on {_PCSN_SITE} Returns store, country, currency, "
+            f"query, count, terms [{{term, query}}], products [{_PCSN_ITEM}], notes. Send a "
+            f"term's query to search and a pid to product. {_PCSN_PRICES} {_PCSN_BILL}"
+        ),
+        params=(
+            Param("query", "str", required=True, doc="What has been typed so far, e.g. jean."),
+            _PCSN_COUNTRY,
+        ),
+        credits=1,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -88768,6 +89101,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_HALLMARK_ENDPOINTS,
     *_ENTERTAINMENTEARTH_ENDPOINTS,
     *_JOURNEYS_ENDPOINTS,
+    *_PACSUN_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -95836,6 +96170,7 @@ NAMESPACES: tuple[str, ...] = (
     "hallmark",
     "entertainmentearth",
     "journeys",
+    "pacsun",
 )
 
 

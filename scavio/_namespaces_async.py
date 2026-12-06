@@ -263,6 +263,7 @@ __all__ = [
     "_AsyncHallmarkNamespace",
     "_AsyncEntertainmentearthNamespace",
     "_AsyncJourneysNamespace",
+    "_AsyncPacsunNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -49531,3 +49532,225 @@ class _AsyncJourneysNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("journeys_reviews", {"handle": handle, "url": url, "kidz": kidz, "country": country}, extra)
+
+class _AsyncPacsunNamespace:
+    """PacSun (pacsun.com, the US store; USD): search, category, brand, sale, product, store_stock, stores, store and suggestions endpoints; prices, list prices, promotion lines and badges as shown by PacSun, the site's own on_sale flag and like counts, the site's five sorts, up to 48 items a page, filters with counts sent back as plain text, one product with every color and size with its variant id and stock words, the site's own pickup status of one size at the stores near a US ZIP code (a status, never a count), the store finder near a ZIP code or a point, one store's hours and the search box's suggestions. 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: str,
+        *,
+        sort: Optional[Literal["featured", "newest", "best_sellers", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Keyword search on PacSun (pacsun.com, the US store; prices in USD). Scavio fetches the public page on request. Up to 48 items a page, the site's five sorts, and filters in the grid's own shape (facets[].attribute to one value or a list of values, plain text as the facets show them). The results are the site's own matches, which are loose: an unusual query can still return items. Returns store, country, currency, query, landing_page, filters, sort, site_sort, page, page_size, total, total_pages, has_more, count, items [pid, name, brand, url, color, color_code, price, price_text, list_price, list_price_text, on_sale, markdown_type, promotions, badges, likes, category, sizes, colors, image], applied_filters (what the site reports as applied), facets [{attribute, label, options [{value, label, count, selected}]}] (send attribute and options[].value back in filters), notes. price is the price as shown by PacSun and list_price the struck-through list price it shows beside it; on_sale only says the site shows the price as reduced; promotions and badges are the site's own lines and tags as shown (any end date in them is the site's text). Scavio computes no saving. likes is the site's own like count, exactly as shown. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, e.g. graphic tee.
+            sort: featured, newest, best_sellers, price_asc or price_desc (the site's five sorts); omitted = the site's default order.
+            page: Page, from 1 (up to 100).
+            page_size: Items per page, 1-48 (default 48).
+            filters: The grid's own refinements: facets[].attribute of an answer (e.g. brand, size, color, gender, mens-shop-by-style) to one options[].value or a list of values (several values of one refinement match any of them; up to 6 refinements, up to 10 values each), e.g. {'mens-shop-by-style': 'Graphics & Tees', 'size': ['M', 'L']}. Values are plain text as options[].value gives it; a URL-encoded value is accepted too. A value may not contain '|': send several values as a list. The same value works on search, category, brand and sale.
+            country: us (default): the PacSun US store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("pacsun_search", {"query": query, "sort": sort, "page": page, "page_size": page_size, "filters": filters, "country": country}, extra)
+
+    async def category(
+        self,
+        path: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        sort: Optional[Literal["featured", "newest", "best_sellers", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The items of one listing page (a category, collection or brand page as the site's menu links it) on PacSun (pacsun.com, the US store; prices in USD). Scavio fetches the public page on request. Same filters, sorts and paging as search. Returns store, country, currency, path, url, filters, sort, site_sort, page, page_size, total, total_pages, has_more, count, items [pid, name, brand, url, color, color_code, price, price_text, list_price, list_price_text, on_sale, markdown_type, promotions, badges, likes, category, sizes, colors, image], applied_filters (what the site reports as applied), facets [{attribute, label, options [{value, label, count, selected}]}] (send attribute and options[].value back in filters), notes. price is the price as shown by PacSun and list_price the struck-through list price it shows beside it; on_sale only says the site shows the price as reduced; promotions and badges are the site's own lines and tags as shown (any end date in them is the site's text). Scavio computes no saving. likes is the site's own like count, exactly as shown. A path that is not a listing page is a charged 404; filters that match nothing answer an empty page. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            path: A listing path as the site's menu links it, e.g. /mens/graphic-tees/, /womens/jeans/baggy/, /kids/hoodies/, /new-arrivals/mens/ or a brand page such as /adidas/mens/.
+            url: Or a listing link (its own filters and sort are kept unless you send your own).
+            sort: featured, newest, best_sellers, price_asc or price_desc (the site's five sorts); omitted = the site's default order.
+            page: Page, from 1 (up to 100).
+            page_size: Items per page, 1-48 (default 48).
+            filters: The grid's own refinements: facets[].attribute of an answer (e.g. brand, size, color, gender, mens-shop-by-style) to one options[].value or a list of values (several values of one refinement match any of them; up to 6 refinements, up to 10 values each), e.g. {'mens-shop-by-style': 'Graphics & Tees', 'size': ['M', 'L']}. Values are plain text as options[].value gives it; a URL-encoded value is accepted too. A value may not contain '|': send several values as a list. The same value works on search, category, brand and sale.
+            country: us (default): the PacSun US store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("pacsun_category", {"path": path, "url": url, "sort": sort, "page": page, "page_size": page_size, "filters": filters, "country": country}, extra)
+
+    async def brand(
+        self,
+        brand: str,
+        *,
+        department: Optional[Literal["mens", "womens", "kids"]] = None,
+        sort: Optional[Literal["featured", "newest", "best_sellers", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The items of one brand page (optionally its mens, womens or kids page) on PacSun (pacsun.com, the US store; prices in USD). Scavio fetches the public page on request. Same filters, sorts and paging as search. Returns store, country, currency, brand, department, path, url, filters, sort, site_sort, page, page_size, total, total_pages, has_more, count, items [pid, name, brand, url, color, color_code, price, price_text, list_price, list_price_text, on_sale, markdown_type, promotions, badges, likes, category, sizes, colors, image], applied_filters (what the site reports as applied), facets [{attribute, label, options [{value, label, count, selected}]}] (send attribute and options[].value back in filters), notes. price is the price as shown by PacSun and list_price the struck-through list price it shows beside it; on_sale only says the site shows the price as reduced; promotions and badges are the site's own lines and tags as shown (any end date in them is the site's text). Scavio computes no saving. likes is the site's own like count, exactly as shown. A brand without that page is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            brand: The brand page's slug as the site links it (adidas, levis, north-face, john-galt).
+            department: mens, womens or kids: the brand's department page (/adidas/mens/); omitted = the brand's main page.
+            sort: featured, newest, best_sellers, price_asc or price_desc (the site's five sorts); omitted = the site's default order.
+            page: Page, from 1 (up to 100).
+            page_size: Items per page, 1-48 (default 48).
+            filters: The grid's own refinements: facets[].attribute of an answer (e.g. brand, size, color, gender, mens-shop-by-style) to one options[].value or a list of values (several values of one refinement match any of them; up to 6 refinements, up to 10 values each), e.g. {'mens-shop-by-style': 'Graphics & Tees', 'size': ['M', 'L']}. Values are plain text as options[].value gives it; a URL-encoded value is accepted too. A value may not contain '|': send several values as a list. The same value works on search, category, brand and sale.
+            country: us (default): the PacSun US store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("pacsun_brand", {"brand": brand, "department": department, "sort": sort, "page": page, "page_size": page_size, "filters": filters, "country": country}, extra)
+
+    async def sale(
+        self,
+        *,
+        department: Optional[Literal["mens", "womens", "kids"]] = None,
+        sort: Optional[Literal["featured", "newest", "best_sellers", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The items of the sale page (all, mens, womens or kids) on PacSun (pacsun.com, the US store; prices in USD). Scavio fetches the public page on request. Same filters, sorts and paging as search. Returns store, country, currency, department, path, url, filters, sort, site_sort, page, page_size, total, total_pages, has_more, count, items [pid, name, brand, url, color, color_code, price, price_text, list_price, list_price_text, on_sale, markdown_type, promotions, badges, likes, category, sizes, colors, image], applied_filters (what the site reports as applied), facets [{attribute, label, options [{value, label, count, selected}]}] (send attribute and options[].value back in filters), notes. price is the price as shown by PacSun and list_price the struck-through list price it shows beside it; on_sale only says the site shows the price as reduced; promotions and badges are the site's own lines and tags as shown (any end date in them is the site's text). Scavio computes no saving. likes is the site's own like count, exactly as shown. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            department: mens, womens or kids; omitted = the whole sale page.
+            sort: featured, newest, best_sellers, price_asc or price_desc (the site's five sorts); omitted = the site's default order.
+            page: Page, from 1 (up to 100).
+            page_size: Items per page, 1-48 (default 48).
+            filters: The grid's own refinements: facets[].attribute of an answer (e.g. brand, size, color, gender, mens-shop-by-style) to one options[].value or a list of values (several values of one refinement match any of them; up to 6 refinements, up to 10 values each), e.g. {'mens-shop-by-style': 'Graphics & Tees', 'size': ['M', 'L']}. Values are plain text as options[].value gives it; a URL-encoded value is accepted too. A value may not contain '|': send several values as a list. The same value works on search, category, brand and sale.
+            country: us (default): the PacSun US store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("pacsun_sale", {"department": department, "sort": sort, "page": page, "page_size": page_size, "filters": filters, "country": country}, extra)
+
+    async def product(
+        self,
+        pid: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product as its page shows it on PacSun (pacsun.com, the US store; prices in USD). Scavio fetches the public page on request. Returns store, country, currency, requested_pid, pid, name, brand, brand_url, url, color, color_code, price, price_text, list_price, list_price_text, on_sale, promotions, badges, likes, breadcrumbs [{name, url}], features, images, colors [{color, color_code, selected, in_stock}], sizes [{size, size_code, sku, in_stock, selectable, availability}], notes. price is the price as shown by PacSun and list_price the struck-through list price it shows beside it; on_sale only says the site shows the price as reduced; promotions and badges are the site's own lines and tags as shown (any end date in them is the site's text). Scavio computes no saving. likes is the site's own like count, exactly as shown. Each size's sku is its variant id (send it to store_stock); the size picker gives stock words, never unit counts. Each color is its own product id. A dead product id is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            pid: A PacSun product id (items[].pid of search or a listing, e.g. 0785611980010) or a variant id (sizes[].sku of product).
+            url: Or a product link, e.g. https://www.pacsun.com/fear-of-god-essentials/kids-blue-classic-raglan-hoodie-0785611980010.html.
+            country: us (default): the PacSun US store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("pacsun_product", {"pid": pid, "url": url, "country": country}, extra)
+
+    async def store_stock(
+        self,
+        zip: str,
+        *,
+        sku: Optional[str] = None,
+        pid: Optional[str] = None,
+        url: Optional[str] = None,
+        size: Optional[str] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The site's own in-store pickup status of one size at the stores near a ZIP code, on PacSun (pacsun.com, the US store; prices in USD). Scavio fetches the public page on request. Send sku (a variant id) alone, or pid / url with size. Returns store, country, currency, pid, name, color, sku, size, size_code, zip, count, stores_available, stores [{store_id, name, address, city, state, postal_code, phone, distance_miles, status, available, hours}], notes. Stores are nearest first; status is the site's own word for the size (e.g. Available, Out of Stock) and available only says the status reads Available: there are no unit counts. phone is the store's published phone. A size the product does not offer is a charged 404 that lists its sizes. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            zip: A US ZIP code, e.g. 92627: the stores near it.
+            sku: A variant id (sizes[].sku of product, e.g. 0979708): one size of one product. Send it alone.
+            pid: A PacSun product id (items[].pid of search or a listing, e.g. 0785611980010) or a variant id (sizes[].sku of product).
+            url: Or a product link, e.g. https://www.pacsun.com/fear-of-god-essentials/kids-blue-classic-raglan-hoodie-0785611980010.html.
+            size: With pid or url: the size as the product's size picker shows it (sizes[].size, e.g. MED or KIDS 8) or its size_code.
+            country: us (default): the PacSun US store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("pacsun_store_stock", {"zip": zip, "sku": sku, "pid": pid, "url": url, "size": size, "country": country}, extra)
+
+    async def stores(
+        self,
+        zip: Optional[str] = None,
+        *,
+        latitude: Optional[float] = None,
+        longitude: Optional[float] = None,
+        radius: Optional[Literal[15, 30, 50, 100, 300]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The stores the site's store finder lists near a ZIP code or a point, on PacSun (pacsun.com, the US store; prices in USD). Scavio fetches the public page on request. Returns store, country, currency, zip, latitude, longitude, radius, count, stores [{store_id, name, slug, url, address, city, state, postal_code, phone, latitude, longitude, distance_miles, hours}], notes. phone is the store's published phone; send slug to store for one store's page. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            zip: A US ZIP code (searched from its center point), e.g. 60601.
+            latitude: Or a point: latitude, with longitude.
+            longitude: Longitude, with latitude.
+            radius: Miles: 15, 30 (default), 50, 100 or 300 (the store finder's own choices).
+            country: us (default): the PacSun US store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("pacsun_stores", {"zip": zip, "latitude": latitude, "longitude": longitude, "radius": radius, "country": country}, extra)
+
+    async def store(
+        self,
+        slug: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One store as its page shows it on PacSun (pacsun.com, the US store; prices in USD). Scavio fetches the public page on request. Returns store, country, currency, store_id, name, title, slug, url, address, city, state, postal_code, phone, latitude, longitude, in_store_pickup, hours [{day, hours}], notes. phone is the store's published phone. A dead slug is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            slug: A store's slug (stores[].slug of stores), e.g. dulles-towne-center-sterling-va-0358.
+            url: Or a store link, e.g. https://www.pacsun.com/store/dulles-towne-center-sterling-va-0358.
+            country: us (default): the PacSun US store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("pacsun_store", {"slug": slug, "url": url, "country": country}, extra)
+
+    async def suggestions(
+        self,
+        query: str,
+        *,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The search box's own suggestions on PacSun (pacsun.com, the US store; prices in USD). Scavio fetches the public page on request. Returns store, country, currency, query, count, terms [{term, query}], products [pid, name, brand, url, color, color_code, price, price_text, list_price, list_price_text, on_sale, markdown_type, promotions, badges, likes, category, sizes, colors, image], notes. Send a term's query to search and a pid to product. price is the price as shown by PacSun and list_price the struck-through list price it shows beside it; on_sale only says the site shows the price as reduced; promotions and badges are the site's own lines and tags as shown (any end date in them is the site's text). Scavio computes no saving. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: What has been typed so far, e.g. jean.
+            country: us (default): the PacSun US store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("pacsun_suggestions", {"query": query, "country": country}, extra)

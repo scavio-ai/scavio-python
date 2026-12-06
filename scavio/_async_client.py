@@ -178,6 +178,7 @@ from ._namespaces_async import (
     _AsyncOlxNamespace,
     _AsyncOreillyNamespace,
     _AsyncOttoNamespace,
+    _AsyncPacsunNamespace,
     _AsyncPartycityNamespace,
     _AsyncPcComponentesNamespace,
     _AsyncPcexpressNamespace,
@@ -572,6 +573,7 @@ class AsyncScavioClient:
         self.hallmark = _AsyncHallmarkNamespace(self)
         self.entertainmentearth = _AsyncEntertainmentearthNamespace(self)
         self.journeys = _AsyncJourneysNamespace(self)
+        self.pacsun = _AsyncPacsunNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

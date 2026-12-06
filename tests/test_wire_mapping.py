@@ -22773,3 +22773,401 @@ def test_gap17_journeys_docstrings_state_the_credits(module):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
         assert "Journeys and Journeys Kidz (journeys.com, the US store" in doc, method
+
+
+# --- gap batch 17 2026-12-06: PacSun ---
+
+GAP17_PACSUN = {
+    "search": "search",
+    "category": "category",
+    "brand": "brand",
+    "sale": "sale",
+    "product": "product",
+    "store_stock": "store-stock",
+    "stores": "stores",
+    "store": "store",
+    "suggestions": "suggestions",
+}
+GAP17_PACSUN_ONE_OF = {
+    "pacsun_category": (("path", "url"),),
+    "pacsun_product": (("pid", "url"),),
+    "pacsun_store_stock": (("sku", "pid", "url"),),
+    "pacsun_stores": (("zip", "latitude"),),
+    "pacsun_store": (("slug", "url"),),
+}
+GAP17_PACSUN_SLOW = {"category", "brand", "product", "store_stock"}
+
+
+def test_gap17_pacsun_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, the 180 s floor on the slow four, one-of and copy rules."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "pacsun"}
+    assert sorted(eps) == sorted(GAP17_PACSUN)
+    for method, segment in GAP17_PACSUN.items():
+        ep = eps[method]
+        assert ep.key == f"pacsun_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/pacsun/{segment}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        if method in GAP17_PACSUN_SLOW:
+            assert ep.min_timeout == 180.0, ep.key
+        else:
+            assert ep.min_timeout is None, ep.key
+        one_of = GAP17_PACSUN_ONE_OF.get(ep.key, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset|data sets?|machine learning)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        for word in (
+            "official",
+            "pacsun api",
+            "affiliat",
+            "partner",
+            "deal",
+            "discount",
+            "bargain",
+            "you save",
+            "hurry",
+            "limited time",
+            "ends soon",
+            "urgent",
+            "cheap",
+            "lowest",
+            "review",
+            "upc",
+            "market value",
+            "real price",
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "allow 180",
+            "canada",
+            "international",
+            "convert",
+        ):
+            assert word not in text, (ep.key, word)
+        assert "pacsun (pacsun.com, the us store; prices in usd)" in text, ep.key
+        assert "scavio fetches the public page on request" in text, ep.key
+        assert "failed calls and refused inputs are not charged" in text, ep.key
+        params = {p.name: p for p in ep.params}
+        assert params["country"].annotation == 'Optional[Literal["us"]]', ep.key
+    for method in ("search", "category", "brand", "sale", "product", "suggestions"):
+        summary = eps[method].summary
+        assert "price is the price as shown by PacSun" in summary, method
+        assert "Scavio computes no saving" in summary, method
+        assert "the site's own lines and tags as shown" in summary, method
+    for method in ("search", "category", "brand", "sale"):
+        summary = eps[method].summary
+        assert "promotions, badges, likes" in summary, method
+        assert "options [{value, label, count, selected}]" in summary, method
+        assert "applied_filters" in summary, method
+        assert "total_pages" in summary, method
+    assert "loose: an unusual query can still return items" in eps["search"].summary
+    product = eps["product"].summary
+    for field in ("requested_pid", "promotions", "likes", "breadcrumbs", "features", "selectable"):
+        assert field in product, field
+    assert "never unit counts" in product
+    stock = eps["store_stock"].summary
+    assert "status, available, hours" in stock
+    assert "there are no unit counts" in stock
+    assert "units" not in stock.replace("unit counts", "")
+    assert "Send sku (a variant id) alone, or pid / url with size" in stock
+
+
+def test_gap17_pacsun_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "pacsun"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def pos(ep):
+        return [p.name for p in ep.positional_optional_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    grid = {"sort", "page", "page_size", "filters", "country"}
+    assert req(eps["search"]) == ["query"]
+    assert req(eps["suggestions"]) == ["query"]
+    assert req(eps["brand"]) == ["brand"]
+    assert req(eps["store_stock"]) == ["zip"]
+    for method in ("category", "sale", "product", "stores", "store"):
+        assert req(eps[method]) == [], method
+    assert pos(eps["category"]) == ["path"]
+    assert pos(eps["product"]) == ["pid"]
+    assert pos(eps["stores"]) == ["zip"]
+    assert pos(eps["store"]) == ["slug"]
+    for method in ("search", "brand", "sale", "store_stock", "suggestions"):
+        assert pos(eps[method]) == [], method
+    assert names(eps["search"]) == {"query"} | grid
+    assert names(eps["category"]) == {"path", "url"} | grid
+    assert names(eps["brand"]) == {"brand", "department"} | grid
+    assert names(eps["sale"]) == {"department"} | grid
+    assert names(eps["product"]) == {"pid", "url", "country"}
+    assert names(eps["store_stock"]) == {"zip", "sku", "pid", "url", "size", "country"}
+    assert names(eps["stores"]) == {"zip", "latitude", "longitude", "radius", "country"}
+    assert names(eps["store"]) == {"slug", "url", "country"}
+    assert names(eps["suggestions"]) == {"query", "country"}
+    for ep in eps.values():
+        for p in ep.params:
+            assert p.wire_field == p.name, (ep.key, p.name)
+    for method in ("search", "category", "brand", "sale"):
+        assert ann(eps[method], "sort") == (
+            'Optional[Literal["featured", "newest", "best_sellers", "price_asc", "price_desc"]]'
+        )
+        assert ann(eps[method], "page") == "Optional[int]"
+        assert ann(eps[method], "page_size") == "Optional[int]"
+        assert ann(eps[method], "filters") == "Optional[dict[str, Union[str, list[str]]]]"
+    for method in ("brand", "sale"):
+        assert ann(eps[method], "department") == 'Optional[Literal["mens", "womens", "kids"]]'
+    assert ann(eps["stores"], "radius") == "Optional[Literal[15, 30, 50, 100, 300]]"
+    assert ann(eps["stores"], "latitude") == "Optional[float]"
+    assert ann(eps["stores"], "longitude") == "Optional[float]"
+    assert ann(eps["store_stock"], "zip") == "str"
+    assert ann(eps["brand"], "brand") == "str"
+    assert ann(eps["search"], "query") == "str"
+    assert ann(eps["suggestions"], "query") == "str"
+
+
+PS_PID = "0193519271044"
+PS_URL = "https://www.pacsun.com/pacsun/parallel-applique-striped-fleece-hoodie-0193519271044.html"
+PS_CAT = "/mens/graphic-tees/"
+PS_CAT_URL = "https://www.pacsun.com/mens/graphic-tees/"
+PS_STORE = "fashion-island-newport-beach-ca-1237"
+PS_STORE_URL = "https://www.pacsun.com/store/fashion-island-newport-beach-ca-1237"
+PS_TEES = {"mens-shop-by-style": "Graphics & Tees"}
+PS_BRAND = {"brand": "Fear of God ESSENTIALS"}
+PS_MANY = {"brand": "Fear of God ESSENTIALS", "size": ["M", "L"]}
+GAP17_PACSUN_WIRE = [
+    ("search", {"query": "hoodie"}, {"query": "hoodie"}),
+    (
+        "search",
+        {
+            "query": "hoodie",
+            "sort": "newest",
+            "page": 2,
+            "page_size": 12,
+            "filters": PS_MANY,
+            "country": "us",
+        },
+        {
+            "query": "hoodie",
+            "sort": "newest",
+            "page": 2,
+            "page_size": 12,
+            "filters": PS_MANY,
+            "country": "us",
+        },
+    ),
+    (
+        "category",
+        {"path": PS_CAT, "sort": "best_sellers", "page": 2},
+        {"path": PS_CAT, "sort": "best_sellers", "page": 2},
+    ),
+    (
+        "category",
+        {"url": PS_CAT_URL, "filters": {"size": ["M", "L"]}},
+        {"url": PS_CAT_URL, "filters": {"size": ["M", "L"]}},
+    ),
+    ("brand", {"brand": "adidas"}, {"brand": "adidas"}),
+    (
+        "brand",
+        {"brand": "adidas", "department": "mens", "sort": "price_desc", "filters": PS_TEES},
+        {"brand": "adidas", "department": "mens", "sort": "price_desc", "filters": PS_TEES},
+    ),
+    ("sale", {}, {}),
+    (
+        "sale",
+        {"department": "womens", "page_size": 48, "filters": {"special-offers": "Now 15% Off"}},
+        {"department": "womens", "page_size": 48, "filters": {"special-offers": "Now 15% Off"}},
+    ),
+    ("product", {"pid": PS_PID}, {"pid": PS_PID}),
+    ("product", {"url": PS_URL, "country": "us"}, {"url": PS_URL, "country": "us"}),
+    (
+        "store_stock",
+        {"zip": "60601", "sku": "10043635"},
+        {"zip": "60601", "sku": "10043635"},
+    ),
+    (
+        "store_stock",
+        {"zip": "60601", "pid": PS_PID, "size": "MED", "country": "us"},
+        {"zip": "60601", "pid": PS_PID, "size": "MED", "country": "us"},
+    ),
+    ("stores", {"zip": "92627", "radius": 50}, {"zip": "92627", "radius": 50}),
+    (
+        "stores",
+        {"latitude": 33.648, "longitude": -117.921},
+        {"latitude": 33.648, "longitude": -117.921},
+    ),
+    ("store", {"slug": PS_STORE}, {"slug": PS_STORE}),
+    ("store", {"url": PS_STORE_URL, "country": "us"}, {"url": PS_STORE_URL, "country": "us"}),
+    ("suggestions", {"query": "jean"}, {"query": "jean"}),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs", "body"), GAP17_PACSUN_WIRE)
+def test_gap17_pacsun_wire(method, kwargs, body, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.pacsun, method)(**kwargs)
+    timeout = 180.0 if method in GAP17_PACSUN_SLOW else 30.0
+    assert seen == [(f"/api/v1/pacsun/{GAP17_PACSUN[method]}", body, timeout)]
+
+
+def test_gap17_pacsun_every_endpoint_has_a_wire_case():
+    assert {m for m, _, _ in GAP17_PACSUN_WIRE} == set(GAP17_PACSUN)
+
+
+def test_gap17_pacsun_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ps = ScavioClient(api_key="sk_test").pacsun
+    ps.search("hoodie", filters=PS_BRAND)
+    ps.category(PS_CAT, sort="best_sellers")
+    ps.brand("adidas", department="mens", filters=PS_TEES)
+    ps.sale(department="womens")
+    ps.product(PS_PID)
+    ps.store_stock("60601", pid=PS_PID, size="MED")
+    ps.stores("92627", radius=50)
+    ps.store(PS_STORE)
+    ps.suggestions("jean")
+    assert seen == [
+        ("/api/v1/pacsun/search", {"query": "hoodie", "filters": PS_BRAND}),
+        ("/api/v1/pacsun/category", {"path": PS_CAT, "sort": "best_sellers"}),
+        ("/api/v1/pacsun/brand", {"brand": "adidas", "department": "mens", "filters": PS_TEES}),
+        ("/api/v1/pacsun/sale", {"department": "womens"}),
+        ("/api/v1/pacsun/product", {"pid": PS_PID}),
+        ("/api/v1/pacsun/store-stock", {"zip": "60601", "pid": PS_PID, "size": "MED"}),
+        ("/api/v1/pacsun/stores", {"zip": "92627", "radius": 50}),
+        ("/api/v1/pacsun/store", {"slug": PS_STORE}),
+        ("/api/v1/pacsun/suggestions", {"query": "jean"}),
+    ]
+
+
+def test_gap17_pacsun_filters_sent_unchanged(monkeypatch):
+    """filters go out as given: "Graphics & Tees" with its ampersand and spaces, hyphenated ids,
+    lists of values, an already-encoded value (not decoded), in order."""
+    seen: list[dict] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(json)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    filters = {
+        "mens-shop-by-style": "Graphics & Tees",
+        "size": ["M", "L"],
+        "brand": ["Fear of God ESSENTIALS", "adidas"],
+        "womens-shop-by-style": "Bags%20%26%20Backpacks",
+    }
+    ScavioClient(api_key="sk_test").pacsun.brand("adidas", department="mens", filters=filters)
+    assert seen == [{"brand": "adidas", "department": "mens", "filters": filters}]
+    sent = seen[0]["filters"]
+    assert sent["mens-shop-by-style"] == "Graphics & Tees"
+    assert sent["size"] == ["M", "L"]
+    assert sent["brand"] == ["Fear of God ESSENTIALS", "adidas"]
+    assert sent["womens-shop-by-style"] == "Bags%20%26%20Backpacks"
+    assert list(sent) == ["mens-shop-by-style", "size", "brand", "womens-shop-by-style"]
+
+
+def test_gap17_pacsun_requires_and_one_of():
+    ps = ScavioClient(api_key="sk_test").pacsun
+    with pytest.raises(TypeError):
+        ps.search()
+    with pytest.raises(TypeError):
+        ps.suggestions()
+    with pytest.raises(TypeError):
+        ps.brand()
+    with pytest.raises(TypeError):
+        ps.store_stock(sku="10043635")
+    with pytest.raises(ScavioError):
+        ps.store_stock("60601")
+    with pytest.raises(ScavioError):
+        ps.store_stock("60601", size="MED")
+    with pytest.raises(ScavioError):
+        ps.category()
+    with pytest.raises(ScavioError):
+        ps.category(sort="newest")
+    with pytest.raises(ScavioError):
+        ps.product()
+    with pytest.raises(ScavioError):
+        ps.product(country="us")
+    with pytest.raises(ScavioError):
+        ps.stores()
+    with pytest.raises(ScavioError):
+        ps.stores(radius=50)
+    with pytest.raises(ScavioError):
+        ps.store(country="us")
+
+
+def test_gap17_pacsun_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    client = AsyncScavioClient(api_key="sk_test")
+    asyncio.run(client.pacsun.search("hoodie", filters=PS_MANY))
+    asyncio.run(client.pacsun.product(PS_PID))
+    asyncio.run(client.pacsun.store_stock("60601", sku="10043635"))
+    asyncio.run(client.pacsun.stores("92627"))
+    asyncio.run(client.pacsun.sale())
+    assert seen == [
+        ("/api/v1/pacsun/search", {"query": "hoodie", "filters": PS_MANY}, 30.0),
+        ("/api/v1/pacsun/product", {"pid": PS_PID}, 180.0),
+        ("/api/v1/pacsun/store-stock", {"zip": "60601", "sku": "10043635"}, 180.0),
+        ("/api/v1/pacsun/stores", {"zip": "92627"}, 30.0),
+        ("/api/v1/pacsun/sale", {}, 30.0),
+    ]
+
+
+def test_gap17_pacsun_keeps_a_longer_client_timeout(monkeypatch):
+    seen: list[float] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(timeout)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ps = ScavioClient(api_key="sk_test", timeout=300.0).pacsun
+    ps.category(PS_CAT)
+    ps.search("hoodie")
+    assert seen == [300.0, 300.0]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap17_pacsun_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_PacsunNamespace", None) or mod._AsyncPacsunNamespace
+    for method in GAP17_PACSUN:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert "PacSun (pacsun.com, the US store; prices in USD)" in doc, method
