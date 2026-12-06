@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -190,6 +190,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Office Depot and OfficeMax Products, Categories, Reviews and Stores (6 endpoints) | Yes | No | No | No |
 | Quill Products, Categories, Hot Deals and Reviews (6 endpoints) | Yes | No | No | No |
 | T.J. Maxx Products, Categories and Stores (7 endpoints) | Yes | No | No | No |
+| Albertsons, Safeway, Vons, Jewel-Osco and 8 more banners: Products, Departments, Stores, Weekly Ad and Suggestions (6 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -12126,6 +12127,98 @@ PA) opens Mon-Thu 8:00AM-11:00PM and Fri-Sun 7:00AM-11:00PM, has the
 delivery_service feature and lists 3 nearby stores. Failed calls and
 refused inputs are not charged; a not-found is charged.
 
+### 218. Grocery -- Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners
+
+Twelve Albertsons Companies grocery banners on one namespace, one
+banner per request with `banner`: `safeway` (Safeway, default), `vons`
+(Vons), `pavilions` (Pavilions), `albertsons` (Albertsons),
+`jewelosco` (Jewel-Osco), `acmemarkets` (ACME Markets), `shaws`
+(Shaw's), `starmarket` (Star Market), `tomthumb` (Tom Thumb),
+`randalls` (Randalls), `carrsqc` (Carrs) and `haggen` (Haggen). US
+only, prices in USD, as each banner's site shows them to a visitor who
+is not signed in. One product by `product_id` (the same id works on
+every banner) or product link, priced at the banner's default store
+(`store_id` in the answer says which store; the product page does not
+take a store), with `price`, `regular_price`, unit prices and `promo`:
+the promotion exactly as shown, with its own label (Club Card Price,
+Member Price or Sale Price), its amount, the text verbatim and its end
+date; plus the UPC, aisle, the units shown for delivery, pickup and in
+store, nutrition, allergens, ingredients, images, the review rollup
+and the first page of reviews (never reviewer names). A product the
+store does not sell comes back with `available` false and every price
+null. One department (`department` from `categories`, or a department
+link) at one store (`store_id` from `stores`): the department page's
+own product carousels at that store's prices and stock, up to 14
+products each with the carousel's own total, and the department's
+aisles with their ids. The departments (with a `store_id`, each with
+its `department_id`). The grocery stores near a 5-digit `zip` from the
+banner's store locator, nearest first, with the business phone, hours,
+holiday hours, services and pharmacy flag; a ZIP with none is an empty
+answer. The current weekly ad of the banner's default store and its
+division (`weekly_ad` takes no store): the opened publication's items
+with the price line as the ad prints it and the ad's own deal line,
+plus the names and dates of the other publications it lists. The
+search box's suggestions for what a shopper has typed. Scavio computes
+no discount or saving. Not offered: keyword search, the deals listings
+and coupons. Namespace `albertsons`, 6 endpoints: `product`,
+`department`, `categories`, `stores`, `weekly_ad`, `suggestions`.
+Credits: 1 per call. The request timeout is raised to at least 180s on
+every endpoint (the weekly ad and suggestions take about 15-60
+seconds). See the
+[Albertsons API
+page](https://scavio.dev/albertsons-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/albertsons-product?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+ab = client.albertsons
+oat = ab.product("960536091")["data"]
+print(oat["name"], oat["store_id"], oat["price"], oat["regular_price"], oat["unit_price"], oat["unit"])
+print(oat["promo"]["label"], oat["promo"]["price"], oat["promo"]["ends_at"], oat["aisle"]["aisle"])
+print(oat["inventory"], oat["rating"]["average"], oat["reviews_total"], len(oat["reviews"]))
+stores = ab.stores("60657", banner="jewelosco")["data"]
+for s in stores["stores"][:3]:
+    print(s["store_id"], s["location_name"], s["address"]["street"], s["distance_miles"], s["phone"])
+menu = ab.categories(banner="vons", store_id="2053")["data"]
+print(menu["count"], [(d["department_id"], d["department"]) for d in menu["departments"][:4]])
+cereal = ab.department("breakfast-cereal", store_id="1635")["data"]
+print([a["name"] for a in cereal["subcategories"]])
+for carousel in cereal["carousels"]:
+    first = carousel["items"][0]
+    print(carousel["title"], carousel["total"], first["name"], first["price"], first["promo"])
+ad = ab.weekly_ad(banner="vons")["data"]
+pub = ad["publications"][0]
+print(ad["store"]["name"], ad["store"]["division"], pub["name"], pub["valid_from"], pub["valid_to"], pub["count"])
+for item in pub["items"][:3]:
+    print(item["name"], item["pre_price_text"], item["price_text"], item["post_price_text"], item["sale_story"])
+print([s["text"] for s in ab.suggestions("chees")["data"]["suggestions"][:5]])
+```
+
+Captured in December 2026: product 960536091 on Safeway, Oatly Full
+Fat Oatmilk - 64 Oz, was priced at the banner's default store 3132 at
+USD 4.99 (`regular_price` 5.99, USD 0.08 per fl.oz) with a promo
+labelled Club Card Price ending 2026-12-29, in the Dairy aisle (Milk &
+Cream, Milk Alternatives), 39 units shown for delivery, pickup and in
+store, rated 4.79 from 19 reviews (6 returned). Jewel-Osco listed 27
+grocery stores near ZIP 60657, nearest store 3514 (Broadway &
+Addison, 3531 N Broadway St, Chicago) at 0.57 miles, open 06:00 to
+midnight and closed on 2026-12-25. Vons store 2053 had 20 departments,
+from Baby Care to Wine, Beer & Spirits. The Breakfast & Cereal
+department at Safeway store 1635 had 6 aisles and two carousels
+(Trending now and Best sellers, 813 products each, 14 shown), led by
+Nature Valley Oats n Honey Crunchy Granola Bars - 6-1.49 Oz at USD
+2.99 (`regular_price` 5.99) with a Club Card Price promo ending
+2026-12-08, in Aisle 5. The Vons weekly ad (default store Vons Midway
+Dr, San Diego, division SoCal) opened Weekly Ad - SoCal, valid
+2026-12-02 to 2026-12-08 with 205 items, such as CLIF Bars at 7.99
+Member Price. Safeway's search box gave 20 suggestions for "chees",
+starting with cheese (Dairy, Eggs & Cheese, Lucerne), cheesecake and
+cheese slices. Failed calls and refused inputs are not charged; a
+not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -12430,6 +12523,7 @@ Scavio works with popular AI/LLM frameworks:
 | Office Depot (`officedepot`) | `search`, `category`, `product`, `reviews`, `suggestions`, `store`; officedepot.com (officemax.com is the same site), US only, USD; online prices as shown by Office Depot to a visitor who is not signed in, `regular_price` and the site's own savings figures as shown, business account contract prices not covered; `online_quantity` is online, not a store's stock; `search` 24 a page up to page 100, five sorts and up to 3 `filters` tokens from `facets`; `category` by id, path or `url` (brand pages and deals are refinements); `product` and `reviews` by `sku` or `url`; `reviews` the 4 newest plus the photo reviews, no paging, never who wrote them; `suggestions` 20 plus categories; `store` by store number; no store stock, store prices or store search | 1 |
 | Quill (`quill`) | `search`, `category`, `deals`, `product`, `reviews`, `suggestions`; quill.com, US only, USD, online only (no stores); online prices, `was_price` and `percent_off_text` as shown by Quill to a visitor who is not signed in, Rewards+ member and business account prices not covered; `search` 24 a page up to page 100, five sorts and up to 5 `filters` tokens from `facets` (sent as is); `category` by path or `url` (`cbc`, `cbk`, `cbl`, `cbd` listings or a `cbu` department page); `deals` the first page of Hot Deals (up to 48), the deal price as shown on that page; `product` and `reviews` by `sku` or `url`; `reviews` 10 a page with four sorts, never who wrote them; `suggestions` keywords and top products | 1 |
 | T.J. Maxx (`tjmaxx`) | `search`, `category`, `categories`, `product`, `reveal_brand`, `stores`, `store`; tjmaxx.tjx.com, US only, USD, online assortment only (no store prices, store stock or pickup); online prices, `original_price` and the Compare At price as shown by T.J. Maxx; `search` up to 180 a page up to page 200, six sorts and up to 8 `filters` ids from `facets` (sent as a list); `category` by path, N- id or `url` (clearance and new arrivals included); `categories` the main menu; `product` by `style_id` or `url` (optional `color_id`) with the exact units shown as available online per SKU; `reveal_brand` the brand behind a hidden-brand tile; `stores` the directory (US incl. Puerto Rico) by `state`, `city`, `zip` start and `features`, no distance search; `store` by `store_id` or `url` | 1 |
+| Albertsons Companies banners (`albertsons`) | `product`, `department`, `categories`, `stores`, `weekly_ad`, `suggestions`; `banner` safeway (default), vons, pavilions, albertsons, jewelosco, acmemarkets, shaws, starmarket, tomthumb, randalls, carrsqc or haggen; US only, USD; prices as shown by the banner's site to a visitor who is not signed in, the promotion with its own label (Club Card, Member or Sale Price), text and end date; `product` by `product_id` or `url`, priced at the banner's default store (`store_id` in the answer); `department` by `department` or `url` with `store_id`, that store's carousels and aisles; `categories` the departments (with `store_id`, their ids); `stores` by `zip`, nearest first; `weekly_ad` the banner's default store's ad only (no `store_id`); `suggestions` by `query`; no keyword search, deals listings or coupons | 1 |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -12604,6 +12698,17 @@ for field-level details.
   T.J. Maxx; the exact units shown as available online per SKU; the
   store directory (US incl. Puerto Rico) without distance search. The
   request timeout is raised to at least 180s on every `tjmaxx`
+  endpoint. No other method changed.
+- **New namespace** (sync and async), 6 endpoints: `albertsons`
+  (Albertsons Companies banners: product, department, categories,
+  stores, weekly_ad, suggestions; 1 credit each). `banner` picks one of
+  12 banners (safeway default, vons, pavilions, albertsons, jewelosco,
+  acmemarkets, shaws, starmarket, tomthumb, randalls, carrsqc,
+  haggen). US only, USD; prices as each banner's site shows them, with
+  the promotion's own label, text and end date; `product` and
+  `weekly_ad` answer for the banner's default store; `department`
+  takes a `store_id`. No keyword search, deals listings or coupons.
+  The request timeout is raised to at least 180s on every `albertsons`
   endpoint. No other method changed.
 
 ### Changed in 0.121.0

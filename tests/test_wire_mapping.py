@@ -20017,3 +20017,297 @@ def test_gap16_tjmaxx_docstrings_state_the_credits(module):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
         assert "T.J. Maxx (tjmaxx.tjx.com, the US off-price retailer's online store)" in doc, method
+
+
+# --- gap batch 16 2026-12-06: Albertsons Companies banners ---
+
+GAP16_ALBERTSONS = {
+    "product": "product",
+    "department": "department",
+    "categories": "categories",
+    "stores": "stores",
+    "weekly_ad": "weekly-ad",
+    "suggestions": "suggestions",
+}
+GAP16_ALBERTSONS_ONE_OF = {
+    "albertsons_product": (("product_id", "url"),),
+    "albertsons_department": (("department", "url"),),
+}
+GAP16_ALBERTSONS_BANNERS = (
+    "safeway",
+    "vons",
+    "pavilions",
+    "albertsons",
+    "jewelosco",
+    "acmemarkets",
+    "shaws",
+    "starmarket",
+    "tomthumb",
+    "randalls",
+    "carrsqc",
+    "haggen",
+)
+
+
+def test_gap16_albertsons_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 180 s floor, one-of, banner and copy rules."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "albertsons"}
+    assert sorted(eps) == sorted(GAP16_ALBERTSONS)
+    banner_ann = "Optional[Literal[" + ", ".join(f'"{b}"' for b in GAP16_ALBERTSONS_BANNERS) + "]]"
+    for method, segment in GAP16_ALBERTSONS.items():
+        ep = eps[method]
+        assert ep.key == f"albertsons_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/albertsons/{segment}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.min_timeout == 180.0, ep.key
+        assert tuple(tuple(g) for g in ep.one_of) == GAP16_ALBERTSONS_ONE_OF.get(ep.key, ()), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        banner = next(p for p in ep.params if p.name == "banner")
+        assert banner.annotation == banner_ann, ep.key
+        assert not banner.required and not banner.positional, ep.key
+        assert "safeway (Safeway, default)" in banner.doc, ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset|machine learning)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        for word in (
+            "safeway api",
+            "official",
+            "next.js",
+            "aem",
+            "xapi",
+            "imperva",
+            "powerreviews",
+            "flipp",
+            "wishabi",
+            "yext",
+            "scrape.do",
+            "real discount",
+            "real price",
+            "real-time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "allow 180",
+            "answers in",
+            "cheap",
+        ):
+            assert word not in text, (ep.key, word)
+        assert "us only, prices in usd" in text, ep.key
+        assert "scavio fetches the banner's public page on request" in text, ep.key
+    for method in ("product", "department"):
+        assert "Scavio computes no discount or saving" in eps[method].summary, method
+        assert "available is false, with every price null" in eps[method].summary, method
+    product = eps["product"].summary
+    assert "Prices are the banner's DEFAULT store's (store_id says which store)" in product
+    assert "never reviewer names" in eps["product"].summary
+    assert "a store_id is refused" in eps["weekly_ad"].summary
+    department = eps["department"].summary
+    assert "Keyword search, the deals listings and coupons are not offered" in department
+    assert "Keyword search itself is not offered" in eps["suggestions"].summary
+    assert "A ZIP without stores is an empty list (charged)" in eps["stores"].summary
+
+
+def test_gap16_albertsons_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "albertsons"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def pos(ep):
+        return [p.name for p in ep.positional_optional_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    assert req(eps["stores"]) == ["zip"]
+    assert req(eps["suggestions"]) == ["query"]
+    for method in ("product", "department", "categories", "weekly_ad"):
+        assert req(eps[method]) == [], method
+    assert pos(eps["product"]) == ["product_id"]
+    assert pos(eps["department"]) == ["department"]
+    for method in ("categories", "stores", "weekly_ad", "suggestions"):
+        assert pos(eps[method]) == [], method
+    assert names(eps["product"]) == {"product_id", "url", "banner"}
+    assert names(eps["department"]) == {"department", "url", "store_id", "banner"}
+    assert names(eps["categories"]) == {"store_id", "banner"}
+    assert names(eps["stores"]) == {"zip", "banner"}
+    # weekly_ad answers for the banner's default store only: no store_id.
+    assert names(eps["weekly_ad"]) == {"banner"}
+    assert names(eps["suggestions"]) == {"query", "banner"}
+    for ep in eps.values():
+        for p in ep.params:
+            assert p.wire_field == p.name, (ep.key, p.name)
+    assert ann(eps["product"], "product_id") == "Optional[Union[str, int]]"
+    assert ann(eps["department"], "department") == "Optional[str]"
+    for method in ("department", "categories"):
+        assert ann(eps[method], "store_id") == "Optional[Union[str, int]]", method
+
+
+AB_PRODUCT = "960536091"
+AB_PRODUCT_URL = "https://www.safeway.com/shop/pd/oatly-full-fat-oatmilk-64-oz/960536091"
+AB_DEPT_URL = "https://www.safeway.com/shop/mf/aisles/breakfast-cereal?loc=1635"
+GAP16_ALBERTSONS_WIRE = [
+    ("product", {"product_id": AB_PRODUCT}, {"product_id": AB_PRODUCT}),
+    (
+        "product",
+        {"product_id": 960536091, "banner": "vons"},
+        {"product_id": 960536091, "banner": "vons"},
+    ),
+    ("product", {"url": AB_PRODUCT_URL}, {"url": AB_PRODUCT_URL}),
+    (
+        "department",
+        {"department": "breakfast-cereal", "store_id": "1635"},
+        {"department": "breakfast-cereal", "store_id": "1635"},
+    ),
+    (
+        "department",
+        {"department": "beverages", "store_id": 3514, "banner": "jewelosco"},
+        {"department": "beverages", "store_id": 3514, "banner": "jewelosco"},
+    ),
+    ("department", {"url": AB_DEPT_URL}, {"url": AB_DEPT_URL}),
+    ("categories", {}, {}),
+    (
+        "categories",
+        {"banner": "vons", "store_id": "2053"},
+        {"banner": "vons", "store_id": "2053"},
+    ),
+    ("stores", {"zip": "94611"}, {"zip": "94611"}),
+    ("stores", {"zip": "60657", "banner": "jewelosco"}, {"zip": "60657", "banner": "jewelosco"}),
+    ("weekly_ad", {}, {}),
+    ("weekly_ad", {"banner": "vons"}, {"banner": "vons"}),
+    ("suggestions", {"query": "chees"}, {"query": "chees"}),
+    (
+        "suggestions",
+        {"query": "chees", "banner": "acmemarkets"},
+        {"query": "chees", "banner": "acmemarkets"},
+    ),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs", "body"), GAP16_ALBERTSONS_WIRE)
+def test_gap16_albertsons_wire(method, kwargs, body, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.albertsons, method)(**kwargs)
+    assert seen == [(f"/api/v1/albertsons/{GAP16_ALBERTSONS[method]}", body, 180.0)]
+
+
+def test_gap16_albertsons_every_endpoint_has_a_wire_case():
+    assert {m for m, _, _ in GAP16_ALBERTSONS_WIRE} == set(GAP16_ALBERTSONS)
+
+
+@pytest.mark.parametrize("banner", GAP16_ALBERTSONS_BANNERS)
+def test_gap16_albertsons_every_banner_is_sent(banner, monkeypatch):
+    seen: list[dict] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(json)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ScavioClient(api_key="sk_test").albertsons.weekly_ad(banner=banner)
+    assert seen == [{"banner": banner}]
+
+
+def test_gap16_albertsons_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ab = ScavioClient(api_key="sk_test").albertsons
+    ab.product(AB_PRODUCT)
+    ab.department("breakfast-cereal", store_id="1635")
+    ab.categories()
+    ab.stores("60657", banner="jewelosco")
+    ab.weekly_ad()
+    ab.suggestions("chees")
+    assert seen == [
+        ("/api/v1/albertsons/product", {"product_id": AB_PRODUCT}),
+        ("/api/v1/albertsons/department", {"department": "breakfast-cereal", "store_id": "1635"}),
+        ("/api/v1/albertsons/categories", {}),
+        ("/api/v1/albertsons/stores", {"zip": "60657", "banner": "jewelosco"}),
+        ("/api/v1/albertsons/weekly-ad", {}),
+        ("/api/v1/albertsons/suggestions", {"query": "chees"}),
+    ]
+
+
+def test_gap16_albertsons_requires_and_one_of():
+    ab = ScavioClient(api_key="sk_test").albertsons
+    with pytest.raises(TypeError):
+        ab.stores()
+    with pytest.raises(TypeError):
+        ab.suggestions()
+    with pytest.raises(ScavioError):
+        ab.product()
+    with pytest.raises(ScavioError):
+        ab.product(banner="vons")
+    with pytest.raises(ScavioError):
+        ab.department()
+    with pytest.raises(ScavioError):
+        ab.department(store_id="1635")
+
+
+def test_gap16_albertsons_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    client = AsyncScavioClient(api_key="sk_test")
+    asyncio.run(client.albertsons.product(AB_PRODUCT, banner="vons"))
+    asyncio.run(client.albertsons.department(url=AB_DEPT_URL))
+    asyncio.run(client.albertsons.weekly_ad(banner="vons"))
+    asyncio.run(client.albertsons.suggestions("chees"))
+    assert seen == [
+        ("/api/v1/albertsons/product", {"product_id": AB_PRODUCT, "banner": "vons"}, 180.0),
+        ("/api/v1/albertsons/department", {"url": AB_DEPT_URL}, 180.0),
+        ("/api/v1/albertsons/weekly-ad", {"banner": "vons"}, 180.0),
+        ("/api/v1/albertsons/suggestions", {"query": "chees"}, 180.0),
+    ]
+
+
+def test_gap16_albertsons_keeps_a_longer_client_timeout(monkeypatch):
+    seen: list[float] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(timeout)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ScavioClient(api_key="sk_test", timeout=300.0).albertsons.categories()
+    assert seen == [300.0]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap16_albertsons_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_AlbertsonsNamespace", None) or mod._AsyncAlbertsonsNamespace
+    for method in GAP16_ALBERTSONS:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert "the Albertsons Companies grocery banners (Safeway, Vons, Pavilions" in doc, method

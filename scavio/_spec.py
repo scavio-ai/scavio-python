@@ -68917,6 +68917,247 @@ _TJMAXX_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== gap batch 16 2026-12-06: Albertsons Companies banners ======
+# From backend src/routes/albertsons.ts (each OpenAPI description is the summary and each schema field
+# description the param doc; the "Answers in about ... allow 180 s" sentences dropped, the bill line read
+# as "Costs 1 credit") and src/lib/credit-costs.ts albertsonsCreditCost (1 credit on every endpoint).
+# Twelve grocery banners on one platform via banner (default safeway), US only, USD. Keyword search,
+# the deals listings and coupons are not offered. product and weekly_ad answer for the banner's default
+# store only (weekly_ad refuses a store_id); department takes a store_id. The wire key for suggestions is
+# query (not q), so it is exposed as is. Timeout floor 180 s on every endpoint (suggestions and the
+# weekly ad take about 15-60 s).
+
+_ALBERTSONS_BANNERS = (
+    "safeway",
+    "vons",
+    "pavilions",
+    "albertsons",
+    "jewelosco",
+    "acmemarkets",
+    "shaws",
+    "starmarket",
+    "tomthumb",
+    "randalls",
+    "carrsqc",
+    "haggen",
+)
+_ALBERTSONS_SITE = (
+    "the Albertsons Companies grocery banners (Safeway, Vons, Pavilions, Albertsons, "
+    "Jewel-Osco, ACME Markets, Shaw's, Star Market, Tom Thumb, Randalls, Carrs, Haggen), one "
+    "banner per request, each on its own site; US only, prices in USD. Scavio fetches the "
+    "banner's public page on request."
+)
+_ALBERTSONS_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_ALBERTSONS_PRICES = (
+    "Prices are the store's prices in USD as the banner's site shows them to a visitor who is "
+    "not signed in: price (the price shown), regular_price, unit prices, and promo with the "
+    "promotion exactly as shown (its label such as Club Card Price, Member Price or Sale Price, "
+    "the amount its text shows, the text verbatim, its end date). Scavio computes no discount "
+    "or saving. available is false, with every price null, where the store does not sell the "
+    "product."
+)
+_ALBERTSONS_ITEM = (
+    "product_id, upc, name, store_id, available, in_stock, price, regular_price, unit_price, "
+    "regular_unit_price, unit, sold_by_weight, estimated_weight, estimate_text, size, promo "
+    "{label, price, per, text, ends_at}, new_low_price, badges, labels, variant_text, aisle "
+    "{location, department, aisle, shelf, department_id, aisle_id, shelf_id}, inventory "
+    "{delivery_units, pickup_units, in_store_units}, channels, snap_eligible, max_purchase_qty, "
+    "contains_alcohol, rating {average, count}, image"
+)
+_ALBERTSONS_HEAD = "retailer, banner, site, country, currency"
+_ALBERTSONS_NOT_OFFERED = (
+    "Keyword search, the deals listings and coupons are not offered for these banners."
+)
+_ALBERTSONS_BANNER = _lit(
+    "banner",
+    _ALBERTSONS_BANNERS,
+    "The banner (its own site): safeway (Safeway, default), vons (Vons), pavilions "
+    "(Pavilions), albertsons (Albertsons), jewelosco (Jewel-Osco), acmemarkets (ACME Markets), "
+    "shaws (Shaw's), starmarket (Star Market), tomthumb (Tom Thumb), randalls (Randalls), "
+    "carrsqc (Carrs) or haggen (Haggen). Prices differ by banner and by store.",
+)
+_ALBERTSONS_STORE_DOC = "stores[].store_id, e.g. 3132"
+
+_ALBERTSONS_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="albertsons_product",
+        namespace="albertsons",
+        method="product",
+        http="POST",
+        path="/api/v1/albertsons/product",
+        summary=(
+            f"One product by product id or link from {_ALBERTSONS_SITE} Prices are the "
+            "banner's DEFAULT store's (store_id says which store): the product page does not "
+            "take a store, so for another store's prices use department with that store's "
+            f"store_id. Returns {_ALBERTSONS_HEAD}, requested_product_id, price_scope "
+            f"(banner_default_store), {_ALBERTSONS_ITEM}, url, images, claims_and_allergens, "
+            "ingredients, directions, warnings, manufacturer, nutrition [{servings_per_container, "
+            "serving_size, calories, nutrients [{name, amount, unit, daily_value_pct, sub}]}], "
+            "rating {average, count, histogram}, reviews_total, reviews (the first page: rating, "
+            "title, text, date, verified_buyer, helpful_votes, from_banner, the sister banner a "
+            "review was written on; never reviewer names or places), notes. "
+            f"{_ALBERTSONS_PRICES} A product the banner's default store does not list is a "
+            f"charged 404. {_ALBERTSONS_BILL}"
+        ),
+        params=(
+            Param(
+                "product_id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc=(
+                    "A product id (digits; items[].product_id), e.g. 960536091. The same id "
+                    "works on every banner."
+                ),
+            ),
+            _str(
+                "url",
+                "A product link on a banner's site instead of product_id (the banner is read "
+                "from the link).",
+            ),
+            _ALBERTSONS_BANNER,
+        ),
+        one_of=(("product_id", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="albertsons_department",
+        namespace="albertsons",
+        method="department",
+        http="POST",
+        path="/api/v1/albertsons/department",
+        summary=(
+            f"One department of one store (store_id from stores) of {_ALBERTSONS_SITE} The "
+            "department page's own product carousels at that store's prices and stock (up to 14 "
+            "products each, with the carousel's own total; no paging) and the department's "
+            f"aisles with their ids. Returns {_ALBERTSONS_HEAD}, store_id, department "
+            "{department_id, name, department}, subcategories [{name, category_id, aisle}], "
+            f"count, carousels [{{title, total, count, items [{_ALBERTSONS_ITEM}]}}], notes. "
+            f"{_ALBERTSONS_PRICES} An unknown department is a charged 404. "
+            f"{_ALBERTSONS_NOT_OFFERED} {_ALBERTSONS_BILL}"
+        ),
+        params=(
+            Param(
+                "department",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A department as categories gives it (departments[].department), e.g. "
+                    "breakfast-cereal."
+                ),
+            ),
+            _str(
+                "url",
+                "A department link (https://www.safeway.com/shop/mf/aisles/<department>?loc="
+                "<store id>) instead of department.",
+            ),
+            Param(
+                "store_id",
+                "Optional[Union[str, int]]",
+                doc=(
+                    "The store whose prices and stock to show "
+                    f"({_ALBERTSONS_STORE_DOC}). Required unless the link carries loc=."
+                ),
+            ),
+            _ALBERTSONS_BANNER,
+        ),
+        one_of=(("department", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="albertsons_categories",
+        namespace="albertsons",
+        method="categories",
+        http="POST",
+        path="/api/v1/albertsons/categories",
+        summary=(
+            f"The departments of one banner of {_ALBERTSONS_SITE} With a store_id, that store's "
+            "departments with their department_id; without one, the menu's departments "
+            f"(department_id null). Returns {_ALBERTSONS_HEAD}, store_id, count, departments "
+            "[{department_id, name, department, aisles [{name, aisle}]}] (send department to "
+            f"department), notes. {_ALBERTSONS_BILL}"
+        ),
+        params=(
+            Param(
+                "store_id",
+                "Optional[Union[str, int]]",
+                doc=f"Optional store id ({_ALBERTSONS_STORE_DOC}).",
+            ),
+            _ALBERTSONS_BANNER,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="albertsons_stores",
+        namespace="albertsons",
+        method="stores",
+        http="POST",
+        path="/api/v1/albertsons/stores",
+        summary=(
+            f"The grocery stores of one banner of {_ALBERTSONS_SITE} near a 5-digit US ZIP, as "
+            "the banner's store locator lists them (nearest first; pharmacies, store departments "
+            f"and fuel partners left out). Returns {_ALBERTSONS_HEAD}, zip, count, stores "
+            "[{store_id, name, location_name, address {street, city, state, zip}, phone "
+            "(business line), distance_miles, latitude, longitude, timezone, division, closed, "
+            "hours {week, holiday}, services, pharmacy, url}] (send store_id to department or "
+            "categories), notes. A ZIP without stores is an empty list (charged). "
+            f"{_ALBERTSONS_BILL}"
+        ),
+        params=(
+            _req("zip", "A 5-digit US ZIP code, e.g. 94611."),
+            _ALBERTSONS_BANNER,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="albertsons_weekly_ad",
+        namespace="albertsons",
+        method="weekly_ad",
+        http="POST",
+        path="/api/v1/albertsons/weekly-ad",
+        summary=(
+            f"The current weekly ad of one banner of {_ALBERTSONS_SITE} For the banner's default "
+            "store and its division only: the ad is per division and the page does not take a "
+            f"store (a store_id is refused). Returns {_ALBERTSONS_HEAD}, store {{store_id, name, "
+            "address, division}, count, publications [{name, display_name, type, valid_from, "
+            "valid_to, count, items [{name, brand, description, pre_price_text, price_text, "
+            "post_price_text, sale_story, disclaimer, valid_from, valid_to, categories, "
+            "in_store_only, page, image}]}] (the publication the page opens), "
+            "other_publications [{name, display_name, type, valid_from, valid_to}] (the further "
+            "ads it lists, names and dates only), notes. Items as the ad shows them: "
+            "pre_price_text, price_text and post_price_text together read as the ad's price "
+            "line, sale_story is the ad's own deal line, and promo labels are the site's own "
+            f"text. Scavio computes no discount or saving. {_ALBERTSONS_BILL}"
+        ),
+        params=(_ALBERTSONS_BANNER,),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="albertsons_suggestions",
+        namespace="albertsons",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/albertsons/suggestions",
+        summary=(
+            "The suggestions the search box of one banner shows for what a shopper has typed "
+            f"(in its order), from {_ALBERTSONS_SITE} Returns {_ALBERTSONS_HEAD}, query, count, "
+            "suggestions [{text, department, brand}] (department and brand where the box shows "
+            "them), notes. Keyword search itself is not offered for these banners. "
+            f"{_ALBERTSONS_BILL}"
+        ),
+        params=(
+            _req("query", "What a shopper has typed so far (2-50 characters), e.g. chees."),
+            _ALBERTSONS_BANNER,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -86598,6 +86839,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_OFFICEDEPOT_ENDPOINTS,
     *_QUILL_ENDPOINTS,
     *_TJMAXX_ENDPOINTS,
+    *_ALBERTSONS_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -93658,6 +93900,7 @@ NAMESPACES: tuple[str, ...] = (
     "officedepot",
     "quill",
     "tjmaxx",
+    "albertsons",
 )
 
 

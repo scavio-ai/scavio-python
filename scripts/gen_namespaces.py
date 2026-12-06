@@ -1494,6 +1494,16 @@ _NS_META = {
         "by T.J. Maxx, the site's own sorts and refinements, the exact units shown as available "
         "online per SKU, the brand behind a hidden-brand tile, and the store directory (US incl. "
         "Puerto Rico) with one store's hours, features and nearby stores. 1 credit each."
+    ),    "albertsons": (
+        "Albertsons",
+        "Albertsons Companies grocery banners (Safeway, Vons, Pavilions, Albertsons, Jewel-Osco, "
+        "ACME Markets, Shaw's, Star Market, Tom Thumb, Randalls, Carrs, Haggen; one banner per "
+        "request via banner, default safeway; US only, USD): product, department, categories, "
+        "stores, weekly_ad and suggestions endpoints; one product at the banner's default store "
+        "with the Club Card, Member or Sale price as shown, unit prices, aisle, nutrition and "
+        "the first page of reviews, one store's department carousels at that store's prices, "
+        "departments, stores near a ZIP, the weekly ad and search-box suggestions. Keyword "
+        "search, the deals listings and coupons are not offered. 1 credit each."
     ),
 }
 

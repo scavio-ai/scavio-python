@@ -255,6 +255,7 @@ __all__ = [
     "_AsyncOfficedepotNamespace",
     "_AsyncQuillNamespace",
     "_AsyncTjmaxxNamespace",
+    "_AsyncAlbertsonsNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -48206,3 +48207,121 @@ class _AsyncTjmaxxNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("tjmaxx_store", {"store_id": store_id, "url": url}, extra)
+
+class _AsyncAlbertsonsNamespace:
+    """Albertsons Companies grocery banners (Safeway, Vons, Pavilions, Albertsons, Jewel-Osco, ACME Markets, Shaw's, Star Market, Tom Thumb, Randalls, Carrs, Haggen; one banner per request via banner, default safeway; US only, USD): product, department, categories, stores, weekly_ad and suggestions endpoints; one product at the banner's default store with the Club Card, Member or Sale price as shown, unit prices, aisle, nutrition and the first page of reviews, one store's department carousels at that store's prices, departments, stores near a ZIP, the weekly ad and search-box suggestions. Keyword search, the deals listings and coupons are not offered. 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def product(
+        self,
+        product_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        banner: Optional[Literal["safeway", "vons", "pavilions", "albertsons", "jewelosco", "acmemarkets", "shaws", "starmarket", "tomthumb", "randalls", "carrsqc", "haggen"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product by product id or link from the Albertsons Companies grocery banners (Safeway, Vons, Pavilions, Albertsons, Jewel-Osco, ACME Markets, Shaw's, Star Market, Tom Thumb, Randalls, Carrs, Haggen), one banner per request, each on its own site; US only, prices in USD. Scavio fetches the banner's public page on request. Prices are the banner's DEFAULT store's (store_id says which store): the product page does not take a store, so for another store's prices use department with that store's store_id. Returns retailer, banner, site, country, currency, requested_product_id, price_scope (banner_default_store), product_id, upc, name, store_id, available, in_stock, price, regular_price, unit_price, regular_unit_price, unit, sold_by_weight, estimated_weight, estimate_text, size, promo {label, price, per, text, ends_at}, new_low_price, badges, labels, variant_text, aisle {location, department, aisle, shelf, department_id, aisle_id, shelf_id}, inventory {delivery_units, pickup_units, in_store_units}, channels, snap_eligible, max_purchase_qty, contains_alcohol, rating {average, count}, image, url, images, claims_and_allergens, ingredients, directions, warnings, manufacturer, nutrition [{servings_per_container, serving_size, calories, nutrients [{name, amount, unit, daily_value_pct, sub}]}], rating {average, count, histogram}, reviews_total, reviews (the first page: rating, title, text, date, verified_buyer, helpful_votes, from_banner, the sister banner a review was written on; never reviewer names or places), notes. Prices are the store's prices in USD as the banner's site shows them to a visitor who is not signed in: price (the price shown), regular_price, unit prices, and promo with the promotion exactly as shown (its label such as Club Card Price, Member Price or Sale Price, the amount its text shows, the text verbatim, its end date). Scavio computes no discount or saving. available is false, with every price null, where the store does not sell the product. A product the banner's default store does not list is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            product_id: A product id (digits; items[].product_id), e.g. 960536091. The same id works on every banner.
+            url: A product link on a banner's site instead of product_id (the banner is read from the link).
+            banner: The banner (its own site): safeway (Safeway, default), vons (Vons), pavilions (Pavilions), albertsons (Albertsons), jewelosco (Jewel-Osco), acmemarkets (ACME Markets), shaws (Shaw's), starmarket (Star Market), tomthumb (Tom Thumb), randalls (Randalls), carrsqc (Carrs) or haggen (Haggen). Prices differ by banner and by store.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("albertsons_product", {"product_id": product_id, "url": url, "banner": banner}, extra)
+
+    async def department(
+        self,
+        department: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        store_id: Optional[Union[str, int]] = None,
+        banner: Optional[Literal["safeway", "vons", "pavilions", "albertsons", "jewelosco", "acmemarkets", "shaws", "starmarket", "tomthumb", "randalls", "carrsqc", "haggen"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One department of one store (store_id from stores) of the Albertsons Companies grocery banners (Safeway, Vons, Pavilions, Albertsons, Jewel-Osco, ACME Markets, Shaw's, Star Market, Tom Thumb, Randalls, Carrs, Haggen), one banner per request, each on its own site; US only, prices in USD. Scavio fetches the banner's public page on request. The department page's own product carousels at that store's prices and stock (up to 14 products each, with the carousel's own total; no paging) and the department's aisles with their ids. Returns retailer, banner, site, country, currency, store_id, department {department_id, name, department}, subcategories [{name, category_id, aisle}], count, carousels [{title, total, count, items [product_id, upc, name, store_id, available, in_stock, price, regular_price, unit_price, regular_unit_price, unit, sold_by_weight, estimated_weight, estimate_text, size, promo {label, price, per, text, ends_at}, new_low_price, badges, labels, variant_text, aisle {location, department, aisle, shelf, department_id, aisle_id, shelf_id}, inventory {delivery_units, pickup_units, in_store_units}, channels, snap_eligible, max_purchase_qty, contains_alcohol, rating {average, count}, image]}], notes. Prices are the store's prices in USD as the banner's site shows them to a visitor who is not signed in: price (the price shown), regular_price, unit prices, and promo with the promotion exactly as shown (its label such as Club Card Price, Member Price or Sale Price, the amount its text shows, the text verbatim, its end date). Scavio computes no discount or saving. available is false, with every price null, where the store does not sell the product. An unknown department is a charged 404. Keyword search, the deals listings and coupons are not offered for these banners. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            department: A department as categories gives it (departments[].department), e.g. breakfast-cereal.
+            url: A department link (https://www.safeway.com/shop/mf/aisles/<department>?loc=<store id>) instead of department.
+            store_id: The store whose prices and stock to show (stores[].store_id, e.g. 3132). Required unless the link carries loc=.
+            banner: The banner (its own site): safeway (Safeway, default), vons (Vons), pavilions (Pavilions), albertsons (Albertsons), jewelosco (Jewel-Osco), acmemarkets (ACME Markets), shaws (Shaw's), starmarket (Star Market), tomthumb (Tom Thumb), randalls (Randalls), carrsqc (Carrs) or haggen (Haggen). Prices differ by banner and by store.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("albertsons_department", {"department": department, "url": url, "store_id": store_id, "banner": banner}, extra)
+
+    async def categories(
+        self,
+        *,
+        store_id: Optional[Union[str, int]] = None,
+        banner: Optional[Literal["safeway", "vons", "pavilions", "albertsons", "jewelosco", "acmemarkets", "shaws", "starmarket", "tomthumb", "randalls", "carrsqc", "haggen"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The departments of one banner of the Albertsons Companies grocery banners (Safeway, Vons, Pavilions, Albertsons, Jewel-Osco, ACME Markets, Shaw's, Star Market, Tom Thumb, Randalls, Carrs, Haggen), one banner per request, each on its own site; US only, prices in USD. Scavio fetches the banner's public page on request. With a store_id, that store's departments with their department_id; without one, the menu's departments (department_id null). Returns retailer, banner, site, country, currency, store_id, count, departments [{department_id, name, department, aisles [{name, aisle}]}] (send department to department), notes. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            store_id: Optional store id (stores[].store_id, e.g. 3132).
+            banner: The banner (its own site): safeway (Safeway, default), vons (Vons), pavilions (Pavilions), albertsons (Albertsons), jewelosco (Jewel-Osco), acmemarkets (ACME Markets), shaws (Shaw's), starmarket (Star Market), tomthumb (Tom Thumb), randalls (Randalls), carrsqc (Carrs) or haggen (Haggen). Prices differ by banner and by store.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("albertsons_categories", {"store_id": store_id, "banner": banner}, extra)
+
+    async def stores(
+        self,
+        zip: str,
+        *,
+        banner: Optional[Literal["safeway", "vons", "pavilions", "albertsons", "jewelosco", "acmemarkets", "shaws", "starmarket", "tomthumb", "randalls", "carrsqc", "haggen"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The grocery stores of one banner of the Albertsons Companies grocery banners (Safeway, Vons, Pavilions, Albertsons, Jewel-Osco, ACME Markets, Shaw's, Star Market, Tom Thumb, Randalls, Carrs, Haggen), one banner per request, each on its own site; US only, prices in USD. Scavio fetches the banner's public page on request. near a 5-digit US ZIP, as the banner's store locator lists them (nearest first; pharmacies, store departments and fuel partners left out). Returns retailer, banner, site, country, currency, zip, count, stores [{store_id, name, location_name, address {street, city, state, zip}, phone (business line), distance_miles, latitude, longitude, timezone, division, closed, hours {week, holiday}, services, pharmacy, url}] (send store_id to department or categories), notes. A ZIP without stores is an empty list (charged). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            zip: A 5-digit US ZIP code, e.g. 94611.
+            banner: The banner (its own site): safeway (Safeway, default), vons (Vons), pavilions (Pavilions), albertsons (Albertsons), jewelosco (Jewel-Osco), acmemarkets (ACME Markets), shaws (Shaw's), starmarket (Star Market), tomthumb (Tom Thumb), randalls (Randalls), carrsqc (Carrs) or haggen (Haggen). Prices differ by banner and by store.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("albertsons_stores", {"zip": zip, "banner": banner}, extra)
+
+    async def weekly_ad(
+        self,
+        *,
+        banner: Optional[Literal["safeway", "vons", "pavilions", "albertsons", "jewelosco", "acmemarkets", "shaws", "starmarket", "tomthumb", "randalls", "carrsqc", "haggen"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The current weekly ad of one banner of the Albertsons Companies grocery banners (Safeway, Vons, Pavilions, Albertsons, Jewel-Osco, ACME Markets, Shaw's, Star Market, Tom Thumb, Randalls, Carrs, Haggen), one banner per request, each on its own site; US only, prices in USD. Scavio fetches the banner's public page on request. For the banner's default store and its division only: the ad is per division and the page does not take a store (a store_id is refused). Returns retailer, banner, site, country, currency, store {store_id, name, address, division}, count, publications [{name, display_name, type, valid_from, valid_to, count, items [{name, brand, description, pre_price_text, price_text, post_price_text, sale_story, disclaimer, valid_from, valid_to, categories, in_store_only, page, image}]}] (the publication the page opens), other_publications [{name, display_name, type, valid_from, valid_to}] (the further ads it lists, names and dates only), notes. Items as the ad shows them: pre_price_text, price_text and post_price_text together read as the ad's price line, sale_story is the ad's own deal line, and promo labels are the site's own text. Scavio computes no discount or saving. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            banner: The banner (its own site): safeway (Safeway, default), vons (Vons), pavilions (Pavilions), albertsons (Albertsons), jewelosco (Jewel-Osco), acmemarkets (ACME Markets), shaws (Shaw's), starmarket (Star Market), tomthumb (Tom Thumb), randalls (Randalls), carrsqc (Carrs) or haggen (Haggen). Prices differ by banner and by store.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("albertsons_weekly_ad", {"banner": banner}, extra)
+
+    async def suggestions(
+        self,
+        query: str,
+        *,
+        banner: Optional[Literal["safeway", "vons", "pavilions", "albertsons", "jewelosco", "acmemarkets", "shaws", "starmarket", "tomthumb", "randalls", "carrsqc", "haggen"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The suggestions the search box of one banner shows for what a shopper has typed (in its order), from the Albertsons Companies grocery banners (Safeway, Vons, Pavilions, Albertsons, Jewel-Osco, ACME Markets, Shaw's, Star Market, Tom Thumb, Randalls, Carrs, Haggen), one banner per request, each on its own site; US only, prices in USD. Scavio fetches the banner's public page on request. Returns retailer, banner, site, country, currency, query, count, suggestions [{text, department, brand}] (department and brand where the box shows them), notes. Keyword search itself is not offered for these banners. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: What a shopper has typed so far (2-50 characters), e.g. chees.
+            banner: The banner (its own site): safeway (Safeway, default), vons (Vons), pavilions (Pavilions), albertsons (Albertsons), jewelosco (Jewel-Osco), acmemarkets (ACME Markets), shaws (Shaw's), starmarket (Star Market), tomthumb (Tom Thumb), randalls (Randalls), carrsqc (Carrs) or haggen (Haggen). Prices differ by banner and by store.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("albertsons_suggestions", {"query": query, "banner": banner}, extra)

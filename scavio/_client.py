@@ -13,6 +13,7 @@ from ._namespaces_sync import (
     _AffordablehousingNamespace,
     _AirbnbNamespace,
     _AlbertHeijnNamespace,
+    _AlbertsonsNamespace,
     _AldiNamespace,
     _Alibaba1688Namespace,
     _AlibabaNamespace,
@@ -561,6 +562,7 @@ class ScavioClient:
         self.officedepot = _OfficedepotNamespace(self)
         self.quill = _QuillNamespace(self)
         self.tjmaxx = _TjmaxxNamespace(self)
+        self.albertsons = _AlbertsonsNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------
