@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -182,6 +182,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Curtsy Listings, Brands, Categories, Collections, Closets and Seller Reviews (12 endpoints) | Yes | No | No | No |
 | Reverb Listings, Catalog Products, Price Guide, Shops, Seller Feedback and Product Reviews (15 endpoints) | Yes | No | No | No |
 | Shopify Store Products, Collections, Search, Suggestions and Recommendations for any store built on Shopify (8 endpoints) | Yes | No | No | No |
+| Hot Topic and BoxLunch Products, Categories, Stores, Store Stock and Reviews (8 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -11414,6 +11415,95 @@ collection folding-knife and the query "knifeless rebar". The store
 recommended 5 products with the Curl, led by Rebar at USD 99.95. Failed
 calls and refused inputs are not charged; a not-found is charged.
 
+### 210. Pop culture merchandise -- Hot Topic and BoxLunch products, store stock and reviews
+
+Hot Topic and BoxLunch (hottopic.com and boxlunch.com, one company), the
+US store, prices in USD. `brand` picks the store on every endpoint:
+`hottopic` (the default) or `boxlunch`; product, category and store ids
+are per brand. Keyword search and category pages (departments, sale and
+clearance, license and band pages; a `path` from `categories`, a
+category link or a `category_id`), up to 120 a page, in the site's six
+sorts (featured, best_sellers, new_arrivals, price_asc, price_desc,
+top_rated) with `filters` (license, band, size, gender, product type,
+color, rating, plus brand on Hot Topic or silhouette on BoxLunch; values
+from an answer's `facets`), `clearance`, `min_price` / `max_price` and
+`store_id` (items available for pickup at that store); the site menu;
+one product by `pid` or product `url` (variants with SKU, color, size,
+list price and availability, the pre-order shipping window, the
+ship-to-me line, promotions and rating); the search box's suggestions;
+the brand's stores near a US ZIP or a point (Hot Topic lists US and
+Canadian stores, BoxLunch US stores; 25, 50 or 100 miles); one product's
+availability at the stores near a ZIP or a point as the product page's
+store panel shows it (pickup today, ship to store or unavailable, In
+Stock or Low Stock, the ready time, presale and backorder flags; no unit
+counts; for apparel send the variant SKU of one size); and the newest
+reviews (up to 8) of one product with its review statistics, never the
+reviewer's name, nickname or location. `price` is the price as shown by
+Hot Topic / BoxLunch, `was_price` the struck list price shown next to
+it, `price_is_from` marks a "From" price (lowest size); `promotions` are
+the site's own text and are never applied to a price, and the site's
+price sort may not follow the promotional price. Hot Topic publishes no
+public API. Namespace `hottopic`, 8 endpoints: `search`, `category`,
+`categories`, `product`, `suggestions`, `stores`, `store_stock`,
+`reviews`. Credits: 1 per call. The request timeout is raised to at
+least 120s (reviews take 30 to 80 seconds). See the [Hot Topic API
+page](https://scavio.dev/hottopic-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/hottopic-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+ht = client.hottopic
+found = ht.search("funko")["data"]
+print(found["total"], found["count"], found["has_more"], [f["name"] for f in found["facets"]])
+for item in found["items"][:2]:
+    print(item["pid"], item["name"], item["price"], item["was_price"], item["promotions"])
+pops = ht.category("/toys-collectibles/funko/pop-vinyl/", sort="new_arrivals")["data"]
+print(pops["total"], pops["count"], [(i["name"], i["price"]) for i in pops["items"][:2]])
+menu = ht.categories(brand="boxlunch")["data"]
+print(menu["section_count"], menu["category_count"], [c["name"] for c in menu["categories"][:3]])
+product = ht.product("35215555")["data"]
+print(product["name"], product["price"], product["was_price"], product["rating"])
+print(product["max_order_quantity"], product["restrictions"], product["variant_count"])
+print([(v["sku"], v["size"], v["list_price"], v["availability"]) for v in product["variants"][:3]])
+hints = ht.suggestions("funk")["data"]
+print(hints["found"], [(s["text"], s["in"]) for s in hints["suggestions"]])
+stores = ht.stores("60601")["data"]
+print(stores["count"], [(s["store_id"], s["name"], s["distance_mi"]) for s in stores["stores"][:2]])
+stock = ht.store_stock("36606204", zip="11234")["data"]
+print(stock["count"], stock["counts"])
+for s in stock["stores"][:2]:
+    print(s["store_id"], s["name"], s["distance_mi"], s["availability"], s["stock_level"], s["ready_time"])
+reviews = ht.reviews("35215555")["data"]
+print(reviews["total_reviews"], reviews["text_reviews"], reviews["average_rating"], reviews["count"])
+print([(r["rating"], r["submitted_at"], r["verified_purchaser"]) for r in reviews["reviews"][:2]])
+```
+
+Captured in December 2026 on Hot Topic unless noted: a search for
+"funko" gave 1,410 results, 20 a page, led by the Funko Disney X Formula
+1 Pop! Rides Super Deluxe Mickey Mouse & Formula 1 Car Vinyl Figure at
+USD 34.90 with no struck price, and eight filters (gender, license,
+band, color, size, rating, brand, product type). The Pop Vinyl category
+by new_arrivals held 1,270 items; its second, the Funko Elden Ring Pop!
+Games Ranni The Witch Vinyl Figure, was USD 15.90 with two promotion
+texts as shown by Hot Topic. The BoxLunch menu had 12 sections and 619
+category links, beginning with Holiday, New and Toys & Collectibles.
+Product 35215555, the Dungeons & Dragons Hell Creature Hoodie, showed
+USD 23.60 with a struck list price of USD 58.99, a 4.6 rating, at most
+5 per order and Final Sale, No Returns; its 7 sizes each listed at USD
+58.99, XS out_of_stock and the other six online_only. The suggestions
+for "funk" were 3 of the 11 the box found, led by Funkoween in Funko.
+Within 25 miles of ZIP 60601 there were 8 Hot Topic stores, nearest
+Lincolnwood Town Center (store 0585) at 9.89 miles. Product 36606204
+within 50 miles of ZIP 11234 was at 19 stores: 16 pickup today, none
+ship to store and 3 unavailable; the nearest, Kings Plaza (store 0809,
+0.55 miles), showed Low Stock, ready for pickup in 3 - 4 hours. The
+hoodie had 6 ratings (5 with text) averaging 5, and the 5 newest came
+back, the latest dated 2026-12-02 from a verified purchaser. Failed
+calls and refused inputs are not charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -11710,6 +11800,7 @@ Scavio works with popular AI/LLM frameworks:
 | Curtsy (`curtsy`) | `search`, `product`, `similar`, `brand`, `category`, `collection`, `closet`, `seller_reviews`, `brands`, `categories`, `suggestions`, `trending`; US listings in USD as shown by Curtsy, `price_with_fees` the price with Curtsy's buyer fee as shown by Curtsy; 24 listings a page up to page 100, no totals (`has_more`); `product` and `similar` by `id` or `url`; `collection` by `id` and `slug` or `url`; `closet` and `seller_reviews` by `seller_id`; sellers by id with public stats only; no sold listings | 1; `product` with `include_comments` 2 |
 | Reverb (`reverb`) | `search`, `listing`, `product`, `product_listings`, `price_guide_search`, `price_guide`, `price_guide_transactions`, `price_guide_history`, `shop`, `shop_listings`, `seller_feedback`, `product_reviews`, `suggestions`, `brands`, `categories`; one global store priced for the buyer by `currency` (USD, GBP, EUR, JPY, AUD, CAD), `shipping_region` and `language`; `search` 60 a page up to page 166; `listing` by `id` or `url`; `product`, `product_listings`, `shop`, `shop_listings` and `seller_feedback` by `slug` or `url`; `product_reviews` by `product_id`, `slug` or `url`; Price Guide by `price_guide_id`, Reverb's estimated value as shown by Reverb; private shops by shop id and slug only | 1; `listing` 2 (1 sold or ended), `shop` and `seller_feedback` 2, `product_reviews` by `slug` or `url` 2 |
 | Shopify stores (`shopify`) | `store`, `products`, `product`, `collections`, `collection_products`, `search`, `suggestions`, `recommendations`; any store built on Shopify by its bare `domain` (required first); `country` on every endpoint for one market, `market.currency` the currency the store answered in; `products` and `collections` up to 250 a page, `page` times `limit` at most 25,000; `product` by `handle` or `url`; `collection_products` in the store's order or one of 8 sorts; `search` up to page 100, no total; `suggestions` and `recommendations` up to 10; `recommendations` by `product_id` or `handle`; availability true or false only | 1 |
+| Hot Topic + BoxLunch (`hottopic`) | `search`, `category`, `categories`, `product`, `suggestions`, `stores`, `store_stock`, `reviews`; `brand` hottopic (default) or boxlunch on every endpoint, ids per brand; US store, prices in USD as shown by Hot Topic / BoxLunch, promotions as the site's own text; `search` and `category` up to 120 a page with the site's six sorts and filters; `category` by `path`, `url` or `category_id`; `product`, `store_stock` and `reviews` by `pid` or `url`; `stores` and `store_stock` by `zip` or `latitude` and `longitude`; store availability without unit counts; the newest 8 reviews, never who wrote them | 1 |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -11821,6 +11912,14 @@ for field-level details.
   availability true or false only. Not affiliated with Shopify. The
   request timeout is raised to at least 180s on every `shopify`
   endpoint. No other method changed.
+- **New namespace** (sync and async), 8 endpoints: `hottopic` (Hot Topic
+  and BoxLunch, `brand` hottopic or boxlunch: search, category,
+  categories, product, suggestions, stores, store_stock, reviews; 1
+  credit each). US store, prices in USD as shown by Hot Topic / BoxLunch,
+  promotions as the site's own text; store availability without unit
+  counts; reviews never name who wrote them. The request timeout is
+  raised to at least 120s on every `hottopic` endpoint. No other method
+  changed.
 
 ### Changed in 0.121.0
 

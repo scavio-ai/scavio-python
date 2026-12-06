@@ -247,6 +247,7 @@ __all__ = [
     "_CurtsyNamespace",
     "_ReverbNamespace",
     "_ShopifyNamespace",
+    "_HottopicNamespace",
 ]
 
 class _GoogleNamespace:
@@ -46816,3 +46817,207 @@ class _ShopifyNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("shopify_recommendations", {"domain": domain, "product_id": product_id, "handle": handle, "limit": limit, "country": country}, extra)
+
+class _HottopicNamespace:
+    """Hot Topic and BoxLunch (one company; brand = hottopic, the default, or boxlunch on every endpoint): search, category, categories, product, suggestions, stores, store_stock and reviews endpoints; US store, prices in USD as shown by Hot Topic / BoxLunch, promotions as the site's own text, store availability without unit counts, ids per brand. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        brand: Optional[Literal["hottopic", "boxlunch"]] = None,
+        sort: Optional[Literal["featured", "best_sellers", "new_arrivals", "price_asc", "price_desc", "top_rated"]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[int] = None,
+        filters: Optional[dict[str, Any]] = None,
+        clearance: Optional[bool] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        store_id: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Keyword search on Hot Topic and BoxLunch (hottopic.com and boxlunch.com, one company): brand picks the store (hottopic default, boxlunch). Scavio fetches the public page on request. US store, prices in USD; ids are per brand. Filters: license, band, size, gender, product type, color, rating, brand (Hot Topic) or silhouette (BoxLunch), clearance, min_price / max_price and store_id (pickup at a store); the site's six sorts; up to 120 per page. Returns brand, query, sort, page, page_size, total, has_more, count, items [pid, name, url, image, price, was_price, price_is_from, rating, promotions], facets [{name, label, options [{value, label}]}], price_ranges [{min, max, label}], notes. price is the price as shown by Hot Topic / BoxLunch, was_price the struck list price shown next to it, price_is_from a "From" price (lowest size); promotions are the site's own text and are never applied to a price. The site's price sort may not follow the promotional price. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords.
+            brand: hottopic (default; hottopic.com) or boxlunch (boxlunch.com).
+            sort: featured, best_sellers, new_arrivals, price_asc, price_desc or top_rated (the site's six sorts). Omitted: the site's default order.
+            page: Page, from 1.
+            page_size: Items per page, 1 to 120 (default 20).
+            filters: Filters as name to value (or up to 5 values): license, band, size, gender, product_type, color, rating, plus brand (Hot Topic) or silhouette (BoxLunch). Values come from an answer's facets[].options[].value.
+            clearance: true: clearance items only.
+            min_price: Minimum price in USD.
+            max_price: Maximum price in USD.
+            store_id: Only items available for pickup at this store (stores[].store_id, same brand).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("hottopic_search", {"query": query, "brand": brand, "sort": sort, "page": page, "page_size": page_size, "filters": filters, "clearance": clearance, "min_price": min_price, "max_price": max_price, "store_id": store_id}, extra)
+
+    def category(
+        self,
+        path: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        category_id: Optional[str] = None,
+        brand: Optional[Literal["hottopic", "boxlunch"]] = None,
+        sort: Optional[Literal["featured", "best_sellers", "new_arrivals", "price_asc", "price_desc", "top_rated"]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[int] = None,
+        filters: Optional[dict[str, Any]] = None,
+        clearance: Optional[bool] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        store_id: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The items of one category (a path from categories: departments, sale and clearance, license and band pages) on Hot Topic and BoxLunch (hottopic.com and boxlunch.com, one company): brand picks the store (hottopic default, boxlunch). Scavio fetches the public page on request. US store, prices in USD; ids are per brand. Same filters and sorts as search. Returns brand, path, page, page_size, total, has_more, count, items [pid, name, url, image, price, was_price, price_is_from, rating, promotions], facets [{name, label, options [{value, label}]}], price_ranges [{min, max, label}], notes. price is the price as shown by Hot Topic / BoxLunch, was_price the struck list price shown next to it, price_is_from a "From" price (lowest size); promotions are the site's own text and are never applied to a price. A path that is not a category is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            path: A category path from categories (departments, sale and clearance, license and band pages).
+            url: Or a category link, e.g. https://www.boxlunch.com/sale/shop-all-clearance/ (sets brand).
+            category_id: Or a category id (e.g. funko-pop).
+            brand: hottopic (default; hottopic.com) or boxlunch (boxlunch.com).
+            sort: featured, best_sellers, new_arrivals, price_asc, price_desc or top_rated (the site's six sorts). Omitted: the site's default order.
+            page: Page, from 1.
+            page_size: Items per page, 1 to 120 (default 20).
+            filters: Filters as name to value (or up to 5 values): license, band, size, gender, product_type, color, rating, plus brand (Hot Topic) or silhouette (BoxLunch). Values come from an answer's facets[].options[].value.
+            clearance: true: clearance items only.
+            min_price: Minimum price in USD.
+            max_price: Maximum price in USD.
+            store_id: Only items available for pickup at this store (stores[].store_id, same brand).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("hottopic_category", {"path": path, "url": url, "category_id": category_id, "brand": brand, "sort": sort, "page": page, "page_size": page_size, "filters": filters, "clearance": clearance, "min_price": min_price, "max_price": max_price, "store_id": store_id}, extra)
+
+    def categories(
+        self,
+        *,
+        brand: Optional[Literal["hottopic", "boxlunch"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The site menu of Hot Topic and BoxLunch (hottopic.com and boxlunch.com, one company): brand picks the store (hottopic default, boxlunch). Scavio fetches the public page on request. US store, prices in USD; ids are per brand. section_count, category_count, categories [{name, path, url, links [{name, path, url, heading}]}], notes. A path goes to category. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            brand: hottopic (default; hottopic.com) or boxlunch (boxlunch.com).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("hottopic_categories", {"brand": brand}, extra)
+
+    def product(
+        self,
+        pid: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        brand: Optional[Literal["hottopic", "boxlunch"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product (a master, a single item, or one variant by its sku) on Hot Topic and BoxLunch (hottopic.com and boxlunch.com, one company): brand picks the store (hottopic default, boxlunch). Scavio fetches the public page on request. US store, prices in USD; ids are per brand. pid, master_id, product_type, name, url, product_brand, price, was_price, price_is_from, stock_status, available, availability, ship_to_me, ship_to_me_status, pre_order, ships_by (a pre-order's shipping window as shown), promotions [{text, detail}], rating, max_order_quantity, breadcrumbs, licenses, details, restrictions, options [{name, selected, values [{value, label, selectable, selected}]}], variant_count, variants [{sku, color, size, list_price, availability}], images, notes. price is the price as shown by Hot Topic / BoxLunch, was_price the struck list price shown next to it, price_is_from a "From" price (lowest size); promotions are the site's own text and are never applied to a price. variants[].list_price is the price before promotions; send a variant sku for its promotional price. A dead id is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            pid: An 8-digit product id: items[].pid of search, a variants[].sku of product, or the number in a product link.
+            url: Or a product link, e.g. https://www.hottopic.com/product/funko-star-wars-pop-han-solo-vinyl-bobblehead/36821215.html (sets brand).
+            brand: hottopic (default; hottopic.com) or boxlunch (boxlunch.com).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("hottopic_product", {"pid": pid, "url": url, "brand": brand}, extra)
+
+    def suggestions(
+        self,
+        query: str,
+        *,
+        brand: Optional[Literal["hottopic", "boxlunch"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The search box's suggestions on Hot Topic and BoxLunch (hottopic.com and boxlunch.com, one company): brand picks the store (hottopic default, boxlunch). Scavio fetches the public page on request. US store, prices in USD; ids are per brand. count, found, suggestions [{text, in, search_query}], notes. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: What has been typed so far.
+            brand: hottopic (default; hottopic.com) or boxlunch (boxlunch.com).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("hottopic_suggestions", {"query": query, "brand": brand}, extra)
+
+    def stores(
+        self,
+        zip: Optional[str] = None,
+        *,
+        latitude: Optional[float] = None,
+        longitude: Optional[float] = None,
+        radius: Optional[Literal[25, 50, 100]] = None,
+        brand: Optional[Literal["hottopic", "boxlunch"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Stores of one brand near a US ZIP or a point, nearest first, on Hot Topic and BoxLunch (hottopic.com and boxlunch.com, one company): brand picks the store (hottopic default, boxlunch). Scavio fetches the public page on request. US store, prices in USD; ids are per brand. Hot Topic lists US and Canadian stores, BoxLunch US stores. zip, latitude, longitude, radius_mi, count, stores [{store_id, name, address {line1, line2, city, state, postal_code, country}, phone, latitude, longitude, distance_mi, hours [{days, hours}], url}], notes. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            zip: A 5-digit US ZIP code.
+            latitude: Or a point: latitude with longitude (e.g. for Canadian Hot Topic stores).
+            longitude: Longitude, with latitude.
+            radius: Miles: 25 (default), 50 or 100, the store finder's own choices.
+            brand: hottopic (default; hottopic.com) or boxlunch (boxlunch.com).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("hottopic_stores", {"zip": zip, "latitude": latitude, "longitude": longitude, "radius": radius, "brand": brand}, extra)
+
+    def store_stock(
+        self,
+        pid: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        zip: Optional[str] = None,
+        latitude: Optional[float] = None,
+        longitude: Optional[float] = None,
+        radius: Optional[Literal[25, 50, 100]] = None,
+        brand: Optional[Literal["hottopic", "boxlunch"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """In-store availability of one product at the brand's stores near a US ZIP or a point (radius 50 miles by default), as the product page's store panel shows it: pid, zip, latitude, longitude, radius_mi, count, counts {pickup_today, ship_to_store, unavailable}, stores [{store_id, name, address, phone, latitude, longitude, distance_mi, hours, url, availability (pickup_today, ship_to_store, unavailable), available, stock_level (In Stock or Low Stock), fulfillment, label, ready_time, presale, presale_ship_to_store, backorder, presale_text, curbside_text}], notes. No unit counts. For apparel send the variant sku of one size. On Hot Topic and BoxLunch (hottopic.com and boxlunch.com, one company): brand picks the store (hottopic default, boxlunch). Scavio fetches the public page on request. US store, prices in USD; ids are per brand. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            pid: An 8-digit product id: items[].pid of search, a variants[].sku of product, or the number in a product link.
+            url: Or a product link, e.g. https://www.hottopic.com/product/funko-star-wars-pop-han-solo-vinyl-bobblehead/36821215.html (sets brand).
+            zip: A 5-digit US ZIP code.
+            latitude: Or a point: latitude with longitude (e.g. for Canadian Hot Topic stores).
+            longitude: Longitude, with latitude.
+            radius: Miles: 50 (default), 25 or 100.
+            brand: hottopic (default; hottopic.com) or boxlunch (boxlunch.com).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("hottopic_store_stock", {"pid": pid, "url": url, "zip": zip, "latitude": latitude, "longitude": longitude, "radius": radius, "brand": brand}, extra)
+
+    def reviews(
+        self,
+        pid: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        brand: Optional[Literal["hottopic", "boxlunch"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The newest reviews (up to 8) of one product with its review statistics on Hot Topic and BoxLunch (hottopic.com and boxlunch.com, one company): brand picks the store (hottopic default, boxlunch). Scavio fetches the public page on request. US store, prices in USD; ids are per brand. pid, review_product_id, total_reviews, text_reviews, average_rating, rating_distribution, recommended_count, not_recommended_count, secondary_ratings_averages, question_count, answer_count, style_numbers, count, reviews [{id, rating, rating_max, title, text, submitted_at, recommended, helpful_votes, unhelpful_votes, verified_purchaser, incentivized, syndicated, secondary_ratings, photos, brand_response}], notes. No reviewer names, nicknames or locations. A dead id is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            pid: An 8-digit product id: items[].pid of search, a variants[].sku of product, or the number in a product link.
+            url: Or a product link, e.g. https://www.hottopic.com/product/funko-star-wars-pop-han-solo-vinyl-bobblehead/36821215.html (sets brand).
+            brand: hottopic (default; hottopic.com) or boxlunch (boxlunch.com).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("hottopic_reviews", {"pid": pid, "url": url, "brand": brand}, extra)

@@ -17687,3 +17687,287 @@ def test_gap15_shopify_docstrings_state_the_credits(module):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
         assert "Not affiliated with Shopify" in doc, method
+
+
+# --- gap batch 16 2026-12-06: Hot Topic + BoxLunch ---
+
+GAP16_HOTTOPIC = {
+    "search": "search",
+    "category": "category",
+    "categories": "categories",
+    "product": "product",
+    "suggestions": "suggestions",
+    "stores": "stores",
+    "store_stock": "store-stock",
+    "reviews": "reviews",
+}
+GAP16_HOTTOPIC_ONE_OF = {
+    "hottopic_category": (("path", "url", "category_id"),),
+    "hottopic_product": (("pid", "url"),),
+    "hottopic_stores": (("zip", "latitude"),),
+    "hottopic_store_stock": (("pid", "url"), ("zip", "latitude")),
+    "hottopic_reviews": (("pid", "url"),),
+}
+
+
+def test_gap16_hottopic_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 120 s floor, one-of and copy rules."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "hottopic"}
+    assert sorted(eps) == sorted(GAP16_HOTTOPIC)
+    for method, segment in GAP16_HOTTOPIC.items():
+        ep = eps[method]
+        assert ep.key == f"hottopic_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/hottopic/{segment}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.min_timeout == 120.0, ep.key
+        assert tuple(tuple(g) for g in ep.one_of) == GAP16_HOTTOPIC_ONE_OF.get(ep.key, ()), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        assert ep.params[-1].name == "brand" or method in ("search", "category"), ep.key
+        assert "brand" in {p.name for p in ep.params}, ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset|machine learning)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        for word in (
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "allow 120",
+            "scrape.do",
+            "salesforce",
+            "header",
+            "official",
+            "saving",
+            "discount",
+            "deal",
+            "units on hand",
+        ):
+            assert word not in text, (ep.key, word)
+        assert "hot topic and boxlunch" in text, ep.key
+        assert "scavio fetches the public page on request" in text, ep.key
+    assert "no unit counts" in eps["store_stock"].summary.lower()
+    assert "no reviewer names" in eps["reviews"].summary.lower()
+
+
+def test_gap16_hottopic_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "hottopic"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def pos(ep):
+        return [p.name for p in ep.positional_optional_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    grid = {
+        "brand",
+        "sort",
+        "page",
+        "page_size",
+        "filters",
+        "clearance",
+        "min_price",
+        "max_price",
+        "store_id",
+    }
+    assert req(eps["search"]) == ["query"]
+    assert req(eps["suggestions"]) == ["query"]
+    for method in ("category", "categories", "product", "stores", "store_stock", "reviews"):
+        assert req(eps[method]) == [], method
+    assert pos(eps["category"]) == ["path"]
+    assert pos(eps["product"]) == ["pid"]
+    assert pos(eps["stores"]) == ["zip"]
+    assert pos(eps["store_stock"]) == ["pid"]
+    assert pos(eps["reviews"]) == ["pid"]
+    assert names(eps["search"]) == {"query"} | grid
+    assert names(eps["category"]) == {"path", "url", "category_id"} | grid
+    assert names(eps["categories"]) == {"brand"}
+    assert names(eps["product"]) == {"pid", "url", "brand"}
+    assert names(eps["suggestions"]) == {"query", "brand"}
+    assert names(eps["stores"]) == {"zip", "latitude", "longitude", "radius", "brand"}
+    assert names(eps["store_stock"]) == {
+        "pid",
+        "url",
+        "zip",
+        "latitude",
+        "longitude",
+        "radius",
+        "brand",
+    }
+    assert names(eps["reviews"]) == {"pid", "url", "brand"}
+    for ep in eps.values():
+        assert ann(ep, "brand") == 'Optional[Literal["hottopic", "boxlunch"]]', ep.key
+    sorts = '"featured", "best_sellers", "new_arrivals", "price_asc", "price_desc", "top_rated"'
+    assert ann(eps["search"], "sort") == f"Optional[Literal[{sorts}]]"
+    assert ann(eps["category"], "sort") == f"Optional[Literal[{sorts}]]"
+    assert ann(eps["search"], "filters") == "Optional[dict[str, Any]]"
+    assert ann(eps["search"], "clearance") == "Optional[bool]"
+    assert ann(eps["search"], "min_price") == "Optional[float]"
+    assert ann(eps["stores"], "radius") == "Optional[Literal[25, 50, 100]]"
+    assert ann(eps["store_stock"], "latitude") == "Optional[float]"
+
+
+PID = "35215555"
+PURL = "https://www.hottopic.com/product/dungeons-dragons-hell-creature-hoodie/35215555.html"
+GAP16_HOTTOPIC_WIRE = [
+    ("search", {"query": "funko"}),
+    (
+        "search",
+        {
+            "query": "funko",
+            "brand": "boxlunch",
+            "sort": "price_asc",
+            "page": 2,
+            "page_size": 120,
+            "filters": {"license": ["Pokemon", "Disney"], "product_type": "Toys & Collectibles"},
+            "clearance": True,
+            "min_price": 5,
+            "max_price": 34.9,
+            "store_id": "0809",
+        },
+    ),
+    ("category", {"path": "/toys-collectibles/funko/pop-vinyl/", "sort": "new_arrivals"}),
+    ("category", {"url": "https://www.boxlunch.com/sale/shop-all-clearance/", "page": 3}),
+    ("category", {"category_id": "funko-pop", "filters": {"license": "Pokemon"}}),
+    ("categories", {}),
+    ("categories", {"brand": "boxlunch"}),
+    ("product", {"pid": PID}),
+    ("product", {"url": PURL}),
+    ("product", {"pid": "35215567", "brand": "hottopic"}),
+    ("suggestions", {"query": "funk"}),
+    ("suggestions", {"query": "funk", "brand": "boxlunch"}),
+    ("stores", {"zip": "60601"}),
+    ("stores", {"latitude": 43.65, "longitude": -79.38, "radius": 100}),
+    ("store_stock", {"pid": "36606204", "zip": "11234"}),
+    ("store_stock", {"url": PURL, "latitude": 40.608, "longitude": -73.911, "radius": 25}),
+    ("reviews", {"pid": PID}),
+    ("reviews", {"url": PURL, "brand": "hottopic"}),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs"), GAP16_HOTTOPIC_WIRE)
+def test_gap16_hottopic_wire(method, kwargs, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.hottopic, method)(**kwargs)
+    assert seen == [(f"/api/v1/hottopic/{GAP16_HOTTOPIC[method]}", kwargs, 120.0)]
+
+
+def test_gap16_hottopic_every_endpoint_has_a_wire_case():
+    assert {m for m, _ in GAP16_HOTTOPIC_WIRE} == set(GAP16_HOTTOPIC)
+
+
+def test_gap16_hottopic_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ht = ScavioClient(api_key="sk_test").hottopic
+    ht.search("funko")
+    ht.category("/toys-collectibles/funko/pop-vinyl/", sort="new_arrivals")
+    ht.categories(brand="boxlunch")
+    ht.product(PID)
+    ht.suggestions("funk")
+    ht.stores("60601")
+    ht.store_stock("36606204", zip="11234")
+    ht.reviews(PID)
+    assert seen == [
+        ("/api/v1/hottopic/search", {"query": "funko"}),
+        (
+            "/api/v1/hottopic/category",
+            {"path": "/toys-collectibles/funko/pop-vinyl/", "sort": "new_arrivals"},
+        ),
+        ("/api/v1/hottopic/categories", {"brand": "boxlunch"}),
+        ("/api/v1/hottopic/product", {"pid": PID}),
+        ("/api/v1/hottopic/suggestions", {"query": "funk"}),
+        ("/api/v1/hottopic/stores", {"zip": "60601"}),
+        ("/api/v1/hottopic/store-stock", {"pid": "36606204", "zip": "11234"}),
+        ("/api/v1/hottopic/reviews", {"pid": PID}),
+    ]
+
+
+def test_gap16_hottopic_requires_and_one_of():
+    ht = ScavioClient(api_key="sk_test").hottopic
+    with pytest.raises(TypeError):
+        ht.search()
+    with pytest.raises(TypeError):
+        ht.suggestions()
+    with pytest.raises(ScavioError):
+        ht.category(sort="featured")
+    with pytest.raises(ScavioError):
+        ht.product(brand="boxlunch")
+    with pytest.raises(ScavioError):
+        ht.reviews()
+    with pytest.raises(ScavioError):
+        ht.stores(radius=50)
+    with pytest.raises(ScavioError):
+        ht.store_stock(zip="11234")
+    with pytest.raises(ScavioError):
+        ht.store_stock("36606204")
+
+
+def test_gap16_hottopic_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    client = AsyncScavioClient(api_key="sk_test")
+    asyncio.run(client.hottopic.search("funko", brand="boxlunch"))
+    asyncio.run(client.hottopic.store_stock("36606204", zip="11234"))
+    asyncio.run(client.hottopic.reviews(PID))
+    assert seen == [
+        ("/api/v1/hottopic/search", {"query": "funko", "brand": "boxlunch"}, 120.0),
+        ("/api/v1/hottopic/store-stock", {"pid": "36606204", "zip": "11234"}, 120.0),
+        ("/api/v1/hottopic/reviews", {"pid": PID}, 120.0),
+    ]
+
+
+def test_gap16_hottopic_keeps_a_longer_client_timeout(monkeypatch):
+    seen: list[float] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(timeout)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ScavioClient(api_key="sk_test", timeout=300.0).hottopic.reviews(PID)
+    assert seen == [300.0]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap16_hottopic_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_HottopicNamespace", None) or mod._AsyncHottopicNamespace
+    for method in GAP16_HOTTOPIC:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert "Hot Topic and BoxLunch" in doc, method

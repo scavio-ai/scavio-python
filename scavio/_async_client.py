@@ -114,6 +114,7 @@ from ._namespaces_async import (
     _AsyncHmNamespace,
     _AsyncHomeDepotNamespace,
     _AsyncHotpadsNamespace,
+    _AsyncHottopicNamespace,
     _AsyncIherbNamespace,
     _AsyncIkeaNamespace,
     _AsyncIndeedNamespace,
@@ -540,6 +541,7 @@ class AsyncScavioClient:
         self.curtsy = _AsyncCurtsyNamespace(self)
         self.reverb = _AsyncReverbNamespace(self)
         self.shopify = _AsyncShopifyNamespace(self)
+        self.hottopic = _AsyncHottopicNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------
