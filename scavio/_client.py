@@ -128,6 +128,7 @@ from ._namespaces_sync import (
     _InstagramNamespace,
     _JbHifiNamespace,
     _JcpenneyNamespace,
+    _JourneysNamespace,
     _JumboNamespace,
     _KabumNamespace,
     _KbbNamespace,
@@ -575,6 +576,7 @@ class ScavioClient:
         self.buildabear = _BuildabearNamespace(self)
         self.hallmark = _HallmarkNamespace(self)
         self.entertainmentearth = _EntertainmentearthNamespace(self)
+        self.journeys = _JourneysNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

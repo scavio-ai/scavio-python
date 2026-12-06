@@ -262,6 +262,7 @@ __all__ = [
     "_BuildabearNamespace",
     "_HallmarkNamespace",
     "_EntertainmentearthNamespace",
+    "_JourneysNamespace",
 ]
 
 class _GoogleNamespace:
@@ -49310,3 +49311,223 @@ class _EntertainmentearthNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("entertainmentearth_suggestions", {"query": query, "country": country}, extra)
+
+class _JourneysNamespace:
+    """Journeys and Journeys Kidz (journeys.com, the US store; USD): search, category, brand, product, store_stock, stores, store, suggestions and reviews endpoints; prices and list prices as shown by Journeys, the site's own on_sale flag, quantity and times_bought figures as given, the site's five sorts, 48 items a page, filters with counts sent back as plain text, one product with every size's SKU, UPC and the site's own unit figures, the exact units of one size at the stores near a US ZIP code, the store directory by state, one store's hours, the search box's suggestions and the review rollup with the 5 newest reviews. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        kidz: Optional[bool] = None,
+        sort: Optional[Literal["relevance", "newest", "best_sellers", "price_desc", "price_asc"]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[Literal[48]] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Keyword search on Journeys and Journeys Kidz (journeys.com, the US store; prices in USD). Scavio fetches the public page on request. 48 items a page, the site's five sorts, and filters in the grid's own shape (facets[].attribute to one value or a list of values, plain text as the facets show them). kidz searches the Journeys Kidz section. Returns store, country, currency, query, kidz, landing_page, filters, sort, site_sort, page, site_page, page_size, total, total_pages, has_more, count, items [style_id, name, brand, handle, url, price, list_price, on_sale, quantity, times_bought, rating, review_count, badges, map_pricing, genders, image, alt_image, colors], applied_filters (the site's own echo of the refinements it applied), facets [{attribute, label, options [{value, label, count, selected}]}] (send attribute and options[].value back in filters), sorts, notes. price is the price as shown by Journeys and list_price the list price it shows next to it; on_sale is the site's own flag. Scavio computes no saving from them. quantity (the style's stock quantity) and times_bought (its popularity figure) are the site's own figures exactly as given, never derived or totalled. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, e.g. dr martens.
+            kidz: true: the Journeys Kidz section of the site.
+            sort: relevance (default), newest, best_sellers, price_desc or price_asc (the site's five sorts).
+            page: Page, from 1 (up to 100; 48 items a page, the site's fixed page size).
+            page_size: Always 48 (the site's fixed page size); any other value is refused.
+            filters: The grid's own refinements: facets[].attribute of an answer (e.g. brand, gender, womens-sizes, product-type) to one options[].value or a list of values (several values of one facet match any of them; up to 8 facets, up to 10 values each), e.g. {'price': '$50 - $75', 'product-type': ['casual shoes', 'sneakers']}. Values are plain text as options[].value gives it (e.g. big kid 3.5, $25 - $50); a URL-encoded value is accepted too and case is ignored. A value may not contain a comma: send several values as a list. The same value works on search, category and brand.
+            country: us (default): the Journeys US store (journeys.com), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("journeys_search", {"query": query, "kidz": kidz, "sort": sort, "page": page, "page_size": page_size, "filters": filters, "country": country}, extra)
+
+    def category(
+        self,
+        path: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        sort: Optional[Literal["relevance", "newest", "best_sellers", "price_desc", "price_asc"]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[Literal[48]] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The items of one category page (products, collections, women, men, or the Kidz section's pages) on Journeys and Journeys Kidz (journeys.com, the US store; prices in USD). Scavio fetches the public page on request. Same filters, sorts and paging as search. Returns store, country, currency, path, url, kidz, filters, sort, site_sort, page, site_page, page_size, total, total_pages, has_more, count, items [style_id, name, brand, handle, url, price, list_price, on_sale, quantity, times_bought, rating, review_count, badges, map_pricing, genders, image, alt_image, colors], applied_filters (the site's own echo of the refinements it applied), facets [{attribute, label, options [{value, label, count, selected}]}] (send attribute and options[].value back in filters), sorts, notes. price is the price as shown by Journeys and list_price the list price it shows next to it; on_sale is the site's own flag. Scavio computes no saving from them. quantity (the style's stock quantity) and times_bought (its popularity figure) are the site's own figures exactly as given, never derived or totalled. A path that is not a category page is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            path: A category path as the site links it: /products/<slug>, /collections/<slug>, /women/<slug>, /men/<slug>, or the Kidz section's /kidz/products|collections|girls|boys/<slug> (e.g. /products/mens-sale-shoes).
+            url: Or a category link (its own filters, page and sort are kept unless you send your own).
+            sort: relevance (default), newest, best_sellers, price_desc or price_asc (the site's five sorts).
+            page: Page, from 1 (up to 100; 48 items a page, the site's fixed page size).
+            page_size: Always 48 (the site's fixed page size); any other value is refused.
+            filters: The grid's own refinements: facets[].attribute of an answer (e.g. brand, gender, womens-sizes, product-type) to one options[].value or a list of values (several values of one facet match any of them; up to 8 facets, up to 10 values each), e.g. {'price': '$50 - $75', 'product-type': ['casual shoes', 'sneakers']}. Values are plain text as options[].value gives it (e.g. big kid 3.5, $25 - $50); a URL-encoded value is accepted too and case is ignored. A value may not contain a comma: send several values as a list. The same value works on search, category and brand.
+            country: us (default): the Journeys US store (journeys.com), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("journeys_category", {"path": path, "url": url, "sort": sort, "page": page, "page_size": page_size, "filters": filters, "country": country}, extra)
+
+    def brand(
+        self,
+        brand: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        kidz: Optional[bool] = None,
+        sort: Optional[Literal["relevance", "newest", "best_sellers", "price_desc", "price_asc"]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[Literal[48]] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The items of one brand page on Journeys and Journeys Kidz (journeys.com, the US store; prices in USD). Scavio fetches the public page on request. Same filters, sorts and paging as search. Returns store, country, currency, brand, path, url, kidz, filters, sort, site_sort, page, site_page, page_size, total, total_pages, has_more, count, items [style_id, name, brand, handle, url, price, list_price, on_sale, quantity, times_bought, rating, review_count, badges, map_pricing, genders, image, alt_image, colors], applied_filters (the site's own echo of the refinements it applied), facets [{attribute, label, options [{value, label, count, selected}]}] (send attribute and options[].value back in filters), sorts, notes. price is the price as shown by Journeys and list_price the list price it shows next to it; on_sale is the site's own flag. Scavio computes no saving from them. quantity (the style's stock quantity) and times_bought (its popularity figure) are the site's own figures exactly as given, never derived or totalled. A brand without a page is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            brand: The brand page's slug as the site links it (vans, dr-martens, new-balance).
+            url: Or a brand link, e.g. https://www.journeys.com/brand/vans or https://www.journeys.com/kidz/brand/nike.
+            kidz: true: the Journeys Kidz section of the site.
+            sort: relevance (default), newest, best_sellers, price_desc or price_asc (the site's five sorts).
+            page: Page, from 1 (up to 100; 48 items a page, the site's fixed page size).
+            page_size: Always 48 (the site's fixed page size); any other value is refused.
+            filters: The grid's own refinements: facets[].attribute of an answer (e.g. brand, gender, womens-sizes, product-type) to one options[].value or a list of values (several values of one facet match any of them; up to 8 facets, up to 10 values each), e.g. {'price': '$50 - $75', 'product-type': ['casual shoes', 'sneakers']}. Values are plain text as options[].value gives it (e.g. big kid 3.5, $25 - $50); a URL-encoded value is accepted too and case is ignored. A value may not contain a comma: send several values as a list. The same value works on search, category and brand.
+            country: us (default): the Journeys US store (journeys.com), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("journeys_brand", {"brand": brand, "url": url, "kidz": kidz, "sort": sort, "page": page, "page_size": page_size, "filters": filters, "country": country}, extra)
+
+    def product(
+        self,
+        handle: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        kidz: Optional[bool] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product as its page shows it on Journeys and Journeys Kidz (journeys.com, the US store; prices in USD). Scavio fetches the public page on request. Returns store, country, currency, requested_handle, style_id, name, brand, department, color, material, handle, url, price, list_price, min_price, max_price, promo_text, badges, rating, review_count, purchasable, no_longer_available, free_shipping, returnable, map_pricing, attributes, bullets, images, sizes [{sku, sku_id, size, size_short, size_code, upc, price, list_price, in_stock_units, warehouse_units, on_order_units, backorder_date, availability}], related_colors, notes. price is the price as shown by Journeys and list_price the list price it shows next to it; on_sale is the site's own flag. Scavio computes no saving from them. The size unit figures are the site's own inventory figures as its product record gives them, never derived or totalled. A dead handle is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            handle: The product's handle as the site links it: its slug and style id (items[].handle of search, category or brand, e.g. vans-old-skool-skate-shoe-black-498066). The style id alone does not open a product page.
+            url: Or a product link, e.g. https://www.journeys.com/product/vans-old-skool-skate-shoe-black-498066 (a /kidz/product/ link too).
+            kidz: true: the Journeys Kidz section of the site.
+            country: us (default): the Journeys US store (journeys.com), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("journeys_product", {"handle": handle, "url": url, "kidz": kidz, "country": country}, extra)
+
+    def store_stock(
+        self,
+        size: str,
+        zip: str,
+        *,
+        handle: Optional[str] = None,
+        url: Optional[str] = None,
+        kidz: Optional[bool] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The exact units of one size at the nearby stores the site's own pickup check shows for a ZIP code, on Journeys and Journeys Kidz (journeys.com, the US store; prices in USD). Scavio fetches the public page on request. Returns store, country, currency, style_id, handle, requested_size, size, sku_id, zip, count, stores_with_units, stores [{store_number, name, banner, mall, address, city, state, postal_code, country, phone, latitude, longitude, distance_miles, units, pickup_available, ship_to_store_available, availability_checked, hours}], notes. Stores are nearest first; units is the site's own figure for the size; phone is the store's published phone. The site leaves out stores in Puerto Rico, Hawaii and Alaska from this check. The check can take 15 to 45 seconds, and the site sometimes refuses its own store check: that call fails and is not charged. A size the product does not offer is a charged 404 that lists its sizes. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            size: The size as the product's size picker shows it (sizes[].size of product, e.g. Mens 8/Womens 9.5 or Womens 7), its short value, or its size id (sizes[].sku_id).
+            zip: A US ZIP code, e.g. 90210: the stores near it.
+            handle: The product's handle as the site links it: its slug and style id (items[].handle of search, category or brand, e.g. vans-old-skool-skate-shoe-black-498066). The style id alone does not open a product page.
+            url: Or a product link, e.g. https://www.journeys.com/product/vans-old-skool-skate-shoe-black-498066 (a /kidz/product/ link too).
+            kidz: true: the Journeys Kidz section of the site.
+            country: us (default): the Journeys US store (journeys.com), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("journeys_store_stock", {"size": size, "zip": zip, "handle": handle, "url": url, "kidz": kidz, "country": country}, extra)
+
+    def stores(
+        self,
+        state: str,
+        *,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Every store the site's directory lists for a state (Journeys, Journeys Kidz, SHI and Underground stores), on Journeys and Journeys Kidz (journeys.com, the US store; prices in USD). Scavio fetches the public page on request. Returns store, country, currency, state, count, stores [{store_number, name, banner, slug, url, mall, address, city, state, postal_code, country, phone, latitude, longitude}], notes. phone is the store's published phone; send slug to store for its hours. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            state: A two-letter code the site's store directory lists (the 50 states without DC, plus PR), e.g. tn.
+            country: us (default): the Journeys US store (journeys.com), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("journeys_stores", {"state": state, "country": country}, extra)
+
+    def store(
+        self,
+        slug: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One store as its page shows it on Journeys and Journeys Kidz (journeys.com, the US store; prices in USD). Scavio fetches the public page on request. Returns store, country, currency, store_number, name, title, banner, slug, url, mall, address, city, state, postal_code, phone, latitude, longitude, hours [{day, opens, closes}], image, notes. phone is the store's published phone; hours are the weekly hours as shown. A dead slug is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            slug: A store's slug (stores[].slug of stores), e.g. journeys-tanger-outlets-nashville.
+            url: Or a store link, e.g. https://www.journeys.com/store/journeys-tanger-outlets-nashville.
+            country: us (default): the Journeys US store (journeys.com), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("journeys_store", {"slug": slug, "url": url, "country": country}, extra)
+
+    def suggestions(
+        self,
+        query: str,
+        *,
+        kidz: Optional[bool] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The search box's own suggestions on Journeys and Journeys Kidz (journeys.com, the US store; prices in USD). Scavio fetches the public page on request. Returns store, country, currency, query, kidz, count, terms, products [{style_id, name, brand, handle, url, price, list_price, on_sale, image}], notes. Send a term to search and a handle to product. price is the price as shown by Journeys and list_price the list price it shows next to it; on_sale is the site's own flag. Scavio computes no saving from them. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: What has been typed so far, e.g. nik.
+            kidz: true: the Journeys Kidz section of the site.
+            country: us (default): the Journeys US store (journeys.com), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("journeys_suggestions", {"query": query, "kidz": kidz, "country": country}, extra)
+
+    def reviews(
+        self,
+        handle: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        kidz: Optional[bool] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A product's review rollup and its 5 newest reviews (the first page only; later pages are not offered) on Journeys and Journeys Kidz (journeys.com, the US store; prices in USD). Scavio fetches the public page on request. Returns store, country, currency, style_id, handle, page_id, total, newest_first, rollup {average_rating, rating_count, review_count, recommended_ratio, rating_histogram, properties [{name, values [{label, count}]}]}, count, reviews [{review_id, rating, headline, comments, created_at, bottom_line, properties, verified_buyer, staff_reviewer, helpful_votes, not_helpful_votes, photo_count}], notes. properties are the site's fit, comfort and quality figures where shown; the rollup can span every color of the style. Reviewer names and locations are never returned. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            handle: The product's handle as the site links it: its slug and style id (items[].handle of search, category or brand, e.g. vans-old-skool-skate-shoe-black-498066). The style id alone does not open a product page.
+            url: Or a product link, e.g. https://www.journeys.com/product/vans-old-skool-skate-shoe-black-498066 (a /kidz/product/ link too).
+            kidz: true: the Journeys Kidz section of the site.
+            country: us (default): the Journeys US store (journeys.com), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("journeys_reviews", {"handle": handle, "url": url, "kidz": kidz, "country": country}, extra)

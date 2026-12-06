@@ -22381,3 +22381,395 @@ def test_gap17_entertainmentearth_docstrings_state_the_credits(module):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
         assert "Entertainment Earth (entertainmentearth.com, the US store)" in doc, method
+
+
+# --- gap batch 17 2026-12-06: Journeys ---
+
+GAP17_JOURNEYS = {
+    "search": "search",
+    "category": "category",
+    "brand": "brand",
+    "product": "product",
+    "store_stock": "store-stock",
+    "stores": "stores",
+    "store": "store",
+    "suggestions": "suggestions",
+    "reviews": "reviews",
+}
+GAP17_JOURNEYS_ONE_OF = {
+    "journeys_category": (("path", "url"),),
+    "journeys_brand": (("brand", "url"),),
+    "journeys_product": (("handle", "url"),),
+    "journeys_store_stock": (("handle", "url"),),
+    "journeys_store": (("slug", "url"),),
+    "journeys_reviews": (("handle", "url"),),
+}
+GAP17_JOURNEYS_SLOW = {"search", "category", "brand", "store_stock", "suggestions", "reviews"}
+
+
+def test_gap17_journeys_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, the 180 s floor on the slow six, one-of and copy rules."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "journeys"}
+    assert sorted(eps) == sorted(GAP17_JOURNEYS)
+    for method, segment in GAP17_JOURNEYS.items():
+        ep = eps[method]
+        assert ep.key == f"journeys_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/journeys/{segment}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        if method in GAP17_JOURNEYS_SLOW:
+            assert ep.min_timeout == 180.0, ep.key
+        else:
+            assert ep.min_timeout is None, ep.key
+        one_of = GAP17_JOURNEYS_ONE_OF.get(ep.key, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset|data sets?|machine learning)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        for word in (
+            "official",
+            "journeys api",
+            "affiliat",
+            "partner",
+            "sales",
+            "sold",
+            "market value",
+            "real price",
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "allow 180",
+            "cheap",
+            "you save",
+            "canada",
+            "journeys.ca",
+        ):
+            assert word not in text, (ep.key, word)
+        assert "journeys and journeys kidz (journeys.com, the us store; prices in usd)" in text
+        assert "scavio fetches the public page on request" in text, ep.key
+        assert "failed calls and refused inputs are not charged" in text, ep.key
+        params = {p.name: p for p in ep.params}
+        assert params["country"].annotation == 'Optional[Literal["us"]]', ep.key
+    for method in ("search", "category", "brand", "product", "suggestions"):
+        summary = eps[method].summary
+        assert "price is the price as shown by Journeys" in summary, method
+        assert "Scavio computes no saving" in summary, method
+    for method in ("search", "category", "brand"):
+        summary = eps[method].summary
+        assert "quantity, times_bought" in summary, method
+        assert "the site's own figures exactly as given, never derived or totalled" in summary
+        assert "options [{value, label, count, selected}]" in summary, method
+        assert "applied_filters" in summary, method
+        assert "total_pages" in summary, method
+    product = eps["product"].summary
+    for field in ("in_stock_units", "warehouse_units", "on_order_units", "backorder_date", "upc"):
+        assert field in product, field
+    stock = eps["store_stock"].summary
+    assert "units, pickup_available, ship_to_store_available" in stock
+    assert "Puerto Rico, Hawaii and Alaska" in stock
+    assert "is not charged" in stock
+    reviews = eps["reviews"].summary
+    assert "5 newest reviews" in reviews
+    assert "later pages are not offered" in reviews
+    assert "Reviewer names and locations are never returned" in reviews
+    assert "nickname" not in reviews
+
+
+def test_gap17_journeys_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "journeys"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def pos(ep):
+        return [p.name for p in ep.positional_optional_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    grid = {"sort", "page", "page_size", "filters", "country"}
+    assert req(eps["search"]) == ["query"]
+    assert req(eps["suggestions"]) == ["query"]
+    assert req(eps["stores"]) == ["state"]
+    assert req(eps["store_stock"]) == ["size", "zip"]
+    for method in ("category", "brand", "product", "store", "reviews"):
+        assert req(eps[method]) == [], method
+    assert pos(eps["category"]) == ["path"]
+    assert pos(eps["brand"]) == ["brand"]
+    assert pos(eps["product"]) == ["handle"]
+    assert pos(eps["reviews"]) == ["handle"]
+    assert pos(eps["store"]) == ["slug"]
+    for method in ("search", "store_stock", "stores", "suggestions"):
+        assert pos(eps[method]) == [], method
+    assert names(eps["search"]) == {"query", "kidz"} | grid
+    assert names(eps["category"]) == {"path", "url"} | grid
+    assert names(eps["brand"]) == {"brand", "url", "kidz"} | grid
+    assert names(eps["product"]) == {"handle", "url", "kidz", "country"}
+    assert names(eps["store_stock"]) == {"handle", "url", "kidz", "size", "zip", "country"}
+    assert names(eps["stores"]) == {"state", "country"}
+    assert names(eps["store"]) == {"slug", "url", "country"}
+    assert names(eps["suggestions"]) == {"query", "kidz", "country"}
+    assert names(eps["reviews"]) == {"handle", "url", "kidz", "country"}
+    for ep in eps.values():
+        for p in ep.params:
+            assert p.wire_field == p.name, (ep.key, p.name)
+    for method in ("search", "category", "brand"):
+        assert ann(eps[method], "sort") == (
+            'Optional[Literal["relevance", "newest", "best_sellers", "price_desc", "price_asc"]]'
+        )
+        assert ann(eps[method], "page") == "Optional[int]"
+        assert ann(eps[method], "page_size") == "Optional[Literal[48]]"
+        assert ann(eps[method], "filters") == "Optional[dict[str, Union[str, list[str]]]]"
+    for method in ("search", "brand", "product", "store_stock", "suggestions", "reviews"):
+        assert ann(eps[method], "kidz") == "Optional[bool]", method
+    for name in ("size", "zip"):
+        assert ann(eps["store_stock"], name) == "str", name
+    assert ann(eps["stores"], "state") == "str"
+    assert ann(eps["search"], "query") == "str"
+    assert ann(eps["suggestions"], "query") == "str"
+
+
+JR_HANDLE = "vans-old-skool-skate-shoe-black-498066"
+JR_URL = "https://www.journeys.com/product/vans-old-skool-skate-shoe-black-498066"
+JR_CAT = "/products/athletic-shoes-and-sneakers"
+JR_CAT_URL = "https://www.journeys.com/products/athletic-shoes-and-sneakers"
+JR_BRAND_URL = "https://www.journeys.com/kidz/brand/nike"
+JR_STORE = "journeys-tanger-outlets-nashville"
+JR_STORE_URL = "https://www.journeys.com/store/journeys-tanger-outlets-nashville"
+JR_PRICE = {"price": "$50 - $75"}
+JR_MANY = {"product-type": ["casual shoes", "sneakers"], "price": "$50 - $75"}
+GAP17_JOURNEYS_WIRE = [
+    ("search", {"query": "vans"}, {"query": "vans"}),
+    (
+        "search",
+        {
+            "query": "vans",
+            "kidz": True,
+            "sort": "price_asc",
+            "page": 2,
+            "page_size": 48,
+            "filters": JR_MANY,
+            "country": "us",
+        },
+        {
+            "query": "vans",
+            "kidz": True,
+            "sort": "price_asc",
+            "page": 2,
+            "page_size": 48,
+            "filters": JR_MANY,
+            "country": "us",
+        },
+    ),
+    (
+        "category",
+        {"path": JR_CAT, "page": 2, "filters": JR_PRICE},
+        {"path": JR_CAT, "page": 2, "filters": JR_PRICE},
+    ),
+    ("category", {"url": JR_CAT_URL, "sort": "newest"}, {"url": JR_CAT_URL, "sort": "newest"}),
+    (
+        "brand",
+        {"brand": "vans", "filters": {"brand-style": "vans old skool"}},
+        {"brand": "vans", "filters": {"brand-style": "vans old skool"}},
+    ),
+    ("brand", {"url": JR_BRAND_URL, "kidz": True}, {"url": JR_BRAND_URL, "kidz": True}),
+    ("product", {"handle": JR_HANDLE}, {"handle": JR_HANDLE}),
+    (
+        "product",
+        {"url": JR_URL, "kidz": False, "country": "us"},
+        {"url": JR_URL, "kidz": False, "country": "us"},
+    ),
+    (
+        "store_stock",
+        {"handle": JR_HANDLE, "size": "8", "zip": "30301"},
+        {"handle": JR_HANDLE, "size": "8", "zip": "30301"},
+    ),
+    (
+        "store_stock",
+        {"url": JR_URL, "size": "Mens 8/Womens 9.5", "zip": "90210", "country": "us"},
+        {"url": JR_URL, "size": "Mens 8/Womens 9.5", "zip": "90210", "country": "us"},
+    ),
+    ("stores", {"state": "tn"}, {"state": "tn"}),
+    ("store", {"slug": JR_STORE}, {"slug": JR_STORE}),
+    ("store", {"url": JR_STORE_URL, "country": "us"}, {"url": JR_STORE_URL, "country": "us"}),
+    ("suggestions", {"query": "nik"}, {"query": "nik"}),
+    ("suggestions", {"query": "nik", "kidz": True}, {"query": "nik", "kidz": True}),
+    ("reviews", {"handle": JR_HANDLE}, {"handle": JR_HANDLE}),
+    ("reviews", {"url": JR_URL}, {"url": JR_URL}),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs", "body"), GAP17_JOURNEYS_WIRE)
+def test_gap17_journeys_wire(method, kwargs, body, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.journeys, method)(**kwargs)
+    timeout = 180.0 if method in GAP17_JOURNEYS_SLOW else 30.0
+    assert seen == [(f"/api/v1/journeys/{GAP17_JOURNEYS[method]}", body, timeout)]
+
+
+def test_gap17_journeys_every_endpoint_has_a_wire_case():
+    assert {m for m, _, _ in GAP17_JOURNEYS_WIRE} == set(GAP17_JOURNEYS)
+
+
+def test_gap17_journeys_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    jr = ScavioClient(api_key="sk_test").journeys
+    jr.search("vans", sort="price_asc", page=2, filters=JR_PRICE)
+    jr.category(JR_CAT, filters=JR_PRICE)
+    jr.brand("vans", filters={"brand-style": "vans old skool"})
+    jr.product(JR_HANDLE)
+    jr.store_stock("8", "30301", handle=JR_HANDLE)
+    jr.stores("tn")
+    jr.store(JR_STORE)
+    jr.suggestions("nik")
+    jr.reviews(JR_HANDLE)
+    assert seen == [
+        (
+            "/api/v1/journeys/search",
+            {"query": "vans", "sort": "price_asc", "page": 2, "filters": JR_PRICE},
+        ),
+        ("/api/v1/journeys/category", {"path": JR_CAT, "filters": JR_PRICE}),
+        ("/api/v1/journeys/brand", {"brand": "vans", "filters": {"brand-style": "vans old skool"}}),
+        ("/api/v1/journeys/product", {"handle": JR_HANDLE}),
+        ("/api/v1/journeys/store-stock", {"handle": JR_HANDLE, "size": "8", "zip": "30301"}),
+        ("/api/v1/journeys/stores", {"state": "tn"}),
+        ("/api/v1/journeys/store", {"slug": JR_STORE}),
+        ("/api/v1/journeys/suggestions", {"query": "nik"}),
+        ("/api/v1/journeys/reviews", {"handle": JR_HANDLE}),
+    ]
+
+
+def test_gap17_journeys_filters_sent_unchanged(monkeypatch):
+    """filters go out as given: hyphenated facet names, the price band "$50 - $75" with its
+    spaces and dollar signs, a list of values, an already-encoded value (not decoded), in order."""
+    seen: list[dict] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(json)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    filters = {
+        "price": "$50 - $75",
+        "product-type": ["casual shoes", "sneakers"],
+        "womens-sizes": ["7", "7.5"],
+        "brand-style": "vans%20old%20skool",
+    }
+    ScavioClient(api_key="sk_test").journeys.category(JR_CAT, filters=filters)
+    assert seen == [{"path": JR_CAT, "filters": filters}]
+    sent = seen[0]["filters"]
+    assert sent["price"] == "$50 - $75"
+    assert sent["product-type"] == ["casual shoes", "sneakers"]
+    assert sent["womens-sizes"] == ["7", "7.5"]
+    assert sent["brand-style"] == "vans%20old%20skool"
+    assert list(sent) == ["price", "product-type", "womens-sizes", "brand-style"]
+
+
+def test_gap17_journeys_requires_and_one_of():
+    jr = ScavioClient(api_key="sk_test").journeys
+    with pytest.raises(TypeError):
+        jr.search()
+    with pytest.raises(TypeError):
+        jr.suggestions()
+    with pytest.raises(TypeError):
+        jr.stores()
+    with pytest.raises(TypeError):
+        jr.store_stock(handle=JR_HANDLE)
+    with pytest.raises(TypeError):
+        jr.store_stock(handle=JR_HANDLE, size="8")
+    with pytest.raises(ScavioError):
+        jr.store_stock("8", "30301")
+    with pytest.raises(ScavioError):
+        jr.category()
+    with pytest.raises(ScavioError):
+        jr.category(sort="newest")
+    with pytest.raises(ScavioError):
+        jr.brand(kidz=True)
+    with pytest.raises(ScavioError):
+        jr.product()
+    with pytest.raises(ScavioError):
+        jr.product(kidz=True)
+    with pytest.raises(ScavioError):
+        jr.store(country="us")
+    with pytest.raises(ScavioError):
+        jr.reviews()
+
+
+def test_gap17_journeys_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    client = AsyncScavioClient(api_key="sk_test")
+    asyncio.run(client.journeys.search("vans", filters=JR_MANY))
+    asyncio.run(client.journeys.product(JR_HANDLE))
+    asyncio.run(client.journeys.store_stock("8", "30301", handle=JR_HANDLE))
+    asyncio.run(client.journeys.stores("tn"))
+    asyncio.run(client.journeys.reviews(url=JR_URL))
+    assert seen == [
+        ("/api/v1/journeys/search", {"query": "vans", "filters": JR_MANY}, 180.0),
+        ("/api/v1/journeys/product", {"handle": JR_HANDLE}, 30.0),
+        (
+            "/api/v1/journeys/store-stock",
+            {"handle": JR_HANDLE, "size": "8", "zip": "30301"},
+            180.0,
+        ),
+        ("/api/v1/journeys/stores", {"state": "tn"}, 30.0),
+        ("/api/v1/journeys/reviews", {"url": JR_URL}, 180.0),
+    ]
+
+
+def test_gap17_journeys_keeps_a_longer_client_timeout(monkeypatch):
+    seen: list[float] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(timeout)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    jr = ScavioClient(api_key="sk_test", timeout=300.0).journeys
+    jr.search("vans")
+    jr.product(JR_HANDLE)
+    assert seen == [300.0, 300.0]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap17_journeys_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_JourneysNamespace", None) or mod._AsyncJourneysNamespace
+    for method in GAP17_JOURNEYS:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert "Journeys and Journeys Kidz (journeys.com, the US store" in doc, method

@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -197,6 +197,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Build-A-Bear Search, Listings, Products, Workshops, Workshop Availability, Suggestions and Menu (7 endpoints) | Yes | No | No | No |
 | Hallmark Search, Listings, Products, Stores, Store Availability, Reviews, Suggestions and Menu (8 endpoints) | Yes | No | No | No |
 | Entertainment Earth Search, Listings, Products, Categories, Deals, Drop Zone and Suggestions (7 endpoints) | Yes | No | No | No |
+| Journeys Search, Categories, Brands, Products, Store Stock, Stores, Suggestions and Reviews (9 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -12795,6 +12796,117 @@ December 7" to "Thursday, December 31" with times such as "9:00 am PT".
 collection, a character and 5 items. Failed calls and refused inputs
 are not charged; a not-found is charged.
 
+### 225. Shoes, sneakers and store stock -- Journeys search, categories, brands, products, store stock, stores, suggestions and reviews
+
+Journeys and Journeys Kidz (journeys.com, the US store), prices in USD
+(`country` takes `us` only). Keyword search, category pages (by `path`
+such as `/products/athletic-shoes-and-sneakers` or by link) and brand
+pages (by the brand page's slug such as `vans`, or by link) share the
+same controls: the site's five sorts (`relevance`, the default,
+`newest`, `best_sellers`, `price_desc`, `price_asc`), `page` (48 items a
+page, the site's fixed page size, so `page_size` takes only 48) and up
+to 8 `filters` as a dict of facet names to one value or a list of values
+(several values of one facet match any of them), with the names and
+values from an answer's `facets` (`facets[].attribute`, e.g. `brand`,
+`womens-sizes`, `price` or `product-type`, and `options[].value`, each
+with the site's own count). Values are plain text as the facets show
+them, e.g. `$50 - $75` or `casual shoes`, and are sent unchanged; a
+value may not contain a comma, so send several values as a list.
+`applied_filters` is the site's own echo of what it applied. `kidz=True`
+searches the Journeys Kidz section (category paths under `/kidz/` and
+Kidz brand links carry it themselves). Each item carries the price and
+the list price as shown, the site's own `on_sale` flag, and `quantity`
+(the style's stock quantity) and `times_bought` (its popularity figure):
+both are Journeys' own figures exactly as the grid gives them, never
+derived or totalled by Scavio. `product` by handle (`items[].handle`,
+the slug with the style id) or link gives the price, list price, rating,
+attributes, bullets, images, related colors and every size with its SKU,
+size id, UPC, price and the site's own `in_stock_units`,
+`warehouse_units` and `on_order_units` figures, backorder date and
+availability. `store_stock` takes a product, a `size` (as the size
+picker shows it, its short value or its `sku_id`) and a US `zip`, and
+returns the nearby stores the site's own pickup check shows, nearest
+first, each with its exact units for that size, pickup and
+ship-to-store flags, published phone and hours; the site leaves out
+stores in Puerto Rico, Hawaii and Alaska from this check. The check can
+take 15 to 45 seconds, and the site sometimes refuses its own store
+check: that call fails and is not charged. `stores` lists every store
+the site's directory shows for a state (Journeys, Journeys Kidz, SHI
+and Underground stores) and `store` one store's page with its weekly
+hours. `suggestions` returns the search box's own terms and products.
+`reviews` returns the review rollup (average, counts, star histogram,
+recommended ratio and the site's fit, comfort and quality figures where
+shown) and the 5 newest reviews only: later pages are not offered, and
+reviewer names and locations are never returned. Prices are as shown
+by Journeys; Scavio computes no saving. Namespace `journeys`, 9
+endpoints: `search`, `category`, `brand`, `product`, `store_stock`,
+`stores`, `store`, `suggestions`, `reviews`. Credits: 1 per call. The
+request timeout is raised to at least 180s on `search`, `category`,
+`brand`, `store_stock`, `suggestions` and `reviews`. See the [Journeys
+API
+page](https://scavio.dev/journeys-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/journeys-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+jr = client.journeys
+found = jr.search("vans", sort="price_asc", page=2, filters={"price": "$50 - $75"})["data"]
+print(found["total"], found["total_pages"], found["applied_filters"], [f["attribute"] for f in found["facets"]])
+for item in found["items"][:3]:
+    print(item["style_id"], item["name"], item["price"], item["list_price"], item["on_sale"], item["quantity"], item["times_bought"])
+sneakers = jr.category(
+    "/products/athletic-shoes-and-sneakers",
+    filters={"price": "$50 - $75", "product-type": ["casual shoes", "sneakers"]},
+)["data"]
+print(sneakers["total"], sneakers["applied_filters"], [(i["name"], i["price"], i["list_price"]) for i in sneakers["items"][:3]])
+old_skool = jr.brand("vans", filters={"brand-style": "vans old skool"})["data"]
+print(old_skool["total"], [(i["name"], i["price"], i["handle"]) for i in old_skool["items"][:3]])
+shoe = jr.product("vans-old-skool-skate-shoe-black-498066")["data"]
+print(shoe["name"], shoe["price"], shoe["list_price"], shoe["rating"], shoe["review_count"])
+for size in shoe["sizes"][:3]:
+    print(size["size"], size["sku_id"], size["upc"], size["in_stock_units"], size["warehouse_units"], size["on_order_units"])
+nearby = jr.store_stock(handle="vans-old-skool-skate-shoe-black-498066", size="8", zip="30301")["data"]
+print(nearby["size"], nearby["stores_with_units"])
+print([(s["name"], s["city"], s["distance_miles"], s["units"], s["pickup_available"]) for s in nearby["stores"][:5]])
+tennessee = jr.stores("tn")["data"]
+print(tennessee["count"], [(s["name"], s["banner"], s["slug"]) for s in tennessee["stores"][:3]])
+shop = jr.store("journeys-tanger-outlets-nashville")["data"]
+print(shop["title"], shop["address"], shop["city"], shop["hours"])
+typed = jr.suggestions("nik")["data"]
+print(typed["terms"], [(p["name"], p["price"], p["handle"]) for p in typed["products"]])
+said = jr.reviews("vans-old-skool-skate-shoe-black-498066")["data"]
+print(said["rollup"]["average_rating"], said["rollup"]["properties"], [(r["rating"], r["headline"]) for r in said["reviews"]])
+```
+
+Captured in December 2026: "vans" filtered to the price band "$50 -
+$75" and sorted by price, lowest first, held 68 items over 2 pages;
+page 2 held the last 20, led by the Vans Super Lowpro Skate Shoe - Big
+Kid - Black at $64.99 with a quantity of 347 and times_bought 344 as
+Journeys gives them. Page 2 of the athletic shoes and sneakers category
+in the same price band (178 items, 4 pages) was led by the Converse
+Chuck Taylor All Star High-Top Dark Swan Sneaker - Black / Pink at
+$59.98 with a list price of $74.99, marked on sale and Exclusive. The
+Vans brand page filtered to brand style "vans old skool" held 68 items,
+led by the Vans Old Skool Skate Shoe - Black at $74.99. That product
+(style 498066) read $74.99, a rating of 5 from 234 reviews and 21 sizes;
+Mens 8/Womens 9.5 showed UPC 700053803855 with in_stock_units 34,
+warehouse_units 769 and on_order_units 1. Store stock for size "8" near
+ZIP 30301 resolved to Mens 8/Womens 9.5 and listed 20 stores with
+units, nearest first: Locust Grove, GA at 10.51 miles with 2 units,
+Morrow, GA with 1, and Lithonia, GA with 30 (pickup flag off,
+ship-to-store flag on). The
+Tennessee directory listed 24 stores across Journeys, Journeys Kidz,
+SHI by Journeys and Underground by Journeys; the Tanger Outlets
+Nashville store page gave its address in Antioch, TN and its weekly
+hours. "nik" suggested 4 terms (nike, nike vomero 5, nike air force 1,
+nike socks) and 3 products. The reviews rollup read an average of 4.77
+from 2,617 ratings with a recommended ratio of 0.96 and a fit histogram
+led by "Just Right", followed by the 5 newest reviews. Failed calls and
+refused inputs are not charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -13106,6 +13218,7 @@ Scavio works with popular AI/LLM frameworks:
 | Build-A-Bear (`buildabear`) | `search`, `listing`, `product`, `stores`, `store_availability`, `suggestions`, `categories`; buildabear.com, the US store, USD (`country` `us`); prices and was prices as shown by Build-A-Bear; `search` and `listing` (by `path` or `url`) up to 48 a page, six sorts, `min_price` / `max_price` and up to 8 `filters` as a dict of the site's refinement ids to a value or list of values from `facets` (sent unchanged), `redirected_to` when the site sends a keyword to a listing; `product` by `pid` (keep the leading zeros) or `url` with pickup flags, promotions and the parts of a gift set; `stores` near a `zip` or `latitude` / `longitude` (15, 30 or 50 miles; Canadian workshops listed with their country); `store_availability` yes or no per nearby workshop (no unit counts); `suggestions` by `query`; `categories` the menu; reviews are not available | 1 |
 | Hallmark (`hallmark`) | `search`, `listing`, `product`, `stores`, `store_availability`, `reviews`, `suggestions`, `categories`; hallmark.com, the US store, USD (`country` `us`); prices, was prices and the site's own discount percent as shown by Hallmark; `search` and `listing` (by `path` or `url`) up to 99 a page, eight sorts, `min_price` / `max_price` and up to 8 `filters` as a dict of the site's refinement ids to a plain-text value or list of values from `facets` (sent unchanged), `redirected_to` when the site sends a keyword to a listing; `units_available_online` is the site's own online unit count; `product` by `pid` (item number) or `url`; `stores` near a `zip` or `latitude` / `longitude`, 8 a page, the site's own 120-mile radius; `store_availability` each nearby store's status as shown (no unit counts); `reviews` 4 a page, four sorts, no reviewer names; `suggestions` by `query`; `categories` the menu; no member prices | 1 |
 | Entertainment Earth (`entertainmentearth`) | `search`, `listing`, `product`, `categories`, `deals`, `drop_zone`, `suggestions`; entertainmentearth.com, the US store, USD (`country` `us`); prices and was prices as shown by Entertainment Earth; `search` and `listing` (by `path` or `url`) 60, 99 or 198 a page, seven sorts, `availability` (`in_stock` / `pre_order`) and up to 8 `filters` as a dict of facet names to a plain-text value or list of values from `facets` (sent unchanged; `applied_filters` is the site's own echo), `landing_page` when the site sends a keyword to a landing page; `arrival_month` is the pre-order month and year as shown (never a day); `product` by `sku` (item number) or `url` with UPC, studio, age, country of origin and package size, no reviews; `categories` the A-Z pages by `kind` and `letter` with counts; `deals` the deals page or `section` `not_mint`; `drop_zone` the launch calendar (date and time as shown, no year); `suggestions` by `query` | 1 |
+| Journeys (`journeys`) | `search`, `category`, `brand`, `product`, `store_stock`, `stores`, `store`, `suggestions`, `reviews`; journeys.com with Journeys Kidz (`kidz`), the US store, USD (`country` `us`); prices and list prices as shown by Journeys with the site's own `on_sale` flag; `quantity` and `times_bought` are the site's own figures as given; `search`, `category` (by `path` or `url`) and `brand` (by `brand` slug or `url`) 48 a page, five sorts and up to 8 `filters` as a dict of facet names to a plain-text value or list of values from `facets` (sent unchanged; no commas inside a value; `applied_filters` is the site's own echo); `product` by `handle` or `url` with every size's SKU, UPC and the site's own unit figures; `store_stock` by `handle` or `url`, `size` and `zip`: exact units per nearby store (Puerto Rico, Hawaii and Alaska stores left out by the site); `stores` by `state`; `store` by `slug` or `url`; `suggestions` by `query`; `reviews` the rollup and the 5 newest only, no reviewer names | 1 |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -13353,6 +13466,18 @@ for field-level details.
   is the site's launch calendar. The request timeout is raised to at
   least 180s on every `entertainmentearth` endpoint. No other method
   changed.
+- **New namespace** (sync and async), 9 endpoints: `journeys`
+  (Journeys and Journeys Kidz: search, category, brand, product,
+  store_stock, stores, store, suggestions, reviews; 1 credit each).
+  journeys.com, the US store, USD; prices and list prices as shown by
+  Journeys; `quantity` and `times_bought` are the site's own figures as
+  given; `filters` is a dict of facet names (from `facets`) to a
+  plain-text value or a list of values, sent unchanged (a value may not
+  contain a comma: send a list); `store_stock` gives the exact units of
+  one size at the stores near a US ZIP code; `reviews` returns the
+  rollup and the 5 newest reviews only. The request timeout is raised
+  to at least 180s on `search`, `category`, `brand`, `store_stock`,
+  `suggestions` and `reviews`. No other method changed.
 
 ### Changed in 0.121.0
 

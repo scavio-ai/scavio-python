@@ -70739,6 +70739,346 @@ _ENTERTAINMENTEARTH_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== gap batch 17 2026-12-06: Journeys ======
+# From backend src/routes/journeys.ts (each OpenAPI description is the summary and each schema field description the
+# param doc; the "allow 180 s" sentences dropped, the bill line read as "Costs 1 credit") and src/lib/credit-costs.ts
+# journeysCreditCost (1 credit on every endpoint). Journeys and Journeys Kidz (journeys.com, one US store), USD:
+# country takes "us" only. The wire key is query (not q), so it is exposed as is. filters is {facet attribute: value or
+# [values]} sent unchanged (names are facets[].attribute such as brand or product-type; values are plain text as
+# options[].value gives them, e.g. $50 - $75 or casual shoes; the server refuses a value containing a comma: several
+# values go in a list). page_size is the site's fixed 48 (int literal). category takes path (positional) or url,
+# brand takes brand (positional) or url, store takes slug (positional) or url (one_of; the server rejects both).
+# product and reviews take handle (positional) or url (one_of; with both naming different products the server
+# answers 400). store_stock requires size and zip, with handle or url (keyword) for the product. The module prefix is
+# _JRN_ (no other namespace uses it). Timeout floor 180 s on search, category, brand, store_stock, suggestions and
+# reviews; product, stores and store keep the client's own timeout.
+
+_JRN_SITE = (
+    "Journeys and Journeys Kidz (journeys.com, the US store; prices in USD). Scavio fetches the "
+    "public page on request."
+)
+_JRN_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_JRN_PRICES = (
+    "price is the price as shown by Journeys and list_price the list price it shows next to it; "
+    "on_sale is the site's own flag. Scavio computes no saving from them."
+)
+_JRN_FIGURES = (
+    "quantity (the style's stock quantity) and times_bought (its popularity figure) are the "
+    "site's own figures exactly as given, never derived or totalled."
+)
+_JRN_ITEM = (
+    "style_id, name, brand, handle, url, price, list_price, on_sale, quantity, times_bought, "
+    "rating, review_count, badges, map_pricing, genders, image, alt_image, colors"
+)
+_JRN_GRID = (
+    "sort, site_sort, page, site_page, page_size, total, total_pages, has_more, count, "
+    f"items [{_JRN_ITEM}], applied_filters (the site's own echo of the refinements it applied), "
+    "facets [{attribute, label, options [{value, label, count, selected}]}] (send attribute and "
+    "options[].value back in filters), sorts, notes"
+)
+_JRN_COUNTRY = _lit(
+    "country", ("us",), "us (default): the Journeys US store (journeys.com), prices in USD."
+)
+_JRN_KIDZ = _bool("kidz", "true: the Journeys Kidz section of the site.")
+_JRN_GRID_PARAMS = (
+    _lit(
+        "sort",
+        ("relevance", "newest", "best_sellers", "price_desc", "price_asc"),
+        "relevance (default), newest, best_sellers, price_desc or price_asc (the site's five "
+        "sorts).",
+    ),
+    _int("page", "Page, from 1 (up to 100; 48 items a page, the site's fixed page size)."),
+    _ilit(
+        "page_size",
+        (48,),
+        "Always 48 (the site's fixed page size); any other value is refused.",
+    ),
+    Param(
+        "filters",
+        "Optional[dict[str, Union[str, list[str]]]]",
+        doc=(
+            "The grid's own refinements: facets[].attribute of an answer (e.g. brand, gender, "
+            "womens-sizes, product-type) to one options[].value or a list of values (several "
+            "values of one facet match any of them; up to 8 facets, up to 10 values each), e.g. "
+            "{'price': '$50 - $75', 'product-type': ['casual shoes', 'sneakers']}. Values are "
+            "plain text as options[].value gives it (e.g. big kid 3.5, $25 - $50); a URL-encoded "
+            "value is accepted too and case is ignored. A value may not contain a comma: send "
+            "several values as a list. The same value works on search, category and brand."
+        ),
+    ),
+    _JRN_COUNTRY,
+)
+_JRN_HANDLE_DOC = (
+    "The product's handle as the site links it: its slug and style id (items[].handle of search, "
+    "category or brand, e.g. vans-old-skool-skate-shoe-black-498066). The style id alone does "
+    "not open a product page."
+)
+_JRN_HANDLE = Param("handle", "Optional[str]", positional=True, doc=_JRN_HANDLE_DOC)
+_JRN_PRODUCT_URL = _str(
+    "url",
+    "Or a product link, e.g. https://www.journeys.com/product/vans-old-skool-skate-shoe-black-"
+    "498066 (a /kidz/product/ link too).",
+)
+
+_JOURNEYS_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="journeys_search",
+        namespace="journeys",
+        method="search",
+        http="POST",
+        path="/api/v1/journeys/search",
+        summary=(
+            f"Keyword search on {_JRN_SITE} 48 items a page, the site's five sorts, and filters "
+            "in the grid's own shape (facets[].attribute to one value or a list of values, plain "
+            "text as the facets show them). kidz searches the Journeys Kidz section. Returns "
+            "store, country, currency, query, kidz, landing_page, filters, "
+            f"{_JRN_GRID}. {_JRN_PRICES} {_JRN_FIGURES} {_JRN_BILL}"
+        ),
+        params=(
+            Param("query", "str", required=True, doc="Keywords, e.g. dr martens."),
+            _JRN_KIDZ,
+            *_JRN_GRID_PARAMS,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="journeys_category",
+        namespace="journeys",
+        method="category",
+        http="POST",
+        path="/api/v1/journeys/category",
+        summary=(
+            "The items of one category page (products, collections, women, men, or the Kidz "
+            f"section's pages) on {_JRN_SITE} Same filters, sorts and paging as search. Returns "
+            f"store, country, currency, path, url, kidz, filters, {_JRN_GRID}. {_JRN_PRICES} "
+            f"{_JRN_FIGURES} A path that is not a category page is a charged 404. {_JRN_BILL}"
+        ),
+        params=(
+            Param(
+                "path",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A category path as the site links it: /products/<slug>, "
+                    "/collections/<slug>, /women/<slug>, /men/<slug>, or the Kidz section's "
+                    "/kidz/products|collections|girls|boys/<slug> (e.g. "
+                    "/products/mens-sale-shoes)."
+                ),
+            ),
+            _str(
+                "url",
+                "Or a category link (its own filters, page and sort are kept unless you send "
+                "your own).",
+            ),
+            *_JRN_GRID_PARAMS,
+        ),
+        one_of=(("path", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="journeys_brand",
+        namespace="journeys",
+        method="brand",
+        http="POST",
+        path="/api/v1/journeys/brand",
+        summary=(
+            f"The items of one brand page on {_JRN_SITE} Same filters, sorts and paging as "
+            f"search. Returns store, country, currency, brand, path, url, kidz, filters, "
+            f"{_JRN_GRID}. {_JRN_PRICES} {_JRN_FIGURES} A brand without a page is a charged 404. "
+            f"{_JRN_BILL}"
+        ),
+        params=(
+            Param(
+                "brand",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "The brand page's slug as the site links it (vans, dr-martens, "
+                    "new-balance)."
+                ),
+            ),
+            _str(
+                "url",
+                "Or a brand link, e.g. https://www.journeys.com/brand/vans or "
+                "https://www.journeys.com/kidz/brand/nike.",
+            ),
+            _JRN_KIDZ,
+            *_JRN_GRID_PARAMS,
+        ),
+        one_of=(("brand", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="journeys_product",
+        namespace="journeys",
+        method="product",
+        http="POST",
+        path="/api/v1/journeys/product",
+        summary=(
+            f"One product as its page shows it on {_JRN_SITE} Returns store, country, currency, "
+            "requested_handle, style_id, name, brand, department, color, material, handle, url, "
+            "price, list_price, min_price, max_price, promo_text, badges, rating, review_count, "
+            "purchasable, no_longer_available, free_shipping, returnable, map_pricing, "
+            "attributes, bullets, images, sizes [{sku, sku_id, size, size_short, size_code, upc, "
+            "price, list_price, in_stock_units, warehouse_units, on_order_units, backorder_date, "
+            f"availability}}], related_colors, notes. {_JRN_PRICES} The size unit figures are "
+            "the site's own inventory figures as its product record gives them, never derived or "
+            f"totalled. A dead handle is a charged 404. {_JRN_BILL}"
+        ),
+        params=(_JRN_HANDLE, _JRN_PRODUCT_URL, _JRN_KIDZ, _JRN_COUNTRY),
+        one_of=(("handle", "url"),),
+        credits=1,
+    ),
+    Endpoint(
+        key="journeys_store_stock",
+        namespace="journeys",
+        method="store_stock",
+        http="POST",
+        path="/api/v1/journeys/store-stock",
+        summary=(
+            "The exact units of one size at the nearby stores the site's own pickup check shows "
+            f"for a ZIP code, on {_JRN_SITE} Returns store, country, currency, style_id, handle, "
+            "requested_size, size, sku_id, zip, count, stores_with_units, stores [{store_number, "
+            "name, banner, mall, address, city, state, postal_code, country, phone, latitude, "
+            "longitude, distance_miles, units, pickup_available, ship_to_store_available, "
+            "availability_checked, hours}], notes. Stores are nearest first; units is the "
+            "site's own figure for the size; phone is the store's published phone. The site "
+            "leaves out stores in Puerto Rico, Hawaii and Alaska from this check. The check can "
+            "take 15 to 45 seconds, and the site sometimes refuses its own store check: that "
+            "call fails and is not charged. A size the product does not offer is a charged 404 "
+            f"that lists its sizes. {_JRN_BILL}"
+        ),
+        params=(
+            Param(
+                "size",
+                "str",
+                required=True,
+                doc=(
+                    "The size as the product's size picker shows it (sizes[].size of product, "
+                    "e.g. Mens 8/Womens 9.5 or Womens 7), its short value, or its size id "
+                    "(sizes[].sku_id)."
+                ),
+            ),
+            Param(
+                "zip", "str", required=True, doc="A US ZIP code, e.g. 90210: the stores near it."
+            ),
+            Param("handle", "Optional[str]", doc=_JRN_HANDLE_DOC),
+            _JRN_PRODUCT_URL,
+            _JRN_KIDZ,
+            _JRN_COUNTRY,
+        ),
+        one_of=(("handle", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="journeys_stores",
+        namespace="journeys",
+        method="stores",
+        http="POST",
+        path="/api/v1/journeys/stores",
+        summary=(
+            "Every store the site's directory lists for a state (Journeys, Journeys Kidz, SHI "
+            f"and Underground stores), on {_JRN_SITE} Returns store, country, currency, state, "
+            "count, stores [{store_number, name, banner, slug, url, mall, address, city, state, "
+            "postal_code, country, phone, latitude, longitude}], notes. phone is the store's "
+            f"published phone; send slug to store for its hours. {_JRN_BILL}"
+        ),
+        params=(
+            Param(
+                "state",
+                "str",
+                required=True,
+                doc=(
+                    "A two-letter code the site's store directory lists (the 50 states without "
+                    "DC, plus PR), e.g. tn."
+                ),
+            ),
+            _JRN_COUNTRY,
+        ),
+        credits=1,
+    ),
+    Endpoint(
+        key="journeys_store",
+        namespace="journeys",
+        method="store",
+        http="POST",
+        path="/api/v1/journeys/store",
+        summary=(
+            f"One store as its page shows it on {_JRN_SITE} Returns store, country, currency, "
+            "store_number, name, title, banner, slug, url, mall, address, city, state, "
+            "postal_code, phone, latitude, longitude, hours [{day, opens, closes}], image, "
+            "notes. phone is the store's published phone; hours are the weekly hours as shown. "
+            f"A dead slug is a charged 404. {_JRN_BILL}"
+        ),
+        params=(
+            Param(
+                "slug",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A store's slug (stores[].slug of stores), e.g. "
+                    "journeys-tanger-outlets-nashville."
+                ),
+            ),
+            _str(
+                "url",
+                "Or a store link, e.g. "
+                "https://www.journeys.com/store/journeys-tanger-outlets-nashville.",
+            ),
+            _JRN_COUNTRY,
+        ),
+        one_of=(("slug", "url"),),
+        credits=1,
+    ),
+    Endpoint(
+        key="journeys_suggestions",
+        namespace="journeys",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/journeys/suggestions",
+        summary=(
+            f"The search box's own suggestions on {_JRN_SITE} Returns store, country, currency, "
+            "query, kidz, count, terms, products [{style_id, name, brand, handle, url, price, "
+            "list_price, on_sale, image}], notes. Send a term to search and a handle to "
+            f"product. {_JRN_PRICES} {_JRN_BILL}"
+        ),
+        params=(
+            Param("query", "str", required=True, doc="What has been typed so far, e.g. nik."),
+            _JRN_KIDZ,
+            _JRN_COUNTRY,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="journeys_reviews",
+        namespace="journeys",
+        method="reviews",
+        http="POST",
+        path="/api/v1/journeys/reviews",
+        summary=(
+            "A product's review rollup and its 5 newest reviews (the first page only; later "
+            f"pages are not offered) on {_JRN_SITE} Returns store, country, currency, style_id, "
+            "handle, page_id, total, newest_first, rollup {average_rating, rating_count, "
+            "review_count, recommended_ratio, rating_histogram, properties [{name, values "
+            "[{label, count}]}]}, count, reviews [{review_id, rating, headline, comments, "
+            "created_at, bottom_line, properties, verified_buyer, staff_reviewer, helpful_votes, "
+            "not_helpful_votes, photo_count}], notes. properties are the site's fit, comfort and "
+            "quality figures where shown; the rollup can span every color of the style. "
+            f"Reviewer names and locations are never returned. {_JRN_BILL}"
+        ),
+        params=(_JRN_HANDLE, _JRN_PRODUCT_URL, _JRN_KIDZ, _JRN_COUNTRY),
+        one_of=(("handle", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -88427,6 +88767,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_BUILDABEAR_ENDPOINTS,
     *_HALLMARK_ENDPOINTS,
     *_ENTERTAINMENTEARTH_ENDPOINTS,
+    *_JOURNEYS_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -95494,6 +95835,7 @@ NAMESPACES: tuple[str, ...] = (
     "buildabear",
     "hallmark",
     "entertainmentearth",
+    "journeys",
 )
 
 
