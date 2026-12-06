@@ -69907,6 +69907,252 @@ _DISNEYSTORE_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== gap batch 17 2026-12-06: Build-A-Bear ======
+# From backend src/routes/buildabear.ts (each OpenAPI description is the summary and each schema field
+# description the param doc; the "allow 180 s" sentences dropped, the bill line read as "Costs 1 credit") and
+# src/lib/credit-costs.ts buildabearCreditCost (1 credit on every endpoint). Build-A-Bear Workshop
+# (buildabear.com, the US store), USD: country takes "us" only. The wire key is query (not q), so it is
+# exposed as is. filters is {facet attribute id: value or [values]} sent unchanged (ids are free-form strings
+# from the answer's facets; a value can contain a comma: never split). listing takes path (positional) or url
+# (one_of; the server rejects both); product takes pid (positional) or url (one_of; with both naming
+# different products the server answers 400). stores takes zip (positional) or latitude + longitude;
+# store_availability takes pid or url plus zip or latitude + longitude. radius is 15, 30 or 50 (ints).
+# Reviews are not offered. Timeout floor 180 s on every endpoint.
+
+_BAB_SITE = (
+    "Build-A-Bear Workshop (buildabear.com, the US store), prices in USD. Scavio fetches the "
+    "public page on request."
+)
+_BAB_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_BAB_PRICES = (
+    "price is the price as shown by Build-A-Bear and was_price a struck list price shown next "
+    "to it (null when none is shown); Scavio computes no saving from them."
+)
+_BAB_ITEM = (
+    "pid, name, url, image, price, was_price, in_stock, product_line, variant, category, badges, "
+    "promo_message"
+)
+_BAB_GRID = (
+    "filters, min_price, max_price, sort, site_sort, page, page_size, total, has_more, count, "
+    f"items [{_BAB_ITEM}], facets [{{attribute, label, options [{{value, selected}}]}}] (send "
+    "attribute and options[].value back in filters; the site shows no counts), price_bands "
+    "[{label, min_price, max_price, selected}], notes"
+)
+_BAB_STORE = (
+    "store_id, name, address, address2, city, state, postal_code, country, latitude, longitude, "
+    "phone, hours [{day, hours}], build_party"
+)
+_BAB_COUNTRY = _lit("country", ("us",), "us (default): the US Build-A-Bear store, prices in USD.")
+_BAB_GRID_PARAMS = (
+    _lit(
+        "sort",
+        ("best_match", "best_sellers", "newest", "alphabetical", "price_desc", "price_asc"),
+        "best_match, best_sellers, newest, alphabetical, price_desc or price_asc (the site's six "
+        "sorts). Omitted: the site's default order.",
+    ),
+    _int("page", "Page, from 1 (up to 100)."),
+    _int("page_size", "Items per page, 1 to 48 (default 12, the site's own page)."),
+    Param(
+        "filters",
+        "Optional[dict[str, Union[str, list[str]]]]",
+        doc=(
+            "The site's own refinements: facets[].attribute of an answer to one "
+            "options[].value or a list of values (several values of one attribute match any of "
+            "them; up to 8 attributes, up to 10 values each), e.g. {'color': 'Pink', "
+            "'filtersAnimal': ['Teddy Bears', 'Bunnies']}. Sent unchanged: a value with a comma "
+            "is one value, never split."
+        ),
+    ),
+    _float("min_price", "Minimum price in USD (a price band's min_price)."),
+    _float("max_price", "Maximum price in USD (a price band's max_price)."),
+    _BAB_COUNTRY,
+)
+_BAB_PID = Param(
+    "pid",
+    "Optional[str]",
+    positional=True,
+    doc=(
+        "A Build-A-Bear product id as a string (keep the leading zeros): items[].pid of search or "
+        "listing, or the id ending a product link, e.g. 028682. A gift set id joins several ids "
+        "with underscores (e.g. 35078_35060)."
+    ),
+)
+_BAB_PRODUCT_URL = _str(
+    "url",
+    "Or a product link, e.g. https://www.buildabear.com/disney-stitch-plush/028682.html.",
+)
+_BAB_PLACE_PARAMS = (
+    _float("latitude", "Or a point: latitude (e.g. 43.6532 for Toronto), with longitude."),
+    _float("longitude", "Or a point: longitude (e.g. -79.3832), with latitude."),
+    _ilit("radius", (15, 30, 50), "Miles: 15, 30 (default) or 50, the store picker's own options."),
+    _BAB_COUNTRY,
+)
+_BAB_ZIP_DOC = "A 5-digit US ZIP code (placed at its center point), e.g. 63103."
+
+_BUILDABEAR_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="buildabear_search",
+        namespace="buildabear",
+        method="search",
+        http="POST",
+        path="/api/v1/buildabear/search",
+        summary=(
+            f"Keyword search on {_BAB_SITE} Filters in the site's own shape (facets[].attribute "
+            "to one value or a list), min_price / max_price; the site's six sorts; up to 48 per "
+            "page (12 by default). The site sends some keywords (a character or collection) to "
+            "its listing page: redirected_to names it and the items are that page's, with your "
+            "sort, filters and page applied. Returns store, country, currency, query, "
+            "redirected_to, product (when the keyword goes straight to one product), "
+            f"{_BAB_GRID}. {_BAB_PRICES} {_BAB_BILL}"
+        ),
+        params=(
+            Param("query", "str", required=True, doc="Keywords, e.g. unicorn."),
+            *_BAB_GRID_PARAMS,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="buildabear_listing",
+        namespace="buildabear",
+        method="listing",
+        http="POST",
+        path="/api/v1/buildabear/listing",
+        summary=(
+            "The items of one listing page (a category, character or collection page, "
+            f"/new-arrivals or /sale) on {_BAB_SITE} Same filters, sorts and paging as search. "
+            f"Returns store, country, currency, path, redirected_to, canonical_url, {_BAB_GRID}. "
+            f"{_BAB_PRICES} A path that is not a listing is a charged 404. {_BAB_BILL}"
+        ),
+        params=(
+            Param(
+                "path",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A listing path from categories, e.g. /stuffed-animals, /sale, "
+                    "/new-arrivals or /stuffed-animals/shop-by-character/stitch."
+                ),
+            ),
+            _str(
+                "url",
+                "Or a listing link, e.g. https://www.buildabear.com/sale (its own filters, price "
+                "band and sort are kept unless you send your own).",
+            ),
+            *_BAB_GRID_PARAMS,
+        ),
+        one_of=(("path", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="buildabear_product",
+        namespace="buildabear",
+        method="product",
+        http="POST",
+        path="/api/v1/buildabear/product",
+        summary=(
+            f"One product as its product page loads it on {_BAB_SITE} Returns store, country, "
+            "currency, requested_pid, pid, name, url, product_type, upc, mpn, sku, product_brand, "
+            "price, was_price, availability, availability_messages, in_stock_date, available, "
+            "ready_to_order, online, online_only, available_for_in_store_pickup, "
+            "sellable_in_store, min_quantity, max_quantity, badge, rating (average only), color, "
+            "eye_color, friend_height, specs, filter_attributes, bundle_items [{pid, name, url, "
+            "price, was_price, available, availability_messages}] (the parts of a gift set), "
+            "promotions [{name, details, scope}], options, features, shipping_rate, breadcrumbs, "
+            f"faqs, images, notes. {_BAB_PRICES} No unit counts are shown by the site. A dead id "
+            f"is a charged 404. {_BAB_BILL}"
+        ),
+        params=(_BAB_PID, _BAB_PRODUCT_URL, _BAB_COUNTRY),
+        one_of=(("pid", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="buildabear_stores",
+        namespace="buildabear",
+        method="stores",
+        http="POST",
+        path="/api/v1/buildabear/stores",
+        summary=(
+            f"Build-A-Bear Workshop locations near a US ZIP or a point on {_BAB_SITE} The US "
+            "store's finder also lists Canadian workshops (country says which). Returns store, "
+            "country, currency, zip, latitude, longitude, radius_miles, count, stores "
+            f"[{_BAB_STORE}], notes. hours is the dated list of days the site shows, as given "
+            f"(it can lag); phone is the workshop's published business number. {_BAB_BILL}"
+        ),
+        params=(
+            Param("zip", "Optional[str]", positional=True, doc=_BAB_ZIP_DOC),
+            *_BAB_PLACE_PARAMS,
+        ),
+        one_of=(("zip", "latitude"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="buildabear_store_availability",
+        namespace="buildabear",
+        method="store_availability",
+        http="POST",
+        path="/api/v1/buildabear/store-availability",
+        summary=(
+            "Which workshops near a US ZIP or a point have one product, as the site's store "
+            f"picker shows it on {_BAB_SITE} Yes or no per workshop only: no unit counts. "
+            "Returns store, country, currency, pid, zip, latitude, longitude, radius_miles, "
+            f"nearby_store_count, in_stock_count, count, in_stock_at [{_BAB_STORE}, in_stock], "
+            f"not_in_stock_at [{{store_id, name, in_stock}}], notes. {_BAB_BILL}"
+        ),
+        params=(
+            _BAB_PID,
+            _BAB_PRODUCT_URL,
+            _str("zip", _BAB_ZIP_DOC),
+            *_BAB_PLACE_PARAMS,
+        ),
+        one_of=(("pid", "url"), ("zip", "latitude")),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="buildabear_suggestions",
+        namespace="buildabear",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/buildabear/suggestions",
+        summary=(
+            f"The search box's suggestions on {_BAB_SITE} Returns store, country, currency, "
+            "query, count, did_you_mean [{text, url}], products [{pid, name, url, image, "
+            f"price}}], notes. {_BAB_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="What has been typed so far, e.g. stitch.",
+            ),
+            _BAB_COUNTRY,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="buildabear_categories",
+        namespace="buildabear",
+        method="categories",
+        http="POST",
+        path="/api/v1/buildabear/categories",
+        summary=(
+            f"The site menu of {_BAB_SITE} Returns store, country, currency, section_count, "
+            "category_count, categories [{name, category_id, path, url, children}], notes. A "
+            f"path goes to listing. {_BAB_BILL}"
+        ),
+        params=(_BAB_COUNTRY,),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -87592,6 +87838,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_SKATEWAREHOUSE_ENDPOINTS,
     *_BOOKSAMILLION_ENDPOINTS,
     *_DISNEYSTORE_ENDPOINTS,
+    *_BUILDABEAR_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -94656,6 +94903,7 @@ NAMESPACES: tuple[str, ...] = (
     "skatewarehouse",
     "booksamillion",
     "disneystore",
+    "buildabear",
 )
 
 

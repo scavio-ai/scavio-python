@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -194,6 +194,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Skate Warehouse Products, Categories, Brands and Reviews (6 endpoints) | Yes | No | No | No |
 | Books-A-Million Books, Bargains, Store Stock, Stores, Lists and Reviews (7 endpoints) | Yes | No | No | No |
 | Disney Store Search, Listings, Products, Availability, Suggestions, Reviews and Menu (7 endpoints) | Yes | No | No | No |
+| Build-A-Bear Search, Listings, Products, Workshops, Workshop Availability, Suggestions and Menu (7 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -12507,6 +12508,95 @@ came back. The menu
 held 8 sections and 183 links. Failed calls and refused inputs are not
 charged; a not-found is charged.
 
+### 222. Toys and gifts -- Build-A-Bear search, listings, products, workshops, workshop availability, suggestions and menu
+
+Build-A-Bear Workshop (buildabear.com, the US store), prices in USD
+(`country` takes `us` only). Keyword search and listing pages (a
+category, character or collection page, `/new-arrivals` or `/sale`, by
+`path` or link) share the same controls: the site's six sorts
+(`best_match`, `best_sellers`, `newest`, `alphabetical`, `price_desc`,
+`price_asc`; omitted, the site's default order), `page` and `page_size`
+up to 48 (12 by default), `min_price` / `max_price` (a price band from
+the answer's `price_bands`) and up to 8 `filters` as a dict of the
+site's own refinement ids to one value or a list of values (several
+values of one id match any of them), with the ids and values from an
+answer's `facets` (`facets[].attribute`, e.g. `color` or
+`filtersAnimal`, and `options[].value`; the site shows no counts).
+Filters are sent unchanged: a value with a comma is one value and is
+never split. The site sends some keywords (a character or collection)
+to its listing page: `redirected_to` names it and the items are that
+page's, with your sort, filters and page applied. `product` by `pid`
+(a string; keep the leading zeros, e.g. `028682`; a gift set id joins
+several ids with underscores) or link gives the price, availability,
+the in-store pickup flags, UPC, promotions, the parts of a gift set
+(`bundle_items`), the average rating, breadcrumbs, FAQs and images.
+`stores` lists the workshops near a US ZIP or a point (`latitude` /
+`longitude`) within 15, 30 (default) or 50 miles; the US store's finder
+also lists Canadian workshops, returned as listed with their `country`.
+Each workshop has its published business phone, the `build_party` flag
+and `hours` as the site lists them: a dated list of days, as given,
+which can lag. `store_availability` tells which nearby workshops have a
+product: yes or no per workshop only, no unit counts. `suggestions`
+returns the search box's did-you-mean spelling and products, and
+`categories` the site menu. Reviews are not available. Prices are as
+shown by Build-A-Bear; Scavio computes no saving. Namespace
+`buildabear`, 7 endpoints: `search`, `listing`, `product`, `stores`,
+`store_availability`, `suggestions`, `categories`. Credits: 1 per call.
+The request timeout is raised to at least 180s on every endpoint (most
+answer in 1 to 8 seconds). See the [Build-A-Bear API
+page](https://scavio.dev/buildabear-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/buildabear-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+bab = client.buildabear
+found = bab.search("stitch", sort="price_asc")["data"]
+print(found["total"], found["has_more"], found["redirected_to"], [f["attribute"] for f in found["facets"]])
+for item in found["items"][:3]:
+    print(item["pid"], item["name"], item["price"], item["was_price"], item["in_stock"], item["badges"])
+bears = bab.search("bear", filters={"filtersAnimal": ["Teddy Bears", "Bunnies"], "color": "Pink"})["data"]
+print(bears["filters"], bears["count"], [(b["label"], b["min_price"], b["max_price"]) for b in bears["price_bands"]])
+plush = bab.listing("/stuffed-animals", sort="best_sellers", page_size=24)["data"]
+print(plush["canonical_url"], plush["total"], plush["count"])
+stitch = bab.product("028682")["data"]
+print(stitch["name"], stitch["price"], stitch["availability"], stitch["upc"], stitch["rating"])
+print(stitch["available_for_in_store_pickup"], stitch["sellable_in_store"], [p["name"] for p in stitch["promotions"]])
+gift = bab.product("35078_35060")["data"]
+for part in gift["bundle_items"]:
+    print(part["pid"], part["name"], part["price"], part["available"])
+near = bab.stores("63103", radius=50)["data"]
+for w in near["stores"][:3]:
+    print(w["store_id"], w["name"], w["city"], w["state"], w["country"], w["build_party"], w["hours"][:2])
+have = bab.store_availability("028682", zip="10001")["data"]
+print(have["nearby_store_count"], have["in_stock_count"], [w["name"] for w in have["not_in_stock_at"]])
+typed = bab.suggestions("poke")["data"]
+print([d["text"] for d in typed["did_you_mean"]], [(p["name"], p["price"]) for p in typed["products"]])
+menu = bab.categories()["data"]
+print(menu["section_count"], menu["category_count"], [c["name"] for c in menu["categories"]])
+```
+
+Captured in December 2026: Build-A-Bear sent the keyword "stitch" to
+its Stitch character page (`/stuffed-animals/shop-by-character/stitch`),
+which held 27 items; sorted price low to high, the first 12 were led by
+Disney's Stitch 6-in-1 Sound at $7.50, with 13 facets and 3 price bands.
+The Stuffed Animals listing (`/stuffed-animals`) sorted by best sellers
+held 553 items, led by the Timeless Teddy Bear at $30, with 10 facets
+and 6 price bands. The Disney Stitch Plush (028682) read $42, "In
+Stock", available for in-store pickup, UPC 889794060274, an average
+rating of 5 and 7 FAQs. The Moodicorn Unicorn Plush Gift Set
+(35078_35060) read $49.50 with the site's "Sold Out" badge; its parts
+were the Moodicorn Unicorn Plush at $36 (not available) and the Black
+and Pink Skull Dress at $13.50 (available). Within 50 miles of ZIP
+63103 the site listed 6 workshops, led by Build-A-Bear Workshop at
+Union Station in Saint Louis. Within 30 miles of ZIP 10001, 13 of 15
+nearby workshops had the Stitch plush. "poke" suggested "pokemon" and 5
+products, led by the Pokémon Giant-Sized Gengar Plush Bundle at $149.
+The menu held 8 sections and 185 categories. Failed calls and refused
+inputs are not charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -12815,6 +12905,7 @@ Scavio works with popular AI/LLM frameworks:
 | Skate Warehouse (`skatewarehouse`) | `search`, `category`, `product`, `reviews`, `brands`, `categories`; skatewarehouse.com, US only, USD, online only (no store prices or store stock); online prices and the struck-through MSRP as shown by Skate Warehouse; `search` 20, 50 or 100 a page up to page 200, five sorts and up to 8 `filters` as `{facet, value}` objects from `facets` (sent unchanged); `category` by code, category page or `url` (optional `product_type`); `product` by `code` or `url` (optional `color`) with every SKU's price, GTIN-13 and the stock text as shown (`in_stock_units` only for a plain number); `reviews` by `code` or `url`, every review in one answer, no reviewer names; `brands` the brands page; `categories` the menu | 1 |
 | Books-A-Million (`booksamillion`) | `search`, `deals`, `product`, `store_stock`, `stores`, `lists`, `reviews`; booksamillion.com, US only, USD; prices as shown by Books-A-Million (online, in-store, Millionaire's Club and retail, with the site's own savings; online and in-store prices can differ); `search` 20 a page up to page 500, five sorts, up to 6 `filters` as `{facet, value}` objects from `facets` (sent unchanged) and `in_stores_only`, the site's total capped at 10,000 (`total_capped`); `deals` the Bargains product type; `product` by `id`, `isbn` or `url`; `store_stock` exact `units_on_hand` per store within 50 miles of a `zip` (the locator lists at most 5 stores); `stores` near a `zip`; `lists` by `list` or `url`; `reviews` 10 a page, no reviewer names | 1 |
 | Disney Store (`disneystore`) | `search`, `listing`, `product`, `availability`, `suggestions`, `reviews`, `categories`; disneystore.com, US only, USD (`country` `us`); prices and was prices as shown by Disney Store; `search` and `listing` (by `path` or `url`) up to 48 a page, four sorts, `on_sale`, `min_price` / `max_price` and up to 6 `filters` as a dict of name to value or list of values from `facets` (sent unchanged), `redirected_to` when the site sends a keyword or path to another listing; `product` by `pid` or `url` with every size and color; `availability` by `pid` or `url` (`options` for a master id): price, was price, sale end date and stock flags (no unit counts); `suggestions` by `query`; `reviews` the newest up to 8, no reviewer names; `categories` the menu | 1 |
+| Build-A-Bear (`buildabear`) | `search`, `listing`, `product`, `stores`, `store_availability`, `suggestions`, `categories`; buildabear.com, the US store, USD (`country` `us`); prices and was prices as shown by Build-A-Bear; `search` and `listing` (by `path` or `url`) up to 48 a page, six sorts, `min_price` / `max_price` and up to 8 `filters` as a dict of the site's refinement ids to a value or list of values from `facets` (sent unchanged), `redirected_to` when the site sends a keyword to a listing; `product` by `pid` (keep the leading zeros) or `url` with pickup flags, promotions and the parts of a gift set; `stores` near a `zip` or `latitude` / `longitude` (15, 30 or 50 miles; Canadian workshops listed with their country); `store_availability` yes or no per nearby workshop (no unit counts); `suggestions` by `query`; `categories` the menu; reviews are not available | 1 |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -13030,6 +13121,15 @@ for field-level details.
   (no unit counts); `reviews` gives the newest reviews, up to 8, and
   never names who wrote them. The request timeout is raised to at least
   180s on every `disneystore` endpoint. No other method changed.
+- **New namespace** (sync and async), 7 endpoints: `buildabear`
+  (Build-A-Bear: search, listing, product, stores, store_availability,
+  suggestions, categories; 1 credit each). buildabear.com, the US store,
+  USD; prices and was prices as shown by Build-A-Bear; `filters` is a
+  dict of the site's refinement ids (from `facets`) to a value or a list
+  of values, sent unchanged (a value with a comma stays one value);
+  `store_availability` gives yes or no per nearby workshop (no unit
+  counts); reviews are not available. The request timeout is raised to
+  at least 180s on every `buildabear` endpoint. No other method changed.
 
 ### Changed in 0.121.0
 

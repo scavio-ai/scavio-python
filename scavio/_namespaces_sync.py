@@ -259,6 +259,7 @@ __all__ = [
     "_SkatewarehouseNamespace",
     "_BooksamillionNamespace",
     "_DisneystoreNamespace",
+    "_BuildabearNamespace",
 ]
 
 class _GoogleNamespace:
@@ -48769,3 +48770,177 @@ class _DisneystoreNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("disneystore_categories", {"country": country}, extra)
+
+class _BuildabearNamespace:
+    """Build-A-Bear Workshop (buildabear.com, the US store; USD): search, listing, product, stores, store_availability, suggestions and categories endpoints; prices and was prices as shown by Build-A-Bear, the site's own sorts, filters and price bands, listing pages (categories, characters, collections, sale), one product with availability, pickup flags, promotions and the parts of a gift set, workshops near a ZIP or a point with hours as the site lists them, which nearby workshops have a product (yes or no, no unit counts), the search box's suggestions and the site menu. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        sort: Optional[Literal["best_match", "best_sellers", "newest", "alphabetical", "price_desc", "price_asc"]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Keyword search on Build-A-Bear Workshop (buildabear.com, the US store), prices in USD. Scavio fetches the public page on request. Filters in the site's own shape (facets[].attribute to one value or a list), min_price / max_price; the site's six sorts; up to 48 per page (12 by default). The site sends some keywords (a character or collection) to its listing page: redirected_to names it and the items are that page's, with your sort, filters and page applied. Returns store, country, currency, query, redirected_to, product (when the keyword goes straight to one product), filters, min_price, max_price, sort, site_sort, page, page_size, total, has_more, count, items [pid, name, url, image, price, was_price, in_stock, product_line, variant, category, badges, promo_message], facets [{attribute, label, options [{value, selected}]}] (send attribute and options[].value back in filters; the site shows no counts), price_bands [{label, min_price, max_price, selected}], notes. price is the price as shown by Build-A-Bear and was_price a struck list price shown next to it (null when none is shown); Scavio computes no saving from them. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, e.g. unicorn.
+            sort: best_match, best_sellers, newest, alphabetical, price_desc or price_asc (the site's six sorts). Omitted: the site's default order.
+            page: Page, from 1 (up to 100).
+            page_size: Items per page, 1 to 48 (default 12, the site's own page).
+            filters: The site's own refinements: facets[].attribute of an answer to one options[].value or a list of values (several values of one attribute match any of them; up to 8 attributes, up to 10 values each), e.g. {'color': 'Pink', 'filtersAnimal': ['Teddy Bears', 'Bunnies']}. Sent unchanged: a value with a comma is one value, never split.
+            min_price: Minimum price in USD (a price band's min_price).
+            max_price: Maximum price in USD (a price band's max_price).
+            country: us (default): the US Build-A-Bear store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("buildabear_search", {"query": query, "sort": sort, "page": page, "page_size": page_size, "filters": filters, "min_price": min_price, "max_price": max_price, "country": country}, extra)
+
+    def listing(
+        self,
+        path: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        sort: Optional[Literal["best_match", "best_sellers", "newest", "alphabetical", "price_desc", "price_asc"]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The items of one listing page (a category, character or collection page, /new-arrivals or /sale) on Build-A-Bear Workshop (buildabear.com, the US store), prices in USD. Scavio fetches the public page on request. Same filters, sorts and paging as search. Returns store, country, currency, path, redirected_to, canonical_url, filters, min_price, max_price, sort, site_sort, page, page_size, total, has_more, count, items [pid, name, url, image, price, was_price, in_stock, product_line, variant, category, badges, promo_message], facets [{attribute, label, options [{value, selected}]}] (send attribute and options[].value back in filters; the site shows no counts), price_bands [{label, min_price, max_price, selected}], notes. price is the price as shown by Build-A-Bear and was_price a struck list price shown next to it (null when none is shown); Scavio computes no saving from them. A path that is not a listing is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            path: A listing path from categories, e.g. /stuffed-animals, /sale, /new-arrivals or /stuffed-animals/shop-by-character/stitch.
+            url: Or a listing link, e.g. https://www.buildabear.com/sale (its own filters, price band and sort are kept unless you send your own).
+            sort: best_match, best_sellers, newest, alphabetical, price_desc or price_asc (the site's six sorts). Omitted: the site's default order.
+            page: Page, from 1 (up to 100).
+            page_size: Items per page, 1 to 48 (default 12, the site's own page).
+            filters: The site's own refinements: facets[].attribute of an answer to one options[].value or a list of values (several values of one attribute match any of them; up to 8 attributes, up to 10 values each), e.g. {'color': 'Pink', 'filtersAnimal': ['Teddy Bears', 'Bunnies']}. Sent unchanged: a value with a comma is one value, never split.
+            min_price: Minimum price in USD (a price band's min_price).
+            max_price: Maximum price in USD (a price band's max_price).
+            country: us (default): the US Build-A-Bear store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("buildabear_listing", {"path": path, "url": url, "sort": sort, "page": page, "page_size": page_size, "filters": filters, "min_price": min_price, "max_price": max_price, "country": country}, extra)
+
+    def product(
+        self,
+        pid: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product as its product page loads it on Build-A-Bear Workshop (buildabear.com, the US store), prices in USD. Scavio fetches the public page on request. Returns store, country, currency, requested_pid, pid, name, url, product_type, upc, mpn, sku, product_brand, price, was_price, availability, availability_messages, in_stock_date, available, ready_to_order, online, online_only, available_for_in_store_pickup, sellable_in_store, min_quantity, max_quantity, badge, rating (average only), color, eye_color, friend_height, specs, filter_attributes, bundle_items [{pid, name, url, price, was_price, available, availability_messages}] (the parts of a gift set), promotions [{name, details, scope}], options, features, shipping_rate, breadcrumbs, faqs, images, notes. price is the price as shown by Build-A-Bear and was_price a struck list price shown next to it (null when none is shown); Scavio computes no saving from them. No unit counts are shown by the site. A dead id is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            pid: A Build-A-Bear product id as a string (keep the leading zeros): items[].pid of search or listing, or the id ending a product link, e.g. 028682. A gift set id joins several ids with underscores (e.g. 35078_35060).
+            url: Or a product link, e.g. https://www.buildabear.com/disney-stitch-plush/028682.html.
+            country: us (default): the US Build-A-Bear store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("buildabear_product", {"pid": pid, "url": url, "country": country}, extra)
+
+    def stores(
+        self,
+        zip: Optional[str] = None,
+        *,
+        latitude: Optional[float] = None,
+        longitude: Optional[float] = None,
+        radius: Optional[Literal[15, 30, 50]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Build-A-Bear Workshop locations near a US ZIP or a point on Build-A-Bear Workshop (buildabear.com, the US store), prices in USD. Scavio fetches the public page on request. The US store's finder also lists Canadian workshops (country says which). Returns store, country, currency, zip, latitude, longitude, radius_miles, count, stores [store_id, name, address, address2, city, state, postal_code, country, latitude, longitude, phone, hours [{day, hours}], build_party], notes. hours is the dated list of days the site shows, as given (it can lag); phone is the workshop's published business number. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            zip: A 5-digit US ZIP code (placed at its center point), e.g. 63103.
+            latitude: Or a point: latitude (e.g. 43.6532 for Toronto), with longitude.
+            longitude: Or a point: longitude (e.g. -79.3832), with latitude.
+            radius: Miles: 15, 30 (default) or 50, the store picker's own options.
+            country: us (default): the US Build-A-Bear store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("buildabear_stores", {"zip": zip, "latitude": latitude, "longitude": longitude, "radius": radius, "country": country}, extra)
+
+    def store_availability(
+        self,
+        pid: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        zip: Optional[str] = None,
+        latitude: Optional[float] = None,
+        longitude: Optional[float] = None,
+        radius: Optional[Literal[15, 30, 50]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Which workshops near a US ZIP or a point have one product, as the site's store picker shows it on Build-A-Bear Workshop (buildabear.com, the US store), prices in USD. Scavio fetches the public page on request. Yes or no per workshop only: no unit counts. Returns store, country, currency, pid, zip, latitude, longitude, radius_miles, nearby_store_count, in_stock_count, count, in_stock_at [store_id, name, address, address2, city, state, postal_code, country, latitude, longitude, phone, hours [{day, hours}], build_party, in_stock], not_in_stock_at [{store_id, name, in_stock}], notes. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            pid: A Build-A-Bear product id as a string (keep the leading zeros): items[].pid of search or listing, or the id ending a product link, e.g. 028682. A gift set id joins several ids with underscores (e.g. 35078_35060).
+            url: Or a product link, e.g. https://www.buildabear.com/disney-stitch-plush/028682.html.
+            zip: A 5-digit US ZIP code (placed at its center point), e.g. 63103.
+            latitude: Or a point: latitude (e.g. 43.6532 for Toronto), with longitude.
+            longitude: Or a point: longitude (e.g. -79.3832), with latitude.
+            radius: Miles: 15, 30 (default) or 50, the store picker's own options.
+            country: us (default): the US Build-A-Bear store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("buildabear_store_availability", {"pid": pid, "url": url, "zip": zip, "latitude": latitude, "longitude": longitude, "radius": radius, "country": country}, extra)
+
+    def suggestions(
+        self,
+        query: str,
+        *,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The search box's suggestions on Build-A-Bear Workshop (buildabear.com, the US store), prices in USD. Scavio fetches the public page on request. Returns store, country, currency, query, count, did_you_mean [{text, url}], products [{pid, name, url, image, price}], notes. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: What has been typed so far, e.g. stitch.
+            country: us (default): the US Build-A-Bear store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("buildabear_suggestions", {"query": query, "country": country}, extra)
+
+    def categories(
+        self,
+        *,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The site menu of Build-A-Bear Workshop (buildabear.com, the US store), prices in USD. Scavio fetches the public page on request. Returns store, country, currency, section_count, category_count, categories [{name, category_id, path, url, children}], notes. A path goes to listing. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            country: us (default): the US Build-A-Bear store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("buildabear_categories", {"country": country}, extra)

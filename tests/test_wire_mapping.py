@@ -21282,3 +21282,360 @@ def test_gap17_disneystore_docstrings_state_the_credits(module):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
         assert "Disney Store (disneystore.com, the US store)" in doc, method
+
+
+# --- gap batch 17 2026-12-06: Build-A-Bear ---
+
+GAP17_BUILDABEAR = {
+    "search": "search",
+    "listing": "listing",
+    "product": "product",
+    "stores": "stores",
+    "store_availability": "store-availability",
+    "suggestions": "suggestions",
+    "categories": "categories",
+}
+GAP17_BUILDABEAR_ONE_OF = {
+    "buildabear_listing": (("path", "url"),),
+    "buildabear_product": (("pid", "url"),),
+    "buildabear_stores": (("zip", "latitude"),),
+    "buildabear_store_availability": (("pid", "url"), ("zip", "latitude")),
+}
+
+
+def test_gap17_buildabear_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 180 s floor, one-of and copy rules."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "buildabear"}
+    assert sorted(eps) == sorted(GAP17_BUILDABEAR)
+    for method, segment in GAP17_BUILDABEAR.items():
+        ep = eps[method]
+        assert ep.key == f"buildabear_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/buildabear/{segment}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.min_timeout == 180.0, ep.key
+        one_of = GAP17_BUILDABEAR_ONE_OF.get(ep.key, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset|data sets?|machine learning)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        for word in (
+            "official",
+            "build-a-bear api",
+            "affiliat",
+            "partner",
+            "market value",
+            "real price",
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "allow 180",
+            "discount",
+            "cheap",
+            "uk",
+            "gb",
+            "united kingdom",
+            "britain",
+            "review",
+        ):
+            assert not re.search(rf"\b{re.escape(word)}", text), (ep.key, word)
+        assert "build-a-bear workshop (buildabear.com, the us store), prices in usd" in text
+        assert "scavio fetches the public page on request" in text, ep.key
+        assert "failed calls and refused inputs are not charged" in text, ep.key
+        params = {p.name: p for p in ep.params}
+        assert params["country"].annotation == 'Optional[Literal["us"]]', ep.key
+    for method in ("search", "listing", "product"):
+        summary = eps[method].summary
+        assert "price is the price as shown by Build-A-Bear" in summary, method
+        assert "Scavio computes no saving" in summary, method
+    assert "with your sort, filters and page applied" in eps["search"].summary
+    assert "redirected_to" in eps["search"].summary
+    assert "price_bands" in eps["search"].summary
+    assert "the site shows no counts" in eps["search"].summary
+    assert "bundle_items" in eps["product"].summary
+    assert "No unit counts are shown by the site" in eps["product"].summary
+    avail = eps["store_availability"].summary
+    assert "Yes or no per workshop only: no unit counts" in avail
+    for field in ("in_stock_at", "not_in_stock_at", "nearby_store_count", "in_stock_count"):
+        assert field in avail, field
+    stores = eps["stores"].summary
+    assert "also lists Canadian workshops (country says which)" in stores
+    assert "hours is the dated list of days the site shows, as given" in stores
+    assert "published business number" in stores
+
+
+def test_gap17_buildabear_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "buildabear"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def pos(ep):
+        return [p.name for p in ep.positional_optional_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    grid = {"sort", "page", "page_size", "filters", "min_price", "max_price", "country"}
+    place = {"latitude", "longitude", "radius", "country"}
+    assert req(eps["search"]) == ["query"]
+    assert req(eps["suggestions"]) == ["query"]
+    for method in ("listing", "product", "stores", "store_availability", "categories"):
+        assert req(eps[method]) == [], method
+    assert pos(eps["listing"]) == ["path"]
+    assert pos(eps["product"]) == ["pid"]
+    assert pos(eps["store_availability"]) == ["pid"]
+    assert pos(eps["stores"]) == ["zip"]
+    for method in ("search", "suggestions", "categories"):
+        assert pos(eps[method]) == [], method
+    assert names(eps["search"]) == {"query"} | grid
+    assert names(eps["listing"]) == {"path", "url"} | grid
+    assert names(eps["product"]) == {"pid", "url", "country"}
+    assert names(eps["stores"]) == {"zip"} | place
+    assert names(eps["store_availability"]) == {"pid", "url", "zip"} | place
+    assert names(eps["suggestions"]) == {"query", "country"}
+    assert names(eps["categories"]) == {"country"}
+    for ep in eps.values():
+        for p in ep.params:
+            assert p.wire_field == p.name, (ep.key, p.name)
+    for method in ("search", "listing"):
+        assert ann(eps[method], "sort") == (
+            'Optional[Literal["best_match", "best_sellers", "newest", "alphabetical", '
+            '"price_desc", "price_asc"]]'
+        )
+        assert ann(eps[method], "page") == "Optional[int]"
+        assert ann(eps[method], "page_size") == "Optional[int]"
+        assert ann(eps[method], "filters") == "Optional[dict[str, Union[str, list[str]]]]"
+        assert ann(eps[method], "min_price") == "Optional[float]"
+        assert ann(eps[method], "max_price") == "Optional[float]"
+    assert ann(eps["search"], "query") == "str"
+    assert ann(eps["suggestions"], "query") == "str"
+    for method in ("stores", "store_availability"):
+        assert ann(eps[method], "zip") == "Optional[str]", method
+        assert ann(eps[method], "latitude") == "Optional[float]", method
+        assert ann(eps[method], "longitude") == "Optional[float]", method
+        assert ann(eps[method], "radius") == "Optional[Literal[15, 30, 50]]", method
+    for method in ("product", "store_availability"):
+        for name in ("pid", "url"):
+            assert ann(eps[method], name) == "Optional[str]", (method, name)
+
+
+BAB_PID = "028682"
+BAB_SET = "35078_35060"
+BAB_URL = "https://www.buildabear.com/disney-stitch-plush/028682.html"
+BAB_LIST_URL = "https://www.buildabear.com/sale"
+BAB_FILTERS = {"color": "Pink", "filtersAnimal": ["Teddy Bears", "Bunnies"]}
+BAB_COMMA = {"filtersCollections": "Sanrio, Hello Kitty & Friends"}
+GAP17_BUILDABEAR_WIRE = [
+    ("search", {"query": "stitch"}, {"query": "stitch"}),
+    (
+        "search",
+        {
+            "query": "unicorn",
+            "sort": "price_asc",
+            "page": 2,
+            "page_size": 48,
+            "filters": BAB_FILTERS,
+            "min_price": 10,
+            "max_price": 39.99,
+            "country": "us",
+        },
+        {
+            "query": "unicorn",
+            "sort": "price_asc",
+            "page": 2,
+            "page_size": 48,
+            "filters": BAB_FILTERS,
+            "min_price": 10,
+            "max_price": 39.99,
+            "country": "us",
+        },
+    ),
+    ("listing", {"path": "/stuffed-animals"}, {"path": "/stuffed-animals"}),
+    (
+        "listing",
+        {"url": BAB_LIST_URL, "sort": "newest", "filters": BAB_COMMA, "page_size": 24},
+        {"url": BAB_LIST_URL, "sort": "newest", "filters": BAB_COMMA, "page_size": 24},
+    ),
+    ("product", {"pid": BAB_PID}, {"pid": BAB_PID}),
+    ("product", {"pid": BAB_SET}, {"pid": BAB_SET}),
+    ("product", {"url": BAB_URL, "country": "us"}, {"url": BAB_URL, "country": "us"}),
+    ("stores", {"zip": "63103", "radius": 50}, {"zip": "63103", "radius": 50}),
+    (
+        "stores",
+        {"latitude": 43.6532, "longitude": -79.3832, "radius": 15},
+        {"latitude": 43.6532, "longitude": -79.3832, "radius": 15},
+    ),
+    (
+        "store_availability",
+        {"pid": BAB_PID, "zip": "10001"},
+        {"pid": BAB_PID, "zip": "10001"},
+    ),
+    (
+        "store_availability",
+        {"url": BAB_URL, "latitude": 40.751, "longitude": -73.997, "radius": 30, "country": "us"},
+        {"url": BAB_URL, "latitude": 40.751, "longitude": -73.997, "radius": 30, "country": "us"},
+    ),
+    ("suggestions", {"query": "poke"}, {"query": "poke"}),
+    ("categories", {}, {}),
+    ("categories", {"country": "us"}, {"country": "us"}),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs", "body"), GAP17_BUILDABEAR_WIRE)
+def test_gap17_buildabear_wire(method, kwargs, body, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.buildabear, method)(**kwargs)
+    assert seen == [(f"/api/v1/buildabear/{GAP17_BUILDABEAR[method]}", body, 180.0)]
+
+
+def test_gap17_buildabear_every_endpoint_has_a_wire_case():
+    assert {m for m, _, _ in GAP17_BUILDABEAR_WIRE} == set(GAP17_BUILDABEAR)
+
+
+def test_gap17_buildabear_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    bab = ScavioClient(api_key="sk_test").buildabear
+    bab.search("stitch", sort="price_asc")
+    bab.listing("/stuffed-animals", sort="best_sellers", page_size=24)
+    bab.product(BAB_PID)
+    bab.stores("63103", radius=50)
+    bab.store_availability(BAB_PID, zip="10001")
+    bab.suggestions("poke")
+    bab.categories()
+    assert seen == [
+        ("/api/v1/buildabear/search", {"query": "stitch", "sort": "price_asc"}),
+        (
+            "/api/v1/buildabear/listing",
+            {"path": "/stuffed-animals", "sort": "best_sellers", "page_size": 24},
+        ),
+        ("/api/v1/buildabear/product", {"pid": BAB_PID}),
+        ("/api/v1/buildabear/stores", {"zip": "63103", "radius": 50}),
+        ("/api/v1/buildabear/store-availability", {"pid": BAB_PID, "zip": "10001"}),
+        ("/api/v1/buildabear/suggestions", {"query": "poke"}),
+        ("/api/v1/buildabear/categories", {}),
+    ]
+
+
+def test_gap17_buildabear_filters_sent_unchanged(monkeypatch):
+    """filters go out as given: free-form facet ids, a value with a comma is one value."""
+    seen: list[dict] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(json)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    filters = {
+        "filtersAnimal": ["Teddy Bears", "Bunnies"],
+        "filtersCollections": "Sanrio, Hello Kitty & Friends",
+        "groupingType": "Show Gift Sets & Bundles",
+    }
+    ScavioClient(api_key="sk_test").buildabear.search("bear", filters=filters)
+    assert seen == [{"query": "bear", "filters": filters}]
+    assert seen[0]["filters"]["filtersCollections"] == "Sanrio, Hello Kitty & Friends"
+    assert seen[0]["filters"]["filtersAnimal"] == ["Teddy Bears", "Bunnies"]
+
+
+def test_gap17_buildabear_pid_keeps_leading_zeros(monkeypatch):
+    seen: list[dict] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(json)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ScavioClient(api_key="sk_test").buildabear.product("028682")
+    assert seen == [{"pid": "028682"}]
+
+
+def test_gap17_buildabear_requires_and_one_of():
+    bab = ScavioClient(api_key="sk_test").buildabear
+    with pytest.raises(TypeError):
+        bab.search()
+    with pytest.raises(TypeError):
+        bab.suggestions()
+    with pytest.raises(ScavioError):
+        bab.listing()
+    with pytest.raises(ScavioError):
+        bab.listing(sort="newest")
+    with pytest.raises(ScavioError):
+        bab.product()
+    with pytest.raises(ScavioError):
+        bab.stores()
+    with pytest.raises(ScavioError):
+        bab.stores(radius=30)
+    with pytest.raises(ScavioError):
+        bab.store_availability(zip="10001")
+    with pytest.raises(ScavioError):
+        bab.store_availability(BAB_PID)
+
+
+def test_gap17_buildabear_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    client = AsyncScavioClient(api_key="sk_test")
+    asyncio.run(client.buildabear.search("bear", filters=BAB_COMMA))
+    asyncio.run(client.buildabear.store_availability(BAB_PID, zip="10001"))
+    asyncio.run(client.buildabear.categories())
+    assert seen == [
+        ("/api/v1/buildabear/search", {"query": "bear", "filters": BAB_COMMA}, 180.0),
+        ("/api/v1/buildabear/store-availability", {"pid": BAB_PID, "zip": "10001"}, 180.0),
+        ("/api/v1/buildabear/categories", {}, 180.0),
+    ]
+
+
+def test_gap17_buildabear_keeps_a_longer_client_timeout(monkeypatch):
+    seen: list[float] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(timeout)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ScavioClient(api_key="sk_test", timeout=300.0).buildabear.product(BAB_PID)
+    assert seen == [300.0]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap17_buildabear_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_BuildabearNamespace", None) or mod._AsyncBuildabearNamespace
+    for method in GAP17_BUILDABEAR:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert "Build-A-Bear Workshop (buildabear.com, the US store)" in doc, method
