@@ -223,6 +223,7 @@ from ._namespaces_sync import (
     _ThriftbooksNamespace,
     _TikTokNamespace,
     _TikTokShopNamespace,
+    _TjmaxxNamespace,
     _TractorsupplyNamespace,
     _TrendyolNamespace,
     _TripadvisorNamespace,
@@ -559,6 +560,7 @@ class ScavioClient:
         self.familydollar = _FamilydollarNamespace(self)
         self.officedepot = _OfficedepotNamespace(self)
         self.quill = _QuillNamespace(self)
+        self.tjmaxx = _TjmaxxNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

@@ -68674,6 +68674,249 @@ _QUILL_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== gap batch 16 2026-12-06: T.J. Maxx ======
+# From backend src/routes/tjmaxx.ts (each OpenAPI description is the summary and each schema field
+# description the param doc; the "Answers in about 3-30 s ... allow 180 s" sentence dropped, the bill
+# line read as "Costs 1 credit") and src/lib/credit-costs.ts tjmaxxCreditCost (1 credit on every
+# endpoint). T.J. Maxx (tjmaxx.tjx.com), US only incl. Puerto Rico stores, USD, online assortment
+# only. The backend's brand field accepts only tjmaxx (its default), so it is not exposed. The wire
+# key is query (not q), so it is exposed as is. filters are numeric refinement ids sent as an array.
+# Timeout floor 180 s on every endpoint (a search without results can take up to 60 s).
+
+_TJMAXX_SITE = (
+    "T.J. Maxx (tjmaxx.tjx.com, the US off-price retailer's online store), US only, prices in "
+    "USD. Scavio fetches the public page on request."
+)
+_TJMAXX_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_TJMAXX_PRICES = (
+    "Prices are T.J. Maxx's online prices (USD) as its site shows them. original_price is the "
+    "struck-through original price on marked-down and clearance items; compare_at_price is the "
+    "Compare At price as shown by T.J. Maxx. Both are returned as shown. Online assortment only: "
+    "no store prices, store stock or pickup."
+)
+_TJMAXX_ITEM = (
+    "position, style_id, color_id, url, brand, brand_hidden, title, price, price_text, "
+    "original_price, original_price_text, compare_at_price, compare_at_price_text, "
+    "low_stock_text, colors [{color_id, name}], image, is_collection"
+)
+_TJMAXX_LIST = (
+    "retailer, site, country, currency, page, page_size, total, total_pages, has_more, count, "
+    f"sort, sort_shown, filters_applied, items ({_TJMAXX_ITEM}), facets [{{name, values "
+    "[{label, filter, group, selected}]}] (send filter back in filters)"
+)
+_TJMAXX_LIST_PARAMS = (
+    _int("page", "Page (1-200)."),
+    _int("page_size", "Items per page (1-180, default 180, the site's own)."),
+    _lit(
+        "sort",
+        ("relevance", "newest", "brand_asc", "brand_desc", "price_asc", "price_desc"),
+        "relevance (the site's featured order, default), newest, brand_asc, brand_desc, "
+        "price_asc or price_desc: the site's sort menu.",
+    ),
+    Param(
+        "filters",
+        "Optional[list[Union[str, int]]]",
+        doc=(
+            "Up to 8 refinement ids exactly as an earlier answer gives them in "
+            "facets[].values[].filter (category, size, color, price), as a list, e.g. "
+            '["58827"]. Several filters narrow together.'
+        ),
+    ),
+)
+_TJMAXX_STYLE = Param(
+    "style_id",
+    "Optional[Union[str, int]]",
+    positional=True,
+    doc="A style id (items[].style_id: digits, or a collection id starting COL), e.g. 1001204350.",
+)
+_TJMAXX_PRODUCT_URL = _str("url", "A product link (items[].url) instead of style_id.")
+
+_TJMAXX_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="tjmaxx_search",
+        namespace="tjmaxx",
+        method="search",
+        http="POST",
+        path="/api/v1/tjmaxx/search",
+        summary=(
+            f"Search {_TJMAXX_SITE} Keywords, sorted (relevance, newest, brand, price), refined "
+            "(category, size, color, price range) and paged (up to 180 a page). Returns query, "
+            f"{_TJMAXX_LIST}, notes. A search without results is an empty list (charged). "
+            f"{_TJMAXX_PRICES} {_TJMAXX_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Keywords, e.g. throw blanket.",
+            ),
+            *_TJMAXX_LIST_PARAMS,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="tjmaxx_category",
+        namespace="tjmaxx",
+        method="category",
+        http="POST",
+        path="/api/v1/tjmaxx/category",
+        summary=(
+            "One T.J. Maxx category listing by category path, N- id or link (clearance, new "
+            f"arrivals, women, home and every menu category), on {_TJMAXX_SITE} Sorted, refined "
+            "and paged like search. Returns category {category, ids, name, url}, breadcrumbs "
+            f"[{{name, category, url}}], {_TJMAXX_LIST}, subcategories [{{name, category, url}}] "
+            "(the page's own shop-by-category links), notes. "
+            f"{_TJMAXX_PRICES} An unknown category is a charged 404. {_TJMAXX_BILL}"
+        ),
+        params=(
+            Param(
+                "category",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc=(
+                    "A category as the site writes it: categories[].category or a listing's "
+                    'subcategories[].category (e.g. "clearance/_/N-3951437597", '
+                    '"new-arrivals/_/N-842114098"), or its N- id alone ("3951437597").'
+                ),
+            ),
+            _str(
+                "url",
+                "A category link (https://tjmaxx.tjx.com/store/shop/<slug>/_/N-<id>) instead of "
+                "category.",
+            ),
+            *_TJMAXX_LIST_PARAMS,
+        ),
+        one_of=(("category", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="tjmaxx_categories",
+        namespace="tjmaxx",
+        method="categories",
+        http="POST",
+        path="/api/v1/tjmaxx/categories",
+        summary=(
+            f"T.J. Maxx's main menu, on {_TJMAXX_SITE} No input. Returns retailer, site, count, "
+            "categories [{name, category, url, groups [{name, items [{name, category, url}]}]}] "
+            f"(send a category to category), notes. {_TJMAXX_BILL}"
+        ),
+        params=(),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="tjmaxx_product",
+        namespace="tjmaxx",
+        method="product",
+        http="POST",
+        path="/api/v1/tjmaxx/product",
+        summary=(
+            f"One T.J. Maxx item by style id or link, on {_TJMAXX_SITE} Returns "
+            "requested_style_id, style_id, is_collection, name, brand, title, url, color_id, "
+            "default_color_id, price, price_text, price_type (regular or markedDown), clearance, "
+            "original_price, original_price_text, compare_at_price, compare_at_price_text, "
+            "compare_at_help_text (the site's own explanation of its Compare At price), "
+            "savings_text_as_shown (the page's own line, verbatim, when shown), currency, "
+            "online_units_total, mixed_color_prices, mixed_size_prices, shipping_surcharge, "
+            "shipping_surcharge_text, colors [{color_id, name}], sizes [{size_id, name}], skus "
+            "[{sku_id, price, price_text, online_units, color, size}] (the exact units shown as "
+            "available online per SKU), details, style_number, collection_id, breadcrumbs "
+            "[{name, category, url}], images, notes. A collection id (COL...) answers the "
+            "collection with items (the same product fields per item). "
+            f"{_TJMAXX_PRICES} An unknown item is a charged 404. {_TJMAXX_BILL}"
+        ),
+        params=(
+            _TJMAXX_STYLE,
+            _TJMAXX_PRODUCT_URL,
+            _str(
+                "color_id",
+                "Optional: a color id (items[].color_id or colors[].color_id), e.g. NS16274493; "
+                "the answer carries every color's SKUs either way.",
+            ),
+        ),
+        one_of=(("style_id", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="tjmaxx_reveal_brand",
+        namespace="tjmaxx",
+        method="reveal_brand",
+        http="POST",
+        path="/api/v1/tjmaxx/reveal-brand",
+        summary=(
+            "The brand behind a T.J. Maxx grid tile whose brand is hidden (items[].brand_hidden, "
+            f'the site\'s "reveal designer" link), on {_TJMAXX_SITE} Returns retailer, site, '
+            f"style_id, brand, notes. An unknown item is a charged 404. {_TJMAXX_BILL}"
+        ),
+        params=(
+            _TJMAXX_STYLE,
+            _str("url", "A product link instead of style_id."),
+        ),
+        one_of=(("style_id", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="tjmaxx_stores",
+        namespace="tjmaxx",
+        method="stores",
+        http="POST",
+        path="/api/v1/tjmaxx/stores",
+        summary=(
+            "T.J. Maxx's store directory (every US store it lists, incl. Puerto Rico), filtered "
+            "by state, city, ZIP start and store features (delivery_service, homegoods, "
+            f"the_runway), on {_TJMAXX_SITE} Returns filters, directory_total, total, page, "
+            "page_size, has_more, count, stores [{store_id, name, address {street, city, state, "
+            "zip}, phone, hours, features, url}], notes. Stores are in the directory's own order "
+            f"(no distance search). {_TJMAXX_BILL}"
+        ),
+        params=(
+            _str("state", "Two-letter state or territory code (e.g. PA, PR)."),
+            _str("city", "City name (exact, case-insensitive)."),
+            _str("zip", "A ZIP code or its first digits, e.g. 191."),
+            _lit_list(
+                "features",
+                ("delivery_service", "homegoods", "the_runway"),
+                "Store features every store must have: delivery_service, homegoods, the_runway.",
+            ),
+            _int("page", "Page (1-100)."),
+            _int("page_size", "Stores per page (1-500, default 100)."),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="tjmaxx_store",
+        namespace="tjmaxx",
+        method="store",
+        http="POST",
+        path="/api/v1/tjmaxx/store",
+        summary=(
+            f"One T.J. Maxx store by store id or store page link, on {_TJMAXX_SITE} Returns "
+            "store_id, name, address, phone (business line), hours, features, latitude, "
+            'longitude, url, nearby_stores (the page\'s own "stores near" list), notes. An '
+            f"unknown store is a charged 404. {_TJMAXX_BILL}"
+        ),
+        params=(
+            Param(
+                "store_id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="A store id (stores[].store_id), e.g. 611.",
+            ),
+            _str("url", "A store page link (stores[].url) instead of store_id."),
+        ),
+        one_of=(("store_id", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -86354,6 +86597,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_FAMILYDOLLAR_ENDPOINTS,
     *_OFFICEDEPOT_ENDPOINTS,
     *_QUILL_ENDPOINTS,
+    *_TJMAXX_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -93413,6 +93657,7 @@ NAMESPACES: tuple[str, ...] = (
     "familydollar",
     "officedepot",
     "quill",
+    "tjmaxx",
 )
 
 

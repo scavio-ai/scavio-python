@@ -19698,3 +19698,322 @@ def test_gap16_quill_docstrings_state_the_credits(module):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
         assert "Quill (quill.com, the US online office supply retailer)" in doc, method
+
+
+# --- gap batch 16 2026-12-06: T.J. Maxx ---
+
+GAP16_TJMAXX = {
+    "search": "search",
+    "category": "category",
+    "categories": "categories",
+    "product": "product",
+    "reveal_brand": "reveal-brand",
+    "stores": "stores",
+    "store": "store",
+}
+GAP16_TJMAXX_ONE_OF = {
+    "tjmaxx_category": (("category", "url"),),
+    "tjmaxx_product": (("style_id", "url"),),
+    "tjmaxx_reveal_brand": (("style_id", "url"),),
+    "tjmaxx_store": (("store_id", "url"),),
+}
+
+
+def test_gap16_tjmaxx_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 180 s floor, one-of and copy rules."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "tjmaxx"}
+    assert sorted(eps) == sorted(GAP16_TJMAXX)
+    for method, segment in GAP16_TJMAXX.items():
+        ep = eps[method]
+        assert ep.key == f"tjmaxx_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/tjmaxx/{segment}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.min_timeout == 180.0, ep.key
+        assert tuple(tuple(g) for g in ep.one_of) == GAP16_TJMAXX_ONE_OF.get(ep.key, ()), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        assert "brand" not in {p.name for p in ep.params}, ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset|machine learning)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        assert not re.search(r"\b(sold|popular\w*|carts?|vendor|spiders?|stack)\b", text), ep.key
+        # savings_text_as_shown is the backend's own field name; no other saving wording.
+        assert "saving" not in text.replace("savings_text_as_shown", ""), ep.key
+        for word in (
+            "marshalls",
+            "homegoods store",
+            "sierra",
+            "tk maxx",
+            "winners",
+            "real price",
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "allow 180",
+            "answers in",
+            "official",
+            "discount",
+            "cheap",
+            "near a zip",
+        ):
+            assert word not in text, (ep.key, word)
+        assert (
+            "t.j. maxx (tjmaxx.tjx.com, the us off-price retailer's online store), us only, "
+            "prices in usd" in text
+        ), ep.key
+        assert "scavio fetches the public page on request" in text, ep.key
+    for method in ("search", "category", "product"):
+        assert "Compare At price as shown by T.J. Maxx" in eps[method].summary, method
+        assert "no store prices, store stock or pickup" in eps[method].summary, method
+    assert "no distance search" in eps["stores"].summary
+    assert "Puerto Rico" in eps["stores"].summary
+    assert "savings_text_as_shown (the page's own line, verbatim" in eps["product"].summary
+
+
+def test_gap16_tjmaxx_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "tjmaxx"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def pos(ep):
+        return [p.name for p in ep.positional_optional_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    listing = {"page", "page_size", "sort", "filters"}
+    assert req(eps["search"]) == ["query"]
+    for method in ("category", "categories", "product", "reveal_brand", "stores", "store"):
+        assert req(eps[method]) == [], method
+    assert pos(eps["category"]) == ["category"]
+    for method in ("product", "reveal_brand"):
+        assert pos(eps[method]) == ["style_id"], method
+    assert pos(eps["store"]) == ["store_id"]
+    for method in ("search", "categories", "stores"):
+        assert pos(eps[method]) == [], method
+    assert names(eps["search"]) == {"query"} | listing
+    assert names(eps["category"]) == {"category", "url"} | listing
+    assert names(eps["categories"]) == set()
+    assert names(eps["product"]) == {"style_id", "url", "color_id"}
+    assert names(eps["reveal_brand"]) == {"style_id", "url"}
+    assert names(eps["stores"]) == {"state", "city", "zip", "features", "page", "page_size"}
+    assert names(eps["store"]) == {"store_id", "url"}
+    assert next(p.wire_field for p in eps["search"].params if p.name == "query") == "query"
+    for method in ("search", "category"):
+        assert ann(eps[method], "sort") == (
+            'Optional[Literal["relevance", "newest", "brand_asc", "brand_desc", "price_asc", '
+            '"price_desc"]]'
+        )
+        assert ann(eps[method], "filters") == "Optional[list[Union[str, int]]]"
+        assert ann(eps[method], "page") == "Optional[int]"
+        assert ann(eps[method], "page_size") == "Optional[int]"
+    assert ann(eps["category"], "category") == "Optional[Union[str, int]]"
+    for method in ("product", "reveal_brand"):
+        assert ann(eps[method], "style_id") == "Optional[Union[str, int]]", method
+    assert ann(eps["store"], "store_id") == "Optional[Union[str, int]]"
+    assert ann(eps["stores"], "features") == (
+        'Optional[list[Literal["delivery_service", "homegoods", "the_runway"]]]'
+    )
+
+
+TJ_STYLE = "1001204350"
+TJ_URL = "https://tjmaxx.tjx.com/store/jump/product/18.5x26-Table-Lamp-With-Linen-Shade/1001204350"
+TJ_CAT_URL = "https://tjmaxx.tjx.com/store/shop/clearance/_/N-3951437597"
+TJ_STORE_URL = "https://tjmaxx.tjx.com/store/stores/Abington-PA-19001/611/aboutstore"
+GAP16_TJMAXX_WIRE = [
+    ("search", {"query": "throw blanket"}, {"query": "throw blanket"}),
+    (
+        "search",
+        {
+            "query": "throw blanket",
+            "sort": "price_asc",
+            "page": 2,
+            "page_size": 60,
+            "filters": ["58827", 896327347],
+        },
+        {
+            "query": "throw blanket",
+            "sort": "price_asc",
+            "page": 2,
+            "page_size": 60,
+            "filters": ["58827", 896327347],
+        },
+    ),
+    (
+        "category",
+        {"category": "clearance/_/N-3951437597", "sort": "newest", "page": 3},
+        {"category": "clearance/_/N-3951437597", "sort": "newest", "page": 3},
+    ),
+    ("category", {"category": 3951437597}, {"category": 3951437597}),
+    (
+        "category",
+        {"url": TJ_CAT_URL, "filters": ["4174660242"], "sort": "brand_desc"},
+        {"url": TJ_CAT_URL, "filters": ["4174660242"], "sort": "brand_desc"},
+    ),
+    ("categories", {}, {}),
+    ("product", {"style_id": TJ_STYLE}, {"style_id": TJ_STYLE}),
+    (
+        "product",
+        {"url": TJ_URL, "color_id": "NS16274493"},
+        {"url": TJ_URL, "color_id": "NS16274493"},
+    ),
+    ("reveal_brand", {"style_id": 1001243798}, {"style_id": 1001243798}),
+    ("reveal_brand", {"url": TJ_URL}, {"url": TJ_URL}),
+    ("stores", {}, {}),
+    (
+        "stores",
+        {
+            "state": "PA",
+            "city": "Abington",
+            "zip": "191",
+            "features": ["delivery_service"],
+            "page": 2,
+            "page_size": 50,
+        },
+        {
+            "state": "PA",
+            "city": "Abington",
+            "zip": "191",
+            "features": ["delivery_service"],
+            "page": 2,
+            "page_size": 50,
+        },
+    ),
+    ("store", {"store_id": "611"}, {"store_id": "611"}),
+    ("store", {"url": TJ_STORE_URL}, {"url": TJ_STORE_URL}),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs", "body"), GAP16_TJMAXX_WIRE)
+def test_gap16_tjmaxx_wire(method, kwargs, body, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.tjmaxx, method)(**kwargs)
+    assert seen == [(f"/api/v1/tjmaxx/{GAP16_TJMAXX[method]}", body, 180.0)]
+
+
+def test_gap16_tjmaxx_every_endpoint_has_a_wire_case():
+    assert {m for m, _, _ in GAP16_TJMAXX_WIRE} == set(GAP16_TJMAXX)
+
+
+def test_gap16_tjmaxx_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    tj = ScavioClient(api_key="sk_test").tjmaxx
+    tj.search("throw blanket", filters=["58827"])
+    tj.category("clearance/_/N-3951437597", sort="price_asc")
+    tj.categories()
+    tj.product(TJ_STYLE)
+    tj.reveal_brand("1001243798")
+    tj.stores(state="PA")
+    tj.store("611")
+    assert seen == [
+        ("/api/v1/tjmaxx/search", {"query": "throw blanket", "filters": ["58827"]}),
+        ("/api/v1/tjmaxx/category", {"category": "clearance/_/N-3951437597", "sort": "price_asc"}),
+        ("/api/v1/tjmaxx/categories", {}),
+        ("/api/v1/tjmaxx/product", {"style_id": TJ_STYLE}),
+        ("/api/v1/tjmaxx/reveal-brand", {"style_id": "1001243798"}),
+        ("/api/v1/tjmaxx/stores", {"state": "PA"}),
+        ("/api/v1/tjmaxx/store", {"store_id": "611"}),
+    ]
+
+
+def test_gap16_tjmaxx_filters_sent_unchanged(monkeypatch):
+    seen: list[dict] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(json)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    filters = ["58827", "896327347", 4174660242]
+    ScavioClient(api_key="sk_test").tjmaxx.search("throw blanket", filters=filters)
+    assert seen == [{"query": "throw blanket", "filters": filters}]
+
+
+def test_gap16_tjmaxx_requires_and_one_of():
+    tj = ScavioClient(api_key="sk_test").tjmaxx
+    with pytest.raises(TypeError):
+        tj.search()
+    with pytest.raises(ScavioError):
+        tj.category()
+    with pytest.raises(ScavioError):
+        tj.category(sort="newest")
+    with pytest.raises(ScavioError):
+        tj.product()
+    with pytest.raises(ScavioError):
+        tj.product(color_id="NS16274493")
+    with pytest.raises(ScavioError):
+        tj.reveal_brand()
+    with pytest.raises(ScavioError):
+        tj.store()
+
+
+def test_gap16_tjmaxx_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    client = AsyncScavioClient(api_key="sk_test")
+    asyncio.run(client.tjmaxx.search("throw blanket", sort="newest"))
+    asyncio.run(client.tjmaxx.categories())
+    asyncio.run(client.tjmaxx.reveal_brand(url=TJ_URL))
+    asyncio.run(client.tjmaxx.store(611))
+    assert seen == [
+        ("/api/v1/tjmaxx/search", {"query": "throw blanket", "sort": "newest"}, 180.0),
+        ("/api/v1/tjmaxx/categories", {}, 180.0),
+        ("/api/v1/tjmaxx/reveal-brand", {"url": TJ_URL}, 180.0),
+        ("/api/v1/tjmaxx/store", {"store_id": 611}, 180.0),
+    ]
+
+
+def test_gap16_tjmaxx_keeps_a_longer_client_timeout(monkeypatch):
+    seen: list[float] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(timeout)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ScavioClient(api_key="sk_test", timeout=300.0).tjmaxx.categories()
+    assert seen == [300.0]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap16_tjmaxx_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_TjmaxxNamespace", None) or mod._AsyncTjmaxxNamespace
+    for method in GAP16_TJMAXX:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert "T.J. Maxx (tjmaxx.tjx.com, the US off-price retailer's online store)" in doc, method

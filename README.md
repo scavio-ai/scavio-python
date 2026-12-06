@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -189,6 +189,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Family Dollar Products, Store Stock, Stores, Reviews, Coupons and Weekly Ad (11 endpoints) | Yes | No | No | No |
 | Office Depot and OfficeMax Products, Categories, Reviews and Stores (6 endpoints) | Yes | No | No | No |
 | Quill Products, Categories, Hot Deals and Reviews (6 endpoints) | Yes | No | No | No |
+| T.J. Maxx Products, Categories and Stores (7 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -12040,6 +12041,91 @@ products, led by an HP 148X black high yield toner cartridge (SKU
 55426809) at USD 281.99. Failed calls and refused inputs are not
 charged; a not-found is charged.
 
+### 217. Off-price retail -- T.J. Maxx products, categories and stores
+
+T.J. Maxx (tjmaxx.tjx.com, the US off-price retailer's online store),
+US only, prices in USD, online assortment only. Keyword search up to
+180 a page (`page_size`, default 180) up to page 200, sorted
+`relevance` (the site's featured order, default), `newest`,
+`brand_asc`, `brand_desc`, `price_asc` or `price_desc` and refined
+with up to 8 ids in `filters`, exactly as an earlier answer gives them
+in `facets` (category, size, color, price; each value carries a
+`selected` flag), sent as a list; a search with no results is an empty
+answer. One category listing by path, N- id or link (`url`), including
+clearance and new arrivals, sorted, refined and paged the same way,
+with breadcrumbs and the page's own subcategory links; the main menu;
+one item by style id (`style_id`) or product link with the price,
+`price_type`, the clearance flag, the original price and the Compare
+At price as shown by T.J. Maxx with the site's own explanation of it
+(`compare_at_help_text`), the exact units T.J. Maxx shows as available
+online per SKU and in total, colors, sizes, the shipping surcharge,
+detail bullets, breadcrumbs and images (an optional `color_id` picks
+the color; a collection id starting COL returns the collection and its
+items); the brand behind a grid tile whose brand is hidden
+(`brand_hidden`); the store directory (every US store it lists,
+including Puerto Rico) filtered by `state`, `city`, the start of a
+`zip` and `features` (`delivery_service`, `homegoods`, `the_runway`),
+in the directory's own order; and one store by `store_id` or store
+page link with hours, features, position and the page's own nearby
+stores. Not offered: stores near a ZIP by distance, search
+suggestions, reviews and questions (the site has none), store stock,
+store prices or pickup, UPCs. Namespace `tjmaxx`, 7 endpoints:
+`search`, `category`, `categories`, `product`, `reveal_brand`,
+`stores`, `store`. Credits: 1 per call. The request timeout is raised
+to at least 180s on every endpoint (a search without results can take
+up to about 60 seconds). See the
+[T.J. Maxx API
+page](https://scavio.dev/tjmaxx-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/tjmaxx-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+tj = client.tjmaxx
+found = tj.search("throw blanket")["data"]
+print(found["total"], found["total_pages"], [f["name"] for f in found["facets"]])
+for item in found["items"][:2]:
+    print(item["style_id"], item["brand"], item["title"], item["price"], item["compare_at_price_text"])
+under_25 = tj.search("throw blanket", filters=["58827"], sort="price_asc")["data"]
+print(under_25["total"], under_25["filters_applied"])
+clearance = tj.category("clearance/_/N-3951437597", sort="newest")["data"]
+print(clearance["category"]["name"], clearance["total"], [s["name"] for s in clearance["subcategories"][:3]])
+menu = tj.categories()["data"]
+print([c["name"] for c in menu["categories"]])
+lamp = tj.product("1001204350")["data"]
+print(lamp["name"], lamp["price"], lamp["price_type"], lamp["compare_at_price_text"], lamp["online_units_total"])
+for sku in lamp["skus"]:
+    print(sku["sku_id"], sku["color"]["name"], sku["size"]["name"], sku["online_units"])
+hidden = [i for i in found["items"] if i["brand_hidden"]]
+if hidden:
+    print(tj.reveal_brand(hidden[0]["style_id"])["data"]["brand"])
+pa = tj.stores(state="PA")["data"]
+print(pa["directory_total"], pa["total"], [s["store_id"] for s in pa["stores"][:3]])
+store = tj.store("611")["data"]
+print(store["name"], store["address"]["city"], store["hours"], store["features"], len(store["nearby_stores"]))
+```
+
+Captured in December 2026: a search for "throw blanket" gave a total of
+816 in 5 pages of 180 with 4 facets (category, size, color, price),
+led by a MARTHA STEWART Chenille Santa Hat Throw Blanket (style
+1001068078) at USD 34.99 with a Compare At price of $48 as shown by
+T.J. Maxx; 21 of the 180 tiles had the brand hidden. The clearance
+category (`clearance/_/N-3951437597`) gave a total of 13,889 in 78
+pages with 14 subcategory links, led by an MV FASHION Made In Italy
+Loose Fit Unstructured Blazer at USD 22.00, original price USD 39.99
+and a Compare At price of $58 as shown. The main menu had 11 top links,
+from new arrivals to trending now. Style 1001204350, an 18.5x26 Table
+Lamp With Linen Shade by ESTATE BY HUDSON VALLEY LIGHTING, read USD
+119.99 (`price_type` regular) with a Compare At price of $225 as shown
+and 22 units shown as available online in its one SKU (White/Brass,
+OS). The hidden brand of style 1001243798 was NAUTICA. The directory
+listed 1,374 stores, 60 of them in Pennsylvania; store 611 (Abington,
+PA) opens Mon-Thu 8:00AM-11:00PM and Fri-Sun 7:00AM-11:00PM, has the
+delivery_service feature and lists 3 nearby stores. Failed calls and
+refused inputs are not charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -12343,6 +12429,7 @@ Scavio works with popular AI/LLM frameworks:
 | Family Dollar (`familydollar`) | `search`, `category`, `categories`, `product`, `online_stock`, `store_stock`, `stores`, `store`, `reviews`, `coupons`, `weekly_ad`; familydollar.com, US only, USD; prices as shown by Family Dollar, online prices from one national list, most items out of stock online while store stock differs; `search` 48 a page with five sorts and filters (`query` optional with `deals`); `category` by `dimension_id`, id or link; `product`, `online_stock` and `reviews` by `item_id` or `url`; `store_stock` by `item_id` or `url` with `store_id` (from `stores` or `store`), exact units on hand at that store, the store's list and promo price as given and ship-to-store lines; `stores` by `zip` (12 nearest); `store` by `url` or `slug`; `reviews` the 8 newest, never who wrote them; `coupons` as listed to a visitor who is not signed in; `weekly_ad` by `store_number` and `store_id`, regional prices | 1 |
 | Office Depot (`officedepot`) | `search`, `category`, `product`, `reviews`, `suggestions`, `store`; officedepot.com (officemax.com is the same site), US only, USD; online prices as shown by Office Depot to a visitor who is not signed in, `regular_price` and the site's own savings figures as shown, business account contract prices not covered; `online_quantity` is online, not a store's stock; `search` 24 a page up to page 100, five sorts and up to 3 `filters` tokens from `facets`; `category` by id, path or `url` (brand pages and deals are refinements); `product` and `reviews` by `sku` or `url`; `reviews` the 4 newest plus the photo reviews, no paging, never who wrote them; `suggestions` 20 plus categories; `store` by store number; no store stock, store prices or store search | 1 |
 | Quill (`quill`) | `search`, `category`, `deals`, `product`, `reviews`, `suggestions`; quill.com, US only, USD, online only (no stores); online prices, `was_price` and `percent_off_text` as shown by Quill to a visitor who is not signed in, Rewards+ member and business account prices not covered; `search` 24 a page up to page 100, five sorts and up to 5 `filters` tokens from `facets` (sent as is); `category` by path or `url` (`cbc`, `cbk`, `cbl`, `cbd` listings or a `cbu` department page); `deals` the first page of Hot Deals (up to 48), the deal price as shown on that page; `product` and `reviews` by `sku` or `url`; `reviews` 10 a page with four sorts, never who wrote them; `suggestions` keywords and top products | 1 |
+| T.J. Maxx (`tjmaxx`) | `search`, `category`, `categories`, `product`, `reveal_brand`, `stores`, `store`; tjmaxx.tjx.com, US only, USD, online assortment only (no store prices, store stock or pickup); online prices, `original_price` and the Compare At price as shown by T.J. Maxx; `search` up to 180 a page up to page 200, six sorts and up to 8 `filters` ids from `facets` (sent as a list); `category` by path, N- id or `url` (clearance and new arrivals included); `categories` the main menu; `product` by `style_id` or `url` (optional `color_id`) with the exact units shown as available online per SKU; `reveal_brand` the brand behind a hidden-brand tile; `stores` the directory (US incl. Puerto Rico) by `state`, `city`, `zip` start and `features`, no distance search; `store` by `store_id` or `url` | 1 |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -12510,6 +12597,14 @@ for field-level details.
   by Quill to a visitor who is not signed in; `deals` is the first page
   of Hot Deals; reviews 10 a page. The request timeout is raised to at
   least 180s on every `quill` endpoint. No other method changed.
+- **New namespace** (sync and async), 7 endpoints: `tjmaxx` (T.J. Maxx:
+  search, category, categories, product, reveal_brand, stores, store;
+  1 credit each). tjmaxx.tjx.com, US only, USD, online assortment only;
+  online prices, original prices and the Compare At price as shown by
+  T.J. Maxx; the exact units shown as available online per SKU; the
+  store directory (US incl. Puerto Rico) without distance search. The
+  request timeout is raised to at least 180s on every `tjmaxx`
+  endpoint. No other method changed.
 
 ### Changed in 0.121.0
 

@@ -225,6 +225,7 @@ from ._namespaces_async import (
     _AsyncThriftbooksNamespace,
     _AsyncTikTokNamespace,
     _AsyncTikTokShopNamespace,
+    _AsyncTjmaxxNamespace,
     _AsyncTractorsupplyNamespace,
     _AsyncTrendyolNamespace,
     _AsyncTripadvisorNamespace,
@@ -554,6 +555,7 @@ class AsyncScavioClient:
         self.familydollar = _AsyncFamilydollarNamespace(self)
         self.officedepot = _AsyncOfficedepotNamespace(self)
         self.quill = _AsyncQuillNamespace(self)
+        self.tjmaxx = _AsyncTjmaxxNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

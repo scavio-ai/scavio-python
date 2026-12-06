@@ -254,6 +254,7 @@ __all__ = [
     "_FamilydollarNamespace",
     "_OfficedepotNamespace",
     "_QuillNamespace",
+    "_TjmaxxNamespace",
 ]
 
 class _GoogleNamespace:
@@ -48054,3 +48055,154 @@ class _QuillNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("quill_suggestions", {"query": query}, extra)
+
+class _TjmaxxNamespace:
+    """T.J. Maxx (tjmaxx.tjx.com, the US off-price retailer's online store; US only, USD, online assortment only): search, category, categories, product, reveal_brand, stores and store endpoints; online prices, original prices and the Compare At price as shown by T.J. Maxx, the site's own sorts and refinements, the exact units shown as available online per SKU, the brand behind a hidden-brand tile, and the store directory (US incl. Puerto Rico) with one store's hours, features and nearby stores. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        page: Optional[int] = None,
+        page_size: Optional[int] = None,
+        sort: Optional[Literal["relevance", "newest", "brand_asc", "brand_desc", "price_asc", "price_desc"]] = None,
+        filters: Optional[list[Union[str, int]]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search T.J. Maxx (tjmaxx.tjx.com, the US off-price retailer's online store), US only, prices in USD. Scavio fetches the public page on request. Keywords, sorted (relevance, newest, brand, price), refined (category, size, color, price range) and paged (up to 180 a page). Returns query, retailer, site, country, currency, page, page_size, total, total_pages, has_more, count, sort, sort_shown, filters_applied, items (position, style_id, color_id, url, brand, brand_hidden, title, price, price_text, original_price, original_price_text, compare_at_price, compare_at_price_text, low_stock_text, colors [{color_id, name}], image, is_collection), facets [{name, values [{label, filter, group, selected}]}] (send filter back in filters), notes. A search without results is an empty list (charged). Prices are T.J. Maxx's online prices (USD) as its site shows them. original_price is the struck-through original price on marked-down and clearance items; compare_at_price is the Compare At price as shown by T.J. Maxx. Both are returned as shown. Online assortment only: no store prices, store stock or pickup. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, e.g. throw blanket.
+            page: Page (1-200).
+            page_size: Items per page (1-180, default 180, the site's own).
+            sort: relevance (the site's featured order, default), newest, brand_asc, brand_desc, price_asc or price_desc: the site's sort menu.
+            filters: Up to 8 refinement ids exactly as an earlier answer gives them in facets[].values[].filter (category, size, color, price), as a list, e.g. ["58827"]. Several filters narrow together.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("tjmaxx_search", {"query": query, "page": page, "page_size": page_size, "sort": sort, "filters": filters}, extra)
+
+    def category(
+        self,
+        category: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        page: Optional[int] = None,
+        page_size: Optional[int] = None,
+        sort: Optional[Literal["relevance", "newest", "brand_asc", "brand_desc", "price_asc", "price_desc"]] = None,
+        filters: Optional[list[Union[str, int]]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One T.J. Maxx category listing by category path, N- id or link (clearance, new arrivals, women, home and every menu category), on T.J. Maxx (tjmaxx.tjx.com, the US off-price retailer's online store), US only, prices in USD. Scavio fetches the public page on request. Sorted, refined and paged like search. Returns category {category, ids, name, url}, breadcrumbs [{name, category, url}], retailer, site, country, currency, page, page_size, total, total_pages, has_more, count, sort, sort_shown, filters_applied, items (position, style_id, color_id, url, brand, brand_hidden, title, price, price_text, original_price, original_price_text, compare_at_price, compare_at_price_text, low_stock_text, colors [{color_id, name}], image, is_collection), facets [{name, values [{label, filter, group, selected}]}] (send filter back in filters), subcategories [{name, category, url}] (the page's own shop-by-category links), notes. Prices are T.J. Maxx's online prices (USD) as its site shows them. original_price is the struck-through original price on marked-down and clearance items; compare_at_price is the Compare At price as shown by T.J. Maxx. Both are returned as shown. Online assortment only: no store prices, store stock or pickup. An unknown category is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A category as the site writes it: categories[].category or a listing's subcategories[].category (e.g. "clearance/_/N-3951437597", "new-arrivals/_/N-842114098"), or its N- id alone ("3951437597").
+            url: A category link (https://tjmaxx.tjx.com/store/shop/<slug>/_/N-<id>) instead of category.
+            page: Page (1-200).
+            page_size: Items per page (1-180, default 180, the site's own).
+            sort: relevance (the site's featured order, default), newest, brand_asc, brand_desc, price_asc or price_desc: the site's sort menu.
+            filters: Up to 8 refinement ids exactly as an earlier answer gives them in facets[].values[].filter (category, size, color, price), as a list, e.g. ["58827"]. Several filters narrow together.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("tjmaxx_category", {"category": category, "url": url, "page": page, "page_size": page_size, "sort": sort, "filters": filters}, extra)
+
+    def categories(
+        self,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """T.J. Maxx's main menu, on T.J. Maxx (tjmaxx.tjx.com, the US off-price retailer's online store), US only, prices in USD. Scavio fetches the public page on request. No input. Returns retailer, site, count, categories [{name, category, url, groups [{name, items [{name, category, url}]}]}] (send a category to category), notes. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("tjmaxx_categories", {}, extra)
+
+    def product(
+        self,
+        style_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        color_id: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One T.J. Maxx item by style id or link, on T.J. Maxx (tjmaxx.tjx.com, the US off-price retailer's online store), US only, prices in USD. Scavio fetches the public page on request. Returns requested_style_id, style_id, is_collection, name, brand, title, url, color_id, default_color_id, price, price_text, price_type (regular or markedDown), clearance, original_price, original_price_text, compare_at_price, compare_at_price_text, compare_at_help_text (the site's own explanation of its Compare At price), savings_text_as_shown (the page's own line, verbatim, when shown), currency, online_units_total, mixed_color_prices, mixed_size_prices, shipping_surcharge, shipping_surcharge_text, colors [{color_id, name}], sizes [{size_id, name}], skus [{sku_id, price, price_text, online_units, color, size}] (the exact units shown as available online per SKU), details, style_number, collection_id, breadcrumbs [{name, category, url}], images, notes. A collection id (COL...) answers the collection with items (the same product fields per item). Prices are T.J. Maxx's online prices (USD) as its site shows them. original_price is the struck-through original price on marked-down and clearance items; compare_at_price is the Compare At price as shown by T.J. Maxx. Both are returned as shown. Online assortment only: no store prices, store stock or pickup. An unknown item is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            style_id: A style id (items[].style_id: digits, or a collection id starting COL), e.g. 1001204350.
+            url: A product link (items[].url) instead of style_id.
+            color_id: Optional: a color id (items[].color_id or colors[].color_id), e.g. NS16274493; the answer carries every color's SKUs either way.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("tjmaxx_product", {"style_id": style_id, "url": url, "color_id": color_id}, extra)
+
+    def reveal_brand(
+        self,
+        style_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The brand behind a T.J. Maxx grid tile whose brand is hidden (items[].brand_hidden, the site's "reveal designer" link), on T.J. Maxx (tjmaxx.tjx.com, the US off-price retailer's online store), US only, prices in USD. Scavio fetches the public page on request. Returns retailer, site, style_id, brand, notes. An unknown item is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            style_id: A style id (items[].style_id: digits, or a collection id starting COL), e.g. 1001204350.
+            url: A product link instead of style_id.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("tjmaxx_reveal_brand", {"style_id": style_id, "url": url}, extra)
+
+    def stores(
+        self,
+        *,
+        state: Optional[str] = None,
+        city: Optional[str] = None,
+        zip: Optional[str] = None,
+        features: Optional[list[Literal["delivery_service", "homegoods", "the_runway"]]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """T.J. Maxx's store directory (every US store it lists, incl. Puerto Rico), filtered by state, city, ZIP start and store features (delivery_service, homegoods, the_runway), on T.J. Maxx (tjmaxx.tjx.com, the US off-price retailer's online store), US only, prices in USD. Scavio fetches the public page on request. Returns filters, directory_total, total, page, page_size, has_more, count, stores [{store_id, name, address {street, city, state, zip}, phone, hours, features, url}], notes. Stores are in the directory's own order (no distance search). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            state: Two-letter state or territory code (e.g. PA, PR).
+            city: City name (exact, case-insensitive).
+            zip: A ZIP code or its first digits, e.g. 191.
+            features: Store features every store must have: delivery_service, homegoods, the_runway.
+            page: Page (1-100).
+            page_size: Stores per page (1-500, default 100).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("tjmaxx_stores", {"state": state, "city": city, "zip": zip, "features": features, "page": page, "page_size": page_size}, extra)
+
+    def store(
+        self,
+        store_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One T.J. Maxx store by store id or store page link, on T.J. Maxx (tjmaxx.tjx.com, the US off-price retailer's online store), US only, prices in USD. Scavio fetches the public page on request. Returns store_id, name, address, phone (business line), hours, features, latitude, longitude, url, nearby_stores (the page's own "stores near" list), notes. An unknown store is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            store_id: A store id (stores[].store_id), e.g. 611.
+            url: A store page link (stores[].url) instead of store_id.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("tjmaxx_store", {"store_id": store_id, "url": url}, extra)
