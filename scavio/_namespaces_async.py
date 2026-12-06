@@ -246,6 +246,7 @@ __all__ = [
     "_AsyncGrailedNamespace",
     "_AsyncCurtsyNamespace",
     "_AsyncReverbNamespace",
+    "_AsyncShopifyNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -46625,3 +46626,193 @@ class _AsyncReverbNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("reverb_categories", {"currency": currency, "shipping_region": shipping_region, "language": language}, extra)
+
+class _AsyncShopifyNamespace:
+    """Any store built on Shopify, read by its domain: store, products, product, collections, collection_products, search, suggestions and recommendations endpoints; prices and compare-at prices as shown by the store, in the currency the store answered in for `country`, availability true or false only (no stock counts). Not affiliated with Shopify. 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def store(
+        self,
+        domain: str,
+        *,
+        country: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The store's identity: domain, store {shop_id, name, domain, url, description, city, province, country, currency (primary), ships_to_countries, published_products {count, label, capped} (Shopify reports large catalogs as 25000+), published_collections_count}, catalog_readable, market {requested_country, country (the market the store answered, when it says), currency (the currency the answer is priced in)}, notes. Any store built on Shopify, by its domain. Scavio reads the store's public pages on request; each store's own terms apply. Not affiliated with Shopify. Refused inputs and failed calls are not charged; a store that is not on Shopify (400 not_shopify_store), password protected (403), a not-found (404) or a catalog that cannot be read (422) is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            domain: The store's domain, bare (example.com or shop.example.com); a leading https:// and a trailing / are accepted. No path, query, port or user; IP addresses, localhost and internal names are refused.
+            country: Two-letter country (ISO 3166-1 alpha-2) to price for, when the store sells to that country as a separate market. A store that does not answers its primary market: market.currency says what you got.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("shopify_store", {"domain": domain, "country": country}, extra)
+
+    async def products(
+        self,
+        domain: str,
+        *,
+        page: Optional[int] = None,
+        limit: Optional[int] = None,
+        country: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The store's catalog, newest published first, up to 250 per page: domain, market {requested_country, country (the market the store answered, when it says), currency (the currency the answer is priced in)}, page, limit, count, has_more, products [{position, id, handle, title, vendor, product_type, tags, url, available, currency, price_min, price_max, compare_at_price_min, compare_at_price_max, published_at, created_at, updated_at, image, image_count, options [{name, values}], variant_count, variants [{id, title, options, sku, available, price, compare_at_price, grams, requires_shipping, taxable}]}], notes. Shopify lists the newest 25,000 products at most (page * limit refused above 25,000 before any call). Prices and compare-at prices as shown by the store; availability true / false only (no stock counts). Any store built on Shopify, by its domain. Scavio reads the store's public pages on request; each store's own terms apply. Not affiliated with Shopify. Refused inputs and failed calls are not charged; a store that is not on Shopify (400 not_shopify_store), password protected (403), a not-found (404) or a catalog that cannot be read (422) is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            domain: The store's domain, bare (example.com or shop.example.com); a leading https:// and a trailing / are accepted. No path, query, port or user; IP addresses, localhost and internal names are refused.
+            page: Page (1+). page * limit must stay within 25000.
+            limit: Rows per page (1-250, default 50).
+            country: Two-letter country (ISO 3166-1 alpha-2) to price for, when the store sells to that country as a separate market. A store that does not answers its primary market: market.currency says what you got.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("shopify_products", {"domain": domain, "page": page, "limit": limit, "country": country}, extra)
+
+    async def product(
+        self,
+        domain: str,
+        handle: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product by handle or link: domain, requested_handle, market {requested_country, country (the market the store answered, when it says), currency (the currency the answer is priced in)}, product {id, handle, title, url, vendor, product_type, tags, description (plain text), available, currency, price_min, price_max, compare_at_price_min, compare_at_price_max, created_at, published_at, updated_at, options, images [{src, width, height, alt}], variant_count, variants [{id, title, options, sku, barcode, available, price, compare_at_price, currency, weight, weight_unit, grams, requires_shipping, taxable, quantity_rule, image_id}], requires_selling_plan, selling_plan_groups [{name, plans}]}, notes. available is null when the store does not show it on this answer. An unknown handle is a charged 404. Prices and compare-at prices as shown by the store; availability true / false only (no stock counts). Any store built on Shopify, by its domain. Scavio reads the store's public pages on request; each store's own terms apply. Not affiliated with Shopify. Refused inputs and failed calls are not charged; a store that is not on Shopify (400 not_shopify_store), password protected (403), a not-found (404) or a catalog that cannot be read (422) is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            domain: The store's domain, bare (example.com or shop.example.com); a leading https:// and a trailing / are accepted. No path, query, port or user; IP addresses, localhost and internal names are refused.
+            handle: The product's handle, as in its link (/products/<handle>).
+            url: A product link on the same store, instead of handle.
+            country: Two-letter country (ISO 3166-1 alpha-2) to price for, when the store sells to that country as a separate market. A store that does not answers its primary market: market.currency says what you got.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("shopify_product", {"domain": domain, "handle": handle, "url": url, "country": country}, extra)
+
+    async def collections(
+        self,
+        domain: str,
+        *,
+        page: Optional[int] = None,
+        limit: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The store's published collections, up to 250 per page: domain, page, limit, count, has_more, collections [{position, id, handle, title, url, description, products_count (the store's own figure: it can be higher than what the collection lists), published_at, updated_at, image}], notes. Any store built on Shopify, by its domain. Scavio reads the store's public pages on request; each store's own terms apply. Not affiliated with Shopify. Refused inputs and failed calls are not charged; a store that is not on Shopify (400 not_shopify_store), password protected (403), a not-found (404) or a catalog that cannot be read (422) is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            domain: The store's domain, bare (example.com or shop.example.com); a leading https:// and a trailing / are accepted. No path, query, port or user; IP addresses, localhost and internal names are refused.
+            page: Page (1+). page * limit must stay within 25000.
+            limit: Rows per page (1-250, default 50).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("shopify_collections", {"domain": domain, "page": page, "limit": limit}, extra)
+
+    async def collection_products(
+        self,
+        domain: str,
+        handle: str,
+        *,
+        sort: Optional[Literal["manual", "best-selling", "title-ascending", "title-descending", "price-ascending", "price-descending", "created-ascending", "created-descending"]] = None,
+        page: Optional[int] = None,
+        limit: Optional[int] = None,
+        country: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One collection's products by handle. Without sort: the collection's default order, up to 250 per page, full rows [{position, id, handle, title, vendor, product_type, tags, url, available, currency, price_min, price_max, compare_at_price_min, compare_at_price_max, published_at, created_at, updated_at, image, image_count, options [{name, values}], variant_count, variants [{id, title, options, sku, available, price, compare_at_price, grams, requires_shipping, taxable}]}]. With sort (manual, best-selling, title-ascending, title-descending, price-ascending, price-descending, created-ascending, created-descending): the store's own collection page in that order, one row per product [{position, product_id, variant_id, handle, title, variant_title, vendor, product_type, sku, price, currency, image, url}], the number per page set by the store's theme (often 16 to 24). Returns domain, handle, collection, order, page, count, has_more, market {requested_country, country (the market the store answered, when it says), currency (the currency the answer is priced in)}, products, notes. An unknown collection is a charged 404. Prices and compare-at prices as shown by the store; availability true / false only (no stock counts). Any store built on Shopify, by its domain. Scavio reads the store's public pages on request; each store's own terms apply. Not affiliated with Shopify. Refused inputs and failed calls are not charged; a store that is not on Shopify (400 not_shopify_store), password protected (403), a not-found (404) or a catalog that cannot be read (422) is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            domain: The store's domain, bare (example.com or shop.example.com); a leading https:// and a trailing / are accepted. No path, query, port or user; IP addresses, localhost and internal names are refused.
+            handle: The collection's handle (collections[].handle, or /collections/<handle> in its link).
+            sort: Order: manual, best-selling, title-ascending, title-descending, price-ascending, price-descending, created-ascending, created-descending. Without sort: the collection's default order with limit per page.
+            page: Page (1+). Without sort page * limit must stay within 25000; with sort, 1-100.
+            limit: Rows per page without sort (1-250, default 50). With sort the store's own page size applies.
+            country: Two-letter country (ISO 3166-1 alpha-2) to price for, when the store sells to that country as a separate market. A store that does not answers its primary market: market.currency says what you got.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("shopify_collection_products", {"domain": domain, "handle": handle, "sort": sort, "page": page, "limit": limit, "country": country}, extra)
+
+    async def search(
+        self,
+        domain: str,
+        query: str,
+        *,
+        page: Optional[int] = None,
+        sort: Optional[Literal["relevance", "price-ascending", "price-descending", "title-ascending", "title-descending", "created-ascending", "created-descending"]] = None,
+        available_only: Optional[bool] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        country: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The store's own product search, with sort, available_only and a price range (store currency): domain, query, page, sort, filters, count, has_more, market {requested_country, country (the market the store answered, when it says), currency (the currency the answer is priced in)}, products [{position, product_id, variant_id, handle, title, variant_title, vendor, product_type, sku, price, currency, image, url}], notes. The number per page is set by the store's theme (often 16 to 24); stores show no total and a search reaches about the first 1,000 results. Stores whose storefront is a custom site answer 422 page_not_readable. Prices and compare-at prices as shown by the store; availability true / false only (no stock counts). Any store built on Shopify, by its domain. Scavio reads the store's public pages on request; each store's own terms apply. Not affiliated with Shopify. Refused inputs and failed calls are not charged; a store that is not on Shopify (400 not_shopify_store), password protected (403), a not-found (404) or a catalog that cannot be read (422) is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            domain: The store's domain, bare (example.com or shop.example.com); a leading https:// and a trailing / are accepted. No path, query, port or user; IP addresses, localhost and internal names are refused.
+            query: Keywords, as typed in the store's search box.
+            page: Page (1-100); the number per page is the store's own.
+            sort: Order: relevance, price-ascending, price-descending, title-ascending, title-descending, created-ascending, created-descending (default relevance).
+            available_only: true: only products the store shows as available.
+            price_min: Lowest price, in the store's currency.
+            price_max: Highest price, in the store's currency.
+            country: Two-letter country (ISO 3166-1 alpha-2) to price for, when the store sells to that country as a separate market. A store that does not answers its primary market: market.currency says what you got.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("shopify_search", {"domain": domain, "query": query, "page": page, "sort": sort, "available_only": available_only, "price_min": price_min, "price_max": price_max, "country": country}, extra)
+
+    async def suggestions(
+        self,
+        domain: str,
+        query: str,
+        *,
+        limit: Optional[int] = None,
+        country: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The store's search-box suggestions for the start of a search, up to 10 per type, no paging: domain, query, limit, market {requested_country, country (the market the store answered, when it says), currency (the currency the answer is priced in)}, count, products [{position, id, handle, title, vendor, product_type, available, price, price_min, price_max, compare_at_price_min, compare_at_price_max, image, url}], collections [{position, id, handle, title, url}], queries [{position, text}], notes. Prices and compare-at prices as shown by the store; availability true / false only (no stock counts). Any store built on Shopify, by its domain. Scavio reads the store's public pages on request; each store's own terms apply. Not affiliated with Shopify. Refused inputs and failed calls are not charged; a store that is not on Shopify (400 not_shopify_store), password protected (403), a not-found (404) or a catalog that cannot be read (422) is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            domain: The store's domain, bare (example.com or shop.example.com); a leading https:// and a trailing / are accepted. No path, query, port or user; IP addresses, localhost and internal names are refused.
+            query: The start of a search, as typed.
+            limit: Suggestions per type (1-10, default 10).
+            country: Two-letter country (ISO 3166-1 alpha-2) to price for, when the store sells to that country as a separate market. A store that does not answers its primary market: market.currency says what you got.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("shopify_suggestions", {"domain": domain, "query": query, "limit": limit, "country": country}, extra)
+
+    async def recommendations(
+        self,
+        domain: str,
+        product_id: Optional[Union[str, int]] = None,
+        *,
+        handle: Optional[str] = None,
+        limit: Optional[int] = None,
+        country: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The products the store recommends with one product (its "you may also like"), up to 10, by product_id or handle: domain, product_id, handle, market {requested_country, country (the market the store answered, when it says), currency (the currency the answer is priced in)}, count, products [{position, id, handle, title, vendor, product_type, available, currency, price, price_min, price_max, compare_at_price, image, url, variant_count}], notes. Prices and compare-at prices as shown by the store; availability true / false only (no stock counts). Any store built on Shopify, by its domain. Scavio reads the store's public pages on request; each store's own terms apply. Not affiliated with Shopify. Refused inputs and failed calls are not charged; a store that is not on Shopify (400 not_shopify_store), password protected (403), a not-found (404) or a catalog that cannot be read (422) is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            domain: The store's domain, bare (example.com or shop.example.com); a leading https:// and a trailing / are accepted. No path, query, port or user; IP addresses, localhost and internal names are refused.
+            product_id: The product's numeric id (products[].id or product.id).
+            handle: The product's handle, instead of product_id.
+            limit: Products (1-10, default 10).
+            country: Two-letter country (ISO 3166-1 alpha-2) to price for, when the store sells to that country as a separate market. A store that does not answers its primary market: market.currency says what you got.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("shopify_recommendations", {"domain": domain, "product_id": product_id, "handle": handle, "limit": limit, "country": country}, extra)

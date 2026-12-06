@@ -199,6 +199,7 @@ from ._namespaces_async import (
     _AsyncSamsClubNamespace,
     _AsyncSECNamespace,
     _AsyncSephoraNamespace,
+    _AsyncShopifyNamespace,
     _AsyncSpacenkNamespace,
     _AsyncSpecsNamespace,
     _AsyncSportchekNamespace,
@@ -538,6 +539,7 @@ class AsyncScavioClient:
         self.grailed = _AsyncGrailedNamespace(self)
         self.curtsy = _AsyncCurtsyNamespace(self)
         self.reverb = _AsyncReverbNamespace(self)
+        self.shopify = _AsyncShopifyNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

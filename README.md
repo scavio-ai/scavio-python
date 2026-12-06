@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -181,6 +181,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Grailed Listings, Sold Listings, Seller Sales, Sellers, Designers and Categories (10 endpoints) | Yes | No | No | No |
 | Curtsy Listings, Brands, Categories, Collections, Closets and Seller Reviews (12 endpoints) | Yes | No | No | No |
 | Reverb Listings, Catalog Products, Price Guide, Shops, Seller Feedback and Product Reviews (15 endpoints) | Yes | No | No | No |
+| Shopify Store Products, Collections, Search, Suggestions and Recommendations for any store built on Shopify (8 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -11323,6 +11324,96 @@ makes, and the category tree held 16 root categories, the largest
 Accessories with 665,720 listings. Failed calls and refused inputs are
 not charged; a not-found is charged.
 
+### 209. Any store built on Shopify -- store, products, collections, search and recommendations
+
+Any store built on Shopify, read by its domain (`domain`, the bare
+hostname such as example.com or shop.example.com, required first on
+every endpoint; IP addresses, localhost, internal names, paths, ports
+and users are refused before any call and not charged). Scavio is not
+affiliated with Shopify; each store's own terms apply. The store's
+identity (name, city, province, country, primary currency, the countries
+it ships to, its published product and collection counts; Shopify
+reports large catalogs as 25000+), its catalog newest published first
+(up to 250 a page; `page` times `limit` at most 25,000), one product by
+`handle` or product `url` (variants with price, compare-at price,
+availability, SKU, barcode and weight), its published collections
+(`products_count` is the store's own figure and can be higher than what
+the collection lists), one collection's products in the store's default
+order or one of 8 sorts (sorted pages follow the store's theme, often 16
+to 24 rows), the store's own search (sorts, `available_only`,
+`price_min` and `price_max` in the store's currency; no total, about the
+first 1,000 results, `page` up to 100), its search-box suggestions (up
+to 10 products, collections and queries, no paging) and the products it
+recommends with one product (by `product_id` or `handle`, up to 10).
+Prices and compare-at prices as shown by the store; availability true or
+false only, never a stock count. `country` (a 2-letter code) on every
+endpoint asks for that market: the store answers in the currency it
+prices that market in, and a country the store does not serve falls back
+silently to its primary market, so read `market.currency` for what you
+got; without `country` the answer is what a visitor from the United
+States sees. A store whose storefront is a custom site answers search
+and sorted collection pages with a charged 422, and its product
+availability can be null with a note. Not a Shopify store (400),
+password protected (403), not found (404) and a catalog that cannot be
+read (422) are charged; refused inputs and failed calls are not. Reviews
+are not offered (stores run them through separate review apps).
+Shopify's Admin API needs the store owner's access, and its Storefront
+API needs a token issued by each store. Namespace `shopify`, 8 endpoints:
+`store`, `products`, `product`, `collections`, `collection_products`,
+`search`, `suggestions`, `recommendations`. Credits: 1 per call. The
+request timeout is raised to at least 180s. See the [Shopify store API
+page](https://scavio.dev/shopify-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/shopify-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+sh = client.shopify
+store = sh.store("www.leatherman.com")["data"]
+info = store["store"]
+print(info["name"], info["city"], info["country"], info["currency"], len(info["ships_to_countries"]))
+print(info["published_products"], info["published_collections_count"], store["catalog_readable"])
+latest = sh.products("shop.pbs.org", limit=5)["data"]
+print(latest["count"], latest["has_more"], latest["market"]["currency"])
+for p in latest["products"][:2]:
+    print(p["title"], p["price_min"], p["available"], p["variant_count"])
+product = sh.product("www.leatherman.com", "curl")["data"]["product"]
+print(product["id"], product["title"], product["product_type"], product["price_min"], product["available"])
+v = product["variants"][0]
+print(v["title"], v["sku"], v["barcode"], v["price"], v["available"], v["weight"], v["weight_unit"])
+cols = sh.collections("www.leatherman.com", limit=10)["data"]
+print(cols["count"], cols["has_more"], [(c["handle"], c["products_count"]) for c in cols["collections"][:3]])
+ranked = sh.collection_products("www.leatherman.com", "multi-tools", sort="price-ascending")["data"]
+print(ranked["order"], ranked["count"], ranked["has_more"])
+print([(p["title"], p["variant_title"], p["price"]) for p in ranked["products"][:3]])
+found = sh.search("www.leatherman.com", "knife")["data"]
+print(found["count"], found["has_more"], [(p["title"], p["price"]) for p in found["products"][:2]])
+hints = sh.suggestions("www.leatherman.com", "knife", limit=5)["data"]
+print([p["title"] for p in hints["products"]], [c["handle"] for c in hints["collections"]], [q["text"] for q in hints["queries"]])
+recs = sh.recommendations("www.leatherman.com", 7818495262813)["data"]
+print(recs["count"], [(p["title"], p["price"], p["available"]) for p in recs["products"][:3]])
+```
+
+Captured in December 2026, without `country`: www.leatherman.com is
+Leatherman, in Portland, US, priced in USD, shipping to 28 countries,
+with 124 published products and 74 published collections, its catalog
+readable. The newest products on shop.pbs.org (5 a page) began with the
+PBS 1970s Single Color Garment Dyed Shirt at USD 29.99 (available, 6
+variants). The Curl (product 7818495262813, a Multi-Tool) was USD 89.95
+and not available; its one variant, Stainless Steel, had SKU 832930,
+barcode 037447007521 and weighed 212.62 g. The first 10 collections
+began with adventure-gift-guide (4 products by the store's count) and
+all (120). The multi-tools collection by price-ascending gave 24
+products on page 1, led by the Leatherman Gift Card at USD 10 ($10.00),
+then Rev and Wingman at USD 44.95 and 49.95. A store search for "knife"
+gave 16 rows on page 1, led by the Skeletool KB at USD 39.95. The
+suggestions for "knife" were 3 products led by Knifeless Rebar, the
+collection folding-knife and the query "knifeless rebar". The store
+recommended 5 products with the Curl, led by Rebar at USD 99.95. Failed
+calls and refused inputs are not charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -11618,6 +11709,7 @@ Scavio works with popular AI/LLM frameworks:
 | Grailed (`grailed`) | `search`, `listing`, `similar`, `seller_sales`, `seller`, `seller_listings`, `designer`, `category`, `designers`, `categories`; one global storefront, prices in USD as shown by Grailed; `search` 40 a page up to page 25; `listing` and `similar` by `listing_id` or `url`; `seller` and `seller_listings` by `seller_id`, `listing_id` or `url`; `seller_sales` by `seller_id`, 25 rated sales a page; first 30 of a seller's listings, first 40 of a designer or category page | 1; `search` pages 6-25 2 to 5 by page band; `seller_listings` by `seller_id` 2 |
 | Curtsy (`curtsy`) | `search`, `product`, `similar`, `brand`, `category`, `collection`, `closet`, `seller_reviews`, `brands`, `categories`, `suggestions`, `trending`; US listings in USD as shown by Curtsy, `price_with_fees` the price with Curtsy's buyer fee as shown by Curtsy; 24 listings a page up to page 100, no totals (`has_more`); `product` and `similar` by `id` or `url`; `collection` by `id` and `slug` or `url`; `closet` and `seller_reviews` by `seller_id`; sellers by id with public stats only; no sold listings | 1; `product` with `include_comments` 2 |
 | Reverb (`reverb`) | `search`, `listing`, `product`, `product_listings`, `price_guide_search`, `price_guide`, `price_guide_transactions`, `price_guide_history`, `shop`, `shop_listings`, `seller_feedback`, `product_reviews`, `suggestions`, `brands`, `categories`; one global store priced for the buyer by `currency` (USD, GBP, EUR, JPY, AUD, CAD), `shipping_region` and `language`; `search` 60 a page up to page 166; `listing` by `id` or `url`; `product`, `product_listings`, `shop`, `shop_listings` and `seller_feedback` by `slug` or `url`; `product_reviews` by `product_id`, `slug` or `url`; Price Guide by `price_guide_id`, Reverb's estimated value as shown by Reverb; private shops by shop id and slug only | 1; `listing` 2 (1 sold or ended), `shop` and `seller_feedback` 2, `product_reviews` by `slug` or `url` 2 |
+| Shopify stores (`shopify`) | `store`, `products`, `product`, `collections`, `collection_products`, `search`, `suggestions`, `recommendations`; any store built on Shopify by its bare `domain` (required first); `country` on every endpoint for one market, `market.currency` the currency the store answered in; `products` and `collections` up to 250 a page, `page` times `limit` at most 25,000; `product` by `handle` or `url`; `collection_products` in the store's order or one of 8 sorts; `search` up to page 100, no total; `suggestions` and `recommendations` up to 10; `recommendations` by `product_id` or `handle`; availability true or false only | 1 |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -11720,6 +11812,14 @@ for field-level details.
   values are Reverb's estimated value as shown by Reverb; private shops by
   shop id and storefront slug only, never who left feedback or a review.
   The request timeout is raised to at least 180s on every `reverb`
+  endpoint. No other method changed.
+- **New namespace** (sync and async), 8 endpoints: `shopify` (any store
+  built on Shopify, by its `domain`: store, products, product,
+  collections, collection_products, search, suggestions,
+  recommendations; 1 credit each). Prices and compare-at prices as shown
+  by the store, in the currency the store answered in for `country`;
+  availability true or false only. Not affiliated with Shopify. The
+  request timeout is raised to at least 180s on every `shopify`
   endpoint. No other method changed.
 
 ### Changed in 0.121.0

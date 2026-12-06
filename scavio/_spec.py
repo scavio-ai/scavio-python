@@ -65904,6 +65904,491 @@ _REVERB_ENDPOINTS: tuple[Endpoint, ...] = (
     ),
 )
 
+# ====== gap batch 15 2026-12-06: Shopify stores ======
+# From backend src/routes/shopify.ts (each OpenAPI description is the summary and each schema field description
+# the param doc, verbatim; the client-timeout sentence dropped, the bill line read as "Costs 1 credit", the store's
+# internal Shopify hostname field left out) and src/lib/credit-costs.ts shopifyCreditCost (1 credit on every
+# endpoint). Any store built on Shopify, by its bare domain (required first on every endpoint). Timeout floor 180 s.
+# product takes handle or url, recommendations product_id or handle (one_of; with both, handle / product_id wins).
+
+_SHOPIFY_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="shopify_store",
+        namespace="shopify",
+        method="store",
+        http="POST",
+        path="/api/v1/shopify/store",
+        summary=(
+            "The store's identity: domain, store {shop_id, name, domain, url, description, city, "
+            "province, country, currency (primary), ships_to_countries, published_products {count, "
+            "label, capped} (Shopify reports large catalogs as 25000+), published_collections_count},"
+            " catalog_readable, market {requested_country, country (the market the store answered, "
+            "when it says), currency (the currency the answer is priced in)}, notes. Any store built "
+            "on Shopify, by its domain. Scavio reads the store's public pages on request; each "
+            "store's own terms apply. Not affiliated with Shopify. Refused inputs and failed calls "
+            "are not charged; a store that is not on Shopify (400 not_shopify_store), password "
+            "protected (403), a not-found (404) or a catalog that cannot be read (422) is charged."
+        ),
+        params=(
+            Param(
+                "domain",
+                "str",
+                required=True,
+                doc=(
+                    "The store's domain, bare (example.com or shop.example.com); a leading https:// "
+                    "and a trailing / are accepted. No path, query, port or user; IP addresses, "
+                    "localhost and internal names are refused."
+                ),
+            ),
+            Param(
+                "country",
+                "Optional[str]",
+                doc=(
+                    "Two-letter country (ISO 3166-1 alpha-2) to price for, when the store sells to "
+                    "that country as a separate market. A store that does not answers its primary "
+                    "market: market.currency says what you got."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="shopify_products",
+        namespace="shopify",
+        method="products",
+        http="POST",
+        path="/api/v1/shopify/products",
+        summary=(
+            "The store's catalog, newest published first, up to 250 per page: domain, market "
+            "{requested_country, country (the market the store answered, when it says), currency (the"
+            " currency the answer is priced in)}, page, limit, count, has_more, products [{position, "
+            "id, handle, title, vendor, product_type, tags, url, available, currency, price_min, "
+            "price_max, compare_at_price_min, compare_at_price_max, published_at, created_at, "
+            "updated_at, image, image_count, options [{name, values}], variant_count, variants [{id, "
+            "title, options, sku, available, price, compare_at_price, grams, requires_shipping, "
+            "taxable}]}], notes. Shopify lists the newest 25,000 products at most (page * limit "
+            "refused above 25,000 before any call). Prices and compare-at prices as shown by the "
+            "store; availability true / false only (no stock counts). Any store built on Shopify, by "
+            "its domain. Scavio reads the store's public pages on request; each store's own terms "
+            "apply. Not affiliated with Shopify. Refused inputs and failed calls are not charged; a "
+            "store that is not on Shopify (400 not_shopify_store), password protected (403), a "
+            "not-found (404) or a catalog that cannot be read (422) is charged."
+        ),
+        params=(
+            Param(
+                "domain",
+                "str",
+                required=True,
+                doc=(
+                    "The store's domain, bare (example.com or shop.example.com); a leading https:// "
+                    "and a trailing / are accepted. No path, query, port or user; IP addresses, "
+                    "localhost and internal names are refused."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1+). page * limit must stay within 25000.",
+            ),
+            Param(
+                "limit",
+                "Optional[int]",
+                doc="Rows per page (1-250, default 50).",
+            ),
+            Param(
+                "country",
+                "Optional[str]",
+                doc=(
+                    "Two-letter country (ISO 3166-1 alpha-2) to price for, when the store sells to "
+                    "that country as a separate market. A store that does not answers its primary "
+                    "market: market.currency says what you got."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="shopify_product",
+        namespace="shopify",
+        method="product",
+        http="POST",
+        path="/api/v1/shopify/product",
+        summary=(
+            "One product by handle or link: domain, requested_handle, market {requested_country, "
+            "country (the market the store answered, when it says), currency (the currency the answer"
+            " is priced in)}, product {id, handle, title, url, vendor, product_type, tags, "
+            "description (plain text), available, currency, price_min, price_max, "
+            "compare_at_price_min, compare_at_price_max, created_at, published_at, updated_at, "
+            "options, images [{src, width, height, alt}], variant_count, variants [{id, title, "
+            "options, sku, barcode, available, price, compare_at_price, currency, weight, "
+            "weight_unit, grams, requires_shipping, taxable, quantity_rule, image_id}], "
+            "requires_selling_plan, selling_plan_groups [{name, plans}]}, notes. available is null "
+            "when the store does not show it on this answer. An unknown handle is a charged 404. "
+            "Prices and compare-at prices as shown by the store; availability true / false only (no "
+            "stock counts). Any store built on Shopify, by its domain. Scavio reads the store's "
+            "public pages on request; each store's own terms apply. Not affiliated with Shopify. "
+            "Refused inputs and failed calls are not charged; a store that is not on Shopify (400 "
+            "not_shopify_store), password protected (403), a not-found (404) or a catalog that cannot"
+            " be read (422) is charged."
+        ),
+        params=(
+            Param(
+                "domain",
+                "str",
+                required=True,
+                doc=(
+                    "The store's domain, bare (example.com or shop.example.com); a leading https:// "
+                    "and a trailing / are accepted. No path, query, port or user; IP addresses, "
+                    "localhost and internal names are refused."
+                ),
+            ),
+            Param(
+                "handle",
+                "Optional[str]",
+                positional=True,
+                doc="The product's handle, as in its link (/products/<handle>).",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc="A product link on the same store, instead of handle.",
+            ),
+            Param(
+                "country",
+                "Optional[str]",
+                doc=(
+                    "Two-letter country (ISO 3166-1 alpha-2) to price for, when the store sells to "
+                    "that country as a separate market. A store that does not answers its primary "
+                    "market: market.currency says what you got."
+                ),
+            ),
+        ),
+        one_of=(("handle", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="shopify_collections",
+        namespace="shopify",
+        method="collections",
+        http="POST",
+        path="/api/v1/shopify/collections",
+        summary=(
+            "The store's published collections, up to 250 per page: domain, page, limit, count, "
+            "has_more, collections [{position, id, handle, title, url, description, products_count "
+            "(the store's own figure: it can be higher than what the collection lists), published_at,"
+            " updated_at, image}], notes. Any store built on Shopify, by its domain. Scavio reads the"
+            " store's public pages on request; each store's own terms apply. Not affiliated with "
+            "Shopify. Refused inputs and failed calls are not charged; a store that is not on Shopify"
+            " (400 not_shopify_store), password protected (403), a not-found (404) or a catalog that "
+            "cannot be read (422) is charged."
+        ),
+        params=(
+            Param(
+                "domain",
+                "str",
+                required=True,
+                doc=(
+                    "The store's domain, bare (example.com or shop.example.com); a leading https:// "
+                    "and a trailing / are accepted. No path, query, port or user; IP addresses, "
+                    "localhost and internal names are refused."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1+). page * limit must stay within 25000.",
+            ),
+            Param(
+                "limit",
+                "Optional[int]",
+                doc="Rows per page (1-250, default 50).",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="shopify_collection_products",
+        namespace="shopify",
+        method="collection_products",
+        http="POST",
+        path="/api/v1/shopify/collection-products",
+        summary=(
+            "One collection's products by handle. Without sort: the collection's default order, up to"
+            " 250 per page, full rows [{position, id, handle, title, vendor, product_type, tags, url,"
+            " available, currency, price_min, price_max, compare_at_price_min, compare_at_price_max, "
+            "published_at, created_at, updated_at, image, image_count, options [{name, values}], "
+            "variant_count, variants [{id, title, options, sku, available, price, compare_at_price, "
+            "grams, requires_shipping, taxable}]}]. With sort (manual, best-selling, title-ascending,"
+            " title-descending, price-ascending, price-descending, created-ascending, "
+            "created-descending): the store's own collection page in that order, one row per product "
+            "[{position, product_id, variant_id, handle, title, variant_title, vendor, product_type, "
+            "sku, price, currency, image, url}], the number per page set by the store's theme (often "
+            "16 to 24). Returns domain, handle, collection, order, page, count, has_more, market "
+            "{requested_country, country (the market the store answered, when it says), currency (the"
+            " currency the answer is priced in)}, products, notes. An unknown collection is a charged"
+            " 404. Prices and compare-at prices as shown by the store; availability true / false only"
+            " (no stock counts). Any store built on Shopify, by its domain. Scavio reads the store's "
+            "public pages on request; each store's own terms apply. Not affiliated with Shopify. "
+            "Refused inputs and failed calls are not charged; a store that is not on Shopify (400 "
+            "not_shopify_store), password protected (403), a not-found (404) or a catalog that cannot"
+            " be read (422) is charged."
+        ),
+        params=(
+            Param(
+                "domain",
+                "str",
+                required=True,
+                doc=(
+                    "The store's domain, bare (example.com or shop.example.com); a leading https:// "
+                    "and a trailing / are accepted. No path, query, port or user; IP addresses, "
+                    "localhost and internal names are refused."
+                ),
+            ),
+            Param(
+                "handle",
+                "str",
+                required=True,
+                doc=(
+                    "The collection's handle (collections[].handle, or /collections/<handle> in its "
+                    "link)."
+                ),
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["manual", "best-selling", "title-ascending", "title-descending", "price-ascending", "price-descending", "created-ascending", "created-descending"]]',
+                doc=(
+                    "Order: manual, best-selling, title-ascending, title-descending, price-ascending,"
+                    " price-descending, created-ascending, created-descending. Without sort: the "
+                    "collection's default order with limit per page."
+                ),
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1+). Without sort page * limit must stay within 25000; with sort, 1-100.",
+            ),
+            Param(
+                "limit",
+                "Optional[int]",
+                doc=(
+                    "Rows per page without sort (1-250, default 50). With sort the store's own page "
+                    "size applies."
+                ),
+            ),
+            Param(
+                "country",
+                "Optional[str]",
+                doc=(
+                    "Two-letter country (ISO 3166-1 alpha-2) to price for, when the store sells to "
+                    "that country as a separate market. A store that does not answers its primary "
+                    "market: market.currency says what you got."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="shopify_search",
+        namespace="shopify",
+        method="search",
+        http="POST",
+        path="/api/v1/shopify/search",
+        summary=(
+            "The store's own product search, with sort, available_only and a price range (store "
+            "currency): domain, query, page, sort, filters, count, has_more, market "
+            "{requested_country, country (the market the store answered, when it says), currency (the"
+            " currency the answer is priced in)}, products [{position, product_id, variant_id, "
+            "handle, title, variant_title, vendor, product_type, sku, price, currency, image, url}], "
+            "notes. The number per page is set by the store's theme (often 16 to 24); stores show no "
+            "total and a search reaches about the first 1,000 results. Stores whose storefront is a "
+            "custom site answer 422 page_not_readable. Prices and compare-at prices as shown by the "
+            "store; availability true / false only (no stock counts). Any store built on Shopify, by "
+            "its domain. Scavio reads the store's public pages on request; each store's own terms "
+            "apply. Not affiliated with Shopify. Refused inputs and failed calls are not charged; a "
+            "store that is not on Shopify (400 not_shopify_store), password protected (403), a "
+            "not-found (404) or a catalog that cannot be read (422) is charged."
+        ),
+        params=(
+            Param(
+                "domain",
+                "str",
+                required=True,
+                doc=(
+                    "The store's domain, bare (example.com or shop.example.com); a leading https:// "
+                    "and a trailing / are accepted. No path, query, port or user; IP addresses, "
+                    "localhost and internal names are refused."
+                ),
+            ),
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Keywords, as typed in the store's search box.",
+            ),
+            Param(
+                "page",
+                "Optional[int]",
+                doc="Page (1-100); the number per page is the store's own.",
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "price-ascending", "price-descending", "title-ascending", "title-descending", "created-ascending", "created-descending"]]',
+                doc=(
+                    "Order: relevance, price-ascending, price-descending, title-ascending, "
+                    "title-descending, created-ascending, created-descending (default relevance)."
+                ),
+            ),
+            Param(
+                "available_only",
+                "Optional[bool]",
+                doc="true: only products the store shows as available.",
+            ),
+            Param(
+                "price_min",
+                "Optional[float]",
+                doc="Lowest price, in the store's currency.",
+            ),
+            Param(
+                "price_max",
+                "Optional[float]",
+                doc="Highest price, in the store's currency.",
+            ),
+            Param(
+                "country",
+                "Optional[str]",
+                doc=(
+                    "Two-letter country (ISO 3166-1 alpha-2) to price for, when the store sells to "
+                    "that country as a separate market. A store that does not answers its primary "
+                    "market: market.currency says what you got."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="shopify_suggestions",
+        namespace="shopify",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/shopify/suggestions",
+        summary=(
+            "The store's search-box suggestions for the start of a search, up to 10 per type, no "
+            "paging: domain, query, limit, market {requested_country, country (the market the store "
+            "answered, when it says), currency (the currency the answer is priced in)}, count, "
+            "products [{position, id, handle, title, vendor, product_type, available, price, "
+            "price_min, price_max, compare_at_price_min, compare_at_price_max, image, url}], "
+            "collections [{position, id, handle, title, url}], queries [{position, text}], notes. "
+            "Prices and compare-at prices as shown by the store; availability true / false only (no "
+            "stock counts). Any store built on Shopify, by its domain. Scavio reads the store's "
+            "public pages on request; each store's own terms apply. Not affiliated with Shopify. "
+            "Refused inputs and failed calls are not charged; a store that is not on Shopify (400 "
+            "not_shopify_store), password protected (403), a not-found (404) or a catalog that cannot"
+            " be read (422) is charged."
+        ),
+        params=(
+            Param(
+                "domain",
+                "str",
+                required=True,
+                doc=(
+                    "The store's domain, bare (example.com or shop.example.com); a leading https:// "
+                    "and a trailing / are accepted. No path, query, port or user; IP addresses, "
+                    "localhost and internal names are refused."
+                ),
+            ),
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="The start of a search, as typed.",
+            ),
+            Param(
+                "limit",
+                "Optional[int]",
+                doc="Suggestions per type (1-10, default 10).",
+            ),
+            Param(
+                "country",
+                "Optional[str]",
+                doc=(
+                    "Two-letter country (ISO 3166-1 alpha-2) to price for, when the store sells to "
+                    "that country as a separate market. A store that does not answers its primary "
+                    "market: market.currency says what you got."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="shopify_recommendations",
+        namespace="shopify",
+        method="recommendations",
+        http="POST",
+        path="/api/v1/shopify/recommendations",
+        summary=(
+            "The products the store recommends with one product (its \"you may also like\"), up to 10, "
+            "by product_id or handle: domain, product_id, handle, market {requested_country, country "
+            "(the market the store answered, when it says), currency (the currency the answer is "
+            "priced in)}, count, products [{position, id, handle, title, vendor, product_type, "
+            "available, currency, price, price_min, price_max, compare_at_price, image, url, "
+            "variant_count}], notes. Prices and compare-at prices as shown by the store; availability"
+            " true / false only (no stock counts). Any store built on Shopify, by its domain. Scavio "
+            "reads the store's public pages on request; each store's own terms apply. Not affiliated "
+            "with Shopify. Refused inputs and failed calls are not charged; a store that is not on "
+            "Shopify (400 not_shopify_store), password protected (403), a not-found (404) or a "
+            "catalog that cannot be read (422) is charged."
+        ),
+        params=(
+            Param(
+                "domain",
+                "str",
+                required=True,
+                doc=(
+                    "The store's domain, bare (example.com or shop.example.com); a leading https:// "
+                    "and a trailing / are accepted. No path, query, port or user; IP addresses, "
+                    "localhost and internal names are refused."
+                ),
+            ),
+            Param(
+                "product_id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="The product's numeric id (products[].id or product.id).",
+            ),
+            Param(
+                "handle",
+                "Optional[str]",
+                doc="The product's handle, instead of product_id.",
+            ),
+            Param(
+                "limit",
+                "Optional[int]",
+                doc="Products (1-10, default 10).",
+            ),
+            Param(
+                "country",
+                "Optional[str]",
+                doc=(
+                    "Two-letter country (ISO 3166-1 alpha-2) to price for, when the store sells to "
+                    "that country as a separate market. A store that does not answers its primary "
+                    "market: market.currency says what you got."
+                ),
+            ),
+        ),
+        one_of=(("product_id", "handle"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -83576,6 +84061,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_GRAILED_ENDPOINTS,
     *_CURTSY_ENDPOINTS,
     *_REVERB_ENDPOINTS,
+    *_SHOPIFY_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -90627,6 +91113,7 @@ NAMESPACES: tuple[str, ...] = (
     "grailed",
     "curtsy",
     "reverb",
+    "shopify",
 )
 
 

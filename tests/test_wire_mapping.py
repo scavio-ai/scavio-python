@@ -17404,3 +17404,286 @@ def test_gap14_reverb_docstrings_state_the_credits(module):
         else:
             plural = "s" if credits != 1 else ""
             assert f"Costs {credits} credit{plural}. Returns" in doc, method
+
+
+# --- gap batch 15 2026-12-06: Shopify stores ---
+
+GAP15_SHOPIFY = {
+    "store": "store",
+    "products": "products",
+    "product": "product",
+    "collections": "collections",
+    "collection_products": "collection-products",
+    "search": "search",
+    "suggestions": "suggestions",
+    "recommendations": "recommendations",
+}
+GAP15_SHOPIFY_ONE_OF = {
+    "shopify_product": (("handle", "url"),),
+    "shopify_recommendations": (("product_id", "handle"),),
+}
+
+
+def test_gap15_shopify_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 180 s floor, one-of and copy rules."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "shopify"}
+    assert sorted(eps) == sorted(GAP15_SHOPIFY)
+    for method, segment in GAP15_SHOPIFY.items():
+        ep = eps[method]
+        assert ep.key == f"shopify_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/shopify/{segment}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.min_timeout == 180.0, ep.key
+        assert tuple(tuple(g) for g in ep.one_of) == GAP15_SHOPIFY_ONE_OF.get(ep.key, ()), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset|machine learning)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        banned_words = (
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "allow a",
+            "scrape.do",
+            "myshopify",
+            "header",
+            "official",
+            "stock count",
+            "deep link",
+            "billed on",
+        )
+        for word in banned_words:
+            assert word not in text or (word == "stock count" and "no stock counts" in text), (
+                ep.key,
+                word,
+            )
+        assert "any store built on shopify, by its domain" in text, ep.key
+        assert "not affiliated with shopify" in text, ep.key
+
+
+def test_gap15_shopify_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "shopify"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    for ep in eps.values():
+        assert ep.params[0].name == "domain", ep.key
+        assert ann(ep, "domain") == "str", ep.key
+    assert req(eps["collection_products"]) == ["domain", "handle"]
+    assert req(eps["search"]) == ["domain", "query"]
+    assert req(eps["suggestions"]) == ["domain", "query"]
+    for method in ("store", "products", "product", "collections", "recommendations"):
+        assert req(eps[method]) == ["domain"], method
+    assert eps["product"].positional_optional_params[0].name == "handle"
+    assert eps["recommendations"].positional_optional_params[0].name == "product_id"
+    assert names(eps["store"]) == {"domain", "country"}
+    assert names(eps["products"]) == {"domain", "page", "limit", "country"}
+    assert names(eps["product"]) == {"domain", "handle", "url", "country"}
+    assert names(eps["collections"]) == {"domain", "page", "limit"}
+    assert names(eps["collection_products"]) == {
+        "domain",
+        "handle",
+        "sort",
+        "page",
+        "limit",
+        "country",
+    }
+    assert names(eps["search"]) == {
+        "domain",
+        "query",
+        "page",
+        "sort",
+        "available_only",
+        "price_min",
+        "price_max",
+        "country",
+    }
+    assert names(eps["suggestions"]) == {"domain", "query", "limit", "country"}
+    assert names(eps["recommendations"]) == {"domain", "product_id", "handle", "limit", "country"}
+    assert ann(eps["recommendations"], "product_id") == "Optional[Union[str, int]]"
+    assert ann(eps["search"], "available_only") == "Optional[bool]"
+    assert ann(eps["search"], "price_min") == "Optional[float]"
+    collection_sorts = (
+        '"manual", "best-selling", "title-ascending", "title-descending", "price-ascending", '
+        '"price-descending", "created-ascending", "created-descending"'
+    )
+    assert ann(eps["collection_products"], "sort") == f"Optional[Literal[{collection_sorts}]]"
+    search_sorts = (
+        '"relevance", "price-ascending", "price-descending", "title-ascending", '
+        '"title-descending", "created-ascending", "created-descending"'
+    )
+    assert ann(eps["search"], "sort") == f"Optional[Literal[{search_sorts}]]"
+
+
+GAP15_SHOPIFY_WIRE = [
+    ("store", {"domain": "www.leatherman.com"}),
+    ("store", {"domain": "www.leatherman.com", "country": "GB"}),
+    ("products", {"domain": "shop.pbs.org", "limit": 5}),
+    ("products", {"domain": "shop.pbs.org", "page": 3, "limit": 250, "country": "CA"}),
+    ("product", {"domain": "www.leatherman.com", "handle": "curl"}),
+    (
+        "product",
+        {"domain": "www.leatherman.com", "url": "https://www.leatherman.com/products/curl"},
+    ),
+    ("collections", {"domain": "www.leatherman.com", "limit": 10}),
+    ("collections", {"domain": "www.leatherman.com", "page": 2, "limit": 250}),
+    ("collection_products", {"domain": "www.leatherman.com", "handle": "multi-tools"}),
+    (
+        "collection_products",
+        {
+            "domain": "www.leatherman.com",
+            "handle": "multi-tools",
+            "sort": "price-ascending",
+            "page": 2,
+            "country": "DE",
+        },
+    ),
+    ("search", {"domain": "www.leatherman.com", "query": "knife"}),
+    (
+        "search",
+        {
+            "domain": "www.leatherman.com",
+            "query": "knife",
+            "page": 2,
+            "sort": "price-descending",
+            "available_only": True,
+            "price_min": 20,
+            "price_max": 99.95,
+            "country": "AU",
+        },
+    ),
+    ("suggestions", {"domain": "www.leatherman.com", "query": "knife"}),
+    ("suggestions", {"domain": "www.leatherman.com", "query": "knife", "limit": 5}),
+    ("recommendations", {"domain": "www.leatherman.com", "product_id": 7818495262813}),
+    (
+        "recommendations",
+        {"domain": "www.leatherman.com", "handle": "curl", "limit": 5, "country": "GB"},
+    ),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs"), GAP15_SHOPIFY_WIRE)
+def test_gap15_shopify_wire(method, kwargs, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.shopify, method)(**kwargs)
+    assert seen == [(f"/api/v1/shopify/{GAP15_SHOPIFY[method]}", kwargs, 180.0)]
+
+
+def test_gap15_shopify_every_endpoint_has_a_wire_case():
+    assert {m for m, _ in GAP15_SHOPIFY_WIRE} == set(GAP15_SHOPIFY)
+
+
+def test_gap15_shopify_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    sh = ScavioClient(api_key="sk_test").shopify
+    sh.store("www.leatherman.com")
+    sh.products("shop.pbs.org", limit=5)
+    sh.product("www.leatherman.com", "curl")
+    sh.collections("www.leatherman.com", limit=10)
+    sh.collection_products("www.leatherman.com", "multi-tools", sort="price-ascending")
+    sh.search("www.leatherman.com", "knife")
+    sh.suggestions("www.leatherman.com", "knife", limit=5)
+    sh.recommendations("www.leatherman.com", 7818495262813)
+    lm = "www.leatherman.com"
+    assert seen == [
+        ("/api/v1/shopify/store", {"domain": lm}),
+        ("/api/v1/shopify/products", {"domain": "shop.pbs.org", "limit": 5}),
+        ("/api/v1/shopify/product", {"domain": lm, "handle": "curl"}),
+        ("/api/v1/shopify/collections", {"domain": lm, "limit": 10}),
+        (
+            "/api/v1/shopify/collection-products",
+            {"domain": lm, "handle": "multi-tools", "sort": "price-ascending"},
+        ),
+        ("/api/v1/shopify/search", {"domain": lm, "query": "knife"}),
+        ("/api/v1/shopify/suggestions", {"domain": lm, "query": "knife", "limit": 5}),
+        ("/api/v1/shopify/recommendations", {"domain": lm, "product_id": 7818495262813}),
+    ]
+
+
+def test_gap15_shopify_requires_domain_and_one_of():
+    client = ScavioClient(api_key="sk_test")
+    for method in GAP15_SHOPIFY:
+        with pytest.raises(TypeError):
+            getattr(client.shopify, method)()
+    with pytest.raises(ScavioError):
+        client.shopify.product("www.leatherman.com")
+    with pytest.raises(ScavioError):
+        client.shopify.recommendations("www.leatherman.com", limit=5)
+
+
+def test_gap15_shopify_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    client = AsyncScavioClient(api_key="sk_test")
+    asyncio.run(client.shopify.store("www.leatherman.com", country="GB"))
+    asyncio.run(client.shopify.product("www.leatherman.com", "curl"))
+    asyncio.run(client.shopify.recommendations("www.leatherman.com", handle="curl"))
+    assert seen == [
+        ("/api/v1/shopify/store", {"domain": "www.leatherman.com", "country": "GB"}, 180.0),
+        ("/api/v1/shopify/product", {"domain": "www.leatherman.com", "handle": "curl"}, 180.0),
+        (
+            "/api/v1/shopify/recommendations",
+            {"domain": "www.leatherman.com", "handle": "curl"},
+            180.0,
+        ),
+    ]
+
+
+def test_gap15_shopify_keeps_a_longer_client_timeout(monkeypatch):
+    seen: list[float] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(timeout)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ScavioClient(api_key="sk_test", timeout=300.0).shopify.product("www.leatherman.com", "curl")
+    assert seen == [300.0]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap15_shopify_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_ShopifyNamespace", None) or mod._AsyncShopifyNamespace
+    for method in GAP15_SHOPIFY:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert "Not affiliated with Shopify" in doc, method
