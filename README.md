@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -184,6 +184,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Shopify Store Products, Collections, Search, Suggestions and Recommendations for any store built on Shopify (8 endpoints) | Yes | No | No | No |
 | Hot Topic and BoxLunch Products, Categories, Stores, Store Stock and Reviews (8 endpoints) | Yes | No | No | No |
 | Spencer's and Spirit Halloween Products, Categories, Stores, Store Stock and Reviews (8 endpoints) | Yes | No | No | No |
+| Party City Products, Collections, Store Pickup, Stores, Reviews and Promotions (9 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -11600,6 +11601,95 @@ reviews and 84 ratings averaging 4.99 in 13 pages, the newest dated
 2026-05-09 from a verified buyer. Failed calls and refused inputs are
 not charged; a not-found is charged.
 
+### 212. Party supplies -- Party City products, collections, store pickup and stores
+
+Party City today is partycity.com: an online store (US only, prices in
+USD) with pickup at franchise stores and Party City at Staples
+locations. Party City's own product search, 24 a page, sorted by
+relevance or price, with `in_stock` and facet `filters` (occasion,
+themes, characters, color, material and more; keys and values from an
+answer's `facets`, one value or up to 5 per key, up to 6 keys) and the
+total the site states (the search reaches about the first 1,000
+results); the search box's suggestions (products, collections and
+queries); one product by `handle` or product `url` with every variant
+(sku, which is Party City's item number, UPC barcode where listed,
+price, `compare_at_price` and online availability); the published
+collections (categories, themes, occasions, characters) with their
+product counts; one collection's products in its default order (up to
+250 a page) or in one of 8 sorts as the site's own collection page
+shows it (36 a page when measured); store pickup for one variant
+(`variant_id`, or a product `handle` / `url` with `sku`): the franchise
+stores the site lists with its own availability text, address and
+business phone, with no unit counts or store prices, and the list order
+carries no meaning; locations from the store locator (Party City at
+Staples shop-in-shops and franchise stores) by `zip` (the 3 nearest
+locator cities in the ZIP's state within 10, 25, 50 or 100 miles;
+locations across a state line are not included), by `state` (its
+cities), by `state` and `city` or by a locator link, with weekly hours
+and services; a product's rating summary and its first 5 reviews, never
+the reviewer's name, location or photos; and the site's current
+promotions with their own terms and dates. Prices are as shown by Party
+City; `compare_at_price` is the store's own struck-through price, never
+a saving Scavio computed. Namespace `partycity`, 9 endpoints: `search`,
+`suggestions`, `product`, `collections`, `collection_products`,
+`pickup`, `stores`, `reviews`, `deals`. Credits: 1 per call. The request
+timeout is raised to at least 180s (collection products, stores and
+reviews take up to 15, 15 and 40 seconds). See the [Party City API
+page](https://scavio.dev/partycity-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/partycity-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+pc = client.partycity
+found = pc.search("birthday balloons", filters={"occasion": "Birthday Party"})["data"]
+print(found["total"], found["count"], found["has_more"], [f["key"] for f in found["facets"]])
+for item in found["products"][:2]:
+    print(item["handle"], item["title"], item["price"], item["currency"], item["variant_id"])
+hints = pc.suggestions("plate")["data"]
+print([q["text"] for q in hints["queries"]], [p["title"] for p in hints["products"][:2]])
+product = pc.product("modern-birthday-latex-balloons-15ct")["data"]["product"]
+print(product["title"], product["price_min"], product["compare_at_price_min"], product["available"])
+print([(v["id"], v["sku"], v["barcode"], v["price"]) for v in product["variants"]])
+cols = pc.collections()["data"]
+print(cols["count"], [(c["handle"], c["products_count"]) for c in cols["collections"][:3]])
+rows = pc.collection_products("balloons", sort="price-ascending")["data"]
+print(rows["collection"]["title"], rows["count"], rows["has_more"])
+print([(r["title"], r["price"]) for r in rows["products"][:2]])
+pickup = pc.pickup("52439124738327")["data"]
+print(pickup["product_title"], pickup["variant_text"], pickup["count"])
+for s in pickup["stores"][:2]:
+    print(s["name"], s["city"], s["state"], s["pickup_available"], s["availability_text"])
+stores = pc.stores("75201", radius=25)["data"]
+print(stores["count"], [(s["store_id"], s["name"], s["city"], s["distance_mi"]) for s in stores["stores"]])
+reviews = pc.reviews("34in-number-balloon")["data"]
+print(reviews["review_count"], reviews["average_rating"], reviews["star_distribution"])
+print([(r["rating"], r["created_at"], r["verified_buyer"]) for r in reviews["reviews"]])
+deals = pc.deals()["data"]
+print(deals["count"], [(d["title"], d["valid_text"]) for d in deals["deals"]])
+```
+
+Captured in December 2026: a search for "birthday balloons" with the
+occasion filter Birthday Party gave a total of 695, 24 on the first
+page with 16 facets; its first row, Black, Gold & White Better With Age
+Birthday Latex Balloons, 12in, 15ct, was USD 6. The suggestions for
+"plate" were 5 queries led by "plate plates", 4 products and 1
+collection. The Modern Birthday Latex Balloons, 15ct, had one variant
+(sku AM111402-PC, UPC 192937557624) at USD 6 with no struck-through
+price, available online. There were 208 published collections. The
+Balloons collection by price-ascending gave 36 rows on page 1 with more
+to come, led by Adhesive Balloons Tabs, 0.5in, 100pc at USD 1. Pickup
+for variant 52439124738327 (34in Number (0-9) Balloon, Color: White
+Gold, Number: 0) listed 5 franchise stores, the first Balcones Woods in
+Austin, TX, "Pickup available, usually ready within 2 hours". Within 25
+miles of ZIP 75201 there were 5 locations, nearest Party City at
+Staples Dallas (store S1750) at 5.9 miles. The 34in Number Balloon had
+4 reviews averaging 3. The promotions page listed 3 offers, the first
+valid from November 9, 2026 through December 31, 2026. Failed calls and
+refused inputs are not charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -11898,6 +11988,7 @@ Scavio works with popular AI/LLM frameworks:
 | Shopify stores (`shopify`) | `store`, `products`, `product`, `collections`, `collection_products`, `search`, `suggestions`, `recommendations`; any store built on Shopify by its bare `domain` (required first); `country` on every endpoint for one market, `market.currency` the currency the store answered in; `products` and `collections` up to 250 a page, `page` times `limit` at most 25,000; `product` by `handle` or `url`; `collection_products` in the store's order or one of 8 sorts; `search` up to page 100, no total; `suggestions` and `recommendations` up to 10; `recommendations` by `product_id` or `handle`; availability true or false only | 1 |
 | Hot Topic + BoxLunch (`hottopic`) | `search`, `category`, `categories`, `product`, `suggestions`, `stores`, `store_stock`, `reviews`; `brand` hottopic (default) or boxlunch on every endpoint, ids per brand; US store, prices in USD as shown by Hot Topic / BoxLunch, promotions as the site's own text; `search` and `category` up to 120 a page with the site's six sorts and filters; `category` by `path`, `url` or `category_id`; `product`, `store_stock` and `reviews` by `pid` or `url`; `stores` and `store_stock` by `zip` or `latitude` and `longitude`; store availability without unit counts; the newest 8 reviews, never who wrote them | 1 |
 | Spencer's + Spirit Halloween (`spencers`) | `search`, `category`, `categories`, `product`, `suggestions`, `stores`, `store_stock`, `reviews`; `brand` spencers (default) or spirithalloween on every endpoint, ids per brand; US store, prices in USD as shown by Spencer's / Spirit Halloween, promotions as the site's own text; `search` and `category` 24 or 48 a page with the site's six sorts, facet `filters` and `in_stock`; `category` by `path`, `url` or `category_id`; `product`, `store_stock` and `reviews` by `product_id` or `url`; `stores` by `zip`, `state` (with `city`) or `url`; `store_stock` by `zip` or `address`, exact units per variant at one store; Spirit Halloween stores are seasonal; reviews 6 a page up to page 10, never who wrote them | 1 |
+| Party City (`partycity`) | `search`, `suggestions`, `product`, `collections`, `collection_products`, `pickup`, `stores`, `reviews`, `deals`; partycity.com, an online store (US only, USD) with pickup at franchise stores and Party City at Staples locations; prices and `compare_at_price` as shown by Party City, online availability without unit counts; `search` 24 a page, sorted by relevance or price, facet `filters` and `in_stock`; `product` and `reviews` by `handle` or `url`; `collection_products` by collection `handle`, default order up to 250 a page or one of 8 sorts (the site's own page, 36 when measured); `pickup` by `variant_id` or `handle` / `url` with `sku`, franchise stores with the site's own availability text, no unit counts or store prices; `stores` by `zip`, `state` (with `city`) or `url`; `reviews` first 5 only, never who wrote them; `deals` the site's current promotions as shown | 1 |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -12026,6 +12117,14 @@ for field-level details.
   Halloween stores are seasonal; reviews never name who wrote them. The
   request timeout is raised to at least 180s on every `spencers`
   endpoint. No other method changed.
+- **New namespace** (sync and async), 9 endpoints: `partycity` (Party
+  City: search, suggestions, product, collections, collection_products,
+  pickup, stores, reviews, deals; 1 credit each). partycity.com, an
+  online store (US only, USD) with pickup at franchise stores and Party
+  City at Staples locations; prices and `compare_at_price` as shown by
+  Party City; store pickup without unit counts or store prices; reviews
+  never name who wrote them. The request timeout is raised to at least
+  180s on every `partycity` endpoint. No other method changed.
 
 ### Changed in 0.121.0
 

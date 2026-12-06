@@ -18259,3 +18259,277 @@ def test_gap16_spencers_docstrings_state_the_credits(module):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
         assert "Spencer's and Spirit Halloween" in doc, method
+
+
+# --- gap batch 16 2026-12-06: Party City ---
+
+GAP16_PARTYCITY = {
+    "search": "search",
+    "suggestions": "suggestions",
+    "product": "product",
+    "collections": "collections",
+    "collection_products": "collection-products",
+    "pickup": "pickup",
+    "stores": "stores",
+    "reviews": "reviews",
+    "deals": "deals",
+}
+GAP16_PARTYCITY_ONE_OF = {
+    "partycity_product": (("handle", "url"),),
+    "partycity_pickup": (("variant_id", "handle", "url"),),
+    "partycity_stores": (("zip", "state", "url"),),
+    "partycity_reviews": (("handle", "url"),),
+}
+
+
+def test_gap16_partycity_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 180 s floor, one-of and copy rules."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "partycity"}
+    assert sorted(eps) == sorted(GAP16_PARTYCITY)
+    for method, segment in GAP16_PARTYCITY.items():
+        ep = eps[method]
+        assert ep.key == f"partycity_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/partycity/{segment}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.min_timeout == 180.0, ep.key
+        assert tuple(tuple(g) for g in ep.one_of) == GAP16_PARTYCITY_ONE_OF.get(ep.key, ()), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset|machine learning)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        for word in (
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "allow 180",
+            "answers take",
+            "official",
+            "saving",
+            "discount",
+            "cheap",
+            "700",
+            "chain",
+        ):
+            assert word not in text, (ep.key, word)
+        assert "party city (partycity.com): an online store, us only" in text, ep.key
+        assert "franchise stores and party city at staples locations" in text, ep.key
+        assert "scavio fetches the public page on request" in text, ep.key
+    assert "no unit counts or store prices" in eps["pickup"].summary.lower()
+    assert "36 when measured" in eps["collection_products"].summary
+    assert "first page only" in eps["reviews"].summary.lower()
+    assert "no reviewer names" in eps["reviews"].summary.lower()
+    assert "struck-through price" in eps["product"].summary
+    assert "the site's own words" in eps["deals"].summary
+
+
+def test_gap16_partycity_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "partycity"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def pos(ep):
+        return [p.name for p in ep.positional_optional_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    assert req(eps["search"]) == ["query"]
+    assert req(eps["suggestions"]) == ["query"]
+    assert req(eps["collection_products"]) == ["handle"]
+    for method in ("product", "collections", "pickup", "stores", "reviews", "deals"):
+        assert req(eps[method]) == [], method
+    assert pos(eps["product"]) == ["handle"]
+    assert pos(eps["pickup"]) == ["variant_id"]
+    assert pos(eps["stores"]) == ["zip"]
+    assert pos(eps["reviews"]) == ["handle"]
+    assert names(eps["search"]) == {"query", "page", "sort", "in_stock", "filters"}
+    assert names(eps["suggestions"]) == {"query", "limit"}
+    assert names(eps["product"]) == {"handle", "url"}
+    assert names(eps["collections"]) == {"page", "limit"}
+    assert names(eps["collection_products"]) == {"handle", "sort", "page", "limit"}
+    assert names(eps["pickup"]) == {"variant_id", "handle", "url", "sku"}
+    assert names(eps["stores"]) == {"zip", "radius", "state", "city", "url"}
+    assert names(eps["reviews"]) == {"handle", "url"}
+    assert names(eps["deals"]) == set()
+    assert ann(eps["search"], "sort") == 'Optional[Literal["relevance", "price_asc", "price_desc"]]'
+    assert ann(eps["search"], "filters") == "Optional[dict[str, Union[str, list[str]]]]"
+    assert ann(eps["search"], "in_stock") == "Optional[bool]"
+    assert ann(eps["search"], "page") == "Optional[int]"
+    sorts = (
+        '"manual", "best-selling", "title-ascending", "title-descending", "price-ascending", '
+        '"price-descending", "created-ascending", "created-descending"'
+    )
+    assert ann(eps["collection_products"], "sort") == f"Optional[Literal[{sorts}]]"
+    assert ann(eps["stores"], "radius") == "Optional[Literal[10, 25, 50, 100]]"
+
+
+PC_HANDLE = "modern-birthday-latex-balloons-15ct"
+PC_URL = "https://www.partycity.com/products/modern-birthday-latex-balloons-15ct"
+GAP16_PARTYCITY_WIRE = [
+    ("search", {"query": "birthday balloons"}),
+    (
+        "search",
+        {
+            "query": "birthday balloons",
+            "page": 2,
+            "sort": "price_asc",
+            "in_stock": True,
+            "filters": {"occasion": "Birthday Party", "color": ["1", "2"]},
+        },
+    ),
+    ("suggestions", {"query": "plate"}),
+    ("suggestions", {"query": "balloon", "limit": 5}),
+    ("product", {"handle": PC_HANDLE}),
+    ("product", {"url": PC_URL}),
+    ("collections", {}),
+    ("collections", {"page": 2, "limit": 50}),
+    ("collection_products", {"handle": "balloons"}),
+    ("collection_products", {"handle": "balloons", "sort": "price-ascending", "page": 2}),
+    ("collection_products", {"handle": "balloons", "page": 3, "limit": 100}),
+    ("pickup", {"variant_id": "52439124738327"}),
+    ("pickup", {"handle": "34in-number-balloon", "sku": "AM1100055-19-NS"}),
+    ("pickup", {"url": PC_URL}),
+    ("stores", {"zip": "75201", "radius": 25}),
+    ("stores", {"state": "TX", "city": "Dallas"}),
+    ("stores", {"url": "https://stores.partycity.com/us/tx/dallas/"}),
+    ("reviews", {"handle": "34in-number-balloon"}),
+    ("reviews", {"url": PC_URL}),
+    ("deals", {}),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs"), GAP16_PARTYCITY_WIRE)
+def test_gap16_partycity_wire(method, kwargs, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.partycity, method)(**kwargs)
+    assert seen == [(f"/api/v1/partycity/{GAP16_PARTYCITY[method]}", kwargs, 180.0)]
+
+
+def test_gap16_partycity_every_endpoint_has_a_wire_case():
+    assert {m for m, _ in GAP16_PARTYCITY_WIRE} == set(GAP16_PARTYCITY)
+
+
+def test_gap16_partycity_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    pc = ScavioClient(api_key="sk_test").partycity
+    pc.search("birthday balloons", filters={"occasion": "Birthday Party"})
+    pc.suggestions("plate")
+    pc.product(PC_HANDLE)
+    pc.collections()
+    pc.collection_products("balloons", sort="price-ascending")
+    pc.pickup("52439124738327")
+    pc.stores("75201", radius=25)
+    pc.reviews("34in-number-balloon")
+    pc.deals()
+    assert seen == [
+        (
+            "/api/v1/partycity/search",
+            {"query": "birthday balloons", "filters": {"occasion": "Birthday Party"}},
+        ),
+        ("/api/v1/partycity/suggestions", {"query": "plate"}),
+        ("/api/v1/partycity/product", {"handle": PC_HANDLE}),
+        ("/api/v1/partycity/collections", {}),
+        (
+            "/api/v1/partycity/collection-products",
+            {"handle": "balloons", "sort": "price-ascending"},
+        ),
+        ("/api/v1/partycity/pickup", {"variant_id": "52439124738327"}),
+        ("/api/v1/partycity/stores", {"zip": "75201", "radius": 25}),
+        ("/api/v1/partycity/reviews", {"handle": "34in-number-balloon"}),
+        ("/api/v1/partycity/deals", {}),
+    ]
+
+
+def test_gap16_partycity_requires_and_one_of():
+    pc = ScavioClient(api_key="sk_test").partycity
+    with pytest.raises(TypeError):
+        pc.search()
+    with pytest.raises(TypeError):
+        pc.suggestions()
+    with pytest.raises(TypeError):
+        pc.collection_products()
+    with pytest.raises(ScavioError):
+        pc.product()
+    with pytest.raises(ScavioError):
+        pc.reviews()
+    with pytest.raises(ScavioError):
+        pc.pickup(sku="AM1100055-19-NS")
+    with pytest.raises(ScavioError):
+        pc.stores(radius=50)
+    with pytest.raises(ScavioError):
+        pc.stores(city="Dallas")
+
+
+def test_gap16_partycity_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    client = AsyncScavioClient(api_key="sk_test")
+    asyncio.run(client.partycity.search("birthday balloons", sort="price_desc"))
+    asyncio.run(client.partycity.pickup("52439124738327"))
+    asyncio.run(client.partycity.deals())
+    assert seen == [
+        (
+            "/api/v1/partycity/search",
+            {"query": "birthday balloons", "sort": "price_desc"},
+            180.0,
+        ),
+        ("/api/v1/partycity/pickup", {"variant_id": "52439124738327"}, 180.0),
+        ("/api/v1/partycity/deals", {}, 180.0),
+    ]
+
+
+def test_gap16_partycity_keeps_a_longer_client_timeout(monkeypatch):
+    seen: list[float] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(timeout)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ScavioClient(api_key="sk_test", timeout=300.0).partycity.reviews("34in-number-balloon")
+    assert seen == [300.0]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap16_partycity_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_PartycityNamespace", None) or mod._AsyncPartycityNamespace
+    for method in GAP16_PARTYCITY:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert "Party City (partycity.com)" in doc, method

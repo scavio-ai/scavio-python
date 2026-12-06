@@ -249,6 +249,7 @@ __all__ = [
     "_AsyncShopifyNamespace",
     "_AsyncHottopicNamespace",
     "_AsyncSpencersNamespace",
+    "_AsyncPartycityNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -47218,3 +47219,186 @@ class _AsyncSpencersNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("spencers_reviews", {"product_id": product_id, "url": url, "page": page, "brand": brand}, extra)
+
+class _AsyncPartycityNamespace:
+    """Party City (partycity.com, an online store, US only, USD, with pickup at franchise stores and Party City at Staples locations): search, suggestions, product, collections, collection_products, pickup, stores, reviews and deals endpoints; prices and compare_at_price as shown by Party City, online availability without unit counts, franchise store pickup without unit counts or store prices. 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: str,
+        *,
+        page: Optional[int] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc"]] = None,
+        in_stock: Optional[bool] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Party City's product search on Party City (partycity.com): an online store, US only, prices in USD, with pickup at franchise stores and Party City at Staples locations. Scavio fetches the public page on request. Sorts (relevance, price_asc, price_desc), in_stock and facet filters (occasion, themes, characters, color, material and more, from facets), 24 per page. Returns query, page, page_size, sort, in_stock, filters, total (as the site states it), count, has_more, products [{position, product_id, variant_id, handle, title, variant_title, vendor, product_type, sku, price, currency, image, url}], facets [{key, label, options [{value, label, count, selected}]}], notes. The search reaches about the first 1,000 results. Prices and compare_at_price (the store's own struck-through price) are as shown by Party City; available is the online availability as shown (no unit counts). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, as typed in Party City's search box.
+            page: Page (1-42), 24 per page.
+            sort: relevance (default), price_asc or price_desc.
+            in_stock: true: only products the site shows as in stock online.
+            filters: Facet filters as facet key to one value or up to 5 values, keys and values from facets[] of an answer (occasion, themes, characters, birthday_themes, milestone_birthday, holidays, guest_count, balloons_by_type, product_category, product_type, gender, sport, accessories, color, material). Up to 6 keys.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("partycity_search", {"query": query, "page": page, "sort": sort, "in_stock": in_stock, "filters": filters}, extra)
+
+    async def suggestions(
+        self,
+        query: str,
+        *,
+        limit: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The search box's suggestions on Party City (partycity.com): an online store, US only, prices in USD, with pickup at franchise stores and Party City at Staples locations. Scavio fetches the public page on request. query, limit, count, products [{position, id, handle, title, vendor, product_type, available, price, price_min, price_max, compare_at_price_min, compare_at_price_max, image, url}], collections [{position, id, handle, title, url}], queries [{position, text}], notes. Prices and compare_at_price (the store's own struck-through price) are as shown by Party City; available is the online availability as shown (no unit counts). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: What has been typed so far.
+            limit: Suggestions per type (1-10, default 10).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("partycity_suggestions", {"query": query, "limit": limit}, extra)
+
+    async def product(
+        self,
+        handle: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product by handle or link on Party City (partycity.com): an online store, US only, prices in USD, with pickup at franchise stores and Party City at Staples locations. Scavio fetches the public page on request. requested_handle, product {id, handle, title, url, vendor, product_type, tags, description, available, currency, price_min, price_max, compare_at_price_min, compare_at_price_max, created_at, published_at, updated_at, options, images [{src, width, height, alt}], variant_count, variants [{id, title, options, sku, barcode, available, price, compare_at_price, currency, weight, weight_unit, grams, requires_shipping, taxable, quantity_rule, image_id}]}, notes. sku is Party City's item number; barcode the UPC where listed. Prices and compare_at_price (the store's own struck-through price) are as shown by Party City; available is the online availability as shown (no unit counts). Not included: franchise store prices and per-store stock. An unknown handle is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            handle: A product handle, as in its link (/products/<handle>): products[].handle of search.
+            url: Or a Party City product link, e.g. https://www.partycity.com/products/modern-birthday-latex-balloons-15ct.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("partycity_product", {"handle": handle, "url": url}, extra)
+
+    async def collections(
+        self,
+        *,
+        page: Optional[int] = None,
+        limit: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Party City's published collections (categories, themes, occasions, characters) with their product counts, on Party City (partycity.com): an online store, US only, prices in USD, with pickup at franchise stores and Party City at Staples locations. Scavio fetches the public page on request. page, limit, count, has_more, collections [{position, id, handle, title, url, description, products_count, published_at, updated_at, image}], notes. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            page: Page (1+).
+            limit: Collections per page (1-250, default 250: every collection in one answer).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("partycity_collections", {"page": page, "limit": limit}, extra)
+
+    async def collection_products(
+        self,
+        handle: str,
+        *,
+        sort: Optional[Literal["manual", "best-selling", "title-ascending", "title-descending", "price-ascending", "price-descending", "created-ascending", "created-descending"]] = None,
+        page: Optional[int] = None,
+        limit: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One collection's products by handle on Party City (partycity.com): an online store, US only, prices in USD, with pickup at franchise stores and Party City at Staples locations. Scavio fetches the public page on request. Without sort: the collection's default order, up to 250 per page, full rows [{position, id, handle, title, vendor, product_type, tags, url, available, currency, price_min, price_max, compare_at_price_min, compare_at_price_max, published_at, created_at, updated_at, image, image_count, options, variant_count, variants [{id, title, options, sku, available, price, compare_at_price, grams, requires_shipping, taxable}]}]. With sort (manual, best-selling, title-ascending, title-descending, price-ascending, price-descending, created-ascending, created-descending): the site's own collection page in that order, the site's own page size (36 when measured), rows [{position, product_id, variant_id, handle, title, variant_title, vendor, product_type, sku, price, currency, image, url}]. Returns handle, collection, order, page, count, has_more, products, notes. Prices and compare_at_price (the store's own struck-through price) are as shown by Party City; available is the online availability as shown (no unit counts). An unknown collection is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            handle: A collection handle: collections[].handle, or /collections/<handle> in a link.
+            sort: Order: manual, best-selling, title-ascending, title-descending, price-ascending, price-descending, created-ascending, created-descending. Without sort: the collection's default order with limit per page.
+            page: Page (1+).
+            limit: Without sort: rows per page (1-250, default 50). With sort the site's own page size applies (36 when measured).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("partycity_collection_products", {"handle": handle, "sort": sort, "page": page, "limit": limit}, extra)
+
+    async def pickup(
+        self,
+        variant_id: Optional[str] = None,
+        *,
+        handle: Optional[str] = None,
+        url: Optional[str] = None,
+        sku: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Store pickup for one variant (variant_id, or a product handle / link with sku) on Party City (partycity.com): an online store, US only, prices in USD, with pickup at franchise stores and Party City at Staples locations. Scavio fetches the public page on request. The franchise stores Party City lists for pickup of the variant: variant_id, handle, sku, product_title, variant_text, pickup_offered, count, stores [{position, name, pickup_available, availability_text, address_lines, city, state, postal_code, country, phone}], notes. availability_text is the site's own words (e.g. "Pickup available, usually ready within 2 hours"). No unit counts or store prices. An unknown variant or product is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            variant_id: A variant id: product variants[].id, or search products[].variant_id.
+            handle: Or a product handle (with sku to pick a variant; default the first variant).
+            url: Or a Party City product link, e.g. https://www.partycity.com/products/modern-birthday-latex-balloons-15ct.
+            sku: With handle or url: the variant's sku (product variants[].sku).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("partycity_pickup", {"variant_id": variant_id, "handle": handle, "url": url, "sku": sku}, extra)
+
+    async def stores(
+        self,
+        zip: Optional[str] = None,
+        *,
+        radius: Optional[Literal[10, 25, 50, 100]] = None,
+        state: Optional[str] = None,
+        city: Optional[str] = None,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Locations from Party City's store locator (Party City at Staples shop-in-shops and franchise stores) on Party City (partycity.com): an online store, US only, prices in USD, with pickup at franchise stores and Party City at Staples locations. Scavio fetches the public page on request. By zip (locations of the nearest locator cities in the ZIP's state within radius, nearest first), by state (its cities) or by state and city / a locator link (that city's locations). Locations: store_id, name, listing_name, store_types, address_lines, city, state, postal_code, country, latitude, longitude, phone, hours [{day, open, close}], hours_note, services, open_date, url, distance_mi (zip only). An unknown state or city is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            zip: A 5-digit US ZIP code: locations of the nearest locator cities in the ZIP's state.
+            radius: With zip: miles, 10, 25, 50 (default) or 100.
+            state: Or a 2-letter US state: its cities.
+            city: With state: one city's locations, e.g. Dallas.
+            url: Or a store locator state, city or store page, e.g. https://stores.partycity.com/us/tx/dallas/.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("partycity_stores", {"zip": zip, "radius": radius, "state": state, "city": city, "url": url}, extra)
+
+    async def reviews(
+        self,
+        handle: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A product's rating summary and its first 5 reviews (newest first) on Party City (partycity.com): an online store, US only, prices in USD, with pickup at franchise stores and Party City at Staples locations. Scavio fetches the public page on request. handle, product_id, review_count, average_rating, star_distribution, page, per_page, has_more, count, reviews [{position, review_id, rating, title, text, created_at, verified_buyer, incentivized, votes_up, votes_down, variant, image_count, language, store_reply {text, created_at}}], notes. First page only. No reviewer names, locations or photos. An unknown handle is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            handle: A product handle, as in its link (/products/<handle>): products[].handle of search.
+            url: Or a Party City product link, e.g. https://www.partycity.com/products/modern-birthday-latex-balloons-15ct.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("partycity_reviews", {"handle": handle, "url": url}, extra)
+
+    async def deals(
+        self,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Party City's current promotions from its coupons and deals page on Party City (partycity.com): an online store, US only, prices in USD, with pickup at franchise stores and Party City at Staples locations. Scavio fetches the public page on request. count, deals [{position, title, terms, valid_text, links [{text, collection_handle, url}]}], notes. Terms and dates are the site's own words. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("partycity_deals", {}, extra)

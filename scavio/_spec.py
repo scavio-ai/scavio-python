@@ -67187,6 +67187,345 @@ _SPENCERS_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== gap batch 16 2026-12-06: Party City ======
+# From backend src/routes/partycity.ts (each OpenAPI description is the summary and each schema
+# field description the param doc, verbatim; the latency / "allow 180 s" sentences dropped, the
+# bill line read as "Costs 1 credit") and src/lib/credit-costs.ts partycityCreditCost (1 credit
+# on every endpoint). Party City today is partycity.com: an online store, US only, USD, with
+# pickup at franchise stores and Party City at Staples locations. Timeout floor 180 s on every
+# endpoint (collection_products, stores and reviews answer in up to 15, 15 and 40 s).
+
+_PARTYCITY_SITE = (
+    "Party City (partycity.com): an online store, US only, prices in USD, with pickup at "
+    "franchise stores and Party City at Staples locations. Scavio fetches the public page on "
+    "request."
+)
+_PARTYCITY_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_PARTYCITY_PRICES = (
+    "Prices and compare_at_price (the store's own struck-through price) are as shown by Party "
+    "City; available is the online availability as shown (no unit counts)."
+)
+_PARTYCITY_ROW = (
+    "position, product_id, variant_id, handle, title, variant_title, vendor, product_type, sku, "
+    "price, currency, image, url"
+)
+_PARTYCITY_FULL_ROW = (
+    "position, id, handle, title, vendor, product_type, tags, url, available, currency, "
+    "price_min, price_max, compare_at_price_min, compare_at_price_max, published_at, created_at, "
+    "updated_at, image, image_count, options, variant_count, variants [{id, title, options, sku, "
+    "available, price, compare_at_price, grams, requires_shipping, taxable}]"
+)
+_PARTYCITY_COLLECTION_SORTS = (
+    "manual, best-selling, title-ascending, title-descending, price-ascending, price-descending, "
+    "created-ascending, created-descending"
+)
+_PARTYCITY_HANDLE = Param(
+    "handle",
+    "Optional[str]",
+    positional=True,
+    doc="A product handle, as in its link (/products/<handle>): products[].handle of search.",
+)
+_PARTYCITY_PRODUCT_URL = Param(
+    "url",
+    "Optional[str]",
+    doc=(
+        "Or a Party City product link, e.g. "
+        "https://www.partycity.com/products/modern-birthday-latex-balloons-15ct."
+    ),
+)
+
+_PARTYCITY_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="partycity_search",
+        namespace="partycity",
+        method="search",
+        http="POST",
+        path="/api/v1/partycity/search",
+        summary=(
+            f"Party City's product search on {_PARTYCITY_SITE} Sorts (relevance, price_asc, "
+            "price_desc), in_stock and facet filters (occasion, themes, characters, color, material"
+            " and more, from facets), 24 per page. Returns query, page, page_size, sort, in_stock, "
+            "filters, total (as the site states it), count, has_more, products "
+            f"[{{{_PARTYCITY_ROW}}}], facets [{{key, label, options [{{value, label, count, "
+            "selected}]}], notes. The search reaches about the first 1,000 results. "
+            f"{_PARTYCITY_PRICES} {_PARTYCITY_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Keywords, as typed in Party City's search box.",
+            ),
+            Param("page", "Optional[int]", doc="Page (1-42), 24 per page."),
+            Param(
+                "sort",
+                'Optional[Literal["relevance", "price_asc", "price_desc"]]',
+                doc="relevance (default), price_asc or price_desc.",
+            ),
+            Param(
+                "in_stock",
+                "Optional[bool]",
+                doc="true: only products the site shows as in stock online.",
+            ),
+            Param(
+                "filters",
+                "Optional[dict[str, Union[str, list[str]]]]",
+                doc=(
+                    "Facet filters as facet key to one value or up to 5 values, keys and values "
+                    "from facets[] of an answer (occasion, themes, characters, birthday_themes, "
+                    "milestone_birthday, holidays, guest_count, balloons_by_type, "
+                    "product_category, product_type, gender, sport, accessories, color, "
+                    "material). Up to 6 keys."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="partycity_suggestions",
+        namespace="partycity",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/partycity/suggestions",
+        summary=(
+            f"The search box's suggestions on {_PARTYCITY_SITE} query, limit, count, products "
+            "[{position, id, handle, title, vendor, product_type, available, price, price_min, "
+            "price_max, compare_at_price_min, compare_at_price_max, image, url}], collections "
+            "[{position, id, handle, title, url}], queries [{position, text}], notes. "
+            f"{_PARTYCITY_PRICES} {_PARTYCITY_BILL}"
+        ),
+        params=(
+            Param("query", "str", required=True, doc="What has been typed so far."),
+            Param(
+                "limit",
+                "Optional[int]",
+                doc="Suggestions per type (1-10, default 10).",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="partycity_product",
+        namespace="partycity",
+        method="product",
+        http="POST",
+        path="/api/v1/partycity/product",
+        summary=(
+            f"One product by handle or link on {_PARTYCITY_SITE} requested_handle, product {{id, "
+            "handle, title, url, vendor, product_type, tags, description, available, currency, "
+            "price_min, price_max, compare_at_price_min, compare_at_price_max, created_at, "
+            "published_at, updated_at, options, images [{src, width, height, alt}], variant_count, "
+            "variants [{id, title, options, sku, barcode, available, price, compare_at_price, "
+            "currency, weight, weight_unit, grams, requires_shipping, taxable, quantity_rule, "
+            "image_id}]}, notes. sku is Party City's item number; barcode the UPC where listed. "
+            f"{_PARTYCITY_PRICES} Not included: franchise store prices and per-store stock. An "
+            f"unknown handle is a charged 404. {_PARTYCITY_BILL}"
+        ),
+        params=(_PARTYCITY_HANDLE, _PARTYCITY_PRODUCT_URL),
+        one_of=(("handle", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="partycity_collections",
+        namespace="partycity",
+        method="collections",
+        http="POST",
+        path="/api/v1/partycity/collections",
+        summary=(
+            "Party City's published collections (categories, themes, occasions, characters) with "
+            f"their product counts, on {_PARTYCITY_SITE} page, limit, count, has_more, collections "
+            "[{position, id, handle, title, url, description, products_count, published_at, "
+            f"updated_at, image}}], notes. {_PARTYCITY_BILL}"
+        ),
+        params=(
+            Param("page", "Optional[int]", doc="Page (1+)."),
+            Param(
+                "limit",
+                "Optional[int]",
+                doc="Collections per page (1-250, default 250: every collection in one answer).",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="partycity_collection_products",
+        namespace="partycity",
+        method="collection_products",
+        http="POST",
+        path="/api/v1/partycity/collection-products",
+        summary=(
+            f"One collection's products by handle on {_PARTYCITY_SITE} Without sort: the "
+            "collection's default order, up to 250 per page, full rows "
+            f"[{{{_PARTYCITY_FULL_ROW}}}]. With sort ({_PARTYCITY_COLLECTION_SORTS}): the site's "
+            "own collection page in that order, the site's own page size (36 when measured), rows "
+            f"[{{{_PARTYCITY_ROW}}}]. Returns handle, collection, order, page, count, has_more, "
+            f"products, notes. {_PARTYCITY_PRICES} An unknown collection is a charged 404. "
+            f"{_PARTYCITY_BILL}"
+        ),
+        params=(
+            Param(
+                "handle",
+                "str",
+                required=True,
+                doc=(
+                    "A collection handle: collections[].handle, or /collections/<handle> in a link."
+                ),
+            ),
+            Param(
+                "sort",
+                'Optional[Literal["manual", "best-selling", "title-ascending", "title-descending", "price-ascending", "price-descending", "created-ascending", "created-descending"]]',
+                doc=(
+                    f"Order: {_PARTYCITY_COLLECTION_SORTS}. Without sort: the collection's default "
+                    "order with limit per page."
+                ),
+            ),
+            Param("page", "Optional[int]", doc="Page (1+)."),
+            Param(
+                "limit",
+                "Optional[int]",
+                doc=(
+                    "Without sort: rows per page (1-250, default 50). With sort the site's own "
+                    "page size applies (36 when measured)."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="partycity_pickup",
+        namespace="partycity",
+        method="pickup",
+        http="POST",
+        path="/api/v1/partycity/pickup",
+        summary=(
+            "Store pickup for one variant (variant_id, or a product handle / link with sku) on "
+            f"{_PARTYCITY_SITE} The franchise stores Party City lists for pickup of the variant: "
+            "variant_id, handle, sku, product_title, variant_text, pickup_offered, count, stores "
+            "[{position, name, pickup_available, availability_text, address_lines, city, state, "
+            "postal_code, country, phone}], notes. availability_text is the site's own words (e.g."
+            ' "Pickup available, usually ready within 2 hours"). No unit counts or store prices. '
+            f"An unknown variant or product is a charged 404. {_PARTYCITY_BILL}"
+        ),
+        params=(
+            Param(
+                "variant_id",
+                "Optional[str]",
+                positional=True,
+                doc="A variant id: product variants[].id, or search products[].variant_id.",
+            ),
+            Param(
+                "handle",
+                "Optional[str]",
+                doc=(
+                    "Or a product handle (with sku to pick a variant; default the first variant)."
+                ),
+            ),
+            _PARTYCITY_PRODUCT_URL,
+            Param(
+                "sku",
+                "Optional[str]",
+                doc="With handle or url: the variant's sku (product variants[].sku).",
+            ),
+        ),
+        one_of=(("variant_id", "handle", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="partycity_stores",
+        namespace="partycity",
+        method="stores",
+        http="POST",
+        path="/api/v1/partycity/stores",
+        summary=(
+            "Locations from Party City's store locator (Party City at Staples shop-in-shops and "
+            f"franchise stores) on {_PARTYCITY_SITE} By zip (locations of the nearest locator "
+            "cities in the ZIP's state within radius, nearest first), by state (its cities) or by "
+            "state and city / a locator link (that city's locations). Locations: store_id, name, "
+            "listing_name, store_types, address_lines, city, state, postal_code, country, "
+            "latitude, longitude, phone, hours [{day, open, close}], hours_note, services, "
+            "open_date, url, distance_mi (zip only). An unknown state or city is a charged 404. "
+            f"{_PARTYCITY_BILL}"
+        ),
+        params=(
+            Param(
+                "zip",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A 5-digit US ZIP code: locations of the nearest locator cities in the ZIP's "
+                    "state."
+                ),
+            ),
+            Param(
+                "radius",
+                "Optional[Literal[10, 25, 50, 100]]",
+                doc="With zip: miles, 10, 25, 50 (default) or 100.",
+            ),
+            Param("state", "Optional[str]", doc="Or a 2-letter US state: its cities."),
+            Param(
+                "city",
+                "Optional[str]",
+                doc="With state: one city's locations, e.g. Dallas.",
+            ),
+            Param(
+                "url",
+                "Optional[str]",
+                doc=(
+                    "Or a store locator state, city or store page, e.g. "
+                    "https://stores.partycity.com/us/tx/dallas/."
+                ),
+            ),
+        ),
+        one_of=(("zip", "state", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="partycity_reviews",
+        namespace="partycity",
+        method="reviews",
+        http="POST",
+        path="/api/v1/partycity/reviews",
+        summary=(
+            "A product's rating summary and its first 5 reviews (newest first) on "
+            f"{_PARTYCITY_SITE} handle, product_id, review_count, average_rating, "
+            "star_distribution, page, per_page, has_more, count, reviews [{position, review_id, "
+            "rating, title, text, created_at, verified_buyer, incentivized, votes_up, votes_down, "
+            "variant, image_count, language, store_reply {text, created_at}}], notes. First page "
+            "only. No reviewer names, locations or photos. An unknown handle is a charged 404. "
+            f"{_PARTYCITY_BILL}"
+        ),
+        params=(_PARTYCITY_HANDLE, _PARTYCITY_PRODUCT_URL),
+        one_of=(("handle", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="partycity_deals",
+        namespace="partycity",
+        method="deals",
+        http="POST",
+        path="/api/v1/partycity/deals",
+        summary=(
+            "Party City's current promotions from its coupons and deals page on "
+            f"{_PARTYCITY_SITE} count, deals [{{position, title, terms, valid_text, links [{{text, "
+            "collection_handle, url}]}], notes. Terms and dates are the site's own words. "
+            f"{_PARTYCITY_BILL}"
+        ),
+        params=(),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -84862,6 +85201,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_SHOPIFY_ENDPOINTS,
     *_HOTTOPIC_ENDPOINTS,
     *_SPENCERS_ENDPOINTS,
+    *_PARTYCITY_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -91916,6 +92256,7 @@ NAMESPACES: tuple[str, ...] = (
     "shopify",
     "hottopic",
     "spencers",
+    "partycity",
 )
 
 

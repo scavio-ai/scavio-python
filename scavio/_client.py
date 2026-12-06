@@ -166,6 +166,7 @@ from ._namespaces_sync import (
     _OlxNamespace,
     _OreillyNamespace,
     _OttoNamespace,
+    _PartycityNamespace,
     _PcComponentesNamespace,
     _PcexpressNamespace,
     _PetcoNamespace,
@@ -549,6 +550,7 @@ class ScavioClient:
         self.shopify = _ShopifyNamespace(self)
         self.hottopic = _HottopicNamespace(self)
         self.spencers = _SpencersNamespace(self)
+        self.partycity = _PartycityNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------
