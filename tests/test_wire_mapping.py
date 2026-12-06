@@ -18795,3 +18795,353 @@ def test_gap16_fivebelow_docstrings_state_the_credits(module):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
         assert "Five Below (fivebelow.com)" in doc, method
+
+
+# --- gap batch 16 2026-12-06: Family Dollar ---
+
+GAP16_FAMILYDOLLAR = {
+    "search": "search",
+    "category": "category",
+    "categories": "categories",
+    "product": "product",
+    "online_stock": "online-stock",
+    "store_stock": "store-stock",
+    "stores": "stores",
+    "store": "store",
+    "reviews": "reviews",
+    "coupons": "coupons",
+    "weekly_ad": "weekly-ad",
+}
+GAP16_FAMILYDOLLAR_ONE_OF = {
+    "familydollar_search": (("query", "deals"),),
+    "familydollar_product": (("item_id", "url"),),
+    "familydollar_online_stock": (("item_id", "url"),),
+    "familydollar_store_stock": (("item_id", "url"),),
+    "familydollar_store": (("url", "slug"),),
+    "familydollar_reviews": (("item_id", "url"),),
+}
+
+
+def test_gap16_familydollar_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 180 s floor, one-of and copy rules."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "familydollar"}
+    assert sorted(eps) == sorted(GAP16_FAMILYDOLLAR)
+    for method, segment in GAP16_FAMILYDOLLAR.items():
+        ep = eps[method]
+        assert ep.key == f"familydollar_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/familydollar/{segment}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.min_timeout == 180.0, ep.key
+        assert (
+            tuple(tuple(g) for g in ep.one_of) == GAP16_FAMILYDOLLAR_ONE_OF.get(ep.key, ())
+        ), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset|machine learning)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        assert not re.search(r"\b(sold|popular\w*|carts?|vendor|spiders?)\b", text), ep.key
+        for word in (
+            "dollar tree",
+            "dollartree",
+            "real price",
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "allow 180",
+            "answers in",
+            "official",
+            "saving",
+            "discount",
+            "cheap",
+            "ccstore",
+        ):
+            assert word not in text, (ep.key, word)
+        assert (
+            "family dollar (familydollar.com, the us variety store chain), us only, prices in usd"
+            in text
+        ), ep.key
+        assert "scavio fetches the public page on request" in text, ep.key
+    assert "exact units on hand" in eps["store_stock"].summary
+    assert "stores -> store_stock" in eps["store_stock"].summary
+    assert "A ZIP alone does not pick a store" in eps["store_stock"].summary
+    assert "weekly ad prices are regional" in eps["weekly_ad"].summary
+    assert "No reviewer names" in eps["reviews"].summary
+    assert "not signed in" in eps["coupons"].summary
+    for method in ("search", "category", "product"):
+        assert "Prices are as shown by Family Dollar" in eps[method].summary, method
+        assert "one national online price list" in eps[method].summary, method
+
+
+def test_gap16_familydollar_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "familydollar"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def pos(ep):
+        return [p.name for p in ep.positional_optional_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    def wire(ep, name):
+        return next(p.wire_field for p in ep.params if p.name == name)
+
+    listing = {
+        "page",
+        "page_size",
+        "sort",
+        "deals",
+        "filters",
+        "brand",
+        "price_point",
+        "rating",
+        "in_store_only",
+        "min_price",
+        "max_price",
+    }
+    assert req(eps["category"]) == ["category"]
+    assert req(eps["store_stock"]) == ["store_id"]
+    assert req(eps["stores"]) == ["zip"]
+    assert req(eps["weekly_ad"]) == ["store_number", "store_id"]
+    no_required = ("search", "categories", "product", "online_stock", "store", "reviews")
+    for method in (*no_required, "coupons"):
+        assert req(eps[method]) == [], method
+    assert pos(eps["search"]) == ["query"]
+    assert pos(eps["categories"]) == ["category"]
+    for method in ("product", "online_stock", "reviews"):
+        assert pos(eps[method]) == ["item_id"], method
+    assert pos(eps["store"]) == ["url"]
+    for method in ("category", "store_stock", "stores", "coupons", "weekly_ad"):
+        assert pos(eps[method]) == [], method
+    assert names(eps["search"]) == {"query", "category"} | listing
+    assert names(eps["category"]) == {"category", "query"} | listing
+    assert names(eps["categories"]) == {"category"}
+    for method in ("product", "online_stock", "reviews"):
+        assert names(eps[method]) == {"item_id", "url"}, method
+    assert names(eps["store_stock"]) == {"store_id", "item_id", "url", "zip", "state"}
+    assert names(eps["stores"]) == {"zip"}
+    assert names(eps["store"]) == {"url", "slug"}
+    assert names(eps["coupons"]) == {"category", "query"}
+    assert names(eps["weekly_ad"]) == {"store_number", "store_id", "zip", "state"}
+    for method in ("search", "category", "coupons"):
+        assert wire(eps[method], "query") == "q", method
+    for method in ("search", "category"):
+        assert ann(eps[method], "sort") == (
+            'Optional[Literal["relevance", "price_low", "price_high", "newest", "rating"]]'
+        )
+        assert ann(eps[method], "deals") == 'Optional[Literal["sale", "clearance"]]'
+        assert ann(eps[method], "rating") == "Optional[Literal[1, 2, 3, 4]]"
+        assert ann(eps[method], "filters") == "Optional[list[str]]"
+        assert ann(eps[method], "price_point") == "Optional[Union[float, str]]"
+        assert ann(eps[method], "min_price") == "Optional[float]"
+    assert ann(eps["category"], "category") == "Union[str, int]"
+    assert ann(eps["search"], "category") == "Optional[Union[str, int]]"
+    assert ann(eps["store_stock"], "store_id") == "Union[str, int]"
+    assert ann(eps["stores"], "zip") == "Union[str, int]"
+    assert ann(eps["weekly_ad"], "store_number") == "Union[str, int]"
+    assert ann(eps["weekly_ad"], "store_id") == "Union[str, int]"
+
+
+FD_ITEM = "FD3000628"
+FD_URL = "https://www.familydollar.com/sparkle-paper-towel-white-6-double-rolls/FD3000628"
+FD_STORE_URL = "https://locations.familydollar.com/tx/abilene/1210-n-mockingbird-ln"
+GAP16_FAMILYDOLLAR_WIRE = [
+    ("search", {"query": "paper towels"}, {"q": "paper towels"}),
+    (
+        "search",
+        {"query": "candy", "sort": "newest", "page": 2, "page_size": 24},
+        {"q": "candy", "sort": "newest", "page": 2, "page_size": 24},
+    ),
+    ("search", {"deals": "clearance"}, {"deals": "clearance"}),
+    (
+        "search",
+        {"query": "paper towels", "brand": "Bounty", "rating": 4, "in_store_only": True},
+        {"q": "paper towels", "brand": "Bounty", "rating": 4, "in_store_only": True},
+    ),
+    (
+        "search",
+        {"query": "plates", "filters": ["3543933063"], "price_point": 1.25, "max_price": 3.0},
+        {"q": "plates", "filters": ["3543933063"], "price_point": 1.25, "max_price": 3.0},
+    ),
+    (
+        "category",
+        {"category": "2434039999", "sort": "price_low", "page": 2},
+        {"category": "2434039999", "sort": "price_low", "page": 2},
+    ),
+    (
+        "category",
+        {"category": "fd-household", "deals": "clearance", "query": "towels"},
+        {"category": "fd-household", "deals": "clearance", "q": "towels"},
+    ),
+    ("categories", {}, {}),
+    ("categories", {"category": "fd-household"}, {"category": "fd-household"}),
+    ("product", {"item_id": FD_ITEM}, {"item_id": FD_ITEM}),
+    ("product", {"url": FD_URL}, {"url": FD_URL}),
+    ("online_stock", {"item_id": "FD1402341"}, {"item_id": "FD1402341"}),
+    (
+        "store_stock",
+        {"store_id": "23635", "item_id": "FD1402341", "zip": "79601", "state": "TX"},
+        {"store_id": "23635", "item_id": "FD1402341", "zip": "79601", "state": "TX"},
+    ),
+    ("store_stock", {"store_id": 31016, "url": FD_URL}, {"store_id": 31016, "url": FD_URL}),
+    ("stores", {"zip": "79603"}, {"zip": "79603"}),
+    ("store", {"url": FD_STORE_URL}, {"url": FD_STORE_URL}),
+    ("store", {"slug": "tx/abilene"}, {"slug": "tx/abilene"}),
+    ("reviews", {"item_id": FD_ITEM}, {"item_id": FD_ITEM}),
+    ("coupons", {}, {}),
+    (
+        "coupons",
+        {"category": "fd-beauty", "query": "save"},
+        {"category": "fd-beauty", "q": "save"},
+    ),
+    (
+        "weekly_ad",
+        {"store_number": "1722", "store_id": 21722},
+        {"store_number": "1722", "store_id": 21722},
+    ),
+    (
+        "weekly_ad",
+        {"store_number": 6259, "store_id": "26259", "zip": "14605", "state": "NY"},
+        {"store_number": 6259, "store_id": "26259", "zip": "14605", "state": "NY"},
+    ),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs", "body"), GAP16_FAMILYDOLLAR_WIRE)
+def test_gap16_familydollar_wire(method, kwargs, body, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.familydollar, method)(**kwargs)
+    assert seen == [(f"/api/v1/familydollar/{GAP16_FAMILYDOLLAR[method]}", body, 180.0)]
+
+
+def test_gap16_familydollar_every_endpoint_has_a_wire_case():
+    assert {m for m, _, _ in GAP16_FAMILYDOLLAR_WIRE} == set(GAP16_FAMILYDOLLAR)
+
+
+def test_gap16_familydollar_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    fd = ScavioClient(api_key="sk_test").familydollar
+    fd.search("paper towels")
+    fd.category("2434039999", sort="price_low")
+    fd.categories("fd-household")
+    fd.product(FD_ITEM)
+    fd.online_stock("FD1402341")
+    fd.store_stock("23635", item_id="FD1402341", zip="79601", state="TX")
+    fd.stores("79603")
+    fd.store(FD_STORE_URL)
+    fd.reviews(FD_ITEM)
+    fd.coupons(category="fd-household")
+    fd.weekly_ad("1722", "21722")
+    assert seen == [
+        ("/api/v1/familydollar/search", {"q": "paper towels"}),
+        ("/api/v1/familydollar/category", {"category": "2434039999", "sort": "price_low"}),
+        ("/api/v1/familydollar/categories", {"category": "fd-household"}),
+        ("/api/v1/familydollar/product", {"item_id": FD_ITEM}),
+        ("/api/v1/familydollar/online-stock", {"item_id": "FD1402341"}),
+        (
+            "/api/v1/familydollar/store-stock",
+            {"store_id": "23635", "item_id": "FD1402341", "zip": "79601", "state": "TX"},
+        ),
+        ("/api/v1/familydollar/stores", {"zip": "79603"}),
+        ("/api/v1/familydollar/store", {"url": FD_STORE_URL}),
+        ("/api/v1/familydollar/reviews", {"item_id": FD_ITEM}),
+        ("/api/v1/familydollar/coupons", {"category": "fd-household"}),
+        ("/api/v1/familydollar/weekly-ad", {"store_number": "1722", "store_id": "21722"}),
+    ]
+
+
+def test_gap16_familydollar_requires_and_one_of():
+    fd = ScavioClient(api_key="sk_test").familydollar
+    with pytest.raises(ScavioError):
+        fd.search()
+    with pytest.raises(ScavioError):
+        fd.search(sort="newest")
+    with pytest.raises(TypeError):
+        fd.category()
+    with pytest.raises(TypeError):
+        fd.stores()
+    with pytest.raises(TypeError):
+        fd.store_stock(item_id="FD1402341")
+    with pytest.raises(TypeError):
+        fd.weekly_ad("1722")
+    with pytest.raises(ScavioError):
+        fd.store_stock("23635")
+    with pytest.raises(ScavioError):
+        fd.product()
+    with pytest.raises(ScavioError):
+        fd.online_stock()
+    with pytest.raises(ScavioError):
+        fd.reviews()
+    with pytest.raises(ScavioError):
+        fd.store()
+
+
+def test_gap16_familydollar_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    client = AsyncScavioClient(api_key="sk_test")
+    asyncio.run(client.familydollar.search("paper towels", deals="sale"))
+    asyncio.run(client.familydollar.store_stock(23635, item_id="FD1402341"))
+    asyncio.run(client.familydollar.weekly_ad(1722, 21722))
+    assert seen == [
+        ("/api/v1/familydollar/search", {"q": "paper towels", "deals": "sale"}, 180.0),
+        ("/api/v1/familydollar/store-stock", {"store_id": 23635, "item_id": "FD1402341"}, 180.0),
+        ("/api/v1/familydollar/weekly-ad", {"store_number": 1722, "store_id": 21722}, 180.0),
+    ]
+
+
+def test_gap16_familydollar_keeps_a_longer_client_timeout(monkeypatch):
+    seen: list[float] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(timeout)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ScavioClient(api_key="sk_test", timeout=300.0).familydollar.stores("79603")
+    assert seen == [300.0]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap16_familydollar_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_FamilydollarNamespace", None) or mod._AsyncFamilydollarNamespace
+    for method in GAP16_FAMILYDOLLAR:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert "Family Dollar (familydollar.com, the US variety store chain)" in doc, method

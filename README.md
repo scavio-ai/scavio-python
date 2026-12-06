@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -186,6 +186,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Spencer's and Spirit Halloween Products, Categories, Stores, Store Stock and Reviews (8 endpoints) | Yes | No | No | No |
 | Party City Products, Collections, Store Pickup, Stores, Reviews and Promotions (9 endpoints) | Yes | No | No | No |
 | Five Below Products, Categories, Stores and Store Stock (8 endpoints) | Yes | No | No | No |
+| Family Dollar Products, Store Stock, Stores, Reviews, Coupons and Weekly Ad (11 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -11774,6 +11775,105 @@ since 2023-10-06. The suggestions for "slime" were led by "slime kit",
 and the empty box showed 5 searches led by "christmas". Failed calls
 and refused inputs are not charged; a not-found is charged.
 
+### 214. Variety store -- Family Dollar products, store stock, stores, coupons and weekly ad
+
+Family Dollar (familydollar.com, the US variety store chain), US only,
+prices in USD. Keyword search, 48 a page, sorted `relevance`
+(default), `price_low`, `price_high`, `newest` or `rating`, filtered
+by `category`, `deals` (`sale` or `clearance`; `deals` alone lists
+every sale or clearance item, so `query` is optional with it),
+`brand`, `price_point`, `rating` (1-4 stars and up), `in_store_only`,
+a price range or any facet value id in `filters`; one category
+listing by `dimension_id`, id or category link, paged and filtered
+the same way (clearance is a category); the category tree; one item
+by item number (`FD` and digits) or product link with the list and
+sale price as shown, unit price text, case price and case pack,
+minimum quantity, UPCs, the clearance, new, SNAP and in-store-only
+flags, the rating and review count, specifications and its online
+stock; the online stock answer alone (`online_stock`); the units of
+one item on hand at one store (`store_stock`, with the store's
+`store_id` from `stores` or `store`) with Family Dollar's own status,
+the list and promo price the product page received for that store,
+and ship-to-store lines from the distribution centre Family Dollar
+names (units, whole cases, estimated date); the 12 stores nearest a
+US ZIP with hours, coordinates, the pickup flag and services (EBT,
+WIC, ATM, propane and more); the store directory by state, city or
+store page (`url` or `slug`); the 8 newest reviews with the rating
+breakdown (no paging, no reviewer names; brand responses as text and
+date only); the digital coupons as the coupon page lists them to a
+visitor who is not signed in (offer, terms and dates as shown); and
+the weekly ad for one store (`store_number` and `store_id` together)
+with each item's price text, pre and post text and validity dates
+exactly as the ad prints them. Prices are as shown by Family Dollar:
+online prices come from one national list, most items show out of
+stock online while a store's own stock differs, and weekly ad prices
+are regional. Namespace `familydollar`, 11 endpoints: `search`,
+`category`, `categories`, `product`, `online_stock`, `store_stock`,
+`stores`, `store`, `reviews`, `coupons`, `weekly_ad`. Credits: 1 per
+call. The request timeout is raised to at least 180s on every
+endpoint (store stock, stores, reviews, coupons and the weekly ad
+take about 15 to 30 seconds). See the
+[Family Dollar API
+page](https://scavio.dev/familydollar-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/familydollar-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+fd = client.familydollar
+found = fd.search("paper towels")["data"]
+print(found["total"], found["count"], [f["name"] for f in found["facets"]][:4])
+for item in found["items"][:2]:
+    print(item["item_id"], item["name"], item["price"], item["case_price"], item["case_pack"])
+rows = fd.category("2434039999", sort="price_low")["data"]
+print(rows["category"], rows["total"], rows["total_pages"], [(i["name"], i["price"]) for i in rows["items"][:2]])
+tree = fd.categories("fd-household")["data"]
+print(tree["count"], [(c["id"], c["name"], c["dimension_id"]) for c in tree["categories"][:3]])
+product = fd.product("FD3000628")["data"]
+print(product["name"], product["price"], product["rating"], product["review_count"], product["online_stock"])
+online = fd.online_stock("FD1402341")["data"]
+print(online["status"], online["units"])
+near = fd.stores("79603")["data"]
+print(near["count"], [(s["store_id"], s["store_number"], s["distance_miles"]) for s in near["stores"][:3]])
+store = fd.store(slug="tx/abilene/866-grape-street")["data"]["store"]
+print(store["store_id"], store["store_number"], store["address"]["line1"], store["services"]["ebt"])
+stock = fd.store_stock(store["store_id"], item_id="FD1402341", zip="79601", state="TX")["data"]
+print(stock["store"]["units"], stock["store"]["status"], stock["store_price"], stock["ship_to_store"])
+reviews = fd.reviews("FD3000628")["data"]
+print(reviews["rating"], reviews["review_count"], reviews["rating_breakdown"], len(reviews["reviews"]))
+coupons = fd.coupons(category="fd-household")["data"]
+print(coupons["total"], coupons["count"], [(c["offer"], c["brand"]) for c in coupons["coupons"][:2]])
+ad = fd.weekly_ad("1722", "21722")["data"]
+print(ad["ad"]["name"], ad["ad"]["valid_from"], ad["count"])
+print([(i["name"], i["pre_price_text"], i["price_text"]) for i in ad["items"][:3]])
+```
+
+Captured in December 2026: a search for "paper towels" gave a total of
+36, all on the first page, with 10 facets; its first row, the Viva
+Signature Cloth 1-Ply Towels (item FD3099443), was USD 2.95 with a
+case of 24 at USD 70.80, shown out of stock online. The Laundry Care
+category (`2434039999`) by `price_low` gave a total of 336 in 7 pages,
+led by the Plastic Children's Hangers, 7 pk. at USD 1.15. The
+Household department (`fd-household`) listed 10 sub-categories, 59
+at every level.
+Item FD3000628 (Sparkle Paper Towel White 6 Double Rolls) was USD 8,
+rated 4.75 from 16,655 reviews, out of stock online. Item FD1402341
+showed IN_STOCK online with 1,060 units. ZIP 79603 listed 12 stores,
+the nearest at 8.39 miles. Store 23635 (store number 3635, 866 Grape
+Street, Abilene, TX) listed EBT, propane and bill pay. At that store
+item FD1402341 (Snuggle Crystals Morning Breeze, 4/11.5oz) showed 3
+units on hand, LIMITED_STOCK, with a store list price of USD 4.20 and
+a promo price of USD 3.78 (online USD 4), and ship-to-store from
+distribution centre 9560 showed 232 units in 58 cases of 4, estimated
+2026-12-18. The newest 8 reviews of item FD3000628 came with a 4.75
+rating from 16,656 reviews, 13,635 of them 5 stars. The coupon page
+listed 231 coupons, 65 of them in `fd-household`. The weekly ad for
+store 1722 (Abilene, TX) had 4 flyers, the Current Ad valid December 6
+to 12, 2026 with 121 items. Failed calls and refused inputs are not
+charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -12074,6 +12174,7 @@ Scavio works with popular AI/LLM frameworks:
 | Spencer's + Spirit Halloween (`spencers`) | `search`, `category`, `categories`, `product`, `suggestions`, `stores`, `store_stock`, `reviews`; `brand` spencers (default) or spirithalloween on every endpoint, ids per brand; US store, prices in USD as shown by Spencer's / Spirit Halloween, promotions as the site's own text; `search` and `category` 24 or 48 a page with the site's six sorts, facet `filters` and `in_stock`; `category` by `path`, `url` or `category_id`; `product`, `store_stock` and `reviews` by `product_id` or `url`; `stores` by `zip`, `state` (with `city`) or `url`; `store_stock` by `zip` or `address`, exact units per variant at one store; Spirit Halloween stores are seasonal; reviews 6 a page up to page 10, never who wrote them | 1 |
 | Party City (`partycity`) | `search`, `suggestions`, `product`, `collections`, `collection_products`, `pickup`, `stores`, `reviews`, `deals`; partycity.com, an online store (US only, USD) with pickup at franchise stores and Party City at Staples locations; prices and `compare_at_price` as shown by Party City, online availability without unit counts; `search` 24 a page, sorted by relevance or price, facet `filters` and `in_stock`; `product` and `reviews` by `handle` or `url`; `collection_products` by collection `handle`, default order up to 250 a page or one of 8 sorts (the site's own page, 36 when measured); `pickup` by `variant_id` or `handle` / `url` with `sku`, franchise stores with the site's own availability text, no unit counts or store prices; `stores` by `zip`, `state` (with `city`) or `url`; `reviews` first 5 only, never who wrote them; `deals` the site's current promotions as shown | 1 |
 | Five Below (`fivebelow`) | `search`, `category`, `categories`, `product`, `store_stock`, `stores`, `store`, `suggestions`; fivebelow.com, US only, USD; prices as shown by Five Below and national (no store price), no was or compare-at price, `on_clearance` and `sticker` the site's own; `search` 24 a page in the site's order (no sort), total and facets; `category` by `path` or `url`, sorted `featured`, `best_seller`, `new_arrivals`, `price_asc` or `price_desc`; `categories` the category map; `product` by `slug` or `url`, every variant; `store_stock` by `slug` or `url` with `store_id`, `latitude` and `longitude` from `store`, exact units per SKU at that store and at the online ship center; `stores` by `state` (its cities), `state` and `city` or a directory `url`; `store` by `url` or `state`, `city` and `store_id`; `suggestions` up to 5 plus up to 5 searches the empty box shows | 1 |
+| Family Dollar (`familydollar`) | `search`, `category`, `categories`, `product`, `online_stock`, `store_stock`, `stores`, `store`, `reviews`, `coupons`, `weekly_ad`; familydollar.com, US only, USD; prices as shown by Family Dollar, online prices from one national list, most items out of stock online while store stock differs; `search` 48 a page with five sorts and filters (`query` optional with `deals`); `category` by `dimension_id`, id or link; `product`, `online_stock` and `reviews` by `item_id` or `url`; `store_stock` by `item_id` or `url` with `store_id` (from `stores` or `store`), exact units on hand at that store, the store's list and promo price as given and ship-to-store lines; `stores` by `zip` (12 nearest); `store` by `url` or `slug`; `reviews` the 8 newest, never who wrote them; `coupons` as listed to a visitor who is not signed in; `weekly_ad` by `store_number` and `store_id`, regional prices | 1 |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -12218,6 +12319,15 @@ for field-level details.
   `store_stock` (the store's `store_id`, `latitude` and `longitude`).
   The request timeout is raised to at least 180s on every `fivebelow`
   endpoint. No other method changed.
+- **New namespace** (sync and async), 11 endpoints: `familydollar`
+  (Family Dollar: search, category, categories, product, online_stock,
+  store_stock, stores, store, reviews, coupons, weekly_ad; 1 credit
+  each). familydollar.com, US only, USD; prices as shown by Family
+  Dollar (online prices from one national list); exact units on hand at
+  one store via `stores` -> `store_stock` (the store's `store_id`); the
+  weekly ad needs `store_number` and `store_id` together and its prices
+  are regional. The request timeout is raised to at least 180s on every
+  `familydollar` endpoint. No other method changed.
 
 ### Changed in 0.121.0
 

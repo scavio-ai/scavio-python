@@ -251,6 +251,7 @@ __all__ = [
     "_SpencersNamespace",
     "_PartycityNamespace",
     "_FivebelowNamespace",
+    "_FamilydollarNamespace",
 ]
 
 class _GoogleNamespace:
@@ -47561,3 +47562,255 @@ class _FivebelowNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("fivebelow_suggestions", {"query": query}, extra)
+
+class _FamilydollarNamespace:
+    """Family Dollar (familydollar.com, the US variety store chain, US only, USD): search, category, categories, product, online_stock, store_stock, stores, store, reviews, coupons and weekly_ad endpoints; online prices as shown by Family Dollar (one national list), exact units on hand at one store via stores -> store_stock, and a store's regional weekly ad. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: Optional[str] = None,
+        *,
+        category: Optional[Union[str, int]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[int] = None,
+        sort: Optional[Literal["relevance", "price_low", "price_high", "newest", "rating"]] = None,
+        deals: Optional[Literal["sale", "clearance"]] = None,
+        filters: Optional[list[str]] = None,
+        brand: Optional[str] = None,
+        price_point: Optional[Union[float, str]] = None,
+        rating: Optional[Literal[1, 2, 3, 4]] = None,
+        in_store_only: Optional[bool] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search Family Dollar (familydollar.com, the US variety store chain), US only, prices in USD. Scavio fetches the public page on request. Keywords, sorted (relevance, price, newest, rating), filtered (category, deals sale or clearance, brand, price point, rating, in-store only, price range, any facet value) and paged (48 a page). Returns query, corrected_query, market {country, language, currency, locale}, category, deals, page, page_size, total, total_pages, count, sort, filters_applied [{facet, label, count}], resolved_filters [{facet, requested, id, label, other_spellings}], price_range, items (position, item_id, name, brand, url, image, price, list_price, sale_price, deals, unit_price_text, case_price, case_pack, minimum_quantity, rating, review_count, online_availability, in_stock_online, in_store_only, clearance, new, snap_eligible, upcs, categories), facets [{key, name, multi_select, values [{id, label, count}]}] (send id back in filters), notes. Prices are as shown by Family Dollar: its online prices (USD) from one national online price list; during a sale list_price and sale_price are both returned as given. Most items show out of stock online, while a store's own stock differs (store_stock). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, e.g. paper towels (required unless deals is sent: deals alone lists every sale or clearance item).
+            category: Only items in this category: categories[].dimension_id or a Category facet value id, e.g. 2434039999.
+            page: Page (1-200).
+            page_size: Items per page (1-48, default 48, the site's own page size).
+            sort: relevance (default), price_low, price_high, newest or rating (highest average rating first): Family Dollar's sort menu.
+            deals: sale or clearance: only the items Family Dollar's Deals filter marks Sale or Clearance.
+            filters: Up to 10 refinement ids exactly as an earlier answer gives them in facets[].values[].id (price point, material, age, ...); several are combined.
+            brand: Only this brand, as Family Dollar writes it (the Brand facet's labels), e.g. Bounty.
+            price_point: Only items at this price, as Family Dollar's Price facet lists it (e.g. 1.25).
+            rating: Only items rated this many stars and up (1-4, Family Dollar's rating filter).
+            in_store_only: Only items Family Dollar sells in stores only.
+            min_price: Lowest price (USD).
+            max_price: Highest price (USD).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("familydollar_search", {"query": query, "category": category, "page": page, "page_size": page_size, "sort": sort, "deals": deals, "filters": filters, "brand": brand, "price_point": price_point, "rating": rating, "in_store_only": in_store_only, "min_price": min_price, "max_price": max_price}, extra)
+
+    def category(
+        self,
+        category: Union[str, int],
+        *,
+        query: Optional[str] = None,
+        page: Optional[int] = None,
+        page_size: Optional[int] = None,
+        sort: Optional[Literal["relevance", "price_low", "price_high", "newest", "rating"]] = None,
+        deals: Optional[Literal["sale", "clearance"]] = None,
+        filters: Optional[list[str]] = None,
+        brand: Optional[str] = None,
+        price_point: Optional[Union[float, str]] = None,
+        rating: Optional[Literal[1, 2, 3, 4]] = None,
+        in_store_only: Optional[bool] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One category listing on Family Dollar (familydollar.com, the US variety store chain), US only, prices in USD. Scavio fetches the public page on request. By categories[].dimension_id, id or a familydollar.com category link; sorted, filtered and paged like search (clearance is a category). Returns category_id, query, market {country, language, currency, locale}, category, deals, page, page_size, total, total_pages, count, sort, filters_applied [{facet, label, count}], resolved_filters [{facet, requested, id, label, other_spellings}], price_range, items (position, item_id, name, brand, url, image, price, list_price, sale_price, deals, unit_price_text, case_price, case_pack, minimum_quantity, rating, review_count, online_availability, in_stock_online, in_store_only, clearance, new, snap_eligible, upcs, categories), facets [{key, name, multi_select, values [{id, label, count}]}] (send id back in filters), notes. Prices are as shown by Family Dollar: its online prices (USD) from one national online price list; during a sale list_price and sale_price are both returned as given. Most items show out of stock online, while a store's own stock differs (store_stock). An unknown category is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A Family Dollar category: categories[].dimension_id (e.g. 2434039999, Laundry Care), categories[].id (e.g. fd-laundry-care) or a familydollar.com category link.
+            query: Keywords inside the category.
+            page: Page (1-200).
+            page_size: Items per page (1-48, default 48, the site's own page size).
+            sort: relevance (default), price_low, price_high, newest or rating (highest average rating first): Family Dollar's sort menu.
+            deals: sale or clearance: only the items Family Dollar's Deals filter marks Sale or Clearance.
+            filters: Up to 10 refinement ids exactly as an earlier answer gives them in facets[].values[].id (price point, material, age, ...); several are combined.
+            brand: Only this brand, as Family Dollar writes it (the Brand facet's labels), e.g. Bounty.
+            price_point: Only items at this price, as Family Dollar's Price facet lists it (e.g. 1.25).
+            rating: Only items rated this many stars and up (1-4, Family Dollar's rating filter).
+            in_store_only: Only items Family Dollar sells in stores only.
+            min_price: Lowest price (USD).
+            max_price: Highest price (USD).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("familydollar_category", {"category": category, "query": query, "page": page, "page_size": page_size, "sort": sort, "deals": deals, "filters": filters, "brand": brand, "price_point": price_point, "rating": rating, "in_store_only": in_store_only, "min_price": min_price, "max_price": max_price}, extra)
+
+    def categories(
+        self,
+        category: Optional[Union[str, int]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Family Dollar's category tree on Family Dollar (familydollar.com, the US variety store chain), US only, prices in USD. Scavio fetches the public page on request. Returns market, category, parents, count, total_categories, categories [{id, name, dimension_id, url, route, children [...]}], notes. Without category: the departments with every sub-category; with category: that category's sub-categories. Send dimension_id to category. An unknown category is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: One category (dimension_id, id or familydollar.com category link), e.g. fd-household: its sub-categories. Without it: Family Dollar's departments with every sub-category.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("familydollar_categories", {"category": category}, extra)
+
+    def product(
+        self,
+        item_id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One item by item number or link on Family Dollar (familydollar.com, the US variety store chain), US only, prices in USD. Scavio fetches the public page on request. Returns market, requested_item_id, item_id, name, brand, url, image, images, description, long_description, price, list_price, sale_price, on_sale, deals, unit_price_text, case_price, case_pack, minimum_quantity, not_for_individual_sale, upcs, rating, review_count, in_store_only, store_pickup_eligible, shippable, online_only, order_limit, clearance, new, snap_eligible, online_stock {status, in_stock, units, orderable_units}, specifications [{name, value}] (dimensions, weight, ...), categories [{id, name, dimension_id, url}], currency, notes. Prices are as shown by Family Dollar: its online prices (USD) from one national online price list; during a sale list_price and sale_price are both returned as given. Most items show out of stock online, while a store's own stock differs (store_stock). An unknown item is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            item_id: A Family Dollar item number (items[].item_id: FD and digits, the end of a familydollar.com product link), e.g. FD3000628. UPCs are not item numbers.
+            url: A familydollar.com product link (items[].url) instead of item_id.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("familydollar_product", {"item_id": item_id, "url": url}, extra)
+
+    def online_stock(
+        self,
+        item_id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Family Dollar's online stock answer for one item on Family Dollar (familydollar.com, the US variety store chain), US only, prices in USD. Scavio fetches the public page on request. Returns market, item_id, status (IN_STOCK, OUT_OF_STOCK, ...), in_stock, units, orderable_units, notes. Online inventory only: most items show out of stock online, and a store's stock differs (store_stock). An unknown item is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            item_id: A Family Dollar item number (items[].item_id: FD and digits, the end of a familydollar.com product link), e.g. FD3000628. UPCs are not item numbers.
+            url: A familydollar.com product link (items[].url) instead of item_id.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("familydollar_online_stock", {"item_id": item_id, "url": url}, extra)
+
+    def store_stock(
+        self,
+        store_id: Union[str, int],
+        *,
+        item_id: Optional[str] = None,
+        url: Optional[str] = None,
+        zip: Optional[Union[str, int]] = None,
+        state: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Units of one item at a Family Dollar store, as Family Dollar's product page reports them for the store chosen, on Family Dollar (familydollar.com, the US variety store chain), US only, prices in USD. Scavio fetches the public page on request. Send the item number (or link) with store_id from stores or store (stores -> store_stock). Returns market, item_id, item {name, url, online_price}, store {store_id, units, status, in_stock, unit_size}, store_price {list_price, promo_price} (the price the page received for the store, as given), nearby_stores, ship_to_store {dc_number, available, units, cases, case_size, eta}, delivery {dc_number, available, units, cases, case_size, eta, express_eta, back_order}, delivery_centers [same], notes. store.units are the exact units on hand at that store; ship_to_store is shipping to the store from the distribution centre Family Dollar names (units, whole cases and the estimated date). A ZIP alone does not pick a store. An unknown item or store is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            store_id: A Family Dollar store id (stores[].store_id, from stores or store), e.g. 23635. A ZIP alone does not pick a store.
+            item_id: A Family Dollar item number (items[].item_id: FD and digits, the end of a familydollar.com product link), e.g. FD3000628. UPCs are not item numbers.
+            url: A familydollar.com product link (items[].url) instead of item_id.
+            zip: Optional: the store's ZIP, sent along with the store as Family Dollar's own store picker does.
+            state: Optional: the store's two-letter state, sent along with the store as Family Dollar's own store picker does.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("familydollar_store_stock", {"store_id": store_id, "item_id": item_id, "url": url, "zip": zip, "state": state}, extra)
+
+    def stores(
+        self,
+        zip: Union[str, int],
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The Family Dollar stores near a US ZIP, as Family Dollar's store finder lists them, on Family Dollar (familydollar.com, the US variety store chain), US only, prices in USD. Scavio fetches the public page on request. Returns market, zip, total, count, stores [{position, store_id, store_number, name, address {line1, line2, city, state, zip, country}, phone, latitude, longitude, distance_miles, closed, timezone, hours [{day, open, close, closed}], holiday_hours, amenities, services {ebt, wic, atm, propane, ice, refrigerated_frozen, bill_pay, helium, water_machine, guest_wifi, adult_beverages, tobacco}, store_pickup, pickup_and_delivery, slug, url}], notes. store_id goes to store_stock; store_number and store_id together go to weekly_ad. Phones are the stores' public numbers. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            zip: A US ZIP code, e.g. 79603.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("familydollar_stores", {"zip": zip}, extra)
+
+    def store(
+        self,
+        url: Optional[str] = None,
+        *,
+        slug: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Family Dollar's store directory by link or slug on Family Dollar (familydollar.com, the US variety store chain), US only, prices in USD. Scavio fetches the public page on request. A state (level state: its cities [{name, slug, url, store_count}]), a city (level city: its stores) or a store page (level store: store {store_id, store_number, name, address, phone, latitude, longitude, closed, timezone, hours, holiday_hours, amenities, services, store_pickup, pickup_and_delivery, slug, url, nearby_stores [{store_number, address, closed, slug, url}]}). Returns market, slug, level, cities, stores, store, notes. An unknown page is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A Family Dollar store directory page: a state, a city or a store (stores[].url), e.g. https://locations.familydollar.com/tx/abilene/1210-n-mockingbird-ln.
+            slug: Instead of url: tx (a state: its cities), tx/abilene (a city: its stores) or tx/abilene/1210-n-mockingbird-ln (a store, stores[].slug).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("familydollar_store", {"url": url, "slug": slug}, extra)
+
+    def reviews(
+        self,
+        item_id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The newest reviews of one item as Family Dollar's product page shows them (up to 8, newest first, no paging), on Family Dollar (familydollar.com, the US variety store chain), US only, prices in USD. Scavio fetches the public page on request. Returns market, item_id, item {name, url}, rating, review_count, rating_breakdown [{stars, count}], recommended_count, not_recommended_count, total, count, sort, reviews [{id, rating, rating_range, title, text, date, recommended, syndicated, syndication_source, badges, secondary_ratings [{name, value, range}], helpful_votes, unhelpful_votes, has_photos, responses [{text, date}]}], notes. No reviewer names, locations or photos. An unknown item is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            item_id: A Family Dollar item number (items[].item_id: FD and digits, the end of a familydollar.com product link), e.g. FD3000628. UPCs are not item numbers.
+            url: A familydollar.com product link (items[].url) instead of item_id.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("familydollar_reviews", {"item_id": item_id, "url": url}, extra)
+
+    def coupons(
+        self,
+        *,
+        category: Optional[str] = None,
+        query: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Family Dollar's digital coupons as its coupon page lists them to a visitor who is not signed in, on Family Dollar (familydollar.com, the US variety store chain), US only, prices in USD. Scavio fetches the public page on request. Returns market, category, query, total, count, coupons [{id, offer, brand, description, terms, categories, offer_type, state, available_from, available_until, redeemable_from, expires, retailer_exclusive, badges, image}], notes. Offer text, terms and dates as shown. Optional category (a department id such as fd-household) and query narrow the list. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: Only coupons in this Family Dollar department (coupons[].categories, e.g. fd-household, fd-beauty, STOREWIDE).
+            query: Only coupons whose offer, brand or description contains this text.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("familydollar_coupons", {"category": category, "query": query}, extra)
+
+    def weekly_ad(
+        self,
+        store_number: Union[str, int],
+        store_id: Union[str, int],
+        *,
+        zip: Optional[Union[str, int]] = None,
+        state: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The weekly ad Family Dollar shows for a store (store_number and store_id, both from stores or store), on Family Dollar (familydollar.com, the US variety store chain), US only, prices in USD. Scavio fetches the public page on request. Returns market, store_number, store {store_number, address, city, state, zip}, flyers [{id, name, type, valid_from, valid_to}], ad (the flyer shown), count, items [{name, brand, pre_price_text, price_text, post_price_text, sale_story, description, disclaimer, valid_from, valid_to, categories, in_store_only, page}], notes. Text exactly as the ad prints it; weekly ad prices are regional. An unknown store is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            store_number: A Family Dollar store number (stores[].store_number), e.g. 1722.
+            store_id: The same store's id (stores[].store_id), e.g. 21722: the weekly ad page needs both.
+            zip: Optional: the store's ZIP.
+            state: Optional: the store's two-letter state.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("familydollar_weekly_ad", {"store_number": store_number, "store_id": store_id, "zip": zip, "state": state}, extra)

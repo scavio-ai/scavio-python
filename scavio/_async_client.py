@@ -92,6 +92,7 @@ from ._namespaces_async import (
     _AsyncEstatesalesNamespace,
     _AsyncExpediaNamespace,
     _AsyncExtraspaceNamespace,
+    _AsyncFamilydollarNamespace,
     _AsyncFanaticsNamespace,
     _AsyncFashionnovaNamespace,
     _AsyncFergusonNamespace,
@@ -548,6 +549,7 @@ class AsyncScavioClient:
         self.spencers = _AsyncSpencersNamespace(self)
         self.partycity = _AsyncPartycityNamespace(self)
         self.fivebelow = _AsyncFivebelowNamespace(self)
+        self.familydollar = _AsyncFamilydollarNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

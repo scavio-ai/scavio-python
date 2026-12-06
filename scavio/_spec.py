@@ -67816,6 +67816,426 @@ _FIVEBELOW_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== gap batch 16 2026-12-06: Family Dollar ======
+# From backend src/routes/familydollar.ts (each OpenAPI description is the summary and each schema
+# field description the param doc; the "Answers in about 15-30 s: allow 180 s" sentence dropped,
+# the bill line read as "Costs 1 credit") and src/lib/credit-costs.ts familydollarCreditCost (1
+# credit on every endpoint). Family Dollar (familydollar.com), US only, USD; online prices from
+# one national list. country / language take us / en only, so they are not exposed. Timeout
+# floor 180 s on every endpoint (store_stock, stores, reviews, coupons and weekly_ad answer in
+# about 15-30 s).
+
+_FAMILYDOLLAR_SITE = (
+    "Family Dollar (familydollar.com, the US variety store chain), US only, prices in USD. "
+    "Scavio fetches the public page on request."
+)
+_FAMILYDOLLAR_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_FAMILYDOLLAR_PRICES = (
+    "Prices are as shown by Family Dollar: its online prices (USD) from one national online "
+    "price list; during a sale list_price and sale_price are both returned as given. Most items "
+    "show out of stock online, while a store's own stock differs (store_stock)."
+)
+_FAMILYDOLLAR_ITEM = (
+    "position, item_id, name, brand, url, image, price, list_price, sale_price, deals, "
+    "unit_price_text, case_price, case_pack, minimum_quantity, rating, review_count, "
+    "online_availability, in_stock_online, in_store_only, clearance, new, snap_eligible, upcs, "
+    "categories"
+)
+_FAMILYDOLLAR_LIST = (
+    "market {country, language, currency, locale}, category, deals, page, page_size, total, "
+    "total_pages, count, sort, filters_applied [{facet, label, count}], resolved_filters [{facet, "
+    f"requested, id, label, other_spellings}}], price_range, items ({_FAMILYDOLLAR_ITEM}), facets "
+    "[{key, name, multi_select, values [{id, label, count}]}] (send id back in filters), notes"
+)
+_FAMILYDOLLAR_ITEM_ID_DOC = (
+    "A Family Dollar item number (items[].item_id: FD and digits, the end of a familydollar.com "
+    "product link), e.g. FD3000628. UPCs are not item numbers."
+)
+_FAMILYDOLLAR_ITEM_ID = Param(
+    "item_id", "Optional[str]", positional=True, doc=_FAMILYDOLLAR_ITEM_ID_DOC
+)
+_FAMILYDOLLAR_ITEM_ID_KW = Param("item_id", "Optional[str]", doc=_FAMILYDOLLAR_ITEM_ID_DOC)
+_FAMILYDOLLAR_PRODUCT_URL = _str(
+    "url", "A familydollar.com product link (items[].url) instead of item_id."
+)
+_FAMILYDOLLAR_LIST_PARAMS = (
+    _int("page", "Page (1-200)."),
+    _int("page_size", "Items per page (1-48, default 48, the site's own page size)."),
+    _lit(
+        "sort",
+        ("relevance", "price_low", "price_high", "newest", "rating"),
+        "relevance (default), price_low, price_high, newest or rating (highest average rating "
+        "first): Family Dollar's sort menu.",
+    ),
+    _lit(
+        "deals",
+        ("sale", "clearance"),
+        "sale or clearance: only the items Family Dollar's Deals filter marks Sale or Clearance.",
+    ),
+    _str_list(
+        "filters",
+        "Up to 10 refinement ids exactly as an earlier answer gives them in "
+        "facets[].values[].id (price point, material, age, ...); several are combined.",
+    ),
+    _str(
+        "brand",
+        "Only this brand, as Family Dollar writes it (the Brand facet's labels), e.g. Bounty.",
+    ),
+    Param(
+        "price_point",
+        "Optional[Union[float, str]]",
+        doc="Only items at this price, as Family Dollar's Price facet lists it (e.g. 1.25).",
+    ),
+    _ilit(
+        "rating",
+        (1, 2, 3, 4),
+        "Only items rated this many stars and up (1-4, Family Dollar's rating filter).",
+    ),
+    _bool("in_store_only", "Only items Family Dollar sells in stores only."),
+    _float("min_price", "Lowest price (USD)."),
+    _float("max_price", "Highest price (USD)."),
+)
+_FAMILYDOLLAR_STATE_OPT = _str(
+    "state",
+    "Optional: the store's two-letter state, sent along with the store as Family Dollar's own "
+    "store picker does.",
+)
+
+_FAMILYDOLLAR_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="familydollar_search",
+        namespace="familydollar",
+        method="search",
+        http="POST",
+        path="/api/v1/familydollar/search",
+        summary=(
+            f"Search {_FAMILYDOLLAR_SITE} Keywords, sorted (relevance, price, newest, rating), "
+            "filtered (category, deals sale or clearance, brand, price point, rating, in-store "
+            "only, price range, any facet value) and paged (48 a page). Returns query, "
+            f"corrected_query, {_FAMILYDOLLAR_LIST}. {_FAMILYDOLLAR_PRICES} {_FAMILYDOLLAR_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "Optional[str]",
+                wire="q",
+                positional=True,
+                doc=(
+                    "Keywords, e.g. paper towels (required unless deals is sent: deals alone "
+                    "lists every sale or clearance item)."
+                ),
+            ),
+            Param(
+                "category",
+                "Optional[Union[str, int]]",
+                doc=(
+                    "Only items in this category: categories[].dimension_id or a Category facet "
+                    "value id, e.g. 2434039999."
+                ),
+            ),
+            *_FAMILYDOLLAR_LIST_PARAMS,
+        ),
+        one_of=(("query", "deals"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="familydollar_category",
+        namespace="familydollar",
+        method="category",
+        http="POST",
+        path="/api/v1/familydollar/category",
+        summary=(
+            f"One category listing on {_FAMILYDOLLAR_SITE} By categories[].dimension_id, id or a "
+            "familydollar.com category link; sorted, filtered and paged like search (clearance is "
+            f"a category). Returns category_id, query, {_FAMILYDOLLAR_LIST}. "
+            f"{_FAMILYDOLLAR_PRICES} An unknown category is a charged 404. {_FAMILYDOLLAR_BILL}"
+        ),
+        params=(
+            Param(
+                "category",
+                "Union[str, int]",
+                required=True,
+                doc=(
+                    "A Family Dollar category: categories[].dimension_id (e.g. 2434039999, "
+                    "Laundry Care), categories[].id (e.g. fd-laundry-care) or a familydollar.com "
+                    "category link."
+                ),
+            ),
+            _str("query", "Keywords inside the category.", wire="q"),
+            *_FAMILYDOLLAR_LIST_PARAMS,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="familydollar_categories",
+        namespace="familydollar",
+        method="categories",
+        http="POST",
+        path="/api/v1/familydollar/categories",
+        summary=(
+            f"Family Dollar's category tree on {_FAMILYDOLLAR_SITE} Returns market, category, "
+            "parents, count, total_categories, categories [{id, name, dimension_id, url, route, "
+            "children [...]}], notes. Without category: the departments with every "
+            "sub-category; with category: that category's sub-categories. Send dimension_id to "
+            f"category. An unknown category is a charged 404. {_FAMILYDOLLAR_BILL}"
+        ),
+        params=(
+            Param(
+                "category",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc=(
+                    "One category (dimension_id, id or familydollar.com category link), e.g. "
+                    "fd-household: its sub-categories. Without it: Family Dollar's departments "
+                    "with every sub-category."
+                ),
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="familydollar_product",
+        namespace="familydollar",
+        method="product",
+        http="POST",
+        path="/api/v1/familydollar/product",
+        summary=(
+            f"One item by item number or link on {_FAMILYDOLLAR_SITE} Returns market, "
+            "requested_item_id, item_id, name, brand, url, image, images, description, "
+            "long_description, price, list_price, sale_price, on_sale, deals, unit_price_text, "
+            "case_price, case_pack, minimum_quantity, not_for_individual_sale, upcs, rating, "
+            "review_count, in_store_only, store_pickup_eligible, shippable, online_only, "
+            "order_limit, clearance, new, snap_eligible, online_stock {status, in_stock, units, "
+            "orderable_units}, specifications [{name, value}] (dimensions, weight, ...), "
+            "categories [{id, name, dimension_id, url}], currency, notes. "
+            f"{_FAMILYDOLLAR_PRICES} An unknown item is a charged 404. {_FAMILYDOLLAR_BILL}"
+        ),
+        params=(_FAMILYDOLLAR_ITEM_ID, _FAMILYDOLLAR_PRODUCT_URL),
+        one_of=(("item_id", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="familydollar_online_stock",
+        namespace="familydollar",
+        method="online_stock",
+        http="POST",
+        path="/api/v1/familydollar/online-stock",
+        summary=(
+            f"Family Dollar's online stock answer for one item on {_FAMILYDOLLAR_SITE} Returns "
+            "market, item_id, status (IN_STOCK, OUT_OF_STOCK, ...), in_stock, units, "
+            "orderable_units, notes. Online inventory only: most items show out of stock online, "
+            "and a store's stock differs (store_stock). An unknown item is a charged 404. "
+            f"{_FAMILYDOLLAR_BILL}"
+        ),
+        params=(_FAMILYDOLLAR_ITEM_ID, _FAMILYDOLLAR_PRODUCT_URL),
+        one_of=(("item_id", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="familydollar_store_stock",
+        namespace="familydollar",
+        method="store_stock",
+        http="POST",
+        path="/api/v1/familydollar/store-stock",
+        summary=(
+            "Units of one item at a Family Dollar store, as Family Dollar's product page reports "
+            f"them for the store chosen, on {_FAMILYDOLLAR_SITE} Send the item number (or link) "
+            "with store_id from stores or store (stores -> store_stock). Returns market, item_id, "
+            "item {name, url, online_price}, store {store_id, units, status, in_stock, "
+            "unit_size}, store_price {list_price, promo_price} (the price the page received for "
+            "the store, as given), nearby_stores, ship_to_store {dc_number, available, units, "
+            "cases, case_size, eta}, delivery {dc_number, available, units, cases, case_size, "
+            "eta, express_eta, back_order}, delivery_centers [same], notes. store.units are the "
+            "exact units on hand at that store; ship_to_store is shipping to the store from the "
+            "distribution centre Family Dollar names (units, whole cases and the estimated "
+            "date). A ZIP alone does not pick a store. An unknown item or store is a charged "
+            f"404. {_FAMILYDOLLAR_BILL}"
+        ),
+        params=(
+            Param(
+                "store_id",
+                "Union[str, int]",
+                required=True,
+                doc=(
+                    "A Family Dollar store id (stores[].store_id, from stores or store), e.g. "
+                    "23635. A ZIP alone does not pick a store."
+                ),
+            ),
+            _FAMILYDOLLAR_ITEM_ID_KW,
+            _FAMILYDOLLAR_PRODUCT_URL,
+            _str_or_int(
+                "zip",
+                "Optional: the store's ZIP, sent along with the store as Family Dollar's own "
+                "store picker does.",
+            ),
+            _FAMILYDOLLAR_STATE_OPT,
+        ),
+        one_of=(("item_id", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="familydollar_stores",
+        namespace="familydollar",
+        method="stores",
+        http="POST",
+        path="/api/v1/familydollar/stores",
+        summary=(
+            "The Family Dollar stores near a US ZIP, as Family Dollar's store finder lists them, "
+            f"on {_FAMILYDOLLAR_SITE} Returns market, zip, total, count, stores [{{position, "
+            "store_id, store_number, name, address {line1, line2, city, state, zip, country}, "
+            "phone, latitude, longitude, distance_miles, closed, timezone, hours [{day, open, "
+            "close, closed}], holiday_hours, amenities, services {ebt, wic, atm, propane, ice, "
+            "refrigerated_frozen, bill_pay, helium, water_machine, guest_wifi, adult_beverages, "
+            "tobacco}, store_pickup, pickup_and_delivery, slug, url}], notes. store_id goes to "
+            "store_stock; store_number and store_id together go to weekly_ad. Phones are the "
+            f"stores' public numbers. {_FAMILYDOLLAR_BILL}"
+        ),
+        params=(
+            Param(
+                "zip",
+                "Union[str, int]",
+                required=True,
+                doc="A US ZIP code, e.g. 79603.",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="familydollar_store",
+        namespace="familydollar",
+        method="store",
+        http="POST",
+        path="/api/v1/familydollar/store",
+        summary=(
+            f"Family Dollar's store directory by link or slug on {_FAMILYDOLLAR_SITE} A state "
+            "(level state: its cities [{name, slug, url, store_count}]), a city (level city: its "
+            "stores) or a store page (level store: store {store_id, store_number, name, address, "
+            "phone, latitude, longitude, closed, timezone, hours, holiday_hours, amenities, "
+            "services, store_pickup, pickup_and_delivery, slug, url, nearby_stores "
+            "[{store_number, address, closed, slug, url}]}). Returns market, slug, level, "
+            "cities, stores, store, notes. An unknown page is a charged 404. "
+            f"{_FAMILYDOLLAR_BILL}"
+        ),
+        params=(
+            Param(
+                "url",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A Family Dollar store directory page: a state, a city or a store "
+                    "(stores[].url), e.g. "
+                    "https://locations.familydollar.com/tx/abilene/1210-n-mockingbird-ln."
+                ),
+            ),
+            _str(
+                "slug",
+                "Instead of url: tx (a state: its cities), tx/abilene (a city: its stores) or "
+                "tx/abilene/1210-n-mockingbird-ln (a store, stores[].slug).",
+            ),
+        ),
+        one_of=(("url", "slug"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="familydollar_reviews",
+        namespace="familydollar",
+        method="reviews",
+        http="POST",
+        path="/api/v1/familydollar/reviews",
+        summary=(
+            "The newest reviews of one item as Family Dollar's product page shows them (up to 8, "
+            f"newest first, no paging), on {_FAMILYDOLLAR_SITE} Returns market, item_id, item "
+            "{name, url}, rating, review_count, rating_breakdown [{stars, count}], "
+            "recommended_count, not_recommended_count, total, count, sort, reviews [{id, rating, "
+            "rating_range, title, text, date, recommended, syndicated, syndication_source, "
+            "badges, secondary_ratings [{name, value, range}], helpful_votes, unhelpful_votes, "
+            "has_photos, responses [{text, date}]}], notes. No reviewer names, locations or "
+            f"photos. An unknown item is a charged 404. {_FAMILYDOLLAR_BILL}"
+        ),
+        params=(_FAMILYDOLLAR_ITEM_ID, _FAMILYDOLLAR_PRODUCT_URL),
+        one_of=(("item_id", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="familydollar_coupons",
+        namespace="familydollar",
+        method="coupons",
+        http="POST",
+        path="/api/v1/familydollar/coupons",
+        summary=(
+            "Family Dollar's digital coupons as its coupon page lists them to a visitor who is "
+            f"not signed in, on {_FAMILYDOLLAR_SITE} Returns market, category, query, total, "
+            "count, coupons [{id, offer, brand, description, terms, categories, offer_type, "
+            "state, available_from, available_until, redeemable_from, expires, "
+            "retailer_exclusive, badges, image}], notes. Offer text, terms and dates as shown. "
+            "Optional category (a department id such as fd-household) and query narrow the "
+            f"list. {_FAMILYDOLLAR_BILL}"
+        ),
+        params=(
+            _str(
+                "category",
+                "Only coupons in this Family Dollar department (coupons[].categories, e.g. "
+                "fd-household, fd-beauty, STOREWIDE).",
+            ),
+            _str(
+                "query",
+                "Only coupons whose offer, brand or description contains this text.",
+                wire="q",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="familydollar_weekly_ad",
+        namespace="familydollar",
+        method="weekly_ad",
+        http="POST",
+        path="/api/v1/familydollar/weekly-ad",
+        summary=(
+            "The weekly ad Family Dollar shows for a store (store_number and store_id, both from "
+            f"stores or store), on {_FAMILYDOLLAR_SITE} Returns market, store_number, store "
+            "{store_number, address, city, state, zip}, flyers [{id, name, type, valid_from, "
+            "valid_to}], ad (the flyer shown), count, items [{name, brand, pre_price_text, "
+            "price_text, post_price_text, sale_story, description, disclaimer, valid_from, "
+            "valid_to, categories, in_store_only, page}], notes. Text exactly as the ad prints "
+            "it; weekly ad prices are regional. An unknown store is a charged 404. "
+            f"{_FAMILYDOLLAR_BILL}"
+        ),
+        params=(
+            Param(
+                "store_number",
+                "Union[str, int]",
+                required=True,
+                doc="A Family Dollar store number (stores[].store_number), e.g. 1722.",
+            ),
+            Param(
+                "store_id",
+                "Union[str, int]",
+                required=True,
+                doc=(
+                    "The same store's id (stores[].store_id), e.g. 21722: the weekly ad page "
+                    "needs both."
+                ),
+            ),
+            _str_or_int("zip", "Optional: the store's ZIP."),
+            _str("state", "Optional: the store's two-letter state."),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -85493,6 +85913,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_SPENCERS_ENDPOINTS,
     *_PARTYCITY_ENDPOINTS,
     *_FIVEBELOW_ENDPOINTS,
+    *_FAMILYDOLLAR_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -92549,6 +92970,7 @@ NAMESPACES: tuple[str, ...] = (
     "spencers",
     "partycity",
     "fivebelow",
+    "familydollar",
 )
 
 
