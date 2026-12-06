@@ -20952,3 +20952,333 @@ def test_gap17_booksamillion_docstrings_state_the_credits(module):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
         assert "Books-A-Million (booksamillion.com, the US bookstore chain)" in doc, method
+
+
+# --- gap batch 17 2026-12-06: Disney Store ---
+
+GAP17_DISNEYSTORE = {
+    "search": "search",
+    "listing": "listing",
+    "product": "product",
+    "availability": "availability",
+    "suggestions": "suggestions",
+    "reviews": "reviews",
+    "categories": "categories",
+}
+GAP17_DISNEYSTORE_ONE_OF = {
+    "disneystore_listing": (("path", "url"),),
+    "disneystore_product": (("pid", "url"),),
+    "disneystore_availability": (("pid", "url"),),
+    "disneystore_reviews": (("pid", "url"),),
+}
+
+
+def test_gap17_disneystore_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 180 s floor, one-of and copy rules."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "disneystore"}
+    assert sorted(eps) == sorted(GAP17_DISNEYSTORE)
+    for method, segment in GAP17_DISNEYSTORE.items():
+        ep = eps[method]
+        assert ep.key == f"disneystore_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/disneystore/{segment}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.min_timeout == 180.0, ep.key
+        one_of = GAP17_DISNEYSTORE_ONE_OF.get(ep.key, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset|data sets?|machine learning)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        for word in (
+            "official",
+            "disney api",
+            "affiliat",
+            "partner",
+            "market value",
+            "real price",
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "allow 180",
+            "discount",
+            "cheap",
+            "canada",
+            "uk",
+            "japan",
+            "shopdisney",
+        ):
+            assert not re.search(rf"\b{re.escape(word)}", text), (ep.key, word)
+        assert "disney store (disneystore.com, the us store), us only, prices in usd" in text
+        assert "scavio fetches the public disney store pages on request" in text, ep.key
+        assert "failed calls and refused inputs are not charged" in text, ep.key
+        params = {p.name: p for p in ep.params}
+        assert params["country"].annotation == 'Optional[Literal["us"]]', ep.key
+    for method in ("search", "listing", "product", "availability"):
+        summary = eps[method].summary
+        assert "price is the price as shown by Disney Store" in summary, method
+        assert "Scavio computes no saving" in summary, method
+    assert "with your sort, filters and page kept" in eps["search"].summary
+    assert "redirected_to" in eps["search"].summary
+    assert "redirected_to" in eps["listing"].summary
+    avail = eps["availability"].summary
+    assert "Stock is flags only: the site shows no unit counts" in avail
+    for field in ("price_ends_at", "low_stock", "pre_order", "back_order", "max_quantity"):
+        assert field in avail, field
+    assert "uncharged 502" in avail
+    reviews = eps["reviews"].summary
+    assert "up to 8" in reviews and "older reviews are not offered" in reviews
+    assert "No reviewer names, nicknames or locations" in reviews
+    assert "Ids are case-sensitive (a master id ends in M)" in eps["product"].summary
+
+
+def test_gap17_disneystore_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "disneystore"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def pos(ep):
+        return [p.name for p in ep.positional_optional_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    grid = {"sort", "page", "page_size", "filters", "on_sale", "min_price", "max_price", "country"}
+    assert req(eps["search"]) == ["query"]
+    assert req(eps["suggestions"]) == ["query"]
+    for method in ("listing", "product", "availability", "reviews", "categories"):
+        assert req(eps[method]) == [], method
+    assert pos(eps["listing"]) == ["path"]
+    for method in ("product", "availability", "reviews"):
+        assert pos(eps[method]) == ["pid"], method
+    for method in ("search", "suggestions", "categories"):
+        assert pos(eps[method]) == [], method
+    assert names(eps["search"]) == {"query"} | grid
+    assert names(eps["listing"]) == {"path", "url"} | grid
+    assert names(eps["product"]) == {"pid", "url", "country"}
+    assert names(eps["availability"]) == {"pid", "url", "options", "country"}
+    assert names(eps["suggestions"]) == {"query", "country"}
+    assert names(eps["reviews"]) == {"pid", "url", "country"}
+    assert names(eps["categories"]) == {"country"}
+    for ep in eps.values():
+        for p in ep.params:
+            assert p.wire_field == p.name, (ep.key, p.name)
+    for method in ("search", "listing"):
+        assert ann(eps[method], "sort") == (
+            'Optional[Literal["most_popular", "newest", "price_asc", "price_desc"]]'
+        )
+        assert ann(eps[method], "page") == "Optional[int]"
+        assert ann(eps[method], "page_size") == "Optional[int]"
+        assert ann(eps[method], "filters") == "Optional[dict[str, Union[str, list[str]]]]"
+        assert ann(eps[method], "on_sale") == "Optional[bool]"
+        assert ann(eps[method], "min_price") == "Optional[float]"
+        assert ann(eps[method], "max_price") == "Optional[float]"
+    assert ann(eps["search"], "query") == "str"
+    assert ann(eps["suggestions"], "query") == "str"
+    assert ann(eps["availability"], "options") == "Optional[dict[str, str]]"
+    for method in ("product", "availability", "reviews"):
+        for name in ("pid", "url"):
+            assert ann(eps[method], name) == "Optional[str]", (method, name)
+
+
+DS_PID = "415131166349"
+DS_MASTER = "5201058381487M"
+DS_URL = "https://www.disneystore.com/stitch-gingerbread-plush-lilo-and-stitch-12-415131166349.html"
+DS_LIST_URL = "https://www.disneystore.com/sale/"
+DS_FILTERS = {"character": "Stitch", "product_type": ["Plush", "Pajamas"]}
+DS_COMMA = {"product_type": "Cars, Trains & RC Toys"}
+GAP17_DISNEYSTORE_WIRE = [
+    ("search", {"query": "lightsaber"}, {"query": "lightsaber"}),
+    (
+        "search",
+        {
+            "query": "stitch",
+            "sort": "price_asc",
+            "page": 2,
+            "page_size": 48,
+            "filters": DS_FILTERS,
+            "on_sale": True,
+            "min_price": 10,
+            "max_price": 49.99,
+            "country": "us",
+        },
+        {
+            "query": "stitch",
+            "sort": "price_asc",
+            "page": 2,
+            "page_size": 48,
+            "filters": DS_FILTERS,
+            "on_sale": True,
+            "min_price": 10,
+            "max_price": 49.99,
+            "country": "us",
+        },
+    ),
+    ("listing", {"path": "/toys-plush/plush/"}, {"path": "/toys-plush/plush/"}),
+    (
+        "listing",
+        {"url": DS_LIST_URL, "sort": "newest", "filters": DS_COMMA, "page_size": 24},
+        {"url": DS_LIST_URL, "sort": "newest", "filters": DS_COMMA, "page_size": 24},
+    ),
+    ("product", {"pid": DS_MASTER}, {"pid": DS_MASTER}),
+    ("product", {"url": DS_URL}, {"url": DS_URL}),
+    (
+        "availability",
+        {"pid": DS_MASTER, "options": {"size": "M"}},
+        {"pid": DS_MASTER, "options": {"size": "M"}},
+    ),
+    ("availability", {"url": DS_URL, "country": "us"}, {"url": DS_URL, "country": "us"}),
+    ("suggestions", {"query": "elsa"}, {"query": "elsa"}),
+    ("reviews", {"pid": "419079084116"}, {"pid": "419079084116"}),
+    ("reviews", {"url": DS_URL}, {"url": DS_URL}),
+    ("categories", {}, {}),
+    ("categories", {"country": "us"}, {"country": "us"}),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs", "body"), GAP17_DISNEYSTORE_WIRE)
+def test_gap17_disneystore_wire(method, kwargs, body, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.disneystore, method)(**kwargs)
+    assert seen == [(f"/api/v1/disneystore/{GAP17_DISNEYSTORE[method]}", body, 180.0)]
+
+
+def test_gap17_disneystore_every_endpoint_has_a_wire_case():
+    assert {m for m, _, _ in GAP17_DISNEYSTORE_WIRE} == set(GAP17_DISNEYSTORE)
+
+
+def test_gap17_disneystore_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ds = ScavioClient(api_key="sk_test").disneystore
+    ds.search("lightsaber", page_size=24)
+    ds.listing("/toys-plush/plush/", sort="newest")
+    ds.product(DS_MASTER)
+    ds.availability(DS_MASTER, options={"size": "M"})
+    ds.suggestions("elsa")
+    ds.reviews("419079084116")
+    ds.categories()
+    assert seen == [
+        ("/api/v1/disneystore/search", {"query": "lightsaber", "page_size": 24}),
+        ("/api/v1/disneystore/listing", {"path": "/toys-plush/plush/", "sort": "newest"}),
+        ("/api/v1/disneystore/product", {"pid": DS_MASTER}),
+        ("/api/v1/disneystore/availability", {"pid": DS_MASTER, "options": {"size": "M"}}),
+        ("/api/v1/disneystore/suggestions", {"query": "elsa"}),
+        ("/api/v1/disneystore/reviews", {"pid": "419079084116"}),
+        ("/api/v1/disneystore/categories", {}),
+    ]
+
+
+def test_gap17_disneystore_filters_sent_unchanged(monkeypatch):
+    """filters go out as given: a value with a comma is one value, never split."""
+    seen: list[dict] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(json)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    filters = {
+        "product_type": ["Cars, Trains & RC Toys", "Plush"],
+        "character": "Stitch",
+        "movie_show": "Lilo & Stitch",
+    }
+    ScavioClient(api_key="sk_test").disneystore.search("stitch", filters=filters)
+    assert seen == [{"query": "stitch", "filters": filters}]
+    assert seen[0]["filters"]["product_type"] == ["Cars, Trains & RC Toys", "Plush"]
+    assert seen[0]["filters"]["character"] == "Stitch"
+
+
+def test_gap17_disneystore_requires_and_one_of():
+    ds = ScavioClient(api_key="sk_test").disneystore
+    with pytest.raises(TypeError):
+        ds.search()
+    with pytest.raises(TypeError):
+        ds.suggestions()
+    with pytest.raises(ScavioError):
+        ds.listing()
+    with pytest.raises(ScavioError):
+        ds.listing(sort="newest")
+    with pytest.raises(ScavioError):
+        ds.product()
+    with pytest.raises(ScavioError):
+        ds.availability(options={"size": "M"})
+    with pytest.raises(ScavioError):
+        ds.reviews()
+
+
+def test_gap17_disneystore_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    client = AsyncScavioClient(api_key="sk_test")
+    asyncio.run(client.disneystore.search("stitch", filters=DS_COMMA, on_sale=True))
+    asyncio.run(client.disneystore.availability(DS_MASTER, options={"size": "M"}))
+    asyncio.run(client.disneystore.categories())
+    assert seen == [
+        (
+            "/api/v1/disneystore/search",
+            {"query": "stitch", "filters": DS_COMMA, "on_sale": True},
+            180.0,
+        ),
+        (
+            "/api/v1/disneystore/availability",
+            {"pid": DS_MASTER, "options": {"size": "M"}},
+            180.0,
+        ),
+        ("/api/v1/disneystore/categories", {}, 180.0),
+    ]
+
+
+def test_gap17_disneystore_keeps_a_longer_client_timeout(monkeypatch):
+    seen: list[float] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(timeout)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ScavioClient(api_key="sk_test", timeout=300.0).disneystore.reviews(DS_PID)
+    assert seen == [300.0]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap17_disneystore_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_DisneystoreNamespace", None) or mod._AsyncDisneystoreNamespace
+    for method in GAP17_DISNEYSTORE:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert "Disney Store (disneystore.com, the US store)" in doc, method

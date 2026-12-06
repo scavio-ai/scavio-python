@@ -69654,6 +69654,259 @@ _BOOKSAMILLION_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== gap batch 17 2026-12-06: Disney Store ======
+# From backend src/routes/disneystore.ts (each OpenAPI description is the summary and each schema field
+# description the param doc; the "allow 180 s" sentences dropped, the bill line read as "Costs 1 credit") and
+# src/lib/credit-costs.ts disneystoreCreditCost (1 credit on every endpoint). Disney Store (disneystore.com),
+# US only, USD: country takes "us" only. The wire key is query (not q), so it is exposed as is. filters is
+# {name: value or [values]} sent unchanged (a value can contain a comma: never split). listing takes path
+# (positional) or url (one_of; the server rejects both); product, availability and reviews take pid
+# (positional) or url (one_of; with both naming different products the server answers 400). availability
+# options is {attribute: value} for a master id. Timeout floor 180 s on every endpoint.
+
+_DS_SITE = (
+    "Disney Store (disneystore.com, the US store), US only, prices in USD. Scavio fetches the "
+    "public Disney Store pages on request."
+)
+_DS_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_DS_PRICES = (
+    "price is the price as shown by Disney Store and was_price the struck original price shown "
+    "next to it (null when none is shown); Scavio computes no saving from them."
+)
+_DS_ITEM = (
+    "pid, name, url, image, price, price_max, was_price, rating, review_count, badges, callout, "
+    "product_brand, availability, category, characters, target_ages"
+)
+_DS_GRID = (
+    "filters, on_sale, min_price, max_price, sort, site_sort, page, page_size, total, has_more, "
+    f"count, items [{_DS_ITEM}], facets [{{name, label, options [{{value, count, selected}}]}}] "
+    "(send name and options[].value back in filters), price_range {min, max}, notes"
+)
+_DS_FILTER_NAMES = (
+    "product_type, character, franchise, movie_show, gender, age, size, brand, toys_by_age, "
+    "department"
+)
+_DS_COUNTRY = _lit("country", ("us",), "us (default): the US Disney Store, prices in USD.")
+_DS_GRID_PARAMS = (
+    _lit(
+        "sort",
+        ("most_popular", "newest", "price_asc", "price_desc"),
+        "most_popular, newest, price_asc or price_desc (the site's four sorts). Omitted: the "
+        "site's default order.",
+    ),
+    _int("page", "Page, from 1 (up to 200)."),
+    _int("page_size", "Items per page, 1 to 48 (default 24, the site's own page)."),
+    Param(
+        "filters",
+        "Optional[dict[str, Union[str, list[str]]]]",
+        doc=(
+            f"Filters as name to one value or a list of values: {_DS_FILTER_NAMES} (up to 6 "
+            "filters, up to 10 values each). Values come from an answer's "
+            "facets[].options[].value, e.g. {'character': 'Stitch', 'product_type': ['Plush', "
+            "'Pajamas']}. Sent unchanged: a value with a comma (e.g. 'Cars, Trains & RC Toys') "
+            "is one value, never split."
+        ),
+    ),
+    _bool("on_sale", "True: items the site marks as on sale only."),
+    _float("min_price", "Minimum price in USD."),
+    _float("max_price", "Maximum price in USD."),
+    _DS_COUNTRY,
+)
+_DS_PID = Param(
+    "pid",
+    "Optional[str]",
+    positional=True,
+    doc=(
+        "A Disney Store product id: items[].pid of search, an options[].values[].variant_id of "
+        "product, or the number ending a product link, e.g. 415131166349. Case-sensitive: a "
+        "master id ends in M (e.g. 5201058381487M)."
+    ),
+)
+_DS_PRODUCT_URL = _str(
+    "url",
+    "Or a Disney Store product link (items[].url), e.g. "
+    "https://www.disneystore.com/stitch-gingerbread-plush-lilo-and-stitch-12-415131166349.html.",
+)
+
+_DISNEYSTORE_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="disneystore_search",
+        namespace="disneystore",
+        method="search",
+        http="POST",
+        path="/api/v1/disneystore/search",
+        summary=(
+            f"Keyword search on {_DS_SITE} Filters ({_DS_FILTER_NAMES}), on_sale and min_price / "
+            "max_price; the site's four sorts; up to 48 per page (24 by default). The site sends "
+            "some keywords to a character, brand or category page: redirected_to names it and the "
+            "items are that page's, with your sort, filters and page kept. Returns store, "
+            "country, currency, query, redirected_to, product (when the keyword goes straight to "
+            f"one product), {_DS_GRID}. {_DS_PRICES} {_DS_BILL}"
+        ),
+        params=(
+            Param("query", "str", required=True, doc="Keywords, e.g. lightsaber."),
+            *_DS_GRID_PARAMS,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="disneystore_listing",
+        namespace="disneystore",
+        method="listing",
+        http="POST",
+        path="/api/v1/disneystore/listing",
+        summary=(
+            "The items of one listing page (a category, brand, character, franchise or movie "
+            f"page, or /sale/) on {_DS_SITE} Same filters, sorts and paging as search. Returns "
+            f"store, country, currency, path, redirected_to, canonical_url, {_DS_GRID}. "
+            f"{_DS_PRICES} A path the site sends elsewhere answers with redirected_to; a path "
+            f"that is not a listing is a charged 404. {_DS_BILL}"
+        ),
+        params=(
+            Param(
+                "path",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A listing path: a category from categories, a brand, character, franchise "
+                    "or movie page from suggestions (e.g. /brands/loungefly/, "
+                    "/characters/disney/stitch/), or /sale/, e.g. /toys-plush/plush/."
+                ),
+            ),
+            _str(
+                "url",
+                "Or a listing link, e.g. https://www.disneystore.com/sale/ (its own filters, price "
+                "band and sort are kept unless you send your own).",
+            ),
+            *_DS_GRID_PARAMS,
+        ),
+        one_of=(("path", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="disneystore_product",
+        namespace="disneystore",
+        method="product",
+        http="POST",
+        path="/api/v1/disneystore/product",
+        summary=(
+            f"One product page on {_DS_SITE} Returns store, country, currency, pid, page_pid, "
+            "name, url, product_brand, item_number, price, price_max, was_price, availability, "
+            "rating, review_count, badges, breadcrumbs [{name, url}], options [{attribute, label, "
+            "values [{value, variant_id, price, url, selectable}]}], variant_count, max_quantity, "
+            f"quantity_limit, details, features, safety_warnings, images, notes. {_DS_PRICES} "
+            f"Ids are case-sensitive (a master id ends in M). A dead id is a charged 404. "
+            f"{_DS_BILL}"
+        ),
+        params=(_DS_PID, _DS_PRODUCT_URL, _DS_COUNTRY),
+        one_of=(("pid", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="disneystore_availability",
+        namespace="disneystore",
+        method="availability",
+        http="POST",
+        path="/api/v1/disneystore/availability",
+        summary=(
+            "Price and stock flags of one product or variant as the product page itself loads "
+            f"them on {_DS_SITE} Returns store, country, currency, requested_pid, "
+            "options_requested, pid, product_type, master_id, name, url, price, was_price, "
+            "price_starts_at, price_ends_at (the date the shown price ends, e.g. a sale's end "
+            "date, when the site gives one), available, online, ready_to_order, sold_out, "
+            "availability_messages, low_stock, pre_order, back_order, in_stock_date, "
+            "max_quantity, quantity_limit, promotions [{name, text, callout}] (the promotion text "
+            "as shown), options [{attribute, label, values [{value, label, selected, selectable, "
+            "notify_me}]}], drop_ship, drop_ship_days, gift_wrappable, gated, restricted, "
+            "shipping_restrictions, shipping_message, notes. Stock is flags only: the site shows "
+            "no unit counts. For a master id send options (e.g. size) or a variant id. "
+            f"{_DS_PRICES} The site does not answer for a dead id: that is an uncharged 502 "
+            f"(check the id with product). {_DS_BILL}"
+        ),
+        params=(
+            _DS_PID,
+            _DS_PRODUCT_URL,
+            Param(
+                "options",
+                "Optional[dict[str, str]]",
+                doc=(
+                    "For a master id: the size / color to price, as product options[].attribute "
+                    "to values[].value, e.g. {'size': 'S'}."
+                ),
+            ),
+            _DS_COUNTRY,
+        ),
+        one_of=(("pid", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="disneystore_suggestions",
+        namespace="disneystore",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/disneystore/suggestions",
+        summary=(
+            f"The search box's suggestions on {_DS_SITE} Returns store, country, currency, "
+            "query, count, term_count, product_count, terms [{text, in, kind, path, url}], "
+            f"products [{_DS_ITEM}], notes. A term of kind listing goes to listing with its path. "
+            f"{_DS_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="What has been typed so far, e.g. stitch.",
+            ),
+            _DS_COUNTRY,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="disneystore_reviews",
+        namespace="disneystore",
+        method="reviews",
+        http="POST",
+        path="/api/v1/disneystore/reviews",
+        summary=(
+            "The newest reviews of one product, up to 8 (the first page the product page shows; "
+            f"older reviews are not offered), with its review statistics, on {_DS_SITE} Returns "
+            "store, country, currency, pid, review_product_id, total_reviews, text_reviews, "
+            "average_rating, rating_distribution, recommended_count, not_recommended_count, "
+            "secondary_ratings_averages, question_count, answer_count, upcs, count, reviews [{id, "
+            "rating, rating_max, title, text, submitted_at, recommended, helpful_votes, "
+            "unhelpful_votes, verified_purchaser, incentivized, syndicated, secondary_ratings, "
+            "photos, brand_response}], notes. No reviewer names, nicknames or locations; customer "
+            f"photo links are kept. A dead id is a charged 404. {_DS_BILL}"
+        ),
+        params=(_DS_PID, _DS_PRODUCT_URL, _DS_COUNTRY),
+        one_of=(("pid", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="disneystore_categories",
+        namespace="disneystore",
+        method="categories",
+        http="POST",
+        path="/api/v1/disneystore/categories",
+        summary=(
+            f"The site menu of {_DS_SITE} Returns store, country, currency, section_count, "
+            "category_count, categories [{name, path, url, links [{name, path, url, group}]}], "
+            f"notes. A path goes to listing. {_DS_BILL}"
+        ),
+        params=(_DS_COUNTRY,),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -87338,6 +87591,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_ALBERTSONS_ENDPOINTS,
     *_SKATEWAREHOUSE_ENDPOINTS,
     *_BOOKSAMILLION_ENDPOINTS,
+    *_DISNEYSTORE_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -94401,6 +94655,7 @@ NAMESPACES: tuple[str, ...] = (
     "albertsons",
     "skatewarehouse",
     "booksamillion",
+    "disneystore",
 )
 
 

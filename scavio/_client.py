@@ -80,6 +80,7 @@ from ._namespaces_sync import (
     _DigikeyNamespace,
     _DiscogsNamespace,
     _DiscountTireNamespace,
+    _DisneystoreNamespace,
     _DollarGeneralNamespace,
     _DollarTreeNamespace,
     _DouglasNamespace,
@@ -567,6 +568,7 @@ class ScavioClient:
         self.albertsons = _AlbertsonsNamespace(self)
         self.skatewarehouse = _SkatewarehouseNamespace(self)
         self.booksamillion = _BooksamillionNamespace(self)
+        self.disneystore = _DisneystoreNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

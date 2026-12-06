@@ -258,6 +258,7 @@ __all__ = [
     "_AsyncAlbertsonsNamespace",
     "_AsyncSkatewarehouseNamespace",
     "_AsyncBooksamillionNamespace",
+    "_AsyncDisneystoreNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -48600,3 +48601,171 @@ class _AsyncBooksamillionNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("booksamillion_reviews", {"id": id, "isbn": isbn, "url": url, "page": page}, extra)
+
+class _AsyncDisneystoreNamespace:
+    """Disney Store (disneystore.com, the US store; US only, USD): search, listing, product, availability, suggestions, reviews and categories endpoints; prices and was prices as shown by Disney Store, the site's own sorts and filters, listing pages (categories, brands, characters, sale), every size and color of a product, price and stock flags of a variant (no unit counts), the search box's suggestions, a product's newest reviews (up to 8, no reviewer names) and the site menu. 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: str,
+        *,
+        sort: Optional[Literal["most_popular", "newest", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        on_sale: Optional[bool] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Keyword search on Disney Store (disneystore.com, the US store), US only, prices in USD. Scavio fetches the public Disney Store pages on request. Filters (product_type, character, franchise, movie_show, gender, age, size, brand, toys_by_age, department), on_sale and min_price / max_price; the site's four sorts; up to 48 per page (24 by default). The site sends some keywords to a character, brand or category page: redirected_to names it and the items are that page's, with your sort, filters and page kept. Returns store, country, currency, query, redirected_to, product (when the keyword goes straight to one product), filters, on_sale, min_price, max_price, sort, site_sort, page, page_size, total, has_more, count, items [pid, name, url, image, price, price_max, was_price, rating, review_count, badges, callout, product_brand, availability, category, characters, target_ages], facets [{name, label, options [{value, count, selected}]}] (send name and options[].value back in filters), price_range {min, max}, notes. price is the price as shown by Disney Store and was_price the struck original price shown next to it (null when none is shown); Scavio computes no saving from them. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, e.g. lightsaber.
+            sort: most_popular, newest, price_asc or price_desc (the site's four sorts). Omitted: the site's default order.
+            page: Page, from 1 (up to 200).
+            page_size: Items per page, 1 to 48 (default 24, the site's own page).
+            filters: Filters as name to one value or a list of values: product_type, character, franchise, movie_show, gender, age, size, brand, toys_by_age, department (up to 6 filters, up to 10 values each). Values come from an answer's facets[].options[].value, e.g. {'character': 'Stitch', 'product_type': ['Plush', 'Pajamas']}. Sent unchanged: a value with a comma (e.g. 'Cars, Trains & RC Toys') is one value, never split.
+            on_sale: True: items the site marks as on sale only.
+            min_price: Minimum price in USD.
+            max_price: Maximum price in USD.
+            country: us (default): the US Disney Store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("disneystore_search", {"query": query, "sort": sort, "page": page, "page_size": page_size, "filters": filters, "on_sale": on_sale, "min_price": min_price, "max_price": max_price, "country": country}, extra)
+
+    async def listing(
+        self,
+        path: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        sort: Optional[Literal["most_popular", "newest", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        on_sale: Optional[bool] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The items of one listing page (a category, brand, character, franchise or movie page, or /sale/) on Disney Store (disneystore.com, the US store), US only, prices in USD. Scavio fetches the public Disney Store pages on request. Same filters, sorts and paging as search. Returns store, country, currency, path, redirected_to, canonical_url, filters, on_sale, min_price, max_price, sort, site_sort, page, page_size, total, has_more, count, items [pid, name, url, image, price, price_max, was_price, rating, review_count, badges, callout, product_brand, availability, category, characters, target_ages], facets [{name, label, options [{value, count, selected}]}] (send name and options[].value back in filters), price_range {min, max}, notes. price is the price as shown by Disney Store and was_price the struck original price shown next to it (null when none is shown); Scavio computes no saving from them. A path the site sends elsewhere answers with redirected_to; a path that is not a listing is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            path: A listing path: a category from categories, a brand, character, franchise or movie page from suggestions (e.g. /brands/loungefly/, /characters/disney/stitch/), or /sale/, e.g. /toys-plush/plush/.
+            url: Or a listing link, e.g. https://www.disneystore.com/sale/ (its own filters, price band and sort are kept unless you send your own).
+            sort: most_popular, newest, price_asc or price_desc (the site's four sorts). Omitted: the site's default order.
+            page: Page, from 1 (up to 200).
+            page_size: Items per page, 1 to 48 (default 24, the site's own page).
+            filters: Filters as name to one value or a list of values: product_type, character, franchise, movie_show, gender, age, size, brand, toys_by_age, department (up to 6 filters, up to 10 values each). Values come from an answer's facets[].options[].value, e.g. {'character': 'Stitch', 'product_type': ['Plush', 'Pajamas']}. Sent unchanged: a value with a comma (e.g. 'Cars, Trains & RC Toys') is one value, never split.
+            on_sale: True: items the site marks as on sale only.
+            min_price: Minimum price in USD.
+            max_price: Maximum price in USD.
+            country: us (default): the US Disney Store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("disneystore_listing", {"path": path, "url": url, "sort": sort, "page": page, "page_size": page_size, "filters": filters, "on_sale": on_sale, "min_price": min_price, "max_price": max_price, "country": country}, extra)
+
+    async def product(
+        self,
+        pid: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product page on Disney Store (disneystore.com, the US store), US only, prices in USD. Scavio fetches the public Disney Store pages on request. Returns store, country, currency, pid, page_pid, name, url, product_brand, item_number, price, price_max, was_price, availability, rating, review_count, badges, breadcrumbs [{name, url}], options [{attribute, label, values [{value, variant_id, price, url, selectable}]}], variant_count, max_quantity, quantity_limit, details, features, safety_warnings, images, notes. price is the price as shown by Disney Store and was_price the struck original price shown next to it (null when none is shown); Scavio computes no saving from them. Ids are case-sensitive (a master id ends in M). A dead id is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            pid: A Disney Store product id: items[].pid of search, an options[].values[].variant_id of product, or the number ending a product link, e.g. 415131166349. Case-sensitive: a master id ends in M (e.g. 5201058381487M).
+            url: Or a Disney Store product link (items[].url), e.g. https://www.disneystore.com/stitch-gingerbread-plush-lilo-and-stitch-12-415131166349.html.
+            country: us (default): the US Disney Store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("disneystore_product", {"pid": pid, "url": url, "country": country}, extra)
+
+    async def availability(
+        self,
+        pid: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        options: Optional[dict[str, str]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Price and stock flags of one product or variant as the product page itself loads them on Disney Store (disneystore.com, the US store), US only, prices in USD. Scavio fetches the public Disney Store pages on request. Returns store, country, currency, requested_pid, options_requested, pid, product_type, master_id, name, url, price, was_price, price_starts_at, price_ends_at (the date the shown price ends, e.g. a sale's end date, when the site gives one), available, online, ready_to_order, sold_out, availability_messages, low_stock, pre_order, back_order, in_stock_date, max_quantity, quantity_limit, promotions [{name, text, callout}] (the promotion text as shown), options [{attribute, label, values [{value, label, selected, selectable, notify_me}]}], drop_ship, drop_ship_days, gift_wrappable, gated, restricted, shipping_restrictions, shipping_message, notes. Stock is flags only: the site shows no unit counts. For a master id send options (e.g. size) or a variant id. price is the price as shown by Disney Store and was_price the struck original price shown next to it (null when none is shown); Scavio computes no saving from them. The site does not answer for a dead id: that is an uncharged 502 (check the id with product). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            pid: A Disney Store product id: items[].pid of search, an options[].values[].variant_id of product, or the number ending a product link, e.g. 415131166349. Case-sensitive: a master id ends in M (e.g. 5201058381487M).
+            url: Or a Disney Store product link (items[].url), e.g. https://www.disneystore.com/stitch-gingerbread-plush-lilo-and-stitch-12-415131166349.html.
+            options: For a master id: the size / color to price, as product options[].attribute to values[].value, e.g. {'size': 'S'}.
+            country: us (default): the US Disney Store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("disneystore_availability", {"pid": pid, "url": url, "options": options, "country": country}, extra)
+
+    async def suggestions(
+        self,
+        query: str,
+        *,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The search box's suggestions on Disney Store (disneystore.com, the US store), US only, prices in USD. Scavio fetches the public Disney Store pages on request. Returns store, country, currency, query, count, term_count, product_count, terms [{text, in, kind, path, url}], products [pid, name, url, image, price, price_max, was_price, rating, review_count, badges, callout, product_brand, availability, category, characters, target_ages], notes. A term of kind listing goes to listing with its path. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: What has been typed so far, e.g. stitch.
+            country: us (default): the US Disney Store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("disneystore_suggestions", {"query": query, "country": country}, extra)
+
+    async def reviews(
+        self,
+        pid: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The newest reviews of one product, up to 8 (the first page the product page shows; older reviews are not offered), with its review statistics, on Disney Store (disneystore.com, the US store), US only, prices in USD. Scavio fetches the public Disney Store pages on request. Returns store, country, currency, pid, review_product_id, total_reviews, text_reviews, average_rating, rating_distribution, recommended_count, not_recommended_count, secondary_ratings_averages, question_count, answer_count, upcs, count, reviews [{id, rating, rating_max, title, text, submitted_at, recommended, helpful_votes, unhelpful_votes, verified_purchaser, incentivized, syndicated, secondary_ratings, photos, brand_response}], notes. No reviewer names, nicknames or locations; customer photo links are kept. A dead id is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            pid: A Disney Store product id: items[].pid of search, an options[].values[].variant_id of product, or the number ending a product link, e.g. 415131166349. Case-sensitive: a master id ends in M (e.g. 5201058381487M).
+            url: Or a Disney Store product link (items[].url), e.g. https://www.disneystore.com/stitch-gingerbread-plush-lilo-and-stitch-12-415131166349.html.
+            country: us (default): the US Disney Store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("disneystore_reviews", {"pid": pid, "url": url, "country": country}, extra)
+
+    async def categories(
+        self,
+        *,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The site menu of Disney Store (disneystore.com, the US store), US only, prices in USD. Scavio fetches the public Disney Store pages on request. Returns store, country, currency, section_count, category_count, categories [{name, path, url, links [{name, path, url, group}]}], notes. A path goes to listing. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            country: us (default): the US Disney Store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("disneystore_categories", {"country": country}, extra)
