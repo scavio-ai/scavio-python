@@ -260,6 +260,7 @@ __all__ = [
     "_BooksamillionNamespace",
     "_DisneystoreNamespace",
     "_BuildabearNamespace",
+    "_HallmarkNamespace",
 ]
 
 class _GoogleNamespace:
@@ -48944,3 +48945,201 @@ class _BuildabearNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("buildabear_categories", {"country": country}, extra)
+
+class _HallmarkNamespace:
+    """Hallmark (hallmark.com, the US store; USD): search, listing, product, stores, store_availability, reviews, suggestions and categories endpoints; prices, was prices and the site's own discount percent as shown by Hallmark, the site's own sorts, filters with counts and price bands, listing pages (categories, collections, sale, pre-order), the site's own online unit counts, one product with availability, delivery estimate and specs, Hallmark stores near a ZIP or a point with business phones, hours and pickup flags, one product's status at nearby stores (no unit counts), reviews (4 a page, no reviewer names), the search box's suggestions and the site menu. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        sort: Optional[Literal["featured", "best_sellers", "newest", "top_rated", "price_asc", "price_desc", "our_picks", "trending"]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Keyword search on Hallmark (hallmark.com, the US store), prices in USD. Scavio fetches the public page on request. Filters in the site's own shape (facets[].attribute to one value or a list, sent exactly as given), min_price / max_price; the site's eight sorts; up to 99 per page (99 by default). The site sends some keywords to a listing page: redirected_to names it and the items are that page's, with your sort, filters and page applied. An item number goes straight to its product (product). Returns store, country, currency, query, redirected_to, product, filters, min_price, max_price, sort, site_sort, page, page_size, total, has_more, count, items [pid, name, url, image, price, was_price, availability, units_available_online, rating, review_count, badges, highlight, product_line, personalization, category, subcategory, promo_message], facets [{attribute, label, options [{value, label, count, selected}]}] (send attribute and options[].value back in filters), price_bands [{label, min_price, max_price, count, selected}], notes. price is the price as shown by Hallmark and was_price a struck price shown next to it (null when none is shown); Scavio computes no saving from them. Member prices are not offered. units_available_online is the exact number of units available online as shown by Hallmark's own data, returned as the site's figure (never derived or totalled). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, or an item number, e.g. keepsake ornament.
+            sort: featured, best_sellers, newest, top_rated, price_asc, price_desc, our_picks or trending (the site's eight sorts). Omitted: the site's default order.
+            page: Page, from 1 (up to 100).
+            page_size: Items per page, 1 to 99 (default 99, the site's own page).
+            filters: The site's own refinements: facets[].attribute of an answer (an id can hold spaces and capitals) to one options[].value or a list of values (several values of one attribute match any of them; up to 8 attributes, up to 10 values each), e.g. {'occasion': 'Birthday', 'recipient': ['For Her', 'For Him'], 'Customer Rating': '4,5'}. Values are plain text, sent exactly as given: never changed, and a value with a comma is one value, never split.
+            min_price: Minimum price in USD (a price band's min_price).
+            max_price: Maximum price in USD (a price band's max_price).
+            country: us (default): the US Hallmark store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("hallmark_search", {"query": query, "sort": sort, "page": page, "page_size": page_size, "filters": filters, "min_price": min_price, "max_price": max_price, "country": country}, extra)
+
+    def listing(
+        self,
+        path: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        sort: Optional[Literal["featured", "best_sellers", "newest", "top_rated", "price_asc", "price_desc", "our_picks", "trending"]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The items of one listing page (a category, collection or theme page, /sale/, a pre-order listing such as new Keepsake Ornaments) on Hallmark (hallmark.com, the US store), prices in USD. Scavio fetches the public page on request. Same filters, sorts and paging as search. Returns store, country, currency, path, redirected_to, canonical_url, filters, min_price, max_price, sort, site_sort, page, page_size, total, has_more, count, items [pid, name, url, image, price, was_price, availability, units_available_online, rating, review_count, badges, highlight, product_line, personalization, category, subcategory, promo_message], facets [{attribute, label, options [{value, label, count, selected}]}] (send attribute and options[].value back in filters), price_bands [{label, min_price, max_price, count, selected}], notes. price is the price as shown by Hallmark and was_price a struck price shown next to it (null when none is shown); Scavio computes no saving from them. Member prices are not offered. units_available_online is the exact number of units available online as shown by Hallmark's own data, returned as the site's figure (never derived or totalled). A path that is not a listing is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            path: A listing path from categories, e.g. /sale/, /christmas/ or /ornaments/keepsake-ornaments/.
+            url: Or a listing link, e.g. a categories url (its own filters, price band and sort are kept unless you send your own).
+            sort: featured, best_sellers, newest, top_rated, price_asc, price_desc, our_picks or trending (the site's eight sorts). Omitted: the site's default order.
+            page: Page, from 1 (up to 100).
+            page_size: Items per page, 1 to 99 (default 99, the site's own page).
+            filters: The site's own refinements: facets[].attribute of an answer (an id can hold spaces and capitals) to one options[].value or a list of values (several values of one attribute match any of them; up to 8 attributes, up to 10 values each), e.g. {'occasion': 'Birthday', 'recipient': ['For Her', 'For Him'], 'Customer Rating': '4,5'}. Values are plain text, sent exactly as given: never changed, and a value with a comma is one value, never split.
+            min_price: Minimum price in USD (a price band's min_price).
+            max_price: Maximum price in USD (a price band's max_price).
+            country: us (default): the US Hallmark store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("hallmark_listing", {"path": path, "url": url, "sort": sort, "page": page, "page_size": page_size, "filters": filters, "min_price": min_price, "max_price": max_price, "country": country}, extra)
+
+    def product(
+        self,
+        pid: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product as its product page loads it on Hallmark (hallmark.com, the US store), prices in USD. Scavio fetches the public page on request. Returns store, country, currency, requested_pid, pid, name, url, brand, category, subcategory, price, was_price, discount_percent (the site's own percent, as shown), availability_messages, low_stock_message, availability_statement, in_stock_date, units_available_online, max_qty_allowed, availability_levels, available, ready_to_order, online, pre_order, coming_soon, out_of_stock, in_store_only, final_sale, keepsake, club_members_only, hallmark_plus_exclusive, min_order_quantity, max_order_quantity, delivery_options [{id, name, arrives, disabled}], store_pickup_offered, badges, highlight, product_line, personalization, rating, review_count, specs [{name, value}], package, related_pids, images, notes. price is the price as shown by Hallmark and was_price a struck price shown next to it (null when none is shown); Scavio computes no saving from them. Member prices are not offered. units_available_online and low_stock_message (e.g. Only 2 left) are the site's own figures, as shown. A dead item number is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            pid: A Hallmark item number: items[].pid of search or listing, or the code ending a product link (e.g. 5QXR8102).
+            url: Or a product link: a hallmark.com product page address ending in the item number (e.g. items[].url of search).
+            country: us (default): the US Hallmark store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("hallmark_product", {"pid": pid, "url": url, "country": country}, extra)
+
+    def stores(
+        self,
+        zip: Optional[str] = None,
+        *,
+        latitude: Optional[float] = None,
+        longitude: Optional[float] = None,
+        page: Optional[int] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Hallmark stores (most are independently owned Gold Crown stores) near a US ZIP or a point, as the site's store picker lists them on Hallmark (hallmark.com, the US store), prices in USD. Scavio fetches the public page on request. 8 per page, nearest first, within the site's own radius (radius_miles, 120 miles; there is no radius parameter). Returns store, country, currency, zip, latitude, longitude, page, radius_miles, page_size, has_more, count, stores [store_id, name, address, address2, city, state, postal_code, country, latitude, longitude, distance, phone, hours [{day, hours}], store_pickup, ship_to_store], notes. name and phone are each store's published business details; hours is the site's weekly list, as given. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            zip: A 5-digit US ZIP code (placed at its center point), e.g. 64108.
+            latitude: Or a point: latitude, with longitude.
+            longitude: Or a point: longitude, with latitude.
+            page: Page of 8 stores, from 1 (up to 10).
+            country: us (default): the US Hallmark store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("hallmark_stores", {"zip": zip, "latitude": latitude, "longitude": longitude, "page": page, "country": country}, extra)
+
+    def store_availability(
+        self,
+        pid: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        zip: Optional[str] = None,
+        latitude: Optional[float] = None,
+        longitude: Optional[float] = None,
+        page: Optional[int] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product's status at the stores near a US ZIP or a point, as the site's store picker shows it on Hallmark (hallmark.com, the US store), prices in USD. Scavio fetches the public page on request. 8 stores per page. Returns store, country, currency, pid, zip, latitude, longitude, page, radius_miles, page_size, has_more, count, stores [store_id, name, address, address2, city, state, postal_code, country, latitude, longitude, distance, phone, hours [{day, hours}], store_pickup, ship_to_store, product {status, label, in_stock}], notes. Status buckets as shown (In stock, Out of stock, Ships to store with its dates, Call for availability, the site's own low-stock words such as Only 4 left): no unit counts per store. An item number the store picker does not know gets no answer from it (an uncharged error). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            pid: A Hallmark item number: items[].pid of search or listing, or the code ending a product link (e.g. 5QXR8102).
+            url: Or a product link: a hallmark.com product page address ending in the item number (e.g. items[].url of search).
+            zip: A 5-digit US ZIP code (placed at its center point), e.g. 64108.
+            latitude: Or a point: latitude, with longitude.
+            longitude: Or a point: longitude, with latitude.
+            page: Page of 8 stores, from 1 (up to 10).
+            country: us (default): the US Hallmark store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("hallmark_store_availability", {"pid": pid, "url": url, "zip": zip, "latitude": latitude, "longitude": longitude, "page": page, "country": country}, extra)
+
+    def reviews(
+        self,
+        pid: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        sort: Optional[Literal["newest", "rating_desc", "rating_asc", "most_helpful"]] = None,
+        page: Optional[int] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product's reviews as its review list shows them on Hallmark (hallmark.com, the US store), prices in USD. Scavio fetches the public page on request. 4 per page (the site's own page size), newest first or sorted by rating or helpfulness. Returns store, country, currency, pid, sort, page, page_size, has_more, count, reviews [{review_id, rating, title, text, date, bought_for, helpful_votes, unhelpful_votes, photo_count, sweepstakes_entry}], notes. Reviewer names are never returned; the total review count and the average rating are on product. A dead item number is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            pid: A Hallmark item number: items[].pid of search or listing, or the code ending a product link (e.g. 5QXR8102).
+            url: Or a product link: a hallmark.com product page address ending in the item number (e.g. items[].url of search).
+            sort: newest (default), rating_desc, rating_asc or most_helpful.
+            page: Page of 4 reviews, from 1 (up to 250).
+            country: us (default): the US Hallmark store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("hallmark_reviews", {"pid": pid, "url": url, "sort": sort, "page": page, "country": country}, extra)
+
+    def suggestions(
+        self,
+        query: str,
+        *,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The search box's suggestions on Hallmark (hallmark.com, the US store), prices in USD. Scavio fetches the public page on request. Returns store, country, currency, query, count, phrases, products [{pid, name, url, image, price, was_price}], categories [{name, path, url}], brands, popular_searches, notes. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: What has been typed so far, e.g. snoopy.
+            country: us (default): the US Hallmark store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("hallmark_suggestions", {"query": query, "country": country}, extra)
+
+    def categories(
+        self,
+        *,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The site menu of Hallmark (hallmark.com, the US store), prices in USD. Scavio fetches the public page on request. Returns store, country, currency, section_count, category_count, categories [{name, path, url, groups [{name, links [{name, path, url, filters}]}]}], notes. A link's url or path goes to listing. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            country: us (default): the US Hallmark store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("hallmark_categories", {"country": country}, extra)

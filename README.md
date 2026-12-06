@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -195,6 +195,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Books-A-Million Books, Bargains, Store Stock, Stores, Lists and Reviews (7 endpoints) | Yes | No | No | No |
 | Disney Store Search, Listings, Products, Availability, Suggestions, Reviews and Menu (7 endpoints) | Yes | No | No | No |
 | Build-A-Bear Search, Listings, Products, Workshops, Workshop Availability, Suggestions and Menu (7 endpoints) | Yes | No | No | No |
+| Hallmark Search, Listings, Products, Stores, Store Availability, Reviews, Suggestions and Menu (8 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -12597,6 +12598,105 @@ products, led by the Pokémon Giant-Sized Gengar Plush Bundle at $149.
 The menu held 8 sections and 185 categories. Failed calls and refused
 inputs are not charged; a not-found is charged.
 
+### 223. Cards, gifts and ornaments -- Hallmark search, listings, products, stores, store availability, reviews, suggestions and menu
+
+Hallmark (hallmark.com, the US store), prices in USD (`country` takes
+`us` only). Keyword search and listing pages (a category, collection or
+theme page, `/sale/` or a pre-order listing, by `path` or link) share
+the same controls: the site's eight sorts (`featured`, `best_sellers`,
+`newest`, `top_rated`, `price_asc`, `price_desc`, `our_picks`,
+`trending`; omitted, the site's default order), `page` and `page_size`
+up to 99 (99 by default), `min_price` / `max_price` (a price band from
+the answer's `price_bands`) and up to 8 `filters` as a dict of the
+site's own refinement ids to one value or a list of values (several
+values of one id match any of them), with the ids and values from an
+answer's `facets` (`facets[].attribute`, e.g. `occasion`, `recipient`
+or `Customer Rating`, and `options[].value`, each with the site's own
+count). Values are plain text, e.g. `For Her` or `4,5`, and are sent
+unchanged: a value with a comma is one value and is never split. The
+site sends some keywords to a listing page: `redirected_to` names it and
+the items are that page's, with your sort, filters and page applied; an
+item number can land straight on its `product`. Each item carries
+`units_available_online`, the site's own exact online unit count,
+returned as the site's figure and never totalled. `product` by item
+number (`pid`) or link gives the price, the was price and the site's own
+`discount_percent` as shown, `units_available_online` and the site's
+"Only N left" text, availability flags, pre-order, the delivery
+estimate, specs and the rating; member prices are not offered. `stores`
+lists Hallmark stores (most are independently owned Gold Crown stores)
+near a US ZIP or a point (`latitude` / `longitude`), 8 per page up to
+page 10, within the site's own 120-mile radius (there is no radius
+parameter), each with its published business phone, weekly hours and
+pickup flags. `store_availability` gives one product's status at those
+stores as the site shows it (in stock, out of stock, ships to store with
+its dates, call for availability, the site's own low-stock words): no
+unit counts per store. `reviews` returns 4 per page in 4 sorts and
+never names who wrote them. `suggestions` returns the search box's
+phrases, products, categories and popular searches, and `categories`
+the site menu. Prices are as shown by Hallmark; Scavio computes no
+saving. Namespace `hallmark`, 8 endpoints: `search`, `listing`,
+`product`, `stores`, `store_availability`, `reviews`, `suggestions`,
+`categories`. Credits: 1 per call. The request timeout is raised to at
+least 180s on every endpoint (most answer in 2 to 9 seconds). See the
+[Hallmark API
+page](https://scavio.dev/hallmark-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/hallmark-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+hmk = client.hallmark
+found = hmk.search("keepsake ornament", sort="best_sellers", page_size=24)["data"]
+print(found["total"], found["has_more"], found["redirected_to"], [f["attribute"] for f in found["facets"]])
+for item in found["items"][:3]:
+    print(item["pid"], item["name"], item["price"], item["was_price"], item["availability"], item["units_available_online"])
+sale = hmk.listing("/sale/", page_size=24)["data"]
+print(sale["canonical_url"], sale["total"], [(b["label"], b["min_price"], b["max_price"], b["count"]) for b in sale["price_bands"]])
+recipient = next(f for f in sale["facets"] if f["attribute"] == "recipient")
+print([(o["value"], o["count"]) for o in recipient["options"]])
+gifts = hmk.listing("/sale/", filters={"recipient": ["For Her", "For Him"]}, sort="price_asc")["data"]
+print(gifts["filters"], gifts["total"], [(i["name"], i["price"], i["was_price"], i["badges"]) for i in gifts["items"][:3]])
+ornament = hmk.product("5QXR8102")["data"]
+print(ornament["name"], ornament["price"], ornament["was_price"], ornament["discount_percent"], ornament["availability_messages"])
+print(ornament["units_available_online"], ornament["low_stock_message"], ornament["highlight"], ornament["rating"], ornament["review_count"])
+print([(d["name"], d["arrives"]) for d in ornament["delivery_options"]], [(s["name"], s["value"]) for s in ornament["specs"][:2]])
+near = hmk.stores("64108")["data"]
+print(near["radius_miles"], near["has_more"])
+for s in near["stores"][:3]:
+    print(s["store_id"], s["name"], s["city"], s["state"], s["distance"], s["phone"], s["store_pickup"], s["ship_to_store"])
+status = hmk.store_availability("5QXR8102", zip="64108")["data"]
+for s in status["stores"]:
+    print(s["name"], s["distance"], s["product"]["status"], s["product"]["label"], s["product"]["in_stock"])
+said = hmk.reviews("5QXR8102", sort="newest")["data"]
+print(said["has_more"], [(r["rating"], r["title"], r["date"], r["bought_for"]) for r in said["reviews"]])
+typed = hmk.suggestions("snoopy")["data"]
+print(typed["phrases"], [(p["pid"], p["name"], p["price"]) for p in typed["products"]], [c["path"] for c in typed["categories"]])
+menu = hmk.categories()["data"]
+print(menu["section_count"], menu["category_count"], [c["name"] for c in menu["categories"]])
+```
+
+Captured in December 2026: Hallmark sent the keyword "keepsake
+ornament" to its Keepsake Ornaments listing
+(`/ornaments/keepsake-ornaments/`), which held 585 items with 11 facets;
+sorted by best sellers, the first page of 24 was led by the Sweet Decade
+2026 Ornament at $19.99 with 19,999 units available online as the site
+gave them. The sale listing (`/sale/`) held 118 items with 10 facets
+and 5 price bands, led by the Suns Out Mugs Out Mug, 16 oz. at $8.49
+with a was price of $16.99, the site's SALE badge and 12 units online.
+The Sweet Decade 2026 Ornament (5QXR8102) read $19.99, "In Stock",
+"Only 19,800 left", Continuing Series, a rating of 5 from 36 reviews and
+shipping that "Arrives 12/14–12/16", with store pickup offered. Near ZIP
+64108 the site listed 8 stores on the first page within its 120-mile
+radius, with more pages; for the same ornament, 5 of those 8 showed "In
+stock", 2 "Call for availability" and the nearest "Ships to store
+12/14–12/16". Its 4 newest reviews were rated 5, 5, 4 and 5. "snoopy"
+suggested the phrase "snoopy", 3 products led by the Peanuts® Spotlight
+on Snoopy The Perfect Gift Ornament at $20.99, and the Snoopy category.
+The menu held 8 sections and 272 links. Failed calls and refused inputs
+are not charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -12906,6 +13006,7 @@ Scavio works with popular AI/LLM frameworks:
 | Books-A-Million (`booksamillion`) | `search`, `deals`, `product`, `store_stock`, `stores`, `lists`, `reviews`; booksamillion.com, US only, USD; prices as shown by Books-A-Million (online, in-store, Millionaire's Club and retail, with the site's own savings; online and in-store prices can differ); `search` 20 a page up to page 500, five sorts, up to 6 `filters` as `{facet, value}` objects from `facets` (sent unchanged) and `in_stores_only`, the site's total capped at 10,000 (`total_capped`); `deals` the Bargains product type; `product` by `id`, `isbn` or `url`; `store_stock` exact `units_on_hand` per store within 50 miles of a `zip` (the locator lists at most 5 stores); `stores` near a `zip`; `lists` by `list` or `url`; `reviews` 10 a page, no reviewer names | 1 |
 | Disney Store (`disneystore`) | `search`, `listing`, `product`, `availability`, `suggestions`, `reviews`, `categories`; disneystore.com, US only, USD (`country` `us`); prices and was prices as shown by Disney Store; `search` and `listing` (by `path` or `url`) up to 48 a page, four sorts, `on_sale`, `min_price` / `max_price` and up to 6 `filters` as a dict of name to value or list of values from `facets` (sent unchanged), `redirected_to` when the site sends a keyword or path to another listing; `product` by `pid` or `url` with every size and color; `availability` by `pid` or `url` (`options` for a master id): price, was price, sale end date and stock flags (no unit counts); `suggestions` by `query`; `reviews` the newest up to 8, no reviewer names; `categories` the menu | 1 |
 | Build-A-Bear (`buildabear`) | `search`, `listing`, `product`, `stores`, `store_availability`, `suggestions`, `categories`; buildabear.com, the US store, USD (`country` `us`); prices and was prices as shown by Build-A-Bear; `search` and `listing` (by `path` or `url`) up to 48 a page, six sorts, `min_price` / `max_price` and up to 8 `filters` as a dict of the site's refinement ids to a value or list of values from `facets` (sent unchanged), `redirected_to` when the site sends a keyword to a listing; `product` by `pid` (keep the leading zeros) or `url` with pickup flags, promotions and the parts of a gift set; `stores` near a `zip` or `latitude` / `longitude` (15, 30 or 50 miles; Canadian workshops listed with their country); `store_availability` yes or no per nearby workshop (no unit counts); `suggestions` by `query`; `categories` the menu; reviews are not available | 1 |
+| Hallmark (`hallmark`) | `search`, `listing`, `product`, `stores`, `store_availability`, `reviews`, `suggestions`, `categories`; hallmark.com, the US store, USD (`country` `us`); prices, was prices and the site's own discount percent as shown by Hallmark; `search` and `listing` (by `path` or `url`) up to 99 a page, eight sorts, `min_price` / `max_price` and up to 8 `filters` as a dict of the site's refinement ids to a plain-text value or list of values from `facets` (sent unchanged), `redirected_to` when the site sends a keyword to a listing; `units_available_online` is the site's own online unit count; `product` by `pid` (item number) or `url`; `stores` near a `zip` or `latitude` / `longitude`, 8 a page, the site's own 120-mile radius; `store_availability` each nearby store's status as shown (no unit counts); `reviews` 4 a page, four sorts, no reviewer names; `suggestions` by `query`; `categories` the menu; no member prices | 1 |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -13130,6 +13231,18 @@ for field-level details.
   `store_availability` gives yes or no per nearby workshop (no unit
   counts); reviews are not available. The request timeout is raised to
   at least 180s on every `buildabear` endpoint. No other method changed.
+- **New namespace** (sync and async), 8 endpoints: `hallmark`
+  (Hallmark: search, listing, product, stores, store_availability,
+  reviews, suggestions, categories; 1 credit each). hallmark.com, the
+  US store, USD; prices, was prices and the site's own discount percent
+  as shown by Hallmark; `filters` is a dict of the site's refinement ids
+  (from `facets`) to a plain-text value or a list of values, sent
+  unchanged (a value with a comma stays one value);
+  `units_available_online` is the site's own online figure;
+  `store_availability` gives each nearby store's status as shown (no
+  unit counts); `reviews` never names who wrote them. The request
+  timeout is raised to at least 180s on every `hallmark` endpoint. No
+  other method changed.
 
 ### Changed in 0.121.0
 

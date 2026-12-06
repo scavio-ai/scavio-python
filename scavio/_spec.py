@@ -70153,6 +70153,309 @@ _BUILDABEAR_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== gap batch 17 2026-12-06: Hallmark ======
+# From backend src/routes/hallmark.ts (each OpenAPI description is the summary and each schema field description
+# the param doc; the "allow 180 s" sentences dropped, the bill line read as "Costs 1 credit") and
+# src/lib/credit-costs.ts hallmarkCreditCost (1 credit on every endpoint). Hallmark (hallmark.com, the US store),
+# USD: country takes "us" only. The wire key is query (not q), so it is exposed as is. filters is {refinement id:
+# value or [values]} sent unchanged (ids are free-form strings from the answer's facets and can hold spaces and
+# capitals; values are plain text (e.g. For Her, 4,5) sent exactly as given, and a
+# value can contain a comma: never split or decode). listing takes path (positional) or url (one_of; the server
+# rejects both); product and reviews take pid (positional) or url (one_of; with both naming different products the
+# server answers 400). stores takes zip (positional) or latitude + longitude; store_availability takes pid or url
+# plus zip or latitude + longitude. No radius parameter: the site uses its own 120-mile radius. Timeout floor
+# 180 s on every endpoint.
+
+_HMK_SITE = (
+    "Hallmark (hallmark.com, the US store), prices in USD. Scavio fetches the public page on "
+    "request."
+)
+_HMK_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_HMK_PRICES = (
+    "price is the price as shown by Hallmark and was_price a struck price shown next to it "
+    "(null when none is shown); Scavio computes no saving from them. Member prices are not "
+    "offered."
+)
+_HMK_UNITS = (
+    "units_available_online is the exact number of units available online as shown by "
+    "Hallmark's own data, returned as the site's figure (never derived or totalled)."
+)
+_HMK_ITEM = (
+    "pid, name, url, image, price, was_price, availability, units_available_online, rating, "
+    "review_count, badges, highlight, product_line, personalization, category, subcategory, "
+    "promo_message"
+)
+_HMK_GRID = (
+    "filters, min_price, max_price, sort, site_sort, page, page_size, total, has_more, count, "
+    f"items [{_HMK_ITEM}], facets [{{attribute, label, options [{{value, label, count, "
+    "selected}]}] (send attribute and options[].value back in filters), price_bands [{label, "
+    "min_price, max_price, count, selected}], notes"
+)
+_HMK_STORE = (
+    "store_id, name, address, address2, city, state, postal_code, country, latitude, longitude, "
+    "distance, phone, hours [{day, hours}], store_pickup, ship_to_store"
+)
+_HMK_COUNTRY = _lit("country", ("us",), "us (default): the US Hallmark store, prices in USD.")
+_HMK_GRID_PARAMS = (
+    _lit(
+        "sort",
+        (
+            "featured",
+            "best_sellers",
+            "newest",
+            "top_rated",
+            "price_asc",
+            "price_desc",
+            "our_picks",
+            "trending",
+        ),
+        "featured, best_sellers, newest, top_rated, price_asc, price_desc, our_picks or trending "
+        "(the site's eight sorts). Omitted: the site's default order.",
+    ),
+    _int("page", "Page, from 1 (up to 100)."),
+    _int("page_size", "Items per page, 1 to 99 (default 99, the site's own page)."),
+    Param(
+        "filters",
+        "Optional[dict[str, Union[str, list[str]]]]",
+        doc=(
+            "The site's own refinements: facets[].attribute of an answer (an id can hold spaces "
+            "and capitals) to one options[].value or a list of values (several values of one "
+            "attribute match any of them; up to 8 attributes, up to 10 values each), e.g. "
+            "{'occasion': 'Birthday', 'recipient': ['For Her', 'For Him'], 'Customer Rating': "
+            "'4,5'}. Values are plain text, sent exactly as given: never changed, and a value "
+            "with a comma is one value, never split."
+        ),
+    ),
+    _float("min_price", "Minimum price in USD (a price band's min_price)."),
+    _float("max_price", "Maximum price in USD (a price band's max_price)."),
+    _HMK_COUNTRY,
+)
+_HMK_PID = Param(
+    "pid",
+    "Optional[str]",
+    positional=True,
+    doc=(
+        "A Hallmark item number: items[].pid of search or listing, or the code ending a product "
+        "link (e.g. 5QXR8102)."
+    ),
+)
+_HMK_PRODUCT_URL = _str(
+    "url",
+    "Or a product link: a hallmark.com product page address ending in the item number (e.g. "
+    "items[].url of search).",
+)
+_HMK_ZIP = _str("zip", "A 5-digit US ZIP code (placed at its center point), e.g. 64108.")
+_HMK_PLACE_PARAMS = (
+    _float("latitude", "Or a point: latitude, with longitude."),
+    _float("longitude", "Or a point: longitude, with latitude."),
+    _int("page", "Page of 8 stores, from 1 (up to 10)."),
+    _HMK_COUNTRY,
+)
+
+_HALLMARK_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="hallmark_search",
+        namespace="hallmark",
+        method="search",
+        http="POST",
+        path="/api/v1/hallmark/search",
+        summary=(
+            f"Keyword search on {_HMK_SITE} Filters in the site's own shape (facets[].attribute "
+            "to one value or a list, sent exactly as given), min_price / max_price; the site's "
+            "eight sorts; up to 99 per page (99 by default). The site sends some keywords to a "
+            "listing page: redirected_to names it and the items are that page's, with your "
+            "sort, filters and page applied. An item number goes straight to its product "
+            "(product). Returns store, country, currency, query, redirected_to, product, "
+            f"{_HMK_GRID}. {_HMK_PRICES} {_HMK_UNITS} {_HMK_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Keywords, or an item number, e.g. keepsake ornament.",
+            ),
+            *_HMK_GRID_PARAMS,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="hallmark_listing",
+        namespace="hallmark",
+        method="listing",
+        http="POST",
+        path="/api/v1/hallmark/listing",
+        summary=(
+            "The items of one listing page (a category, collection or theme page, /sale/, a "
+            f"pre-order listing such as new Keepsake Ornaments) on {_HMK_SITE} Same filters, "
+            "sorts and paging as search. Returns store, country, currency, path, redirected_to, "
+            f"canonical_url, {_HMK_GRID}. {_HMK_PRICES} {_HMK_UNITS} A path that is not a listing "
+            f"is a charged 404. {_HMK_BILL}"
+        ),
+        params=(
+            Param(
+                "path",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A listing path from categories, e.g. /sale/, /christmas/ or "
+                    "/ornaments/keepsake-ornaments/."
+                ),
+            ),
+            _str(
+                "url",
+                "Or a listing link, e.g. a categories url (its own filters, price band and sort "
+                "are kept unless you send your own).",
+            ),
+            *_HMK_GRID_PARAMS,
+        ),
+        one_of=(("path", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="hallmark_product",
+        namespace="hallmark",
+        method="product",
+        http="POST",
+        path="/api/v1/hallmark/product",
+        summary=(
+            f"One product as its product page loads it on {_HMK_SITE} Returns store, country, "
+            "currency, requested_pid, pid, name, url, brand, category, subcategory, price, "
+            "was_price, discount_percent (the site's own percent, as shown), "
+            "availability_messages, low_stock_message, availability_statement, in_stock_date, "
+            "units_available_online, max_qty_allowed, availability_levels, available, "
+            "ready_to_order, online, pre_order, coming_soon, out_of_stock, in_store_only, "
+            "final_sale, keepsake, club_members_only, hallmark_plus_exclusive, "
+            "min_order_quantity, max_order_quantity, delivery_options [{id, name, arrives, "
+            "disabled}], store_pickup_offered, badges, highlight, product_line, personalization, "
+            "rating, review_count, specs [{name, value}], package, related_pids, images, notes. "
+            f"{_HMK_PRICES} units_available_online and low_stock_message (e.g. Only 2 left) "
+            "are the site's own figures, as shown. A dead item number is a charged 404. "
+            f"{_HMK_BILL}"
+        ),
+        params=(_HMK_PID, _HMK_PRODUCT_URL, _HMK_COUNTRY),
+        one_of=(("pid", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="hallmark_stores",
+        namespace="hallmark",
+        method="stores",
+        http="POST",
+        path="/api/v1/hallmark/stores",
+        summary=(
+            "Hallmark stores (most are independently owned Gold Crown stores) near a US ZIP or a "
+            f"point, as the site's store picker lists them on {_HMK_SITE} 8 per page, nearest "
+            "first, within the site's own radius (radius_miles, 120 miles; there is no radius "
+            "parameter). Returns store, country, currency, zip, latitude, longitude, page, "
+            f"radius_miles, page_size, has_more, count, stores [{_HMK_STORE}], notes. name and "
+            "phone are each store's published business details; hours is the site's weekly list, "
+            f"as given. {_HMK_BILL}"
+        ),
+        params=(
+            Param(
+                "zip",
+                "Optional[str]",
+                positional=True,
+                doc="A 5-digit US ZIP code (placed at its center point), e.g. 64108.",
+            ),
+            *_HMK_PLACE_PARAMS,
+        ),
+        one_of=(("zip", "latitude"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="hallmark_store_availability",
+        namespace="hallmark",
+        method="store_availability",
+        http="POST",
+        path="/api/v1/hallmark/store-availability",
+        summary=(
+            "One product's status at the stores near a US ZIP or a point, as the site's store "
+            f"picker shows it on {_HMK_SITE} 8 stores per page. Returns store, country, currency, "
+            "pid, zip, latitude, longitude, page, radius_miles, page_size, has_more, count, "
+            f"stores [{_HMK_STORE}, product {{status, label, in_stock}}], notes. Status buckets "
+            "as shown (In stock, Out of stock, Ships to store with its dates, Call for "
+            "availability, the site's own low-stock words such as Only 4 left): no unit counts "
+            "per store. An item number the store picker does not know gets no answer from it "
+            f"(an uncharged error). {_HMK_BILL}"
+        ),
+        params=(_HMK_PID, _HMK_PRODUCT_URL, _HMK_ZIP, *_HMK_PLACE_PARAMS),
+        one_of=(("pid", "url"), ("zip", "latitude")),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="hallmark_reviews",
+        namespace="hallmark",
+        method="reviews",
+        http="POST",
+        path="/api/v1/hallmark/reviews",
+        summary=(
+            f"One product's reviews as its review list shows them on {_HMK_SITE} 4 per page (the "
+            "site's own page size), newest first or sorted by rating or helpfulness. Returns "
+            "store, country, currency, pid, sort, page, page_size, has_more, count, reviews "
+            "[{review_id, rating, title, text, date, bought_for, helpful_votes, unhelpful_votes, "
+            "photo_count, sweepstakes_entry}], notes. Reviewer names are never returned; the "
+            "total review count and the average rating are on product. A dead item number is a "
+            f"charged 404. {_HMK_BILL}"
+        ),
+        params=(
+            _HMK_PID,
+            _HMK_PRODUCT_URL,
+            _lit(
+                "sort",
+                ("newest", "rating_desc", "rating_asc", "most_helpful"),
+                "newest (default), rating_desc, rating_asc or most_helpful.",
+            ),
+            _int("page", "Page of 4 reviews, from 1 (up to 250)."),
+            _HMK_COUNTRY,
+        ),
+        one_of=(("pid", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="hallmark_suggestions",
+        namespace="hallmark",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/hallmark/suggestions",
+        summary=(
+            f"The search box's suggestions on {_HMK_SITE} Returns store, country, currency, "
+            "query, count, phrases, products [{pid, name, url, image, price, was_price}], "
+            f"categories [{{name, path, url}}], brands, popular_searches, notes. {_HMK_BILL}"
+        ),
+        params=(
+            Param("query", "str", required=True, doc="What has been typed so far, e.g. snoopy."),
+            _HMK_COUNTRY,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="hallmark_categories",
+        namespace="hallmark",
+        method="categories",
+        http="POST",
+        path="/api/v1/hallmark/categories",
+        summary=(
+            f"The site menu of {_HMK_SITE} Returns store, country, currency, section_count, "
+            "category_count, categories [{name, path, url, groups [{name, links [{name, path, "
+            "url, filters}]}]}], notes. A link's url or path goes to listing. "
+            f"{_HMK_BILL}"
+        ),
+        params=(_HMK_COUNTRY,),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -87839,6 +88142,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_BOOKSAMILLION_ENDPOINTS,
     *_DISNEYSTORE_ENDPOINTS,
     *_BUILDABEAR_ENDPOINTS,
+    *_HALLMARK_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -94904,6 +95208,7 @@ NAMESPACES: tuple[str, ...] = (
     "booksamillion",
     "disneystore",
     "buildabear",
+    "hallmark",
 )
 
 

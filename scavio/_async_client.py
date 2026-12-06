@@ -114,6 +114,7 @@ from ._namespaces_async import (
     _AsyncGoogleNamespace,
     _AsyncGooglePlayNamespace,
     _AsyncGrailedNamespace,
+    _AsyncHallmarkNamespace,
     _AsyncHarborFreightNamespace,
     _AsyncHebNamespace,
     _AsyncHemaNamespace,
@@ -566,6 +567,7 @@ class AsyncScavioClient:
         self.booksamillion = _AsyncBooksamillionNamespace(self)
         self.disneystore = _AsyncDisneystoreNamespace(self)
         self.buildabear = _AsyncBuildabearNamespace(self)
+        self.hallmark = _AsyncHallmarkNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

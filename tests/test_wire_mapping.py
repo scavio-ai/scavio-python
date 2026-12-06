@@ -21639,3 +21639,395 @@ def test_gap17_buildabear_docstrings_state_the_credits(module):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
         assert "Build-A-Bear Workshop (buildabear.com, the US store)" in doc, method
+
+
+# --- gap batch 17 2026-12-06: Hallmark ---
+
+GAP17_HALLMARK = {
+    "search": "search",
+    "listing": "listing",
+    "product": "product",
+    "stores": "stores",
+    "store_availability": "store-availability",
+    "reviews": "reviews",
+    "suggestions": "suggestions",
+    "categories": "categories",
+}
+GAP17_HALLMARK_ONE_OF = {
+    "hallmark_listing": (("path", "url"),),
+    "hallmark_product": (("pid", "url"),),
+    "hallmark_stores": (("zip", "latitude"),),
+    "hallmark_store_availability": (("pid", "url"), ("zip", "latitude")),
+    "hallmark_reviews": (("pid", "url"),),
+}
+
+
+def test_gap17_hallmark_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 180 s floor, one-of and copy rules."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "hallmark"}
+    assert sorted(eps) == sorted(GAP17_HALLMARK)
+    for method, segment in GAP17_HALLMARK.items():
+        ep = eps[method]
+        assert ep.key == f"hallmark_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/hallmark/{segment}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.min_timeout == 180.0, ep.key
+        one_of = GAP17_HALLMARK_ONE_OF.get(ep.key, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset|data sets?|machine learning)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        for word in (
+            "official",
+            "hallmark api",
+            "affiliat",
+            "partner",
+            "market value",
+            "real price",
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "allow 180",
+            "cheap",
+            "savings",
+            "salesforce",
+            "https://www.hallmark.com",
+        ):
+            assert word not in text, (ep.key, word)
+        assert "hallmark (hallmark.com, the us store), prices in usd" in text, ep.key
+        assert "scavio fetches the public page on request" in text, ep.key
+        assert "failed calls and refused inputs are not charged" in text, ep.key
+        params = {p.name: p for p in ep.params}
+        assert params["country"].annotation == 'Optional[Literal["us"]]', ep.key
+        assert "radius" not in params, ep.key
+    for method in ("search", "listing", "product"):
+        summary = eps[method].summary
+        assert "price is the price as shown by Hallmark" in summary, method
+        assert "Scavio computes no saving" in summary, method
+        assert "Member prices are not offered" in summary, method
+        assert "units_available_online" in summary, method
+    for method in ("search", "listing"):
+        summary = eps[method].summary
+        assert "returned as the site's figure (never derived or totalled)" in summary, method
+        assert "options [{value, label, count, selected}]" in summary, method
+        assert "price_bands" in summary, method
+    assert "with your sort, filters and page applied" in eps["search"].summary
+    assert "An item number goes straight to its product" in eps["search"].summary
+    product = eps["product"].summary
+    product_fields = (
+        "discount_percent",
+        "low_stock_message",
+        "delivery_options",
+        "pre_order",
+        "specs",
+    )
+    for field in product_fields:
+        assert field in product, field
+    assert "the site's own percent, as shown" in product
+    avail = eps["store_availability"].summary
+    assert "no unit counts per store" in avail
+    assert "product {status, label, in_stock}" in avail
+    stores = eps["stores"].summary
+    assert "Gold Crown" in stores
+    assert "there is no radius parameter" in stores
+    assert "published business details" in stores
+    reviews = eps["reviews"].summary
+    assert "Reviewer names are never returned" in reviews
+    assert "4 per page" in reviews
+
+
+def test_gap17_hallmark_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "hallmark"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def pos(ep):
+        return [p.name for p in ep.positional_optional_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    grid = {"sort", "page", "page_size", "filters", "min_price", "max_price", "country"}
+    place = {"latitude", "longitude", "page", "country"}
+    assert req(eps["search"]) == ["query"]
+    assert req(eps["suggestions"]) == ["query"]
+    for method in ("listing", "product", "stores", "store_availability", "reviews", "categories"):
+        assert req(eps[method]) == [], method
+    assert pos(eps["listing"]) == ["path"]
+    assert pos(eps["product"]) == ["pid"]
+    assert pos(eps["store_availability"]) == ["pid"]
+    assert pos(eps["reviews"]) == ["pid"]
+    assert pos(eps["stores"]) == ["zip"]
+    for method in ("search", "suggestions", "categories"):
+        assert pos(eps[method]) == [], method
+    assert names(eps["search"]) == {"query"} | grid
+    assert names(eps["listing"]) == {"path", "url"} | grid
+    assert names(eps["product"]) == {"pid", "url", "country"}
+    assert names(eps["stores"]) == {"zip"} | place
+    assert names(eps["store_availability"]) == {"pid", "url", "zip"} | place
+    assert names(eps["reviews"]) == {"pid", "url", "sort", "page", "country"}
+    assert names(eps["suggestions"]) == {"query", "country"}
+    assert names(eps["categories"]) == {"country"}
+    for ep in eps.values():
+        for p in ep.params:
+            assert p.wire_field == p.name, (ep.key, p.name)
+    for method in ("search", "listing"):
+        assert ann(eps[method], "sort") == (
+            'Optional[Literal["featured", "best_sellers", "newest", "top_rated", "price_asc", '
+            '"price_desc", "our_picks", "trending"]]'
+        )
+        assert ann(eps[method], "page") == "Optional[int]"
+        assert ann(eps[method], "page_size") == "Optional[int]"
+        assert ann(eps[method], "filters") == "Optional[dict[str, Union[str, list[str]]]]"
+        assert ann(eps[method], "min_price") == "Optional[float]"
+        assert ann(eps[method], "max_price") == "Optional[float]"
+    assert ann(eps["reviews"], "sort") == (
+        'Optional[Literal["newest", "rating_desc", "rating_asc", "most_helpful"]]'
+    )
+    assert ann(eps["reviews"], "page") == "Optional[int]"
+    assert ann(eps["search"], "query") == "str"
+    assert ann(eps["suggestions"], "query") == "str"
+    for method in ("stores", "store_availability"):
+        assert ann(eps[method], "zip") == "Optional[str]", method
+        assert ann(eps[method], "latitude") == "Optional[float]", method
+        assert ann(eps[method], "longitude") == "Optional[float]", method
+        assert ann(eps[method], "page") == "Optional[int]", method
+    for method in ("product", "store_availability", "reviews"):
+        for name in ("pid", "url"):
+            assert ann(eps[method], name) == "Optional[str]", (method, name)
+
+
+HMK_PID = "5QXR8102"
+HMK_URL = (
+    "https://www.hallmark.com/ornaments/keepsake-ornaments/sweet-decade-2026-ornament-5QXR8102.html"
+)
+HMK_LIST_URL = "https://www.hallmark.com/sale/"
+HMK_FILTERS = {"occasion": "Birthday", "recipient": ["For Her", "For Him"]}
+HMK_ODD = {"Customer Rating": "4,5", "characters": "Monsters, Inc."}
+GAP17_HALLMARK_WIRE = [
+    ("search", {"query": "keepsake ornament"}, {"query": "keepsake ornament"}),
+    (
+        "search",
+        {
+            "query": "snoopy",
+            "sort": "best_sellers",
+            "page": 2,
+            "page_size": 24,
+            "filters": HMK_FILTERS,
+            "min_price": 10,
+            "max_price": 29.99,
+            "country": "us",
+        },
+        {
+            "query": "snoopy",
+            "sort": "best_sellers",
+            "page": 2,
+            "page_size": 24,
+            "filters": HMK_FILTERS,
+            "min_price": 10,
+            "max_price": 29.99,
+            "country": "us",
+        },
+    ),
+    ("listing", {"path": "/sale/"}, {"path": "/sale/"}),
+    (
+        "listing",
+        {"url": HMK_LIST_URL, "sort": "price_asc", "filters": HMK_ODD, "page_size": 99},
+        {"url": HMK_LIST_URL, "sort": "price_asc", "filters": HMK_ODD, "page_size": 99},
+    ),
+    ("product", {"pid": HMK_PID}, {"pid": HMK_PID}),
+    ("product", {"url": HMK_URL, "country": "us"}, {"url": HMK_URL, "country": "us"}),
+    ("stores", {"zip": "64108"}, {"zip": "64108"}),
+    (
+        "stores",
+        {"latitude": 39.085, "longitude": -94.586, "page": 2},
+        {"latitude": 39.085, "longitude": -94.586, "page": 2},
+    ),
+    (
+        "store_availability",
+        {"pid": HMK_PID, "zip": "64108", "page": 3},
+        {"pid": HMK_PID, "zip": "64108", "page": 3},
+    ),
+    (
+        "store_availability",
+        {"url": HMK_URL, "latitude": 39.085, "longitude": -94.586, "country": "us"},
+        {"url": HMK_URL, "latitude": 39.085, "longitude": -94.586, "country": "us"},
+    ),
+    ("reviews", {"pid": HMK_PID}, {"pid": HMK_PID}),
+    (
+        "reviews",
+        {"url": HMK_URL, "sort": "most_helpful", "page": 2},
+        {"url": HMK_URL, "sort": "most_helpful", "page": 2},
+    ),
+    ("suggestions", {"query": "snoopy"}, {"query": "snoopy"}),
+    ("categories", {}, {}),
+    ("categories", {"country": "us"}, {"country": "us"}),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs", "body"), GAP17_HALLMARK_WIRE)
+def test_gap17_hallmark_wire(method, kwargs, body, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.hallmark, method)(**kwargs)
+    assert seen == [(f"/api/v1/hallmark/{GAP17_HALLMARK[method]}", body, 180.0)]
+
+
+def test_gap17_hallmark_every_endpoint_has_a_wire_case():
+    assert {m for m, _, _ in GAP17_HALLMARK_WIRE} == set(GAP17_HALLMARK)
+
+
+def test_gap17_hallmark_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    hmk = ScavioClient(api_key="sk_test").hallmark
+    hmk.search("keepsake ornament", sort="best_sellers", page_size=24)
+    hmk.listing("/sale/", page_size=24)
+    hmk.product(HMK_PID)
+    hmk.stores("64108")
+    hmk.store_availability(HMK_PID, zip="64108")
+    hmk.reviews(HMK_PID, sort="newest")
+    hmk.suggestions("snoopy")
+    hmk.categories()
+    assert seen == [
+        (
+            "/api/v1/hallmark/search",
+            {"query": "keepsake ornament", "sort": "best_sellers", "page_size": 24},
+        ),
+        ("/api/v1/hallmark/listing", {"path": "/sale/", "page_size": 24}),
+        ("/api/v1/hallmark/product", {"pid": HMK_PID}),
+        ("/api/v1/hallmark/stores", {"zip": "64108"}),
+        ("/api/v1/hallmark/store-availability", {"pid": HMK_PID, "zip": "64108"}),
+        ("/api/v1/hallmark/reviews", {"pid": HMK_PID, "sort": "newest"}),
+        ("/api/v1/hallmark/suggestions", {"query": "snoopy"}),
+        ("/api/v1/hallmark/categories", {}),
+    ]
+
+
+def test_gap17_hallmark_filters_sent_unchanged(monkeypatch):
+    """filters go out as given: ids with spaces and capitals, plain values unchanged (an
+    already-encoded value is not decoded either), a value with a comma is one value."""
+    seen: list[dict] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(json)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    filters = {
+        "Customer Rating": "4,5",
+        "recipient": ["For Her", "For Him"],
+        "characters": "Monsters, Inc.",
+        "occasion": "For%20Her",
+    }
+    ScavioClient(api_key="sk_test").hallmark.search("ornament", filters=filters)
+    assert seen == [{"query": "ornament", "filters": filters}]
+    sent = seen[0]["filters"]
+    assert sent["Customer Rating"] == "4,5"
+    assert sent["recipient"] == ["For Her", "For Him"]
+    assert sent["characters"] == "Monsters, Inc."
+    assert sent["occasion"] == "For%20Her"
+    assert list(sent) == ["Customer Rating", "recipient", "characters", "occasion"]
+
+
+def test_gap17_hallmark_requires_and_one_of():
+    hmk = ScavioClient(api_key="sk_test").hallmark
+    with pytest.raises(TypeError):
+        hmk.search()
+    with pytest.raises(TypeError):
+        hmk.suggestions()
+    with pytest.raises(ScavioError):
+        hmk.listing()
+    with pytest.raises(ScavioError):
+        hmk.listing(sort="newest")
+    with pytest.raises(ScavioError):
+        hmk.product()
+    with pytest.raises(ScavioError):
+        hmk.reviews(sort="newest")
+    with pytest.raises(ScavioError):
+        hmk.stores()
+    with pytest.raises(ScavioError):
+        hmk.stores(page=2)
+    with pytest.raises(ScavioError):
+        hmk.store_availability(zip="64108")
+    with pytest.raises(ScavioError):
+        hmk.store_availability(HMK_PID)
+
+
+def test_gap17_hallmark_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    client = AsyncScavioClient(api_key="sk_test")
+    asyncio.run(client.hallmark.search("ornament", filters=HMK_ODD))
+    asyncio.run(client.hallmark.store_availability(HMK_PID, zip="64108"))
+    asyncio.run(client.hallmark.reviews(HMK_PID, page=2))
+    asyncio.run(client.hallmark.categories())
+    assert seen == [
+        ("/api/v1/hallmark/search", {"query": "ornament", "filters": HMK_ODD}, 180.0),
+        ("/api/v1/hallmark/store-availability", {"pid": HMK_PID, "zip": "64108"}, 180.0),
+        ("/api/v1/hallmark/reviews", {"pid": HMK_PID, "page": 2}, 180.0),
+        ("/api/v1/hallmark/categories", {}, 180.0),
+    ]
+
+
+def test_gap17_hallmark_keeps_a_longer_client_timeout(monkeypatch):
+    seen: list[float] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(timeout)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ScavioClient(api_key="sk_test", timeout=300.0).hallmark.product(HMK_PID)
+    assert seen == [300.0]
+
+
+def test_gap17_hallmark_does_not_disturb_hm():
+    """The H&M namespace keeps its own markets and sorts next to hallmark."""
+    hm = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "hm"}
+    country = next(p for p in hm["search"].params if p.name == "country")
+    assert '"gb"' in country.annotation and '"jp"' in country.annotation
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap17_hallmark_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_HallmarkNamespace", None) or mod._AsyncHallmarkNamespace
+    for method in GAP17_HALLMARK:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert "Hallmark (hallmark.com, the US store)" in doc, method

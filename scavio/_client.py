@@ -112,6 +112,7 @@ from ._namespaces_sync import (
     _GoogleNamespace,
     _GooglePlayNamespace,
     _GrailedNamespace,
+    _HallmarkNamespace,
     _HarborFreightNamespace,
     _HebNamespace,
     _HemaNamespace,
@@ -571,6 +572,7 @@ class ScavioClient:
         self.booksamillion = _BooksamillionNamespace(self)
         self.disneystore = _DisneystoreNamespace(self)
         self.buildabear = _BuildabearNamespace(self)
+        self.hallmark = _HallmarkNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------
