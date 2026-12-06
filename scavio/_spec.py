@@ -71412,6 +71412,341 @@ _PACSUN_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== gap batch 17 2026-12-06: Rack Room Shoes ======
+# From backend src/routes/rackroomshoes.ts (each OpenAPI description is the summary and each schema field description
+# the param doc; the "allow 180 s" sentences dropped, the bill line read as "Costs 1 credit") and src/lib/credit-costs.ts
+# rackroomshoesCreditCost (1 credit on every endpoint, except store_stock by zip: ceil((N + 1) / 5) for N stores, held
+# for max_stores and charged for the stores checked; credits_note there, credits stays the floor). Rack Room Shoes and
+# Off Broadway Shoe Warehouse (rackroomshoes.com, one US store), USD: country takes "us" only. The wire key is query
+# (not q), so it is exposed as is. filters is {facet name: value or [values]} sent unchanged (names are facets[].name
+# such as category, style or sizeWomens; values are plain text as options[].value gives them, e.g. Bootie & Ankle Boots
+# or $20 - $29.99; the server refuses a value containing ":" or "\" or starting with "-"). page_size is 30 or 90 (int
+# literal). category takes code (positional) or url (one_of; the server rejects both). product and reviews take code
+# (positional) or url (one_of; with both naming different products the server answers 400). stores takes zip
+# (positional) or latitude + longitude (one_of; the server rejects both). store_stock requires variant, with store or
+# zip (one_of; the server rejects both; max_stores goes with zip). brand requires brand. The module prefix is _RRS_ (no
+# other namespace uses it). Timeout floor 180 s on search, category, sale, brand, store_stock and reviews; product and
+# stores keep the client's own timeout.
+
+_RRS_SITE = (
+    "Rack Room Shoes (rackroomshoes.com, one US store shared with Off Broadway Shoe Warehouse; "
+    "prices in USD). Scavio fetches the public page on request."
+)
+_RRS_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_RRS_PRICES = (
+    "price is the price as shown by Rack Room Shoes and compare_price the higher price it shows "
+    'next to it; when the site shows "See Price in Cart" instead, both are null and '
+    "price_visible is false. Scavio computes no saving."
+)
+_RRS_ITEM = (
+    "code, name, brand, url, price, compare_price, price_visible, price_note, rating, on_sale, "
+    "best_seller, new_arrival, online_only, categories, colors [{code, colors, materials}], "
+    "more_colors, image"
+)
+_RRS_GRID = (
+    "sort, site_sort, page, site_page, page_size, total, total_exhaustive, total_pages, "
+    f"has_more, count, items [{_RRS_ITEM}], applied_filters (what the site applied), facets "
+    "[{name, multi_select, options [{value, count, selected}]}] (send name and options[].value "
+    "back in filters), sorts, notes"
+)
+_RRS_CAP = (
+    "The site serves up to 1,000 items of one grid (34 pages of 30, 12 of 90) even when total "
+    "is higher."
+)
+_RRS_COUNTRY = _lit(
+    "country",
+    ("us",),
+    "us (default): Rack Room Shoes (rackroomshoes.com, one US store with Off Broadway Shoe "
+    "Warehouse), prices in USD.",
+)
+_RRS_GRID_PARAMS = (
+    _lit(
+        "sort",
+        (
+            "relevance",
+            "new_arrivals",
+            "top_rated",
+            "brand_asc",
+            "brand_desc",
+            "price_asc",
+            "price_desc",
+        ),
+        "relevance (default), new_arrivals, top_rated, brand_asc, brand_desc, price_asc or "
+        "price_desc (the site's seven sorts).",
+    ),
+    _int(
+        "page",
+        "Page, from 1. The site serves up to 1,000 items of a grid: 34 pages of 30 or 12 pages "
+        "of 90.",
+    ),
+    _ilit("page_size", (30, 90), "30 (default) or 90 items a page (the site's two page sizes)."),
+    Param(
+        "filters",
+        "Optional[dict[str, Union[str, list[str]]]]",
+        doc=(
+            "The grid's own filters: facets[].name of an answer (gender, brand, category, "
+            "colorFamilies, sizeWomens, sizeMens, the kids' size facets, style, feature, width, "
+            "availability, priceRange, rating, materials, heelHeightRange) to one "
+            "options[].value or a list of values, e.g. {'style': 'Bootie & Ankle Boots', "
+            "'sizeWomens': ['8', '8.5']}. Values are plain text as options[].value gives it "
+            "(e.g. Athletic & Sneakers, $20 - $29.99); a URL-encoded value is accepted too; a "
+            "value may not contain ':' or '\\' or start with '-'. Several values of a "
+            "multi_select facet match any of them; several values of a facet with multi_select "
+            "false must all match (the site's own rule). The same value works on search, "
+            "category, sale and brand."
+        ),
+    ),
+    _RRS_COUNTRY,
+)
+_RRS_CODE_DOC = (
+    "The product's 6-digit code (items[].code of search, category, sale or brand), e.g. 402698."
+)
+_RRS_PRODUCT_URL = _str(
+    "url",
+    "Or a product link, e.g. "
+    "https://www.rackroomshoes.com/p/nike-womens-court-vision-low-sneaker/402698.",
+)
+
+_RACKROOMSHOES_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="rackroomshoes_search",
+        namespace="rackroomshoes",
+        method="search",
+        http="POST",
+        path="/api/v1/rackroomshoes/search",
+        summary=(
+            f"Keyword search on {_RRS_SITE} 30 or 90 items a page, the site's seven sorts, and "
+            "filters in the grid's own shape (facets[].name to one value or a list of values, "
+            "plain text as the facets show them). The site's own search can add a filter of its "
+            "own for a keyword; it shows in applied_filters with a note. Returns store, country, "
+            f"currency, query, landing_page, filters, {_RRS_GRID}. {_RRS_PRICES} {_RRS_CAP} "
+            f"{_RRS_BILL}"
+        ),
+        params=(
+            Param("query", "str", required=True, doc="Keywords, e.g. boots."),
+            *_RRS_GRID_PARAMS,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="rackroomshoes_category",
+        namespace="rackroomshoes",
+        method="category",
+        http="POST",
+        path="/api/v1/rackroomshoes/category",
+        summary=(
+            f"The items of one category page (/cs/<code>) on {_RRS_SITE} Same filters, sorts and "
+            f"paging as search. Returns store, country, currency, code, url, filters, {_RRS_GRID}. "
+            f"{_RRS_PRICES} {_RRS_CAP} A code without a page is a charged 404. {_RRS_BILL}"
+        ),
+        params=(
+            Param(
+                "code",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A category page's code as the site links it (/cs/<code>): womens, mens, "
+                    "kids, womens-boots, athleticandsneakers and the like."
+                ),
+            ),
+            _str(
+                "url",
+                "Or a category link, e.g. https://www.rackroomshoes.com/cs/womens (its own "
+                "filters, page, page size and sort are kept unless you send your own).",
+            ),
+            *_RRS_GRID_PARAMS,
+        ),
+        one_of=(("code", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="rackroomshoes_sale",
+        namespace="rackroomshoes",
+        method="sale",
+        http="POST",
+        path="/api/v1/rackroomshoes/sale",
+        summary=(
+            f"The items of the site's On Sale page on {_RRS_SITE} Same filters, sorts and paging "
+            f"as search. Returns store, country, currency, code, url, filters, {_RRS_GRID}. "
+            f"{_RRS_PRICES} {_RRS_CAP} {_RRS_BILL}"
+        ),
+        params=_RRS_GRID_PARAMS,
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="rackroomshoes_brand",
+        namespace="rackroomshoes",
+        method="brand",
+        http="POST",
+        path="/api/v1/rackroomshoes/brand",
+        summary=(
+            f"The items of one brand page on {_RRS_SITE} Same filters, sorts and paging as "
+            f"search. Returns store, country, currency, brand, code, url, filters, {_RRS_GRID}. "
+            f"{_RRS_PRICES} {_RRS_CAP} A brand without a page is a charged 404. {_RRS_BILL}"
+        ),
+        params=(
+            Param(
+                "brand",
+                "str",
+                required=True,
+                doc=(
+                    "The brand page's code as the site links it (/cs/<code>): nike, crocs, "
+                    "dr.martens, heydude, timberland and the like. A brand name is turned into "
+                    "the site's code (lower case, words joined, & as and)."
+                ),
+            ),
+            *_RRS_GRID_PARAMS,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="rackroomshoes_product",
+        namespace="rackroomshoes",
+        method="product",
+        http="POST",
+        path="/api/v1/rackroomshoes/product",
+        summary=(
+            f"One product as its page shows it on {_RRS_SITE} Returns store, country, currency, "
+            "requested_code, code, name, brand, color_primary, color_secondary, url, price, "
+            "compare_price, price_type, price_visible, price_note, min_price, max_price, "
+            "pickup_available, ship_available, expedited_available, categories, features, image, "
+            "sizes [{variant_code, size, width, size_conversion, upc, price, compare_price, "
+            "price_visible, pickup_available, ship_available, expedited_available}], colors "
+            "[{code, color_primary, color_secondary, url}], notes. Each size's 12-digit "
+            f"variant_code goes to store_stock. {_RRS_PRICES} A dead code is a charged 404. "
+            f"{_RRS_BILL}"
+        ),
+        params=(
+            Param("code", "Optional[str]", positional=True, doc=_RRS_CODE_DOC),
+            _RRS_PRODUCT_URL,
+            _RRS_COUNTRY,
+        ),
+        one_of=(("code", "url"),),
+        credits=1,
+    ),
+    Endpoint(
+        key="rackroomshoes_stores",
+        namespace="rackroomshoes",
+        method="stores",
+        http="POST",
+        path="/api/v1/rackroomshoes/stores",
+        summary=(
+            f"The store finder's stores near a ZIP code or a point on {_RRS_SITE} Rack Room "
+            "Shoes and Off Broadway Shoe Warehouse stores, nearest first. Returns store, "
+            "country, currency, zip, page, page_size, total, total_pages, has_more, count, "
+            "stores [{store_number, name, banner, address, address2, city, state, postal_code, "
+            "country, phone, latitude, longitude, distance_miles, distance_text, status, "
+            "coming_soon, pickup_enabled, curbside_pickup, hours [{day, opens, closes, closed}], "
+            "special_hours [{date, day, opens, closes, closed}]}], notes. phone is the store's "
+            "published phone; no person's name is returned. Send store_number to store_stock. "
+            f"{_RRS_BILL}"
+        ),
+        params=(
+            Param(
+                "zip",
+                "Optional[str]",
+                positional=True,
+                doc="A US ZIP code, e.g. 27601: the stores near it.",
+            ),
+            _float("latitude", "Or a point: latitude (with longitude)."),
+            _float("longitude", "Longitude of the point."),
+            _int(
+                "radius_miles",
+                "Distance from the point, 1 to 100 miles (default 25). A ZIP search uses the "
+                "store finder's own distance.",
+            ),
+            _int("page", "Page, from 1."),
+            _int("page_size", "Stores a page, 1 to 20 (default 10)."),
+            _RRS_COUNTRY,
+        ),
+        one_of=(("zip", "latitude"),),
+        credits=1,
+    ),
+    Endpoint(
+        key="rackroomshoes_store_stock",
+        namespace="rackroomshoes",
+        method="store_stock",
+        http="POST",
+        path="/api/v1/rackroomshoes/store-stock",
+        summary=(
+            "The site's own stock figure of one size (variant) at one store, or at the nearest "
+            f"stores to a ZIP code, on {_RRS_SITE} Returns country, currency, variant, store, "
+            "zip, count, stores_in_stock, stores [{store_number, name, banner, address, city, "
+            "state, postal_code, phone, distance_miles, stock_level, status, pickup_enabled, "
+            "value_rounded, fulfillment_type}], notes. stock_level and status are the site's own "
+            "figures exactly as given (status inStock, lowStock or outOfStock as the site writes "
+            "it; value_rounded is the site's own flag for a rounded figure), never derived or "
+            "totalled by Scavio. phone is the store's published phone. An unknown store is a "
+            "charged 404, never a 0; an unknown variant is a charged 404. Credits: 1 for one "
+            "store; by ZIP, ceil((N + 1) / 5) for N stores (max_stores, default 4 = 1 credit, "
+            "5 = 2, 20 = 5 credits; held for max_stores, charged for the stores actually "
+            "checked). Failed calls and refused inputs are not charged."
+        ),
+        params=(
+            Param(
+                "variant",
+                "str",
+                required=True,
+                doc=(
+                    "A size's 12-digit code (sizes[].variant_code of product), e.g. "
+                    "060724026984."
+                ),
+            ),
+            _str(
+                "store",
+                "One store's number (stores[].store_number of stores), e.g. 442: 1 credit.",
+            ),
+            _str("zip", "Or a US ZIP code: the size at the nearest stores (max_stores)."),
+            _int(
+                "max_stores",
+                "With zip: how many of the nearest stores to check, 1 to 20 (default 4). "
+                "Credits: ceil((max_stores + 1) / 5) held, ceil((stores checked + 1) / 5) "
+                "charged.",
+            ),
+            _RRS_COUNTRY,
+        ),
+        one_of=(("store", "zip"),),
+        credits=1,
+        credits_note=(
+            "Costs 1 credit for one store; by zip ceil((N + 1) / 5) for N stores checked "
+            "(max_stores, default 4 = 1 credit, 5 = 2, 20 = 5). credits_used in the response is "
+            "the exact charge."
+        ),
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="rackroomshoes_reviews",
+        namespace="rackroomshoes",
+        method="reviews",
+        http="POST",
+        path="/api/v1/rackroomshoes/reviews",
+        summary=(
+            "A product's review rollup and its first 10 reviews (the first page only; later "
+            f"pages are not offered) on {_RRS_SITE} Returns store, country, currency, code, "
+            "page_id, total, page_size, newest_first, rollup {average_rating, rating_count, "
+            "review_count, recommended_ratio, rating_histogram, properties [{name, values "
+            "[{label, count}]}]}, count, reviews [{review_id, rating, headline, comments, "
+            "created_at, bottom_line, properties, verified_buyer, staff_reviewer, helpful_votes, "
+            "not_helpful_votes, photo_count}], notes. The rollup can span every color of the "
+            "style. Reviewer names, locations and self-descriptions are never returned. "
+            f"{_RRS_BILL}"
+        ),
+        params=(
+            Param("code", "Optional[str]", positional=True, doc=_RRS_CODE_DOC),
+            _RRS_PRODUCT_URL,
+            _RRS_COUNTRY,
+        ),
+        one_of=(("code", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -89102,6 +89437,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_ENTERTAINMENTEARTH_ENDPOINTS,
     *_JOURNEYS_ENDPOINTS,
     *_PACSUN_ENDPOINTS,
+    *_RACKROOMSHOES_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -96171,6 +96507,7 @@ NAMESPACES: tuple[str, ...] = (
     "entertainmentearth",
     "journeys",
     "pacsun",
+    "rackroomshoes",
 )
 
 

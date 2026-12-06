@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -199,6 +199,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Entertainment Earth Search, Listings, Products, Categories, Deals, Drop Zone and Suggestions (7 endpoints) | Yes | No | No | No |
 | Journeys Search, Categories, Brands, Products, Store Stock, Stores, Suggestions and Reviews (9 endpoints) | Yes | No | No | No |
 | PacSun Search, Categories, Brands, Sale, Products, Store Stock, Stores and Suggestions (9 endpoints) | Yes | No | No | No |
+| Rack Room Shoes Search, Categories, Sale, Brands, Products, Stores, Store Stock and Reviews (8 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -13005,6 +13006,109 @@ hours. "jean" suggested 5 terms (jeans, jeans men, jean skirt, jeans
 for women, jean shorts) and 4 products. Failed calls and refused inputs
 are not charged; a not-found is charged.
 
+### 227. Shoes and store stock -- Rack Room Shoes search, categories, sale, brands, products, stores, store stock and reviews
+
+Rack Room Shoes (rackroomshoes.com, one US store shared with Off
+Broadway Shoe Warehouse), prices in USD (`country` takes `us` only).
+Keyword search, category pages (`category`, by `code` such as `womens`
+or `womens-boots`, or by link), the site's On Sale page (`sale`) and
+brand pages (`brand`, by the brand page's code such as `nike`, `crocs`
+or `dr.martens`) share the same controls: the site's seven sorts
+(`relevance`, `new_arrivals`, `top_rated`, `brand_asc`, `brand_desc`,
+`price_asc`, `price_desc`), `page` and `page_size` (30 or 90 items a
+page, 30 by default) and `filters` as a dict of facet names to one
+value or a list of values, with the names and values from an answer's
+`facets` (`facets[].name`, e.g. `category`, `style`, `sizeWomens` or
+`priceRange`, and `options[].value`). Values are plain text as the
+facets show them, e.g. `Bootie & Ankle Boots` or `$20 - $29.99`, and
+are sent unchanged; several values of a `multi_select` facet match any
+of them, several values of a facet with `multi_select` false must all
+match (the site's own rule). `applied_filters` is what the site
+applied; the site's own search can add a filter of its own for a
+keyword, and that shows there with a note. The site serves up to 1,000
+items of one grid (34 pages of 30, 12 of 90) even when `total` is
+higher; `total_exhaustive` is the site's own flag for an exact count.
+Each item carries `price` and `compare_price` as shown by Rack Room
+Shoes; when the site shows "See Price in Cart" instead, both are null
+and `price_visible` is false. `product` by `code` (6 digits) or link
+gives the same price fields, `price_type`, `min_price` / `max_price`,
+the site's own pickup, ship and expedited flags, categories, features,
+the style's other colors and every size with its 12-digit
+`variant_code`, width, size conversion, UPC and price. `stores` lists
+the store finder's stores near a `zip` or a `latitude` / `longitude`
+point (`radius_miles` up to 100), nearest first, each with its banner
+(Rack Room Shoes or Off Broadway Shoe Warehouse), published phone,
+status, pickup and curbside flags, weekly hours and dated special
+hours. `store_stock` takes a `variant` and either one `store` (its
+`store_number`) or a US `zip` with `max_stores` (1 to 20, 4 by
+default), and returns the site's own `stock_level` and `status`
+(`inStock`, `lowStock` or `outOfStock` as the site writes it) per
+store, nearest first, with the site's `value_rounded` flag; an unknown
+store is a charged 404, never a 0. `reviews` returns the rollup and the
+first page of 10 newest reviews only, with no reviewer names. Scavio
+computes no saving and never totals the stock figures. Namespace
+`rackroomshoes`, 8 endpoints: `search`, `category`, `sale`, `brand`,
+`product`, `stores`, `store_stock`, `reviews`. Credits: 1 per call,
+except `store_stock` by `zip`: ceil((N + 1) / 5) for N stores checked
+(4 stores = 1 credit, 5 = 2, 20 = 5; held for `max_stores`, charged
+for the stores actually checked); `credits_used` in the response is
+the exact charge. The request timeout is raised to at least 180s on
+`search`, `category`, `sale`, `brand`, `store_stock` and `reviews`. See
+the [Rack Room Shoes API
+page](https://scavio.dev/rackroomshoes-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/rackroomshoes-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+rr = client.rackroomshoes
+found = rr.search("boots", filters={"style": "Bootie & Ankle Boots"})["data"]
+print(found["total"], found["total_exhaustive"], found["total_pages"], found["applied_filters"], [f["name"] for f in found["facets"]])
+for item in found["items"][:3]:
+    print(item["code"], item["brand"], item["name"], item["price"], item["compare_price"], item["price_visible"], item["on_sale"])
+womens = rr.category("womens", page=2, filters={"style": "Bootie & Ankle Boots"})["data"]
+print(womens["total"], [(i["name"], i["price"], i["price_note"]) for i in womens["items"][:3]])
+on_sale = rr.sale(sort="price_asc", filters={"priceRange": "$20 - $29.99"})["data"]
+print(on_sale["total"], [(i["name"], i["price"], i["compare_price"]) for i in on_sale["items"][:3]])
+crocs = rr.brand("crocs", filters={"sizeWomens": ["8", "8.5"]})["data"]
+print(crocs["total"], crocs["applied_filters"], [(i["name"], i["price"]) for i in crocs["items"][:3]])
+shoe = rr.product("402698")["data"]
+print(shoe["brand"], shoe["name"], shoe["price"], shoe["compare_price"], shoe["price_type"], len(shoe["colors"]))
+for size in shoe["sizes"][:3]:
+    print(size["variant_code"], size["size"], size["width"], size["upc"], size["pickup_available"])
+near_me = rr.stores("27601")["data"]
+print(near_me["total"], [(s["store_number"], s["name"], s["banner"], s["distance_miles"]) for s in near_me["stores"][:3]])
+one_store = rr.store_stock("060724026984", store="442")["data"]
+print([(s["name"], s["stock_level"], s["status"], s["value_rounded"]) for s in one_store["stores"]])
+by_zip = rr.store_stock("070724026983", zip="27601", max_stores=4)["data"]
+print(by_zip["count"], by_zip["stores_in_stock"], [(s["name"], s["city"], s["stock_level"], s["status"]) for s in by_zip["stores"]])
+said = rr.reviews("402698")["data"]
+print(said["total"], said["rollup"]["average_rating"], said["rollup"]["recommended_ratio"], said["rollup"]["rating_histogram"])
+for review in said["reviews"][:3]:
+    print(review["rating"], review["headline"], review["created_at"], review["verified_buyer"])
+```
+
+Captured in December 2026: "boots" filtered to the style "Bootie &
+Ankle Boots" held about 747 items (not an exact count, as the site
+flags it) over 25 pages of 30, led by the Bjorndal Womens Judy Boot at
+$29.99 with a compare price of $84.99 as shown by Rack Room Shoes. Page
+2 of the womens category with the same style (689 items) opened with a
+Sorel boot showing "See Price in Cart" (price null). The On Sale page
+sorted by price, lowest first, and filtered to "$20 - $29.99" held 450
+items, and the crocs brand page held 479. Product 402698, the Nike
+Womens Court Vision Low Sneaker, read $59.97 with a compare price of
+$84.99 as shown (price type FROM), 10 sizes, each with its 12-digit
+variant code and UPC, and 30 other colors. The store finder near ZIP
+27601 listed 18 stores, nearest Crabtree Valley Mall in Raleigh, NC at
+5.3 miles. Store stock for variant 070724026983 at the 4 stores nearest
+ZIP 27601 (1 credit) read a stock level of 1 (inStock) at 2 of them and
+0 (outOfStock) at the other 2. The reviews of product 402698 showed a
+4.77 average from 200 ratings with a recommended ratio of 0.98, followed
+by the 10 newest reviews. Failed calls and refused inputs are not
+charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -13318,6 +13422,7 @@ Scavio works with popular AI/LLM frameworks:
 | Entertainment Earth (`entertainmentearth`) | `search`, `listing`, `product`, `categories`, `deals`, `drop_zone`, `suggestions`; entertainmentearth.com, the US store, USD (`country` `us`); prices and was prices as shown by Entertainment Earth; `search` and `listing` (by `path` or `url`) 60, 99 or 198 a page, seven sorts, `availability` (`in_stock` / `pre_order`) and up to 8 `filters` as a dict of facet names to a plain-text value or list of values from `facets` (sent unchanged; `applied_filters` is the site's own echo), `landing_page` when the site sends a keyword to a landing page; `arrival_month` is the pre-order month and year as shown (never a day); `product` by `sku` (item number) or `url` with UPC, studio, age, country of origin and package size, no reviews; `categories` the A-Z pages by `kind` and `letter` with counts; `deals` the deals page or `section` `not_mint`; `drop_zone` the launch calendar (date and time as shown, no year); `suggestions` by `query` | 1 |
 | Journeys (`journeys`) | `search`, `category`, `brand`, `product`, `store_stock`, `stores`, `store`, `suggestions`, `reviews`; journeys.com with Journeys Kidz (`kidz`), the US store, USD (`country` `us`); prices and list prices as shown by Journeys with the site's own `on_sale` flag; `quantity` and `times_bought` are the site's own figures as given; `search`, `category` (by `path` or `url`) and `brand` (by `brand` slug or `url`) 48 a page, five sorts and up to 8 `filters` as a dict of facet names to a plain-text value or list of values from `facets` (sent unchanged; no commas inside a value; `applied_filters` is the site's own echo); `product` by `handle` or `url` with every size's SKU, UPC and the site's own unit figures; `store_stock` by `handle` or `url`, `size` and `zip`: exact units per nearby store (Puerto Rico, Hawaii and Alaska stores left out by the site); `stores` by `state`; `store` by `slug` or `url`; `suggestions` by `query`; `reviews` the rollup and the 5 newest only, no reviewer names | 1 |
 | PacSun (`pacsun`) | `search`, `category`, `brand`, `sale`, `product`, `store_stock`, `stores`, `store`, `suggestions`; pacsun.com, the US store, USD (`country` `us`); prices, list prices, promotion lines and badges as shown by PacSun with the site's own `on_sale` flag and `likes` count; `search`, `category` (by `path` or `url`), `brand` (by `brand` slug, optional `department`) and `sale` (optional `department`) up to 48 a page, five sorts and up to 6 `filters` as a dict of refinement ids to a plain-text value or list of values from `facets` (sent unchanged; no `\|` inside a value; `applied_filters` is the site's echo); `product` by `pid` or `url` with every size's variant id and stock words; `store_stock` by `zip` with `sku`, or `pid` / `url` and `size`: the site's pickup status per nearby store, never a count; `stores` by `zip` or `latitude` / `longitude` with `radius`; `store` by `slug` or `url`; `suggestions` by `query`; no reviews | 1 |
+| Rack Room Shoes (`rackroomshoes`) | `search`, `category`, `sale`, `brand`, `product`, `stores`, `store_stock`, `reviews`; rackroomshoes.com with Off Broadway Shoe Warehouse, one US store, USD (`country` `us`); prices and compare prices as shown by Rack Room Shoes (null with `price_visible` false when the site shows "See Price in Cart"); `search`, `category` (by `code` or `url`), `sale` and `brand` (by `brand` code) 30 or 90 a page, seven sorts and `filters` as a dict of facet names to a plain-text value or list of values from `facets` (sent unchanged; `applied_filters` is what the site applied), up to 1,000 items a grid; `product` by `code` or `url` with every size's 12-digit `variant_code` and UPC; `stores` by `zip` or `latitude` / `longitude` with each store's banner; `store_stock` by `variant` with one `store` or a `zip` and `max_stores`: the site's own stock level and status per store; `reviews` the rollup and the 10 newest only, no reviewer names | 1; `store_stock` by `zip` ceil((N + 1) / 5) for N stores |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -13587,6 +13692,18 @@ for field-level details.
   never a count). The request timeout is raised to at least 180s on
   `category`, `brand`, `product` and `store_stock`. No other method
   changed.
+- **New namespace** (sync and async), 8 endpoints: `rackroomshoes`
+  (Rack Room Shoes and Off Broadway Shoe Warehouse: search, category,
+  sale, brand, product, stores, store_stock, reviews; 1 credit each,
+  `store_stock` by `zip` ceil((N + 1) / 5) for N stores checked).
+  rackroomshoes.com, one US store, USD; prices and compare prices as
+  shown by Rack Room Shoes; `filters` is a dict of facet names (from
+  `facets`) to a plain-text value or a list of values, sent unchanged;
+  `store_stock` gives the site's own stock level and status of one size
+  at one store or at the stores nearest a US ZIP code; `reviews`
+  returns the rollup and the 10 newest reviews only. The request
+  timeout is raised to at least 180s on `search`, `category`, `sale`,
+  `brand`, `store_stock` and `reviews`. No other method changed.
 
 ### Changed in 0.121.0
 

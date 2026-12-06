@@ -264,6 +264,7 @@ __all__ = [
     "_EntertainmentearthNamespace",
     "_JourneysNamespace",
     "_PacsunNamespace",
+    "_RackroomshoesNamespace",
 ]
 
 class _GoogleNamespace:
@@ -49754,3 +49755,207 @@ class _PacsunNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("pacsun_suggestions", {"query": query, "country": country}, extra)
+
+class _RackroomshoesNamespace:
+    """Rack Room Shoes (rackroomshoes.com, one US store shared with Off Broadway Shoe Warehouse; USD): search, category, sale, brand, product, stores, store_stock and reviews endpoints; prices and compare prices as shown by Rack Room Shoes, the site's seven sorts, 30 or 90 items a page, filters with counts sent back as plain text, one product with every size's 12-digit variant code, UPC and the site's own pickup and ship flags, the store finder near a ZIP code or a point with each store's banner, the site's own stock figure of one size at one store or at the nearest stores to a ZIP code, and the review rollup with the 10 newest reviews. 1 credit each; store_stock by ZIP ceil((N + 1) / 5) for N stores."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        sort: Optional[Literal["relevance", "new_arrivals", "top_rated", "brand_asc", "brand_desc", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[Literal[30, 90]] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Keyword search on Rack Room Shoes (rackroomshoes.com, one US store shared with Off Broadway Shoe Warehouse; prices in USD). Scavio fetches the public page on request. 30 or 90 items a page, the site's seven sorts, and filters in the grid's own shape (facets[].name to one value or a list of values, plain text as the facets show them). The site's own search can add a filter of its own for a keyword; it shows in applied_filters with a note. Returns store, country, currency, query, landing_page, filters, sort, site_sort, page, site_page, page_size, total, total_exhaustive, total_pages, has_more, count, items [code, name, brand, url, price, compare_price, price_visible, price_note, rating, on_sale, best_seller, new_arrival, online_only, categories, colors [{code, colors, materials}], more_colors, image], applied_filters (what the site applied), facets [{name, multi_select, options [{value, count, selected}]}] (send name and options[].value back in filters), sorts, notes. price is the price as shown by Rack Room Shoes and compare_price the higher price it shows next to it; when the site shows "See Price in Cart" instead, both are null and price_visible is false. Scavio computes no saving. The site serves up to 1,000 items of one grid (34 pages of 30, 12 of 90) even when total is higher. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, e.g. boots.
+            sort: relevance (default), new_arrivals, top_rated, brand_asc, brand_desc, price_asc or price_desc (the site's seven sorts).
+            page: Page, from 1. The site serves up to 1,000 items of a grid: 34 pages of 30 or 12 pages of 90.
+            page_size: 30 (default) or 90 items a page (the site's two page sizes).
+            filters: The grid's own filters: facets[].name of an answer (gender, brand, category, colorFamilies, sizeWomens, sizeMens, the kids' size facets, style, feature, width, availability, priceRange, rating, materials, heelHeightRange) to one options[].value or a list of values, e.g. {'style': 'Bootie & Ankle Boots', 'sizeWomens': ['8', '8.5']}. Values are plain text as options[].value gives it (e.g. Athletic & Sneakers, $20 - $29.99); a URL-encoded value is accepted too; a value may not contain ':' or '\' or start with '-'. Several values of a multi_select facet match any of them; several values of a facet with multi_select false must all match (the site's own rule). The same value works on search, category, sale and brand.
+            country: us (default): Rack Room Shoes (rackroomshoes.com, one US store with Off Broadway Shoe Warehouse), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("rackroomshoes_search", {"query": query, "sort": sort, "page": page, "page_size": page_size, "filters": filters, "country": country}, extra)
+
+    def category(
+        self,
+        code: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        sort: Optional[Literal["relevance", "new_arrivals", "top_rated", "brand_asc", "brand_desc", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[Literal[30, 90]] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The items of one category page (/cs/<code>) on Rack Room Shoes (rackroomshoes.com, one US store shared with Off Broadway Shoe Warehouse; prices in USD). Scavio fetches the public page on request. Same filters, sorts and paging as search. Returns store, country, currency, code, url, filters, sort, site_sort, page, site_page, page_size, total, total_exhaustive, total_pages, has_more, count, items [code, name, brand, url, price, compare_price, price_visible, price_note, rating, on_sale, best_seller, new_arrival, online_only, categories, colors [{code, colors, materials}], more_colors, image], applied_filters (what the site applied), facets [{name, multi_select, options [{value, count, selected}]}] (send name and options[].value back in filters), sorts, notes. price is the price as shown by Rack Room Shoes and compare_price the higher price it shows next to it; when the site shows "See Price in Cart" instead, both are null and price_visible is false. Scavio computes no saving. The site serves up to 1,000 items of one grid (34 pages of 30, 12 of 90) even when total is higher. A code without a page is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            code: A category page's code as the site links it (/cs/<code>): womens, mens, kids, womens-boots, athleticandsneakers and the like.
+            url: Or a category link, e.g. https://www.rackroomshoes.com/cs/womens (its own filters, page, page size and sort are kept unless you send your own).
+            sort: relevance (default), new_arrivals, top_rated, brand_asc, brand_desc, price_asc or price_desc (the site's seven sorts).
+            page: Page, from 1. The site serves up to 1,000 items of a grid: 34 pages of 30 or 12 pages of 90.
+            page_size: 30 (default) or 90 items a page (the site's two page sizes).
+            filters: The grid's own filters: facets[].name of an answer (gender, brand, category, colorFamilies, sizeWomens, sizeMens, the kids' size facets, style, feature, width, availability, priceRange, rating, materials, heelHeightRange) to one options[].value or a list of values, e.g. {'style': 'Bootie & Ankle Boots', 'sizeWomens': ['8', '8.5']}. Values are plain text as options[].value gives it (e.g. Athletic & Sneakers, $20 - $29.99); a URL-encoded value is accepted too; a value may not contain ':' or '\' or start with '-'. Several values of a multi_select facet match any of them; several values of a facet with multi_select false must all match (the site's own rule). The same value works on search, category, sale and brand.
+            country: us (default): Rack Room Shoes (rackroomshoes.com, one US store with Off Broadway Shoe Warehouse), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("rackroomshoes_category", {"code": code, "url": url, "sort": sort, "page": page, "page_size": page_size, "filters": filters, "country": country}, extra)
+
+    def sale(
+        self,
+        *,
+        sort: Optional[Literal["relevance", "new_arrivals", "top_rated", "brand_asc", "brand_desc", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[Literal[30, 90]] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The items of the site's On Sale page on Rack Room Shoes (rackroomshoes.com, one US store shared with Off Broadway Shoe Warehouse; prices in USD). Scavio fetches the public page on request. Same filters, sorts and paging as search. Returns store, country, currency, code, url, filters, sort, site_sort, page, site_page, page_size, total, total_exhaustive, total_pages, has_more, count, items [code, name, brand, url, price, compare_price, price_visible, price_note, rating, on_sale, best_seller, new_arrival, online_only, categories, colors [{code, colors, materials}], more_colors, image], applied_filters (what the site applied), facets [{name, multi_select, options [{value, count, selected}]}] (send name and options[].value back in filters), sorts, notes. price is the price as shown by Rack Room Shoes and compare_price the higher price it shows next to it; when the site shows "See Price in Cart" instead, both are null and price_visible is false. Scavio computes no saving. The site serves up to 1,000 items of one grid (34 pages of 30, 12 of 90) even when total is higher. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            sort: relevance (default), new_arrivals, top_rated, brand_asc, brand_desc, price_asc or price_desc (the site's seven sorts).
+            page: Page, from 1. The site serves up to 1,000 items of a grid: 34 pages of 30 or 12 pages of 90.
+            page_size: 30 (default) or 90 items a page (the site's two page sizes).
+            filters: The grid's own filters: facets[].name of an answer (gender, brand, category, colorFamilies, sizeWomens, sizeMens, the kids' size facets, style, feature, width, availability, priceRange, rating, materials, heelHeightRange) to one options[].value or a list of values, e.g. {'style': 'Bootie & Ankle Boots', 'sizeWomens': ['8', '8.5']}. Values are plain text as options[].value gives it (e.g. Athletic & Sneakers, $20 - $29.99); a URL-encoded value is accepted too; a value may not contain ':' or '\' or start with '-'. Several values of a multi_select facet match any of them; several values of a facet with multi_select false must all match (the site's own rule). The same value works on search, category, sale and brand.
+            country: us (default): Rack Room Shoes (rackroomshoes.com, one US store with Off Broadway Shoe Warehouse), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("rackroomshoes_sale", {"sort": sort, "page": page, "page_size": page_size, "filters": filters, "country": country}, extra)
+
+    def brand(
+        self,
+        brand: str,
+        *,
+        sort: Optional[Literal["relevance", "new_arrivals", "top_rated", "brand_asc", "brand_desc", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[Literal[30, 90]] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The items of one brand page on Rack Room Shoes (rackroomshoes.com, one US store shared with Off Broadway Shoe Warehouse; prices in USD). Scavio fetches the public page on request. Same filters, sorts and paging as search. Returns store, country, currency, brand, code, url, filters, sort, site_sort, page, site_page, page_size, total, total_exhaustive, total_pages, has_more, count, items [code, name, brand, url, price, compare_price, price_visible, price_note, rating, on_sale, best_seller, new_arrival, online_only, categories, colors [{code, colors, materials}], more_colors, image], applied_filters (what the site applied), facets [{name, multi_select, options [{value, count, selected}]}] (send name and options[].value back in filters), sorts, notes. price is the price as shown by Rack Room Shoes and compare_price the higher price it shows next to it; when the site shows "See Price in Cart" instead, both are null and price_visible is false. Scavio computes no saving. The site serves up to 1,000 items of one grid (34 pages of 30, 12 of 90) even when total is higher. A brand without a page is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            brand: The brand page's code as the site links it (/cs/<code>): nike, crocs, dr.martens, heydude, timberland and the like. A brand name is turned into the site's code (lower case, words joined, & as and).
+            sort: relevance (default), new_arrivals, top_rated, brand_asc, brand_desc, price_asc or price_desc (the site's seven sorts).
+            page: Page, from 1. The site serves up to 1,000 items of a grid: 34 pages of 30 or 12 pages of 90.
+            page_size: 30 (default) or 90 items a page (the site's two page sizes).
+            filters: The grid's own filters: facets[].name of an answer (gender, brand, category, colorFamilies, sizeWomens, sizeMens, the kids' size facets, style, feature, width, availability, priceRange, rating, materials, heelHeightRange) to one options[].value or a list of values, e.g. {'style': 'Bootie & Ankle Boots', 'sizeWomens': ['8', '8.5']}. Values are plain text as options[].value gives it (e.g. Athletic & Sneakers, $20 - $29.99); a URL-encoded value is accepted too; a value may not contain ':' or '\' or start with '-'. Several values of a multi_select facet match any of them; several values of a facet with multi_select false must all match (the site's own rule). The same value works on search, category, sale and brand.
+            country: us (default): Rack Room Shoes (rackroomshoes.com, one US store with Off Broadway Shoe Warehouse), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("rackroomshoes_brand", {"brand": brand, "sort": sort, "page": page, "page_size": page_size, "filters": filters, "country": country}, extra)
+
+    def product(
+        self,
+        code: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product as its page shows it on Rack Room Shoes (rackroomshoes.com, one US store shared with Off Broadway Shoe Warehouse; prices in USD). Scavio fetches the public page on request. Returns store, country, currency, requested_code, code, name, brand, color_primary, color_secondary, url, price, compare_price, price_type, price_visible, price_note, min_price, max_price, pickup_available, ship_available, expedited_available, categories, features, image, sizes [{variant_code, size, width, size_conversion, upc, price, compare_price, price_visible, pickup_available, ship_available, expedited_available}], colors [{code, color_primary, color_secondary, url}], notes. Each size's 12-digit variant_code goes to store_stock. price is the price as shown by Rack Room Shoes and compare_price the higher price it shows next to it; when the site shows "See Price in Cart" instead, both are null and price_visible is false. Scavio computes no saving. A dead code is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            code: The product's 6-digit code (items[].code of search, category, sale or brand), e.g. 402698.
+            url: Or a product link, e.g. https://www.rackroomshoes.com/p/nike-womens-court-vision-low-sneaker/402698.
+            country: us (default): Rack Room Shoes (rackroomshoes.com, one US store with Off Broadway Shoe Warehouse), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("rackroomshoes_product", {"code": code, "url": url, "country": country}, extra)
+
+    def stores(
+        self,
+        zip: Optional[str] = None,
+        *,
+        latitude: Optional[float] = None,
+        longitude: Optional[float] = None,
+        radius_miles: Optional[int] = None,
+        page: Optional[int] = None,
+        page_size: Optional[int] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The store finder's stores near a ZIP code or a point on Rack Room Shoes (rackroomshoes.com, one US store shared with Off Broadway Shoe Warehouse; prices in USD). Scavio fetches the public page on request. Rack Room Shoes and Off Broadway Shoe Warehouse stores, nearest first. Returns store, country, currency, zip, page, page_size, total, total_pages, has_more, count, stores [{store_number, name, banner, address, address2, city, state, postal_code, country, phone, latitude, longitude, distance_miles, distance_text, status, coming_soon, pickup_enabled, curbside_pickup, hours [{day, opens, closes, closed}], special_hours [{date, day, opens, closes, closed}]}], notes. phone is the store's published phone; no person's name is returned. Send store_number to store_stock. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            zip: A US ZIP code, e.g. 27601: the stores near it.
+            latitude: Or a point: latitude (with longitude).
+            longitude: Longitude of the point.
+            radius_miles: Distance from the point, 1 to 100 miles (default 25). A ZIP search uses the store finder's own distance.
+            page: Page, from 1.
+            page_size: Stores a page, 1 to 20 (default 10).
+            country: us (default): Rack Room Shoes (rackroomshoes.com, one US store with Off Broadway Shoe Warehouse), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("rackroomshoes_stores", {"zip": zip, "latitude": latitude, "longitude": longitude, "radius_miles": radius_miles, "page": page, "page_size": page_size, "country": country}, extra)
+
+    def store_stock(
+        self,
+        variant: str,
+        *,
+        store: Optional[str] = None,
+        zip: Optional[str] = None,
+        max_stores: Optional[int] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The site's own stock figure of one size (variant) at one store, or at the nearest stores to a ZIP code, on Rack Room Shoes (rackroomshoes.com, one US store shared with Off Broadway Shoe Warehouse; prices in USD). Scavio fetches the public page on request. Returns country, currency, variant, store, zip, count, stores_in_stock, stores [{store_number, name, banner, address, city, state, postal_code, phone, distance_miles, stock_level, status, pickup_enabled, value_rounded, fulfillment_type}], notes. stock_level and status are the site's own figures exactly as given (status inStock, lowStock or outOfStock as the site writes it; value_rounded is the site's own flag for a rounded figure), never derived or totalled by Scavio. phone is the store's published phone. An unknown store is a charged 404, never a 0; an unknown variant is a charged 404. Credits: 1 for one store; by ZIP, ceil((N + 1) / 5) for N stores (max_stores, default 4 = 1 credit, 5 = 2, 20 = 5 credits; held for max_stores, charged for the stores actually checked). Failed calls and refused inputs are not charged.
+
+        Costs 1 credit for one store; by zip ceil((N + 1) / 5) for N stores checked (max_stores,
+        default 4 = 1 credit, 5 = 2, 20 = 5). credits_used in the response is the exact charge.
+        Returns the API response as a dict.
+
+        Args:
+            variant: A size's 12-digit code (sizes[].variant_code of product), e.g. 060724026984.
+            store: One store's number (stores[].store_number of stores), e.g. 442: 1 credit.
+            zip: Or a US ZIP code: the size at the nearest stores (max_stores).
+            max_stores: With zip: how many of the nearest stores to check, 1 to 20 (default 4). Credits: ceil((max_stores + 1) / 5) held, ceil((stores checked + 1) / 5) charged.
+            country: us (default): Rack Room Shoes (rackroomshoes.com, one US store with Off Broadway Shoe Warehouse), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("rackroomshoes_store_stock", {"variant": variant, "store": store, "zip": zip, "max_stores": max_stores, "country": country}, extra)
+
+    def reviews(
+        self,
+        code: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A product's review rollup and its first 10 reviews (the first page only; later pages are not offered) on Rack Room Shoes (rackroomshoes.com, one US store shared with Off Broadway Shoe Warehouse; prices in USD). Scavio fetches the public page on request. Returns store, country, currency, code, page_id, total, page_size, newest_first, rollup {average_rating, rating_count, review_count, recommended_ratio, rating_histogram, properties [{name, values [{label, count}]}]}, count, reviews [{review_id, rating, headline, comments, created_at, bottom_line, properties, verified_buyer, staff_reviewer, helpful_votes, not_helpful_votes, photo_count}], notes. The rollup can span every color of the style. Reviewer names, locations and self-descriptions are never returned. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            code: The product's 6-digit code (items[].code of search, category, sale or brand), e.g. 402698.
+            url: Or a product link, e.g. https://www.rackroomshoes.com/p/nike-womens-court-vision-low-sneaker/402698.
+            country: us (default): Rack Room Shoes (rackroomshoes.com, one US store with Off Broadway Shoe Warehouse), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("rackroomshoes_reviews", {"code": code, "url": url, "country": country}, extra)

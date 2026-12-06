@@ -765,6 +765,7 @@ BODY_PRICED_KEYS = {
     "curtsy_product",
     "reverb_listing",
     "reverb_product_reviews",
+    "rackroomshoes_store_stock",
 }
 
 
@@ -23171,3 +23172,418 @@ def test_gap17_pacsun_docstrings_state_the_credits(module):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
         assert "PacSun (pacsun.com, the US store; prices in USD)" in doc, method
+
+
+# --- gap batch 17 2026-12-06: Rack Room Shoes ---
+
+GAP17_RRS = {
+    "search": "search",
+    "category": "category",
+    "sale": "sale",
+    "brand": "brand",
+    "product": "product",
+    "stores": "stores",
+    "store_stock": "store-stock",
+    "reviews": "reviews",
+}
+GAP17_RRS_ONE_OF = {
+    "rackroomshoes_category": (("code", "url"),),
+    "rackroomshoes_product": (("code", "url"),),
+    "rackroomshoes_stores": (("zip", "latitude"),),
+    "rackroomshoes_store_stock": (("store", "zip"),),
+    "rackroomshoes_reviews": (("code", "url"),),
+}
+GAP17_RRS_SLOW = {"search", "category", "sale", "brand", "store_stock", "reviews"}
+
+
+def test_gap17_rackroomshoes_paths_credits_timeouts():
+    """Every endpoint: path, credits (store_stock by ZIP priced per store), timeouts, copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "rackroomshoes"}
+    assert sorted(eps) == sorted(GAP17_RRS)
+    for method, segment in GAP17_RRS.items():
+        ep = eps[method]
+        assert ep.key == f"rackroomshoes_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/rackroomshoes/{segment}", ep.key
+        assert ep.credits == 1, ep.key
+        if method == "store_stock":
+            assert ep.credits_note is not None
+        else:
+            assert ep.credits_note is None, ep.key
+        if method in GAP17_RRS_SLOW:
+            assert ep.min_timeout == 180.0, ep.key
+        else:
+            assert ep.min_timeout is None, ep.key
+        one_of = GAP17_RRS_ONE_OF.get(ep.key, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset|data sets?|machine learning)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        for word in (
+            "official",
+            "rack room shoes api",
+            "affiliat",
+            "partner",
+            "deal",
+            "discount",
+            "bargain",
+            "you save",
+            "hurry",
+            "limited time",
+            "cheap",
+            "lowest",
+            "market value",
+            "real price",
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "allow 180",
+            "canada",
+            "international",
+            "convert",
+            "suggestion",
+        ):
+            assert word not in text, (ep.key, word)
+        assert "(rackroomshoes.com, one us store shared with off broadway shoe warehouse" in text
+        assert "scavio fetches the public page on request" in text, ep.key
+        assert "failed calls and refused inputs are not charged" in text, ep.key
+        params = {p.name: p for p in ep.params}
+        assert params["country"].annotation == 'Optional[Literal["us"]]', ep.key
+    for method in ("search", "category", "sale", "brand", "product"):
+        summary = eps[method].summary
+        assert "price is the price as shown by Rack Room Shoes" in summary, method
+        assert '"See Price in Cart"' in summary, method
+        assert "Scavio computes no saving" in summary, method
+    for method in ("search", "category", "sale", "brand"):
+        summary = eps[method].summary
+        assert "total_exhaustive" in summary, method
+        assert "options [{value, count, selected}]" in summary, method
+        assert "applied_filters" in summary, method
+        assert "up to 1,000 items of one grid (34 pages of 30, 12 of 90)" in summary, method
+    product = eps["product"].summary
+    for field in ("requested_code", "variant_code", "upc", "size_conversion", "price_type"):
+        assert field in product, field
+    stock = eps["store_stock"].summary
+    assert "stock_level, status, pickup_enabled, value_rounded" in stock
+    assert "never derived or totalled by Scavio" in stock
+    assert "ceil((N + 1) / 5)" in stock
+    assert "default 4 = 1 credit, 5 = 2, 20 = 5 credits" in stock
+    assert "An unknown store is a charged 404, never a 0" in stock
+    note = eps["store_stock"].credits_note
+    assert note.startswith("Costs 1 credit for one store; by zip ceil((N + 1) / 5)")
+    assert "default 4 = 1 credit, 5 = 2, 20 = 5" in note
+    assert note.endswith("credits_used in the response is the exact charge.")
+    reviews = eps["reviews"].summary
+    assert "first 10 reviews (the first page only" in reviews
+    assert "Reviewer names, locations and self-descriptions are never returned" in reviews
+    assert "banner" in eps["stores"].summary
+
+
+def test_gap17_rackroomshoes_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "rackroomshoes"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def pos(ep):
+        return [p.name for p in ep.positional_optional_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    grid = {"sort", "page", "page_size", "filters", "country"}
+    assert req(eps["search"]) == ["query"]
+    assert req(eps["brand"]) == ["brand"]
+    assert req(eps["store_stock"]) == ["variant"]
+    for method in ("category", "sale", "product", "stores", "reviews"):
+        assert req(eps[method]) == [], method
+    assert pos(eps["category"]) == ["code"]
+    assert pos(eps["product"]) == ["code"]
+    assert pos(eps["reviews"]) == ["code"]
+    assert pos(eps["stores"]) == ["zip"]
+    for method in ("search", "sale", "brand", "store_stock"):
+        assert pos(eps[method]) == [], method
+    assert names(eps["search"]) == {"query"} | grid
+    assert names(eps["category"]) == {"code", "url"} | grid
+    assert names(eps["sale"]) == grid
+    assert names(eps["brand"]) == {"brand"} | grid
+    assert names(eps["product"]) == {"code", "url", "country"}
+    assert names(eps["reviews"]) == {"code", "url", "country"}
+    assert names(eps["stores"]) == {
+        "zip",
+        "latitude",
+        "longitude",
+        "radius_miles",
+        "page",
+        "page_size",
+        "country",
+    }
+    assert names(eps["store_stock"]) == {"variant", "store", "zip", "max_stores", "country"}
+    for ep in eps.values():
+        for p in ep.params:
+            assert p.wire_field == p.name, (ep.key, p.name)
+    for method in ("search", "category", "sale", "brand"):
+        assert ann(eps[method], "sort") == (
+            'Optional[Literal["relevance", "new_arrivals", "top_rated", "brand_asc", '
+            '"brand_desc", "price_asc", "price_desc"]]'
+        )
+        assert ann(eps[method], "page") == "Optional[int]"
+        assert ann(eps[method], "page_size") == "Optional[Literal[30, 90]]"
+        assert ann(eps[method], "filters") == "Optional[dict[str, Union[str, list[str]]]]"
+    assert ann(eps["stores"], "latitude") == "Optional[float]"
+    assert ann(eps["stores"], "longitude") == "Optional[float]"
+    assert ann(eps["stores"], "radius_miles") == "Optional[int]"
+    assert ann(eps["stores"], "page_size") == "Optional[int]"
+    assert ann(eps["store_stock"], "variant") == "str"
+    assert ann(eps["store_stock"], "max_stores") == "Optional[int]"
+    assert ann(eps["brand"], "brand") == "str"
+    assert ann(eps["search"], "query") == "str"
+
+
+RRS_CODE = "402698"
+RRS_URL = "https://www.rackroomshoes.com/p/nike-womens-court-vision-low-sneaker/402698"
+RRS_CAT_URL = "https://www.rackroomshoes.com/cs/womens"
+RRS_VARIANT = "060724026984"
+RRS_BOOTIE = {"style": "Bootie & Ankle Boots"}
+RRS_PRICE = {"priceRange": "$20 - $29.99"}
+RRS_MANY = {"style": "Bootie & Ankle Boots", "sizeWomens": ["8", "8.5"]}
+GAP17_RRS_WIRE = [
+    ("search", {"query": "boots"}, {"query": "boots"}),
+    (
+        "search",
+        {
+            "query": "boots",
+            "sort": "price_asc",
+            "page": 2,
+            "page_size": 90,
+            "filters": RRS_MANY,
+            "country": "us",
+        },
+        {
+            "query": "boots",
+            "sort": "price_asc",
+            "page": 2,
+            "page_size": 90,
+            "filters": RRS_MANY,
+            "country": "us",
+        },
+    ),
+    (
+        "category",
+        {"code": "womens", "page": 2, "filters": RRS_BOOTIE},
+        {"code": "womens", "page": 2, "filters": RRS_BOOTIE},
+    ),
+    (
+        "category",
+        {"url": RRS_CAT_URL, "sort": "top_rated"},
+        {"url": RRS_CAT_URL, "sort": "top_rated"},
+    ),
+    ("sale", {}, {}),
+    (
+        "sale",
+        {"sort": "price_asc", "filters": RRS_PRICE},
+        {"sort": "price_asc", "filters": RRS_PRICE},
+    ),
+    ("brand", {"brand": "crocs"}, {"brand": "crocs"}),
+    (
+        "brand",
+        {"brand": "nike", "sort": "new_arrivals", "page_size": 30, "filters": RRS_MANY},
+        {"brand": "nike", "sort": "new_arrivals", "page_size": 30, "filters": RRS_MANY},
+    ),
+    ("product", {"code": RRS_CODE}, {"code": RRS_CODE}),
+    ("product", {"url": RRS_URL, "country": "us"}, {"url": RRS_URL, "country": "us"}),
+    ("stores", {"zip": "27601"}, {"zip": "27601"}),
+    (
+        "stores",
+        {"latitude": 35.78, "longitude": -78.64, "radius_miles": 50, "page": 2, "page_size": 20},
+        {"latitude": 35.78, "longitude": -78.64, "radius_miles": 50, "page": 2, "page_size": 20},
+    ),
+    (
+        "store_stock",
+        {"variant": RRS_VARIANT, "store": "442"},
+        {"variant": RRS_VARIANT, "store": "442"},
+    ),
+    (
+        "store_stock",
+        {"variant": "070724026983", "zip": "27601", "max_stores": 20, "country": "us"},
+        {"variant": "070724026983", "zip": "27601", "max_stores": 20, "country": "us"},
+    ),
+    ("reviews", {"code": RRS_CODE}, {"code": RRS_CODE}),
+    ("reviews", {"url": RRS_URL}, {"url": RRS_URL}),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs", "body"), GAP17_RRS_WIRE)
+def test_gap17_rackroomshoes_wire(method, kwargs, body, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.rackroomshoes, method)(**kwargs)
+    timeout = 180.0 if method in GAP17_RRS_SLOW else 30.0
+    assert seen == [(f"/api/v1/rackroomshoes/{GAP17_RRS[method]}", body, timeout)]
+
+
+def test_gap17_rackroomshoes_every_endpoint_has_a_wire_case():
+    assert {m for m, _, _ in GAP17_RRS_WIRE} == set(GAP17_RRS)
+
+
+def test_gap17_rackroomshoes_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    rr = ScavioClient(api_key="sk_test").rackroomshoes
+    rr.search("boots", filters=RRS_BOOTIE)
+    rr.category("womens", page=2)
+    rr.sale(sort="price_asc", filters=RRS_PRICE)
+    rr.brand("crocs")
+    rr.product(RRS_CODE)
+    rr.stores("27601")
+    rr.store_stock(RRS_VARIANT, store="442")
+    rr.store_stock("070724026983", zip="27601", max_stores=4)
+    rr.reviews(RRS_CODE)
+    assert seen == [
+        ("/api/v1/rackroomshoes/search", {"query": "boots", "filters": RRS_BOOTIE}),
+        ("/api/v1/rackroomshoes/category", {"code": "womens", "page": 2}),
+        ("/api/v1/rackroomshoes/sale", {"sort": "price_asc", "filters": RRS_PRICE}),
+        ("/api/v1/rackroomshoes/brand", {"brand": "crocs"}),
+        ("/api/v1/rackroomshoes/product", {"code": RRS_CODE}),
+        ("/api/v1/rackroomshoes/stores", {"zip": "27601"}),
+        ("/api/v1/rackroomshoes/store-stock", {"variant": RRS_VARIANT, "store": "442"}),
+        (
+            "/api/v1/rackroomshoes/store-stock",
+            {"variant": "070724026983", "zip": "27601", "max_stores": 4},
+        ),
+        ("/api/v1/rackroomshoes/reviews", {"code": RRS_CODE}),
+    ]
+
+
+def test_gap17_rackroomshoes_filters_sent_unchanged(monkeypatch):
+    """filters go out as given: "Bootie & Ankle Boots" with its ampersand and spaces,
+    "$20 - $29.99", camelCase facet names, lists of values, an already-encoded value (not
+    decoded), in order."""
+    seen: list[dict] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(json)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    filters = {
+        "style": "Bootie & Ankle Boots",
+        "priceRange": ["$20 - $29.99", "$30 - $39.99"],
+        "sizeWomens": ["8", "8.5"],
+        "category": "Athletic%20%26%20Sneakers",
+    }
+    ScavioClient(api_key="sk_test").rackroomshoes.search("boots", filters=filters)
+    assert seen == [{"query": "boots", "filters": filters}]
+    sent = seen[0]["filters"]
+    assert sent["style"] == "Bootie & Ankle Boots"
+    assert sent["priceRange"] == ["$20 - $29.99", "$30 - $39.99"]
+    assert sent["sizeWomens"] == ["8", "8.5"]
+    assert sent["category"] == "Athletic%20%26%20Sneakers"
+    assert list(sent) == ["style", "priceRange", "sizeWomens", "category"]
+
+
+def test_gap17_rackroomshoes_requires_and_one_of():
+    rr = ScavioClient(api_key="sk_test").rackroomshoes
+    with pytest.raises(TypeError):
+        rr.search()
+    with pytest.raises(TypeError):
+        rr.brand()
+    with pytest.raises(TypeError):
+        rr.store_stock(store="442")
+    with pytest.raises(ScavioError):
+        rr.store_stock(RRS_VARIANT)
+    with pytest.raises(ScavioError):
+        rr.store_stock(RRS_VARIANT, max_stores=4)
+    with pytest.raises(ScavioError):
+        rr.category()
+    with pytest.raises(ScavioError):
+        rr.category(sort="top_rated")
+    with pytest.raises(ScavioError):
+        rr.product()
+    with pytest.raises(ScavioError):
+        rr.product(country="us")
+    with pytest.raises(ScavioError):
+        rr.reviews()
+    with pytest.raises(ScavioError):
+        rr.stores()
+    with pytest.raises(ScavioError):
+        rr.stores(radius_miles=50)
+
+
+def test_gap17_rackroomshoes_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    client = AsyncScavioClient(api_key="sk_test")
+    asyncio.run(client.rackroomshoes.search("boots", filters=RRS_MANY))
+    asyncio.run(client.rackroomshoes.product(RRS_CODE))
+    asyncio.run(client.rackroomshoes.store_stock(RRS_VARIANT, zip="27601"))
+    asyncio.run(client.rackroomshoes.stores("27601"))
+    asyncio.run(client.rackroomshoes.sale())
+    asyncio.run(client.rackroomshoes.reviews(RRS_CODE))
+    assert seen == [
+        ("/api/v1/rackroomshoes/search", {"query": "boots", "filters": RRS_MANY}, 180.0),
+        ("/api/v1/rackroomshoes/product", {"code": RRS_CODE}, 30.0),
+        ("/api/v1/rackroomshoes/store-stock", {"variant": RRS_VARIANT, "zip": "27601"}, 180.0),
+        ("/api/v1/rackroomshoes/stores", {"zip": "27601"}, 30.0),
+        ("/api/v1/rackroomshoes/sale", {}, 180.0),
+        ("/api/v1/rackroomshoes/reviews", {"code": RRS_CODE}, 180.0),
+    ]
+
+
+def test_gap17_rackroomshoes_keeps_a_longer_client_timeout(monkeypatch):
+    seen: list[float] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(timeout)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    rr = ScavioClient(api_key="sk_test", timeout=300.0).rackroomshoes
+    rr.search("boots")
+    rr.product(RRS_CODE)
+    assert seen == [300.0, 300.0]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap17_rackroomshoes_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_RackroomshoesNamespace", None) or mod._AsyncRackroomshoesNamespace
+    for method in GAP17_RRS:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        if method == "store_stock":
+            assert "Costs 1 credit for one store; by zip ceil((N + 1) / 5)" in doc
+            assert "credits_used in the response is the exact charge" in doc
+        else:
+            assert "Costs 1 credit. Returns" in doc, method
+        assert "Rack Room Shoes (rackroomshoes.com, one US store shared" in doc, method

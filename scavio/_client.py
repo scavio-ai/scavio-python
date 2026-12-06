@@ -189,6 +189,7 @@ from ._namespaces_sync import (
     _PublixNamespace,
     _QuillNamespace,
     _QvcNamespace,
+    _RackroomshoesNamespace,
     _RakutenNamespace,
     _RdsaudeNamespace,
     _RealtorNamespace,
@@ -579,6 +580,7 @@ class ScavioClient:
         self.entertainmentearth = _EntertainmentearthNamespace(self)
         self.journeys = _JourneysNamespace(self)
         self.pacsun = _PacsunNamespace(self)
+        self.rackroomshoes = _RackroomshoesNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------
