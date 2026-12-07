@@ -73378,7 +73378,7 @@ _CROCS_ENDPOINTS: tuple[Endpoint, ...] = (
 
 # ====== gap batch 18 2026-12-07: On (on.com) ======
 # From backend src/routes/onrunning.ts (each OpenAPI description is the summary and each schema field description the
-# param doc, at gap-wt a93649a6; the "allow 180 s" sentence and the fetch wording dropped, the credit sentence left to
+# param doc; the "allow 180 s" sentence and the fetch wording dropped, the credit sentence left to
 # the generated "Costs 1 credit" line) and src/lib/credit-costs.ts onrunningCreditCost: 1 credit per call on every
 # endpoint and market. Markets (country): product takes us (default), de, jp, gb, ca (French), kr, au, each in its own
 # currency and language, plus language (en, de, ja, fr, ko; only the store's own one is accepted); search, category and
