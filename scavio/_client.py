@@ -226,6 +226,7 @@ from ._namespaces_sync import (
     _StreeteasyNamespace,
     _SupplyhouseNamespace,
     _SweetwaterNamespace,
+    _TackledirectNamespace,
     _TargetNamespace,
     _TcgplayerNamespace,
     _TerabyteNamespace,
@@ -585,6 +586,7 @@ class ScavioClient:
         self.rackroomshoes = _RackroomshoesNamespace(self)
         self.scheels = _ScheelsNamespace(self)
         self.farmandfleet = _FarmandfleetNamespace(self)
+        self.tackledirect = _TackledirectNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

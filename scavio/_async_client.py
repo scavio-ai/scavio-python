@@ -228,6 +228,7 @@ from ._namespaces_async import (
     _AsyncStreeteasyNamespace,
     _AsyncSupplyhouseNamespace,
     _AsyncSweetwaterNamespace,
+    _AsyncTackledirectNamespace,
     _AsyncTargetNamespace,
     _AsyncTcgplayerNamespace,
     _AsyncTerabyteNamespace,
@@ -580,6 +581,7 @@ class AsyncScavioClient:
         self.rackroomshoes = _AsyncRackroomshoesNamespace(self)
         self.scheels = _AsyncScheelsNamespace(self)
         self.farmandfleet = _AsyncFarmandfleetNamespace(self)
+        self.tackledirect = _AsyncTackledirectNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

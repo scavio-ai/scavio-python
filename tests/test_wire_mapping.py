@@ -24372,3 +24372,357 @@ def test_gap17_farmandfleet_docstrings_state_the_credits(module):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 2 credits. Returns" in doc, method
         assert "Blain's Farm & Fleet (farmandfleet.com, one US store; prices in USD" in doc, method
+
+
+# --- gap batch 17 2026-12-07: TackleDirect ---
+
+GAP17_TD = {
+    "search": "search",
+    "product": "product",
+    "product_group": "product-group",
+    "reviews": "reviews",
+    "suggestions": "suggestions",
+}
+GAP17_TD_ONE_OF = {
+    "tackledirect_search": (("query", "filters"),),
+    "tackledirect_product": (("url", "sku"),),
+}
+GAP17_TD_SLOW = {"product_group"}
+GAP17_TD_SORTS = (
+    'Optional[Literal["relevance", "most_popular", "highest_rated", "best_selling", "newest", '
+    '"price_asc", "price_desc"]]'
+)
+
+
+def test_gap17_tackledirect_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 180s floor on product_group only, one_of groups, copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "tackledirect"}
+    assert sorted(eps) == sorted(GAP17_TD)
+    for method, segment in GAP17_TD.items():
+        ep = eps[method]
+        assert ep.key == f"tackledirect_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/tackledirect/{segment}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        if method in GAP17_TD_SLOW:
+            assert ep.min_timeout == 180.0, ep.key
+        else:
+            assert ep.min_timeout is None, ep.key
+        one_of = GAP17_TD_ONE_OF.get(ep.key, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset|data sets?|machine learning)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        for word in (
+            "official",
+            "tackledirect api",
+            "affiliat",
+            "partner",
+            "bargain",
+            "you save:",
+            "hurry",
+            "limited time",
+            "cheap",
+            "lowest",
+            "market value",
+            "real price",
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "allow 180",
+            "180 s",
+            "browser",
+            "site id",
+            "siteid",
+            "searchspring",
+            "bigcommerce",
+            "power reviews",
+            "powerreviews",
+            "cookie",
+            "e-mail",
+            "email",
+            "proxy",
+        ):
+            assert word not in text, (ep.key, word)
+        assert "tackledirect (tackledirect.com, one us store; prices in usd)" in text, ep.key
+        assert "scavio fetches the public page on request" in text, ep.key
+        assert "failed calls and refused inputs are not charged" in text, ep.key
+        params = {p.name: p for p in ep.params}
+        assert params["country"].annotation == 'Optional[Literal["us"]]', ep.key
+    search = eps["search"].summary
+    facets = "facets [{param, label, type, multiple, options [{value, label, count, selected}]}]"
+    assert facets in search
+    for field in (
+        "redirected_to",
+        "applied_filters",
+        "stock_code",
+        "child_skus",
+        "sale_percent_off",
+    ):
+        assert field in search, field
+    assert "page 1 shows 49 items" in search
+    assert "There is no category endpoint" in search
+    assert "nt_item_availability" in search
+    for method in ("search", "product", "product_group"):
+        summary = eps[method].summary
+        assert "Prices are as shown by TackleDirect" in summary, method
+        assert "savings are never computed" in summary, method
+        assert "member prices are never returned" in summary, method
+        assert "no unit counts" in summary, method
+    product = eps["product"].summary
+    for field in (
+        "upc",
+        "gtin",
+        "item_type (product or group)",
+        "price_label",
+        "was_price",
+        "percent_off_text",
+        "prop65_warning",
+        "breadcrumbs",
+    ):
+        assert field in product, field
+    assert "There is no image field" in product
+    assert "product_group lists its models" in product
+    group = eps["product_group"].summary
+    assert "children [{sku, name, url, price, currency, availability, in_stock, image}]" in group
+    assert "unbilled 502" in group
+    reviews = eps["reviews"].summary
+    assert "The first 10 only (no paging" in reviews
+    assert "reviews [{rating, title, text, date, verified_buyer, pros, cons}]" in reviews
+    assert "Reviewer names and locations are never returned" in reviews
+
+
+def test_gap17_tackledirect_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "tackledirect"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def pos(ep):
+        return [p.name for p in ep.positional_optional_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    assert req(eps["search"]) == []
+    assert req(eps["product"]) == []
+    assert req(eps["product_group"]) == ["url"]
+    assert req(eps["reviews"]) == ["url"]
+    assert req(eps["suggestions"]) == ["query"]
+    assert pos(eps["search"]) == ["query"]
+    assert pos(eps["product"]) == ["url"]
+    for method in ("product_group", "reviews", "suggestions"):
+        assert pos(eps[method]) == [], method
+    assert names(eps["search"]) == {"query", "sort", "page", "filters", "country"}
+    assert names(eps["product"]) == {"url", "sku", "country"}
+    assert names(eps["product_group"]) == {"url", "country"}
+    assert names(eps["reviews"]) == {"url", "country"}
+    assert names(eps["suggestions"]) == {"query", "country"}
+    for ep in eps.values():
+        for p in ep.params:
+            assert p.wire_field == p.name, (ep.key, p.name)
+    search = eps["search"]
+    assert ann(search, "query") == "Optional[str]"
+    assert ann(search, "sort") == GAP17_TD_SORTS
+    assert ann(search, "page") == "Optional[int]"
+    assert ann(search, "filters") == (
+        "Optional[dict[str, Union[str, list[str], dict[str, Union[str, float]]]]]"
+    )
+    assert ann(eps["product"], "url") == "Optional[str]"
+    assert ann(eps["product"], "sku") == "Optional[str]"
+    assert ann(eps["product_group"], "url") == "str"
+    assert ann(eps["reviews"], "url") == "str"
+    assert ann(eps["suggestions"], "query") == "str"
+
+
+TD_URL = (
+    "https://www.tackledirect.com/"
+    "ocean-tackle-international-oti-5106-10-raptor-lure-hooks-10-0-3pk.html"
+)
+TD_SKU = "OTI-5106-10"
+TD_GROUP_URL = "https://www.tackledirect.com/penn-ally-ii-boat-conventional-rods.html"
+TD_REVIEWS_URL = "https://www.tackledirect.com/seaguar-invisx-fluorocarbon-line.html"
+GAP17_TD_WIRE = [
+    ("search", {"query": "gamakatsu octopus hook"}, {"query": "gamakatsu octopus hook"}),
+    (
+        "search",
+        {
+            "query": "gamakatsu octopus hook",
+            "sort": "price_asc",
+            "page": 2,
+            "filters": {
+                "manufacturer": ["Gamakatsu", "Owner"],
+                "nt_hooks": "Circle",
+                "ss_price": "*-10",
+            },
+            "country": "us",
+        },
+        {
+            "query": "gamakatsu octopus hook",
+            "sort": "price_asc",
+            "page": 2,
+            "filters": {
+                "manufacturer": ["Gamakatsu", "Owner"],
+                "nt_hooks": "Circle",
+                "ss_price": "*-10",
+            },
+            "country": "us",
+        },
+    ),
+    (
+        "search",
+        {"filters": {"nt_item_availability": "On Sale", "pd_rating": {"low": 4, "high": 5}}},
+        {"filters": {"nt_item_availability": "On Sale", "pd_rating": {"low": 4, "high": 5}}},
+    ),
+    ("product", {"url": TD_URL}, {"url": TD_URL}),
+    ("product", {"sku": TD_SKU, "country": "us"}, {"sku": TD_SKU, "country": "us"}),
+    ("product_group", {"url": TD_GROUP_URL}, {"url": TD_GROUP_URL}),
+    ("reviews", {"url": TD_REVIEWS_URL, "country": "us"}, {"url": TD_REVIEWS_URL, "country": "us"}),
+    ("suggestions", {"query": "penn re"}, {"query": "penn re"}),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs", "body"), GAP17_TD_WIRE)
+def test_gap17_tackledirect_wire(method, kwargs, body, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.tackledirect, method)(**kwargs)
+    timeout = 180.0 if method in GAP17_TD_SLOW else 30.0
+    assert seen == [(f"/api/v1/tackledirect/{GAP17_TD[method]}", body, timeout)]
+
+
+def test_gap17_tackledirect_every_endpoint_has_a_wire_case():
+    assert {m for m, _, _ in GAP17_TD_WIRE} == set(GAP17_TD)
+
+
+def test_gap17_tackledirect_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    td = ScavioClient(api_key="sk_test").tackledirect
+    td.search("gamakatsu octopus hook", sort="newest")
+    td.search(filters={"nt_item_availability": "On Sale"})
+    td.product(TD_URL)
+    td.product(sku=TD_SKU)
+    td.product_group(TD_GROUP_URL)
+    td.reviews(TD_REVIEWS_URL)
+    td.suggestions("penn re")
+    assert seen == [
+        ("/api/v1/tackledirect/search", {"query": "gamakatsu octopus hook", "sort": "newest"}),
+        ("/api/v1/tackledirect/search", {"filters": {"nt_item_availability": "On Sale"}}),
+        ("/api/v1/tackledirect/product", {"url": TD_URL}),
+        ("/api/v1/tackledirect/product", {"sku": TD_SKU}),
+        ("/api/v1/tackledirect/product-group", {"url": TD_GROUP_URL}),
+        ("/api/v1/tackledirect/reviews", {"url": TD_REVIEWS_URL}),
+        ("/api/v1/tackledirect/suggestions", {"query": "penn re"}),
+    ]
+
+
+def test_gap17_tackledirect_requires_and_one_of():
+    td = ScavioClient(api_key="sk_test").tackledirect
+    with pytest.raises(TypeError):
+        td.product_group()
+    with pytest.raises(TypeError):
+        td.reviews()
+    with pytest.raises(TypeError):
+        td.suggestions()
+    with pytest.raises(TypeError):
+        td.product(TD_URL, TD_SKU)  # sku is keyword-only
+    with pytest.raises(TypeError):
+        td.search("hooks", "price_asc")  # sort is keyword-only
+    with pytest.raises(ScavioError):
+        td.search()
+    with pytest.raises(ScavioError):
+        td.search(sort="price_asc", page=2)
+    with pytest.raises(ScavioError):
+        td.product()
+    with pytest.raises(ScavioError):
+        td.product(country="us")
+
+
+def test_gap17_tackledirect_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    td = AsyncScavioClient(api_key="sk_test").tackledirect
+    asyncio.run(td.search("gamakatsu octopus hook", filters={"manufacturer": "Gamakatsu"}))
+    asyncio.run(td.product(sku=TD_SKU))
+    asyncio.run(td.product_group(TD_GROUP_URL))
+    asyncio.run(td.reviews(TD_REVIEWS_URL))
+    asyncio.run(td.suggestions("penn re"))
+    assert seen == [
+        (
+            "/api/v1/tackledirect/search",
+            {"query": "gamakatsu octopus hook", "filters": {"manufacturer": "Gamakatsu"}},
+            30.0,
+        ),
+        ("/api/v1/tackledirect/product", {"sku": TD_SKU}, 30.0),
+        ("/api/v1/tackledirect/product-group", {"url": TD_GROUP_URL}, 180.0),
+        ("/api/v1/tackledirect/reviews", {"url": TD_REVIEWS_URL}, 30.0),
+        ("/api/v1/tackledirect/suggestions", {"query": "penn re"}, 30.0),
+    ]
+
+
+def test_gap17_tackledirect_timeouts_follow_the_client(monkeypatch):
+    seen: list[tuple[str, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    td = ScavioClient(api_key="sk_test", timeout=60.0).tackledirect
+    td.search("gamakatsu octopus hook")
+    td.product(TD_URL)
+    td.reviews(TD_REVIEWS_URL)
+    td.product_group(TD_GROUP_URL)
+    td_long = ScavioClient(api_key="sk_test", timeout=300.0).tackledirect
+    td_long.product_group(TD_GROUP_URL)
+    assert seen == [
+        ("/api/v1/tackledirect/search", 60.0),
+        ("/api/v1/tackledirect/product", 60.0),
+        ("/api/v1/tackledirect/reviews", 60.0),
+        ("/api/v1/tackledirect/product-group", 180.0),
+        ("/api/v1/tackledirect/product-group", 300.0),
+    ]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap17_tackledirect_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_TackledirectNamespace", None) or mod._AsyncTackledirectNamespace
+    for method in GAP17_TD:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert "TackleDirect (tackledirect.com, one US store; prices in USD)" in doc, method

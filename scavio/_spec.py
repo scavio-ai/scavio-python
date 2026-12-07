@@ -72332,6 +72332,216 @@ _FARMANDFLEET_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== gap batch 17 2026-12-07: TackleDirect ======
+# From backend src/routes/tackledirect.ts (each OpenAPI description is the summary and each schema field description
+# the param doc, at gap-wt 621039fc; the timing advice dropped, the bill line read as "Costs 1 credit") and
+# src/lib/credit-costs.ts tackledirectCreditCost (1 credit on every endpoint). TackleDirect (tackledirect.com, one US
+# store), USD: country takes "us" only. The wire key is query (not q), so it is exposed as is. search takes query
+# (optional when filters are sent: a browse of the store by filters), sort (7 values), page (1 to 200, 50 a page) and
+# filters: {facets[].param: one facets[].options[].value, a list of them, or a range} sent unchanged (plain text as
+# returned; range facets ss_price, pd_rating and item_on_sale_percent take one "low-high" value with * for an open end,
+# or {low, high}). product takes url (positional) or sku (one_of; the server rejects both). product_group and reviews
+# take url only. suggestions takes query. The module prefix is _TD_ (no other namespace uses it). product_group is the
+# slowest endpoint (20 to 60 s, retried once at the source): its timeout is raised to at least 180 s; every other
+# endpoint keeps the client's own timeout.
+
+_TD_SITE = (
+    "TackleDirect (tackledirect.com, one US store; prices in USD). Scavio fetches the public page "
+    "on request."
+)
+_TD_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_TD_PRICES = "Prices are as shown by TackleDirect; savings are never computed."
+_TD_ANON = (
+    "Anonymous view only: members-only items and member prices are never returned. The site "
+    "publishes no unit counts."
+)
+_TD_ITEM = (
+    "sku, product_id, name, brand, url, image, price, msrp, price_from, price_to, on_sale, "
+    "sale_percent_off, stock_code, stock_text, free_shipping, new, rating, has_options, "
+    "child_skus, offers, labels, date_added"
+)
+_TD_COUNTRY = _lit(
+    "country",
+    ("us",),
+    "us (default): TackleDirect (tackledirect.com, one US store), prices in USD.",
+)
+_TD_PAGE_URL_DOC = (
+    "A product link (items[].url of search), or its path, e.g. "
+    "/penn-ally-ii-boat-conventional-rods.html."
+)
+
+_TACKLEDIRECT_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="tackledirect_search",
+        namespace="tackledirect",
+        method="search",
+        http="POST",
+        path="/api/v1/tackledirect/search",
+        summary=(
+            f"Keyword search (or a browse by filters) on {_TD_SITE} 50 items per page up to page "
+            "200 (page 1 shows 49 items: its 50th slot is the site's own banner), the site's own "
+            "sorts and filters with counts. Returns store, country, currency, query, sort, page, "
+            "page_size, total, total_pages, has_more, count, redirected_to (the landing page the "
+            "site's search box opens for these keywords, when it does), corrected_query, "
+            f"did_you_mean, filters, applied_filters, items [{_TD_ITEM}], facets [{{param, label, "
+            "type, multiple, options [{value, label, count, selected}]}], sorts, notes. "
+            "stock_code / stock_text are the site's own stock status (1 In-Stock, 2 Available, 3 "
+            "Pre-Order). There is no category endpoint; the items on sale are a search filter "
+            "({'nt_item_availability': 'On Sale'}; closeouts: 'Closeout'). has_options marks a "
+            "page for several models: send its url to product_group. "
+            f"{_TD_PRICES} {_TD_ANON} {_TD_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "Keywords, e.g. gamakatsu octopus hook. Optional when filters are sent (a "
+                    "browse of the whole store by filters)."
+                ),
+            ),
+            _lit(
+                "sort",
+                (
+                    "relevance",
+                    "most_popular",
+                    "highest_rated",
+                    "best_selling",
+                    "newest",
+                    "price_asc",
+                    "price_desc",
+                ),
+                "relevance (default), most_popular, highest_rated, best_selling, newest, "
+                "price_asc or price_desc (the site's own sorts).",
+            ),
+            _int("page", "Page, 50 items per page (the site's own size), 1 to 200."),
+            Param(
+                "filters",
+                "Optional[dict[str, Union[str, list[str], dict[str, Union[str, float]]]]]",
+                doc=(
+                    "The site's own filters: facets[].param -> one value or a list of "
+                    "facets[].options[].value, as returned (plain text), e.g. {'manufacturer': "
+                    "['St. Croix']}. Several values of one facet match any of them. Range facets "
+                    "(ss_price, pd_rating, item_on_sale_percent) take one 'low-high' value, * for "
+                    "an open end (e.g. '10-24.99' or '1499-*'), or {'low': ..., 'high': ...}. "
+                    "Items on sale: {'nt_item_availability': 'On Sale'}. Up to 10 facets and 20 "
+                    "values each."
+                ),
+            ),
+            _TD_COUNTRY,
+        ),
+        one_of=(("query", "filters"),),
+        credits=1,
+    ),
+    Endpoint(
+        key="tackledirect_product",
+        namespace="tackledirect",
+        method="product",
+        http="POST",
+        path="/api/v1/tackledirect/product",
+        summary=(
+            f"One product, by link or SKU, as its page shows it on {_TD_SITE} Returns store, "
+            "country, currency, requested, name, brand, url, product_id, sku, upc, mpn, gtin, "
+            "item_type (product or group), price, price_text, price_label, was_price, "
+            "was_price_text, percent_off_text, msrp, msrp_text, you_save_text, price_hidden, "
+            "call_for_price_message, in_stock, purchasable, purchasing_message, stock_message, "
+            "availability, rating, rating_count, review_family, prop65_warning, breadcrumbs, "
+            "notes. price_label and percent_off_text are the site's own words ('Now', '50% Off'). "
+            "There is no image field: the item's picture is items[].image of search. "
+            f"{_TD_PRICES} A group page shows no price of its own (item_type group, every price "
+            "null): product_group lists its models. An unknown link or SKU is a charged 404. "
+            f"{_TD_ANON} {_TD_BILL}"
+        ),
+        params=(
+            Param(
+                "url",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A product link (items[].url of search), or its path, e.g. "
+                    "https://www.tackledirect.com/"
+                    "ocean-tackle-international-oti-5106-10-raptor-lure-hooks-10-0-3pk.html."
+                ),
+            ),
+            _str(
+                "sku",
+                "Or a SKU as the site writes it (items[].sku or child_skus of search), e.g. "
+                "OTI-5106-10: the page the site's own search box opens for it.",
+            ),
+            _TD_COUNTRY,
+        ),
+        one_of=(("url", "sku"),),
+        credits=1,
+    ),
+    Endpoint(
+        key="tackledirect_product_group",
+        namespace="tackledirect",
+        method="product_group",
+        http="POST",
+        path="/api/v1/tackledirect/product-group",
+        summary=(
+            "The models a group page offers (rods in several lengths and powers, line in several "
+            f"tests) on {_TD_SITE} Returns store, country, currency, requested, name, brand, url, "
+            "mpn, image, count, children [{sku, name, url, price, currency, availability, "
+            "in_stock, image}], notes. availability is the page's own code (InStock, OutOfStock, "
+            f"PreOrder). {_TD_PRICES} The page can take 20 to 60 s to answer; some "
+            "calls fail at the source and are answered as an unbilled 502. An unknown link is a "
+            f"charged 404. {_TD_ANON} {_TD_BILL}"
+        ),
+        params=(
+            Param("url", "str", required=True, doc=_TD_PAGE_URL_DOC),
+            _TD_COUNTRY,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="tackledirect_reviews",
+        namespace="tackledirect",
+        method="reviews",
+        http="POST",
+        path="/api/v1/tackledirect/reviews",
+        summary=(
+            f"A product's review rollup and the reviews its page shows on {_TD_SITE} The first 10 "
+            "only (no paging; later reviews are not offered). Returns store, country, currency, "
+            "requested, name, review_family, rating, review_count, rating_breakdown [{stars, "
+            "percent_text, count}], recommend_percent_text, count, reviews [{rating, title, text, "
+            "date, verified_buyer, pros, cons}], notes. Reviews are shared by a product family "
+            "(review_family). Reviewer names and locations are never returned. An unknown link is "
+            f"a charged 404. {_TD_BILL}"
+        ),
+        params=(
+            Param("url", "str", required=True, doc=_TD_PAGE_URL_DOC),
+            _TD_COUNTRY,
+        ),
+        credits=1,
+    ),
+    Endpoint(
+        key="tackledirect_suggestions",
+        namespace="tackledirect",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/tackledirect/suggestions",
+        summary=(
+            f"The searches the site's search box suggests for a few letters on {_TD_SITE} "
+            "Returns store, country, currency, query, count, suggestions, notes. suggestions are "
+            f"in the site's own order; send one as query to search. {_TD_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="The letters typed into the site's search box, at least 2, e.g. penn re.",
+            ),
+            _TD_COUNTRY,
+        ),
+        credits=1,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -90025,6 +90235,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_RACKROOMSHOES_ENDPOINTS,
     *_SCHEELS_ENDPOINTS,
     *_FARMANDFLEET_ENDPOINTS,
+    *_TACKLEDIRECT_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -97097,6 +97308,7 @@ NAMESPACES: tuple[str, ...] = (
     "rackroomshoes",
     "scheels",
     "farmandfleet",
+    "tackledirect",
 )
 
 

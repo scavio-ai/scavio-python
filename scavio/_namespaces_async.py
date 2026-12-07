@@ -267,6 +267,7 @@ __all__ = [
     "_AsyncRackroomshoesNamespace",
     "_AsyncScheelsNamespace",
     "_AsyncFarmandfleetNamespace",
+    "_AsyncTackledirectNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -50305,3 +50306,107 @@ class _AsyncFarmandfleetNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("farmandfleet_stores", {"state": state, "zip": zip, "max_stores": max_stores, "country": country}, extra)
+
+class _AsyncTackledirectNamespace:
+    """TackleDirect (tackledirect.com, one US store; USD): search, product, product_group, reviews and suggestions endpoints; prices as shown by TackleDirect, 50 items a page in the site's seven sorts with its own filters and counts (the items on sale are a filter), one product with its SKU, UPC, price, Was price and stock flags (no unit counts), each model of a group page with its price and availability, the review rollup with the first 10 reviews (no reviewer names), and the search box's suggestions. 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: Optional[str] = None,
+        *,
+        sort: Optional[Literal["relevance", "most_popular", "highest_rated", "best_selling", "newest", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, list[str], dict[str, Union[str, float]]]]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Keyword search (or a browse by filters) on TackleDirect (tackledirect.com, one US store; prices in USD). Scavio fetches the public page on request. 50 items per page up to page 200 (page 1 shows 49 items: its 50th slot is the site's own banner), the site's own sorts and filters with counts. Returns store, country, currency, query, sort, page, page_size, total, total_pages, has_more, count, redirected_to (the landing page the site's search box opens for these keywords, when it does), corrected_query, did_you_mean, filters, applied_filters, items [sku, product_id, name, brand, url, image, price, msrp, price_from, price_to, on_sale, sale_percent_off, stock_code, stock_text, free_shipping, new, rating, has_options, child_skus, offers, labels, date_added], facets [{param, label, type, multiple, options [{value, label, count, selected}]}], sorts, notes. stock_code / stock_text are the site's own stock status (1 In-Stock, 2 Available, 3 Pre-Order). There is no category endpoint; the items on sale are a search filter ({'nt_item_availability': 'On Sale'}; closeouts: 'Closeout'). has_options marks a page for several models: send its url to product_group. Prices are as shown by TackleDirect; savings are never computed. Anonymous view only: members-only items and member prices are never returned. The site publishes no unit counts. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, e.g. gamakatsu octopus hook. Optional when filters are sent (a browse of the whole store by filters).
+            sort: relevance (default), most_popular, highest_rated, best_selling, newest, price_asc or price_desc (the site's own sorts).
+            page: Page, 50 items per page (the site's own size), 1 to 200.
+            filters: The site's own filters: facets[].param -> one value or a list of facets[].options[].value, as returned (plain text), e.g. {'manufacturer': ['St. Croix']}. Several values of one facet match any of them. Range facets (ss_price, pd_rating, item_on_sale_percent) take one 'low-high' value, * for an open end (e.g. '10-24.99' or '1499-*'), or {'low': ..., 'high': ...}. Items on sale: {'nt_item_availability': 'On Sale'}. Up to 10 facets and 20 values each.
+            country: us (default): TackleDirect (tackledirect.com, one US store), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("tackledirect_search", {"query": query, "sort": sort, "page": page, "filters": filters, "country": country}, extra)
+
+    async def product(
+        self,
+        url: Optional[str] = None,
+        *,
+        sku: Optional[str] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product, by link or SKU, as its page shows it on TackleDirect (tackledirect.com, one US store; prices in USD). Scavio fetches the public page on request. Returns store, country, currency, requested, name, brand, url, product_id, sku, upc, mpn, gtin, item_type (product or group), price, price_text, price_label, was_price, was_price_text, percent_off_text, msrp, msrp_text, you_save_text, price_hidden, call_for_price_message, in_stock, purchasable, purchasing_message, stock_message, availability, rating, rating_count, review_family, prop65_warning, breadcrumbs, notes. price_label and percent_off_text are the site's own words ('Now', '50% Off'). There is no image field: the item's picture is items[].image of search. Prices are as shown by TackleDirect; savings are never computed. A group page shows no price of its own (item_type group, every price null): product_group lists its models. An unknown link or SKU is a charged 404. Anonymous view only: members-only items and member prices are never returned. The site publishes no unit counts. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A product link (items[].url of search), or its path, e.g. https://www.tackledirect.com/ocean-tackle-international-oti-5106-10-raptor-lure-hooks-10-0-3pk.html.
+            sku: Or a SKU as the site writes it (items[].sku or child_skus of search), e.g. OTI-5106-10: the page the site's own search box opens for it.
+            country: us (default): TackleDirect (tackledirect.com, one US store), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("tackledirect_product", {"url": url, "sku": sku, "country": country}, extra)
+
+    async def product_group(
+        self,
+        url: str,
+        *,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The models a group page offers (rods in several lengths and powers, line in several tests) on TackleDirect (tackledirect.com, one US store; prices in USD). Scavio fetches the public page on request. Returns store, country, currency, requested, name, brand, url, mpn, image, count, children [{sku, name, url, price, currency, availability, in_stock, image}], notes. availability is the page's own code (InStock, OutOfStock, PreOrder). Prices are as shown by TackleDirect; savings are never computed. The page can take 20 to 60 s to answer; some calls fail at the source and are answered as an unbilled 502. An unknown link is a charged 404. Anonymous view only: members-only items and member prices are never returned. The site publishes no unit counts. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A product link (items[].url of search), or its path, e.g. /penn-ally-ii-boat-conventional-rods.html.
+            country: us (default): TackleDirect (tackledirect.com, one US store), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("tackledirect_product_group", {"url": url, "country": country}, extra)
+
+    async def reviews(
+        self,
+        url: str,
+        *,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A product's review rollup and the reviews its page shows on TackleDirect (tackledirect.com, one US store; prices in USD). Scavio fetches the public page on request. The first 10 only (no paging; later reviews are not offered). Returns store, country, currency, requested, name, review_family, rating, review_count, rating_breakdown [{stars, percent_text, count}], recommend_percent_text, count, reviews [{rating, title, text, date, verified_buyer, pros, cons}], notes. Reviews are shared by a product family (review_family). Reviewer names and locations are never returned. An unknown link is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A product link (items[].url of search), or its path, e.g. /penn-ally-ii-boat-conventional-rods.html.
+            country: us (default): TackleDirect (tackledirect.com, one US store), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("tackledirect_reviews", {"url": url, "country": country}, extra)
+
+    async def suggestions(
+        self,
+        query: str,
+        *,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The searches the site's search box suggests for a few letters on TackleDirect (tackledirect.com, one US store; prices in USD). Scavio fetches the public page on request. Returns store, country, currency, query, count, suggestions, notes. suggestions are in the site's own order; send one as query to search. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: The letters typed into the site's search box, at least 2, e.g. penn re.
+            country: us (default): TackleDirect (tackledirect.com, one US store), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("tackledirect_suggestions", {"query": query, "country": country}, extra)
