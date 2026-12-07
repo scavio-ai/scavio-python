@@ -265,6 +265,7 @@ __all__ = [
     "_JourneysNamespace",
     "_PacsunNamespace",
     "_RackroomshoesNamespace",
+    "_ScheelsNamespace",
 ]
 
 class _GoogleNamespace:
@@ -49959,3 +49960,195 @@ class _RackroomshoesNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("rackroomshoes_reviews", {"code": code, "url": url, "country": country}, extra)
+
+class _ScheelsNamespace:
+    """Scheels (scheels.com, one US store; USD): search, category, brand, product, store_stock, stores, reviews and suggestions endpoints; prices and regular prices as shown by Scheels, the first 24 items of a grid in the site's four sorts with its On Sale refinement, one product with every variant's SKU, UPC, price and the site's exact online units, the site's exact units of each variant at each Scheels store, the store list by state or nearest a ZIP code, the review rollup with up to 63 reviews, and the search box's suggestions. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        sort: Optional[Literal["most_popular", "newest", "price_asc", "price_desc"]] = None,
+        on_sale: Optional[bool] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Keyword search on Scheels (scheels.com, one US store; prices in USD). Scavio fetches the public page on request. The first 24 items of the grid, the site's four sorts and its On Sale refinement (on_sale). Returns store, country, currency, query, sort, on_sale, page, page_size, total, has_more, count, items [product_id, sku, name, brand, url, min_price, max_price, min_regular_price, max_regular_price, on_sale, promotional_sale, rating, review_count, category, badge, colors, variants [{sku, color, in_stock, on_sale}]], sorts, notes. min_price / max_price span the prices the site shows for the item's variants and min_regular_price / max_regular_price the regular prices next to them, as shown by Scheels; on_sale and promotional_sale are the site's own flags. Scavio computes no saving. Only the first 24 items of the grid are offered, in the site's own order for the sort (the site loads further items as the shopper scrolls, and that is not offered); use a sort or on_sale to reach other items. total is the site's own count. Other filters of the site's filter panel are not offered. The page can take 20 to 60 s to answer; some calls fail at the source and are answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, e.g. yeti cooler.
+            sort: most_popular (default), newest, price_asc or price_desc (the site's four sorts).
+            on_sale: true: only the items the site flags as on sale (its own On Sale refinement).
+            country: us (default): Scheels (scheels.com, one US store), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("scheels_search", {"query": query, "sort": sort, "on_sale": on_sale, "country": country}, extra)
+
+    def category(
+        self,
+        slug: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        brand: Optional[str] = None,
+        sort: Optional[Literal["most_popular", "newest", "price_asc", "price_desc"]] = None,
+        on_sale: Optional[bool] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The items of one category page (/c/<slug>, optionally one brand within it) on Scheels (scheels.com, one US store; prices in USD). Scavio fetches the public page on request. Same first 24 items, sorts and on_sale as search. Returns store, country, currency, slug, brand, url, sort, on_sale, page, page_size, total, has_more, count, items [product_id, sku, name, brand, url, min_price, max_price, min_regular_price, max_regular_price, on_sale, promotional_sale, rating, review_count, category, badge, colors, variants [{sku, color, in_stock, on_sale}]], sorts, notes. min_price / max_price span the prices the site shows for the item's variants and min_regular_price / max_regular_price the regular prices next to them, as shown by Scheels; on_sale and promotional_sale are the site's own flags. Scavio computes no saving. Only the first 24 items of the grid are offered, in the site's own order for the sort (the site loads further items as the shopper scrolls, and that is not offered); use a sort or on_sale to reach other items. total is the site's own count. Other filters of the site's filter panel are not offered. A slug without a page is a charged 404; a page the site has moved is a charged 404 naming its new address. The page can take 20 to 60 s to answer; some calls fail at the source and are answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            slug: A category page's slug as the site links it (/c/<slug>): running-shoes, fishing-reels, flash-sale and the like.
+            url: Or a category link, e.g. https://www.scheels.com/c/running-shoes or https://www.scheels.com/c/running-shoes/b/hoka/sale (its brand, on-sale part and sort are kept unless you send your own).
+            brand: With slug: only this brand in the category (the site's own /c/<slug>/b/<brand> page), e.g. HOKA.
+            sort: most_popular (default), newest, price_asc or price_desc (the site's four sorts).
+            on_sale: true: only the items the site flags as on sale (its own On Sale refinement).
+            country: us (default): Scheels (scheels.com, one US store), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("scheels_category", {"slug": slug, "url": url, "brand": brand, "sort": sort, "on_sale": on_sale, "country": country}, extra)
+
+    def brand(
+        self,
+        brand: str,
+        *,
+        category: Optional[str] = None,
+        sort: Optional[Literal["most_popular", "newest", "price_asc", "price_desc"]] = None,
+        on_sale: Optional[bool] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The items of one brand's page (across the store or within a category) on Scheels (scheels.com, one US store; prices in USD). Scavio fetches the public page on request. Same first 24 items, sorts and on_sale as search. Returns store, country, currency, slug, brand, url, sort, on_sale, page, page_size, total, has_more, count, items [product_id, sku, name, brand, url, min_price, max_price, min_regular_price, max_regular_price, on_sale, promotional_sale, rating, review_count, category, badge, colors, variants [{sku, color, in_stock, on_sale}]], sorts, notes. min_price / max_price span the prices the site shows for the item's variants and min_regular_price / max_regular_price the regular prices next to them, as shown by Scheels; on_sale and promotional_sale are the site's own flags. Scavio computes no saving. Only the first 24 items of the grid are offered, in the site's own order for the sort (the site loads further items as the shopper scrolls, and that is not offered); use a sort or on_sale to reach other items. total is the site's own count. Other filters of the site's filter panel are not offered. A brand without a page is a charged 404. The page can take 20 to 60 s to answer; some calls fail at the source and are answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            brand: A brand name as the site shows it (YETI, Carhartt, The North Face).
+            category: Optional category slug: the brand within that category (default: across the store), e.g. drinkware.
+            sort: most_popular (default), newest, price_asc or price_desc (the site's four sorts).
+            on_sale: true: only the items the site flags as on sale (its own On Sale refinement).
+            country: us (default): Scheels (scheels.com, one US store), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("scheels_brand", {"brand": brand, "category": category, "sort": sort, "on_sale": on_sale, "country": country}, extra)
+
+    def product(
+        self,
+        product_id: Optional[str] = None,
+        *,
+        sku: Optional[str] = None,
+        url: Optional[str] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product as its page shows it on Scheels (scheels.com, one US store; prices in USD). Scavio fetches the public page on request. Returns store, country, currency, requested, product_id, name, brand, url, category, gender, age_group, min_price, max_price, on_sale, max_order_quantity, hsa_fsa_eligible, prop65_warning, restricted_states, ships_from_vendor, vendor_ship_days, signature_required, not_returnable, social_proof, callout, specifications, features, connected_products, variants [{sku, upc, color, size, width, options, price, list_price, on_sale, in_stock, online_units, coming_soon, release_date, badge, url, image, requested}], notes. price is the variant's price as shown by Scheels and list_price the price the site gives before a sale; on_sale is the site's own flag. Scavio computes no saving. online_units is the site's own exact online figure. restricted_states are the states the site does not ship the item to; social_proof and badge are the site's own labels. Units per store: store_stock. Product questions and answers are not returned. An unknown id or SKU is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            product_id: The product id as the site writes it (items[].product_id of search), e.g. 35481-104050.
+            sku: Or a variant's SKU (variants[].sku of product, items[].sku of search), e.g. 19277618041: that variant is marked requested.
+            url: Or a product link, e.g. https://www.scheels.com/p/35481-104050.
+            country: us (default): Scheels (scheels.com, one US store), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("scheels_product", {"product_id": product_id, "sku": sku, "url": url, "country": country}, extra)
+
+    def store_stock(
+        self,
+        product_id: Optional[str] = None,
+        *,
+        sku: Optional[Union[str, list[str]]] = None,
+        url: Optional[str] = None,
+        store: Optional[Union[str, list[str]]] = None,
+        state: Optional[str] = None,
+        zip: Optional[str] = None,
+        max_stores: Optional[int] = None,
+        in_stock_only: Optional[bool] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The site's own exact units of each variant of a product at each Scheels store, from the product page on Scheels (scheels.com, one US store; prices in USD). Scavio fetches the public page on request. Returns store, country, currency, requested, product_id, name, brand, url, ships_from_vendor, zip, count, variants [{sku, upc, color, size, width, price, online_in_stock, online_units, store_count, stores [{store_number, name, state, units, in_stock, low_stock, distance_miles}], other_channels [{channel, units, in_stock, low_stock}]}], stores [{store_number, name, state, latitude, longitude, distance_miles}], notes. units are Scheels' own figures exactly as given, never derived or totalled by Scavio; low_stock marks a store the site itself lists as low on the variant (units null when the site gives no figure). other_channels (a banquet table, Scheels Hardware, Canada availability) are never stores and never counted as stores. state is as the store's stock record gives it. Filter by sku, store, state or the stores nearest a ZIP (distance computed by Scavio). An unknown id or SKU is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            product_id: The product id as the site writes it (items[].product_id of search), e.g. 35481-104050.
+            sku: A variant's SKU (alone it names the product too), or with product_id / url one or more SKUs to show, up to 50 (default: every variant).
+            url: Or a product link, e.g. https://www.scheels.com/p/35481-104050.
+            store: Only these store numbers, one or a list of up to 50 (stores[].store_number of stores, e.g. 064).
+            state: Only stores in this state (2-letter code, as the store's stock record gives it).
+            zip: Only the stores nearest to this US ZIP code (max_stores), nearest first.
+            max_stores: With zip: how many of the nearest stores, 1 to 50 (default 5).
+            in_stock_only: true: only stores with units in stock.
+            country: us (default): Scheels (scheels.com, one US store), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("scheels_store_stock", {"product_id": product_id, "sku": sku, "url": url, "store": store, "state": state, "zip": zip, "max_stores": max_stores, "in_stock_only": in_stock_only, "country": country}, extra)
+
+    def stores(
+        self,
+        *,
+        state: Optional[str] = None,
+        zip: Optional[str] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Every Scheels store as the site lists it on Scheels (scheels.com, one US store; prices in USD). Scavio fetches the public page on request. Returns store, country, currency, state, zip, count, stores [{store_number, name, address, address2, city, state, postal_code, latitude, longitude, phone, curbside_phone, timezone, hours [{day, opens, closes, closed}], coming_soon, coming_soon_message, closed, pickup_available, ship_to_store_available, same_day_available, pickup_location, temporary_pickup, distance_miles}], notes. phone is the store's published phone. By state, or nearest first from a ZIP (distance computed by Scavio); every store when neither is sent. Send store_number to store_stock. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            state: Only stores in this state (2-letter code), e.g. ND.
+            zip: A US ZIP code: stores nearest first, with their straight-line distance.
+            country: us (default): Scheels (scheels.com, one US store), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("scheels_stores", {"state": state, "zip": zip, "country": country}, extra)
+
+    def reviews(
+        self,
+        product_id: Optional[str] = None,
+        *,
+        sku: Optional[str] = None,
+        url: Optional[str] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A product's review rollup and the reviews its page shows in one visit on Scheels (scheels.com, one US store; prices in USD). Scavio fetches the public page on request. The first 3, then 20 more for each of up to 3 presses of Show More (up to 63 when the product has that many), in the widget's own order; later reviews are not offered. Returns store, country, currency, requested, review_product_id, rating, review_count, rating_breakdown, dimensions [{name, average, values}], incentivized_count, question_count, answer_count, comment_count, count, reviews [{review_id, rating, title, text, created_at, purchase_date, recommended, incentivized, staff_review, helpful_votes, not_helpful_votes, dimensions, photo_count}], comments [{text, created_at}], notes. The rollup can cover every color of the style. Reviewer and commenter names are never returned; the review widget's summary is not returned. The page can take 20 to 60 s to answer; some calls fail at the source and are answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            product_id: The product id as the site writes it (items[].product_id of search), e.g. 35481-104050.
+            sku: Or a variant's SKU (variants[].sku of product, items[].sku of search), e.g. 19277618041: that variant is marked requested.
+            url: Or a product link, e.g. https://www.scheels.com/p/35481-104050.
+            country: us (default): Scheels (scheels.com, one US store), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("scheels_reviews", {"product_id": product_id, "sku": sku, "url": url, "country": country}, extra)
+
+    def suggestions(
+        self,
+        query: str,
+        *,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The searches and products the site's search box suggests for a few letters on Scheels (scheels.com, one US store; prices in USD). Scavio fetches the public page on request. Returns store, country, currency, query, count, suggestions, products [product_id, sku, name, brand, url, min_price, max_price, min_regular_price, max_regular_price, on_sale, promotional_sale, rating, review_count, category, badge, colors, variants [{sku, color, in_stock, on_sale}]], notes. suggestions are in the site's own order. The page can take 20 to 60 s to answer; some calls fail at the source and are answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: The letters typed into the site's search box, at least 2, e.g. yeti.
+            country: us (default): Scheels (scheels.com, one US store), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("scheels_suggestions", {"query": query, "country": country}, extra)

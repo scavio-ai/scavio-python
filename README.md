@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -200,6 +200,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Journeys Search, Categories, Brands, Products, Store Stock, Stores, Suggestions and Reviews (9 endpoints) | Yes | No | No | No |
 | PacSun Search, Categories, Brands, Sale, Products, Store Stock, Stores and Suggestions (9 endpoints) | Yes | No | No | No |
 | Rack Room Shoes Search, Categories, Sale, Brands, Products, Stores, Store Stock and Reviews (8 endpoints) | Yes | No | No | No |
+| Scheels Search, Categories, Brands, Products, Store Stock, Stores, Reviews and Suggestions (8 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -13109,6 +13110,103 @@ ZIP 27601 (1 credit) read a stock level of 1 (inStock) at 2 of them and
 by the 10 newest reviews. Failed calls and refused inputs are not
 charged; a not-found is charged.
 
+### 228. Sporting goods and store stock -- Scheels search, categories, brands, products, store stock, stores, reviews and suggestions
+
+Scheels (scheels.com, one US store), prices in USD (`country` takes
+`us` only). Keyword search, category pages (`category`, by `slug` such
+as `running-shoes` or `fishing-reels`, optionally one `brand` within
+it, or by link) and brand pages (`brand`, by the brand name as the site
+shows it, optionally within a `category` slug) return the FIRST 24
+items of the grid only, in the site's own order: the site loads further
+items as the shopper scrolls, and that is not offered, so there is no
+`page` parameter. Use the site's four sorts (`most_popular`, `newest`,
+`price_asc`, `price_desc`) or `on_sale=True` (the site's own On Sale
+refinement) to reach other items; `total` is the site's own count and
+`has_more` says more items exist. No other filters of the site's filter
+panel are offered. Each item carries `min_price` / `max_price` and
+`min_regular_price` / `max_regular_price` as shown by Scheels, the
+site's own `on_sale` and `promotional_sale` flags, rating, review count,
+badge and its variants' SKUs. A category the site has moved answers a
+charged 404 naming its new address. `product` by `product_id`, `sku` or
+link gives the product's details as its page shows them (category,
+specifications, features, restricted states, the ships-from-vendor
+flag, the site's own social proof and callout labels) and every variant
+with its SKU, UPC, color, size, price, list price and the site's EXACT
+`online_units`. `store_stock` (same product reference) gives the
+site's EXACT units of each variant at each Scheels store, with
+`in_stock` and `low_stock` flags; filter by `sku` (one or a list),
+`store` (one or a list of store numbers), `state` or the stores nearest
+a `zip` (`max_stores`, 1 to 50, 5 by default; the distance is computed
+by Scavio). `other_channels` (a banquet table, Scheels Hardware, Canada
+availability) are never stores and never counted as stores. `stores`
+lists every Scheels store, or those in a `state`, or nearest first from
+a `zip`, with the published phone, weekly hours and the site's pickup
+flags. `reviews` returns the rollup (rating, 1-5 star breakdown, the
+averages of the rating dimensions) and the reviews the page shows in
+one visit, up to 63, with buyer comments; there is no paging, and no
+reviewer or commenter names. `suggestions` returns the search box's own
+terms and products for a few letters. Scavio computes no saving and
+never totals the stock figures. Namespace `scheels`, 8 endpoints:
+`search`, `category`, `brand`, `product`, `store_stock`, `stores`,
+`reviews`, `suggestions`. Credits: 1 per call. `search`, `category`,
+`brand`, `reviews` and `suggestions` can take 20 to 60 s; some calls
+fail at the source and are answered as an unbilled 502.
+The request timeout is raised to at least 180s on those five. See the
+[Scheels API
+page](https://scavio.dev/scheels-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/scheels-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+sc = client.scheels
+found = sc.search("yeti cooler", sort="price_asc")["data"]
+print(found["total"], found["has_more"], found["count"], [s["sort"] for s in found["sorts"]])
+for item in found["items"][:3]:
+    print(item["product_id"], item["sku"], item["name"], item["min_price"], item["max_price"], item["min_regular_price"], item["on_sale"])
+reels = sc.category("fishing-reels", sort="price_asc", on_sale=True)["data"]
+print(reels["url"], reels["total"], [(i["name"], i["min_price"], i["min_regular_price"]) for i in reels["items"][:3]])
+yeti = sc.brand("YETI", category="drinkware")["data"]
+print(yeti["total"], [(i["name"], i["min_price"], i["max_price"], i["badge"]) for i in yeti["items"][:3]])
+jacket = sc.product(sku="19277618041")["data"]
+print(jacket["product_id"], jacket["name"], jacket["min_price"], jacket["max_price"], jacket["restricted_states"], jacket["ships_from_vendor"])
+for v in jacket["variants"][:3]:
+    print(v["sku"], v["upc"], v["color"], v["size"], v["price"], v["list_price"], v["in_stock"], v["online_units"])
+stock = sc.store_stock("35481-104050", zip="58103", max_stores=3)["data"]
+for v in stock["variants"][:3]:
+    print(v["sku"], v["size"], v["online_units"], [(s["name"], s["units"], s["low_stock"], s["distance_miles"]) for s in v["stores"]], v["other_channels"])
+nd = sc.stores(state="ND")["data"]
+print(nd["count"], [(s["store_number"], s["name"], s["phone"], s["pickup_available"]) for s in nd["stores"]])
+said = sc.reviews("35481-104050")["data"]
+print(said["rating"], said["review_count"], said["rating_breakdown"], [(d["name"], d["average"]) for d in said["dimensions"]])
+for review in said["reviews"][:3]:
+    print(review["rating"], review["title"], review["text"], review["created_at"], review["recommended"])
+typed = sc.suggestions("yet")["data"]
+print(typed["suggestions"], [(p["name"], p["min_price"]) for p in typed["products"]])
+```
+
+Captured in December 2026: "yeti cooler" sorted by price, low to high,
+held 159 items (the first 24 offered), led by the YETI Replacement
+MagSlider at $3. The fishing-reels category On Sale, sorted the same
+way, held 27 items, led by the Abu Garcia Vengeance Tactical Spinning
+Reel at $19.99 with a regular price of $39.99 as shown by Scheels. YETI
+within drinkware held 232 items, led by the YETI Rambler with Magslider
+Lid 20 oz. Tumbler at $24.50 to $40 (regular $35 to $40) with the
+site's "Best Seller" badge. SKU 19277618041 opened the Men's Carhartt
+Washed Duck Insulated Active Jacket (product 35481-104050) at $129.99
+to $139.99 with 24 variants in 5 colors; that variant (Carhartt Brown,
+2XLarge) read $129.99 with 3,934 units online. Store stock of the same
+product at the 3 stores nearest ZIP 58103 (Fargo 2.1 miles, Moorhead
+2.7, Grand Forks 73.5) read 12 units of that variant at Fargo and 3 at
+Grand Forks. North Dakota has 4 Scheels stores. The reviews showed a 4.6
+average from 1,530 reviews with Sizing, Value and Quality averages,
+followed by 63 reviews and 9 buyer comments. "yet" suggested 5 searches
+(yeti, yeti cooler, yeti rambler, yeti tumbler, yeti camino) and 4
+products. Failed calls and refused inputs are not charged; a not-found
+is charged.
+
 ## Error Handling
 
 ```python
@@ -13423,6 +13521,7 @@ Scavio works with popular AI/LLM frameworks:
 | Journeys (`journeys`) | `search`, `category`, `brand`, `product`, `store_stock`, `stores`, `store`, `suggestions`, `reviews`; journeys.com with Journeys Kidz (`kidz`), the US store, USD (`country` `us`); prices and list prices as shown by Journeys with the site's own `on_sale` flag; `quantity` and `times_bought` are the site's own figures as given; `search`, `category` (by `path` or `url`) and `brand` (by `brand` slug or `url`) 48 a page, five sorts and up to 8 `filters` as a dict of facet names to a plain-text value or list of values from `facets` (sent unchanged; no commas inside a value; `applied_filters` is the site's own echo); `product` by `handle` or `url` with every size's SKU, UPC and the site's own unit figures; `store_stock` by `handle` or `url`, `size` and `zip`: exact units per nearby store (Puerto Rico, Hawaii and Alaska stores left out by the site); `stores` by `state`; `store` by `slug` or `url`; `suggestions` by `query`; `reviews` the rollup and the 5 newest only, no reviewer names | 1 |
 | PacSun (`pacsun`) | `search`, `category`, `brand`, `sale`, `product`, `store_stock`, `stores`, `store`, `suggestions`; pacsun.com, the US store, USD (`country` `us`); prices, list prices, promotion lines and badges as shown by PacSun with the site's own `on_sale` flag and `likes` count; `search`, `category` (by `path` or `url`), `brand` (by `brand` slug, optional `department`) and `sale` (optional `department`) up to 48 a page, five sorts and up to 6 `filters` as a dict of refinement ids to a plain-text value or list of values from `facets` (sent unchanged; no `\|` inside a value; `applied_filters` is the site's echo); `product` by `pid` or `url` with every size's variant id and stock words; `store_stock` by `zip` with `sku`, or `pid` / `url` and `size`: the site's pickup status per nearby store, never a count; `stores` by `zip` or `latitude` / `longitude` with `radius`; `store` by `slug` or `url`; `suggestions` by `query`; no reviews | 1 |
 | Rack Room Shoes (`rackroomshoes`) | `search`, `category`, `sale`, `brand`, `product`, `stores`, `store_stock`, `reviews`; rackroomshoes.com with Off Broadway Shoe Warehouse, one US store, USD (`country` `us`); prices and compare prices as shown by Rack Room Shoes (null with `price_visible` false when the site shows "See Price in Cart"); `search`, `category` (by `code` or `url`), `sale` and `brand` (by `brand` code) 30 or 90 a page, seven sorts and `filters` as a dict of facet names to a plain-text value or list of values from `facets` (sent unchanged; `applied_filters` is what the site applied), up to 1,000 items a grid; `product` by `code` or `url` with every size's 12-digit `variant_code` and UPC; `stores` by `zip` or `latitude` / `longitude` with each store's banner; `store_stock` by `variant` with one `store` or a `zip` and `max_stores`: the site's own stock level and status per store; `reviews` the rollup and the 10 newest only, no reviewer names | 1; `store_stock` by `zip` ceil((N + 1) / 5) for N stores |
+| Scheels (`scheels`) | `search`, `category`, `brand`, `product`, `store_stock`, `stores`, `reviews`, `suggestions`; scheels.com, one US store, USD (`country` `us`); prices and regular prices as shown by Scheels; `search`, `category` (by `slug` or `url`, optional `brand`) and `brand` (by `brand`, optional `category`) the first 24 items of a grid only, four sorts and `on_sale` (no other filters); `product` by `product_id`, `sku` or `url` with every variant's SKU, UPC and the site's exact `online_units`; `store_stock` the site's exact units of each variant per Scheels store, by `sku`, `store`, `state` or nearest a `zip`; `stores` every store, by `state` or nearest a `zip`; `reviews` the rollup and up to 63 reviews, no reviewer names; `suggestions` the search box's terms and products | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -13704,6 +13803,17 @@ for field-level details.
   returns the rollup and the 10 newest reviews only. The request
   timeout is raised to at least 180s on `search`, `category`, `sale`,
   `brand`, `store_stock` and `reviews`. No other method changed.
+- **New namespace** (sync and async), 8 endpoints: `scheels` (Scheels:
+  search, category, brand, product, store_stock, stores, reviews,
+  suggestions; 1 credit each). scheels.com, one US store, USD; prices
+  and regular prices as shown by Scheels; `search`, `category` and
+  `brand` return the first 24 items of a grid only, with four sorts and
+  `on_sale` (no `page`, no other filters); `product` gives every
+  variant with the site's exact online units; `store_stock` gives the
+  site's exact units of each variant at each Scheels store; `reviews`
+  returns the rollup and up to 63 reviews, with no paging. The request
+  timeout is raised to at least 180s on `search`, `category`, `brand`,
+  `reviews` and `suggestions`. No other method changed.
 
 ### Changed in 0.121.0
 

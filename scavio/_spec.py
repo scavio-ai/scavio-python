@@ -71747,6 +71747,327 @@ _RACKROOMSHOES_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== gap batch 17 2026-12-06: Scheels ======
+# From backend src/routes/scheels.ts (each OpenAPI description is the summary and each schema field description the
+# param doc; the "allow 180 s" sentences and the fetch-method wording dropped, the bill line read as "Costs 1 credit")
+# and src/lib/credit-costs.ts scheelsCreditCost (1 credit on every endpoint). Scheels (scheels.com, one US store), USD:
+# country takes "us" only. The wire key is query (not q), so it is exposed as is. page takes 1 only on the backend
+# (the first 24 items of a grid; the site loads further items as the shopper scrolls), so it is not exposed; it can
+# still be sent through **extra. No facet filters: search, category and brand take sort (4 values) and on_sale only.
+# category takes slug (positional) or url (one_of; the server rejects both, and brand goes with slug only). product
+# and reviews take product_id (positional), sku or url (one_of; url with product_id or sku is a 400; product_id with
+# sku marks that variant). store_stock takes the same reference, sku and store as one value or a list, state, zip and
+# max_stores (only with zip, 1 to 50, default 5) and in_stock_only. stores takes state and zip, both optional (every
+# store when neither is sent). The module prefix is _SCH_ (no other namespace uses it). Timeout floor 180 s on search,
+# category, brand, reviews and suggestions; product, store_stock and stores keep the client's own timeout.
+
+_SCH_SITE = (
+    "Scheels (scheels.com, one US store; prices in USD). Scavio fetches the public page on request."
+)
+_SCH_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_SCH_SLOW = (
+    "The page can take 20 to 60 s to answer; some calls fail at the source and are answered as an "
+    "unbilled 502."
+)
+_SCH_PRICES = (
+    "min_price / max_price span the prices the site shows for the item's variants and "
+    "min_regular_price / max_regular_price the regular prices next to them, as shown by Scheels; "
+    "on_sale and promotional_sale are the site's own flags. Scavio computes no saving."
+)
+_SCH_ITEM = (
+    "product_id, sku, name, brand, url, min_price, max_price, min_regular_price, "
+    "max_regular_price, on_sale, promotional_sale, rating, review_count, category, badge, colors, "
+    "variants [{sku, color, in_stock, on_sale}]"
+)
+_SCH_GRID = (
+    f"sort, on_sale, page, page_size, total, has_more, count, items [{_SCH_ITEM}], sorts, notes"
+)
+_SCH_FIRST = (
+    "Only the first 24 items of the grid are offered, in the site's own order for the sort (the "
+    "site loads further items as the shopper scrolls, and that is not offered); use a sort or "
+    "on_sale to reach other items. total is the site's own count. Other filters of the site's "
+    "filter panel are not offered."
+)
+_SCH_COUNTRY = _lit(
+    "country",
+    ("us",),
+    "us (default): Scheels (scheels.com, one US store), prices in USD.",
+)
+_SCH_GRID_PARAMS = (
+    _lit(
+        "sort",
+        ("most_popular", "newest", "price_asc", "price_desc"),
+        "most_popular (default), newest, price_asc or price_desc (the site's four sorts).",
+    ),
+    _bool(
+        "on_sale",
+        "true: only the items the site flags as on sale (its own On Sale refinement).",
+    ),
+    _SCH_COUNTRY,
+)
+_SCH_PRODUCT_ID_DOC = (
+    "The product id as the site writes it (items[].product_id of search), e.g. 35481-104050."
+)
+_SCH_SKU = _str(
+    "sku",
+    "Or a variant's SKU (variants[].sku of product, items[].sku of search), e.g. 19277618041: "
+    "that variant is marked requested.",
+)
+_SCH_PRODUCT_URL = _str("url", "Or a product link, e.g. https://www.scheels.com/p/35481-104050.")
+_SCH_PRODUCT_REF = (
+    Param("product_id", "Optional[str]", positional=True, doc=_SCH_PRODUCT_ID_DOC),
+    _SCH_SKU,
+    _SCH_PRODUCT_URL,
+)
+
+_SCHEELS_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="scheels_search",
+        namespace="scheels",
+        method="search",
+        http="POST",
+        path="/api/v1/scheels/search",
+        summary=(
+            f"Keyword search on {_SCH_SITE} The first 24 items of the grid, the site's four sorts "
+            "and its On Sale refinement (on_sale). Returns store, country, currency, query, "
+            f"{_SCH_GRID}. {_SCH_PRICES} {_SCH_FIRST} {_SCH_SLOW} {_SCH_BILL}"
+        ),
+        params=(
+            Param("query", "str", required=True, doc="Keywords, e.g. yeti cooler."),
+            *_SCH_GRID_PARAMS,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="scheels_category",
+        namespace="scheels",
+        method="category",
+        http="POST",
+        path="/api/v1/scheels/category",
+        summary=(
+            "The items of one category page (/c/<slug>, optionally one brand within it) on "
+            f"{_SCH_SITE} Same first 24 items, sorts and on_sale as search. Returns store, "
+            f"country, currency, slug, brand, url, {_SCH_GRID}. {_SCH_PRICES} {_SCH_FIRST} A slug "
+            "without a page is a charged 404; a page the site has moved is a charged 404 naming "
+            f"its new address. {_SCH_SLOW} {_SCH_BILL}"
+        ),
+        params=(
+            Param(
+                "slug",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A category page's slug as the site links it (/c/<slug>): running-shoes, "
+                    "fishing-reels, flash-sale and the like."
+                ),
+            ),
+            _str(
+                "url",
+                "Or a category link, e.g. https://www.scheels.com/c/running-shoes or "
+                "https://www.scheels.com/c/running-shoes/b/hoka/sale (its brand, on-sale part and "
+                "sort are kept unless you send your own).",
+            ),
+            _str(
+                "brand",
+                "With slug: only this brand in the category (the site's own /c/<slug>/b/<brand> "
+                "page), e.g. HOKA.",
+            ),
+            *_SCH_GRID_PARAMS,
+        ),
+        one_of=(("slug", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="scheels_brand",
+        namespace="scheels",
+        method="brand",
+        http="POST",
+        path="/api/v1/scheels/brand",
+        summary=(
+            "The items of one brand's page (across the store or within a category) on "
+            f"{_SCH_SITE} Same first 24 items, sorts and on_sale as search. Returns store, "
+            f"country, currency, slug, brand, url, {_SCH_GRID}. {_SCH_PRICES} {_SCH_FIRST} A brand "
+            f"without a page is a charged 404. {_SCH_SLOW} {_SCH_BILL}"
+        ),
+        params=(
+            Param(
+                "brand",
+                "str",
+                required=True,
+                doc="A brand name as the site shows it (YETI, Carhartt, The North Face).",
+            ),
+            _str(
+                "category",
+                "Optional category slug: the brand within that category (default: across the "
+                "store), e.g. drinkware.",
+            ),
+            *_SCH_GRID_PARAMS,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="scheels_product",
+        namespace="scheels",
+        method="product",
+        http="POST",
+        path="/api/v1/scheels/product",
+        summary=(
+            f"One product as its page shows it on {_SCH_SITE} Returns store, country, currency, "
+            "requested, product_id, name, brand, url, category, gender, age_group, min_price, "
+            "max_price, on_sale, max_order_quantity, hsa_fsa_eligible, prop65_warning, "
+            "restricted_states, ships_from_vendor, vendor_ship_days, signature_required, "
+            "not_returnable, social_proof, callout, specifications, features, connected_products, "
+            "variants [{sku, upc, color, size, width, options, price, list_price, on_sale, "
+            "in_stock, online_units, coming_soon, release_date, badge, url, image, requested}], "
+            "notes. price is the variant's price as shown by Scheels and list_price the price the "
+            "site gives before a sale; on_sale is the site's own flag. Scavio computes no saving. "
+            "online_units is the site's own exact online figure. restricted_states are the states "
+            "the site does not ship the item to; social_proof and badge are the site's own labels. "
+            "Units per store: store_stock. Product questions and answers are not returned. An "
+            f"unknown id or SKU is a charged 404. {_SCH_BILL}"
+        ),
+        params=(*_SCH_PRODUCT_REF, _SCH_COUNTRY),
+        one_of=(("product_id", "sku", "url"),),
+        credits=1,
+    ),
+    Endpoint(
+        key="scheels_store_stock",
+        namespace="scheels",
+        method="store_stock",
+        http="POST",
+        path="/api/v1/scheels/store-stock",
+        summary=(
+            "The site's own exact units of each variant of a product at each Scheels store, from "
+            f"the product page on {_SCH_SITE} Returns store, country, currency, requested, "
+            "product_id, name, brand, url, ships_from_vendor, zip, count, variants [{sku, upc, "
+            "color, size, width, price, online_in_stock, online_units, store_count, stores "
+            "[{store_number, name, state, units, in_stock, low_stock, distance_miles}], "
+            "other_channels [{channel, units, in_stock, low_stock}]}], stores [{store_number, "
+            "name, state, latitude, longitude, distance_miles}], notes. units are Scheels' own "
+            "figures exactly as given, never derived or totalled by Scavio; low_stock marks a store "
+            "the site itself lists as low on the variant (units null when the site gives no "
+            "figure). other_channels (a banquet table, Scheels Hardware, Canada availability) are "
+            "never stores and never counted as stores. state is as the store's stock record gives "
+            "it. Filter by sku, store, state or the stores nearest a ZIP (distance computed by "
+            f"Scavio). An unknown id or SKU is a charged 404. {_SCH_BILL}"
+        ),
+        params=(
+            Param("product_id", "Optional[str]", positional=True, doc=_SCH_PRODUCT_ID_DOC),
+            Param(
+                "sku",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "A variant's SKU (alone it names the product too), or with product_id / url "
+                    "one or more SKUs to show, up to 50 (default: every variant)."
+                ),
+            ),
+            _SCH_PRODUCT_URL,
+            Param(
+                "store",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "Only these store numbers, one or a list of up to 50 (stores[].store_number "
+                    "of stores, e.g. 064)."
+                ),
+            ),
+            _str(
+                "state",
+                "Only stores in this state (2-letter code, as the store's stock record gives it).",
+            ),
+            _str(
+                "zip",
+                "Only the stores nearest to this US ZIP code (max_stores), nearest first.",
+            ),
+            _int(
+                "max_stores",
+                "With zip: how many of the nearest stores, 1 to 50 (default 5).",
+            ),
+            _bool("in_stock_only", "true: only stores with units in stock."),
+            _SCH_COUNTRY,
+        ),
+        one_of=(("product_id", "sku", "url"),),
+        credits=1,
+    ),
+    Endpoint(
+        key="scheels_stores",
+        namespace="scheels",
+        method="stores",
+        http="POST",
+        path="/api/v1/scheels/stores",
+        summary=(
+            f"Every Scheels store as the site lists it on {_SCH_SITE} Returns store, country, "
+            "currency, state, zip, count, stores [{store_number, name, address, address2, city, "
+            "state, postal_code, latitude, longitude, phone, curbside_phone, timezone, hours "
+            "[{day, opens, closes, closed}], coming_soon, coming_soon_message, closed, "
+            "pickup_available, ship_to_store_available, same_day_available, pickup_location, "
+            "temporary_pickup, distance_miles}], notes. phone is the store's published phone. By "
+            "state, or nearest first from a ZIP (distance computed by Scavio); every store when "
+            f"neither is sent. Send store_number to store_stock. {_SCH_BILL}"
+        ),
+        params=(
+            _str("state", "Only stores in this state (2-letter code), e.g. ND."),
+            _str(
+                "zip",
+                "A US ZIP code: stores nearest first, with their straight-line distance.",
+            ),
+            _SCH_COUNTRY,
+        ),
+        credits=1,
+    ),
+    Endpoint(
+        key="scheels_reviews",
+        namespace="scheels",
+        method="reviews",
+        http="POST",
+        path="/api/v1/scheels/reviews",
+        summary=(
+            "A product's review rollup and the reviews its page shows in one visit on "
+            f"{_SCH_SITE} The first 3, then 20 more for each of up to 3 presses of Show More (up "
+            "to 63 when the product has that many), in the widget's own order; later reviews are "
+            "not offered. Returns store, country, currency, requested, review_product_id, rating, "
+            "review_count, rating_breakdown, dimensions [{name, average, values}], "
+            "incentivized_count, question_count, answer_count, comment_count, count, reviews "
+            "[{review_id, rating, title, text, created_at, purchase_date, recommended, "
+            "incentivized, staff_review, helpful_votes, not_helpful_votes, dimensions, "
+            "photo_count}], comments [{text, created_at}], notes. The rollup can cover every color "
+            "of the style. Reviewer and commenter names are never returned; the review widget's "
+            f"summary is not returned. {_SCH_SLOW} {_SCH_BILL}"
+        ),
+        params=(*_SCH_PRODUCT_REF, _SCH_COUNTRY),
+        one_of=(("product_id", "sku", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="scheels_suggestions",
+        namespace="scheels",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/scheels/suggestions",
+        summary=(
+            "The searches and products the site's search box suggests for a few letters on "
+            f"{_SCH_SITE} Returns store, country, currency, query, count, suggestions, products "
+            f"[{_SCH_ITEM}], notes. suggestions are in the site's own order. {_SCH_SLOW} "
+            f"{_SCH_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="The letters typed into the site's search box, at least 2, e.g. yeti.",
+            ),
+            _SCH_COUNTRY,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -89438,6 +89759,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_JOURNEYS_ENDPOINTS,
     *_PACSUN_ENDPOINTS,
     *_RACKROOMSHOES_ENDPOINTS,
+    *_SCHEELS_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -96508,6 +96830,7 @@ NAMESPACES: tuple[str, ...] = (
     "journeys",
     "pacsun",
     "rackroomshoes",
+    "scheels",
 )
 
 

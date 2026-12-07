@@ -23587,3 +23587,398 @@ def test_gap17_rackroomshoes_docstrings_state_the_credits(module):
         else:
             assert "Costs 1 credit. Returns" in doc, method
         assert "Rack Room Shoes (rackroomshoes.com, one US store shared" in doc, method
+
+
+# --- gap batch 17 2026-12-06: Scheels ---
+
+GAP17_SCH = {
+    "search": "search",
+    "category": "category",
+    "brand": "brand",
+    "product": "product",
+    "store_stock": "store-stock",
+    "stores": "stores",
+    "reviews": "reviews",
+    "suggestions": "suggestions",
+}
+GAP17_SCH_REF = (("product_id", "sku", "url"),)
+GAP17_SCH_ONE_OF = {
+    "scheels_category": (("slug", "url"),),
+    "scheels_product": GAP17_SCH_REF,
+    "scheels_store_stock": GAP17_SCH_REF,
+    "scheels_reviews": GAP17_SCH_REF,
+}
+GAP17_SCH_SLOW = {"search", "category", "brand", "reviews", "suggestions"}
+
+
+def test_gap17_scheels_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, timeouts, one_of groups, copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "scheels"}
+    assert sorted(eps) == sorted(GAP17_SCH)
+    for method, segment in GAP17_SCH.items():
+        ep = eps[method]
+        assert ep.key == f"scheels_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/scheels/{segment}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        if method in GAP17_SCH_SLOW:
+            assert ep.min_timeout == 180.0, ep.key
+            assert "can take 20 to 60 s" in ep.summary, ep.key
+            assert "unbilled 502" in ep.summary, ep.key
+        else:
+            assert ep.min_timeout is None, ep.key
+        one_of = GAP17_SCH_ONE_OF.get(ep.key, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset|data sets?|machine learning)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        for word in (
+            "official",
+            "scheels api",
+            "affiliat",
+            "partner",
+            "deal",
+            "discount",
+            "bargain",
+            "you save",
+            "hurry",
+            "limited time",
+            "cheap",
+            "lowest",
+            "market value",
+            "real price",
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "allow 180",
+            "browser",
+            "render",
+            "international",
+            "convert",
+            "facet",
+        ):
+            assert word not in text, (ep.key, word)
+        assert "scheels (scheels.com, one us store; prices in usd)" in text, ep.key
+        assert "scavio fetches the public page on request" in text, ep.key
+        assert "failed calls and refused inputs are not charged" in text, ep.key
+        params = {p.name: p for p in ep.params}
+        assert "page" not in params, ep.key
+        assert "filters" not in params, ep.key
+        assert params["country"].annotation == 'Optional[Literal["us"]]', ep.key
+    for method in ("search", "category", "brand"):
+        summary = eps[method].summary
+        assert "as shown by Scheels" in summary, method
+        assert "Scavio computes no saving" in summary, method
+        assert "Only the first 24 items of the grid are offered" in summary, method
+        assert "Other filters of the site's filter panel are not offered" in summary, method
+        assert "min_regular_price" in summary, method
+    assert "charged 404 naming its new address" in eps["category"].summary
+    product = eps["product"].summary
+    for field in ("requested", "upc", "online_units", "restricted_states", "ships_from_vendor"):
+        assert field in product, field
+    assert "Scavio computes no saving" in product
+    assert "Product questions and answers are not returned" in product
+    stock = eps["store_stock"].summary
+    assert "units, in_stock, low_stock, distance_miles" in stock
+    assert "never derived or totalled by Scavio" in stock
+    assert "never stores and never counted as stores" in stock
+    reviews = eps["reviews"].summary
+    assert "up to 63" in reviews
+    assert "later reviews are not offered" in reviews
+    assert "Reviewer and commenter names are never returned" in reviews
+    assert "summary is not returned" in reviews
+    assert "published phone" in eps["stores"].summary
+
+
+def test_gap17_scheels_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "scheels"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def pos(ep):
+        return [p.name for p in ep.positional_optional_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    grid = {"sort", "on_sale", "country"}
+    ref = {"product_id", "sku", "url", "country"}
+    assert req(eps["search"]) == ["query"]
+    assert req(eps["brand"]) == ["brand"]
+    assert req(eps["suggestions"]) == ["query"]
+    for method in ("category", "product", "store_stock", "stores", "reviews"):
+        assert req(eps[method]) == [], method
+    assert pos(eps["category"]) == ["slug"]
+    assert pos(eps["product"]) == ["product_id"]
+    assert pos(eps["store_stock"]) == ["product_id"]
+    assert pos(eps["reviews"]) == ["product_id"]
+    for method in ("search", "brand", "stores", "suggestions"):
+        assert pos(eps[method]) == [], method
+    assert names(eps["search"]) == {"query"} | grid
+    assert names(eps["category"]) == {"slug", "url", "brand"} | grid
+    assert names(eps["brand"]) == {"brand", "category"} | grid
+    assert names(eps["product"]) == ref
+    assert names(eps["reviews"]) == ref
+    assert names(eps["store_stock"]) == ref | {
+        "store",
+        "state",
+        "zip",
+        "max_stores",
+        "in_stock_only",
+    }
+    assert names(eps["stores"]) == {"state", "zip", "country"}
+    assert names(eps["suggestions"]) == {"query", "country"}
+    for ep in eps.values():
+        for p in ep.params:
+            assert p.wire_field == p.name, (ep.key, p.name)
+    for method in ("search", "category", "brand"):
+        assert ann(eps[method], "sort") == (
+            'Optional[Literal["most_popular", "newest", "price_asc", "price_desc"]]'
+        )
+        assert ann(eps[method], "on_sale") == "Optional[bool]"
+    assert ann(eps["search"], "query") == "str"
+    assert ann(eps["suggestions"], "query") == "str"
+    assert ann(eps["brand"], "brand") == "str"
+    assert ann(eps["product"], "sku") == "Optional[str]"
+    assert ann(eps["reviews"], "sku") == "Optional[str]"
+    assert ann(eps["store_stock"], "sku") == "Optional[Union[str, list[str]]]"
+    assert ann(eps["store_stock"], "store") == "Optional[Union[str, list[str]]]"
+    assert ann(eps["store_stock"], "max_stores") == "Optional[int]"
+    assert ann(eps["store_stock"], "in_stock_only") == "Optional[bool]"
+
+
+SCH_ID = "35481-104050"
+SCH_SKU = "19277618041"
+SCH_URL = "https://www.scheels.com/p/35481-104050"
+SCH_CAT_URL = "https://www.scheels.com/c/running-shoes/b/hoka/sale"
+GAP17_SCH_WIRE = [
+    ("search", {"query": "yeti cooler"}, {"query": "yeti cooler"}),
+    (
+        "search",
+        {"query": "yeti cooler", "sort": "price_asc", "on_sale": True, "country": "us"},
+        {"query": "yeti cooler", "sort": "price_asc", "on_sale": True, "country": "us"},
+    ),
+    (
+        "category",
+        {"slug": "fishing-reels", "sort": "price_asc", "on_sale": True},
+        {"slug": "fishing-reels", "sort": "price_asc", "on_sale": True},
+    ),
+    (
+        "category",
+        {"slug": "running-shoes", "brand": "HOKA", "sort": "newest"},
+        {"slug": "running-shoes", "brand": "HOKA", "sort": "newest"},
+    ),
+    ("category", {"url": SCH_CAT_URL}, {"url": SCH_CAT_URL}),
+    ("brand", {"brand": "YETI"}, {"brand": "YETI"}),
+    (
+        "brand",
+        {"brand": "YETI", "category": "drinkware", "sort": "price_desc", "on_sale": False},
+        {"brand": "YETI", "category": "drinkware", "sort": "price_desc", "on_sale": False},
+    ),
+    ("product", {"product_id": SCH_ID}, {"product_id": SCH_ID}),
+    ("product", {"sku": SCH_SKU, "country": "us"}, {"sku": SCH_SKU, "country": "us"}),
+    ("product", {"url": SCH_URL}, {"url": SCH_URL}),
+    (
+        "store_stock",
+        {"product_id": SCH_ID, "zip": "58103", "max_stores": 3},
+        {"product_id": SCH_ID, "zip": "58103", "max_stores": 3},
+    ),
+    ("store_stock", {"sku": SCH_SKU}, {"sku": SCH_SKU}),
+    (
+        "store_stock",
+        {
+            "url": SCH_URL,
+            "sku": [SCH_SKU, "19277618034"],
+            "store": ["064", "084"],
+            "in_stock_only": True,
+        },
+        {
+            "url": SCH_URL,
+            "sku": [SCH_SKU, "19277618034"],
+            "store": ["064", "084"],
+            "in_stock_only": True,
+        },
+    ),
+    (
+        "store_stock",
+        {"product_id": SCH_ID, "store": "064", "state": "ND", "country": "us"},
+        {"product_id": SCH_ID, "store": "064", "state": "ND", "country": "us"},
+    ),
+    ("stores", {}, {}),
+    ("stores", {"state": "ND"}, {"state": "ND"}),
+    ("stores", {"zip": "58103", "country": "us"}, {"zip": "58103", "country": "us"}),
+    ("reviews", {"product_id": SCH_ID}, {"product_id": SCH_ID}),
+    ("reviews", {"sku": SCH_SKU}, {"sku": SCH_SKU}),
+    ("reviews", {"url": SCH_URL}, {"url": SCH_URL}),
+    ("suggestions", {"query": "yet"}, {"query": "yet"}),
+    ("suggestions", {"query": "yeti", "country": "us"}, {"query": "yeti", "country": "us"}),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs", "body"), GAP17_SCH_WIRE)
+def test_gap17_scheels_wire(method, kwargs, body, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.scheels, method)(**kwargs)
+    timeout = 180.0 if method in GAP17_SCH_SLOW else 30.0
+    assert seen == [(f"/api/v1/scheels/{GAP17_SCH[method]}", body, timeout)]
+
+
+def test_gap17_scheels_every_endpoint_has_a_wire_case():
+    assert {m for m, _, _ in GAP17_SCH_WIRE} == set(GAP17_SCH)
+
+
+def test_gap17_scheels_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    sc = ScavioClient(api_key="sk_test").scheels
+    sc.search("yeti cooler", sort="price_asc")
+    sc.category("fishing-reels", on_sale=True)
+    sc.brand("YETI", category="drinkware")
+    sc.product(SCH_ID)
+    sc.store_stock(SCH_ID, zip="58103", max_stores=3)
+    sc.stores(state="ND")
+    sc.reviews(SCH_ID)
+    sc.suggestions("yet")
+    assert seen == [
+        ("/api/v1/scheels/search", {"query": "yeti cooler", "sort": "price_asc"}),
+        ("/api/v1/scheels/category", {"slug": "fishing-reels", "on_sale": True}),
+        ("/api/v1/scheels/brand", {"brand": "YETI", "category": "drinkware"}),
+        ("/api/v1/scheels/product", {"product_id": SCH_ID}),
+        ("/api/v1/scheels/store-stock", {"product_id": SCH_ID, "zip": "58103", "max_stores": 3}),
+        ("/api/v1/scheels/stores", {"state": "ND"}),
+        ("/api/v1/scheels/reviews", {"product_id": SCH_ID}),
+        ("/api/v1/scheels/suggestions", {"query": "yet"}),
+    ]
+
+
+def test_gap17_scheels_requires_and_one_of():
+    sc = ScavioClient(api_key="sk_test").scheels
+    with pytest.raises(TypeError):
+        sc.search()
+    with pytest.raises(TypeError):
+        sc.brand()
+    with pytest.raises(TypeError):
+        sc.suggestions()
+    with pytest.raises(TypeError):
+        sc.stores("ND")  # state and zip are keyword-only
+    with pytest.raises(ScavioError):
+        sc.category()
+    with pytest.raises(ScavioError):
+        sc.category(brand="HOKA", sort="newest")
+    for method in ("product", "store_stock", "reviews"):
+        with pytest.raises(ScavioError):
+            getattr(sc, method)()
+        with pytest.raises(ScavioError):
+            getattr(sc, method)(country="us")
+    with pytest.raises(ScavioError):
+        sc.store_stock(zip="58103", max_stores=3)
+
+
+def test_gap17_scheels_stores_needs_no_argument(monkeypatch):
+    seen: list[dict] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(json)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ScavioClient(api_key="sk_test").scheels.stores()
+    assert seen == [{}]
+
+
+def test_gap17_scheels_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    sc = AsyncScavioClient(api_key="sk_test").scheels
+    asyncio.run(sc.search("yeti cooler", on_sale=True))
+    asyncio.run(sc.category("fishing-reels"))
+    asyncio.run(sc.brand("YETI"))
+    asyncio.run(sc.product(sku=SCH_SKU))
+    asyncio.run(sc.store_stock(SCH_ID, store=["064", "020"]))
+    asyncio.run(sc.stores(zip="58103"))
+    asyncio.run(sc.reviews(SCH_ID))
+    asyncio.run(sc.suggestions("yet"))
+    assert seen == [
+        ("/api/v1/scheels/search", {"query": "yeti cooler", "on_sale": True}, 180.0),
+        ("/api/v1/scheels/category", {"slug": "fishing-reels"}, 180.0),
+        ("/api/v1/scheels/brand", {"brand": "YETI"}, 180.0),
+        ("/api/v1/scheels/product", {"sku": SCH_SKU}, 30.0),
+        ("/api/v1/scheels/store-stock", {"product_id": SCH_ID, "store": ["064", "020"]}, 30.0),
+        ("/api/v1/scheels/stores", {"zip": "58103"}, 30.0),
+        ("/api/v1/scheels/reviews", {"product_id": SCH_ID}, 180.0),
+        ("/api/v1/scheels/suggestions", {"query": "yet"}, 180.0),
+    ]
+
+
+def test_gap17_scheels_keeps_a_longer_client_timeout(monkeypatch):
+    seen: list[float] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(timeout)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    sc = ScavioClient(api_key="sk_test", timeout=300.0).scheels
+    sc.search("yeti cooler")
+    sc.suggestions("yet")
+    sc.product(SCH_ID)
+    assert seen == [300.0, 300.0, 300.0]
+
+
+def test_gap17_scheels_page_goes_only_through_extra(monkeypatch):
+    """page is 1 only on the backend, so it is not a typed argument; **extra still forwards it."""
+    seen: list[dict] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(json)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    sc = ScavioClient(api_key="sk_test").scheels
+    sc.search("yeti cooler", page=1)
+    assert seen == [{"query": "yeti cooler", "page": 1}]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap17_scheels_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_ScheelsNamespace", None) or mod._AsyncScheelsNamespace
+    for method in GAP17_SCH:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert "Scheels (scheels.com, one US store; prices in USD)" in doc, method
