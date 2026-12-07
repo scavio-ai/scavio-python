@@ -268,6 +268,7 @@ __all__ = [
     "_AsyncScheelsNamespace",
     "_AsyncFarmandfleetNamespace",
     "_AsyncTackledirectNamespace",
+    "_AsyncAdidasNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -50410,3 +50411,187 @@ class _AsyncTackledirectNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("tackledirect_suggestions", {"query": query, "country": country}, extra)
+
+class _AsyncAdidasNamespace:
+    """adidas (adidas.com, the US store; USD): search, category, deals, product, availability, reviews, stores and store_stock endpoints; prices as shown by adidas, 48 items a page in the site's sorts with its own filters and counts, the site's Sale page, one article with its sizes, SKUs and GTINs, adidas' own online units per size (exact below 15, capped at 15+ as the site shows it), a model's reviews (no reviewer names), the nearest adidas stores to a ZIP code or a point, and adidas' exact units of one size at one store. 2 credits each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: str,
+        *,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "newest", "top_sellers"]] = None,
+        page: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, float, list[Union[str, float]]]]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Keyword search on adidas (adidas.com, the US store; prices in USD). Scavio fetches the public page on request. 48 items per page, the site's four sorts and its default order, its filters (gender, size, color, product type, sport, collection, model, price and more) with counts. Returns store, country, currency, query, search_term, search_pass (the keyword the site searched and its own match pass), sort, page, page_size, total, total_pages, has_more, count, title, breadcrumbs, applied_filters, filters, items [product_id, model_id, name, subtitle, url, image, price, sale_price, sale_percentage, badge, division, category, sport, rating, rating_count, orderable, preorderable, online_from, preview_to, flash_sale, personalizable, third_party_options, color_count, color_variations, available_sizes], facets [{param, title, type, multiselect, options [{param, value, label, count, selected}]}], sorts, notes, query_suggestions. filters take facets[].options[].param -> facets[].options[].value exactly as an answer returns them. Prices are as shown by adidas (price the standard price, sale_price the price today); savings are never computed; a member-only price is never returned as a price. Online units per size: availability. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, e.g. samba.
+            sort: relevance (default: the site's own order), price_asc, price_desc, newest or top_sellers (the site's four sorts).
+            page: Page number, 48 items per page (default 1), up to 100.
+            filters: The site's own filters: facets[].options[].param of an answer -> one or more facets[].options[].value, as returned (e.g. {'searchcolor': 'white'}, {'division': 'shoes'}, {'price_max': '100'}). Several values of one facet match any of them. Up to 10 facets and 20 values each.
+            country: us (default): adidas.com, the US store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("adidas_search", {"query": query, "sort": sort, "page": page, "filters": filters, "country": country}, extra)
+
+    async def category(
+        self,
+        path: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "newest", "top_sellers"]] = None,
+        page: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, float, list[Union[str, float]]]]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The items of one category page (/us/<path>, e.g. women-running-shoes or samba) on adidas (adidas.com, the US store; prices in USD). Scavio fetches the public page on request. Same 48 per page, sorts and filters as search. Returns store, country, currency, path, url, sort, page, page_size, total, total_pages, has_more, count, title, breadcrumbs, applied_filters, filters, items [product_id, model_id, name, subtitle, url, image, price, sale_price, sale_percentage, badge, division, category, sport, rating, rating_count, orderable, preorderable, online_from, preview_to, flash_sale, personalizable, third_party_options, color_count, color_variations, available_sizes], facets [{param, title, type, multiselect, options [{param, value, label, count, selected}]}], sorts, notes. filters take facets[].options[].param -> facets[].options[].value exactly as an answer returns them. Prices are as shown by adidas (price the standard price, sale_price the price today); savings are never computed; a member-only price is never returned as a price. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            path: A category page's path as the site links it (/us/<path>): women-running-shoes, samba, boys-youth-shoes and the like.
+            url: Or a category link, e.g. https://www.adidas.com/us/women-running-shoes (its sort, page and filters are kept unless you send your own).
+            sort: relevance (default: the site's own order), price_asc, price_desc, newest or top_sellers (the site's four sorts).
+            page: Page number, 48 items per page (default 1), up to 100.
+            filters: The site's own filters: facets[].options[].param of an answer -> one or more facets[].options[].value, as returned (e.g. {'searchcolor': 'white'}, {'division': 'shoes'}, {'price_max': '100'}). Several values of one facet match any of them. Up to 10 facets and 20 values each.
+            country: us (default): adidas.com, the US store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("adidas_category", {"path": path, "url": url, "sort": sort, "page": page, "filters": filters, "country": country}, extra)
+
+    async def deals(
+        self,
+        *,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "newest", "top_sellers"]] = None,
+        page: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, float, list[Union[str, float]]]]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The site's own Sale page on adidas (adidas.com, the US store; prices in USD). Scavio fetches the public page on request. every item on sale with its standard price, sale price and sale percentage as shown; same 48 per page, sorts and filters as search (e.g. division, sale percentage, color). Returns store, country, currency, url, sort, page, page_size, total, total_pages, has_more, count, title, breadcrumbs, applied_filters, filters, items [product_id, model_id, name, subtitle, url, image, price, sale_price, sale_percentage, badge, division, category, sport, rating, rating_count, orderable, preorderable, online_from, preview_to, flash_sale, personalizable, third_party_options, color_count, color_variations, available_sizes], facets [{param, title, type, multiselect, options [{param, value, label, count, selected}]}], sorts, notes. filters take facets[].options[].param -> facets[].options[].value exactly as an answer returns them. Prices are as shown by adidas (price the standard price, sale_price the price today); savings are never computed; a member-only price is never returned as a price. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            sort: relevance (default: the site's own order), price_asc, price_desc, newest or top_sellers (the site's four sorts).
+            page: Page number, 48 items per page (default 1), up to 100.
+            filters: The site's own filters: facets[].options[].param of an answer -> one or more facets[].options[].value, as returned (e.g. {'searchcolor': 'white'}, {'division': 'shoes'}, {'price_max': '100'}). Several values of one facet match any of them. Up to 10 facets and 20 values each.
+            country: us (default): adidas.com, the US store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("adidas_deals", {"sort": sort, "page": page, "filters": filters, "country": country}, extra)
+
+    async def product(
+        self,
+        article: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One article as the site gives it on adidas (adidas.com, the US store; prices in USD). Scavio fetches the public page on request. Returns store, country, currency, requested, article, model_number, base_model_number, name, subtitle, url, brand, color, search_color, gender, category, sport, franchise, product_line, product_type, fit, materials, closure, partners, breadcrumbs, current_price, standard_price, sale_price, discount_text, on_sale, outlet, other_price_types, badges, callouts, orderable, max_order_quantity, flash_sale, in_preview, waiting_room, special_launch, special_launch_type, member_flags, personalizable, third_party_options, highlights, images, variants [{sku, size, gtin}], colors [{article, name, color, search_color, url, image, standard_price}], notes. Prices are as shown by adidas; a member-only or app-only price is never returned as a price (the site's own member flags and promo notes are). Online units per size: availability; reviews: reviews with model_number. An unknown article is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            article: The article number (items[].product_id of search, e.g. B75806).
+            url: Or a product link, e.g. https://www.adidas.com/us/samba-og-shoes/B75806.html.
+            country: us (default): adidas.com, the US store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("adidas_product", {"article": article, "url": url, "country": country}, extra)
+
+    async def availability(
+        self,
+        article: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Online stock per size of one article on adidas (adidas.com, the US store; prices in USD). Scavio fetches the public page on request. Returns store, country, currency, requested, article, status, third_party_options, count, sizes [{sku, size, status, online_units, online_units_text, online_units_capped, third_party_options}], notes. online_units is adidas' own figure, exact below 15; the site caps it at 15, so a size at the cap is returned as online_units_text "15+" with online_units_capped true (never as an exact number). An unknown article is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            article: The article number (items[].product_id of search, e.g. B75806).
+            url: Or a product link, e.g. https://www.adidas.com/us/samba-og-shoes/B75806.html.
+            country: us (default): adidas.com, the US store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("adidas_availability", {"article": article, "url": url, "country": country}, extra)
+
+    async def reviews(
+        self,
+        model: str,
+        *,
+        sort: Optional[Literal["newest", "helpful"]] = None,
+        limit: Optional[int] = None,
+        offset: Optional[int] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A model's reviews on adidas (adidas.com, the US store; prices in USD). Scavio fetches the public page on request. Returns store, country, currency, model, sort, offset, limit, total, count, has_more, reviews [{id, title, text, rating, rating_range, recommended, date, date_text, locale, color, badges, incentivized, verified_purchaser, helpful_votes, unhelpful_votes, photo_count, response_count}], notes. Up to 10 per call with offset paging, newest or most helpful first. Reviewer names and the site's review summary are never returned. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            model: The model number: items[].model_id of search or model_number of product (e.g. SAMBAU2312).
+            sort: newest (default) or helpful.
+            limit: Reviews per call, 1 to 10 (default 10).
+            offset: How many reviews to skip (default 0): the next page is offset + limit.
+            country: us (default): adidas.com, the US store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("adidas_reviews", {"model": model, "sort": sort, "limit": limit, "offset": offset, "country": country}, extra)
+
+    async def stores(
+        self,
+        zip: Optional[str] = None,
+        *,
+        latitude: Optional[float] = None,
+        longitude: Optional[float] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """adidas stores nearest a US ZIP code or a point on adidas (adidas.com, the US store; prices in USD). Scavio fetches the public page on request. Returns store, country, currency, zip, latitude, longitude, total, count, stores [{store_id, name, street, city, phone, latitude, longitude, distance_km, features, hours [{day, opens, closes}]}], notes. Up to 20, nearest first; phone is the store's published phone; distance_km is the site's own. Send store_id to store_stock. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            zip: A US ZIP code: stores nearest its center, e.g. 90012.
+            latitude: Or a point: latitude (with longitude).
+            longitude: Longitude (with latitude).
+            country: us (default): adidas.com, the US store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("adidas_stores", {"zip": zip, "latitude": latitude, "longitude": longitude, "country": country}, extra)
+
+    async def store_stock(
+        self,
+        store_id: str,
+        sku: str,
+        *,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """adidas' own EXACT units of one size at one store on adidas (adidas.com, the US store; prices in USD). Scavio fetches the public page on request. Returns store, country, currency, store_id, sku, status, units, notes. units is adidas' figure as the site gives it, never derived. Store ids: stores; SKUs: availability or product. A store or SKU without a stock record is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            store_id: An adidas store id (stores[].store_id of stores, e.g. 9990004026).
+            sku: One size's SKU (sizes[].sku of availability or variants[].sku of product, e.g. B75806_590).
+            country: us (default): adidas.com, the US store, prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("adidas_store_stock", {"store_id": store_id, "sku": sku, "country": country}, extra)

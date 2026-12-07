@@ -24726,3 +24726,388 @@ def test_gap17_tackledirect_docstrings_state_the_credits(module):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
         assert "TackleDirect (tackledirect.com, one US store; prices in USD)" in doc, method
+
+
+# --- gap batch 18 2026-12-07: adidas ---
+
+GAP18_ADI = {
+    "search": "search",
+    "category": "category",
+    "deals": "deals",
+    "product": "product",
+    "availability": "availability",
+    "reviews": "reviews",
+    "stores": "stores",
+    "store_stock": "store-stock",
+}
+GAP18_ADI_ONE_OF = {
+    "adidas_category": (("path", "url"),),
+    "adidas_product": (("article", "url"),),
+    "adidas_availability": (("article", "url"),),
+    "adidas_stores": (("zip", "latitude"),),
+}
+GAP18_ADI_GRID = {"sort", "page", "filters", "country"}
+
+
+def test_gap18_adidas_paths_credits_timeouts():
+    """Every endpoint: path, 2 credits, no timeout floor, one_of groups, copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "adidas"}
+    assert sorted(eps) == sorted(GAP18_ADI)
+    for method, segment in GAP18_ADI.items():
+        ep = eps[method]
+        assert ep.key == f"adidas_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/adidas/{segment}", ep.key
+        assert ep.credits == 2, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout is None, ep.key
+        one_of = GAP18_ADI_ONE_OF.get(ep.key, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset|data sets?|machine learning)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        for word in (
+            "official",
+            "adidas api",
+            "affiliat",
+            "bargain",
+            "you save",
+            "hurry",
+            "limited time",
+            "cheap",
+            "lowest",
+            "market value",
+            "resale value",
+            "real price",
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "usually",
+            "2 to 7",
+            "180 s",
+            "browser",
+            "render",
+            "cookie",
+            "email",
+            "proxy",
+            "pool",
+        ):
+            assert word not in text, (ep.key, word)
+        assert "adidas (adidas.com, the us store; prices in usd)" in text, ep.key
+        assert "scavio fetches the public page on request" in text, ep.key
+        assert "failed calls and refused inputs are not charged" in text, ep.key
+        params = {p.name: p for p in ep.params}
+        assert params["country"].annotation == 'Optional[Literal["us"]]', ep.key
+    for method in ("search", "category", "deals"):
+        summary = eps[method].summary
+        assert (
+            "facets [{param, title, type, multiselect, options [{param, value, label, count, "
+            "selected}]}]" in summary
+        ), method
+        assert "available_sizes" in summary, method
+        assert "Prices are as shown by adidas" in summary, method
+        assert "savings are never computed" in summary, method
+        assert "a member-only price is never returned as a price" in summary, method
+    assert "search_term, search_pass" in eps["search"].summary
+    assert "query_suggestions" in eps["search"].summary
+    product = eps["product"].summary
+    for field in (
+        "model_number",
+        "base_model_number",
+        "max_order_quantity",
+        "waiting_room",
+        "special_launch_type",
+        "member_flags",
+        "variants [{sku, size, gtin}]",
+        "colors [{article, name, color, search_color, url, image, standard_price}]",
+    ):
+        assert field in product, field
+    assert "never returned as a price" in product
+    availability = eps["availability"].summary
+    assert "exact below 15" in availability
+    assert 'online_units_text "15+"' in availability
+    assert "online_units_capped true (never as an exact number)" in availability
+    reviews = eps["reviews"].summary
+    assert "Reviewer names and the site's review summary are never returned" in reviews
+    assert "helpful_votes" in reviews
+    stores = eps["stores"].summary
+    assert "published phone" in stores
+    assert "distance_km is the site's own" in stores
+    stock = eps["store_stock"].summary
+    assert "EXACT units of one size at one store" in stock
+    assert "never derived" in stock
+
+
+def test_gap18_adidas_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "adidas"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def pos(ep):
+        return [p.name for p in ep.positional_optional_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    assert req(eps["search"]) == ["query"]
+    assert req(eps["reviews"]) == ["model"]
+    assert req(eps["store_stock"]) == ["store_id", "sku"]
+    for method in ("category", "deals", "product", "availability", "stores"):
+        assert req(eps[method]) == [], method
+    assert pos(eps["category"]) == ["path"]
+    assert pos(eps["product"]) == ["article"]
+    assert pos(eps["availability"]) == ["article"]
+    assert pos(eps["stores"]) == ["zip"]
+    for method in ("search", "deals", "reviews", "store_stock"):
+        assert pos(eps[method]) == [], method
+    assert names(eps["search"]) == {"query"} | GAP18_ADI_GRID
+    assert names(eps["category"]) == {"path", "url"} | GAP18_ADI_GRID
+    assert names(eps["deals"]) == GAP18_ADI_GRID
+    assert names(eps["product"]) == {"article", "url", "country"}
+    assert names(eps["availability"]) == {"article", "url", "country"}
+    assert names(eps["reviews"]) == {"model", "sort", "limit", "offset", "country"}
+    assert names(eps["stores"]) == {"zip", "latitude", "longitude", "country"}
+    assert names(eps["store_stock"]) == {"store_id", "sku", "country"}
+    for ep in eps.values():
+        for p in ep.params:
+            assert p.wire_field == p.name, (ep.key, p.name)
+    for method in ("search", "category", "deals"):
+        ep = eps[method]
+        assert ann(ep, "sort") == (
+            'Optional[Literal["relevance", "price_asc", "price_desc", "newest", "top_sellers"]]'
+        )
+        assert ann(ep, "page") == "Optional[int]"
+        assert ann(ep, "filters") == (
+            "Optional[dict[str, Union[str, float, list[Union[str, float]]]]]"
+        )
+    assert ann(eps["search"], "query") == "str"
+    assert ann(eps["reviews"], "sort") == 'Optional[Literal["newest", "helpful"]]'
+    assert ann(eps["reviews"], "limit") == "Optional[int]"
+    assert ann(eps["reviews"], "offset") == "Optional[int]"
+    assert ann(eps["stores"], "latitude") == "Optional[float]"
+    assert ann(eps["stores"], "longitude") == "Optional[float]"
+    assert ann(eps["store_stock"], "store_id") == "str"
+    assert ann(eps["store_stock"], "sku") == "str"
+
+
+ADI_ARTICLE = "B75806"
+ADI_URL = "https://www.adidas.com/us/samba-og-shoes/B75806.html"
+ADI_CAT_URL = "https://www.adidas.com/us/women-running-shoes"
+GAP18_ADI_WIRE = [
+    ("search", {"query": "running shorts"}, {"query": "running shorts"}),
+    (
+        "search",
+        {
+            "query": "samba",
+            "sort": "price_asc",
+            "page": 2,
+            "filters": {"searchcolor": ["white", "black"], "price_max": 100},
+            "country": "us",
+        },
+        {
+            "query": "samba",
+            "sort": "price_asc",
+            "page": 2,
+            "filters": {"searchcolor": ["white", "black"], "price_max": 100},
+            "country": "us",
+        },
+    ),
+    (
+        "category",
+        {"path": "women-running-shoes", "sort": "newest", "page": 2},
+        {"path": "women-running-shoes", "sort": "newest", "page": 2},
+    ),
+    (
+        "category",
+        {"path": "samba", "filters": {"division": "shoes"}},
+        {"path": "samba", "filters": {"division": "shoes"}},
+    ),
+    ("category", {"url": ADI_CAT_URL}, {"url": ADI_CAT_URL}),
+    ("deals", {}, {}),
+    (
+        "deals",
+        {"sort": "price_asc", "page": 3, "filters": {"division": "shoes"}},
+        {"sort": "price_asc", "page": 3, "filters": {"division": "shoes"}},
+    ),
+    ("product", {"article": ADI_ARTICLE}, {"article": ADI_ARTICLE}),
+    ("product", {"url": ADI_URL, "country": "us"}, {"url": ADI_URL, "country": "us"}),
+    ("availability", {"article": ADI_ARTICLE}, {"article": ADI_ARTICLE}),
+    ("availability", {"url": ADI_URL}, {"url": ADI_URL}),
+    ("reviews", {"model": "SAMBAU2312"}, {"model": "SAMBAU2312"}),
+    (
+        "reviews",
+        {"model": "SAMBAU2312", "sort": "helpful", "limit": 5, "offset": 10, "country": "us"},
+        {"model": "SAMBAU2312", "sort": "helpful", "limit": 5, "offset": 10, "country": "us"},
+    ),
+    ("stores", {"zip": "90012"}, {"zip": "90012"}),
+    (
+        "stores",
+        {"latitude": 34.066, "longitude": -118.239, "country": "us"},
+        {"latitude": 34.066, "longitude": -118.239, "country": "us"},
+    ),
+    (
+        "store_stock",
+        {"store_id": "9990004026", "sku": "B75806_590"},
+        {"store_id": "9990004026", "sku": "B75806_590"},
+    ),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs", "body"), GAP18_ADI_WIRE)
+def test_gap18_adidas_wire(method, kwargs, body, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.adidas, method)(**kwargs)
+    assert seen == [(f"/api/v1/adidas/{GAP18_ADI[method]}", body, 30.0)]
+
+
+def test_gap18_adidas_every_endpoint_has_a_wire_case():
+    assert {m for m, _, _ in GAP18_ADI_WIRE} == set(GAP18_ADI)
+
+
+def test_gap18_adidas_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ad = ScavioClient(api_key="sk_test").adidas
+    ad.search("samba", sort="top_sellers")
+    ad.category("women-running-shoes", page=2)
+    ad.deals(sort="price_asc")
+    ad.product(ADI_ARTICLE)
+    ad.availability(ADI_ARTICLE)
+    ad.reviews("SAMBAU2312", offset=10)
+    ad.stores("90012")
+    ad.store_stock("9990004026", "B75806_590")
+    assert seen == [
+        ("/api/v1/adidas/search", {"query": "samba", "sort": "top_sellers"}),
+        ("/api/v1/adidas/category", {"path": "women-running-shoes", "page": 2}),
+        ("/api/v1/adidas/deals", {"sort": "price_asc"}),
+        ("/api/v1/adidas/product", {"article": ADI_ARTICLE}),
+        ("/api/v1/adidas/availability", {"article": ADI_ARTICLE}),
+        ("/api/v1/adidas/reviews", {"model": "SAMBAU2312", "offset": 10}),
+        ("/api/v1/adidas/stores", {"zip": "90012"}),
+        ("/api/v1/adidas/store-stock", {"store_id": "9990004026", "sku": "B75806_590"}),
+    ]
+
+
+def test_gap18_adidas_requires_and_one_of():
+    ad = ScavioClient(api_key="sk_test").adidas
+    with pytest.raises(TypeError):
+        ad.search()
+    with pytest.raises(TypeError):
+        ad.reviews()
+    with pytest.raises(TypeError):
+        ad.store_stock("9990004026")
+    with pytest.raises(TypeError):
+        ad.deals("shoes")  # deals takes keyword options only
+    with pytest.raises(TypeError):
+        ad.stores("90012", 34.0)  # latitude is keyword-only
+    with pytest.raises(ScavioError):
+        ad.category()
+    with pytest.raises(ScavioError):
+        ad.category(sort="price_asc")
+    with pytest.raises(ScavioError):
+        ad.product()
+    with pytest.raises(ScavioError):
+        ad.availability(country="us")
+    with pytest.raises(ScavioError):
+        ad.stores()
+    with pytest.raises(ScavioError):
+        ad.stores(longitude=-118.239)
+
+
+def test_gap18_adidas_no_argument_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ScavioClient(api_key="sk_test").adidas.deals()
+    assert seen == [("/api/v1/adidas/deals", {})]
+
+
+def test_gap18_adidas_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    ad = AsyncScavioClient(api_key="sk_test").adidas
+    asyncio.run(ad.search("samba", filters={"searchcolor": "white"}))
+    asyncio.run(ad.category("women-running-shoes"))
+    asyncio.run(ad.deals(sort="price_asc"))
+    asyncio.run(ad.product(url=ADI_URL))
+    asyncio.run(ad.availability(ADI_ARTICLE))
+    asyncio.run(ad.reviews("SAMBAU2312", sort="helpful"))
+    asyncio.run(ad.stores(zip="90012"))
+    asyncio.run(ad.store_stock("9990004026", "B75806_590"))
+    assert seen == [
+        ("/api/v1/adidas/search", {"query": "samba", "filters": {"searchcolor": "white"}}, 30.0),
+        ("/api/v1/adidas/category", {"path": "women-running-shoes"}, 30.0),
+        ("/api/v1/adidas/deals", {"sort": "price_asc"}, 30.0),
+        ("/api/v1/adidas/product", {"url": ADI_URL}, 30.0),
+        ("/api/v1/adidas/availability", {"article": ADI_ARTICLE}, 30.0),
+        ("/api/v1/adidas/reviews", {"model": "SAMBAU2312", "sort": "helpful"}, 30.0),
+        ("/api/v1/adidas/stores", {"zip": "90012"}, 30.0),
+        (
+            "/api/v1/adidas/store-stock",
+            {"store_id": "9990004026", "sku": "B75806_590"},
+            30.0,
+        ),
+    ]
+
+
+def test_gap18_adidas_keeps_the_client_timeout(monkeypatch):
+    seen: list[float] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(timeout)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ad = ScavioClient(api_key="sk_test", timeout=60.0).adidas
+    ad.search("samba")
+    ad.availability(ADI_ARTICLE)
+    ad.store_stock("9990004026", "B75806_590")
+    assert seen == [60.0, 60.0, 60.0]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap18_adidas_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_AdidasNamespace", None) or mod._AsyncAdidasNamespace
+    for method in GAP18_ADI:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 2 credits. Returns" in doc, method
+        assert "adidas (adidas.com, the US store; prices in USD)" in doc, method

@@ -72542,6 +72542,284 @@ _TACKLEDIRECT_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== gap batch 18 2026-12-07: adidas ======
+# From backend src/routes/adidas.ts (each OpenAPI description is the summary and each schema field description the
+# param doc, at gap-wt 5a6e4a69; the timing sentences dropped, the bill line read as "Costs 2 credits", the reviews
+# line reworded to "the site's review summary") and src/lib/credit-costs.ts adidasCreditCost (2 credits on every
+# endpoint). adidas (adidas.com, the US store), USD: country takes "us" only. The wire key is query (not q), so it is
+# exposed as is. search, category and deals take sort (5 values), page (1 to 100, 48 a page) and filters:
+# {facets[].options[].param: one facets[].options[].value or a list} sent unchanged (text or numbers as returned, at
+# most 10 facets and 20 values each). category takes path (positional) or url (one_of; the server rejects both).
+# product and availability take article (positional) or url (one_of; the server rejects both). reviews takes model,
+# sort (newest or helpful), limit (1 to 10) and offset. stores takes zip or latitude + longitude (one_of; the server
+# rejects both). store_stock takes store_id and sku. The module prefix is _ADI_ (no other namespace uses it). Every
+# endpoint answers in a few seconds: no timeout floor, the client's own timeout is kept.
+
+_ADI_SITE = (
+    "adidas (adidas.com, the US store; prices in USD). Scavio fetches the public page on request."
+)
+_ADI_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_ADI_ITEM = (
+    "product_id, model_id, name, subtitle, url, image, price, sale_price, sale_percentage, badge, "
+    "division, category, sport, rating, rating_count, orderable, preorderable, online_from, "
+    "preview_to, flash_sale, personalizable, third_party_options, color_count, color_variations, "
+    "available_sizes"
+)
+_ADI_GRID = (
+    "sort, page, page_size, total, total_pages, has_more, count, title, breadcrumbs, "
+    f"applied_filters, filters, items [{_ADI_ITEM}], facets [{{param, title, type, multiselect, "
+    "options [{param, value, label, count, selected}]}], sorts, notes"
+)
+_ADI_PRICES = (
+    "Prices are as shown by adidas (price the standard price, sale_price the price today); "
+    "savings are never computed; a member-only price is never returned as a price."
+)
+_ADI_FILTERS = (
+    "filters take facets[].options[].param -> facets[].options[].value exactly as an answer "
+    "returns them."
+)
+_ADI_COUNTRY = _lit(
+    "country",
+    ("us",),
+    "us (default): adidas.com, the US store, prices in USD.",
+)
+_ADI_GRID_PARAMS = (
+    _lit(
+        "sort",
+        ("relevance", "price_asc", "price_desc", "newest", "top_sellers"),
+        "relevance (default: the site's own order), price_asc, price_desc, newest or top_sellers "
+        "(the site's four sorts).",
+    ),
+    _int("page", "Page number, 48 items per page (default 1), up to 100."),
+    Param(
+        "filters",
+        "Optional[dict[str, Union[str, float, list[Union[str, float]]]]]",
+        doc=(
+            "The site's own filters: facets[].options[].param of an answer -> one or more "
+            "facets[].options[].value, as returned (e.g. {'searchcolor': 'white'}, "
+            "{'division': 'shoes'}, {'price_max': '100'}). Several values of one facet match any "
+            "of them. Up to 10 facets and 20 values each."
+        ),
+    ),
+    _ADI_COUNTRY,
+)
+_ADI_ARTICLE = Param(
+    "article",
+    "Optional[str]",
+    positional=True,
+    doc="The article number (items[].product_id of search, e.g. B75806).",
+)
+_ADI_PRODUCT_URL = _str(
+    "url",
+    "Or a product link, e.g. https://www.adidas.com/us/samba-og-shoes/B75806.html.",
+)
+
+_ADIDAS_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="adidas_search",
+        namespace="adidas",
+        method="search",
+        http="POST",
+        path="/api/v1/adidas/search",
+        summary=(
+            f"Keyword search on {_ADI_SITE} 48 items per page, the site's four sorts and its "
+            "default order, its filters (gender, size, color, product type, sport, collection, "
+            "model, price and more) with counts. Returns store, country, currency, query, "
+            "search_term, search_pass (the keyword the site searched and its own match pass), "
+            f"{_ADI_GRID}, query_suggestions. {_ADI_FILTERS} {_ADI_PRICES} Online units per size: "
+            f"availability. {_ADI_BILL}"
+        ),
+        params=(
+            Param("query", "str", required=True, doc="Keywords, e.g. samba."),
+            *_ADI_GRID_PARAMS,
+        ),
+        credits=2,
+    ),
+    Endpoint(
+        key="adidas_category",
+        namespace="adidas",
+        method="category",
+        http="POST",
+        path="/api/v1/adidas/category",
+        summary=(
+            "The items of one category page (/us/<path>, e.g. women-running-shoes or samba) on "
+            f"{_ADI_SITE} Same 48 per page, sorts and filters as search. Returns store, country, "
+            f"currency, path, url, {_ADI_GRID}. {_ADI_FILTERS} {_ADI_PRICES} {_ADI_BILL}"
+        ),
+        params=(
+            Param(
+                "path",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A category page's path as the site links it (/us/<path>): "
+                    "women-running-shoes, samba, boys-youth-shoes and the like."
+                ),
+            ),
+            _str(
+                "url",
+                "Or a category link, e.g. https://www.adidas.com/us/women-running-shoes (its sort, "
+                "page and filters are kept unless you send your own).",
+            ),
+            *_ADI_GRID_PARAMS,
+        ),
+        one_of=(("path", "url"),),
+        credits=2,
+    ),
+    Endpoint(
+        key="adidas_deals",
+        namespace="adidas",
+        method="deals",
+        http="POST",
+        path="/api/v1/adidas/deals",
+        summary=(
+            f"The site's own Sale page on {_ADI_SITE} every item on sale with its standard price, "
+            "sale price and sale percentage as shown; same 48 per page, sorts and filters as "
+            "search (e.g. division, sale percentage, color). Returns store, country, currency, "
+            f"url, {_ADI_GRID}. {_ADI_FILTERS} {_ADI_PRICES} {_ADI_BILL}"
+        ),
+        params=_ADI_GRID_PARAMS,
+        credits=2,
+    ),
+    Endpoint(
+        key="adidas_product",
+        namespace="adidas",
+        method="product",
+        http="POST",
+        path="/api/v1/adidas/product",
+        summary=(
+            f"One article as the site gives it on {_ADI_SITE} Returns store, country, currency, "
+            "requested, article, model_number, base_model_number, name, subtitle, url, brand, "
+            "color, search_color, gender, category, sport, franchise, product_line, product_type, "
+            "fit, materials, closure, partners, breadcrumbs, current_price, standard_price, "
+            "sale_price, discount_text, on_sale, outlet, other_price_types, badges, callouts, "
+            "orderable, max_order_quantity, flash_sale, in_preview, waiting_room, special_launch, "
+            "special_launch_type, member_flags, personalizable, third_party_options, highlights, "
+            "images, variants [{sku, size, gtin}], colors [{article, name, color, search_color, "
+            "url, image, standard_price}], notes. Prices are as shown by adidas; a member-only or "
+            "app-only price is never returned as a price (the site's own member flags and promo "
+            "notes are). Online units per size: availability; reviews: reviews with "
+            f"model_number. An unknown article is a charged 404. {_ADI_BILL}"
+        ),
+        params=(_ADI_ARTICLE, _ADI_PRODUCT_URL, _ADI_COUNTRY),
+        one_of=(("article", "url"),),
+        credits=2,
+    ),
+    Endpoint(
+        key="adidas_availability",
+        namespace="adidas",
+        method="availability",
+        http="POST",
+        path="/api/v1/adidas/availability",
+        summary=(
+            f"Online stock per size of one article on {_ADI_SITE} Returns store, country, "
+            "currency, requested, article, status, third_party_options, count, sizes [{sku, size, "
+            "status, online_units, online_units_text, online_units_capped, "
+            "third_party_options}], notes. online_units is adidas' own figure, exact below 15; "
+            'the site caps it at 15, so a size at the cap is returned as online_units_text "15+" '
+            "with online_units_capped true (never as an exact number). An unknown article is a "
+            f"charged 404. {_ADI_BILL}"
+        ),
+        params=(_ADI_ARTICLE, _ADI_PRODUCT_URL, _ADI_COUNTRY),
+        one_of=(("article", "url"),),
+        credits=2,
+    ),
+    Endpoint(
+        key="adidas_reviews",
+        namespace="adidas",
+        method="reviews",
+        http="POST",
+        path="/api/v1/adidas/reviews",
+        summary=(
+            f"A model's reviews on {_ADI_SITE} Returns store, country, currency, model, sort, "
+            "offset, limit, total, count, has_more, reviews [{id, title, text, rating, "
+            "rating_range, recommended, date, date_text, locale, color, badges, incentivized, "
+            "verified_purchaser, helpful_votes, unhelpful_votes, photo_count, response_count}], "
+            "notes. Up to 10 per call with offset paging, newest or most helpful first. Reviewer "
+            f"names and the site's review summary are never returned. {_ADI_BILL}"
+        ),
+        params=(
+            Param(
+                "model",
+                "str",
+                required=True,
+                doc=(
+                    "The model number: items[].model_id of search or model_number of product "
+                    "(e.g. SAMBAU2312)."
+                ),
+            ),
+            _lit("sort", ("newest", "helpful"), "newest (default) or helpful."),
+            _int("limit", "Reviews per call, 1 to 10 (default 10)."),
+            _int(
+                "offset",
+                "How many reviews to skip (default 0): the next page is offset + limit.",
+            ),
+            _ADI_COUNTRY,
+        ),
+        credits=2,
+    ),
+    Endpoint(
+        key="adidas_stores",
+        namespace="adidas",
+        method="stores",
+        http="POST",
+        path="/api/v1/adidas/stores",
+        summary=(
+            f"adidas stores nearest a US ZIP code or a point on {_ADI_SITE} Returns store, "
+            "country, currency, zip, latitude, longitude, total, count, stores [{store_id, name, "
+            "street, city, phone, latitude, longitude, distance_km, features, hours [{day, opens, "
+            "closes}]}], notes. Up to 20, nearest first; phone is the store's published phone; "
+            f"distance_km is the site's own. Send store_id to store_stock. {_ADI_BILL}"
+        ),
+        params=(
+            Param(
+                "zip",
+                "Optional[str]",
+                positional=True,
+                doc="A US ZIP code: stores nearest its center, e.g. 90012.",
+            ),
+            _float("latitude", "Or a point: latitude (with longitude)."),
+            _float("longitude", "Longitude (with latitude)."),
+            _ADI_COUNTRY,
+        ),
+        one_of=(("zip", "latitude"),),
+        credits=2,
+    ),
+    Endpoint(
+        key="adidas_store_stock",
+        namespace="adidas",
+        method="store_stock",
+        http="POST",
+        path="/api/v1/adidas/store-stock",
+        summary=(
+            f"adidas' own EXACT units of one size at one store on {_ADI_SITE} Returns store, "
+            "country, currency, store_id, sku, status, units, notes. units is adidas' figure as "
+            "the site gives it, never derived. Store ids: stores; SKUs: availability or product. "
+            f"A store or SKU without a stock record is a charged 404. {_ADI_BILL}"
+        ),
+        params=(
+            Param(
+                "store_id",
+                "str",
+                required=True,
+                doc="An adidas store id (stores[].store_id of stores, e.g. 9990004026).",
+            ),
+            Param(
+                "sku",
+                "str",
+                required=True,
+                doc=(
+                    "One size's SKU (sizes[].sku of availability or variants[].sku of product, "
+                    "e.g. B75806_590)."
+                ),
+            ),
+            _ADI_COUNTRY,
+        ),
+        credits=2,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -90236,6 +90514,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_SCHEELS_ENDPOINTS,
     *_FARMANDFLEET_ENDPOINTS,
     *_TACKLEDIRECT_ENDPOINTS,
+    *_ADIDAS_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -97309,6 +97588,7 @@ NAMESPACES: tuple[str, ...] = (
     "scheels",
     "farmandfleet",
     "tackledirect",
+    "adidas",
 )
 
 

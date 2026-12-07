@@ -10,6 +10,7 @@ from ._namespaces_sync import (
     _AcademyNamespace,
     _AcehardwareNamespace,
     _ActionNamespace,
+    _AdidasNamespace,
     _AffordablehousingNamespace,
     _AirbnbNamespace,
     _AlbertHeijnNamespace,
@@ -587,6 +588,7 @@ class ScavioClient:
         self.scheels = _ScheelsNamespace(self)
         self.farmandfleet = _FarmandfleetNamespace(self)
         self.tackledirect = _TackledirectNamespace(self)
+        self.adidas = _AdidasNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

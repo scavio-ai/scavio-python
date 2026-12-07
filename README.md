@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -203,6 +203,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Scheels Search, Categories, Brands, Products, Store Stock, Stores, Reviews and Suggestions (8 endpoints) | Yes | No | No | No |
 | Blain's Farm & Fleet Search, Categories, Deals, Products, Store Stock and Stores (6 endpoints) | Yes | No | No | No |
 | TackleDirect Search, Products, Product Groups, Reviews and Suggestions (5 endpoints) | Yes | No | No | No |
+| adidas Search, Categories, Deals, Products, Availability, Reviews, Stores and Store Stock (8 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -13388,6 +13389,103 @@ InvizX Fluorocarbon Fishing Line read 4.8 from 29 reviews, 25 of them
 "penn re" suggested 6 searches, led by "penn reel". Failed calls and
 refused inputs are not charged; a not-found is charged.
 
+### 231. Sportswear and sneakers -- adidas search, categories, deals, products, availability, reviews, stores and store stock
+
+adidas (adidas.com, the US store), prices in USD (`country` takes `us`
+only). Keyword search, category pages (`category`, by `path` such as
+`women-running-shoes` or `samba`, or by link) and the site's own Sale
+page (`deals`) return 48 items a page (`page` 1 to 100) in the site's
+sorts (`relevance`, the site's own order, by default; `price_asc`,
+`price_desc`, `newest`, `top_sellers`), with the site's own filters
+and their counts in `facets`. Send `filters` as a dict of
+`facets[].options[].param` to one `facets[].options[].value` or a list
+of values, exactly as returned (for example `{"searchcolor": "white"}`
+or `{"division": "shoes"}`); several values of one facet match any of
+them. `search` also returns `search_term` and `search_pass`, the
+keyword the site searched and its own match pass, as the site reports
+them. Each item carries its article number (`product_id`), model
+number (`model_id`), the price as shown by adidas (`price` the
+standard price, `sale_price` the price today, `sale_percentage` the
+site's own text), the site's badge, rating and rating count, its
+colors and the sizes on offer. `product` by `article` (such as
+`B75806`) or link gives the article as the site shows it: model
+number, name, color, category, sport, materials, the current and
+standard price as shown, `on_sale` and `outlet`, badges and promo
+callouts as shown, `orderable`, the maximum order quantity, the
+site's own launch flags (flash sale, waiting room, special launch),
+every size with its SKU and GTIN in `variants`, the other colors,
+images and highlights. `availability` by `article` or link gives each
+size's status and adidas' own online units: EXACT below 15; at the
+site's cap `online_units` is null, `online_units_text` is "15+" and
+`online_units_capped` is true (at least 15, never a plain 15).
+`reviews` by `model` (the model number) gives the newest or most
+helpful reviews, 1 to 10 a call (`limit`) with `offset` paging and the
+site's own `total`: rating, title, text, date, recommended, the
+verified purchaser and incentivized flags and the helpful votes;
+reviewer names and the site's review summary are never returned.
+`stores` by `zip` or `latitude` / `longitude` gives up to 20 nearest
+adidas stores with address, published phone, the site's own distance
+in km, weekly hours and features. `store_stock` by `store_id` and one
+size's `sku` gives adidas' own status and EXACT units of that size at
+that store. Member, app-only and early-access prices are never
+returned as a price; such flags appear as the site shows them. Scavio
+computes no saving. Namespace `adidas`, 8 endpoints: `search`,
+`category`, `deals`, `product`, `availability`, `reviews`, `stores`,
+`store_stock`. Credits: 2 per call, on every endpoint. Every method
+keeps the client's own timeout. See the [adidas API
+page](https://scavio.dev/adidas-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/adidas-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+ad = client.adidas
+found = ad.search("running shorts")["data"]
+print(found["search_term"], found["search_pass"], found["total"], found["total_pages"], [f["param"] for f in found["facets"]])
+for item in found["items"][:3]:
+    print(item["product_id"], item["model_id"], item["name"], item["price"], item["sale_price"], item["sale_percentage"], item["rating"], item["rating_count"])
+white = ad.search("samba", filters={"searchcolor": "white"}, sort="price_asc")["data"]
+print(white["applied_filters"], white["count"], [(i["name"], i["price"], i["sale_price"]) for i in white["items"][:3]])
+running = ad.category("women-running-shoes")["data"]
+print(running["title"], running["total"], running["total_pages"], running["has_more"])
+sale = ad.deals(sort="price_asc")["data"]
+print(sale["total"], [(i["name"], i["price"], i["sale_price"], i["sale_percentage"]) for i in sale["items"][:3]])
+samba = ad.product("B75806")["data"]
+print(samba["name"], samba["model_number"], samba["color"], samba["current_price"], samba["standard_price"], samba["on_sale"], samba["badges"], samba["max_order_quantity"])
+print([(v["sku"], v["size"], v["gtin"]) for v in samba["variants"][:3]], len(samba["colors"]))
+stock = ad.availability("B75806")["data"]
+for size in stock["sizes"][:5]:
+    print(size["sku"], size["size"], size["status"], size["online_units"], size["online_units_text"], size["online_units_capped"])
+said = ad.reviews("SAMBAU2312", sort="newest", limit=10)["data"]
+print(said["total"], said["has_more"], [(r["rating"], r["title"], r["date"], r["verified_purchaser"], r["incentivized"]) for r in said["reviews"][:3]])
+near = ad.stores("90012")["data"]
+print(near["count"], [(s["store_id"], s["name"], s["city"], s["phone"], s["distance_km"]) for s in near["stores"][:3]])
+units = ad.store_stock("9990004026", "B75806_590")["data"]
+print(units["status"], units["units"])
+```
+
+Captured in December 2026: "running shorts" was searched as "running
+shorts" with an EXACT match pass and held 52 items over 2 pages with
+12 filters, led by the ADI365 Running Iconic Shorts (article KQ8640,
+model VT717) at a $35 standard price and an $18 sale price with
+"45%" as shown by adidas, rated 4.7 from 357 ratings, in 12 colors.
+The women-running-shoes category held 213 items over 5 pages. The Sale page sorted by price, low to high, held
+5,453 items, led by Sock Holders for Soccer Shin Guards at $5, standard
+price $7, "25%" as shown. Article B75806 opened the Samba OG Shoes
+(model SAMBAU2312) in Cloud White / Core Black / gum at $100, not on
+sale, with the badge "Best selling gift", a maximum order of 12, 28
+sizes each with its SKU and GTIN, and 26 other colors. Its
+availability read 14 sizes at "15+" online (capped), one size (M 11.5
+/ W 12.5) with exactly 4 units online and 13 sizes not available. The
+model's reviews read a total of 4,233, the 10 newest attached. ZIP
+90012 found 13 adidas stores, nearest the adidas Store Glendale at
+9.073 km, and at the adidas Outlet Store Commerce, Citadel Outlets
+(store 9990004026) size M 7 / W 8 of the Samba OG (SKU B75806_590)
+read "LOW_ON_STOCK" with exactly 2 units. Failed calls and refused
+inputs are not charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -13705,6 +13803,7 @@ Scavio works with popular AI/LLM frameworks:
 | Scheels (`scheels`) | `search`, `category`, `brand`, `product`, `store_stock`, `stores`, `reviews`, `suggestions`; scheels.com, one US store, USD (`country` `us`); prices and regular prices as shown by Scheels; `search`, `category` (by `slug` or `url`, optional `brand`) and `brand` (by `brand`, optional `category`) the first 24 items of a grid only, four sorts and `on_sale` (no other filters); `product` by `product_id`, `sku` or `url` with every variant's SKU, UPC and the site's exact `online_units`; `store_stock` the site's exact units of each variant per Scheels store, by `sku`, `store`, `state` or nearest a `zip`; `stores` every store, by `state` or nearest a `zip`; `reviews` the rollup and up to 63 reviews, no reviewer names; `suggestions` the search box's terms and products | 1 each |
 | Blain's Farm & Fleet (`farmandfleet`) | `search`, `category`, `deals`, `product`, `store_stock`, `stores`; farmandfleet.com, one US store, USD (`country` `us`); prices as shown by Blain's Farm & Fleet with the site's own `price_label` (a price the site hides on the page is never returned: `price_hidden`, `map_safe_price`); `search`, `category` (by `slug` or `url`) and `deals` (by `offer`: `clearance`, `on_sale`, `rewards_offer`, `special_offer`, `free_shipping`) 60 a page, six sorts and `filters` as a dict of `facets[].param` to a plain-text value or list of values from `facets` (sent unchanged); `product` by `blain_number` or `url` with Blain's exact online units, variants, up to the 10 newest reviews and the site's own popularity figures as shown; `store_stock` by `store` with `blain_number`, `url` or `query`: Blain's exact units on hand, pickup units and the aisle at that store; `stores` every store, by `state` or nearest a `zip` | 2 each |
 | TackleDirect (`tackledirect`) | `search`, `product`, `product_group`, `reviews`, `suggestions`; tackledirect.com, one US online store, USD (`country` `us`); prices, MSRP and Was prices as shown by TackleDirect with the site's own `price_label` and "% Off" text (Scavio computes no saving); `search` 50 a page (page 1 shows 49), seven sorts and `filters` as a dict of `facets[].param` to a plain-text value, a list of values or a range (`"low-high"` or `{low, high}`) from `facets`, `query` optional with `filters`; sale items are a filter, no category endpoint; `product` by `url` or `sku` with UPC, MPN, GTIN, stock flags and the site's stock words, no unit counts; `product_group` by `url`: each model's SKU, price and availability; `reviews` by `url`: the rollup and the first 10 reviews only, no reviewer names; `suggestions` the search box's terms; members-only items and member prices never returned | 1 each |
+| adidas (`adidas`) | `search`, `category`, `deals`, `product`, `availability`, `reviews`, `stores`, `store_stock`; adidas.com, the US store, USD (`country` `us`); prices as shown by adidas (standard price, sale price and the site's own sale percentage; Scavio computes no saving; member and app-only prices never returned as a price); `search`, `category` (by `path` or `url`) and `deals` (the Sale page) 48 a page, the site's sorts and `filters` as a dict of `facets[].options[].param` to a value or list of values from `facets`; `product` by `article` or `url` with every size's SKU and GTIN and the site's launch flags; `availability` adidas' own online units per size, exact below 15, `online_units_text` "15+" with `online_units_capped` at the site's cap; `reviews` by `model`, 1 to 10 a call with `offset` paging, no reviewer names; `stores` up to 20 nearest a `zip` or a point; `store_stock` by `store_id` and `sku`: adidas' exact units of one size at one store | 2 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -14018,6 +14117,17 @@ for field-level details.
   the rollup and the first 10 reviews only. The request timeout is
   raised to at least 180s on `product_group`; every other method keeps
   the client's own timeout. No other method changed.
+- **New namespace** (sync and async), 8 endpoints: `adidas` (adidas:
+  search, category, deals, product, availability, reviews, stores,
+  store_stock; 2 credits each). adidas.com, the US store, USD; prices
+  as shown by adidas; `search`, `category` and `deals` (the Sale page)
+  return 48 items a page with the site's sorts and its own `filters`;
+  `product` gives every size's SKU and GTIN; `availability` gives
+  adidas' own online units per size (exact below 15, "15+" with
+  `online_units_capped` at the site's cap); `reviews` pages a model's
+  reviews 10 at a time; `stores` lists the nearest adidas stores;
+  `store_stock` gives adidas' exact units of one size at one store.
+  Every method keeps the client's own timeout. No other method changed.
 
 ### Changed in 0.121.0
 
