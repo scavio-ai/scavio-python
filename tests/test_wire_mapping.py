@@ -27024,3 +27024,432 @@ def test_gap18_yeti_docstrings_state_the_credits(module):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
         assert "YETI (www.yeti.com and www.yeti.ca, the brand's own store)" in doc, method
+
+
+# --- gap batch 18 2026-12-07: sharkninja (SharkNinja, sharkninja.com + its country stores) ---
+
+GAP18_SKN = {
+    "search": "search",
+    "category": "category",
+    "product": "product",
+    "variant": "variant",
+    "suggestions": "suggestions",
+    "reviews": "reviews",
+}
+GAP18_SKN_SLOW = {"reviews"}
+GAP18_SKN_ONE_OF = {
+    "sharkninja_category": (("path", "url"),),
+    "sharkninja_product": (("pid", "url"),),
+    "sharkninja_reviews": (("pid", "url"),),
+}
+GAP18_SKN_COUNTRY = 'Optional[Literal["us", "ca", "gb", "de", "fr", "pl", "mx"]]'
+GAP18_SKN_LANGUAGE = 'Optional[Literal["en", "fr", "de", "pl", "es"]]'
+GAP18_SKN_SORTS = (
+    'Optional[Literal["best_match", "price_asc", "price_desc", "top_sellers", "highest_rated", '
+    '"most_popular"]]'
+)
+GAP18_SKN_FILTERS = "Optional[dict[str, Union[str, float, list[Union[str, float]]]]]"
+
+
+def test_gap18_sharkninja_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 180 s floor on reviews only, one_of, copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "sharkninja"}
+    assert sorted(eps) == sorted(GAP18_SKN)
+    for method, segment in GAP18_SKN.items():
+        ep = eps[method]
+        assert ep.key == f"sharkninja_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/sharkninja/{segment}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        if method in GAP18_SKN_SLOW:
+            assert ep.min_timeout == 180.0, ep.key
+            assert "usually takes 20 to 60 s, up to about 180 s" in ep.summary
+        else:
+            assert ep.min_timeout is None, ep.key
+            assert "usually takes" not in ep.summary, ep.key
+        if method != "suggestions":
+            assert "a call that fails at the source is answered as an unbilled 502" in (
+                ep.summary.lower()
+            ), ep.key
+        one_of = GAP18_SKN_ONE_OF.get(ep.key, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset|data sets?|machine learning)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        for word in (
+            "official",
+            "sharkninja api",
+            "affiliat",
+            "bargain",
+            "you save",
+            "hurry",
+            "limited time",
+            "cheap",
+            "market value",
+            "real price",
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "allow 180",
+            "browser",
+            "render",
+            "cookie",
+            "proxy",
+            "pool",
+            "shopify",
+            "salesforce",
+            "demandware",
+            "bazaarvoice",
+            "geocode",
+            "scrape.do",
+            "reviewer name:",
+        ):
+            assert word not in text, (ep.key, word)
+        assert (
+            "sharkninja (www.sharkninja.com and its country stores, where shark and ninja are "
+            "sold on one site)"
+        ) in text, ep.key
+        assert "scavio fetches the public page on request" in text, ep.key
+        assert "failed calls and refused inputs are not charged" in text, ep.key
+        params = {p.name: p for p in ep.params}
+        if method == "reviews":
+            assert params["country"].annotation == 'Optional[Literal["us"]]', ep.key
+            assert params["language"].annotation == 'Optional[Literal["en"]]', ep.key
+        else:
+            assert params["country"].annotation == GAP18_SKN_COUNTRY, ep.key
+            assert params["language"].annotation == GAP18_SKN_LANGUAGE, ep.key
+        if method in ("search", "category", "product", "variant"):
+            assert "prices are as shown by sharkninja" in text, ep.key
+            assert "savings are never computed" in text, ep.key
+    for method in ("search", "category"):
+        grid = eps[method].summary
+        assert "16 items per page" in grid, method
+        assert (
+            "facets [{id, name, options [{value, label, selected, min_price, max_price}]}], "
+            "sorts [{id, label}], notes"
+        ) in grid, method
+        assert "colors [{value, name, variant_id, selectable}]" in grid, method
+    search = eps["search"].summary
+    assert "no per-option counts" in search
+    assert "A filter value the site did not apply is a charged 404" in search
+    assert "landing_url" in search
+    assert "A path the store does not have is a charged 404" in eps["category"].summary
+    product = eps["product"].summary
+    assert "Stock is not returned here: call variant" in product
+    assert "variants [{sku, name, color, price, currency, url, image}]" in product
+    assert "SharkNinja shows no unit counts or UPCs" in product
+    assert "can be in English, as the site shows them" in product
+    assert "Reviewer names are never returned" in product
+    variant = eps["variant"].summary
+    for field in (
+        "members_only, available, availability_messages, in_stock_date, limited_stock, "
+        "ready_to_order, online, discontinued, coming_soon, subscription_available, "
+        "min_order_quantity, max_order_quantity",
+        "colors [{value, name, selected, selectable, variant_id, hex}]",
+        "details [{label, value}]",
+        "SharkNinja shows no unit counts, UPCs or store stock",
+        "An item sold to signed-in members only carries no price",
+        "A variant the store does not offer is a charged 404",
+    ):
+        assert field in variant, field
+    suggestions = eps["suggestions"].summary
+    assert (
+        "products [{pid, name, url, price, list_price, price_text, list_price_text}]"
+        in suggestions
+    )
+    assert "categories [{name, url}], terms, notes" in suggestions
+    reviews = eps["reviews"].summary
+    assert "The first 8 in the site's order" in reviews
+    assert "Later pages of reviews are not available" in reviews
+    assert "Reviewer names, nicknames, ids and locations are never returned" in reviews
+    assert "brand_response {text, date}" in reviews
+    assert "photo_review_total, photo_review_count, photo_reviews, notes" in reviews
+    assert "US store" in reviews
+
+
+def test_gap18_sharkninja_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "sharkninja"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def pos(ep):
+        return [p.name for p in ep.positional_optional_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    grid = {
+        "sort",
+        "page",
+        "brand",
+        "filters",
+        "min_price",
+        "max_price",
+        "country",
+        "language",
+    }
+    assert req(eps["search"]) == ["query"]
+    assert req(eps["suggestions"]) == ["query"]
+    assert req(eps["variant"]) == ["variant_id"]
+    for method in ("category", "product", "reviews"):
+        assert req(eps[method]) == [], method
+    assert pos(eps["search"]) == []
+    assert pos(eps["category"]) == ["path"]
+    assert pos(eps["product"]) == ["pid"]
+    assert pos(eps["variant"]) == []
+    assert pos(eps["suggestions"]) == []
+    assert pos(eps["reviews"]) == ["pid"]
+    assert names(eps["search"]) == {"query"} | grid
+    assert names(eps["category"]) == {"path", "url"} | grid
+    assert names(eps["product"]) == {"pid", "url", "country", "language"}
+    assert names(eps["variant"]) == {"variant_id", "country", "language"}
+    assert names(eps["suggestions"]) == {"query", "country", "language"}
+    assert names(eps["reviews"]) == {"pid", "url", "country", "language"}
+    for ep in eps.values():
+        for p in ep.params:
+            assert p.wire_field == p.name, (ep.key, p.name)
+    for method in ("search", "category"):
+        ep = eps[method]
+        assert ann(ep, "sort") == GAP18_SKN_SORTS, method
+        assert ann(ep, "page") == "Optional[int]", method
+        assert ann(ep, "brand") == 'Optional[Literal["shark", "ninja"]]', method
+        assert ann(ep, "filters") == GAP18_SKN_FILTERS, method
+        assert ann(ep, "min_price") == "Optional[float]", method
+        assert ann(ep, "max_price") == "Optional[float]", method
+    assert ann(eps["search"], "query") == "str"
+    assert ann(eps["suggestions"], "query") == "str"
+    assert ann(eps["category"], "path") == "Optional[str]"
+    assert ann(eps["product"], "pid") == "Optional[Union[str, int]]"
+    assert ann(eps["reviews"], "pid") == "Optional[Union[str, int]]"
+    assert ann(eps["variant"], "variant_id") == "Union[str, int]"
+
+
+SKN_PID = "AF181"
+SKN_URL = "https://www.sharkninja.com/ninja-air-fryer-pro-xl-6-in-1/AF181.html"
+SKN_DE_PID = "DZ300EU"
+SKN_REVIEW_PID = "BC151WH"
+SKN_CAT = "/kitchen/small-kitchen-appliances"
+SKN_CAT_URL = "https://www.sharkninja.com/vacuums-air-care/vacuum-cleaners"
+SKN_VARIANT = "AF181SD"
+GAP18_SKN_WIRE = [
+    ("search", {"query": "air fryer"}, {"query": "air fryer"}),
+    (
+        "search",
+        {"query": "air fryer", "filters": {"classificationSubSubCategory": "Air Fryers"}},
+        {"query": "air fryer", "filters": {"classificationSubSubCategory": "Air Fryers"}},
+    ),
+    (
+        "search",
+        {
+            "query": "vacuum",
+            "sort": "top_sellers",
+            "page": 2,
+            "brand": "shark",
+            "filters": {"color": ["Black", "White"]},
+            "min_price": 100,
+            "max_price": 300.5,
+            "country": "ca",
+            "language": "fr",
+        },
+        {
+            "query": "vacuum",
+            "sort": "top_sellers",
+            "page": 2,
+            "brand": "shark",
+            "filters": {"color": ["Black", "White"]},
+            "min_price": 100,
+            "max_price": 300.5,
+            "country": "ca",
+            "language": "fr",
+        },
+    ),
+    ("category", {"path": SKN_CAT}, {"path": SKN_CAT}),
+    (
+        "category",
+        {"path": SKN_CAT, "sort": "price_desc", "page": 2, "brand": "ninja", "country": "gb"},
+        {"path": SKN_CAT, "sort": "price_desc", "page": 2, "brand": "ninja", "country": "gb"},
+    ),
+    ("category", {"url": SKN_CAT_URL}, {"url": SKN_CAT_URL}),
+    ("product", {"pid": SKN_PID}, {"pid": SKN_PID}),
+    (
+        "product",
+        {"pid": SKN_DE_PID, "country": "de", "language": "de"},
+        {"pid": SKN_DE_PID, "country": "de", "language": "de"},
+    ),
+    ("product", {"url": SKN_URL}, {"url": SKN_URL}),
+    ("variant", {"variant_id": SKN_VARIANT}, {"variant_id": SKN_VARIANT}),
+    (
+        "variant",
+        {"variant_id": SKN_VARIANT, "country": "mx", "language": "es"},
+        {"variant_id": SKN_VARIANT, "country": "mx", "language": "es"},
+    ),
+    ("suggestions", {"query": "blend"}, {"query": "blend"}),
+    (
+        "suggestions",
+        {"query": "odkurzacz", "country": "pl", "language": "pl"},
+        {"query": "odkurzacz", "country": "pl", "language": "pl"},
+    ),
+    ("reviews", {"pid": SKN_REVIEW_PID}, {"pid": SKN_REVIEW_PID}),
+    (
+        "reviews",
+        {"url": SKN_URL, "country": "us", "language": "en"},
+        {"url": SKN_URL, "country": "us", "language": "en"},
+    ),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs", "body"), GAP18_SKN_WIRE)
+def test_gap18_sharkninja_wire(method, kwargs, body, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.sharkninja, method)(**kwargs)
+    timeout = 180.0 if method in GAP18_SKN_SLOW else 30.0
+    assert seen == [(f"/api/v1/sharkninja/{GAP18_SKN[method]}", body, timeout)]
+
+
+def test_gap18_sharkninja_every_endpoint_has_a_wire_case():
+    assert {m for m, _, _ in GAP18_SKN_WIRE} == set(GAP18_SKN)
+
+
+def test_gap18_sharkninja_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    sn = ScavioClient(api_key="sk_test").sharkninja
+    sn.search("air fryer", sort="price_asc")
+    sn.category(SKN_CAT, page=2)
+    sn.product(SKN_PID)
+    sn.variant(SKN_VARIANT)
+    sn.suggestions("blend")
+    sn.reviews(SKN_REVIEW_PID)
+    assert seen == [
+        ("/api/v1/sharkninja/search", {"query": "air fryer", "sort": "price_asc"}),
+        ("/api/v1/sharkninja/category", {"path": SKN_CAT, "page": 2}),
+        ("/api/v1/sharkninja/product", {"pid": SKN_PID}),
+        ("/api/v1/sharkninja/variant", {"variant_id": SKN_VARIANT}),
+        ("/api/v1/sharkninja/suggestions", {"query": "blend"}),
+        ("/api/v1/sharkninja/reviews", {"pid": SKN_REVIEW_PID}),
+    ]
+
+
+def test_gap18_sharkninja_requires_and_one_of():
+    sn = ScavioClient(api_key="sk_test").sharkninja
+    with pytest.raises(TypeError):
+        sn.search()
+    with pytest.raises(TypeError):
+        sn.suggestions()
+    with pytest.raises(TypeError):
+        sn.variant()
+    with pytest.raises(TypeError):
+        sn.search("air fryer", "price_asc")  # sort is keyword-only
+    with pytest.raises(TypeError):
+        sn.product(SKN_PID, "de")  # country is keyword-only
+    with pytest.raises(TypeError):
+        sn.variant(SKN_VARIANT, "mx")  # country is keyword-only
+    with pytest.raises(ScavioError):
+        sn.category()
+    with pytest.raises(ScavioError):
+        sn.category(SKN_CAT, url=SKN_CAT_URL)
+    with pytest.raises(ScavioError):
+        sn.product()
+    with pytest.raises(ScavioError):
+        sn.product(country="de")
+    with pytest.raises(ScavioError):
+        sn.product(SKN_PID, url=SKN_URL)
+    with pytest.raises(ScavioError):
+        sn.reviews()
+    with pytest.raises(ScavioError):
+        sn.reviews(SKN_REVIEW_PID, url=SKN_URL)
+
+
+def test_gap18_sharkninja_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    sn = AsyncScavioClient(api_key="sk_test").sharkninja
+    asyncio.run(sn.search("air fryer", filters={"classificationSubSubCategory": "Air Fryers"}))
+    asyncio.run(sn.category(url=SKN_CAT_URL))
+    asyncio.run(sn.product(SKN_DE_PID, country="de", language="de"))
+    asyncio.run(sn.variant(SKN_VARIANT))
+    asyncio.run(sn.suggestions("blend"))
+    asyncio.run(sn.reviews(url=SKN_URL))
+    assert seen == [
+        (
+            "/api/v1/sharkninja/search",
+            {"query": "air fryer", "filters": {"classificationSubSubCategory": "Air Fryers"}},
+            30.0,
+        ),
+        ("/api/v1/sharkninja/category", {"url": SKN_CAT_URL}, 30.0),
+        (
+            "/api/v1/sharkninja/product",
+            {"pid": SKN_DE_PID, "country": "de", "language": "de"},
+            30.0,
+        ),
+        ("/api/v1/sharkninja/variant", {"variant_id": SKN_VARIANT}, 30.0),
+        ("/api/v1/sharkninja/suggestions", {"query": "blend"}, 30.0),
+        ("/api/v1/sharkninja/reviews", {"url": SKN_URL}, 180.0),
+    ]
+
+
+def test_gap18_sharkninja_keeps_a_longer_client_timeout(monkeypatch):
+    seen: list[float] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(timeout)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    sn = ScavioClient(api_key="sk_test", timeout=300.0).sharkninja
+    sn.search("air fryer")
+    sn.category(SKN_CAT)
+    sn.product(SKN_PID)
+    sn.variant(SKN_VARIANT)
+    sn.suggestions("blend")
+    sn.reviews(SKN_REVIEW_PID)
+    assert seen == [300.0] * 6
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap18_sharkninja_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_SharkninjaNamespace", None) or mod._AsyncSharkninjaNamespace
+    for method in GAP18_SKN:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert (
+            "SharkNinja (www.sharkninja.com and its country stores, where Shark and Ninja are "
+            "sold on one site)"
+        ) in doc, method

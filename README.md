@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -209,6 +209,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | On Search, Categories, Products and Stores (4 endpoints) | Yes | No | No | No |
 | Under Armour Search, Products, Reviews, Stores and Store (5 endpoints) | Yes | No | No | No |
 | YETI Search, Categories, Products, Variants, Suggestions, Reviews and Stores (7 endpoints) | Yes | No | No | No |
+| SharkNinja Search, Categories, Products, Variants, Suggestions and Reviews (6 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -13976,6 +13977,107 @@ stores (27 in the US and Calgary), and YETI Houston gave its
 Westheimer Road address, phone and weekly hours. Failed calls and
 refused inputs are not charged; a not-found is charged.
 
+### 237. Home appliances -- SharkNinja search, categories, products, variants, suggestions and reviews
+
+SharkNinja (sharkninja.com and its country stores; Shark and Ninja are
+sold on one site, and `brand` `shark` or `ninja` is the site's own
+brand filter). `search`, `category`, `product`, `variant` and
+`suggestions` answer on seven stores, each in its own currency and
+language: `country` `us` (the default, USD), `ca` (CAD, `language`
+`en` or `fr`), `gb` (GBP), `de` (EUR, German), `fr` (EUR, French), `pl`
+(PLN, Polish) and `mx` (MXN, Spanish). `reviews` is US only. Other
+SharkNinja storefronts are not offered. `search` returns the site's
+search results for the words typed and `category` one category page by
+`path` (such as `/kitchen/small-kitchen-appliances`, as breadcrumbs
+link it; a `/fr` path is the Canadian store in French) or link: 16
+items a page (`page` 1 to 60), the site's total, its own filters in
+`facets` (no per-option counts) and its sorts (`best_match`,
+`price_asc`, `price_desc` on every store; `top_sellers` on `ca`, `pl`
+and `mx`, `highest_rated` on `ca` and `pl`, `most_popular` on `mx`;
+omit `sort` for the site's own order). `filters` is a dict of
+`facets[].id` to one `facets[].options[].value` or a list of them,
+exactly as returned, up to 6 with `brand` (for example
+`{"classificationSubSubCategory": "Air Fryers"}`); a price band goes in
+`min_price` / `max_price`. A filter value the site did not apply is a
+charged 404; when the site shows no results the list is empty. Each
+item carries its `pid`, name, model, the price and struck price as
+shown by SharkNinja, the site's badges and promotion texts and its
+color swatches with each color's `variant_id`. `product` by `pid` or
+link gives the variant shown with its price and struck price, every
+color it comes in with its own price, breadcrumbs, what is in the box,
+the review widget's rating and count and the 8 reviews the page lists
+(on the stores outside the US those can be in English, as the site
+shows them). `product` returns no stock: call `variant` for
+availability. `variant` (by `variant_id`, a model number such as
+`AF181SD`) gives one color: price, struck price, the site's own stock
+flag and message (such as "Out of Stock"), the back-in-stock date
+exactly as shown, the low-stock, discontinued and coming-soon flags,
+the order quantity limits, promotion texts, warranty and the product
+details. SharkNinja shows no unit counts, UPCs or store stock. An item
+sold to signed-in members only carries no price. `suggestions` gives
+the search box's top products with the price text it shows, categories
+and popular searches. `reviews` (by `pid` or link) gives the site's own
+totals (total ratings, listed reviews, average, distribution,
+recommendation counts, sub-rating averages, question and answer
+counts), the first 8 reviews in the site's order and the reviews with
+photos it loads (up to 50), each with the site's incentivized-review
+and verified-buyer badges and SharkNinja's own reply; later pages are
+not available and reviewer names and locations are never returned.
+Scavio computes no saving. Namespace `sharkninja`, 6 endpoints:
+`search`, `category`, `product`, `variant`, `suggestions`, `reviews`.
+Credits: 1 per call on every endpoint and market. `reviews` usually
+takes 20 to 60 seconds, up to about 180. The request timeout is raised
+to at least 180s on `reviews`; `search`, `category`, `product`,
+`variant` and `suggestions` keep the client's own timeout. See the
+[SharkNinja API
+page](https://scavio.dev/sharkninja-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/sharkninja-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+sn = client.sharkninja
+found = sn.search("air fryer", filters={"classificationSubSubCategory": "Air Fryers"})["data"]
+print(found["total"], found["has_more"], [f["id"] for f in found["facets"]][:5])
+for item in found["items"][:3]:
+    print(item["pid"], item["name"], item["price"], item["price_max"], item["list_price"])
+kitchen = sn.category("/kitchen/small-kitchen-appliances", sort="price_desc")["data"]
+print(kitchen["total"], [(i["name"], i["price"], i["list_price"]) for i in kitchen["items"][:3]])
+fryer = sn.product("AF181")["data"]
+print(fryer["name"], fryer["price"], fryer["list_price"], fryer["badges"], fryer["rating"])
+print([(v["sku"], v["color"], v["price"]) for v in fryer["variants"]])
+gold = sn.variant("AF181SD")["data"]
+print(gold["price"], gold["available"], gold["availability_messages"], gold["in_stock_date"])
+# Germany: the same method with country="de" (EUR, German).
+dual = sn.product("DZ300EU", country="de")["data"]
+print(dual["currency"], dual["name"], dual["price"], dual["list_price"], dual["rating"])
+hints = sn.suggestions("blend")["data"]
+print(hints["terms"], [p["pid"] for p in hints["products"]], [c["name"] for c in hints["categories"]])
+reviews = sn.reviews("BC151WH")["data"]
+print(reviews["total_reviews"], reviews["listed_reviews"], reviews["average_rating"], reviews["rating_distribution"])
+print([(r["rating"], r["submitted_at"], r["incentivized"]) for r in reviews["reviews"][:3]], reviews["photo_review_total"])
+```
+
+Captured in December 2026: "air fryer" on sharkninja.com, filtered to
+the site's "Air Fryers" category, held 153 items with 9 filter boxes,
+led by the Ninja 6.5-QT Air Fryer Pro (AF181) from $119.99 to $179.99
+across its colors. The /kitchen/small-kitchen-appliances category,
+sorted by price from high to low, listed 332 items, led by a Ninja
+Crispi countertop microwave and air fryer at $449.99. The Air Fryer Pro
+(AF181) read $119.99 with a $179.99 struck price and the site's "Sale"
+badge, in 2 colors (Black at $119.99, Stone Gold at $179.99), rated 4.7
+from 604 ratings. Its Stone Gold variant (AF181SD) read $179.99, "Out
+of Stock" with a back-in-stock date of "Mon Dec 07 2026" and an order
+limit of 3. On sharkninja.de, the Ninja Dual Zone Heißluftfritteuse
+7,6 L (DZ300EU), in German, read 129.99 EUR with a 199.99 EUR struck
+price, rated 4.8 from 9,381 ratings. The search box suggested 3 products, 3 categories
+and 3 popular searches for "blend". The Ninja Blast portable blender
+(BC151WH) read 2,221 total ratings, 2,205 listed reviews and an average
+of 4.3, 1,603 of them five stars, with 201 photo reviews. Failed calls
+and refused inputs are not charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -14299,6 +14401,7 @@ Scavio works with popular AI/LLM frameworks:
 | On (`onrunning`) | `search`, `category`, `product`, `stores`; on.com, the On running brand's own store; `product` in `us` (the default), `de`, `jp`, `gb`, `ca` (French), `kr` and `au`, each in its own currency and language (color and style names stay in English); `search`, `category` and `stores` US only; prices as shown by On (Scavio computes no saving; members-only items keep only the shown price, early-access and app-only items return none); `search` is the site's search box: top 6 products, its total count and up to 8 suggested searches, no paging, sort or filters; `category` (by `path` or `url`, or neither for the whole shop) 55 a page, up to 18 pages, the site's four sorts and `filters` as a dict of `facets[].id` to one value from `facets` (no facet counts); `product` by `path` or `url` with every color and every size's EAN and On's own exact online units; `stores` On's own stores worldwide by `region`, `city` or `query`, no phone numbers; timeout raised to at least 180s on `search` and `category` | 1 each |
 | Under Armour (`underarmour`) | `search`, `product`, `reviews`, `stores`, `store`; underarmour.com, the brand's own store; `search` and `product` in `us` (the default) and `de` (Germany, EUR, in German); `reviews`, `stores` and `store` US only; prices as shown by Under Armour (Scavio computes no saving; members-only items and colors and exclusive SKUs carry no price); `search` 24 a page, up to 100 pages, the site's facets with counts, on the US store the sorts `now_trending` and `price_low_high` and `filters` as a dict of `facets[].id` to one value, up to 3 (the German store: its default order only, no sorts or filters); no category pages; `product` by `path` or `url` with every SKU's UPC and Under Armour's own exact online units; `reviews` the first 10 reviews with the site's totals; `stores` the directory or one `region`; `store` by `store_id` or `url` with the store's published phone and hours; no store stock; timeout raised to at least 180s on `search` | 1 each |
 | YETI (`yeti`) | `search`, `category`, `product`, `variant`, `suggestions`, `reviews`, `stores`; yeti.com and yeti.ca, the brand's own store; `search`, `category`, `product`, `variant` and `suggestions` in `us` (the default, USD, `language` `en` or `es`) and `ca` (CAD, `language` `en` or `fr`); `reviews` and `stores` US only; prices as shown by YETI (Scavio computes no saving; members-only items carry no price); `search` and `category` 32 a page, up to 60 pages, the site's 5 sorts and its facets with counts, `filters` as a dict of `facets[].id` to a value or a list, up to 6, plus `min_price` / `max_price`; `product` by `pid` or `url` with every color and size; `variant` by `variant_id` or `master_id` with `color` / `size`: UPC and the site's own stock status, no unit counts; `suggestions` related searches and top products; `reviews` the newest 8 with the site's totals; `stores` YETI's own stores or one `store_id` with its published phone and hours; timeout raised to at least 180s on `search`, `category` and `reviews` | 1 each |
+| SharkNinja (`sharkninja`) | `search`, `category`, `product`, `variant`, `suggestions`, `reviews`; sharkninja.com and its country stores, Shark and Ninja on one site; `search`, `category`, `product`, `variant` and `suggestions` in `us` (the default, USD), `ca` (CAD, `language` `en` or `fr`), `gb` (GBP), `de` (EUR), `fr` (EUR), `pl` (PLN) and `mx` (MXN), each in its own language; `reviews` US only; prices as shown by SharkNinja (Scavio computes no saving; members-only items carry no price); `search` and `category` 16 a page, up to 60 pages, the site's sorts per store and its facets (no per-option counts), `brand` (`shark` or `ninja`), `filters` as a dict of `facets[].id` to a value or a list, up to 6 with `brand`, plus `min_price` / `max_price`; `product` by `pid` or `url` with every color and its price and the page's 8 reviews, no stock; `variant` by `variant_id`: the site's own stock flag and message and the back-in-stock date as shown, no unit counts or UPCs; `suggestions` top products, categories and popular searches; `reviews` the first 8 with the site's totals and up to 50 photo reviews; timeout raised to at least 180s on `reviews` | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -14680,6 +14783,20 @@ for field-level details.
   `reviews` gives the newest 8 reviews with the site's totals; `stores`
   gives YETI's own stores. The request timeout is raised to at least
   180s on `search`, `category` and `reviews`. No other method changed.
+- **New namespace** (sync and async), 6 endpoints: `sharkninja`
+  (SharkNinja: search, category, product, variant, suggestions,
+  reviews; 1 credit each). sharkninja.com and its country stores, Shark
+  and Ninja on one site: `search`, `category`, `product`, `variant` and
+  `suggestions` in the US, Canada (English or French), the UK, Germany,
+  France, Poland and Mexico, each in its own currency and language;
+  `reviews` on the US store. Prices as shown by SharkNinja; `search` and
+  `category` return the site's sorts per store, its `brand` filter and
+  its own `filters`; `product` gives every color with its price;
+  `variant` gives one color with the site's own stock flag and
+  back-in-stock date (no unit counts); `reviews` gives the first 8
+  reviews with the site's totals and up to 50 photo reviews. The
+  request timeout is raised to at least 180s on `reviews`. No other
+  method changed.
 
 ### Changed in 0.121.0
 

@@ -74149,6 +74149,299 @@ _YETI_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== gap batch 18 2026-12-07: SharkNinja (sharkninja.com and its country stores) ======
+# From the API's own request schema and OpenAPI descriptions (each description is the summary and each schema field
+# description the param doc; the "allow 180 s" sentence, the retry wording and the fetch wording dropped, the speed
+# of the plain pages left out, the credit sentence left to the generated "Costs 1 credit" line): 1 credit per call on
+# every endpoint and market. Markets: search, category, product, variant and suggestions take country us (default,
+# USD), ca (CAD, language en or fr), gb (GBP), de (EUR), fr (EUR), pl (PLN) or mx (MXN), each store in its own
+# language; reviews takes country "us" and language "en" only. search takes query (required), sort (6 values, each
+# store offers its own subset), page (1 to 60, 16 a page), brand (shark or ninja), filters: {facets[].id: one
+# facets[].options[].value or a list of them} up to 6 with brand, and min_price / max_price. category takes path
+# (positional) or url (one_of) and the same grid fields. product and reviews take pid (positional, text or number) or
+# url (one_of). variant takes variant_id (required, text or number). The module prefix is _SKN_ (no other namespace
+# uses it). Timeout floor 180 s on reviews only; search, category, product, variant and suggestions keep the client's
+# own timeout.
+
+_SKN_SITE = (
+    "SharkNinja (www.sharkninja.com and its country stores, where Shark and Ninja are sold on one "
+    "site). Scavio fetches the public page on request."
+)
+_SKN_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_SKN_REVIEWS_SLOW = (
+    "The page usually takes 20 to 60 s, up to about 180 s; a call that fails at the source is "
+    "answered as an unbilled 502."
+)
+_SKN_FAILED = "A call that fails at the source is answered as an unbilled 502."
+_SKN_PRICES = (
+    "Prices are as shown by SharkNinja in the store's currency: the price it sells at today and "
+    "the struck price it shows next to it, with the site's own badges and promotion texts as "
+    "written; savings are never computed."
+)
+_SKN_ITEM = (
+    "pid, name, brand, category, model, url, price, price_max, list_price, badges, promotions, "
+    "features, availability, members_only, colors [{value, name, variant_id, selectable}]"
+)
+_SKN_GRID_RETURNS = (
+    "sort, site_sort, page, page_size, total, has_more, count, brand, filters, min_price, "
+    f"max_price, items [{_SKN_ITEM}], facets [{{id, name, options [{{value, label, selected, "
+    "min_price, max_price}]}], sorts [{id, label}], notes"
+)
+_SKN_MARKETS = (
+    "country us (default: www.sharkninja.com, USD), ca (CAD, language en or fr), gb (GBP), de "
+    "(EUR, German), fr (EUR, French), pl (PLN, Polish) or mx (MXN, Spanish), each store in its "
+    "own currency and language"
+)
+_SKN_COUNTRY = _lit(
+    "country",
+    ("us", "ca", "gb", "de", "fr", "pl", "mx"),
+    "us (default, www.sharkninja.com, USD), ca (CAD, language en or fr), gb (GBP), de (EUR, "
+    "German), fr (EUR, French), pl (PLN, Polish) or mx (MXN, Spanish).",
+)
+_SKN_LANGUAGE = _lit(
+    "language",
+    ("en", "fr", "de", "pl", "es"),
+    "Only the Canadian store has two: en (default) or fr. Every other store has its own language "
+    "(en on us and gb, de on de, fr on fr, pl on pl, es on mx).",
+)
+_SKN_US_ONLY = _lit("country", ("us",), "us (default): the US store.")
+_SKN_EN_ONLY = _lit("language", ("en",), "en (default).")
+_SKN_FILTERS_ANN = "Optional[dict[str, Union[str, float, list[Union[str, float]]]]]"
+
+
+def _skn_grid() -> tuple[Param, ...]:
+    return (
+        _lit(
+            "sort",
+            ("best_match", "price_asc", "price_desc", "top_sellers", "highest_rated", "most_popular"),
+            "One of best_match, price_asc, price_desc, top_sellers, highest_rated, most_popular "
+            "(top_sellers on the Canadian, Polish and Mexican stores, highest_rated on the "
+            "Canadian and Polish stores, most_popular on the Mexican store; omit for the site's "
+            "own default order).",
+        ),
+        _int(
+            "page",
+            "Page number (16 items per page, the site's own page size; default 1, up to 60).",
+        ),
+        _lit("brand", ("shark", "ninja"), "shark or ninja: the site's own brand filter."),
+        Param(
+            "filters",
+            _SKN_FILTERS_ANN,
+            doc=(
+                "The site's own filters: facets[].id of an answer -> one of its "
+                "facets[].options[].value as returned, or a list of them (e.g. "
+                "{'classificationSubSubCategory': 'Air Fryers'}, {'color': ['Black', 'White']}). "
+                "Up to 6 filters, brand included."
+            ),
+        ),
+        _float(
+            "min_price",
+            "Lowest price in the store's currency (the price facet's options carry min_price / "
+            "max_price).",
+        ),
+        _float("max_price", "Highest price."),
+        _SKN_COUNTRY,
+        _SKN_LANGUAGE,
+    )
+
+
+_SKN_PID_DOC = (
+    "A model number: items[].pid of search, variants[].sku of product, or the id that ends a "
+    "product link (e.g. AF181, BC151WH)."
+)
+
+_SHARKNINJA_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="sharkninja_search",
+        namespace="sharkninja",
+        method="search",
+        http="POST",
+        path="/api/v1/sharkninja/search",
+        summary=(
+            f"The results of the site's search box for the words typed on {_SKN_SITE} 16 items "
+            "per page with the site's total, its own filters (brand, category, product type, price "
+            "band, color, collection, features, and more; no per-option counts) and its sorts. "
+            "Page 2 and later carry items, total and sorts; the filters come with page 1. When the "
+            "site answers a search with one of its category pages, landing_url names it. Markets: "
+            f"{_SKN_MARKETS}. Returns store, country, language, currency, query, landing_url, "
+            f"{_SKN_GRID_RETURNS}. A filter value the site did not apply is a charged 404; when "
+            f"the site shows no results the list is empty. {_SKN_PRICES} {_SKN_FAILED} {_SKN_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Words typed into the site's search box, e.g. air fryer.",
+            ),
+            *_skn_grid(),
+        ),
+        credits=1,
+    ),
+    Endpoint(
+        key="sharkninja_category",
+        namespace="sharkninja",
+        method="category",
+        http="POST",
+        path="/api/v1/sharkninja/category",
+        summary=(
+            "One category page by its path (e.g. /vacuums-air-care/vacuum-cleaners or "
+            "/kitchen/small-kitchen-appliances, as breadcrumbs link them) or link on "
+            f"{_SKN_SITE} 16 items per page with the site's total, its filters and its sorts. A "
+            f"/fr path is the Canadian store in French. Markets: {_SKN_MARKETS}. Returns store, "
+            f"country, language, currency, path, url, {_SKN_GRID_RETURNS}. {_SKN_PRICES} A path "
+            f"the store does not have is a charged 404. {_SKN_FAILED} {_SKN_BILL}"
+        ),
+        params=(
+            Param(
+                "path",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A category path as breadcrumbs and the site's menu link it (e.g. "
+                    "/kitchen/small-kitchen-appliances, /fr/... on the Canadian store in French)."
+                ),
+            ),
+            _str("url", "Or a category link on a SharkNinja store."),
+            *_skn_grid(),
+        ),
+        one_of=(("path", "url"),),
+        credits=1,
+    ),
+    Endpoint(
+        key="sharkninja_product",
+        namespace="sharkninja",
+        method="product",
+        http="POST",
+        path="/api/v1/sharkninja/product",
+        summary=(
+            f"One product as its page gives it on {_SKN_SITE} The variant shown with its price "
+            "and struck price, every color it comes in with its own price, the review widget's "
+            "rating and count, and the 8 reviews the page lists (on the stores outside the US "
+            "those reviews can be in English, as the site shows them). Stock is not returned "
+            "here: call variant with a variants[].sku for availability (the page's own product "
+            f"data can lag on stock). Markets: {_SKN_MARKETS}. Returns store, country, language, "
+            "currency, requested, pid, master_id, name, model, brand, url, price, price_max, "
+            "list_price, badges, price_range {min, max}, variants [{sku, name, color, price, "
+            "currency, url, image}], variant_count, breadcrumbs [{name, url}], in_the_box, rating "
+            "{average, count}, reviews [{id, rating, title, text, date_created, date_published, "
+            "incentivized, photo_count}], review_count, images, notes. SharkNinja shows no unit "
+            f"counts or UPCs. {_SKN_PRICES} Reviewer names are never returned. A product the "
+            f"store does not offer is a charged 404. {_SKN_FAILED} {_SKN_BILL}"
+        ),
+        params=(
+            Param("pid", "Optional[Union[str, int]]", positional=True, doc=_SKN_PID_DOC),
+            _str(
+                "url",
+                "Or a product link on a SharkNinja store (its store and language pick the market).",
+            ),
+            _SKN_COUNTRY,
+            _SKN_LANGUAGE,
+        ),
+        one_of=(("pid", "url"),),
+        credits=1,
+    ),
+    Endpoint(
+        key="sharkninja_variant",
+        namespace="sharkninja",
+        method="variant",
+        http="POST",
+        path="/api/v1/sharkninja/variant",
+        summary=(
+            "One variant (a color) of a product as its page shows it when that color is picked "
+            f"on {_SKN_SITE} Price, struck price, the site's own stock flag and message (e.g. Out "
+            "of Stock), the back-in-stock date exactly as it shows it (e.g. Mon Dec 07 2026), its "
+            "low-stock flag, the discontinued and coming-soon flags, the order quantity limits, "
+            "every color with the site's flags, promotion texts, what is in the box, warranty and "
+            "the product details. SharkNinja shows no unit counts, UPCs or store stock. Markets: "
+            f"{_SKN_MARKETS}. Returns store, country, language, currency, requested, variant_id, "
+            "product_type, master_id, name, brand, url, price, price_max, list_price, "
+            "members_only, available, availability_messages, in_stock_date, limited_stock, "
+            "ready_to_order, online, discontinued, coming_soon, subscription_available, "
+            "min_order_quantity, max_order_quantity, promotions, colors [{value, name, selected, "
+            "selectable, variant_id, hex}], options, in_the_box, warranty, details [{label, "
+            f"value}}], images, notes. {_SKN_PRICES} An item sold to signed-in members only "
+            "carries no price. A variant the store does not offer is a charged 404. "
+            f"{_SKN_FAILED} {_SKN_BILL}"
+        ),
+        params=(
+            Param(
+                "variant_id",
+                "Union[str, int]",
+                required=True,
+                doc=(
+                    "A variant's model number: variants[].sku of product, colors[].variant_id of "
+                    "search or variant, or the id that ends a product link (e.g. AF181SD)."
+                ),
+            ),
+            _SKN_COUNTRY,
+            _SKN_LANGUAGE,
+        ),
+        credits=1,
+    ),
+    Endpoint(
+        key="sharkninja_suggestions",
+        namespace="sharkninja",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/sharkninja/suggestions",
+        summary=(
+            "What the site's search box suggests for the words typed so far on "
+            f"{_SKN_SITE} Its top products with their ids and the price text it shows, categories "
+            f"and popular searches. Markets: {_SKN_MARKETS}. Returns store, country, language, "
+            "currency, query, count, product_count, category_count, term_count, products [{pid, "
+            "name, url, price, list_price, price_text, list_price_text}], categories [{name, "
+            f"url}}], terms, notes. {_SKN_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Words typed into the search box so far, e.g. blend.",
+            ),
+            _SKN_COUNTRY,
+            _SKN_LANGUAGE,
+        ),
+        credits=1,
+    ),
+    Endpoint(
+        key="sharkninja_reviews",
+        namespace="sharkninja",
+        method="reviews",
+        http="POST",
+        path="/api/v1/sharkninja/reviews",
+        summary=(
+            f"The reviews of a product as its page loads them on {_SKN_SITE} The first 8 in the "
+            "site's order, the reviews with photos it loads (up to 50) and the site's own totals: "
+            "total ratings, listed reviews, average, rating distribution, recommendation counts, "
+            "sub-rating averages and question and answer counts. Each review carries the site's "
+            "own incentivized-review and verified-buyer badges and SharkNinja's own reply. Later "
+            "pages of reviews are not available. Reviewer names, nicknames, ids and locations are "
+            "never returned. US store (product returns the 8 reviews a product page lists on "
+            "every store). Returns store, country, language, currency, requested, "
+            "review_product_id, total_reviews, listed_reviews, average_rating, "
+            "rating_distribution, recommended_count, not_recommended_count, "
+            "secondary_ratings_averages, question_count, answer_count, count, reviews [{id, "
+            "rating, rating_max, title, text, submitted_at, recommended, product_reviewed, "
+            "language, helpful_votes, unhelpful_votes, verified_purchaser, incentivized, "
+            "syndicated, secondary_ratings, photo_count, brand_response {text, date}}], "
+            "photo_review_total, photo_review_count, photo_reviews, notes. "
+            f"{_SKN_REVIEWS_SLOW} {_SKN_BILL}"
+        ),
+        params=(
+            Param("pid", "Optional[Union[str, int]]", positional=True, doc=_SKN_PID_DOC),
+            _str("url", "Or a product link on www.sharkninja.com."),
+            _SKN_US_ONLY,
+            _SKN_EN_ONLY,
+        ),
+        one_of=(("pid", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -91849,6 +92142,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_ONRUNNING_ENDPOINTS,
     *_UNDERARMOUR_ENDPOINTS,
     *_YETI_ENDPOINTS,
+    *_SHARKNINJA_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -98928,6 +99222,7 @@ NAMESPACES: tuple[str, ...] = (
     "onrunning",
     "underarmour",
     "yeti",
+    "sharkninja",
 )
 
 

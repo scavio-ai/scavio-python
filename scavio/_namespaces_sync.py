@@ -274,6 +274,7 @@ __all__ = [
     "_OnrunningNamespace",
     "_UnderarmourNamespace",
     "_YetiNamespace",
+    "_SharkninjaNamespace",
 ]
 
 class _GoogleNamespace:
@@ -51305,3 +51306,159 @@ class _YetiNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("yeti_stores", {"store_id": store_id, "url": url, "country": country, "language": language}, extra)
+
+class _SharkninjaNamespace:
+    """SharkNinja (sharkninja.com and its country stores, Shark and Ninja on one site): search, category, product, variant, suggestions and reviews endpoints; prices as shown by SharkNinja in the US, Canada (English or French), the UK, Germany, France, Poland and Mexico, each in its own currency and language, search and category pages with the site's sorts and its own filters, one product with every color and its price, one color with the site's own stock flag and back-in-stock date (no unit counts), search box suggestions, and the first 8 reviews with the site's totals and photo reviews (US). 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        sort: Optional[Literal["best_match", "price_asc", "price_desc", "top_sellers", "highest_rated", "most_popular"]] = None,
+        page: Optional[int] = None,
+        brand: Optional[Literal["shark", "ninja"]] = None,
+        filters: Optional[dict[str, Union[str, float, list[Union[str, float]]]]] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        country: Optional[Literal["us", "ca", "gb", "de", "fr", "pl", "mx"]] = None,
+        language: Optional[Literal["en", "fr", "de", "pl", "es"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The results of the site's search box for the words typed on SharkNinja (www.sharkninja.com and its country stores, where Shark and Ninja are sold on one site). Scavio fetches the public page on request. 16 items per page with the site's total, its own filters (brand, category, product type, price band, color, collection, features, and more; no per-option counts) and its sorts. Page 2 and later carry items, total and sorts; the filters come with page 1. When the site answers a search with one of its category pages, landing_url names it. Markets: country us (default: www.sharkninja.com, USD), ca (CAD, language en or fr), gb (GBP), de (EUR, German), fr (EUR, French), pl (PLN, Polish) or mx (MXN, Spanish), each store in its own currency and language. Returns store, country, language, currency, query, landing_url, sort, site_sort, page, page_size, total, has_more, count, brand, filters, min_price, max_price, items [pid, name, brand, category, model, url, price, price_max, list_price, badges, promotions, features, availability, members_only, colors [{value, name, variant_id, selectable}]], facets [{id, name, options [{value, label, selected, min_price, max_price}]}], sorts [{id, label}], notes. A filter value the site did not apply is a charged 404; when the site shows no results the list is empty. Prices are as shown by SharkNinja in the store's currency: the price it sells at today and the struck price it shows next to it, with the site's own badges and promotion texts as written; savings are never computed. A call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Words typed into the site's search box, e.g. air fryer.
+            sort: One of best_match, price_asc, price_desc, top_sellers, highest_rated, most_popular (top_sellers on the Canadian, Polish and Mexican stores, highest_rated on the Canadian and Polish stores, most_popular on the Mexican store; omit for the site's own default order).
+            page: Page number (16 items per page, the site's own page size; default 1, up to 60).
+            brand: shark or ninja: the site's own brand filter.
+            filters: The site's own filters: facets[].id of an answer -> one of its facets[].options[].value as returned, or a list of them (e.g. {'classificationSubSubCategory': 'Air Fryers'}, {'color': ['Black', 'White']}). Up to 6 filters, brand included.
+            min_price: Lowest price in the store's currency (the price facet's options carry min_price / max_price).
+            max_price: Highest price.
+            country: us (default, www.sharkninja.com, USD), ca (CAD, language en or fr), gb (GBP), de (EUR, German), fr (EUR, French), pl (PLN, Polish) or mx (MXN, Spanish).
+            language: Only the Canadian store has two: en (default) or fr. Every other store has its own language (en on us and gb, de on de, fr on fr, pl on pl, es on mx).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("sharkninja_search", {"query": query, "sort": sort, "page": page, "brand": brand, "filters": filters, "min_price": min_price, "max_price": max_price, "country": country, "language": language}, extra)
+
+    def category(
+        self,
+        path: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        sort: Optional[Literal["best_match", "price_asc", "price_desc", "top_sellers", "highest_rated", "most_popular"]] = None,
+        page: Optional[int] = None,
+        brand: Optional[Literal["shark", "ninja"]] = None,
+        filters: Optional[dict[str, Union[str, float, list[Union[str, float]]]]] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        country: Optional[Literal["us", "ca", "gb", "de", "fr", "pl", "mx"]] = None,
+        language: Optional[Literal["en", "fr", "de", "pl", "es"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One category page by its path (e.g. /vacuums-air-care/vacuum-cleaners or /kitchen/small-kitchen-appliances, as breadcrumbs link them) or link on SharkNinja (www.sharkninja.com and its country stores, where Shark and Ninja are sold on one site). Scavio fetches the public page on request. 16 items per page with the site's total, its filters and its sorts. A /fr path is the Canadian store in French. Markets: country us (default: www.sharkninja.com, USD), ca (CAD, language en or fr), gb (GBP), de (EUR, German), fr (EUR, French), pl (PLN, Polish) or mx (MXN, Spanish), each store in its own currency and language. Returns store, country, language, currency, path, url, sort, site_sort, page, page_size, total, has_more, count, brand, filters, min_price, max_price, items [pid, name, brand, category, model, url, price, price_max, list_price, badges, promotions, features, availability, members_only, colors [{value, name, variant_id, selectable}]], facets [{id, name, options [{value, label, selected, min_price, max_price}]}], sorts [{id, label}], notes. Prices are as shown by SharkNinja in the store's currency: the price it sells at today and the struck price it shows next to it, with the site's own badges and promotion texts as written; savings are never computed. A path the store does not have is a charged 404. A call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            path: A category path as breadcrumbs and the site's menu link it (e.g. /kitchen/small-kitchen-appliances, /fr/... on the Canadian store in French).
+            url: Or a category link on a SharkNinja store.
+            sort: One of best_match, price_asc, price_desc, top_sellers, highest_rated, most_popular (top_sellers on the Canadian, Polish and Mexican stores, highest_rated on the Canadian and Polish stores, most_popular on the Mexican store; omit for the site's own default order).
+            page: Page number (16 items per page, the site's own page size; default 1, up to 60).
+            brand: shark or ninja: the site's own brand filter.
+            filters: The site's own filters: facets[].id of an answer -> one of its facets[].options[].value as returned, or a list of them (e.g. {'classificationSubSubCategory': 'Air Fryers'}, {'color': ['Black', 'White']}). Up to 6 filters, brand included.
+            min_price: Lowest price in the store's currency (the price facet's options carry min_price / max_price).
+            max_price: Highest price.
+            country: us (default, www.sharkninja.com, USD), ca (CAD, language en or fr), gb (GBP), de (EUR, German), fr (EUR, French), pl (PLN, Polish) or mx (MXN, Spanish).
+            language: Only the Canadian store has two: en (default) or fr. Every other store has its own language (en on us and gb, de on de, fr on fr, pl on pl, es on mx).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("sharkninja_category", {"path": path, "url": url, "sort": sort, "page": page, "brand": brand, "filters": filters, "min_price": min_price, "max_price": max_price, "country": country, "language": language}, extra)
+
+    def product(
+        self,
+        pid: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us", "ca", "gb", "de", "fr", "pl", "mx"]] = None,
+        language: Optional[Literal["en", "fr", "de", "pl", "es"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product as its page gives it on SharkNinja (www.sharkninja.com and its country stores, where Shark and Ninja are sold on one site). Scavio fetches the public page on request. The variant shown with its price and struck price, every color it comes in with its own price, the review widget's rating and count, and the 8 reviews the page lists (on the stores outside the US those reviews can be in English, as the site shows them). Stock is not returned here: call variant with a variants[].sku for availability (the page's own product data can lag on stock). Markets: country us (default: www.sharkninja.com, USD), ca (CAD, language en or fr), gb (GBP), de (EUR, German), fr (EUR, French), pl (PLN, Polish) or mx (MXN, Spanish), each store in its own currency and language. Returns store, country, language, currency, requested, pid, master_id, name, model, brand, url, price, price_max, list_price, badges, price_range {min, max}, variants [{sku, name, color, price, currency, url, image}], variant_count, breadcrumbs [{name, url}], in_the_box, rating {average, count}, reviews [{id, rating, title, text, date_created, date_published, incentivized, photo_count}], review_count, images, notes. SharkNinja shows no unit counts or UPCs. Prices are as shown by SharkNinja in the store's currency: the price it sells at today and the struck price it shows next to it, with the site's own badges and promotion texts as written; savings are never computed. Reviewer names are never returned. A product the store does not offer is a charged 404. A call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            pid: A model number: items[].pid of search, variants[].sku of product, or the id that ends a product link (e.g. AF181, BC151WH).
+            url: Or a product link on a SharkNinja store (its store and language pick the market).
+            country: us (default, www.sharkninja.com, USD), ca (CAD, language en or fr), gb (GBP), de (EUR, German), fr (EUR, French), pl (PLN, Polish) or mx (MXN, Spanish).
+            language: Only the Canadian store has two: en (default) or fr. Every other store has its own language (en on us and gb, de on de, fr on fr, pl on pl, es on mx).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("sharkninja_product", {"pid": pid, "url": url, "country": country, "language": language}, extra)
+
+    def variant(
+        self,
+        variant_id: Union[str, int],
+        *,
+        country: Optional[Literal["us", "ca", "gb", "de", "fr", "pl", "mx"]] = None,
+        language: Optional[Literal["en", "fr", "de", "pl", "es"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One variant (a color) of a product as its page shows it when that color is picked on SharkNinja (www.sharkninja.com and its country stores, where Shark and Ninja are sold on one site). Scavio fetches the public page on request. Price, struck price, the site's own stock flag and message (e.g. Out of Stock), the back-in-stock date exactly as it shows it (e.g. Mon Dec 07 2026), its low-stock flag, the discontinued and coming-soon flags, the order quantity limits, every color with the site's flags, promotion texts, what is in the box, warranty and the product details. SharkNinja shows no unit counts, UPCs or store stock. Markets: country us (default: www.sharkninja.com, USD), ca (CAD, language en or fr), gb (GBP), de (EUR, German), fr (EUR, French), pl (PLN, Polish) or mx (MXN, Spanish), each store in its own currency and language. Returns store, country, language, currency, requested, variant_id, product_type, master_id, name, brand, url, price, price_max, list_price, members_only, available, availability_messages, in_stock_date, limited_stock, ready_to_order, online, discontinued, coming_soon, subscription_available, min_order_quantity, max_order_quantity, promotions, colors [{value, name, selected, selectable, variant_id, hex}], options, in_the_box, warranty, details [{label, value}], images, notes. Prices are as shown by SharkNinja in the store's currency: the price it sells at today and the struck price it shows next to it, with the site's own badges and promotion texts as written; savings are never computed. An item sold to signed-in members only carries no price. A variant the store does not offer is a charged 404. A call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            variant_id: A variant's model number: variants[].sku of product, colors[].variant_id of search or variant, or the id that ends a product link (e.g. AF181SD).
+            country: us (default, www.sharkninja.com, USD), ca (CAD, language en or fr), gb (GBP), de (EUR, German), fr (EUR, French), pl (PLN, Polish) or mx (MXN, Spanish).
+            language: Only the Canadian store has two: en (default) or fr. Every other store has its own language (en on us and gb, de on de, fr on fr, pl on pl, es on mx).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("sharkninja_variant", {"variant_id": variant_id, "country": country, "language": language}, extra)
+
+    def suggestions(
+        self,
+        query: str,
+        *,
+        country: Optional[Literal["us", "ca", "gb", "de", "fr", "pl", "mx"]] = None,
+        language: Optional[Literal["en", "fr", "de", "pl", "es"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """What the site's search box suggests for the words typed so far on SharkNinja (www.sharkninja.com and its country stores, where Shark and Ninja are sold on one site). Scavio fetches the public page on request. Its top products with their ids and the price text it shows, categories and popular searches. Markets: country us (default: www.sharkninja.com, USD), ca (CAD, language en or fr), gb (GBP), de (EUR, German), fr (EUR, French), pl (PLN, Polish) or mx (MXN, Spanish), each store in its own currency and language. Returns store, country, language, currency, query, count, product_count, category_count, term_count, products [{pid, name, url, price, list_price, price_text, list_price_text}], categories [{name, url}], terms, notes. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Words typed into the search box so far, e.g. blend.
+            country: us (default, www.sharkninja.com, USD), ca (CAD, language en or fr), gb (GBP), de (EUR, German), fr (EUR, French), pl (PLN, Polish) or mx (MXN, Spanish).
+            language: Only the Canadian store has two: en (default) or fr. Every other store has its own language (en on us and gb, de on de, fr on fr, pl on pl, es on mx).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("sharkninja_suggestions", {"query": query, "country": country, "language": language}, extra)
+
+    def reviews(
+        self,
+        pid: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us"]] = None,
+        language: Optional[Literal["en"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The reviews of a product as its page loads them on SharkNinja (www.sharkninja.com and its country stores, where Shark and Ninja are sold on one site). Scavio fetches the public page on request. The first 8 in the site's order, the reviews with photos it loads (up to 50) and the site's own totals: total ratings, listed reviews, average, rating distribution, recommendation counts, sub-rating averages and question and answer counts. Each review carries the site's own incentivized-review and verified-buyer badges and SharkNinja's own reply. Later pages of reviews are not available. Reviewer names, nicknames, ids and locations are never returned. US store (product returns the 8 reviews a product page lists on every store). Returns store, country, language, currency, requested, review_product_id, total_reviews, listed_reviews, average_rating, rating_distribution, recommended_count, not_recommended_count, secondary_ratings_averages, question_count, answer_count, count, reviews [{id, rating, rating_max, title, text, submitted_at, recommended, product_reviewed, language, helpful_votes, unhelpful_votes, verified_purchaser, incentivized, syndicated, secondary_ratings, photo_count, brand_response {text, date}}], photo_review_total, photo_review_count, photo_reviews, notes. The page usually takes 20 to 60 s, up to about 180 s; a call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            pid: A model number: items[].pid of search, variants[].sku of product, or the id that ends a product link (e.g. AF181, BC151WH).
+            url: Or a product link on www.sharkninja.com.
+            country: us (default): the US store.
+            language: en (default).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("sharkninja_reviews", {"pid": pid, "url": url, "country": country, "language": language}, extra)
