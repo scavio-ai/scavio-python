@@ -270,6 +270,7 @@ __all__ = [
     "_AsyncTackledirectNamespace",
     "_AsyncAdidasNamespace",
     "_AsyncCoachNamespace",
+    "_AsyncCrocsNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -50827,3 +50828,93 @@ class _AsyncCoachNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("coach_suggestions", {"query": query, "brand": brand, "country": country}, extra)
+
+class _AsyncCrocsNamespace:
+    """Crocs (crocs.com and its storefronts in Canada in English or French, the UK, Germany, France, the Netherlands, Finland, the pan-European store, Japan, Korea, Australia and Singapore, each in its own currency and language): search, category and product endpoints; prices as shown by Crocs, 24 items a page in the site's sorts with its own filters and counts and a price range, US category pages, and one product with every color and size, its UPC and Crocs' own exact online units. 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: str,
+        *,
+        sort: Optional[Literal["recommended", "price_asc", "price_desc", "newest", "best_sellers", "top_rated"]] = None,
+        page: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, float, bool, list[Union[str, float, bool]]]]] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        country: Optional[Literal["us", "ca", "gb", "de", "fr", "nl", "fi", "eu", "jp", "kr", "au", "sg"]] = None,
+        language: Optional[Literal["en", "fr", "de", "nl", "fi", "ja", "ko"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Keyword search on Crocs (crocs.com and its country storefronts). Scavio fetches the public page on request. 24 items per page, the site's sorts (recommended, price, newest, best sellers, top rated), its filters (style, size, color, Jibbitz compatibility, Jibbitz theme) with counts and a price range. Markets: us (default: crocs.com, USD), ca (crocs.ca, CAD; language en or fr), gb (crocs.co.uk, GBP), de (crocs.de, EUR), fr (crocs.fr, EUR), nl (crocs.nl, EUR), fi (crocs.fi, EUR), eu (crocs.eu, the pan-European storefront in English, EUR), jp (crocs.co.jp, JPY), kr (crocs.co.kr, KRW), au (crocs.com.au, AUD) or sg (crocs.com.sg, SGD); each in the store's own currency and language. Returns query, redirected_to (a keyword the site answers with a category page), category, store, country, language, currency, url, sort, page, page_size, total, total_pages, has_more, count, filters, price_min, price_max, items [product_id, name, brand, url, image, currency, sale_price_low, sale_price_high, regular_price, regular_price_low, regular_price_high, discount_percent, rating_percent, rating_count, badges, promo_text, primary_category, color_count, colors [{color_id, name, url, image}], sizes], facets [{id, name, options [{value, label, count}]}], facet_counts_exact, price_range, sorts, notes. The site stops at 42 pages. Its facet counts are its own and marked approximate (facet_counts_exact false), and a sorted, filtered page can hold fewer items than its own total, as on the site. Exact online units per color and size: product. Prices are as shown by Crocs in the storefront's currency (the site's own sale, regular and list price fields and its own discount percentage); savings are never computed. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, e.g. clog.
+            sort: recommended, price_asc, price_desc, newest, best_sellers or top_rated (default recommended: the site's own order).
+            page: Page number, 24 items per page (default 1, up to 42).
+            filters: The site's own filters: facets[].id of an answer (lifestyle, size, color, jibbitable, jibbitz) -> one or more facets[].options[].value, as returned (e.g. {'color': ['black', 'white']}, {'size': 'W8'}, {'jibbitz': 'Food & Drink'}). Several values of one facet match any of them.
+            price_min: Lowest price, in the storefront's currency.
+            price_max: Highest price, in the storefront's currency.
+            country: The storefront: us (default: crocs.com, USD), ca (crocs.ca, CAD; language en or fr), gb (crocs.co.uk, GBP), de (crocs.de, EUR), fr (crocs.fr, EUR), nl (crocs.nl, EUR), fi (crocs.fi, EUR), eu (crocs.eu, the pan-European storefront in English, EUR), jp (crocs.co.jp, JPY), kr (crocs.co.kr, KRW), au (crocs.com.au, AUD) or sg (crocs.com.sg, SGD).
+            language: The storefront's own language (default); ca also fr (French).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("crocs_search", {"query": query, "sort": sort, "page": page, "filters": filters, "price_min": price_min, "price_max": price_max, "country": country, "language": language}, extra)
+
+    async def category(
+        self,
+        path: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        sort: Optional[Literal["recommended", "price_asc", "price_desc", "newest", "best_sellers", "top_rated"]] = None,
+        page: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, float, bool, list[Union[str, float, bool]]]]] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The items of one category (/c/<path>: e.g. women/footwear, footwear/clogs, sale, jibbitz or jibbitz-deal) on Crocs (crocs.com and its country storefronts). Scavio fetches the public page on request. 24 per page with the same sorts, filters and price range as search. US storefront. Returns path, title, category_id, breadcrumbs, store, country, language, currency, url, sort, page, page_size, total, total_pages, has_more, count, filters, price_min, price_max, items [product_id, name, brand, url, image, currency, sale_price_low, sale_price_high, regular_price, regular_price_low, regular_price_high, discount_percent, rating_percent, rating_count, badges, promo_text, primary_category, color_count, colors [{color_id, name, url, image}], sizes], facets [{id, name, options [{value, label, count}]}], facet_counts_exact, price_range, sorts, notes. The site stops at 42 pages. Its facet counts are its own and marked approximate (facet_counts_exact false), and a sorted, filtered page can hold fewer items than its own total, as on the site. Exact online units per color and size: product. Prices are as shown by Crocs in the storefront's currency (the site's own sale, regular and list price fields and its own discount percentage); savings are never computed. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            path: A category's path as the site links it (/c/<path>), e.g. women/footwear, footwear/clogs, sale, jibbitz or jibbitz-deal.
+            url: Or a category link, e.g. https://www.crocs.com/c/sale?sort=newest (its sort, page, filters and price range are kept unless you send your own).
+            sort: recommended, price_asc, price_desc, newest, best_sellers or top_rated (default recommended: the site's own order).
+            page: Page number, 24 items per page (default 1, up to 42).
+            filters: The site's own filters: facets[].id of an answer (lifestyle, size, color, jibbitable, jibbitz) -> one or more facets[].options[].value, as returned (e.g. {'color': ['black', 'white']}, {'size': 'W8'}, {'jibbitz': 'Food & Drink'}). Several values of one facet match any of them.
+            price_min: Lowest price, in the storefront's currency.
+            price_max: Highest price, in the storefront's currency.
+            country: us (default): crocs.com.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("crocs_category", {"path": path, "url": url, "sort": sort, "page": page, "filters": filters, "price_min": price_min, "price_max": price_max, "country": country}, extra)
+
+    async def product(
+        self,
+        id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        color: Optional[str] = None,
+        country: Optional[Literal["us", "ca", "gb", "de", "fr", "nl", "fi", "eu", "jp", "kr", "au", "sg"]] = None,
+        language: Optional[Literal["en", "fr", "de", "nl", "fi", "ja", "ko"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product as its page gives it on Crocs (crocs.com and its country storefronts). Scavio fetches the public page on request. Every color and size: store, country, language, currency, requested, product_id, name, brand, url, price, list_price, price_max, on_sale, rating, rating_count, badges, gender, silhouette, material_group, primary_category, jibbitz_compatible, jibbitz_charm, simple_product, one_size, back_in_stock_alerts, min_order_quantity, orderable, color_count, size_count, variant_count, colors [{color_id, name, hex, orderable, size_count, image}], sizes [{size, name, orderable}], selected_color, selected_variant, images, variants [{variant_id, color_id, color_name, size, upc, price, list_price, online_units, orderable, back_in_stock_alerts, coming_soon, coming_soon_date, shown_in_search}], notes. online_units is the site's own EXACT count of units available online per color and size; a simple product (e.g. a Jibbitz charm) has no unit count, only orderable. The site's own unit figures are the same across the gb, de, fr, nl, fi and eu storefronts. rating and rating_count are the site's own rating summary; review text is not available. Markets: us (default: crocs.com, USD), ca (crocs.ca, CAD; language en or fr), gb (crocs.co.uk, GBP), de (crocs.de, EUR), fr (crocs.fr, EUR), nl (crocs.nl, EUR), fi (crocs.fi, EUR), eu (crocs.eu, the pan-European storefront in English, EUR), jp (crocs.co.jp, JPY), kr (crocs.co.kr, KRW), au (crocs.com.au, AUD) or sg (crocs.com.sg, SGD). Prices are as shown by Crocs in the storefront's currency (the site's own sale, regular and list price fields and its own discount percentage); savings are never computed. An unknown id, color or size is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: A product id (10001), a color of it (10001-001) or one size (10001-001-M4W6: variants[].variant_id). items[].product_id of search.
+            url: Or a product link, e.g. https://www.crocs.com/p/classic-clog/10001.html (its ?cid= color is kept).
+            color: One color (colors[].color_id, e.g. 001): variants lists that color's sizes only.
+            country: The storefront: us (default: crocs.com, USD), ca (crocs.ca, CAD; language en or fr), gb (crocs.co.uk, GBP), de (crocs.de, EUR), fr (crocs.fr, EUR), nl (crocs.nl, EUR), fi (crocs.fi, EUR), eu (crocs.eu, the pan-European storefront in English, EUR), jp (crocs.co.jp, JPY), kr (crocs.co.kr, KRW), au (crocs.com.au, AUD) or sg (crocs.com.sg, SGD).
+            language: The storefront's own language (default); ca also fr (French).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("crocs_product", {"id": id, "url": url, "color": color, "country": country, "language": language}, extra)

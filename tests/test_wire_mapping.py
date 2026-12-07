@@ -25582,3 +25582,326 @@ def test_gap18_coach_docstrings_state_the_brand_credits(module):
         ), method
         assert "Costs 1 credit. Returns" not in doc, method
         assert "Kate Spade Outlet (brand katespadeoutlet: katespadeoutlet.com)" in doc, method
+
+
+# --- gap batch 18 2026-12-07: crocs ---
+
+GAP18_CRO = {"search": "search", "category": "category", "product": "product"}
+GAP18_CRO_ONE_OF = {
+    "crocs_category": (("path", "url"),),
+    "crocs_product": (("id", "url"),),
+}
+GAP18_CRO_COUNTRIES = (
+    'Optional[Literal["us", "ca", "gb", "de", "fr", "nl", "fi", "eu", "jp", "kr", "au", "sg"]]'
+)
+GAP18_CRO_LANGUAGES = 'Optional[Literal["en", "fr", "de", "nl", "fi", "ja", "ko"]]'
+GAP18_CRO_SORTS = (
+    'Optional[Literal["recommended", "price_asc", "price_desc", "newest", "best_sellers", '
+    '"top_rated"]]'
+)
+GAP18_CRO_FILTERS = "Optional[dict[str, Union[str, float, bool, list[Union[str, float, bool]]]]]"
+
+
+def test_gap18_crocs_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, no timeout floor, one_of groups, copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "crocs"}
+    assert sorted(eps) == sorted(GAP18_CRO)
+    for method, segment in GAP18_CRO.items():
+        ep = eps[method]
+        assert ep.key == f"crocs_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/crocs/{segment}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout is None, ep.key
+        one_of = GAP18_CRO_ONE_OF.get(ep.key, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset|data sets?|machine learning)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        for word in (
+            "official",
+            "crocs api",
+            "affiliat",
+            "bargain",
+            "you save",
+            "hurry",
+            "limited time",
+            "cheap",
+            "market value",
+            "resale value",
+            "real price",
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "usually",
+            "3 to 11",
+            "3 to 9",
+            "browser",
+            "render",
+            "cookie",
+            "proxy",
+            "pool",
+            "warehouse",
+            "index",
+            "embedded",
+            "store locator",
+        ):
+            assert word not in text, (ep.key, word)
+        assert "crocs (crocs.com and its country storefronts)" in text, ep.key
+        assert "scavio fetches the public page on request" in text, ep.key
+        assert "failed calls and refused inputs are not charged" in text, ep.key
+        assert "prices are as shown by crocs" in text, ep.key
+        assert "savings are never computed" in text, ep.key
+        params = {p.name: p for p in ep.params}
+        if method == "category":
+            assert params["country"].annotation == 'Optional[Literal["us"]]', ep.key
+            assert "language" not in params, ep.key
+        else:
+            assert params["country"].annotation == GAP18_CRO_COUNTRIES, ep.key
+            assert params["language"].annotation == GAP18_CRO_LANGUAGES, ep.key
+            assert "crocs.com.sg, SGD" in ep.summary, ep.key
+    for method in ("search", "category"):
+        summary = eps[method].summary
+        assert "facets [{id, name, options [{value, label, count}]}]" in summary, method
+        assert "facet_counts_exact" in summary, method
+        assert "The site stops at 42 pages" in summary, method
+        assert "fewer items than its own total" in summary, method
+        assert "price_range" in summary, method
+    assert "redirected_to" in eps["search"].summary
+    assert "US storefront." in eps["category"].summary
+    assert "breadcrumbs" in eps["category"].summary
+    product = eps["product"].summary
+    for field in (
+        "variants [{variant_id, color_id, color_name, size, upc, price, list_price, "
+        "online_units, orderable, back_in_stock_alerts, coming_soon, coming_soon_date, "
+        "shown_in_search}]",
+        "colors [{color_id, name, hex, orderable, size_count, image}]",
+        "jibbitz_charm",
+        "simple_product",
+        "selected_variant",
+    ):
+        assert field in product, field
+    assert "EXACT count of units available online per color and size" in product
+    assert "no unit count, only orderable" in product
+    assert "the same across the gb, de, fr, nl, fi and eu storefronts" in product
+    assert "review text is not available" in product
+    assert "An unknown id, color or size is a charged 404" in product
+
+
+def test_gap18_crocs_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "crocs"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def pos(ep):
+        return [p.name for p in ep.positional_optional_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    grid = {"sort", "page", "filters", "price_min", "price_max"}
+    assert req(eps["search"]) == ["query"]
+    assert req(eps["category"]) == []
+    assert req(eps["product"]) == []
+    assert pos(eps["search"]) == []
+    assert pos(eps["category"]) == ["path"]
+    assert pos(eps["product"]) == ["id"]
+    assert names(eps["search"]) == {"query", "country", "language"} | grid
+    assert names(eps["category"]) == {"path", "url", "country"} | grid
+    assert names(eps["product"]) == {"id", "url", "color", "country", "language"}
+    for ep in eps.values():
+        for p in ep.params:
+            assert p.wire_field == p.name, (ep.key, p.name)
+    for method in ("search", "category"):
+        ep = eps[method]
+        assert ann(ep, "sort") == GAP18_CRO_SORTS, method
+        assert ann(ep, "page") == "Optional[int]", method
+        assert ann(ep, "filters") == GAP18_CRO_FILTERS, method
+        assert ann(ep, "price_min") == "Optional[float]", method
+        assert ann(ep, "price_max") == "Optional[float]", method
+    assert ann(eps["search"], "query") == "str"
+    assert ann(eps["category"], "path") == "Optional[str]"
+    assert ann(eps["product"], "id") == "Optional[str]"
+    assert ann(eps["product"], "color") == "Optional[str]"
+
+
+CRO_ID = "10001"
+CRO_URL = "https://www.crocs.com/p/classic-clog/10001.html"
+CRO_CAT_URL = "https://www.crocs.com/c/sale?sort=newest"
+GAP18_CRO_WIRE = [
+    ("search", {"query": "clog"}, {"query": "clog"}),
+    (
+        "search",
+        {
+            "query": "clog",
+            "sort": "price_asc",
+            "page": 2,
+            "filters": {"color": ["black", "white"], "jibbitable": True},
+            "price_min": 20,
+            "price_max": 49.99,
+            "country": "us",
+        },
+        {
+            "query": "clog",
+            "sort": "price_asc",
+            "page": 2,
+            "filters": {"color": ["black", "white"], "jibbitable": True},
+            "price_min": 20,
+            "price_max": 49.99,
+            "country": "us",
+        },
+    ),
+    (
+        "search",
+        {"query": "hausschuhe", "country": "de"},
+        {"query": "hausschuhe", "country": "de"},
+    ),
+    (
+        "search",
+        {"query": "sabot", "country": "ca", "language": "fr"},
+        {"query": "sabot", "country": "ca", "language": "fr"},
+    ),
+    (
+        "category",
+        {"path": "women/footwear", "filters": {"lifestyle": "Flip Flops"}},
+        {"path": "women/footwear", "filters": {"lifestyle": "Flip Flops"}},
+    ),
+    (
+        "category",
+        {"path": "jibbitz-deal", "sort": "best_sellers", "page": 3, "country": "us"},
+        {"path": "jibbitz-deal", "sort": "best_sellers", "page": 3, "country": "us"},
+    ),
+    ("category", {"url": CRO_CAT_URL}, {"url": CRO_CAT_URL}),
+    ("product", {"id": CRO_ID}, {"id": CRO_ID}),
+    ("product", {"id": "10001-001-M4W6"}, {"id": "10001-001-M4W6"}),
+    ("product", {"url": CRO_URL, "color": "001"}, {"url": CRO_URL, "color": "001"}),
+    (
+        "product",
+        {"id": "209386", "country": "de", "language": "de"},
+        {"id": "209386", "country": "de", "language": "de"},
+    ),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs", "body"), GAP18_CRO_WIRE)
+def test_gap18_crocs_wire(method, kwargs, body, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.crocs, method)(**kwargs)
+    assert seen == [(f"/api/v1/crocs/{GAP18_CRO[method]}", body, 30.0)]
+
+
+def test_gap18_crocs_every_endpoint_has_a_wire_case():
+    assert {m for m, _, _ in GAP18_CRO_WIRE} == set(GAP18_CRO)
+
+
+def test_gap18_crocs_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    cr = ScavioClient(api_key="sk_test").crocs
+    cr.search("clog", sort="top_rated")
+    cr.category("women/footwear", page=2)
+    cr.product(CRO_ID, color="001")
+    assert seen == [
+        ("/api/v1/crocs/search", {"query": "clog", "sort": "top_rated"}),
+        ("/api/v1/crocs/category", {"path": "women/footwear", "page": 2}),
+        ("/api/v1/crocs/product", {"id": CRO_ID, "color": "001"}),
+    ]
+
+
+def test_gap18_crocs_requires_and_one_of():
+    cr = ScavioClient(api_key="sk_test").crocs
+    with pytest.raises(TypeError):
+        cr.search()
+    with pytest.raises(TypeError):
+        cr.product(CRO_ID, "001")  # color is keyword-only
+    with pytest.raises(ScavioError):
+        cr.category()
+    with pytest.raises(ScavioError):
+        cr.category(sort="price_asc")
+    with pytest.raises(ScavioError):
+        cr.category("sale", url=CRO_CAT_URL)
+    with pytest.raises(ScavioError):
+        cr.product()
+    with pytest.raises(ScavioError):
+        cr.product(country="de")
+    with pytest.raises(ScavioError):
+        cr.product(CRO_ID, url=CRO_URL)
+
+
+def test_gap18_crocs_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    cr = AsyncScavioClient(api_key="sk_test").crocs
+    asyncio.run(cr.search("clog", filters={"size": "W8"}, country="gb"))
+    asyncio.run(cr.category("sale"))
+    asyncio.run(cr.product(url=CRO_URL))
+    assert seen == [
+        (
+            "/api/v1/crocs/search",
+            {"query": "clog", "filters": {"size": "W8"}, "country": "gb"},
+            30.0,
+        ),
+        ("/api/v1/crocs/category", {"path": "sale"}, 30.0),
+        ("/api/v1/crocs/product", {"url": CRO_URL}, 30.0),
+    ]
+
+
+def test_gap18_crocs_keeps_the_client_timeout(monkeypatch):
+    seen: list[float] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(timeout)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    cr = ScavioClient(api_key="sk_test", timeout=60.0).crocs
+    cr.search("clog", country="au")
+    cr.category("sale")
+    cr.product(CRO_ID, country="sg")
+    assert seen == [60.0, 60.0, 60.0]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap18_crocs_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_CrocsNamespace", None) or mod._AsyncCrocsNamespace
+    for method in GAP18_CRO:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert "Crocs (crocs.com and its country storefronts)" in doc, method

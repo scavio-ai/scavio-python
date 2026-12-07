@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -205,6 +205,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | TackleDirect Search, Products, Product Groups, Reviews and Suggestions (5 endpoints) | Yes | No | No | No |
 | adidas Search, Categories, Deals, Products, Availability, Reviews, Stores and Store Stock (8 endpoints) | Yes | No | No | No |
 | Coach and Kate Spade Outlet Search, Categories, Products, Inventory, Store Stock, Stores, Reviews and Suggestions (9 endpoints) | Yes | No | No | No |
+| Crocs Search, Categories and Products (3 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -13615,6 +13616,86 @@ comparable price and `discount_percent` 79, as shown by Kate Spade
 Outlet, with the promotion text "$25 OFF $150+". Failed calls
 and refused inputs are not charged; a not-found is charged.
 
+### 233. Footwear -- Crocs search, categories and products
+
+Crocs (crocs.com and its country storefronts). `country` picks the
+store: `us` (the default: crocs.com, USD), `ca` (crocs.ca, CAD;
+`language` `en` or `fr`), `gb` (GBP), `de`, `fr`, `nl`, `fi` and `eu`
+(crocs.eu, the pan-European store in English) in EUR, `jp` (JPY), `kr`
+(KRW), `au` (AUD) and `sg` (SGD). `search` and `product` answer on
+every store, each in its own currency and language (facet and badge
+text in the local language; many product and color names on the
+European stores stay in English, as the site shows them); `category`
+is US only. Keyword search returns 24 items a page (`page` 1 to 42:
+the site stops at 42 pages) in the site's sorts (`recommended`, the
+site's own order, by default; `price_asc`, `price_desc`, `newest`,
+`best_sellers`, `top_rated`), with the site's own filters and their
+counts in `facets` and `price_min` / `price_max` in the store's
+currency. Send `filters` as a dict of `facets[].id` (`lifestyle`,
+`size`, `color`, `jibbitable`, `jibbitz`) to one
+`facets[].options[].value` or a list of values, exactly as returned
+(for example `{"color": ["black", "white"]}` or `{"size": "W8"}`);
+several values of one facet match any of them. The site marks its
+facet counts as approximate (`facet_counts_exact` false), and a sorted,
+filtered page can hold fewer items than its own total, as on the site.
+`category` by `path` (such as `women/footwear`, `footwear/clogs`,
+`sale` or `jibbitz-deal`) or by link adds the title and breadcrumbs.
+Each item carries its `product_id`, name, the price fields as shown by
+Crocs (`sale_price_low` / `sale_price_high`, `regular_price` and the
+site's own `discount_percent`), the listing's rating summary, badges
+and its colors. `product` by `id` (a product such as `10001`, a color
+such as `10001-001` or one size such as `10001-001-M4W6`) or link, with
+an optional `color`, gives every color and size: each variant's UPC,
+`price`, `list_price`, Crocs' own EXACT `online_units`, the orderable
+flag, the back-in-stock alert flag and any coming-soon date, plus the
+colors with their hex, the sizes, the rating and rating count (the site
+has no review text) and badges. A Jibbitz charm (a simple product)
+carries no unit count, only orderable. The site's own unit figures are
+the same across the `gb`, `de`, `fr`, `nl`, `fi` and `eu` stores.
+Scavio computes no saving. No store locator, store stock, review text,
+suggestions or gender filter are offered. Namespace `crocs`, 3
+endpoints: `search`, `category`, `product`. Credits: 1 per call on
+every endpoint and store. Every method keeps the client's own timeout.
+See the [Crocs API
+page](https://scavio.dev/crocs-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/crocs-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+cr = client.crocs
+found = cr.search("clog")["data"]
+print(found["total"], found["total_pages"], found["facet_counts_exact"], [f["id"] for f in found["facets"]])
+for item in found["items"][:3]:
+    print(item["product_id"], item["name"], item["sale_price_low"], item["regular_price"], item["discount_percent"], item["rating_percent"], item["rating_count"])
+flips = cr.category("women/footwear", filters={"lifestyle": "Flip Flops"})["data"]
+print(flips["title"], flips["total"], [b["name"] for b in flips["breadcrumbs"]], [(i["name"], i["sale_price_low"], i["regular_price"]) for i in flips["items"][:3]])
+clog = cr.product("10001")["data"]
+print(clog["name"], clog["price"], clog["list_price"], clog["rating"], clog["rating_count"], clog["color_count"], clog["size_count"], clog["variant_count"])
+black = cr.product("10001", color="001")["data"]
+print([(v["variant_id"], v["upc"], v["price"], v["online_units"], v["orderable"]) for v in black["variants"][:3]])
+# Germany: the same methods with country="de" (EUR, German).
+de = cr.search("hausschuhe", country="de")["data"]
+print(de["currency"], de["total"], [(i["product_id"], i["name"], i["sale_price_low"]) for i in de["items"][:3]])
+slipper = cr.product("209386", country="de")["data"]
+print(slipper["name"], slipper["price"], slipper["list_price"], slipper["badges"])
+```
+
+Captured in December 2026: "clog" on crocs.com held 393 styles over 17
+pages with 5 filters (facet counts marked approximate), led by the
+Classic Clog (10001) at $30 with a $49.99 regular price as shown by
+Crocs, rated 90% from 28,392 ratings. The women/footwear category
+filtered to Flip Flops held 7 items, led by the Miami Square Flatform
+Flip at $29.99 with a $39.99 regular price. The Classic Clog opened at
+$30 with a $49.99 list price, rated 4.5 from 28,392 ratings, in 24
+colors and 16 sizes over 315 variants; in Black (001), size M4W6
+(variant 10001-001-M4W6) read 9,335 units online at $49.99. On crocs.de, "hausschuhe" held 25 styles over 2 pages, led by
+the Classic Cozzzy Slipper (209386) at 44.99 EUR, which opened at 44.99
+EUR with a 49.99 EUR list price and the badge "Neue Farben". Failed
+calls and refused inputs are not charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -13934,6 +14015,7 @@ Scavio works with popular AI/LLM frameworks:
 | TackleDirect (`tackledirect`) | `search`, `product`, `product_group`, `reviews`, `suggestions`; tackledirect.com, one US online store, USD (`country` `us`); prices, MSRP and Was prices as shown by TackleDirect with the site's own `price_label` and "% Off" text (Scavio computes no saving); `search` 50 a page (page 1 shows 49), seven sorts and `filters` as a dict of `facets[].param` to a plain-text value, a list of values or a range (`"low-high"` or `{low, high}`) from `facets`, `query` optional with `filters`; sale items are a filter, no category endpoint; `product` by `url` or `sku` with UPC, MPN, GTIN, stock flags and the site's stock words, no unit counts; `product_group` by `url`: each model's SKU, price and availability; `reviews` by `url`: the rollup and the first 10 reviews only, no reviewer names; `suggestions` the search box's terms; members-only items and member prices never returned | 1 each |
 | adidas (`adidas`) | `search`, `category`, `deals`, `product`, `availability`, `reviews`, `stores`, `store_stock`; adidas.com, the US store, USD (`country` `us`); prices as shown by adidas (standard price, sale price and the site's own sale percentage; Scavio computes no saving; member and app-only prices never returned as a price); `search`, `category` (by `path` or `url`) and `deals` (the Sale page) 48 a page, the site's sorts and `filters` as a dict of `facets[].options[].param` to a value or list of values from `facets`; `product` by `article` or `url` with every size's SKU and GTIN and the site's launch flags; `availability` adidas' own online units per size, exact below 15, `online_units_text` "15+" with `online_units_capped` at the site's cap; `reviews` by `model`, 1 to 10 a call with `offset` paging, no reviewer names; `stores` up to 20 nearest a `zip` or a point; `store_stock` by `store_id` and `sku`: adidas' exact units of one size at one store | 2 each |
 | Coach (`coach`) | `search`, `category`, `categories`, `product`, `inventory`, `store_stock`, `stores`, `reviews`, `suggestions`; `brand` `coach` (coach.com, the default) or `katespadeoutlet` (katespadeoutlet.com, US); Coach US on every endpoint, Canada (`ca`, `en` or `fr`, CAD) and Australia (`au`, AUD) on `search`, `product` and `inventory` only; prices as shown by the brand's site (`list_price` the comparable price it shows, `discount_percent` its own percentage; Scavio computes no saving; member and early-access prices never returned as a price); `search` 16 a page and `category` (by `path` or `url`) up to 48 a page, the site's sorts and `filters` as a dict of `facets[].id` to a value or list of values from `facets`; `categories` the store's navigation; `product` by `id` or `url` with every color and every variant's UPC; `inventory` the site's exact online units per color and size; `store_stock` the site's exact units of one variant at the stores near a US `zip`, 5 a page; `stores` within `radius` miles of a `zip`; `reviews` by `upc`, up to 100 a call with `offset` paging, no reviewer names; `suggestions` the search box's products and categories | 1 each with `brand` `coach`, 2 each with `katespadeoutlet` |
+| Crocs (`crocs`) | `search`, `category`, `product`; crocs.com (`country` `us`, the default) and the stores `ca` (`en` or `fr`), `gb`, `de`, `fr`, `nl`, `fi`, `eu`, `jp`, `kr`, `au` and `sg`, each in its own currency and language, on `search` and `product`; `category` US only; prices as shown by Crocs (Scavio computes no saving); `search` and `category` (by `path` or `url`) 24 a page, up to 42 pages, the site's sorts, `filters` as a dict of `facets[].id` to a value or list of values from `facets`, and `price_min` / `price_max`; `product` by `id` or `url` (optional `color`) with every color and size, each variant's UPC and Crocs' own exact online units (none for Jibbitz charms) | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -14270,6 +14352,16 @@ for field-level details.
   its exact units of one variant at the stores near a US ZIP code;
   `reviews` pages a style's reviews up to 100 at a time. Every method
   keeps the client's own timeout. No other method changed.
+- **New namespace** (sync and async), 3 endpoints: `crocs` (Crocs:
+  search, category, product; 1 credit each). crocs.com plus the stores in
+  Canada (English or French), the UK, Germany, France, the Netherlands,
+  Finland, the pan-European store, Japan, Korea, Australia and Singapore
+  on `search` and `product`, each in its own currency and language;
+  `category` on crocs.com. Prices as shown by Crocs; `search` and
+  `category` return the site's sorts, its own `filters` and a price
+  range; `product` gives every color and size with Crocs' own exact
+  online units. Every method keeps the client's own timeout. No other
+  method changed.
 
 ### Changed in 0.121.0
 

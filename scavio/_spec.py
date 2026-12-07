@@ -73190,6 +73190,192 @@ _COACH_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== gap batch 18 2026-12-07: Crocs ======
+# From backend src/routes/crocs.ts (each OpenAPI description is the summary and each schema field description the
+# param doc, at gap-wt 3a14af52; the timing sentences dropped, the credit sentence left to the generated "Costs 1
+# credit" line) and src/lib/credit-costs.ts crocsCreditCost: 1 credit per call on every endpoint and market.
+# Markets (country): us (default), ca (language en or fr), gb, de, fr, nl, fi, eu, jp, kr, au, sg on search and
+# product; category takes country "us" only. search and category take sort (6 values), page (1 to 42, 24 a page),
+# filters: {facets[].id: one facets[].options[].value or a list} sent unchanged, price_min and price_max. category takes
+# path (positional) or url (one_of; the server rejects both). product takes id (positional) or url (one_of; the server
+# rejects both) and color. The module prefix is _CRO_ (no other namespace uses it). Every endpoint answers in a few
+# seconds: no timeout floor, the client's own timeout is kept.
+
+_CRO_SITE = (
+    "Crocs (crocs.com and its country storefronts). Scavio fetches the public page on request."
+)
+_CRO_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_CRO_MARKETS = (
+    "us (default: crocs.com, USD), ca (crocs.ca, CAD; language en or fr), gb (crocs.co.uk, GBP), "
+    "de (crocs.de, EUR), fr (crocs.fr, EUR), nl (crocs.nl, EUR), fi (crocs.fi, EUR), eu (crocs.eu, "
+    "the pan-European storefront in English, EUR), jp (crocs.co.jp, JPY), kr (crocs.co.kr, KRW), "
+    "au (crocs.com.au, AUD) or sg (crocs.com.sg, SGD)"
+)
+_CRO_ITEM = (
+    "product_id, name, brand, url, image, currency, sale_price_low, sale_price_high, regular_price, "
+    "regular_price_low, regular_price_high, discount_percent, rating_percent, rating_count, badges, "
+    "promo_text, primary_category, color_count, colors [{color_id, name, url, image}], sizes"
+)
+_CRO_GRID = (
+    "store, country, language, currency, url, sort, page, page_size, total, total_pages, has_more, "
+    f"count, filters, price_min, price_max, items [{_CRO_ITEM}], facets [{{id, name, options "
+    "[{value, label, count}]}], facet_counts_exact, price_range, sorts, notes"
+)
+_CRO_PRICES = (
+    "Prices are as shown by Crocs in the storefront's currency (the site's own sale, regular and "
+    "list price fields and its own discount percentage); savings are never computed."
+)
+_CRO_LISTING = (
+    "The site stops at 42 pages. Its facet counts are its own and marked approximate "
+    "(facet_counts_exact false), and a sorted, filtered page can hold fewer items than its own "
+    "total, as on the site. Exact online units per color and size: product."
+)
+_CRO_COUNTRY = _lit(
+    "country",
+    ("us", "ca", "gb", "de", "fr", "nl", "fi", "eu", "jp", "kr", "au", "sg"),
+    f"The storefront: {_CRO_MARKETS}.",
+)
+_CRO_LANGUAGE = _lit(
+    "language",
+    ("en", "fr", "de", "nl", "fi", "ja", "ko"),
+    "The storefront's own language (default); ca also fr (French).",
+)
+_CRO_US_ONLY = _lit("country", ("us",), "us (default): crocs.com.")
+_CRO_SORT = _lit(
+    "sort",
+    ("recommended", "price_asc", "price_desc", "newest", "best_sellers", "top_rated"),
+    "recommended, price_asc, price_desc, newest, best_sellers or top_rated (default recommended: "
+    "the site's own order).",
+)
+_CRO_PAGE = _int("page", "Page number, 24 items per page (default 1, up to 42).")
+_CRO_FILTERS = Param(
+    "filters",
+    "Optional[dict[str, Union[str, float, bool, list[Union[str, float, bool]]]]]",
+    doc=(
+        "The site's own filters: facets[].id of an answer (lifestyle, size, color, jibbitable, "
+        "jibbitz) -> one or more facets[].options[].value, as returned (e.g. {'color': ['black', "
+        "'white']}, {'size': 'W8'}, {'jibbitz': 'Food & Drink'}). Several values of one facet match "
+        "any of them."
+    ),
+)
+_CRO_PRICE_RANGE = (
+    _float("price_min", "Lowest price, in the storefront's currency."),
+    _float("price_max", "Highest price, in the storefront's currency."),
+)
+
+_CROCS_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="crocs_search",
+        namespace="crocs",
+        method="search",
+        http="POST",
+        path="/api/v1/crocs/search",
+        summary=(
+            f"Keyword search on {_CRO_SITE} 24 items per page, the site's sorts (recommended, "
+            "price, newest, best sellers, top rated), its filters (style, size, color, Jibbitz "
+            "compatibility, Jibbitz theme) with counts and a price range. Markets: "
+            f"{_CRO_MARKETS}; each in the store's own currency and language. Returns query, "
+            "redirected_to (a keyword the site answers with a category page), category, "
+            f"{_CRO_GRID}. {_CRO_LISTING} {_CRO_PRICES} {_CRO_BILL}"
+        ),
+        params=(
+            Param("query", "str", required=True, doc="Keywords, e.g. clog."),
+            _CRO_SORT,
+            _CRO_PAGE,
+            _CRO_FILTERS,
+            *_CRO_PRICE_RANGE,
+            _CRO_COUNTRY,
+            _CRO_LANGUAGE,
+        ),
+        credits=1,
+    ),
+    Endpoint(
+        key="crocs_category",
+        namespace="crocs",
+        method="category",
+        http="POST",
+        path="/api/v1/crocs/category",
+        summary=(
+            "The items of one category (/c/<path>: e.g. women/footwear, footwear/clogs, sale, "
+            f"jibbitz or jibbitz-deal) on {_CRO_SITE} 24 per page with the same sorts, filters and "
+            "price range as search. US storefront. Returns path, title, category_id, "
+            f"breadcrumbs, {_CRO_GRID}. {_CRO_LISTING} {_CRO_PRICES} {_CRO_BILL}"
+        ),
+        params=(
+            Param(
+                "path",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A category's path as the site links it (/c/<path>), e.g. women/footwear, "
+                    "footwear/clogs, sale, jibbitz or jibbitz-deal."
+                ),
+            ),
+            _str(
+                "url",
+                "Or a category link, e.g. https://www.crocs.com/c/sale?sort=newest (its sort, page, "
+                "filters and price range are kept unless you send your own).",
+            ),
+            _CRO_SORT,
+            _CRO_PAGE,
+            _CRO_FILTERS,
+            *_CRO_PRICE_RANGE,
+            _CRO_US_ONLY,
+        ),
+        one_of=(("path", "url"),),
+        credits=1,
+    ),
+    Endpoint(
+        key="crocs_product",
+        namespace="crocs",
+        method="product",
+        http="POST",
+        path="/api/v1/crocs/product",
+        summary=(
+            f"One product as its page gives it on {_CRO_SITE} Every color and size: store, "
+            "country, language, currency, requested, product_id, name, brand, url, price, "
+            "list_price, price_max, on_sale, rating, rating_count, badges, gender, silhouette, "
+            "material_group, primary_category, jibbitz_compatible, jibbitz_charm, simple_product, "
+            "one_size, back_in_stock_alerts, min_order_quantity, orderable, color_count, "
+            "size_count, variant_count, colors [{color_id, name, hex, orderable, size_count, "
+            "image}], sizes [{size, name, orderable}], selected_color, selected_variant, images, "
+            "variants [{variant_id, color_id, color_name, size, upc, price, list_price, "
+            "online_units, orderable, back_in_stock_alerts, coming_soon, coming_soon_date, "
+            "shown_in_search}], notes. online_units is the site's own EXACT count of units "
+            "available online per color and size; a simple product (e.g. a Jibbitz charm) has no "
+            "unit count, only orderable. The site's own unit figures are the same across the gb, "
+            "de, fr, nl, fi and eu storefronts. rating and rating_count are the site's own rating "
+            f"summary; review text is not available. Markets: {_CRO_MARKETS}. {_CRO_PRICES} An "
+            f"unknown id, color or size is a charged 404. {_CRO_BILL}"
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A product id (10001), a color of it (10001-001) or one size (10001-001-M4W6: "
+                    "variants[].variant_id). items[].product_id of search."
+                ),
+            ),
+            _str(
+                "url",
+                "Or a product link, e.g. https://www.crocs.com/p/classic-clog/10001.html (its ?cid= "
+                "color is kept).",
+            ),
+            _str(
+                "color",
+                "One color (colors[].color_id, e.g. 001): variants lists that color's sizes only.",
+            ),
+            _CRO_COUNTRY,
+            _CRO_LANGUAGE,
+        ),
+        one_of=(("id", "url"),),
+        credits=1,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -90886,6 +91072,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_TACKLEDIRECT_ENDPOINTS,
     *_ADIDAS_ENDPOINTS,
     *_COACH_ENDPOINTS,
+    *_CROCS_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -97961,6 +98148,7 @@ NAMESPACES: tuple[str, ...] = (
     "tackledirect",
     "adidas",
     "coach",
+    "crocs",
 )
 
 
