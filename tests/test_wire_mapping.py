@@ -28272,3 +28272,238 @@ def test_harleydavidson_docstrings_state_the_credits(module):
     for method in HARLEY:
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
+
+
+# --- 2026-12-07: stoneisland (the brand's online store: 9 storefronts, store stock in 5) ---
+
+STONE = ("search", "category", "categories", "product", "store_availability", "stores")
+STONE_ONE_OF = {
+    "category": (("category", "url"),),
+    "product": (("product_id", "url"),),
+    "store_availability": (("product_id", "url"),),
+}
+
+
+def _stone_path(method):
+    return f"/api/v1/stoneisland/{method.replace('_', '-')}"
+
+
+def test_stoneisland_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 120 s timeout floor, one_of, copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "stoneisland"}
+    assert sorted(eps) == sorted(STONE)
+    for method, ep in eps.items():
+        assert ep.key == f"stoneisland_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == _stone_path(method), ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == 120.0, ep.key
+        assert tuple(tuple(g) for g in ep.one_of) == STONE_ONE_OF.get(method, ()), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset|data sets?|machine learning)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        for word in (
+            "official",
+            "affiliat",
+            "bargain",
+            "you save",
+            "cheap",
+            "real price",
+            "real-time",
+            "real time",
+            "live ",
+            "shelf stock",
+            "every store",
+            "resale",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "allow 120",
+            "browser",
+            "cookie",
+            "proxy",
+            "salesforce",
+            "scrape.do",
+            "https://",
+        ):
+            assert word not in text, (ep.key, word)
+        assert (
+            "stone island's online store. scavio fetches the public page on request."
+        ) in text, ep.key
+        assert "usually takes 1 to 6 s, up to about 120 s" in text, ep.key
+        assert "answered as an unbilled 502" in text, ep.key
+        assert "failed calls and refused inputs are not charged; a not-found is charged" in text
+    for method in ("search", "category", "categories", "product"):
+        assert (
+            "country us (default, USD), gb (GBP), de (EUR, German), jp (JPY, Japanese), kr (KRW, "
+            "Korean), au (AUD), ch (CHF), se (SEK) or pl (PLN)"
+        ) in eps[method].summary, method
+    for method in ("search", "category", "product"):
+        summary = eps[method].summary
+        assert "Prices are as shown by Stone Island" in summary, method
+        assert "an earlier or struck-through price is not included" in summary, method
+    for method in ("search", "category"):
+        listing = eps[method].summary
+        assert "25 items per page, one per color" in listing, method
+        assert (
+            "items [{product_id, name, model, url, price, price_text, price_max, price_max_text, "
+            "color, fit, available, coming_soon, early_access, sizes [{size, online_units}], "
+            "colors [{product_id, color}]}], facets [{id, name, options [{value, count, "
+            "selected}]}], notes"
+        ) in listing, method
+        assert "sold-out items stay in the list" in listing, method
+        assert "gives an empty list, which is charged" in listing, method
+    assert "A category the storefront does not have is a charged 404" in eps["category"].summary
+    assert "categories [{name, group, url}], notes" in eps["categories"].summary
+    assert (
+        "sizes [{size, size_label, sku, price, online_units, available}], colors [{product_id, "
+        "color, selected, available, online_exclusive, store_exclusive, url}], notes"
+    ) in eps["product"].summary
+    fields = (
+        "stores [{store_id, name, type, address, city, state, postal_code, country, "
+        "country_name, latitude, longitude, phone, hours [{days, hours}], services"
+    )
+    stock = eps["store_availability"].summary
+    assert f"{fields}, units, distance}}], notes" in stock
+    assert "such as outlets, are not covered" in stock
+    assert "call the store before a trip" in stock
+    assert f"{fields}}}], countries [{{country, count}}], notes" in eps["stores"].summary
+
+
+def test_stoneisland_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "stoneisland"}
+    market = {
+        "country": 'Optional[Literal["us", "gb", "de", "jp", "kr", "au", "ch", "se", "pl"]]',
+    }
+    listing = {
+        "sort": 'Optional[Literal["relevance", "price_asc", "price_desc"]]',
+        "page": "Optional[int]",
+        "filters": "Optional[dict[str, Union[str, float, list[Union[str, float]]]]]",
+        **market,
+    }
+    item = {"product_id": "Optional[str]", "url": "Optional[str]"}
+    want = {
+        "search": {"query": "str", **listing},
+        "category": {"category": "Optional[str]", "url": "Optional[str]", **listing},
+        "categories": market,
+        "product": {**item, **market},
+        "store_availability": {
+            **item,
+            "size": "Optional[Union[str, int]]",
+            "country": 'Optional[Literal["us", "gb", "de", "jp", "kr"]]',
+            "latitude": "Optional[float]",
+            "longitude": "Optional[float]",
+        },
+        "stores": {"country": "Optional[str]", "city": "Optional[str]"},
+    }
+    assert set(want) == set(STONE)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert all(p.wire_field == p.name for p in ep.params), method
+        required = ["query"] if "query" in params else []
+        assert [p.name for p in ep.required_params] == required, method
+    positional = {
+        "category": ["category"],
+        "product": ["product_id"],
+        "store_availability": ["product_id"],
+    }
+    for method, ep in eps.items():
+        names = [p.name for p in ep.positional_optional_params]
+        assert names == positional.get(method, []), method
+
+
+STONE_ID = "L2S155100031S0N20V0M94"
+STONE_URL = (
+    "https://www.stoneisland.com/en-us/collection/knitwear/loose-fit-crewneck-sweater-with-"
+    "ribbed-trims-5100031-speckled-wool-nylon-L2S155100031S0N20V0M94.html"
+)
+STONE_CAT = "main-coats-jackets"
+STONE_CAT_URL = "https://www.stoneisland.com/en-us/collection/knitwear"
+STONE_LISTING = {
+    "sort": "price_desc",
+    "page": 2,
+    "filters": {"style": "Coach Jackets", "size": ["L", "XL"]},
+    "country": "gb",
+}
+STONE_POINT = {"size": "M", "country": "us", "latitude": 40.7484, "longitude": -73.9857}
+STONE_WIRE = [
+    ("search", ("jacket",), {}, {"query": "jacket"}),
+    ("search", ("jacket",), STONE_LISTING, {"query": "jacket", **STONE_LISTING}),
+    ("category", (STONE_CAT,), {}, {"category": STONE_CAT}),
+    ("category", (STONE_CAT,), STONE_LISTING, {"category": STONE_CAT, **STONE_LISTING}),
+    ("category", (), {"url": STONE_CAT_URL}, {"url": STONE_CAT_URL}),
+    ("categories", (), {}, {}),
+    ("categories", (), {"country": "kr"}, {"country": "kr"}),
+    ("product", (STONE_ID,), {}, {"product_id": STONE_ID}),
+    ("product", (STONE_ID,), {"country": "jp"}, {"product_id": STONE_ID, "country": "jp"}),
+    ("product", (), {"url": STONE_URL}, {"url": STONE_URL}),
+    ("store_availability", (STONE_ID,), STONE_POINT, {"product_id": STONE_ID, **STONE_POINT}),
+    ("store_availability", (STONE_ID + "M",), {}, {"product_id": STONE_ID + "M"}),
+    ("store_availability", (), {"url": STONE_URL, "size": 32}, {"url": STONE_URL, "size": 32}),
+    ("stores", (), {}, {}),
+    ("stores", (), {"country": "de", "city": "Munich"}, {"country": "de", "city": "Munich"}),
+]
+
+
+def test_stoneisland_every_endpoint_has_a_wire_case():
+    assert {row[0] for row in STONE_WIRE} == set(STONE)
+
+
+@pytest.mark.parametrize(("own", "sent"), [(None, 120.0), (10.0, 120.0), (300.0, 300.0)])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), STONE_WIRE)
+def test_stoneisland_wire(method, args, kwargs, body, own, sent, monkeypatch):
+    """Body on the wire, sync and async; the 120 s floor never lowers a longer timeout."""
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    config = {} if own is None else {"timeout": own}
+    getattr(ScavioClient(api_key="sk_test", **config).stoneisland, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.stoneisland, method)(*args, **kwargs))
+    assert seen == [(_stone_path(method), body, sent)] * 2
+
+
+def test_stoneisland_requires_and_one_of():
+    stone = ScavioClient(api_key="sk_test").stoneisland
+    with pytest.raises(TypeError):
+        stone.search()
+    with pytest.raises(TypeError):
+        stone.search("jacket", "price_asc")  # sort is keyword-only
+    with pytest.raises(TypeError):
+        stone.store_availability(STONE_ID, "M")  # size is keyword-only
+    for call in (stone.category, stone.product, stone.store_availability):
+        with pytest.raises(ScavioError):
+            call()
+        with pytest.raises(ScavioError):
+            call("x", url=STONE_URL)
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_stoneisland_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_StoneislandNamespace", None) or mod._AsyncStoneislandNamespace
+    for method in STONE:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method

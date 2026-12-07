@@ -278,6 +278,7 @@ __all__ = [
     "_TitleistNamespace",
     "_TaylormadeNamespace",
     "_HarleydavidsonNamespace",
+    "_StoneislandNamespace",
 ]
 
 class _GoogleNamespace:
@@ -51821,3 +51822,139 @@ class _HarleydavidsonNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("harleydavidson_product", {"product_id": product_id, "url": url, "country": country, "language": language}, extra)
+
+class _StoneislandNamespace:
+    """Stone Island (the brand's online store on 9 storefronts: US, UK, Germany, Japan, South Korea, Australia, Switzerland, Sweden, Poland): search, category, categories, product, store_availability and stores endpoints; prices as shown by Stone Island in the storefront's currency, the site's own quantity online for each size, the stores of one country that hold a size (US, UK, Germany, Japan, South Korea) and the brand's store locator. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, float, list[Union[str, float]]]]] = None,
+        country: Optional[Literal["us", "gb", "de", "jp", "kr", "au", "ch", "se", "pl"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The product results for the words typed or an article number on Stone Island's online store. Scavio fetches the public page on request. 25 items per page, one per color, with the units online of every size, the site's total, its price sorts and its own filters (color, category, style, size, collection, material, fit). Each color is its own item, and sold-out items stay in the list. An early_access item has no price. Color filter values come without counts. A filter value the storefront does not use gives an empty list, which is charged. Markets: country us (default, USD), gb (GBP), de (EUR, German), jp (JPY, Japanese), kr (KRW, Korean), au (AUD), ch (CHF), se (SEK) or pl (PLN); each is that storefront's own products, prices and text. Returns store, country, language, currency, query, sort, filters, page, page_size, total, has_more, count, items [{product_id, name, model, url, price, price_text, price_max, price_max_text, color, fit, available, coming_soon, early_access, sizes [{size, online_units}], colors [{product_id, color}]}], facets [{id, name, options [{value, count, selected}]}], notes. Prices are as shown by Stone Island in the storefront's currency; an earlier or struck-through price is not included. price_max is set for items whose price differs by size (kids' items), else null. Usually takes 1 to 6 s, up to about 120 s; a call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Words typed into the site's search box, in the storefront's language, or an article number such as 4100027.
+            sort: relevance (default, the site's own order), price_asc or price_desc.
+            page: Page number (25 items per page; default 1, up to 100).
+            filters: The site's own filters: facets[].id of an answer (color, category, style, size, collection, material, fit) -> one of its facets[].options[].value as listed, or a list of them, up to 10 (e.g. {'style': 'Coach Jackets', 'size': ['L', 'XL']}). Values are in the storefront's language; one the storefront does not use gives an empty list.
+            country: us (default, USD), gb (GBP), de (EUR, in German), jp (JPY, in Japanese), kr (KRW, in Korean), au (AUD), ch (CHF), se (SEK) or pl (PLN). The last four are in English.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("stoneisland_search", {"query": query, "sort": sort, "page": page, "filters": filters, "country": country}, extra)
+
+    def category(
+        self,
+        category: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, float, list[Union[str, float]]]]] = None,
+        country: Optional[Literal["us", "gb", "de", "jp", "kr", "au", "ch", "se", "pl"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One category by its id (e.g. main-coats-jackets) or a link from categories on Stone Island's online store. Scavio fetches the public page on request. 25 items per page, one per color, with the units online of every size, the site's total, its price sorts and its filters. Each color is its own item, and sold-out items stay in the list. An early_access item has no price. Color filter values come without counts. A filter value the storefront does not use gives an empty list, which is charged. Markets: country us (default, USD), gb (GBP), de (EUR, German), jp (JPY, Japanese), kr (KRW, Korean), au (AUD), ch (CHF), se (SEK) or pl (PLN); each is that storefront's own products, prices and text. Returns store, country, language, currency, category, category_name, url, breadcrumbs [{name, category, url}], sort, filters, page, page_size, total, has_more, count, items [{product_id, name, model, url, price, price_text, price_max, price_max_text, color, fit, available, coming_soon, early_access, sizes [{size, online_units}], colors [{product_id, color}]}], facets [{id, name, options [{value, count, selected}]}], notes. Prices are as shown by Stone Island in the storefront's currency; an earlier or struck-through price is not included. price_max is set for items whose price differs by size (kids' items), else null. A category the storefront does not have is a charged 404. Usually takes 1 to 6 s, up to about 120 s; a call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A category id: category of a category answer, or product breadcrumbs[].category (e.g. main-coats-jackets, main-knitwear, main-shoes). The ids are the same in every language.
+            url: Or a category link from categories (its storefront picks the country).
+            sort: relevance (default, the site's own order), price_asc or price_desc.
+            page: Page number (25 items per page; default 1, up to 100).
+            filters: The site's own filters: facets[].id of an answer (color, category, style, size, collection, material, fit) -> one of its facets[].options[].value as listed, or a list of them, up to 10 (e.g. {'style': 'Coach Jackets', 'size': ['L', 'XL']}). Values are in the storefront's language; one the storefront does not use gives an empty list.
+            country: us (default, USD), gb (GBP), de (EUR, in German), jp (JPY, in Japanese), kr (KRW, in Korean), au (AUD), ch (CHF), se (SEK) or pl (PLN). The last four are in English.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("stoneisland_category", {"category": category, "url": url, "sort": sort, "page": page, "filters": filters, "country": country}, extra)
+
+    def categories(
+        self,
+        *,
+        country: Optional[Literal["us", "gb", "de", "jp", "kr", "au", "ch", "se", "pl"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The product categories in the shop menu, each with the link to send to category, on Stone Island's online store. Scavio fetches the public page on request. The menu does not list every subcategory: the style filter of a category narrows it further. Markets: country us (default, USD), gb (GBP), de (EUR, German), jp (JPY, Japanese), kr (KRW, Korean), au (AUD), ch (CHF), se (SEK) or pl (PLN); each is that storefront's own products, prices and text. Returns store, country, language, currency, count, categories [{name, group, url}], notes. Usually takes 1 to 6 s, up to about 120 s; a call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            country: us (default, USD), gb (GBP), de (EUR, in German), jp (JPY, in Japanese), kr (KRW, in Korean), au (AUD), ch (CHF), se (SEK) or pl (PLN). The last four are in English.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("stoneisland_categories", {"country": country}, extra)
+
+    def product(
+        self,
+        product_id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us", "gb", "de", "jp", "kr", "au", "ch", "se", "pl"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product in one color on Stone Island's online store. Scavio fetches the public page on request. Every size with its price and the site's own quantity online (online_units), every other color with its id, composition, care, country of manufacture, fit and the site's limited availability flag. The site has no reviews. Markets: country us (default, USD), gb (GBP), de (EUR, German), jp (JPY, Japanese), kr (KRW, Korean), au (AUD), ch (CHF), se (SEK) or pl (PLN); each is that storefront's own products, prices and text. Returns store, country, language, currency, requested, product_id, model_id, name, model, url, price, price_text, price_max, price_max_text, color, available, limited_availability, coming_soon, early_access, online_exclusive, store_exclusive, description, style_notes, composition, care, made_in, fit, model_wears, breadcrumbs [{name, category, url}], sizes [{size, size_label, sku, price, online_units, available}], colors [{product_id, color, selected, available, online_exclusive, store_exclusive, url}], notes. Prices are as shown by Stone Island in the storefront's currency; an earlier or struck-through price is not included. price_max is set for items whose price differs by size (kids' items), else null. A product the storefront does not sell is a charged 404. Usually takes 1 to 6 s, up to about 120 s; a call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            product_id: A product id (model and color): items[].product_id of search or category, or the id ending a product link, e.g. L2S154100027S0F27V0029. A model id without the color also works, and then lists the colors only.
+            url: Or a product link, whose storefront picks the country.
+            country: us (default, USD), gb (GBP), de (EUR, in German), jp (JPY, in Japanese), kr (KRW, in Korean), au (AUD), ch (CHF), se (SEK) or pl (PLN). The last four are in English.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("stoneisland_product", {"product_id": product_id, "url": url, "country": country}, extra)
+
+    def store_availability(
+        self,
+        product_id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        size: Optional[Union[str, int]] = None,
+        country: Optional[Literal["us", "gb", "de", "jp", "kr"]] = None,
+        latitude: Optional[float] = None,
+        longitude: Optional[float] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The Stone Island stores of one country that hold one size of a product, with the site's own quantity per store (units), on Stone Island's online store. Scavio fetches the public page on request. Countries: us, gb, de, jp, kr. Stores that take no reservations on the site, such as outlets, are not covered. units can differ from the shelf: call the store before a trip. Returns store, country, language, product_id, size, sku, latitude and longitude when sent, count, stores [{store_id, name, type, address, city, state, postal_code, country, country_name, latitude, longitude, phone, hours [{days, hours}], services, units, distance}], notes. An unknown product or size is a charged 404; a size no store holds is an empty list, which is charged. Usually takes 1 to 6 s, up to about 120 s; a call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            product_id: A product id (model and color), e.g. L2S154100027S0F27V0029, sent with size. Or a sku (sizes[].sku of product), which already holds the size.
+            url: Or a product link, whose storefront picks the country; send size too.
+            size: sizes[].size of product, e.g. L, 3X, 32 or UN (one size). Required unless product_id is a sku.
+            country: The country whose stores are checked: us (default), gb, de, jp or kr.
+            latitude: With longitude: adds each store's distance from this point.
+            longitude: Sent together with latitude.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("stoneisland_store_availability", {"product_id": product_id, "url": url, "size": size, "country": country, "latitude": latitude, "longitude": longitude}, extra)
+
+    def stores(
+        self,
+        *,
+        country: Optional[str] = None,
+        city: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The stores in Stone Island's own store locator worldwide (own stores, shops in department stores, outlets), by country or city, with address, phone, hours and services as published, on Stone Island's online store. Scavio fetches the public page on request. Other retailers that sell Stone Island are not included. Returns store, country, city, total, count, stores [{store_id, name, type, address, city, state, postal_code, country, country_name, latitude, longitude, phone, hours [{days, hours}], services}], countries [{country, count}], notes. Usually takes 1 to 6 s, up to about 120 s; a call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            country: A two-letter country code, e.g. us, it, jp or kr. Default: all countries.
+            city: Part of the city or store name, in English (e.g. New York, Munich).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("stoneisland_stores", {"country": country, "city": city}, extra)

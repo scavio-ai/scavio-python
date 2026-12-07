@@ -75189,6 +75189,264 @@ _HARLEYDAVIDSON_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-07: Stone Island (the brand's online store: 9 storefronts; store stock in 5 countries) ======
+# From the API's own request schema and OpenAPI descriptions (each description is the summary and each schema field
+# description the param doc; the "allow 120 s" sentence, the second-attempt wording and the fetch wording dropped, the
+# credit sentence left to the generated "Costs 1 credit" line): 1 credit per call on every endpoint and market. Markets
+# on search, category, categories and product: country us (default), gb, de, jp, kr, au, ch, se or pl;
+# store_availability us, gb, de, jp or kr; stores any two-letter country (default: all). search takes query (required),
+# sort, page (1 to 100, 25 a page) and filters: {facet id: one facets[].options[].value or a list of them, up to 10}.
+# category takes category (positional, a category id) or url (one_of) and the same list fields. product and
+# store_availability take product_id (positional) or url (one_of); the server asks for size unless product_id is a sku.
+# Timeout floor 120 s on every endpoint.
+
+_STONE_SITE = "Stone Island's online store. Scavio fetches the public page on request."
+_STONE_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_STONE_TIME = (
+    "Usually takes 1 to 6 s, up to about 120 s; a call that fails at the source is answered as "
+    "an unbilled 502."
+)
+_STONE_PRICES = (
+    "Prices are as shown by Stone Island in the storefront's currency; an earlier or "
+    "struck-through price is not included. price_max is set for items whose price differs by "
+    "size (kids' items), else null."
+)
+_STONE_MARKETS = (
+    "Markets: country us (default, USD), gb (GBP), de (EUR, German), jp (JPY, Japanese), kr (KRW, "
+    "Korean), au (AUD), ch (CHF), se (SEK) or pl (PLN); each is that storefront's own products, "
+    "prices and text."
+)
+_STONE_LIST_RETURNS = (
+    "sort, filters, page, page_size, total, has_more, count, items [{product_id, name, model, "
+    "url, price, price_text, price_max, price_max_text, color, fit, available, coming_soon, "
+    "early_access, sizes [{size, online_units}], colors [{product_id, color}]}], facets [{id, "
+    "name, options [{value, count, selected}]}], notes"
+)
+_STONE_LIST_NOTES = (
+    "Each color is its own item, and sold-out items stay in the list. An early_access item has no "
+    "price. Color filter values come without counts. A filter value the storefront does not use "
+    "gives an empty list, which is charged."
+)
+_STONE_STORE_FIELDS = (
+    "store_id, name, type, address, city, state, postal_code, country, country_name, latitude, "
+    "longitude, phone, hours [{days, hours}], services"
+)
+_STONE_COUNTRY = _lit(
+    "country",
+    ("us", "gb", "de", "jp", "kr", "au", "ch", "se", "pl"),
+    "us (default, USD), gb (GBP), de (EUR, in German), jp (JPY, in Japanese), kr (KRW, in "
+    "Korean), au (AUD), ch (CHF), se (SEK) or pl (PLN). The last four are in English.",
+)
+_STONE_LIST: tuple[Param, ...] = (
+    _lit(
+        "sort",
+        ("relevance", "price_asc", "price_desc"),
+        "relevance (default, the site's own order), price_asc or price_desc.",
+    ),
+    _int("page", "Page number (25 items per page; default 1, up to 100)."),
+    Param(
+        "filters",
+        "Optional[dict[str, Union[str, float, list[Union[str, float]]]]]",
+        doc=(
+            "The site's own filters: facets[].id of an answer (color, category, style, size, "
+            "collection, material, fit) -> one of its facets[].options[].value as listed, or a "
+            "list of them, up to 10 (e.g. {'style': 'Coach Jackets', 'size': ['L', 'XL']}). "
+            "Values are in the storefront's language; one the storefront does not use gives an "
+            "empty list."
+        ),
+    ),
+    _STONE_COUNTRY,
+)
+
+_STONEISLAND_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="stoneisland_search",
+        namespace="stoneisland",
+        method="search",
+        http="POST",
+        path="/api/v1/stoneisland/search",
+        summary=(
+            f"The product results for the words typed or an article number on {_STONE_SITE} 25 "
+            "items per page, one per color, with the units online of every size, the site's "
+            "total, its price sorts and its own filters (color, category, style, size, "
+            f"collection, material, fit). {_STONE_LIST_NOTES} {_STONE_MARKETS} Returns store, "
+            f"country, language, currency, query, {_STONE_LIST_RETURNS}. {_STONE_PRICES} "
+            f"{_STONE_TIME} {_STONE_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc=(
+                    "Words typed into the site's search box, in the storefront's language, or an "
+                    "article number such as 4100027."
+                ),
+            ),
+            *_STONE_LIST,
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="stoneisland_category",
+        namespace="stoneisland",
+        method="category",
+        http="POST",
+        path="/api/v1/stoneisland/category",
+        summary=(
+            "One category by its id (e.g. main-coats-jackets) or a link from categories on "
+            f"{_STONE_SITE} 25 items per page, one per color, with the units online of every "
+            "size, the site's total, its price sorts and its filters. "
+            f"{_STONE_LIST_NOTES} {_STONE_MARKETS} Returns store, country, language, currency, "
+            "category, category_name, url, breadcrumbs [{name, category, url}], "
+            f"{_STONE_LIST_RETURNS}. {_STONE_PRICES} A category the storefront does not have is a "
+            f"charged 404. {_STONE_TIME} {_STONE_BILL}"
+        ),
+        params=(
+            Param(
+                "category",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A category id: category of a category answer, or product "
+                    "breadcrumbs[].category (e.g. main-coats-jackets, main-knitwear, main-shoes). "
+                    "The ids are the same in every language."
+                ),
+            ),
+            _str("url", "Or a category link from categories (its storefront picks the country)."),
+            *_STONE_LIST,
+        ),
+        one_of=(("category", "url"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="stoneisland_categories",
+        namespace="stoneisland",
+        method="categories",
+        http="POST",
+        path="/api/v1/stoneisland/categories",
+        summary=(
+            "The product categories in the shop menu, each with the link to send to category, on "
+            f"{_STONE_SITE} The menu does not list every subcategory: the style filter of a "
+            f"category narrows it further. {_STONE_MARKETS} Returns store, country, language, "
+            "currency, count, categories [{name, group, url}], notes. "
+            f"{_STONE_TIME} {_STONE_BILL}"
+        ),
+        params=(_STONE_COUNTRY,),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="stoneisland_product",
+        namespace="stoneisland",
+        method="product",
+        http="POST",
+        path="/api/v1/stoneisland/product",
+        summary=(
+            f"One product in one color on {_STONE_SITE} Every size with its price and the site's "
+            "own quantity online (online_units), every other color with its id, composition, "
+            "care, country of manufacture, fit and the site's limited availability flag. The site "
+            f"has no reviews. {_STONE_MARKETS} Returns store, country, language, currency, "
+            "requested, product_id, model_id, name, model, url, price, price_text, price_max, "
+            "price_max_text, color, available, limited_availability, coming_soon, early_access, "
+            "online_exclusive, store_exclusive, description, style_notes, composition, care, "
+            "made_in, fit, model_wears, breadcrumbs [{name, category, url}], sizes [{size, "
+            "size_label, sku, price, online_units, available}], colors [{product_id, color, "
+            f"selected, available, online_exclusive, store_exclusive, url}}], notes. "
+            f"{_STONE_PRICES} A product the storefront does not sell is a charged 404. "
+            f"{_STONE_TIME} {_STONE_BILL}"
+        ),
+        params=(
+            Param(
+                "product_id",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A product id (model and color): items[].product_id of search or category, or "
+                    "the id ending a product link, e.g. L2S154100027S0F27V0029. A model id "
+                    "without the color also works, and then lists the colors only."
+                ),
+            ),
+            _str("url", "Or a product link, whose storefront picks the country."),
+            _STONE_COUNTRY,
+        ),
+        one_of=(("product_id", "url"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="stoneisland_store_availability",
+        namespace="stoneisland",
+        method="store_availability",
+        http="POST",
+        path="/api/v1/stoneisland/store-availability",
+        summary=(
+            "The Stone Island stores of one country that hold one size of a product, with the "
+            f"site's own quantity per store (units), on {_STONE_SITE} Countries: us, gb, de, jp, "
+            "kr. Stores that take no reservations on the site, such as outlets, are not covered. "
+            "units can differ from the shelf: call the store before a trip. Returns store, "
+            "country, language, product_id, size, sku, latitude and longitude when sent, count, "
+            f"stores [{{{_STONE_STORE_FIELDS}, units, distance}}], notes. An unknown product or "
+            "size is a charged 404; a size no store holds is an empty list, which is charged. "
+            f"{_STONE_TIME} {_STONE_BILL}"
+        ),
+        params=(
+            Param(
+                "product_id",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A product id (model and color), e.g. L2S154100027S0F27V0029, sent with size. "
+                    "Or a sku (sizes[].sku of product), which already holds the size."
+                ),
+            ),
+            _str("url", "Or a product link, whose storefront picks the country; send size too."),
+            _str_or_int(
+                "size",
+                "sizes[].size of product, e.g. L, 3X, 32 or UN (one size). Required unless "
+                "product_id is a sku.",
+            ),
+            _lit(
+                "country",
+                ("us", "gb", "de", "jp", "kr"),
+                "The country whose stores are checked: us (default), gb, de, jp or kr.",
+            ),
+            _float("latitude", "With longitude: adds each store's distance from this point."),
+            _float("longitude", "Sent together with latitude."),
+        ),
+        one_of=(("product_id", "url"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="stoneisland_stores",
+        namespace="stoneisland",
+        method="stores",
+        http="POST",
+        path="/api/v1/stoneisland/stores",
+        summary=(
+            "The stores in Stone Island's own store locator worldwide (own stores, shops in "
+            "department stores, outlets), by country or city, with address, phone, hours and "
+            f"services as published, on {_STONE_SITE} Other retailers that sell Stone Island are "
+            "not included. Returns store, country, city, total, count, stores "
+            f"[{{{_STONE_STORE_FIELDS}}}], countries [{{country, count}}], notes. "
+            f"{_STONE_TIME} {_STONE_BILL}"
+        ),
+        params=(
+            _str(
+                "country",
+                "A two-letter country code, e.g. us, it, jp or kr. Default: all countries.",
+            ),
+            _str("city", "Part of the city or store name, in English (e.g. New York, Munich)."),
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -92900,6 +93158,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_TITLEIST_ENDPOINTS,
     *_TAYLORMADE_ENDPOINTS,
     *_HARLEYDAVIDSON_ENDPOINTS,
+    *_STONEISLAND_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -99983,6 +100242,7 @@ NAMESPACES: tuple[str, ...] = (
     "titleist",
     "taylormade",
     "harleydavidson",
+    "stoneisland",
 )
 
 
