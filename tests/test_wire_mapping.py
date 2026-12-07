@@ -28076,3 +28076,199 @@ def test_taylormade_docstrings_state_the_credits(module):
     for method in TMG:
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
+
+
+# --- 2026-12-07: harleydavidson (the brand's online store: US, Canada, Germany) ---
+
+HARLEY = ("search", "category", "product")
+HARLEY_ONE_OF = {"category": (("category", "url"),), "product": (("product_id", "url"),)}
+
+
+def test_harleydavidson_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 120 s timeout floor, one_of, copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "harleydavidson"}
+    assert sorted(eps) == sorted(HARLEY)
+    for method, ep in eps.items():
+        assert ep.key == f"harleydavidson_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/harleydavidson/{method}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == 120.0, ep.key
+        assert tuple(tuple(g) for g in ep.one_of) == HARLEY_ONE_OF.get(method, ()), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset|data sets?|machine learning)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        for word in (
+            "official",
+            "affiliat",
+            "bargain",
+            "you save",
+            "cheap",
+            "real price",
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "allow 120",
+            "browser",
+            "render",
+            "cookie",
+            "proxy",
+            "solr",
+            "scrape.do",
+            "https://",
+            "dealer exclusive",
+        ):
+            assert word not in text, (ep.key, word)
+        assert (
+            "harley-davidson's online store (parts, accessories, riding gear and clothing). "
+            "scavio fetches the public page on request."
+        ) in text, ep.key
+        assert "usually takes 1 to 6 s, up to about 120 s" in text, ep.key
+        assert "answered as an unbilled 502" in text, ep.key
+        assert "failed calls and refused inputs are not charged; a not-found is charged" in text
+        assert "prices are as shown by harley-davidson" in text, ep.key
+        assert "savings are never computed" in text, ep.key
+        assert "ca (cad, language en or fr) or de (eur, german)" in text, ep.key
+    for method in ("search", "category"):
+        listing = eps[method].summary
+        assert "48 items per page" in listing, method
+        assert (
+            "items [{product_id, name, url, price, price_text, list_price, list_price_text, "
+            "rating, review_count, badges, product_type, category, category_code, colors "
+            "[{product_id, color}]}], facets [{id, name, options [{value, count, selected}]}], "
+            "categories [{code, count}], notes"
+        ) in listing, method
+        assert "Motorcycles are not part of the list" in listing, method
+        assert "gives an empty list, which is charged" in listing, method
+    assert "query, corrected_query, did_you_mean, url" in eps["search"].summary
+    category = eps["category"].summary
+    assert "A category without products on the storefront is a charged 404" in category
+    product = eps["product"].summary
+    assert "online_units is null for a variant offered for dealer pickup only" in product
+    assert "a variant can show units while add_to_cart is false" in product
+    assert (
+        "Dealer stock, review text and which motorcycles a part fits are not included"
+    ) in product
+    assert (
+        "variants [{sku, product_id, size, waist, inseam, fit, color, finish, price, price_text, "
+        "list_price, list_price_text, online_units, low_stock_remaining, max_per_order, "
+        "add_to_cart, backorder, preorder, next_ship_text, delivery_methods, badges}], notes"
+    ) in product
+
+
+def test_harleydavidson_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "harleydavidson"}
+    market = {
+        "country": 'Optional[Literal["us", "ca", "de"]]',
+        "language": 'Optional[Literal["en", "fr", "de"]]',
+    }
+    listing = {
+        "sort": 'Optional[Literal["relevance", "price_asc", "price_desc", "top_rated"]]',
+        "page": "Optional[int]",
+        "filters": "Optional[dict[str, Union[str, float, list[Union[str, float]]]]]",
+        **market,
+    }
+    want = {
+        "search": {"query": "str", **listing},
+        "category": {"category": "Optional[str]", "url": "Optional[str]", **listing},
+        "product": {"product_id": "Optional[Union[str, int]]", "url": "Optional[str]", **market},
+    }
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert all(p.wire_field == p.name for p in ep.params), method
+        required = ["query"] if "query" in params else []
+        assert [p.name for p in ep.required_params] == required, method
+    assert [p.name for p in eps["category"].positional_optional_params] == ["category"]
+    assert [p.name for p in eps["product"].positional_optional_params] == ["product_id"]
+
+
+HARLEY_ID = "98045-19VM"
+HARLEY_URL = (
+    "https://www.harley-davidson.com/us/en/shop/mens-swingarm-3-in-1-leather-jacket/p/98045-19VM"
+)
+HARLEY_CAT = "mens-motorcycle-gloves"
+HARLEY_CAT_URL = "https://www.harley-davidson.com/de/de/shop/c/mens-motorcycle-gloves"
+HARLEY_LISTING = {
+    "sort": "top_rated",
+    "page": 2,
+    "filters": {"sizeArray": ["M", "L"], "priceRange": "$50 - $100"},
+    "country": "ca",
+    "language": "fr",
+}
+HARLEY_WIRE = [
+    ("search", ("leather jacket",), {}, {"query": "leather jacket"}),
+    ("search", ("gants",), HARLEY_LISTING, {"query": "gants", **HARLEY_LISTING}),
+    ("category", (HARLEY_CAT,), {}, {"category": HARLEY_CAT}),
+    ("category", (HARLEY_CAT,), HARLEY_LISTING, {"category": HARLEY_CAT, **HARLEY_LISTING}),
+    ("category", (), {"url": HARLEY_CAT_URL}, {"url": HARLEY_CAT_URL}),
+    ("product", (HARLEY_ID,), {}, {"product_id": HARLEY_ID}),
+    ("product", (29400459,), {}, {"product_id": 29400459}),
+    ("product", ("97766-26VM",), {"country": "de"}, {"product_id": "97766-26VM", "country": "de"}),
+    ("product", (), {"url": HARLEY_URL}, {"url": HARLEY_URL}),
+]
+
+
+def test_harleydavidson_every_endpoint_has_a_wire_case():
+    assert {row[0] for row in HARLEY_WIRE} == set(HARLEY)
+
+
+@pytest.mark.parametrize(("own", "sent"), [(None, 120.0), (10.0, 120.0), (300.0, 300.0)])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), HARLEY_WIRE)
+def test_harleydavidson_wire(method, args, kwargs, body, own, sent, monkeypatch):
+    """Body on the wire, sync and async; the 120 s floor never lowers a longer timeout."""
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    config = {} if own is None else {"timeout": own}
+    getattr(ScavioClient(api_key="sk_test", **config).harleydavidson, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.harleydavidson, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/harleydavidson/{method}", body, sent)] * 2
+
+
+def test_harleydavidson_requires_and_one_of():
+    harley = ScavioClient(api_key="sk_test").harleydavidson
+    with pytest.raises(TypeError):
+        harley.search()
+    with pytest.raises(TypeError):
+        harley.search("leather jacket", "price_asc")  # sort is keyword-only
+    with pytest.raises(TypeError):
+        harley.product(HARLEY_ID, "de")  # country is keyword-only
+    for call in (harley.category, harley.product):
+        with pytest.raises(ScavioError):
+            call()
+        with pytest.raises(ScavioError):
+            call("x", url=HARLEY_URL)
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_harleydavidson_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_HarleydavidsonNamespace", None) or mod._AsyncHarleydavidsonNamespace
+    for method in HARLEY:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method

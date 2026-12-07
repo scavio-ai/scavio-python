@@ -75007,6 +75007,188 @@ _TAYLORMADE_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-07: Harley-Davidson (the brand's online store: US, Canada, Germany) ======
+# From the API's own request schema and OpenAPI descriptions (each description is the summary and each schema field
+# description the param doc; the "allow 120 s" sentence, the second-attempt wording and the fetch wording dropped, the
+# credit sentence left to the generated "Costs 1 credit" line): 1 credit per call on every endpoint and market. Markets
+# on all three endpoints: country us (default, USD), ca (CAD, language en or fr) or de (EUR, German). search takes query
+# (required), sort, page (1 to 200, 48 a page) and filters: {facets[].id: one facets[].options[].value or a list of
+# them, up to 10} up to 6. category takes category (positional, a category code) or url (one_of) and the same list
+# fields. product takes product_id (positional, text or number) or url (one_of). The module prefix is _HARLEY_ (_HD_ is
+# Home Depot). Timeout floor 120 s on every endpoint.
+
+_HARLEY_SITE = (
+    "Harley-Davidson's online store (parts, accessories, riding gear and clothing). Scavio "
+    "fetches the public page on request."
+)
+_HARLEY_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_HARLEY_TIME = (
+    "Usually takes 1 to 6 s, up to about 120 s; a call that fails at the source is answered as "
+    "an unbilled 502."
+)
+_HARLEY_PRICES = (
+    "Prices are as shown by Harley-Davidson in the storefront's currency, with the higher price "
+    "it shows next to a sale price (list_price, null when none is shown); savings are never "
+    "computed."
+)
+_HARLEY_MARKETS = (
+    "Markets: country us (default, USD), ca (CAD, language en or fr) or de (EUR, German); each is "
+    "that storefront's own products, prices and text."
+)
+_HARLEY_LIST_RETURNS = (
+    "url, sort, filters, page, page_size, total, has_more, count, items [{product_id, name, url, "
+    "price, price_text, list_price, list_price_text, rating, review_count, badges, product_type, "
+    "category, category_code, colors [{product_id, color}]}], facets [{id, name, options [{value, "
+    "count, selected}]}], categories [{code, count}], notes"
+)
+_HARLEY_LIST_NOTES = (
+    "An item shows one price: larger sizes can cost more, and product gives each variant's own "
+    "price. Motorcycles are not part of the list; factory service parts are, with url null "
+    "(product reads them by product_id). A filter id or value the storefront does not use gives "
+    "an empty list, which is charged."
+)
+_HARLEY_MARKET: tuple[Param, ...] = (
+    _lit("country", ("us", "ca", "de"), "us (default, USD), ca (CAD) or de (EUR, German)."),
+    _lit(
+        "language",
+        ("en", "fr", "de"),
+        "Only Canada has a choice: en (default) or fr. us is in en, de in de.",
+    ),
+)
+_HARLEY_LIST: tuple[Param, ...] = (
+    _lit(
+        "sort",
+        ("relevance", "price_asc", "price_desc", "top_rated"),
+        "relevance (default), price_asc, price_desc or top_rated. top_rated sorts by average "
+        "rating alone, whatever the number of reviews.",
+    ),
+    _int("page", "Page number (48 items per page; default 1, up to 200)."),
+    Param(
+        "filters",
+        "Optional[dict[str, Union[str, float, list[Union[str, float]]]]]",
+        doc=(
+            "The site's own filters: facets[].id of an answer -> one of its "
+            "facets[].options[].value exactly as listed, or a list of them, up to 10 (e.g. "
+            "{'priceRange': '$50 - $100'}, {'sizeArray': ['M', 'L']}, {'badges': 'Sale'}). Up to "
+            "6 filters. Ids and values differ by storefront; one the storefront does not use "
+            "gives an empty list."
+        ),
+    ),
+    *_HARLEY_MARKET,
+)
+
+_HARLEYDAVIDSON_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="harleydavidson_search",
+        namespace="harleydavidson",
+        method="search",
+        http="POST",
+        path="/api/v1/harleydavidson/search",
+        summary=(
+            f"The product results for the words typed or a part number on {_HARLEY_SITE} 48 items "
+            "per page with the site's product count, its sorts (relevance, price, top rated), its "
+            "own filters with counts (size, color, price range, features, collection, badges such "
+            "as Sale) and up to 60 category codes of the results. corrected_query is set when the "
+            f"site searched for other words than the ones sent. {_HARLEY_LIST_NOTES} "
+            f"{_HARLEY_MARKETS} Returns store, country, language, currency, query, "
+            f"corrected_query, did_you_mean, {_HARLEY_LIST_RETURNS}. {_HARLEY_PRICES} "
+            f"{_HARLEY_TIME} {_HARLEY_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Words typed into the site's search box, or a part number.",
+            ),
+            *_HARLEY_LIST,
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="harleydavidson_category",
+        namespace="harleydavidson",
+        method="category",
+        http="POST",
+        path="/api/v1/harleydavidson/category",
+        summary=(
+            "One category by its code (e.g. mens-motorcycle-gloves or passenger-seats) or link on "
+            f"{_HARLEY_SITE} 48 items per page with the site's total, its sorts and its filters "
+            f"with counts. {_HARLEY_LIST_NOTES} {_HARLEY_MARKETS} Returns store, country, "
+            f"language, currency, category, {_HARLEY_LIST_RETURNS}. {_HARLEY_PRICES} A category "
+            f"without products on the storefront is a charged 404. {_HARLEY_TIME} {_HARLEY_BILL}"
+        ),
+        params=(
+            Param(
+                "category",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A category code: categories[].code of a search, or a code in product "
+                    "breadcrumbs (e.g. mens-motorcycle-gloves, passenger-seats, parts). The codes "
+                    "are the same in every language."
+                ),
+            ),
+            _str(
+                "url",
+                "Or a category link on the US, Canadian or German storefront (its storefront "
+                "picks the market).",
+            ),
+            *_HARLEY_LIST,
+        ),
+        one_of=(("category", "url"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="harleydavidson_product",
+        namespace="harleydavidson",
+        method="product",
+        http="POST",
+        path="/api/v1/harleydavidson/product",
+        summary=(
+            f"One product as its page gives it on {_HARLEY_SITE} Every size, fit and color with "
+            "its own price and the site's available quantity online (online_units), the shipping "
+            "and dealer pickup estimates as written, backorder and preorder flags, sale price, "
+            "rating summary, materials and specs. online_units is null for a variant offered for "
+            "dealer pickup only, and a variant can show units while add_to_cart is false. Dealer "
+            "stock, review text and which motorcycles a part fits are not included. "
+            f"{_HARLEY_MARKETS} Returns store, country, language, currency, requested, "
+            "product_id, name, url, price, price_text, list_price, list_price_text, rating, "
+            "review_count, badges, product_type, promotion, out_of_stock, sold_in_store_only, "
+            "inactive, not_available_message, vin_required, shipping_estimate, "
+            "dealer_pickup_estimate, materials, specs [{name, values}], breadcrumbs [{name, code, "
+            "url}], variants [{sku, product_id, size, waist, inseam, fit, color, finish, price, "
+            "price_text, list_price, list_price_text, online_units, low_stock_remaining, "
+            "max_per_order, add_to_cart, backorder, preorder, next_ship_text, delivery_methods, "
+            f"badges}}], notes. {_HARLEY_PRICES} A product the storefront does not have is a "
+            f"charged 404. {_HARLEY_TIME} {_HARLEY_BILL}"
+        ),
+        params=(
+            Param(
+                "product_id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc=(
+                    "A product id: items[].product_id of search or category, or the id ending a "
+                    "product link (e.g. 97682-25VM or 29400459). A variant's sku also works."
+                ),
+            ),
+            _str(
+                "url",
+                "Or a product link on the US, Canadian or German storefront (its storefront picks "
+                "the market).",
+            ),
+            *_HARLEY_MARKET,
+        ),
+        one_of=(("product_id", "url"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -92717,6 +92899,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_SHARKNINJA_ENDPOINTS,
     *_TITLEIST_ENDPOINTS,
     *_TAYLORMADE_ENDPOINTS,
+    *_HARLEYDAVIDSON_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -99799,6 +99982,7 @@ NAMESPACES: tuple[str, ...] = (
     "sharkninja",
     "titleist",
     "taylormade",
+    "harleydavidson",
 )
 
 

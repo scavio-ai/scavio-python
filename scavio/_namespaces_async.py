@@ -277,6 +277,7 @@ __all__ = [
     "_AsyncSharkninjaNamespace",
     "_AsyncTitleistNamespace",
     "_AsyncTaylormadeNamespace",
+    "_AsyncHarleydavidsonNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -51738,3 +51739,85 @@ class _AsyncTaylormadeNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("taylormade_suggestions", {"query": query, "country": country}, extra)
+
+class _AsyncHarleydavidsonNamespace:
+    """Harley-Davidson (the brand's online store in the US, Canada and Germany): search, category and product endpoints; prices as shown by Harley-Davidson in USD, CAD or EUR, lists with the site's filters, counts and sorts (no motorcycles), one product with every size, fit and color, its own price and the site's available quantity online (null for sizes offered for dealer pickup only). 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: str,
+        *,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "top_rated"]] = None,
+        page: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, float, list[Union[str, float]]]]] = None,
+        country: Optional[Literal["us", "ca", "de"]] = None,
+        language: Optional[Literal["en", "fr", "de"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The product results for the words typed or a part number on Harley-Davidson's online store (parts, accessories, riding gear and clothing). Scavio fetches the public page on request. 48 items per page with the site's product count, its sorts (relevance, price, top rated), its own filters with counts (size, color, price range, features, collection, badges such as Sale) and up to 60 category codes of the results. corrected_query is set when the site searched for other words than the ones sent. An item shows one price: larger sizes can cost more, and product gives each variant's own price. Motorcycles are not part of the list; factory service parts are, with url null (product reads them by product_id). A filter id or value the storefront does not use gives an empty list, which is charged. Markets: country us (default, USD), ca (CAD, language en or fr) or de (EUR, German); each is that storefront's own products, prices and text. Returns store, country, language, currency, query, corrected_query, did_you_mean, url, sort, filters, page, page_size, total, has_more, count, items [{product_id, name, url, price, price_text, list_price, list_price_text, rating, review_count, badges, product_type, category, category_code, colors [{product_id, color}]}], facets [{id, name, options [{value, count, selected}]}], categories [{code, count}], notes. Prices are as shown by Harley-Davidson in the storefront's currency, with the higher price it shows next to a sale price (list_price, null when none is shown); savings are never computed. Usually takes 1 to 6 s, up to about 120 s; a call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Words typed into the site's search box, or a part number.
+            sort: relevance (default), price_asc, price_desc or top_rated. top_rated sorts by average rating alone, whatever the number of reviews.
+            page: Page number (48 items per page; default 1, up to 200).
+            filters: The site's own filters: facets[].id of an answer -> one of its facets[].options[].value exactly as listed, or a list of them, up to 10 (e.g. {'priceRange': '$50 - $100'}, {'sizeArray': ['M', 'L']}, {'badges': 'Sale'}). Up to 6 filters. Ids and values differ by storefront; one the storefront does not use gives an empty list.
+            country: us (default, USD), ca (CAD) or de (EUR, German).
+            language: Only Canada has a choice: en (default) or fr. us is in en, de in de.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("harleydavidson_search", {"query": query, "sort": sort, "page": page, "filters": filters, "country": country, "language": language}, extra)
+
+    async def category(
+        self,
+        category: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "top_rated"]] = None,
+        page: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, float, list[Union[str, float]]]]] = None,
+        country: Optional[Literal["us", "ca", "de"]] = None,
+        language: Optional[Literal["en", "fr", "de"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One category by its code (e.g. mens-motorcycle-gloves or passenger-seats) or link on Harley-Davidson's online store (parts, accessories, riding gear and clothing). Scavio fetches the public page on request. 48 items per page with the site's total, its sorts and its filters with counts. An item shows one price: larger sizes can cost more, and product gives each variant's own price. Motorcycles are not part of the list; factory service parts are, with url null (product reads them by product_id). A filter id or value the storefront does not use gives an empty list, which is charged. Markets: country us (default, USD), ca (CAD, language en or fr) or de (EUR, German); each is that storefront's own products, prices and text. Returns store, country, language, currency, category, url, sort, filters, page, page_size, total, has_more, count, items [{product_id, name, url, price, price_text, list_price, list_price_text, rating, review_count, badges, product_type, category, category_code, colors [{product_id, color}]}], facets [{id, name, options [{value, count, selected}]}], categories [{code, count}], notes. Prices are as shown by Harley-Davidson in the storefront's currency, with the higher price it shows next to a sale price (list_price, null when none is shown); savings are never computed. A category without products on the storefront is a charged 404. Usually takes 1 to 6 s, up to about 120 s; a call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A category code: categories[].code of a search, or a code in product breadcrumbs (e.g. mens-motorcycle-gloves, passenger-seats, parts). The codes are the same in every language.
+            url: Or a category link on the US, Canadian or German storefront (its storefront picks the market).
+            sort: relevance (default), price_asc, price_desc or top_rated. top_rated sorts by average rating alone, whatever the number of reviews.
+            page: Page number (48 items per page; default 1, up to 200).
+            filters: The site's own filters: facets[].id of an answer -> one of its facets[].options[].value exactly as listed, or a list of them, up to 10 (e.g. {'priceRange': '$50 - $100'}, {'sizeArray': ['M', 'L']}, {'badges': 'Sale'}). Up to 6 filters. Ids and values differ by storefront; one the storefront does not use gives an empty list.
+            country: us (default, USD), ca (CAD) or de (EUR, German).
+            language: Only Canada has a choice: en (default) or fr. us is in en, de in de.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("harleydavidson_category", {"category": category, "url": url, "sort": sort, "page": page, "filters": filters, "country": country, "language": language}, extra)
+
+    async def product(
+        self,
+        product_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us", "ca", "de"]] = None,
+        language: Optional[Literal["en", "fr", "de"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product as its page gives it on Harley-Davidson's online store (parts, accessories, riding gear and clothing). Scavio fetches the public page on request. Every size, fit and color with its own price and the site's available quantity online (online_units), the shipping and dealer pickup estimates as written, backorder and preorder flags, sale price, rating summary, materials and specs. online_units is null for a variant offered for dealer pickup only, and a variant can show units while add_to_cart is false. Dealer stock, review text and which motorcycles a part fits are not included. Markets: country us (default, USD), ca (CAD, language en or fr) or de (EUR, German); each is that storefront's own products, prices and text. Returns store, country, language, currency, requested, product_id, name, url, price, price_text, list_price, list_price_text, rating, review_count, badges, product_type, promotion, out_of_stock, sold_in_store_only, inactive, not_available_message, vin_required, shipping_estimate, dealer_pickup_estimate, materials, specs [{name, values}], breadcrumbs [{name, code, url}], variants [{sku, product_id, size, waist, inseam, fit, color, finish, price, price_text, list_price, list_price_text, online_units, low_stock_remaining, max_per_order, add_to_cart, backorder, preorder, next_ship_text, delivery_methods, badges}], notes. Prices are as shown by Harley-Davidson in the storefront's currency, with the higher price it shows next to a sale price (list_price, null when none is shown); savings are never computed. A product the storefront does not have is a charged 404. Usually takes 1 to 6 s, up to about 120 s; a call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            product_id: A product id: items[].product_id of search or category, or the id ending a product link (e.g. 97682-25VM or 29400459). A variant's sku also works.
+            url: Or a product link on the US, Canadian or German storefront (its storefront picks the market).
+            country: us (default, USD), ca (CAD) or de (EUR, German).
+            language: Only Canada has a choice: en (default) or fr. us is in en, de in de.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("harleydavidson_product", {"product_id": product_id, "url": url, "country": country, "language": language}, extra)
