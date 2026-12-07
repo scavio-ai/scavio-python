@@ -75737,6 +75737,190 @@ _SUPREME_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-07: The Hershey's Store (shop.hersheys.com, US) ======
+# From the API's own request schema and OpenAPI descriptions: 1 credit per call on every endpoint, US only, USD. search
+# takes query (required), sort, page (1 to 60, 36 a page), filters: {facets[].id: one facets[].options[].value or a list
+# of them} up to 6, and min_price / max_price. category takes path (positional) or url (one_of; the server refuses both
+# together) and the same grid fields. product and reviews take pid (positional) or url (one_of). pid is text only: a UPC
+# can start with 0. suggestions takes query (required). Timeout floor 120 s, 180 s on reviews.
+
+_HSY_SITE = "Scavio fetches the public page on request."
+_HSY_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_HSY_TIME = "Usually takes 1 to 10 s, up to about 120 s."
+_HSY_PRICES = (
+    "Prices are in USD as shown by The Hershey's Store: the price it asks now and the struck "
+    "price next to it (list_price, null when none is shown). Savings are never computed, and an "
+    "offer such as 5 for $25 (promotions) is not part of price."
+)
+_HSY_GRID_RETURNS = (
+    "filters, min_price, max_price, sort, page, page_size, total, has_more, count, items [{pid, "
+    "name, brand, url, price, list_price, available, availability, badges, promotions, bag_type, "
+    "cool_ship, exclusive}], facets [{id, name, options [{value, selected, min_price, "
+    "max_price}]}], categories [{name, path}], notes"
+)
+_HSY_LISTS = (
+    "A filter value the store does not know is a charged empty list; a filter it ignores is a "
+    "charged 404. Past the last page the list is empty and total is null."
+)
+_HSY_PID = Param(
+    "pid",
+    "Optional[str]",
+    positional=True,
+    doc=(
+        "items[].pid of search or category: the product's 12-digit UPC (e.g. '034000021031'), or "
+        "a 13-digit store number for clothing. Always text: a UPC can start with 0."
+    ),
+)
+_HSY_PRODUCT_URL = _str("url", "Or a product link of the store (items[].url).")
+_HSY_GRID: tuple[Param, ...] = (
+    _lit(
+        "sort",
+        ("customer_favorites", "best_selling", "newest", "price_asc", "price_desc"),
+        "The store's sorts (default: its own order, customer_favorites).",
+    ),
+    _int("page", "Page number, 36 items per page (default 1, up to 60)."),
+    Param(
+        "filters",
+        "Optional[dict[str, Union[str, float, list[Union[str, float]]]]]",
+        doc=(
+            "The store's own filters: facets[].id of an answer -> one of its "
+            "facets[].options[].value, or a list of them, up to 10 (e.g. {'by-chocolate-type': "
+            "'Dark Chocolate'}). Up to 6 filters. A price band goes in min_price / max_price."
+        ),
+    ),
+    _float("min_price", "Lowest price in USD."),
+    _float("max_price", "Highest price in USD."),
+)
+
+_HERSHEYS_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="hersheys_search",
+        namespace="hersheys",
+        method="search",
+        http="POST",
+        path="/api/v1/hersheys/search",
+        summary=(
+            "What The Hershey's Store (shop.hersheys.com, US) finds for the words typed: 36 items "
+            "per page with the store's total, its filters and its five sorts. For some words (e.g. "
+            "sale) the store opens a category page instead; the items are then that category's "
+            f"and opened_url names it. {_HSY_LISTS} {_HSY_SITE} Returns store, country, currency, "
+            f"query, opened_url, {_HSY_GRID_RETURNS}. {_HSY_PRICES} {_HSY_TIME} {_HSY_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Words typed into the store's search box, e.g. kisses.",
+            ),
+            *_HSY_GRID,
+        ),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="hersheys_category",
+        namespace="hersheys",
+        method="category",
+        http="POST",
+        path="/api/v1/hersheys/category",
+        summary=(
+            "One category of The Hershey's Store (shop.hersheys.com, US) by its path or link: a "
+            "brand, a candy type, a season, gifts or the sale items, 36 per page with the store's "
+            f"total, filters and sorts. Some paths are seasonal. {_HSY_LISTS} {_HSY_SITE} Returns "
+            f"store, country, currency, path, url, {_HSY_GRID_RETURNS}. {_HSY_PRICES} A page "
+            f"without products is a charged 404. {_HSY_TIME} {_HSY_BILL}"
+        ),
+        params=(
+            Param(
+                "path",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "categories[].path or breadcrumbs[].path of an answer, e.g. "
+                    "/our-brands/kisses, /holiday or /sales-offers/sale-items. Send path or url, "
+                    "not both."
+                ),
+            ),
+            _str("url", "A category link of the store, such as opened_url of a search."),
+            *_HSY_GRID,
+        ),
+        one_of=(("path", "url"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="hersheys_product",
+        namespace="hersheys",
+        method="product",
+        http="POST",
+        path="/api/v1/hersheys/product",
+        summary=(
+            "One product of The Hershey's Store (shop.hersheys.com, US) by its UPC or link: price, "
+            "struck price, stock line, offers and, for clothing, each size. The store gives no "
+            "unit counts, and its pages have no nutrition facts or ingredient list. in_stock_date "
+            f"is returned only when it is in the future. {_HSY_SITE} Returns store, country, "
+            "currency, requested, pid, upc, name, brand, url, price, list_price, available, "
+            "availability, in_stock_date, max_order_quantity, sizes [{size, available, price, "
+            "list_price}], badges, promotions, cool_ship, exclusive, bag_type, candy_type, "
+            "apparel_cut, apparel_fit, features, breadcrumbs [{name, path}], notes. "
+            f"{_HSY_PRICES} A product the store does not have is a charged 404. {_HSY_TIME} "
+            f"{_HSY_BILL}"
+        ),
+        params=(_HSY_PID, _HSY_PRODUCT_URL),
+        one_of=(("pid", "url"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="hersheys_reviews",
+        namespace="hersheys",
+        method="reviews",
+        http="POST",
+        path="/api/v1/hersheys/reviews",
+        summary=(
+            "Ratings, reviews and questions of one product of The Hershey's Store "
+            "(shop.hersheys.com, US): the totals, the first 8 reviews (most relevant first) and "
+            "the first 10 questions with their answers. Later ones are not available. "
+            "total_reviews counts ratings without text too, so a product can have a rating and no "
+            "listed review. questions is null when they did not load. Names, ids and locations of "
+            "the people who wrote them are never returned; e-mail addresses and phone numbers in "
+            f"the texts are replaced. {_HSY_SITE} Returns store, country, currency, requested, "
+            "total_reviews, listed_reviews, average_rating, rating_distribution, "
+            "recommended_count, not_recommended_count, secondary_ratings_averages, "
+            "question_count, answer_count, count, reviews [{id, rating, rating_max, title, text, "
+            "submitted_at, recommended, product_reviewed, language, helpful_votes, "
+            "unhelpful_votes, verified_purchaser, incentivized, syndicated, secondary_ratings, "
+            "photo_count, brand_replied_at}], questions [{id, question, details, submitted_at, "
+            "answer_count, answers [{text, submitted_at, brand_answer, helpful_votes, "
+            "unhelpful_votes}]}], notes. A product the store does not have is a charged 404. "
+            f"Usually takes 15 to 30 s, up to about 180 s. {_HSY_BILL}"
+        ),
+        params=(_HSY_PID, _HSY_PRODUCT_URL),
+        one_of=(("pid", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="hersheys_suggestions",
+        namespace="hersheys",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/hersheys/suggestions",
+        summary=(
+            "What the search box of The Hershey's Store (shop.hersheys.com, US) shows for the "
+            f"letters typed so far. {_HSY_SITE} Returns store, country, currency, query, count, "
+            "did_you_mean, popular_searches, brands, products [{pid, name, url}], notes. "
+            "popular_searches are the store's own and do not depend on the letters. Suggested "
+            f"products carry no price. {_HSY_TIME} {_HSY_BILL}"
+        ),
+        params=(Param("query", "str", required=True, doc="The letters typed so far, e.g. kis."),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -93451,6 +93635,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_STONEISLAND_ENDPOINTS,
     *_LOUISVUITTON_ENDPOINTS,
     *_SUPREME_ENDPOINTS,
+    *_HERSHEYS_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -100537,6 +100722,7 @@ NAMESPACES: tuple[str, ...] = (
     "stoneisland",
     "louisvuitton",
     "supreme",
+    "hersheys",
 )
 
 

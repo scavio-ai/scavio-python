@@ -281,6 +281,7 @@ __all__ = [
     "_AsyncStoneislandNamespace",
     "_AsyncLouisvuittonNamespace",
     "_AsyncSupremeNamespace",
+    "_AsyncHersheysNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -52102,3 +52103,114 @@ class _AsyncSupremeNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("supreme_stores", {"city": city}, extra)
+
+class _AsyncHersheysNamespace:
+    """The Hershey's Store (shop.hersheys.com, US): search, category, product, reviews and suggestions endpoints; prices and struck prices in USD as shown by the store, search and category pages with the store's filters and sorts, one product by UPC with its stock line, the first 8 reviews and first 10 questions with the totals (no names) and search box suggestions. 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: str,
+        *,
+        sort: Optional[Literal["customer_favorites", "best_selling", "newest", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, float, list[Union[str, float]]]]] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """What The Hershey's Store (shop.hersheys.com, US) finds for the words typed: 36 items per page with the store's total, its filters and its five sorts. For some words (e.g. sale) the store opens a category page instead; the items are then that category's and opened_url names it. A filter value the store does not know is a charged empty list; a filter it ignores is a charged 404. Past the last page the list is empty and total is null. Scavio fetches the public page on request. Returns store, country, currency, query, opened_url, filters, min_price, max_price, sort, page, page_size, total, has_more, count, items [{pid, name, brand, url, price, list_price, available, availability, badges, promotions, bag_type, cool_ship, exclusive}], facets [{id, name, options [{value, selected, min_price, max_price}]}], categories [{name, path}], notes. Prices are in USD as shown by The Hershey's Store: the price it asks now and the struck price next to it (list_price, null when none is shown). Savings are never computed, and an offer such as 5 for $25 (promotions) is not part of price. Usually takes 1 to 10 s, up to about 120 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Words typed into the store's search box, e.g. kisses.
+            sort: The store's sorts (default: its own order, customer_favorites).
+            page: Page number, 36 items per page (default 1, up to 60).
+            filters: The store's own filters: facets[].id of an answer -> one of its facets[].options[].value, or a list of them, up to 10 (e.g. {'by-chocolate-type': 'Dark Chocolate'}). Up to 6 filters. A price band goes in min_price / max_price.
+            min_price: Lowest price in USD.
+            max_price: Highest price in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("hersheys_search", {"query": query, "sort": sort, "page": page, "filters": filters, "min_price": min_price, "max_price": max_price}, extra)
+
+    async def category(
+        self,
+        path: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        sort: Optional[Literal["customer_favorites", "best_selling", "newest", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, float, list[Union[str, float]]]]] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One category of The Hershey's Store (shop.hersheys.com, US) by its path or link: a brand, a candy type, a season, gifts or the sale items, 36 per page with the store's total, filters and sorts. Some paths are seasonal. A filter value the store does not know is a charged empty list; a filter it ignores is a charged 404. Past the last page the list is empty and total is null. Scavio fetches the public page on request. Returns store, country, currency, path, url, filters, min_price, max_price, sort, page, page_size, total, has_more, count, items [{pid, name, brand, url, price, list_price, available, availability, badges, promotions, bag_type, cool_ship, exclusive}], facets [{id, name, options [{value, selected, min_price, max_price}]}], categories [{name, path}], notes. Prices are in USD as shown by The Hershey's Store: the price it asks now and the struck price next to it (list_price, null when none is shown). Savings are never computed, and an offer such as 5 for $25 (promotions) is not part of price. A page without products is a charged 404. Usually takes 1 to 10 s, up to about 120 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            path: categories[].path or breadcrumbs[].path of an answer, e.g. /our-brands/kisses, /holiday or /sales-offers/sale-items. Send path or url, not both.
+            url: A category link of the store, such as opened_url of a search.
+            sort: The store's sorts (default: its own order, customer_favorites).
+            page: Page number, 36 items per page (default 1, up to 60).
+            filters: The store's own filters: facets[].id of an answer -> one of its facets[].options[].value, or a list of them, up to 10 (e.g. {'by-chocolate-type': 'Dark Chocolate'}). Up to 6 filters. A price band goes in min_price / max_price.
+            min_price: Lowest price in USD.
+            max_price: Highest price in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("hersheys_category", {"path": path, "url": url, "sort": sort, "page": page, "filters": filters, "min_price": min_price, "max_price": max_price}, extra)
+
+    async def product(
+        self,
+        pid: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product of The Hershey's Store (shop.hersheys.com, US) by its UPC or link: price, struck price, stock line, offers and, for clothing, each size. The store gives no unit counts, and its pages have no nutrition facts or ingredient list. in_stock_date is returned only when it is in the future. Scavio fetches the public page on request. Returns store, country, currency, requested, pid, upc, name, brand, url, price, list_price, available, availability, in_stock_date, max_order_quantity, sizes [{size, available, price, list_price}], badges, promotions, cool_ship, exclusive, bag_type, candy_type, apparel_cut, apparel_fit, features, breadcrumbs [{name, path}], notes. Prices are in USD as shown by The Hershey's Store: the price it asks now and the struck price next to it (list_price, null when none is shown). Savings are never computed, and an offer such as 5 for $25 (promotions) is not part of price. A product the store does not have is a charged 404. Usually takes 1 to 10 s, up to about 120 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            pid: items[].pid of search or category: the product's 12-digit UPC (e.g. '034000021031'), or a 13-digit store number for clothing. Always text: a UPC can start with 0.
+            url: Or a product link of the store (items[].url).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("hersheys_product", {"pid": pid, "url": url}, extra)
+
+    async def reviews(
+        self,
+        pid: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Ratings, reviews and questions of one product of The Hershey's Store (shop.hersheys.com, US): the totals, the first 8 reviews (most relevant first) and the first 10 questions with their answers. Later ones are not available. total_reviews counts ratings without text too, so a product can have a rating and no listed review. questions is null when they did not load. Names, ids and locations of the people who wrote them are never returned; e-mail addresses and phone numbers in the texts are replaced. Scavio fetches the public page on request. Returns store, country, currency, requested, total_reviews, listed_reviews, average_rating, rating_distribution, recommended_count, not_recommended_count, secondary_ratings_averages, question_count, answer_count, count, reviews [{id, rating, rating_max, title, text, submitted_at, recommended, product_reviewed, language, helpful_votes, unhelpful_votes, verified_purchaser, incentivized, syndicated, secondary_ratings, photo_count, brand_replied_at}], questions [{id, question, details, submitted_at, answer_count, answers [{text, submitted_at, brand_answer, helpful_votes, unhelpful_votes}]}], notes. A product the store does not have is a charged 404. Usually takes 15 to 30 s, up to about 180 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            pid: items[].pid of search or category: the product's 12-digit UPC (e.g. '034000021031'), or a 13-digit store number for clothing. Always text: a UPC can start with 0.
+            url: Or a product link of the store (items[].url).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("hersheys_reviews", {"pid": pid, "url": url}, extra)
+
+    async def suggestions(
+        self,
+        query: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """What the search box of The Hershey's Store (shop.hersheys.com, US) shows for the letters typed so far. Scavio fetches the public page on request. Returns store, country, currency, query, count, did_you_mean, popular_searches, brands, products [{pid, name, url}], notes. popular_searches are the store's own and do not depend on the letters. Suggested products carry no price. Usually takes 1 to 10 s, up to about 120 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: The letters typed so far, e.g. kis.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("hersheys_suggestions", {"query": query}, extra)

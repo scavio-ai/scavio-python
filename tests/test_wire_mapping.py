@@ -28841,3 +28841,172 @@ def test_supreme_docstrings_state_the_credits(module):
     for method in SUP:
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
+
+
+# --- 2026-12-07: hersheys (The Hershey's Store, US) ---
+
+HSY = ("search", "category", "product", "reviews", "suggestions")
+HSY_ONE_OF = {
+    "category": (("path", "url"),),
+    "product": (("pid", "url"),),
+    "reviews": (("pid", "url"),),
+}
+
+
+def _hsy_floor(method):
+    return 180.0 if method == "reviews" else 120.0
+
+
+def test_hersheys_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 120 s timeout floor (reviews 180 s), one_of, copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "hersheys"}
+    assert sorted(eps) == sorted(HSY)
+    for method, ep in eps.items():
+        assert ep.key == f"hersheys_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/hersheys/{method}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == _hsy_floor(method), ep.key
+        assert tuple(tuple(g) for g in ep.one_of) == HSY_ONE_OF.get(method, ()), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|monitor\w*|track\w*|browser|salesforce|official|"
+            r"affiliat\w*|cheap\w*|bargains?|real[- ]time|live|upstream|mining|timeout|https)\b"
+        )
+        assert not re.search(banned, text), ep.key
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert "failed calls and refused inputs are not charged; a not-found is charged" in text
+        usual, most = ("15 to 30", 180) if method == "reviews" else ("1 to 10", 120)
+        assert f"usually takes {usual} s, up to about {most} s" in text, ep.key
+    for method in ("search", "category", "product"):
+        summary = eps[method].summary
+        assert "Prices are in USD as shown by The Hershey's Store" in summary, method
+        assert "Savings are never computed" in summary, method
+    for method in ("search", "category"):
+        summary = eps[method].summary
+        assert (
+            "items [{pid, name, brand, url, price, list_price, available, availability, badges, "
+            "promotions, bag_type, cool_ship, exclusive}], facets [{id, name, options [{value, "
+            "selected, min_price, max_price}]}], categories [{name, path}], notes"
+        ) in summary, method
+        assert "a charged empty list; a filter it ignores is a charged 404" in summary, method
+    assert "no unit counts" in eps["product"].summary
+    assert "no nutrition facts or ingredient list" in eps["product"].summary
+    assert "are never returned" in eps["reviews"].summary
+    assert "Suggested products carry no price" in eps["suggestions"].summary
+
+
+def test_hersheys_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "hersheys"}
+    grid = {
+        "sort": (
+            'Optional[Literal["customer_favorites", "best_selling", "newest", "price_asc", '
+            '"price_desc"]]'
+        ),
+        "page": "Optional[int]",
+        "filters": "Optional[dict[str, Union[str, float, list[Union[str, float]]]]]",
+        "min_price": "Optional[float]",
+        "max_price": "Optional[float]",
+    }
+    # pid is text only: a UPC can start with 0
+    ref = {"pid": "Optional[str]", "url": "Optional[str]"}
+    want = {
+        "search": {"query": "str", **grid},
+        "category": {"path": "Optional[str]", "url": "Optional[str]", **grid},
+        "product": ref,
+        "reviews": ref,
+        "suggestions": {"query": "str"},
+    }
+    assert set(want) == set(HSY)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert all(p.wire_field == p.name for p in ep.params), method
+        required = ["query"] if "query" in params else []
+        assert [p.name for p in ep.required_params] == required, method
+        positional = [group[0] for group in HSY_ONE_OF.get(method, ())]
+        assert [p.name for p in ep.positional_optional_params] == positional, method
+
+
+HSY_UPC = "034000021031"
+HSY_URL = "https://shop.hersheys.com/our-brands/golden-almond/034000021031.html"
+HSY_CAT_URL = "https://shop.hersheys.com/our-brands/kisses/"
+HSY_GRID = {
+    "sort": "price_asc",
+    "page": 2,
+    "filters": {"by-chocolate-type": ["Milk Chocolate", "Dark Chocolate"], "isNew": "New"},
+    "min_price": 5,
+    "max_price": 24.99,
+}
+HSY_WIRE = [
+    ("search", ("kisses",), {}, {"query": "kisses"}),
+    ("search", ("kisses",), HSY_GRID, {"query": "kisses", **HSY_GRID}),
+    ("category", ("/our-brands/kisses",), {}, {"path": "/our-brands/kisses"}),
+    ("category", ("/holiday",), HSY_GRID, {"path": "/holiday", **HSY_GRID}),
+    ("category", (), {"url": HSY_CAT_URL}, {"url": HSY_CAT_URL}),
+    ("product", (HSY_UPC,), {}, {"pid": HSY_UPC}),
+    ("product", (), {"url": HSY_URL}, {"url": HSY_URL}),
+    ("reviews", (HSY_UPC,), {}, {"pid": HSY_UPC}),
+    ("reviews", (), {"url": HSY_URL}, {"url": HSY_URL}),
+    ("suggestions", ("kis",), {}, {"query": "kis"}),
+]
+
+
+def test_hersheys_every_endpoint_has_a_wire_case():
+    assert {row[0] for row in HSY_WIRE} == set(HSY)
+
+
+@pytest.mark.parametrize("own", [None, 10.0, 300.0])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), HSY_WIRE)
+def test_hersheys_wire(method, args, kwargs, body, own, monkeypatch):
+    """Body on the wire, sync and async; the floor never lowers a longer timeout."""
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    config = {} if own is None else {"timeout": own}
+    getattr(ScavioClient(api_key="sk_test", **config).hersheys, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.hersheys, method)(*args, **kwargs))
+    sent = max(own or 0.0, _hsy_floor(method))
+    assert seen == [(f"/api/v1/hersheys/{method}", body, sent)] * 2
+
+
+def test_hersheys_signatures():
+    hersheys = ScavioClient(api_key="sk_test").hersheys
+    with pytest.raises(ScavioError, match="path or url"):
+        hersheys.category()
+    for method in ("product", "reviews"):
+        with pytest.raises(ScavioError, match="pid or url"):
+            getattr(hersheys, method)()
+    for method in ("search", "suggestions"):
+        with pytest.raises(TypeError):
+            getattr(hersheys, method)()
+    with pytest.raises(TypeError):
+        hersheys.search("kisses", "price_asc")  # sort is keyword-only
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_hersheys_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_HersheysNamespace", None) or mod._AsyncHersheysNamespace
+    for method in HSY:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
