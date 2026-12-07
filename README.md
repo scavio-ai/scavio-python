@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -201,6 +201,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | PacSun Search, Categories, Brands, Sale, Products, Store Stock, Stores and Suggestions (9 endpoints) | Yes | No | No | No |
 | Rack Room Shoes Search, Categories, Sale, Brands, Products, Stores, Store Stock and Reviews (8 endpoints) | Yes | No | No | No |
 | Scheels Search, Categories, Brands, Products, Store Stock, Stores, Reviews and Suggestions (8 endpoints) | Yes | No | No | No |
+| Blain's Farm & Fleet Search, Categories, Deals, Products, Store Stock and Stores (6 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -13207,6 +13208,100 @@ followed by 63 reviews and 9 buyer comments. "yet" suggested 5 searches
 products. Failed calls and refused inputs are not charged; a not-found
 is charged.
 
+### 229. Farm, home and outdoor -- Blain's Farm & Fleet search, categories, deals, products, store stock and stores
+
+Blain's Farm & Fleet (farmandfleet.com, one US store), prices in USD
+(`country` takes `us` only); its stores are in Wisconsin, Illinois,
+Iowa and Michigan. Keyword search, category pages (`category`, by
+`slug` such as `dog-food` or `chainsaws`, or by link) and the site's
+Today's Deals page (`deals`, by its own Current Offers: `clearance`,
+`on_sale`, `rewards_offer`, `special_offer`, `free_shipping`, one or a
+list; all five by default) return 60 items a page (`page` 1 to 200) in
+the site's six sorts (`best_match`, the page's own order, by default;
+`best_sellers`, `highest_rated`, `name_asc`, `price_asc`,
+`price_desc`), with the site's own filters and their counts in
+`facets`. Send `filters` as a dict of `facets[].param` to one
+`facets[].options[].value` or a list of values, plain text exactly as
+returned (for example `{"brand": ["Royal Canin"]}`); several values of
+one facet match any of them. A keyword the site sends to a category
+page answers that page's items with the requested sort, page and
+filters, and `redirected_to` names the page. Each item carries its
+Blain number, maker's item number, UPC, the price as shown by Blain's
+Farm & Fleet with the site's own `price_label` (such as "Today's Price"
+or "Clearance"), promotion text and dates as shown, the site's own
+flags and Blain's EXACT `online_units`. When the site hides a price on
+the page ("See Price In Cart"), `price_hidden` is true,
+`current_price` is null and `map_safe_price` is the price the page
+does show. `product` by `blain_number` or link gives the item as its
+page shows it: GTIN, specifications, key attributes, promotions,
+Blain's EXACT `online_units` and `online_status`, `incoming_stock` as
+the site lists it, every size or color as its own Blain number in
+`variants`, the rating and review count, up to the 10 newest reviews
+the page carries (no paging, no reviewer names) and `popularity`,
+Blain's own figures exactly as the page shows them ("5+ in carts now",
+"10+ purchased this week"; never sales figures). `store_stock` takes a
+`store` number with a `blain_number` or link (one item) or a `query`
+(a search's items, with `sort`, `page` and `filters`) and gives
+Blain's EXACT units on hand at that store, the units offered for
+pickup, the aisle, the site's not-carried flag, the nearest store with
+stock and incoming stock, plus the store record with its published
+phones and hours. `stores` lists every store, those in a `state`, or
+the nearest to a `zip` (`max_stores`, 1 to 50, 10 by default; the
+straight-line distance is computed by Scavio). Scavio computes no
+saving and never totals the stock figures. Namespace `farmandfleet`, 6
+endpoints: `search`, `category`, `deals`, `product`, `store_stock`,
+`stores`. Credits: 2 per call, on every endpoint. All six keep the
+client's own timeout. See the [Blain's Farm & Fleet API
+page](https://scavio.dev/farmandfleet-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/farmandfleet-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+ff = client.farmandfleet
+found = ff.search("muck boots")["data"]
+print(found["total"], found["total_pages"], [(f["param"], f["name"]) for f in found["facets"]])
+for item in found["items"][:3]:
+    print(item["blain_number"], item["name"], item["brand"], item["current_price"], item["online_units"], item["rating"], item["review_count"])
+brand = ff.search("muck boots", filters={"brand": "The Original Muck Boot Company"}, sort="price_asc")["data"]
+print(brand["filters"], brand["count"], [(i["name"], i["current_price"]) for i in brand["items"][:3]])
+dog = ff.category("dog-food", sort="price_asc", page=2)["data"]
+print(dog["total"], dog["total_pages"], dog["has_more"])
+for item in dog["items"][:3]:
+    print(item["name"], item["current_price"], item["price_hidden"], item["price_hidden_text"], item["map_safe_price"])
+clearance = ff.deals("clearance", sort="price_asc")["data"]
+print(clearance["offers"], clearance["total"], [(i["name"], i["current_price"], i["price_label"]) for i in clearance["items"][:3]])
+boots = ff.product("725537")["data"]
+print(boots["name"], boots["mfg_item_number"], boots["gtin13"], boots["current_price"], boots["price_label"], boots["online_units"], boots["online_status"])
+print(boots["rating"], boots["review_count"], len(boots["reviews"]), boots["popularity"]["shown"], [(v["blain_number"], v["options"]) for v in boots["variants"][:3]])
+stock = ff.store_stock("22", blain_number="725537")["data"]
+item = stock["product"]
+print(stock["store"]["name"], stock["store"]["hours"], item["store_units"], item["store_pickup_units"], item["aisle"], item["incoming_stock"])
+wi = ff.stores(state="WI")["data"]
+print(wi["count"], [(s["store_number"], s["name"], s["city"], s["phone"]) for s in wi["stores"][:3]])
+```
+
+Captured in December 2026: "muck boots" held 16 items with 11 filters,
+led by The Original Muck Boot Company Men's Hi Chore Waterproof
+Insulated Rubber Boots (Blain number 725527) at $129.99 with 72 units
+online and a 4.3 rating from 492 reviews. The dog-food category sorted
+by price, low to high, held 757 items over 13 pages; page 2 opened with
+IAMS ProActive Health Adult Canned Dinner Wet Dog Food at $2.59 with
+309 units online, and a Royal Canin puppy food on it read "See Price In
+Cart" with $2.79 as the price the page shows. Today's Deals on
+Clearance held 42 items, led by a 6 oz Palo Popcorn at $1.88 labeled
+"Clearance". Blain number 725537 opened the Men's Mid Chore Waterproof
+Insulated Rubber Boots (maker's item CHM-000A-6) at $124.99, labeled
+"Today's Price", with 56 units online (In Stock), a 4.3 rating from 245
+reviews with the 10 newest attached, "5+ in carts now" as the page
+shows it, and 9 sizes, each its own Blain number. At store 22
+(Madison, WI) the same boots read 2 units on hand, 2 offered for
+pickup, in aisle B10. Wisconsin has 16 Blain's Farm & Fleet stores.
+Failed calls and refused inputs are not charged; a not-found is
+charged.
+
 ## Error Handling
 
 ```python
@@ -13522,6 +13617,7 @@ Scavio works with popular AI/LLM frameworks:
 | PacSun (`pacsun`) | `search`, `category`, `brand`, `sale`, `product`, `store_stock`, `stores`, `store`, `suggestions`; pacsun.com, the US store, USD (`country` `us`); prices, list prices, promotion lines and badges as shown by PacSun with the site's own `on_sale` flag and `likes` count; `search`, `category` (by `path` or `url`), `brand` (by `brand` slug, optional `department`) and `sale` (optional `department`) up to 48 a page, five sorts and up to 6 `filters` as a dict of refinement ids to a plain-text value or list of values from `facets` (sent unchanged; no `\|` inside a value; `applied_filters` is the site's echo); `product` by `pid` or `url` with every size's variant id and stock words; `store_stock` by `zip` with `sku`, or `pid` / `url` and `size`: the site's pickup status per nearby store, never a count; `stores` by `zip` or `latitude` / `longitude` with `radius`; `store` by `slug` or `url`; `suggestions` by `query`; no reviews | 1 |
 | Rack Room Shoes (`rackroomshoes`) | `search`, `category`, `sale`, `brand`, `product`, `stores`, `store_stock`, `reviews`; rackroomshoes.com with Off Broadway Shoe Warehouse, one US store, USD (`country` `us`); prices and compare prices as shown by Rack Room Shoes (null with `price_visible` false when the site shows "See Price in Cart"); `search`, `category` (by `code` or `url`), `sale` and `brand` (by `brand` code) 30 or 90 a page, seven sorts and `filters` as a dict of facet names to a plain-text value or list of values from `facets` (sent unchanged; `applied_filters` is what the site applied), up to 1,000 items a grid; `product` by `code` or `url` with every size's 12-digit `variant_code` and UPC; `stores` by `zip` or `latitude` / `longitude` with each store's banner; `store_stock` by `variant` with one `store` or a `zip` and `max_stores`: the site's own stock level and status per store; `reviews` the rollup and the 10 newest only, no reviewer names | 1; `store_stock` by `zip` ceil((N + 1) / 5) for N stores |
 | Scheels (`scheels`) | `search`, `category`, `brand`, `product`, `store_stock`, `stores`, `reviews`, `suggestions`; scheels.com, one US store, USD (`country` `us`); prices and regular prices as shown by Scheels; `search`, `category` (by `slug` or `url`, optional `brand`) and `brand` (by `brand`, optional `category`) the first 24 items of a grid only, four sorts and `on_sale` (no other filters); `product` by `product_id`, `sku` or `url` with every variant's SKU, UPC and the site's exact `online_units`; `store_stock` the site's exact units of each variant per Scheels store, by `sku`, `store`, `state` or nearest a `zip`; `stores` every store, by `state` or nearest a `zip`; `reviews` the rollup and up to 63 reviews, no reviewer names; `suggestions` the search box's terms and products | 1 each |
+| Blain's Farm & Fleet (`farmandfleet`) | `search`, `category`, `deals`, `product`, `store_stock`, `stores`; farmandfleet.com, one US store, USD (`country` `us`); prices as shown by Blain's Farm & Fleet with the site's own `price_label` (a price the site hides on the page is never returned: `price_hidden`, `map_safe_price`); `search`, `category` (by `slug` or `url`) and `deals` (by `offer`: `clearance`, `on_sale`, `rewards_offer`, `special_offer`, `free_shipping`) 60 a page, six sorts and `filters` as a dict of `facets[].param` to a plain-text value or list of values from `facets` (sent unchanged); `product` by `blain_number` or `url` with Blain's exact online units, variants, up to the 10 newest reviews and the site's own popularity figures as shown; `store_stock` by `store` with `blain_number`, `url` or `query`: Blain's exact units on hand, pickup units and the aisle at that store; `stores` every store, by `state` or nearest a `zip` | 2 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -13814,6 +13910,16 @@ for field-level details.
   returns the rollup and up to 63 reviews, with no paging. The request
   timeout is raised to at least 180s on `search`, `category`, `brand`,
   `reviews` and `suggestions`. No other method changed.
+- **New namespace** (sync and async), 6 endpoints: `farmandfleet`
+  (Blain's Farm & Fleet: search, category, deals, product,
+  store_stock, stores; 2 credits each). farmandfleet.com, one US
+  store, USD; prices as shown by Blain's Farm & Fleet; `search`,
+  `category` and `deals` return 60 items a page with six sorts and
+  the site's own `filters`; `product` gives Blain's exact online
+  units, variants and up to the 10 newest reviews; `store_stock` gives
+  Blain's exact units on hand and the aisle at one store, for one item
+  or a search's items. Every method keeps the client's own timeout. No
+  other method changed.
 
 ### Changed in 0.121.0
 

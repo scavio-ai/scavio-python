@@ -266,6 +266,7 @@ __all__ = [
     "_PacsunNamespace",
     "_RackroomshoesNamespace",
     "_ScheelsNamespace",
+    "_FarmandfleetNamespace",
 ]
 
 class _GoogleNamespace:
@@ -50152,3 +50153,155 @@ class _ScheelsNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("scheels_suggestions", {"query": query, "country": country}, extra)
+
+class _FarmandfleetNamespace:
+    """Blain's Farm & Fleet (farmandfleet.com, one US store; USD; stores in WI, IL, IA and MI): search, category, deals, product, store_stock and stores endpoints; prices as shown by Blain's Farm & Fleet, 60 items a page in the site's six sorts with its own filters and counts, Today's Deals by the site's Current Offers, one item with its specifications, promotions, Blain's exact online units, variants and up to the 10 newest reviews, Blain's exact units and the aisle at one store, and the store list by state or nearest a ZIP code. 2 credits each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        sort: Optional[Literal["best_match", "best_sellers", "highest_rated", "name_asc", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Keyword search on Blain's Farm & Fleet (farmandfleet.com, one US store; prices in USD; stores in WI, IL, IA and MI). Scavio fetches the public page on request. 60 items per page, the site's six sorts, its filters (brand, current offers, size, price range, color, rating, category and more) with counts, and Blain's own exact online units per item. Returns store, country, currency, query, sort, page, page_size, total, total_pages, has_more, count, redirected_to, filters, items [blain_number, name, brand, mfg_item_number, upc, url, image, current_price, regular_price, price_text, price_prefix, price_label, original_price, savings_text, low_price, high_price, price_hidden, price_hidden_text, map_safe_price, clearance, on_sale, promo_price, promo_start, promo_end, promotion, flag_text, bogo_text, shipping_message, new, best_seller, highest_rated, sponsored, sold_out, rating, review_count, options_available, colors, online_units, qty_max], facets [{param, name, type, options [{value, label, count, selected}]}], sorts, notes. filters take facets[].param -> facets[].options[].value exactly as an answer returns them. Prices are as shown by Blain's Farm & Fleet (a price the site hides on the page is never returned); savings are never computed. A keyword the site sends to a category page answers that page's items with the requested sort, page and filters (redirected_to). Units at a store: store_stock. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, e.g. muck boots.
+            sort: best_match (default: the page's own default order), best_sellers, highest_rated, name_asc, price_asc or price_desc (the site's six sorts).
+            page: Page number, 60 items per page (default 1), up to 200.
+            filters: The site's own filters: facets[].param of an answer -> one or more facets[].options[].value, as returned (plain text, e.g. {'brand': ['Royal Canin'], 'offer_category': 'On Sale'}). Several values of one facet match any of them. Up to 10 facets and 20 values each; a value with a comma followed directly by a character is read by the site as two values: send them as two values.
+            country: us (default): Blain's Farm & Fleet (farmandfleet.com, one US store), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("farmandfleet_search", {"query": query, "sort": sort, "page": page, "filters": filters, "country": country}, extra)
+
+    def category(
+        self,
+        slug: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        sort: Optional[Literal["best_match", "best_sellers", "highest_rated", "name_asc", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The items of one category page (/<slug>/) on Blain's Farm & Fleet (farmandfleet.com, one US store; prices in USD; stores in WI, IL, IA and MI). Scavio fetches the public page on request. Same 60 per page, sorts, filters and online units as search. Returns store, country, currency, slug, url, sort, page, page_size, total, total_pages, has_more, count, redirected_to, filters, items [blain_number, name, brand, mfg_item_number, upc, url, image, current_price, regular_price, price_text, price_prefix, price_label, original_price, savings_text, low_price, high_price, price_hidden, price_hidden_text, map_safe_price, clearance, on_sale, promo_price, promo_start, promo_end, promotion, flag_text, bogo_text, shipping_message, new, best_seller, highest_rated, sponsored, sold_out, rating, review_count, options_available, colors, online_units, qty_max], facets [{param, name, type, options [{value, label, count, selected}]}], sorts, notes. filters take facets[].param -> facets[].options[].value exactly as an answer returns them. Prices are as shown by Blain's Farm & Fleet (a price the site hides on the page is never returned); savings are never computed. A slug without a page is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            slug: A category page's slug as the site links it (/<slug>/): dog-food, chainsaws, work-boots and the like.
+            url: Or a category link, e.g. https://www.farmandfleet.com/dog-food/ (its sort, page and filters are kept unless you send your own).
+            sort: best_match (default: the page's own default order), best_sellers, highest_rated, name_asc, price_asc or price_desc (the site's six sorts).
+            page: Page number, 60 items per page (default 1), up to 200.
+            filters: The site's own filters: facets[].param of an answer -> one or more facets[].options[].value, as returned (plain text, e.g. {'brand': ['Royal Canin'], 'offer_category': 'On Sale'}). Several values of one facet match any of them. Up to 10 facets and 20 values each; a value with a comma followed directly by a character is read by the site as two values: send them as two values.
+            country: us (default): Blain's Farm & Fleet (farmandfleet.com, one US store), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("farmandfleet_category", {"slug": slug, "url": url, "sort": sort, "page": page, "filters": filters, "country": country}, extra)
+
+    def deals(
+        self,
+        offer: Optional[Union[str, list[str]]] = None,
+        *,
+        sort: Optional[Literal["best_match", "best_sellers", "highest_rated", "name_asc", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The site's Today's Deals page by its own Current Offers (clearance, on sale, rewards offer, special offer, free shipping) on Blain's Farm & Fleet (farmandfleet.com, one US store; prices in USD; stores in WI, IL, IA and MI). Scavio fetches the public page on request. Same 60 per page, sorts, filters and online units as search. Returns store, country, currency, offers, sort, page, page_size, total, total_pages, has_more, count, redirected_to, filters, items [blain_number, name, brand, mfg_item_number, upc, url, image, current_price, regular_price, price_text, price_prefix, price_label, original_price, savings_text, low_price, high_price, price_hidden, price_hidden_text, map_safe_price, clearance, on_sale, promo_price, promo_start, promo_end, promotion, flag_text, bogo_text, shipping_message, new, best_seller, highest_rated, sponsored, sold_out, rating, review_count, options_available, colors, online_units, qty_max], facets [{param, name, type, options [{value, label, count, selected}]}], sorts, notes. filters take facets[].param -> facets[].options[].value exactly as an answer returns them. Prices are as shown by Blain's Farm & Fleet (a price the site hides on the page is never returned); savings are never computed. Rewards Offer prices and offers are for members of the site's rewards program. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            offer: clearance, on_sale, rewards_offer, special_offer or free_shipping (or the site's own values: Clearance, On Sale, Rewards Offer, Special Offer, Free Shipping), or a list (items in any of them). Default: all five, as the site's own Today's Deals link.
+            sort: best_match (default: the page's own default order), best_sellers, highest_rated, name_asc, price_asc or price_desc (the site's six sorts).
+            page: Page number, 60 items per page (default 1), up to 200.
+            filters: The site's own filters: facets[].param of an answer -> one or more facets[].options[].value, as returned (plain text, e.g. {'brand': ['Royal Canin'], 'offer_category': 'On Sale'}). Several values of one facet match any of them. Up to 10 facets and 20 values each; a value with a comma followed directly by a character is read by the site as two values: send them as two values.
+            country: us (default): Blain's Farm & Fleet (farmandfleet.com, one US store), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("farmandfleet_deals", {"offer": offer, "sort": sort, "page": page, "filters": filters, "country": country}, extra)
+
+    def product(
+        self,
+        blain_number: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One item as its page shows it on Blain's Farm & Fleet (farmandfleet.com, one US store; prices in USD; stores in WI, IL, IA and MI). Scavio fetches the public page on request. Returns store, country, currency, requested, blain_number, name, brand, mfg_item_number, gtin13, url, group_url, department, image, images, features, key_attributes, specifications, warranty, current_price, regular_price, price_text, price_prefix, price_label, original_price, savings_text, selling_price, price_hidden, price_hidden_text, map_safe_price, clearance, on_sale, promotions, online_units, online_status, ship_message, sold_out, coming_soon, available_online, pickup_available, local_delivery_available, qty_min, qty_max, order_by_date, arrival_date, prop65_warning, rating, review_count, reviews [{date, rating, title, text}], popularity {orders_past_week, carts_past_day, shown}, variant_selectors, variants [{blain_number, options, url, requested}], notes. online_units is Blain's own exact online figure. reviews are up to the 10 newest the page carries (no paging; reviewer names are never returned). popularity is Blain's own figures exactly as the page shows them ('10+ purchased this week', '5+ in carts now'), never derived. When the site hides a price on the page (price_hidden, e.g. 'See Lower Price in Cart'), current_price is null and map_safe_price is the price the page shows. Prices are as shown by Blain's Farm & Fleet (a price the site hides on the page is never returned); savings are never computed. Units at a store: store_stock. An unknown Blain number is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            blain_number: The item's Blain number (items[].blain_number of search; every size or color has its own), e.g. 725537.
+            url: Or a product link, e.g. https://www.farmandfleet.com/products/725537-the-original-muck-boot-company-mens-mid-chore-waterproof-insulated-rubber-boots.html.
+            country: us (default): Blain's Farm & Fleet (farmandfleet.com, one US store), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("farmandfleet_product", {"blain_number": blain_number, "url": url, "country": country}, extra)
+
+    def store_stock(
+        self,
+        store: str,
+        *,
+        blain_number: Optional[str] = None,
+        url: Optional[str] = None,
+        query: Optional[str] = None,
+        sort: Optional[Literal["best_match", "best_sellers", "highest_rated", "name_asc", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Blain's own exact units of an item (or of a search's items) at one store, with the aisle, as the page shows them for that store, on Blain's Farm & Fleet (farmandfleet.com, one US store; prices in USD; stores in WI, IL, IA and MI). Scavio fetches the public page on request. For an item: country, currency, requested, store_number, store {store_number, name, address, city, state, postal_code, phone, auto_center_phone, hours, auto_center_hours, url}, product {blain_number, name, brand, url, current_price, regular_price, store_units, store_pickup_units, aisle, not_carried_in_store, nearest_in_stock, incoming_stock, online_units, online_status, pickup_available, variants, ...}, notes. For a query: store_number, store and the search answer (sort, page, page_size, total, total_pages, has_more, count, redirected_to, filters, items [blain_number, name, brand, mfg_item_number, upc, url, image, current_price, regular_price, price_text, price_prefix, price_label, original_price, savings_text, low_price, high_price, price_hidden, price_hidden_text, map_safe_price, clearance, on_sale, promo_price, promo_start, promo_end, promotion, flag_text, bogo_text, shipping_message, new, best_seller, highest_rated, sponsored, sold_out, rating, review_count, options_available, colors, online_units, qty_max], facets [{param, name, type, options [{value, label, count, selected}]}], sorts, notes) whose items also carry store_units, store_pickup_units and aisle. Units are Blain's own figures exactly as given, never derived or totalled. incoming_stock is the site's own list of units on the way with their delay in days, as given (no date is computed). Phones are the store's published phones. An unknown store number or Blain number is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            store: A store number (stores[].store_number of stores, e.g. 22 for Madison, WI).
+            blain_number: The item's Blain number (items[].blain_number of search; every size or color has its own), e.g. 725537.
+            url: Or a product link, e.g. https://www.farmandfleet.com/products/725537-the-original-muck-boot-company-mens-mid-chore-waterproof-insulated-rubber-boots.html.
+            query: Or keywords: a search's items with their units and aisle at the store (sort, page and filters as in search, with query only).
+            sort: best_match (default: the page's own default order), best_sellers, highest_rated, name_asc, price_asc or price_desc (the site's six sorts).
+            page: Page number, 60 items per page (default 1), up to 200.
+            filters: The site's own filters: facets[].param of an answer -> one or more facets[].options[].value, as returned (plain text, e.g. {'brand': ['Royal Canin'], 'offer_category': 'On Sale'}). Several values of one facet match any of them. Up to 10 facets and 20 values each; a value with a comma followed directly by a character is read by the site as two values: send them as two values.
+            country: us (default): Blain's Farm & Fleet (farmandfleet.com, one US store), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("farmandfleet_store_stock", {"store": store, "blain_number": blain_number, "url": url, "query": query, "sort": sort, "page": page, "filters": filters, "country": country}, extra)
+
+    def stores(
+        self,
+        *,
+        state: Optional[str] = None,
+        zip: Optional[str] = None,
+        max_stores: Optional[int] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Every Blain's Farm & Fleet store as the site lists it on Blain's Farm & Fleet (farmandfleet.com, one US store; prices in USD; stores in WI, IL, IA and MI). Scavio fetches the public page on request. Returns store, country, currency, state, zip, count, stores [{store_number, name, address, city, state, postal_code, latitude, longitude, phone, url, distance_miles}], hours [{day, opens, closes}], notes. phone is the store's published phone. Every store, by state, or nearest first from a ZIP (distance computed by Scavio). Send store_number to store_stock. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            state: Only stores in this state: WI, IL, IA or MI.
+            zip: A US ZIP code: stores nearest first, with their straight-line distance.
+            max_stores: With zip: how many of the nearest stores, 1 to 50 (default 10).
+            country: us (default): Blain's Farm & Fleet (farmandfleet.com, one US store), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("farmandfleet_stores", {"state": state, "zip": zip, "max_stores": max_stores, "country": country}, extra)

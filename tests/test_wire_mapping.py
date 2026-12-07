@@ -23982,3 +23982,393 @@ def test_gap17_scheels_docstrings_state_the_credits(module):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
         assert "Scheels (scheels.com, one US store; prices in USD)" in doc, method
+
+
+# --- gap batch 17 2026-12-07: Blain's Farm & Fleet ---
+
+GAP17_FF = {
+    "search": "search",
+    "category": "category",
+    "deals": "deals",
+    "product": "product",
+    "store_stock": "store-stock",
+    "stores": "stores",
+}
+GAP17_FF_ONE_OF = {
+    "farmandfleet_category": (("slug", "url"),),
+    "farmandfleet_product": (("blain_number", "url"),),
+    "farmandfleet_store_stock": (("blain_number", "url", "query"),),
+}
+GAP17_FF_GRID = {"sort", "page", "filters", "country"}
+
+
+def test_gap17_farmandfleet_paths_credits_timeouts():
+    """Every endpoint: path, 2 credits, no timeout floor, one_of groups, copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "farmandfleet"}
+    assert sorted(eps) == sorted(GAP17_FF)
+    for method, segment in GAP17_FF.items():
+        ep = eps[method]
+        assert ep.key == f"farmandfleet_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/farmandfleet/{segment}", ep.key
+        assert ep.credits == 2, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout is None, ep.key
+        one_of = GAP17_FF_ONE_OF.get(ep.key, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset|data sets?|machine learning)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        for word in (
+            "official",
+            "farm & fleet api",
+            "affiliat",
+            "partner",
+            "bargain",
+            "you save",
+            "hurry",
+            "limited time",
+            "cheap",
+            "lowest",
+            "market value",
+            "real price",
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "allow 180",
+            "180 s",
+            "browser",
+            "render",
+            "make this my store",
+            "cookie",
+            "e-mail",
+            "email",
+            "proxy",
+            "sales figure",
+        ):
+            assert word not in text, (ep.key, word)
+        assert (
+            "blain's farm & fleet (farmandfleet.com, one us store; prices in usd; stores in wi, "
+            "il, ia and mi)" in text
+        ), ep.key
+        assert "scavio fetches the public page on request" in text, ep.key
+        assert "failed calls and refused inputs are not charged" in text, ep.key
+        params = {p.name: p for p in ep.params}
+        assert params["country"].annotation == 'Optional[Literal["us"]]', ep.key
+    for method in ("search", "category", "deals", "store_stock"):
+        summary = eps[method].summary
+        assert "facets [{param, name, type, options [{value, label, count, selected}]}]" in summary
+        assert "redirected_to" in summary, method
+        assert "online_units" in summary, method
+    for method in ("search", "category", "deals", "product"):
+        summary = eps[method].summary
+        assert "Prices are as shown by Blain's Farm & Fleet" in summary, method
+        assert "savings are never computed" in summary, method
+    product = eps["product"].summary
+    for field in (
+        "gtin13",
+        "mfg_item_number",
+        "price_hidden_text",
+        "map_safe_price",
+        "online_status",
+        "popularity {orders_past_week, carts_past_day, shown}",
+        "reviews [{date, rating, title, text}]",
+        "variants [{blain_number, options, url, requested}]",
+    ):
+        assert field in product, field
+    assert "up to the 10 newest the page carries (no paging" in product
+    assert "reviewer names are never returned" in product
+    assert "never derived" in product
+    stock = eps["store_stock"].summary
+    for field in ("store_units", "store_pickup_units", "aisle", "not_carried_in_store"):
+        assert field in stock, field
+    assert "never derived or totalled" in stock
+    assert "no date is computed" in stock
+    assert "published phones" in stock
+    stores = eps["stores"].summary
+    assert "published phone" in stores
+    assert "distance computed by Scavio" in stores
+
+
+def test_gap17_farmandfleet_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "farmandfleet"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def pos(ep):
+        return [p.name for p in ep.positional_optional_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    assert req(eps["search"]) == ["query"]
+    assert req(eps["store_stock"]) == ["store"]
+    for method in ("category", "deals", "product", "stores"):
+        assert req(eps[method]) == [], method
+    assert pos(eps["category"]) == ["slug"]
+    assert pos(eps["deals"]) == ["offer"]
+    assert pos(eps["product"]) == ["blain_number"]
+    for method in ("search", "store_stock", "stores"):
+        assert pos(eps[method]) == [], method
+    assert names(eps["search"]) == {"query"} | GAP17_FF_GRID
+    assert names(eps["category"]) == {"slug", "url"} | GAP17_FF_GRID
+    assert names(eps["deals"]) == {"offer"} | GAP17_FF_GRID
+    assert names(eps["product"]) == {"blain_number", "url", "country"}
+    assert names(eps["store_stock"]) == {"store", "blain_number", "url", "query"} | GAP17_FF_GRID
+    assert names(eps["stores"]) == {"state", "zip", "max_stores", "country"}
+    for ep in eps.values():
+        for p in ep.params:
+            assert p.wire_field == p.name, (ep.key, p.name)
+    for method in ("search", "category", "deals", "store_stock"):
+        ep = eps[method]
+        assert ann(ep, "sort") == (
+            'Optional[Literal["best_match", "best_sellers", "highest_rated", "name_asc", '
+            '"price_asc", "price_desc"]]'
+        )
+        assert ann(ep, "page") == "Optional[int]"
+        assert ann(ep, "filters") == "Optional[dict[str, Union[str, list[str]]]]"
+    assert ann(eps["search"], "query") == "str"
+    assert ann(eps["store_stock"], "store") == "str"
+    assert ann(eps["store_stock"], "query") == "Optional[str]"
+    assert ann(eps["deals"], "offer") == "Optional[Union[str, list[str]]]"
+    assert ann(eps["stores"], "max_stores") == "Optional[int]"
+
+
+FF_BLAIN = "725537"
+FF_URL = (
+    "https://www.farmandfleet.com/products/"
+    "725537-the-original-muck-boot-company-mens-mid-chore-waterproof-insulated-rubber-boots.html"
+)
+FF_CAT_URL = "https://www.farmandfleet.com/dog-food/"
+GAP17_FF_WIRE = [
+    ("search", {"query": "muck boots"}, {"query": "muck boots"}),
+    (
+        "search",
+        {
+            "query": "muck boots",
+            "sort": "price_asc",
+            "page": 2,
+            "filters": {"brand": ["The Original Muck Boot Company", "Tamarack"], "size": "11"},
+            "country": "us",
+        },
+        {
+            "query": "muck boots",
+            "sort": "price_asc",
+            "page": 2,
+            "filters": {"brand": ["The Original Muck Boot Company", "Tamarack"], "size": "11"},
+            "country": "us",
+        },
+    ),
+    (
+        "category",
+        {"slug": "dog-food", "sort": "price_asc", "page": 2},
+        {"slug": "dog-food", "sort": "price_asc", "page": 2},
+    ),
+    (
+        "category",
+        {"slug": "dog-food", "filters": {"brand": "Royal Canin", "flavor": "Brown Rice, Chicken"}},
+        {"slug": "dog-food", "filters": {"brand": "Royal Canin", "flavor": "Brown Rice, Chicken"}},
+    ),
+    ("category", {"url": FF_CAT_URL}, {"url": FF_CAT_URL}),
+    ("deals", {}, {}),
+    (
+        "deals",
+        {"offer": "clearance", "sort": "price_asc"},
+        {"offer": "clearance", "sort": "price_asc"},
+    ),
+    (
+        "deals",
+        {"offer": ["on_sale", "rewards_offer"], "filters": {"brand": "Carhartt"}, "page": 3},
+        {"offer": ["on_sale", "rewards_offer"], "filters": {"brand": "Carhartt"}, "page": 3},
+    ),
+    ("product", {"blain_number": FF_BLAIN}, {"blain_number": FF_BLAIN}),
+    ("product", {"url": FF_URL, "country": "us"}, {"url": FF_URL, "country": "us"}),
+    (
+        "store_stock",
+        {"store": "22", "blain_number": FF_BLAIN},
+        {"store": "22", "blain_number": FF_BLAIN},
+    ),
+    ("store_stock", {"store": "22", "url": FF_URL}, {"store": "22", "url": FF_URL}),
+    (
+        "store_stock",
+        {
+            "store": "22",
+            "query": "muck boots",
+            "sort": "best_sellers",
+            "page": 1,
+            "filters": {"offer_category": "On Sale"},
+            "country": "us",
+        },
+        {
+            "store": "22",
+            "query": "muck boots",
+            "sort": "best_sellers",
+            "page": 1,
+            "filters": {"offer_category": "On Sale"},
+            "country": "us",
+        },
+    ),
+    ("stores", {}, {}),
+    ("stores", {"state": "WI"}, {"state": "WI"}),
+    (
+        "stores",
+        {"zip": "53716", "max_stores": 5, "country": "us"},
+        {"zip": "53716", "max_stores": 5, "country": "us"},
+    ),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs", "body"), GAP17_FF_WIRE)
+def test_gap17_farmandfleet_wire(method, kwargs, body, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.farmandfleet, method)(**kwargs)
+    assert seen == [(f"/api/v1/farmandfleet/{GAP17_FF[method]}", body, 30.0)]
+
+
+def test_gap17_farmandfleet_every_endpoint_has_a_wire_case():
+    assert {m for m, _, _ in GAP17_FF_WIRE} == set(GAP17_FF)
+
+
+def test_gap17_farmandfleet_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ff = ScavioClient(api_key="sk_test").farmandfleet
+    ff.search("muck boots", sort="price_asc")
+    ff.category("dog-food", page=2)
+    ff.deals("clearance")
+    ff.deals(["clearance", "on_sale"])
+    ff.product(FF_BLAIN)
+    ff.store_stock("22", blain_number=FF_BLAIN)
+    ff.store_stock("22", query="muck boots")
+    ff.stores(zip="53716", max_stores=3)
+    assert seen == [
+        ("/api/v1/farmandfleet/search", {"query": "muck boots", "sort": "price_asc"}),
+        ("/api/v1/farmandfleet/category", {"slug": "dog-food", "page": 2}),
+        ("/api/v1/farmandfleet/deals", {"offer": "clearance"}),
+        ("/api/v1/farmandfleet/deals", {"offer": ["clearance", "on_sale"]}),
+        ("/api/v1/farmandfleet/product", {"blain_number": FF_BLAIN}),
+        ("/api/v1/farmandfleet/store-stock", {"store": "22", "blain_number": FF_BLAIN}),
+        ("/api/v1/farmandfleet/store-stock", {"store": "22", "query": "muck boots"}),
+        ("/api/v1/farmandfleet/stores", {"zip": "53716", "max_stores": 3}),
+    ]
+
+
+def test_gap17_farmandfleet_requires_and_one_of():
+    ff = ScavioClient(api_key="sk_test").farmandfleet
+    with pytest.raises(TypeError):
+        ff.search()
+    with pytest.raises(TypeError):
+        ff.store_stock()
+    with pytest.raises(TypeError):
+        ff.stores("WI")  # state, zip and max_stores are keyword-only
+    with pytest.raises(TypeError):
+        ff.store_stock("22", FF_BLAIN)  # blain_number is keyword-only on store_stock
+    with pytest.raises(ScavioError):
+        ff.category()
+    with pytest.raises(ScavioError):
+        ff.category(sort="price_asc")
+    with pytest.raises(ScavioError):
+        ff.product()
+    with pytest.raises(ScavioError):
+        ff.product(country="us")
+    with pytest.raises(ScavioError):
+        ff.store_stock("22")
+    with pytest.raises(ScavioError):
+        ff.store_stock("22", sort="price_asc")
+
+
+def test_gap17_farmandfleet_no_argument_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ff = ScavioClient(api_key="sk_test").farmandfleet
+    ff.stores()
+    ff.deals()
+    assert seen == [("/api/v1/farmandfleet/stores", {}), ("/api/v1/farmandfleet/deals", {})]
+
+
+def test_gap17_farmandfleet_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    ff = AsyncScavioClient(api_key="sk_test").farmandfleet
+    asyncio.run(ff.search("muck boots", filters={"brand": "Tamarack"}))
+    asyncio.run(ff.category("dog-food"))
+    asyncio.run(ff.deals("clearance", sort="price_asc"))
+    asyncio.run(ff.product(url=FF_URL))
+    asyncio.run(ff.store_stock("22", blain_number=FF_BLAIN))
+    asyncio.run(ff.stores(state="WI"))
+    assert seen == [
+        (
+            "/api/v1/farmandfleet/search",
+            {"query": "muck boots", "filters": {"brand": "Tamarack"}},
+            30.0,
+        ),
+        ("/api/v1/farmandfleet/category", {"slug": "dog-food"}, 30.0),
+        ("/api/v1/farmandfleet/deals", {"offer": "clearance", "sort": "price_asc"}, 30.0),
+        ("/api/v1/farmandfleet/product", {"url": FF_URL}, 30.0),
+        ("/api/v1/farmandfleet/store-stock", {"store": "22", "blain_number": FF_BLAIN}, 30.0),
+        ("/api/v1/farmandfleet/stores", {"state": "WI"}, 30.0),
+    ]
+
+
+def test_gap17_farmandfleet_keeps_the_client_timeout(monkeypatch):
+    seen: list[float] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(timeout)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ff = ScavioClient(api_key="sk_test", timeout=60.0).farmandfleet
+    ff.search("muck boots")
+    ff.store_stock("22", query="muck boots")
+    ff.product(FF_BLAIN)
+    assert seen == [60.0, 60.0, 60.0]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap17_farmandfleet_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_FarmandfleetNamespace", None) or mod._AsyncFarmandfleetNamespace
+    for method in GAP17_FF:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 2 credits. Returns" in doc, method
+        assert "Blain's Farm & Fleet (farmandfleet.com, one US store; prices in USD" in doc, method

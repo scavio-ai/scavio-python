@@ -72068,6 +72068,270 @@ _SCHEELS_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== gap batch 17 2026-12-07: Blain's Farm & Fleet ======
+# From backend src/routes/farmandfleet.ts (each OpenAPI description is the summary and each schema field description
+# the param doc, as reworded at gap-wt 25cd9d22; the timing sentences dropped, the bill line read as
+# "Costs 2 credits") and src/lib/credit-costs.ts farmandfleetCreditCost (2 credits on every endpoint). Blain's Farm &
+# Fleet (farmandfleet.com, one US store), USD: country takes "us" only. The wire key is query (not q), so it is exposed
+# as is. search, category, deals and store_stock by query take sort (6 values), page (1 to 200, 60 a page) and filters:
+# {facets[].param: one facets[].options[].value or a list} sent unchanged (plain text as returned; the server refuses a
+# value with a comma followed directly by a character, at most 10 facets and 20 values each). category takes slug
+# (positional) or url (one_of; the server rejects both). deals takes offer (positional; one of the five offers or a
+# list; default all five). product takes blain_number (positional) or url (one_of; the server rejects both).
+# store_stock requires store and one of blain_number / url (one product) or query (a search's items at the store;
+# sort, page and filters go with query only); the server rejects a product reference together with query. stores
+# takes state, zip and max_stores (only with zip, 1 to 50, default 10). The module prefix is _FF_ (no other namespace
+# uses it). Every endpoint answers in a few seconds: no timeout floor, the client's own timeout is kept.
+
+_FF_SITE = (
+    "Blain's Farm & Fleet (farmandfleet.com, one US store; prices in USD; stores in WI, IL, IA "
+    "and MI). Scavio fetches the public page on request."
+)
+_FF_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_FF_ITEM = (
+    "blain_number, name, brand, mfg_item_number, upc, url, image, current_price, regular_price, "
+    "price_text, price_prefix, price_label, original_price, savings_text, low_price, high_price, "
+    "price_hidden, price_hidden_text, map_safe_price, clearance, on_sale, promo_price, "
+    "promo_start, promo_end, promotion, flag_text, bogo_text, shipping_message, new, "
+    "best_seller, highest_rated, sponsored, sold_out, rating, review_count, options_available, "
+    "colors, online_units, qty_max"
+)
+_FF_GRID = (
+    "sort, page, page_size, total, total_pages, has_more, count, redirected_to, filters, items "
+    f"[{_FF_ITEM}], facets [{{param, name, type, options [{{value, label, count, selected}}]}}], "
+    "sorts, notes"
+)
+_FF_PRICES = (
+    "Prices are as shown by Blain's Farm & Fleet (a price the site hides on the page is never "
+    "returned); savings are never computed."
+)
+_FF_FILTERS = (
+    "filters take facets[].param -> facets[].options[].value exactly as an answer returns them."
+)
+_FF_COUNTRY = _lit(
+    "country",
+    ("us",),
+    "us (default): Blain's Farm & Fleet (farmandfleet.com, one US store), prices in USD.",
+)
+_FF_GRID_PARAMS = (
+    _lit(
+        "sort",
+        ("best_match", "best_sellers", "highest_rated", "name_asc", "price_asc", "price_desc"),
+        "best_match (default: the page's own default order), best_sellers, highest_rated, "
+        "name_asc, price_asc or price_desc (the site's six sorts).",
+    ),
+    _int("page", "Page number, 60 items per page (default 1), up to 200."),
+    Param(
+        "filters",
+        "Optional[dict[str, Union[str, list[str]]]]",
+        doc=(
+            "The site's own filters: facets[].param of an answer -> one or more "
+            "facets[].options[].value, as returned (plain text, e.g. {'brand': ['Royal "
+            "Canin'], 'offer_category': 'On Sale'}). Several values of one facet match any of "
+            "them. Up to 10 facets and 20 values each; a value with a comma followed directly "
+            "by a character is read by the site as two values: send them as two values."
+        ),
+    ),
+    _FF_COUNTRY,
+)
+_FF_BLAIN_DOC = (
+    "The item's Blain number (items[].blain_number of search; every size or color has its own), "
+    "e.g. 725537."
+)
+_FF_PRODUCT_URL = _str(
+    "url",
+    "Or a product link, e.g. https://www.farmandfleet.com/products/"
+    "725537-the-original-muck-boot-company-mens-mid-chore-waterproof-insulated-rubber-boots.html.",
+)
+
+_FARMANDFLEET_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="farmandfleet_search",
+        namespace="farmandfleet",
+        method="search",
+        http="POST",
+        path="/api/v1/farmandfleet/search",
+        summary=(
+            f"Keyword search on {_FF_SITE} 60 items per page, the site's six sorts, its filters "
+            "(brand, current offers, size, price range, color, rating, category and more) with "
+            "counts, and Blain's own exact online units per item. Returns store, country, "
+            f"currency, query, {_FF_GRID}. {_FF_FILTERS} {_FF_PRICES} A keyword the site sends "
+            "to a category page answers that page's items with the requested sort, page and "
+            f"filters (redirected_to). Units at a store: store_stock. {_FF_BILL}"
+        ),
+        params=(
+            Param("query", "str", required=True, doc="Keywords, e.g. muck boots."),
+            *_FF_GRID_PARAMS,
+        ),
+        credits=2,
+    ),
+    Endpoint(
+        key="farmandfleet_category",
+        namespace="farmandfleet",
+        method="category",
+        http="POST",
+        path="/api/v1/farmandfleet/category",
+        summary=(
+            f"The items of one category page (/<slug>/) on {_FF_SITE} Same 60 per page, sorts, "
+            "filters and online units as search. Returns store, country, currency, slug, url, "
+            f"{_FF_GRID}. {_FF_FILTERS} {_FF_PRICES} A slug without a page is a charged 404. "
+            f"{_FF_BILL}"
+        ),
+        params=(
+            Param(
+                "slug",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A category page's slug as the site links it (/<slug>/): dog-food, "
+                    "chainsaws, work-boots and the like."
+                ),
+            ),
+            _str(
+                "url",
+                "Or a category link, e.g. https://www.farmandfleet.com/dog-food/ (its sort, page "
+                "and filters are kept unless you send your own).",
+            ),
+            *_FF_GRID_PARAMS,
+        ),
+        one_of=(("slug", "url"),),
+        credits=2,
+    ),
+    Endpoint(
+        key="farmandfleet_deals",
+        namespace="farmandfleet",
+        method="deals",
+        http="POST",
+        path="/api/v1/farmandfleet/deals",
+        summary=(
+            "The site's Today's Deals page by its own Current Offers (clearance, on sale, rewards "
+            f"offer, special offer, free shipping) on {_FF_SITE} Same 60 per page, sorts, filters "
+            "and online units as search. Returns store, country, currency, offers, "
+            f"{_FF_GRID}. {_FF_FILTERS} {_FF_PRICES} Rewards Offer prices and offers are for "
+            f"members of the site's rewards program. {_FF_BILL}"
+        ),
+        params=(
+            Param(
+                "offer",
+                "Optional[Union[str, list[str]]]",
+                positional=True,
+                doc=(
+                    "clearance, on_sale, rewards_offer, special_offer or free_shipping (or the "
+                    "site's own values: Clearance, On Sale, Rewards Offer, Special Offer, Free "
+                    "Shipping), or a list (items in any of them). Default: all five, as the "
+                    "site's own Today's Deals link."
+                ),
+            ),
+            *_FF_GRID_PARAMS,
+        ),
+        credits=2,
+    ),
+    Endpoint(
+        key="farmandfleet_product",
+        namespace="farmandfleet",
+        method="product",
+        http="POST",
+        path="/api/v1/farmandfleet/product",
+        summary=(
+            f"One item as its page shows it on {_FF_SITE} Returns store, country, currency, "
+            "requested, blain_number, name, brand, mfg_item_number, gtin13, url, group_url, "
+            "department, image, images, features, key_attributes, specifications, warranty, "
+            "current_price, regular_price, price_text, price_prefix, price_label, "
+            "original_price, savings_text, selling_price, price_hidden, price_hidden_text, "
+            "map_safe_price, clearance, on_sale, promotions, online_units, online_status, "
+            "ship_message, sold_out, coming_soon, available_online, pickup_available, "
+            "local_delivery_available, qty_min, qty_max, order_by_date, arrival_date, "
+            "prop65_warning, rating, review_count, reviews [{date, rating, title, text}], "
+            "popularity {orders_past_week, carts_past_day, shown}, variant_selectors, variants "
+            "[{blain_number, options, url, requested}], notes. online_units is Blain's own exact "
+            "online figure. reviews are up to the 10 newest the page carries (no paging; reviewer "
+            "names are never returned). popularity is Blain's own figures exactly as the page "
+            "shows them ('10+ purchased this week', '5+ in carts now'), never derived. When the "
+            "site hides a price on the page (price_hidden, e.g. 'See Lower Price in Cart'), "
+            "current_price is null and map_safe_price is the price the page shows. "
+            f"{_FF_PRICES} Units at a store: store_stock. An unknown Blain number is a charged "
+            f"404. {_FF_BILL}"
+        ),
+        params=(
+            Param("blain_number", "Optional[str]", positional=True, doc=_FF_BLAIN_DOC),
+            _FF_PRODUCT_URL,
+            _FF_COUNTRY,
+        ),
+        one_of=(("blain_number", "url"),),
+        credits=2,
+    ),
+    Endpoint(
+        key="farmandfleet_store_stock",
+        namespace="farmandfleet",
+        method="store_stock",
+        http="POST",
+        path="/api/v1/farmandfleet/store-stock",
+        summary=(
+            "Blain's own exact units of an item (or of a search's items) at one store, with the "
+            f"aisle, as the page shows them for that store, on {_FF_SITE} For an item: country, "
+            "currency, requested, store_number, "
+            "store {store_number, name, address, city, state, postal_code, phone, "
+            "auto_center_phone, hours, auto_center_hours, url}, product {blain_number, name, "
+            "brand, url, current_price, regular_price, store_units, store_pickup_units, aisle, "
+            "not_carried_in_store, nearest_in_stock, incoming_stock, online_units, "
+            "online_status, pickup_available, variants, ...}, notes. For a query: store_number, "
+            f"store and the search answer ({_FF_GRID}) whose items also carry store_units, "
+            "store_pickup_units and aisle. Units are Blain's own figures exactly as given, never "
+            "derived or totalled. incoming_stock is the site's own list of units on the way with "
+            "their delay in days, as given (no date is computed). Phones are the store's "
+            "published phones. An unknown store number or Blain number is a charged 404. "
+            f"{_FF_BILL}"
+        ),
+        params=(
+            Param(
+                "store",
+                "str",
+                required=True,
+                doc="A store number (stores[].store_number of stores, e.g. 22 for Madison, WI).",
+            ),
+            _str("blain_number", _FF_BLAIN_DOC),
+            _FF_PRODUCT_URL,
+            _str(
+                "query",
+                "Or keywords: a search's items with their units and aisle at the store (sort, "
+                "page and filters as in search, with query only).",
+            ),
+            *_FF_GRID_PARAMS,
+        ),
+        one_of=(("blain_number", "url", "query"),),
+        credits=2,
+    ),
+    Endpoint(
+        key="farmandfleet_stores",
+        namespace="farmandfleet",
+        method="stores",
+        http="POST",
+        path="/api/v1/farmandfleet/stores",
+        summary=(
+            f"Every Blain's Farm & Fleet store as the site lists it on {_FF_SITE} Returns store, "
+            "country, currency, state, zip, count, stores [{store_number, name, address, city, "
+            "state, postal_code, latitude, longitude, phone, url, distance_miles}], hours [{day, "
+            "opens, closes}], notes. phone is the store's published phone. Every store, by "
+            "state, or nearest first from a ZIP (distance computed by Scavio). Send "
+            f"store_number to store_stock. {_FF_BILL}"
+        ),
+        params=(
+            _str("state", "Only stores in this state: WI, IL, IA or MI."),
+            _str(
+                "zip",
+                "A US ZIP code: stores nearest first, with their straight-line distance.",
+            ),
+            _int(
+                "max_stores",
+                "With zip: how many of the nearest stores, 1 to 50 (default 10).",
+            ),
+            _FF_COUNTRY,
+        ),
+        credits=2,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -89760,6 +90024,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_PACSUN_ENDPOINTS,
     *_RACKROOMSHOES_ENDPOINTS,
     *_SCHEELS_ENDPOINTS,
+    *_FARMANDFLEET_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -96831,6 +97096,7 @@ NAMESPACES: tuple[str, ...] = (
     "pacsun",
     "rackroomshoes",
     "scheels",
+    "farmandfleet",
 )
 
 
