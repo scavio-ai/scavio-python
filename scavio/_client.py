@@ -63,6 +63,7 @@ from ._namespaces_sync import (
     _CentauroNamespace,
     _ChatGPTNamespace,
     _ChewyNamespace,
+    _CoachNamespace,
     _CobasiNamespace,
     _ColesNamespace,
     _CompaniesHouseNamespace,
@@ -589,6 +590,7 @@ class ScavioClient:
         self.farmandfleet = _FarmandfleetNamespace(self)
         self.tackledirect = _TackledirectNamespace(self)
         self.adidas = _AdidasNamespace(self)
+        self.coach = _CoachNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -204,6 +204,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Blain's Farm & Fleet Search, Categories, Deals, Products, Store Stock and Stores (6 endpoints) | Yes | No | No | No |
 | TackleDirect Search, Products, Product Groups, Reviews and Suggestions (5 endpoints) | Yes | No | No | No |
 | adidas Search, Categories, Deals, Products, Availability, Reviews, Stores and Store Stock (8 endpoints) | Yes | No | No | No |
+| Coach and Kate Spade Outlet Search, Categories, Products, Inventory, Store Stock, Stores, Reviews and Suggestions (9 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -13486,6 +13487,134 @@ model's reviews read a total of 4,233, the 10 newest attached. ZIP
 read "LOW_ON_STOCK" with exactly 2 units. Failed calls and refused
 inputs are not charged; a not-found is charged.
 
+### 232. Handbags and accessories -- Coach and Kate Spade Outlet search, categories, products, inventory, store stock, stores, reviews and suggestions
+
+Coach (`brand` `coach`, the default: coach.com) and Kate Spade Outlet
+(`brand` `katespadeoutlet`: katespadeoutlet.com, the outlet store), on
+one namespace. Every method takes `brand`. Coach answers the US store
+in USD on every endpoint, and Canada (`country` `ca`, CAD, `language`
+`en` or `fr`) and Australia (`country` `au`, AUD) on `search`,
+`product` and `inventory` only; `category`, `categories`,
+`store_stock`, `stores`, `reviews` and `suggestions` are US only. Kate
+Spade Outlet is US only. Keyword search returns the site's own page
+size (16 items a page; `page` 1 to 100) in its sorts (`relevance`, the
+site's own order, by default; `price_desc`, `price_asc`,
+`top_rated`), with the site's own filters and their counts in
+`facets`; on search the site's facet counts count colors while `total`
+counts styles, so a filtered total can be below an option's count.
+`category` by `path` (such as `women/handbags/shoulder-bags-hobos` or
+`sale/view-all`; Kate Spade Outlet `deals/clearance` or
+`deals/todays-deal`) or by link returns up to 48 items a page
+(`page_size`) in the page's own sorts (Kate Spade Outlet also
+`best_sellers`, `top_rated`, `almost_gone`, `newest`). Send `filters`
+as a dict of `facets[].id` to one `facets[].options[].value` or a list
+of values, exactly as returned (for example
+`{"fabrication": "Smooth Leather"}` or `{"colorVal": "Black"}`);
+several values of one facet match any of them, and a value sent as its
+label is matched to the site's own. There is no price filter
+(`price_range` is information only). `categories` gives the store's
+navigation tree, every category once, with the `path` (and any
+`filters`) to send to `category`. Each item carries its ids
+(`product_id`, `style`, `vg_id`), the price as shown by Coach or by
+Kate Spade Outlet (`price` the price today, `list_price` the
+comparable price the site shows and `discount_percent` its own
+percentage), the site's own online units, rating and review count, its
+promotions as the site's own text, its flags (best seller, new
+arrival, final sale, clearance) and its colors. When the site hides a
+comparable price, `list_price` and `discount_percent` are null and
+`comparable_price_hidden` is true. A member-only, early-access or
+employee price is never returned as a price: every price field is null
+and `member_flags` carries the site's own flags. A coupon shows only
+inside the site's own promotion text, never as a price; Scavio
+computes no saving. `product` by `id` (a color such as `CCX04-B4BAT`,
+a style or a size's variant id) or link gives the product as its page
+shows it: prices, promotions, the final sale, clearance and member
+flags, rating and counts, the details list, every color with its
+price, and every variant with its UPC. `inventory` by `vg_id` gives
+the site's EXACT online units for that color, for every color of the
+style and for every size of the color (null means no stock record).
+`store_stock` by one variant's `product_id` and a US `zip` gives the
+site's EXACT units at each store near it, 5 stores a page (`start`,
+then `next_start`, or `page`), with the store's own status
+(`IN_STOCK`, `LIMITED_INVENTORY`, `NOT_AVAILABLE`), address and
+published phone. `stores` gives the store finder's stores within
+`radius` miles (10, 20, 50, 100 or 250; default 100) of a US `zip`.
+`reviews` by `upc` gives a style's reviews, up to 100 a call (`limit`)
+with `offset` paging, newest, highest or lowest rating first, with the
+rating histogram and the site's own review property histograms (such
+as "Best Uses" and "Product Standouts"): headline, text, rating, date,
+recommended, bottom line, the incentivized flag, properties, helpful
+votes and the photo count; reviewer names, locations, ages and sizes
+and the site's review summary are never returned. `suggestions` gives
+the search box's products (with the price the box shows) and
+categories. Namespace `coach`, 9 endpoints: `search`, `category`,
+`categories`, `product`, `inventory`, `store_stock`, `stores`,
+`reviews`, `suggestions`. Credits: 1 per call with `brand` `coach`
+(the default), 2 per call with `brand` `katespadeoutlet`, on every
+endpoint. Every method keeps the client's own timeout. See the [Coach
+API
+page](https://scavio.dev/coach-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/coach-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+co = client.coach
+found = co.search("tabby")["data"]
+print(found["total"], found["total_pages"], [f["id"] for f in found["facets"]])
+for item in found["items"][:3]:
+    print(item["vg_id"], item["product_id"], item["name"], item["price"], item["list_price"], item["discount_percent"], item["online_units"], item["rating"], item["review_count"])
+leather = co.category("women/handbags/shoulder-bags-hobos", filters={"fabrication": "Smooth Leather"}, page_size=24)["data"]
+print(leather["title"], leather["total"], leather["total_pages"], leather["applied_filters"], [(i["name"], i["price"], i["online_units"]) for i in leather["items"][:3]])
+nav = co.categories()["data"]
+print(nav["count"], [(c["id"], c["path"], c["filters"]) for c in nav["categories"][:5]])
+bag = co.product("CCX04-B4BAT")["data"]
+print(bag["name"], bag["color_name"], bag["price"], bag["online_units"], bag["upc"], bag["rating"], bag["review_count"])
+print([(v["variant_id"], v["upc"], v["price"], v["availability"]) for v in bag["variants"][:3]], len(bag["colors"]))
+units = co.inventory("CGT55-BRB")["data"]
+print(units["online_units"], units["size_count"], [(s["variant_id"], s["size"], s["online_units"]) for s in units["sizes"][:3]])
+near = co.store_stock("CCX04 B4BAT", "10001")["data"]
+print(near["has_more"], near["next_start"], [(s["name"], s["city"], s["distance_miles"], s["status"], s["units"]) for s in near["stores"]])
+finder = co.stores("10001", radius=20)["data"]
+print(finder["count"], [(s["store_id"], s["name"], s["phone"]) for s in finder["stores"][:3]])
+said = co.reviews("198685389098", sort="newest", limit=20)["data"]
+print(said["total"], said["rating_histogram"], [h["key"] for h in said["histograms"]])
+for r in said["reviews"][:3]:
+    print(r["rating"], r["headline"], r["date"], r["recommended"], r["incentivized"], r["properties"])
+typed = co.suggestions("wallet")["data"]
+print([(p["product_id"], p["name"], p["price"]) for p in typed["products"]])
+# Kate Spade Outlet: the same methods with brand="katespadeoutlet" (2 credits per call).
+kso = co.search("crossbody", brand="katespadeoutlet", sort="price_asc")["data"]
+print(kso["store"], kso["total"], [(i["vg_id"], i["name"], i["price"], i["list_price"], i["discount_percent"], i["promotions"]) for i in kso["items"][:3]])
+mini = co.product("KP075-001", brand="katespadeoutlet")["data"]
+print(mini["name"], mini["price"], mini["online_units"], mini["promotions"])
+```
+
+Captured in December 2026: "tabby" held 54 styles over 4 pages with 8
+filters, led by the Tabby Shoulder Bag 26 in Brass/Ballet Pink
+(CCX04-B4BAT) at $475 as shown by Coach, no comparable price shown,
+rated 4.8 from 158 reviews, with 3,240 units online. The
+women/handbags/shoulder-bags-hobos category filtered to Smooth
+Leather, 24 a page, held 53 items over 3 pages, led by the Chelsea
+Shoulder Bag 30 at $325. The
+store's navigation listed 297 categories. CCX04-B4BAT opened at $475
+with 3,239 units online, UPC 198685389098, rated 4.8 from 218 reviews,
+8 colors and 8 variants. The inventory of CGT55-BRB read 1,073 units
+online over 12 sizes, size 7 D with 44. Near ZIP 10001, CCX04 B4BAT
+read IN_STOCK at the five nearest stores, from 6 units at Hudson Yards
+(0.37 miles) to 12 at Soho, with more stores after `next_start` 5; the
+store finder listed 17 stores within 20 miles. The style's reviews
+read a total of 218, 198 of them five stars, with "Would you recommend
+it to a friend?" at 180 yes and 14 no. "wallet" suggested 3 products,
+led by the Restored L-Zip Card Case at $95. On Kate Spade Outlet,
+"crossbody" by price, low to high, held 275 styles over 18 pages, led
+by the Juliette Mini Crossbody Bag (KP075-001) at $59 with a $279
+comparable price and `discount_percent` 79, as shown by Kate Spade
+Outlet, with the promotion text "$25 OFF $150+". Failed calls
+and refused inputs are not charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -13804,6 +13933,7 @@ Scavio works with popular AI/LLM frameworks:
 | Blain's Farm & Fleet (`farmandfleet`) | `search`, `category`, `deals`, `product`, `store_stock`, `stores`; farmandfleet.com, one US store, USD (`country` `us`); prices as shown by Blain's Farm & Fleet with the site's own `price_label` (a price the site hides on the page is never returned: `price_hidden`, `map_safe_price`); `search`, `category` (by `slug` or `url`) and `deals` (by `offer`: `clearance`, `on_sale`, `rewards_offer`, `special_offer`, `free_shipping`) 60 a page, six sorts and `filters` as a dict of `facets[].param` to a plain-text value or list of values from `facets` (sent unchanged); `product` by `blain_number` or `url` with Blain's exact online units, variants, up to the 10 newest reviews and the site's own popularity figures as shown; `store_stock` by `store` with `blain_number`, `url` or `query`: Blain's exact units on hand, pickup units and the aisle at that store; `stores` every store, by `state` or nearest a `zip` | 2 each |
 | TackleDirect (`tackledirect`) | `search`, `product`, `product_group`, `reviews`, `suggestions`; tackledirect.com, one US online store, USD (`country` `us`); prices, MSRP and Was prices as shown by TackleDirect with the site's own `price_label` and "% Off" text (Scavio computes no saving); `search` 50 a page (page 1 shows 49), seven sorts and `filters` as a dict of `facets[].param` to a plain-text value, a list of values or a range (`"low-high"` or `{low, high}`) from `facets`, `query` optional with `filters`; sale items are a filter, no category endpoint; `product` by `url` or `sku` with UPC, MPN, GTIN, stock flags and the site's stock words, no unit counts; `product_group` by `url`: each model's SKU, price and availability; `reviews` by `url`: the rollup and the first 10 reviews only, no reviewer names; `suggestions` the search box's terms; members-only items and member prices never returned | 1 each |
 | adidas (`adidas`) | `search`, `category`, `deals`, `product`, `availability`, `reviews`, `stores`, `store_stock`; adidas.com, the US store, USD (`country` `us`); prices as shown by adidas (standard price, sale price and the site's own sale percentage; Scavio computes no saving; member and app-only prices never returned as a price); `search`, `category` (by `path` or `url`) and `deals` (the Sale page) 48 a page, the site's sorts and `filters` as a dict of `facets[].options[].param` to a value or list of values from `facets`; `product` by `article` or `url` with every size's SKU and GTIN and the site's launch flags; `availability` adidas' own online units per size, exact below 15, `online_units_text` "15+" with `online_units_capped` at the site's cap; `reviews` by `model`, 1 to 10 a call with `offset` paging, no reviewer names; `stores` up to 20 nearest a `zip` or a point; `store_stock` by `store_id` and `sku`: adidas' exact units of one size at one store | 2 each |
+| Coach (`coach`) | `search`, `category`, `categories`, `product`, `inventory`, `store_stock`, `stores`, `reviews`, `suggestions`; `brand` `coach` (coach.com, the default) or `katespadeoutlet` (katespadeoutlet.com, US); Coach US on every endpoint, Canada (`ca`, `en` or `fr`, CAD) and Australia (`au`, AUD) on `search`, `product` and `inventory` only; prices as shown by the brand's site (`list_price` the comparable price it shows, `discount_percent` its own percentage; Scavio computes no saving; member and early-access prices never returned as a price); `search` 16 a page and `category` (by `path` or `url`) up to 48 a page, the site's sorts and `filters` as a dict of `facets[].id` to a value or list of values from `facets`; `categories` the store's navigation; `product` by `id` or `url` with every color and every variant's UPC; `inventory` the site's exact online units per color and size; `store_stock` the site's exact units of one variant at the stores near a US `zip`, 5 a page; `stores` within `radius` miles of a `zip`; `reviews` by `upc`, up to 100 a call with `offset` paging, no reviewer names; `suggestions` the search box's products and categories | 1 each with `brand` `coach`, 2 each with `katespadeoutlet` |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -14128,6 +14258,18 @@ for field-level details.
   reviews 10 at a time; `stores` lists the nearest adidas stores;
   `store_stock` gives adidas' exact units of one size at one store.
   Every method keeps the client's own timeout. No other method changed.
+- **New namespace** (sync and async), 9 endpoints: `coach` (Coach and
+  Kate Spade Outlet: search, category, categories, product, inventory,
+  store_stock, stores, reviews, suggestions; 1 credit per call with
+  `brand` `coach`, the default, 2 with `brand` `katespadeoutlet`).
+  coach.com in the US, plus Canada (English or French) and Australia
+  on `search`, `product` and `inventory`; katespadeoutlet.com in the
+  US. Prices as shown by the brand's site; `search` and `category`
+  return the site's sorts and its own `filters`; `inventory` gives the
+  site's exact online units per color and size; `store_stock` gives
+  its exact units of one variant at the stores near a US ZIP code;
+  `reviews` pages a style's reviews up to 100 at a time. Every method
+  keeps the client's own timeout. No other method changed.
 
 ### Changed in 0.121.0
 

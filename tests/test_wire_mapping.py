@@ -766,6 +766,15 @@ BODY_PRICED_KEYS = {
     "reverb_listing",
     "reverb_product_reviews",
     "rackroomshoes_store_stock",
+    "coach_search",
+    "coach_category",
+    "coach_categories",
+    "coach_product",
+    "coach_inventory",
+    "coach_store_stock",
+    "coach_stores",
+    "coach_reviews",
+    "coach_suggestions",
 }
 
 
@@ -25111,3 +25120,465 @@ def test_gap18_adidas_docstrings_state_the_credits(module):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 2 credits. Returns" in doc, method
         assert "adidas (adidas.com, the US store; prices in USD)" in doc, method
+
+
+# --- gap batch 18 2026-12-07: coach (Coach + Kate Spade Outlet) ---
+
+GAP18_COA = {
+    "search": "search",
+    "category": "category",
+    "categories": "categories",
+    "product": "product",
+    "inventory": "inventory",
+    "store_stock": "store-stock",
+    "stores": "stores",
+    "reviews": "reviews",
+    "suggestions": "suggestions",
+}
+GAP18_COA_ONE_OF = {
+    "coach_category": (("path", "url"),),
+    "coach_product": (("id", "url"),),
+}
+GAP18_COA_CREDITS_NOTE = (
+    "Costs 1 credit with brand coach (the default), 2 credits with brand katespadeoutlet. "
+    "credits_used in the response is the exact charge."
+)
+# Coach answers ca (en, fr) and au on these three; the other six are US only.
+GAP18_COA_MARKET = {"search", "product", "inventory"}
+
+
+def test_gap18_coach_paths_credits_timeouts():
+    """Every endpoint: path, credits by brand (1 coach, 2 katespadeoutlet), no floor, copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "coach"}
+    assert sorted(eps) == sorted(GAP18_COA)
+    for method, segment in GAP18_COA.items():
+        ep = eps[method]
+        assert ep.key == f"coach_{method}", ep.key
+        assert ep.key in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/coach/{segment}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note == GAP18_COA_CREDITS_NOTE, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout is None, ep.key
+        one_of = GAP18_COA_ONE_OF.get(ep.key, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset|data sets?|machine learning)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        for word in (
+            "official",
+            "partner",
+            "tapestry",
+            "affiliat",
+            "bargain",
+            "you save",
+            "hurry",
+            "limited time",
+            "cheap",
+            "market value",
+            "resale value",
+            "real price",
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "usually",
+            "2 to 9",
+            "5 to 16",
+            "180 s",
+            "browser",
+            "render",
+            "cookie",
+            "email",
+            "proxy",
+            "pool",
+            "katespade.com",
+        ):
+            assert word not in text, (ep.key, word)
+        assert (
+            "coach (brand coach: coach.com) or kate spade outlet (brand katespadeoutlet: "
+            "katespadeoutlet.com)" in text
+        ), ep.key
+        assert "scavio fetches the public page on request" in text, ep.key
+        assert "failed calls and refused inputs are not charged" in text, ep.key
+        params = {p.name: p for p in ep.params}
+        assert params["brand"].annotation == 'Optional[Literal["coach", "katespadeoutlet"]]', ep.key
+        assert "1 credit per request" in params["brand"].doc, ep.key
+        assert "2 credits per request" in params["brand"].doc, ep.key
+        if method in GAP18_COA_MARKET:
+            assert params["country"].annotation == 'Optional[Literal["us", "ca", "au"]]', ep.key
+            assert params["language"].annotation == 'Optional[Literal["en", "fr"]]', ep.key
+        else:
+            assert params["country"].annotation == 'Optional[Literal["us"]]', ep.key
+            assert "language" not in params, ep.key
+            assert "US storefronts only." in ep.summary, ep.key
+    for method in ("search", "category"):
+        summary = eps[method].summary
+        assert "facets [{id, name, options [{value, label, count}]}]" in summary, method
+        assert "comparable_price_hidden" in summary, method
+        assert "Prices are as shown by the brand's site" in summary, method
+        assert "savings are never computed" in summary, method
+        assert "never returned as a price" in summary, method
+        assert "price_range" in summary, method
+    assert "facet counts on search count colors, while total counts styles" in eps["search"].summary
+    assert "Canada (en, fr; CAD) and Australia (AUD)" in eps["search"].summary
+    assert "redirected_to" in eps["search"].summary
+    assert "Up to 48 per page" in eps["category"].summary
+    assert "parent_id, path (for category), filters, url, sale" in eps["categories"].summary
+    product = eps["product"].summary
+    for field in (
+        "comparable_price_hidden, member_only}",
+        "online_units_for",
+        "member_flags",
+        "promotions",
+        "upc",
+        "variants [{variant_id, vg_id, color_code, size, upc, price, list_price, orderable, "
+        "availability, pickup_in_store}]",
+        "selected_variant",
+    ):
+        assert field in product, field
+    assert "An unknown id is a charged 404" in product
+    inventory = eps["inventory"].summary
+    assert "EXACT online units" in inventory
+    assert "never derived; null means no stock record" in inventory
+    stock = eps["store_stock"].summary
+    assert "EXACT units of one variant at each store near a US ZIP code" in stock
+    assert "5 stores per page" in stock
+    assert "IN_STOCK, LIMITED_INVENTORY or NOT_AVAILABLE" in stock
+    assert "published phone" in stock
+    assert "within 10 to 250 miles" in eps["stores"].summary
+    assert "published phone" in eps["stores"].summary
+    reviews = eps["reviews"].summary
+    assert "Up to 100 per call with offset paging" in reviews
+    assert (
+        "Reviewer names, ages and profiles and the site's review summary are never returned"
+        in reviews
+    )
+    assert "photo_count" in reviews
+    assert "price is the one the box shows" in eps["suggestions"].summary
+
+
+def test_gap18_coach_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "coach"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def pos(ep):
+        return [p.name for p in ep.positional_optional_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    market = {"brand", "country", "language"}
+    us_only = {"brand", "country"}
+    assert req(eps["search"]) == ["query"]
+    assert req(eps["inventory"]) == ["vg_id"]
+    assert req(eps["store_stock"]) == ["product_id", "zip"]
+    assert req(eps["stores"]) == ["zip"]
+    assert req(eps["reviews"]) == ["upc"]
+    assert req(eps["suggestions"]) == ["query"]
+    for method in ("category", "categories", "product"):
+        assert req(eps[method]) == [], method
+    assert pos(eps["category"]) == ["path"]
+    assert pos(eps["product"]) == ["id"]
+    for method in GAP18_COA:
+        if method not in ("category", "product"):
+            assert pos(eps[method]) == [], method
+    assert names(eps["search"]) == {"query", "sort", "page", "filters"} | market
+    grid = {"path", "url", "sort", "page", "page_size", "filters"}
+    assert names(eps["category"]) == grid | us_only
+    assert names(eps["categories"]) == us_only
+    assert names(eps["product"]) == {"id", "url"} | market
+    assert names(eps["inventory"]) == {"vg_id"} | market
+    assert names(eps["store_stock"]) == {"product_id", "zip", "start", "page"} | us_only
+    assert names(eps["stores"]) == {"zip", "radius"} | us_only
+    assert names(eps["reviews"]) == {"upc", "sort", "limit", "offset"} | us_only
+    assert names(eps["suggestions"]) == {"query"} | us_only
+    for ep in eps.values():
+        for p in ep.params:
+            assert p.wire_field == p.name, (ep.key, p.name)
+    assert ann(eps["search"], "sort") == (
+        'Optional[Literal["relevance", "price_desc", "price_asc", "top_rated"]]'
+    )
+    assert ann(eps["category"], "sort") == (
+        'Optional[Literal["relevance", "price_asc", "price_desc", "best_sellers", "top_rated", '
+        '"almost_gone", "newest"]]'
+    )
+    for method in ("search", "category"):
+        assert ann(eps[method], "page") == "Optional[int]"
+        assert ann(eps[method], "filters") == (
+            "Optional[dict[str, Union[str, float, list[Union[str, float]]]]]"
+        )
+    assert ann(eps["category"], "page_size") == "Optional[int]"
+    assert ann(eps["store_stock"], "start") == "Optional[int]"
+    assert ann(eps["store_stock"], "page") == "Optional[int]"
+    assert ann(eps["stores"], "radius") == "Optional[Literal[10, 20, 50, 100, 250]]"
+    assert ann(eps["reviews"], "sort") == (
+        'Optional[Literal["newest", "highest_rating", "lowest_rating"]]'
+    )
+    assert ann(eps["reviews"], "limit") == "Optional[int]"
+    assert ann(eps["reviews"], "offset") == "Optional[int]"
+
+
+COA_ID = "CCX04-B4BAT"
+COA_URL = "https://www.coach.com/products/tabby-shoulder-bag-26/CCX04-B4BAT.html"
+COA_CAT_URL = "https://www.coach.com/shop/sale/view-all"
+KSO = "katespadeoutlet"
+GAP18_COA_WIRE = [
+    ("search", {"query": "tabby"}, {"query": "tabby"}),
+    (
+        "search",
+        {
+            "query": "tabby",
+            "sort": "price_asc",
+            "page": 2,
+            "filters": {"filterCategory": ["Bags", "Wallets and Wristlets"], "colorVal": "Black"},
+            "brand": "coach",
+            "country": "ca",
+            "language": "fr",
+        },
+        {
+            "query": "tabby",
+            "sort": "price_asc",
+            "page": 2,
+            "filters": {"filterCategory": ["Bags", "Wallets and Wristlets"], "colorVal": "Black"},
+            "brand": "coach",
+            "country": "ca",
+            "language": "fr",
+        },
+    ),
+    (
+        "search",
+        {"query": "crossbody", "brand": KSO, "sort": "price_asc"},
+        {"query": "crossbody", "brand": KSO, "sort": "price_asc"},
+    ),
+    (
+        "category",
+        {
+            "path": "women/handbags/shoulder-bags-hobos",
+            "filters": {"fabrication": "Smooth Leather"},
+            "page_size": 24,
+        },
+        {
+            "path": "women/handbags/shoulder-bags-hobos",
+            "filters": {"fabrication": "Smooth Leather"},
+            "page_size": 24,
+        },
+    ),
+    (
+        "category",
+        {"path": "deals/clearance", "brand": KSO, "sort": "almost_gone", "page": 2},
+        {"path": "deals/clearance", "brand": KSO, "sort": "almost_gone", "page": 2},
+    ),
+    ("category", {"url": COA_CAT_URL, "country": "us"}, {"url": COA_CAT_URL, "country": "us"}),
+    ("categories", {}, {}),
+    ("categories", {"brand": KSO}, {"brand": KSO}),
+    ("product", {"id": COA_ID}, {"id": COA_ID}),
+    ("product", {"url": COA_URL}, {"url": COA_URL}),
+    (
+        "product",
+        {"id": "KP075-001", "brand": KSO, "country": "us"},
+        {"id": "KP075-001", "brand": KSO, "country": "us"},
+    ),
+    ("inventory", {"vg_id": "CGT55-BRB"}, {"vg_id": "CGT55-BRB"}),
+    (
+        "inventory",
+        {"vg_id": COA_ID, "country": "au"},
+        {"vg_id": COA_ID, "country": "au"},
+    ),
+    ("inventory", {"vg_id": "KJ773-201", "brand": KSO}, {"vg_id": "KJ773-201", "brand": KSO}),
+    (
+        "store_stock",
+        {"product_id": "CCX04 B4BAT", "zip": "10001"},
+        {"product_id": "CCX04 B4BAT", "zip": "10001"},
+    ),
+    (
+        "store_stock",
+        {"product_id": "CCX04 B4BAT", "zip": "10001", "start": 5},
+        {"product_id": "CCX04 B4BAT", "zip": "10001", "start": 5},
+    ),
+    (
+        "store_stock",
+        {"product_id": "KP075 BLK", "zip": "10001", "page": 2, "brand": KSO},
+        {"product_id": "KP075 BLK", "zip": "10001", "page": 2, "brand": KSO},
+    ),
+    ("stores", {"zip": "10001"}, {"zip": "10001"}),
+    ("stores", {"zip": "77056", "radius": 20}, {"zip": "77056", "radius": 20}),
+    ("reviews", {"upc": "198685389098"}, {"upc": "198685389098"}),
+    (
+        "reviews",
+        {"upc": "198685389098", "sort": "lowest_rating", "limit": 100, "offset": 100},
+        {"upc": "198685389098", "sort": "lowest_rating", "limit": 100, "offset": 100},
+    ),
+    ("suggestions", {"query": "wallet"}, {"query": "wallet"}),
+    ("suggestions", {"query": "wallet", "brand": KSO}, {"query": "wallet", "brand": KSO}),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs", "body"), GAP18_COA_WIRE)
+def test_gap18_coach_wire(method, kwargs, body, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.coach, method)(**kwargs)
+    assert seen == [(f"/api/v1/coach/{GAP18_COA[method]}", body, 30.0)]
+
+
+def test_gap18_coach_every_endpoint_has_a_wire_case():
+    assert {m for m, _, _ in GAP18_COA_WIRE} == set(GAP18_COA)
+    # Every endpoint has a katespadeoutlet case except stores and reviews.
+    kso = {m for m, kw, _ in GAP18_COA_WIRE if kw.get("brand") == KSO}
+    assert kso == set(GAP18_COA) - {"stores", "reviews"}
+
+
+def test_gap18_coach_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    co = ScavioClient(api_key="sk_test").coach
+    co.search("tabby", sort="top_rated")
+    co.category("sale/view-all", page=2)
+    co.categories()
+    co.product(COA_ID)
+    co.inventory("CGT55-BRB")
+    co.store_stock("CCX04 B4BAT", "10001", start=5)
+    co.stores("10001", radius=20)
+    co.reviews("198685389098", offset=20)
+    co.suggestions("wallet")
+    assert seen == [
+        ("/api/v1/coach/search", {"query": "tabby", "sort": "top_rated"}),
+        ("/api/v1/coach/category", {"path": "sale/view-all", "page": 2}),
+        ("/api/v1/coach/categories", {}),
+        ("/api/v1/coach/product", {"id": COA_ID}),
+        ("/api/v1/coach/inventory", {"vg_id": "CGT55-BRB"}),
+        ("/api/v1/coach/store-stock", {"product_id": "CCX04 B4BAT", "zip": "10001", "start": 5}),
+        ("/api/v1/coach/stores", {"zip": "10001", "radius": 20}),
+        ("/api/v1/coach/reviews", {"upc": "198685389098", "offset": 20}),
+        ("/api/v1/coach/suggestions", {"query": "wallet"}),
+    ]
+
+
+def test_gap18_coach_requires_and_one_of():
+    co = ScavioClient(api_key="sk_test").coach
+    with pytest.raises(TypeError):
+        co.search()
+    with pytest.raises(TypeError):
+        co.inventory()
+    with pytest.raises(TypeError):
+        co.store_stock("CCX04 B4BAT")
+    with pytest.raises(TypeError):
+        co.stores()
+    with pytest.raises(TypeError):
+        co.reviews()
+    with pytest.raises(TypeError):
+        co.suggestions()
+    with pytest.raises(TypeError):
+        co.categories("women")  # categories takes keyword options only
+    with pytest.raises(TypeError):
+        co.stores("10001", 20)  # radius is keyword-only
+    with pytest.raises(ScavioError):
+        co.category()
+    with pytest.raises(ScavioError):
+        co.category(sort="price_asc", brand=KSO)
+    with pytest.raises(ScavioError):
+        co.product()
+    with pytest.raises(ScavioError):
+        co.product(brand=KSO)
+
+
+def test_gap18_coach_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    co = AsyncScavioClient(api_key="sk_test").coach
+    asyncio.run(co.search("tabby", filters={"colorVal": "Black"}))
+    asyncio.run(co.category("deals/todays-deal", brand=KSO))
+    asyncio.run(co.categories(brand=KSO))
+    asyncio.run(co.product(url=COA_URL))
+    asyncio.run(co.inventory("CGT55-BRB", country="ca", language="fr"))
+    asyncio.run(co.store_stock("CCX04 B4BAT", "10001", page=2))
+    asyncio.run(co.stores(zip="77056"))
+    asyncio.run(co.reviews("198685389098", sort="highest_rating", limit=50))
+    asyncio.run(co.suggestions("wallet", brand=KSO))
+    assert seen == [
+        ("/api/v1/coach/search", {"query": "tabby", "filters": {"colorVal": "Black"}}, 30.0),
+        ("/api/v1/coach/category", {"path": "deals/todays-deal", "brand": KSO}, 30.0),
+        ("/api/v1/coach/categories", {"brand": KSO}, 30.0),
+        ("/api/v1/coach/product", {"url": COA_URL}, 30.0),
+        (
+            "/api/v1/coach/inventory",
+            {"vg_id": "CGT55-BRB", "country": "ca", "language": "fr"},
+            30.0,
+        ),
+        (
+            "/api/v1/coach/store-stock",
+            {"product_id": "CCX04 B4BAT", "zip": "10001", "page": 2},
+            30.0,
+        ),
+        ("/api/v1/coach/stores", {"zip": "77056"}, 30.0),
+        (
+            "/api/v1/coach/reviews",
+            {"upc": "198685389098", "sort": "highest_rating", "limit": 50},
+            30.0,
+        ),
+        ("/api/v1/coach/suggestions", {"query": "wallet", "brand": KSO}, 30.0),
+    ]
+
+
+def test_gap18_coach_keeps_the_client_timeout(monkeypatch):
+    seen: list[float] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(timeout)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    co = ScavioClient(api_key="sk_test", timeout=60.0).coach
+    co.search("tabby", brand=KSO)
+    co.product(COA_ID)
+    co.store_stock("CCX04 B4BAT", "10001")
+    co.reviews("198685389098")
+    assert seen == [60.0, 60.0, 60.0, 60.0]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap18_coach_docstrings_state_the_brand_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_CoachNamespace", None) or mod._AsyncCoachNamespace
+    for method in GAP18_COA:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert (
+            "Costs 1 credit with brand coach (the default), 2 credits with brand "
+            "katespadeoutlet. credits_used in the response is the exact charge. Returns" in doc
+        ), method
+        assert "Costs 1 credit. Returns" not in doc, method
+        assert "Kate Spade Outlet (brand katespadeoutlet: katespadeoutlet.com)" in doc, method

@@ -72820,6 +72820,376 @@ _ADIDAS_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== gap batch 18 2026-12-07: Coach (+ Kate Spade Outlet) ======
+# From backend src/routes/coach.ts (each OpenAPI description is the summary and each schema field description the
+# param doc, at gap-wt 7cda76f2; the timing sentences dropped, the credit sentence moved to credits_note, the reviews
+# line reworded to "the site's review summary") and src/lib/credit-costs.ts coachCreditCost: 1 credit per call for brand
+# coach (the default), 2 for brand katespadeoutlet, on every endpoint. The cost is a function of the body (brand), so
+# every endpoint carries credits_note with credits=1 as the floor. brand coach: coach.com US, plus ca (en or fr, CAD)
+# and au (AUD) on search, product and inventory only; brand katespadeoutlet: katespadeoutlet.com, US only. The other
+# six endpoints take country "us" only. search and category take sort, page and filters: {facets[].id: one
+# facets[].options[].value or a list} sent unchanged. category takes path (positional) or url (one_of; the server
+# rejects both). product takes id (positional) or url (one_of; the server rejects both). store_stock takes start or
+# page (the server rejects both; neither is required). The module prefix is _COA_ (no other namespace uses it). Every
+# endpoint answers in a few seconds: no timeout floor, the client's own timeout is kept.
+
+_COA_SITE = (
+    "Coach (brand coach: coach.com) or Kate Spade Outlet (brand katespadeoutlet: "
+    "katespadeoutlet.com). Scavio fetches the public page on request."
+)
+_COA_US = "US storefronts only."
+_COA_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_COA_CREDITS_NOTE = (
+    "Costs 1 credit with brand coach (the default), 2 credits with brand katespadeoutlet. "
+    "credits_used in the response is the exact charge."
+)
+_COA_PRICES = (
+    "Prices are as shown by the brand's site (price today, list_price the comparable price it "
+    "shows, discount_percent its own percentage); savings are never computed. A hidden "
+    "comparable price leaves list_price and discount_percent null (comparable_price_hidden "
+    "true); a member-only or early-access price is never returned as a price (member_flags "
+    "carries the site's flags)."
+)
+_COA_ITEM = (
+    "product_id, style, vg_id, name, url, image, price, list_price, discount_percent, on_sale, "
+    "comparable_price_hidden, member_only, member_flags, promotions, online_units, orderable, "
+    "preorderable, rating, review_count, best_seller, new_arrival, top_rated, final_sale, "
+    "clearance, is_set, colors [{vg_id, color_code, name, url, orderable}]"
+)
+_COA_GRID = (
+    "store, brand, country, language, currency, sort, page, page_size, total, total_pages, "
+    "has_more, count, title, breadcrumbs, applied_filters, filters, "
+    f"items [{_COA_ITEM}], facets [{{id, name, options [{{value, label, count}}]}}], "
+    "price_range, sorts, notes"
+)
+_COA_FILTERS_TEXT = (
+    "filters take facets[].id -> facets[].options[].value exactly as an answer returns them "
+    "(several values of one facet match any)."
+)
+_COA_BRAND = _lit(
+    "brand",
+    ("coach", "katespadeoutlet"),
+    "coach (default): coach.com, 1 credit per request. katespadeoutlet: katespadeoutlet.com "
+    "(US), 2 credits per request.",
+)
+_COA_MARKET = (
+    _COA_BRAND,
+    _lit(
+        "country",
+        ("us", "ca", "au"),
+        "us (default, USD). coach only: ca (Canada, CAD; language en or fr) or au (Australia, "
+        "AUD), for search, product and inventory.",
+    ),
+    _lit("language", ("en", "fr"), "en (default) or fr (coach, country ca only)."),
+)
+_COA_US_ONLY = (
+    _COA_BRAND,
+    _lit("country", ("us",), "us (default): the US storefront."),
+)
+_COA_FILTERS = Param(
+    "filters",
+    "Optional[dict[str, Union[str, float, list[Union[str, float]]]]]",
+    doc=(
+        "The site's own filters: facets[].id of an answer -> one or more "
+        "facets[].options[].value, as returned (e.g. {'colorVal': 'Black'}, "
+        "{'familyCollection': 'New York'}, {'filterCategory': ['Bags', 'Wallets and "
+        "Wristlets']}). Several values of one facet match any of them; a value sent as its label "
+        "is matched to the site's own."
+    ),
+)
+_COA_PAGE = _int("page", "Page number (default 1), up to 100.")
+
+_COACH_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="coach_search",
+        namespace="coach",
+        method="search",
+        http="POST",
+        path="/api/v1/coach/search",
+        summary=(
+            f"Keyword search on {_COA_SITE} 16 items per page, the site's sorts (relevance, "
+            "price, top rated) and its filters (category, color, size, bag size, material, "
+            "collection, discount, gender) with counts. coach also answers for Canada (en, fr; "
+            "CAD) and Australia (AUD). Returns query, search_term, redirected_to (a keyword the "
+            f"site answers with a category page), {_COA_GRID}. {_COA_FILTERS_TEXT} The site's "
+            "facet counts on search count colors, while total counts styles. "
+            f"{_COA_PRICES} {_COA_BILL}"
+        ),
+        params=(
+            Param("query", "str", required=True, doc="Keywords, e.g. tabby."),
+            _lit(
+                "sort",
+                ("relevance", "price_desc", "price_asc", "top_rated"),
+                "relevance (default: the site's own order), price_desc, price_asc or top_rated.",
+            ),
+            _COA_PAGE,
+            _COA_FILTERS,
+            *_COA_MARKET,
+        ),
+        credits=1,
+        credits_note=_COA_CREDITS_NOTE,
+    ),
+    Endpoint(
+        key="coach_category",
+        namespace="coach",
+        method="category",
+        http="POST",
+        path="/api/v1/coach/category",
+        summary=(
+            "The items of one category (/shop/<path>: e.g. women/handbags/shoulder-bags-hobos or "
+            "sale/view-all on coach; deals/clearance or deals/todays-deal on katespadeoutlet) on "
+            f"{_COA_SITE} Up to 48 per page with the page's own sorts and filters. {_COA_US} "
+            f"Returns path, url, {_COA_GRID}. {_COA_FILTERS_TEXT} "
+            f"{_COA_PRICES} {_COA_BILL}"
+        ),
+        params=(
+            Param(
+                "path",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A category's path as the site links it (/shop/<path>), e.g. "
+                    "women/handbags/shoulder-bags-hobos or sale/view-all (coach), deals/clearance "
+                    "or deals/todays-deal (katespadeoutlet). categories lists them all."
+                ),
+            ),
+            _str(
+                "url",
+                "Or a category link, e.g. https://www.coach.com/shop/sale/view-all (its sort, page "
+                "and filters are kept unless you send your own).",
+            ),
+            _lit(
+                "sort",
+                (
+                    "relevance",
+                    "price_asc",
+                    "price_desc",
+                    "best_sellers",
+                    "top_rated",
+                    "almost_gone",
+                    "newest",
+                ),
+                "relevance (default: the page's own order), price_asc or price_desc; "
+                "katespadeoutlet also best_sellers, top_rated, almost_gone and newest.",
+            ),
+            _COA_PAGE,
+            _int("page_size", "Items per page, 1 to 48 (default 48)."),
+            _COA_FILTERS,
+            *_COA_US_ONLY,
+        ),
+        one_of=(("path", "url"),),
+        credits=1,
+        credits_note=_COA_CREDITS_NOTE,
+    ),
+    Endpoint(
+        key="coach_categories",
+        namespace="coach",
+        method="categories",
+        http="POST",
+        path="/api/v1/coach/categories",
+        summary=(
+            f"The site's own navigation on {_COA_SITE} every category once: id, name, "
+            f"parent_id, path (for category), filters, url, sale. {_COA_US} {_COA_BILL}"
+        ),
+        params=_COA_US_ONLY,
+        credits=1,
+        credits_note=_COA_CREDITS_NOTE,
+    ),
+    Endpoint(
+        key="coach_product",
+        namespace="coach",
+        method="product",
+        http="POST",
+        path="/api/v1/coach/product",
+        summary=(
+            f"One product as its page gives it on {_COA_SITE} Returns requested, style, name, "
+            "brand_name, url, vg_id, color_code, color_name, price {price, list_price, "
+            "discount_percent, on_sale, comparable_price_hidden, member_only}, online_units, "
+            "online_units_for, orderable, availability, final_sale, clearance, member_flags, "
+            "promotions, upc, rating, rating_count, review_count, material, style_group, "
+            "category, breadcrumbs, details, sizes, images, colors [{vg_id, color_code, name, "
+            "price, list_price, discount_percent, orderable, availability, final_sale, "
+            "member_flags}], variants [{variant_id, vg_id, color_code, size, upc, price, "
+            "list_price, orderable, availability, pickup_in_store}], selected_variant, notes. "
+            f"{_COA_PRICES} Exact units per color and size: inventory. An unknown id is a "
+            f"charged 404. {_COA_BILL}"
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A product id as the site gives it: a color (CCX04-B4BAT; katespadeoutlet "
+                    "KP075-001 or KQ335 RUH), a style (CCX04) or a size's variant id (CGT55 BRB  "
+                    "7   D). items[].vg_id or items[].product_id of search."
+                ),
+            ),
+            _str(
+                "url",
+                "Or a product link, e.g. "
+                "https://www.coach.com/products/tabby-shoulder-bag-26/CCX04-B4BAT.html.",
+            ),
+            *_COA_MARKET,
+        ),
+        one_of=(("id", "url"),),
+        credits=1,
+        credits_note=_COA_CREDITS_NOTE,
+    ),
+    Endpoint(
+        key="coach_inventory",
+        namespace="coach",
+        method="inventory",
+        http="POST",
+        path="/api/v1/coach/inventory",
+        summary=(
+            "The site's own EXACT online units of one color, of every color of its style and of "
+            f"every size of that color on {_COA_SITE} Returns requested, vg_id, online_units, "
+            "orderable, preorderable, backorderable, in_stock_date, colors [{vg_id, "
+            "online_units, ...}], sizes [{variant_id, size, online_units, orderable, "
+            "preorderable, backorderable, in_stock_date}], size_count, notes. Units are the "
+            "site's figures, never derived; null means no stock record. An unknown color is a "
+            f"charged 404. {_COA_BILL}"
+        ),
+        params=(
+            Param(
+                "vg_id",
+                "str",
+                required=True,
+                doc=(
+                    "A color's id STYLE-COLOR: items[].vg_id of search or colors[].vg_id of "
+                    "product (katespadeoutlet: KJ773-201)."
+                ),
+            ),
+            *_COA_MARKET,
+        ),
+        credits=1,
+        credits_note=_COA_CREDITS_NOTE,
+    ),
+    Endpoint(
+        key="coach_store_stock",
+        namespace="coach",
+        method="store_stock",
+        http="POST",
+        path="/api/v1/coach/store-stock",
+        summary=(
+            "The site's own EXACT units of one variant at each store near a US ZIP code on "
+            f"{_COA_SITE} 5 stores per page within the site's radius. Returns product_id, zip, "
+            "start, page, radius_miles, count, has_more, next_start, stores [{store_id, name, "
+            "address1, address2, city, state, postal_code, country, phone, latitude, longitude, "
+            "distance_miles, store_type, pickup_offered, hours [{days, hours}], status, units}], "
+            "notes. status is the store's own (IN_STOCK, LIMITED_INVENTORY or NOT_AVAILABLE); "
+            f"phone is the store's published phone. {_COA_US} {_COA_BILL}"
+        ),
+        params=(
+            Param(
+                "product_id",
+                "str",
+                required=True,
+                doc=(
+                    "One variant: items[].product_id of search, or a size's variant_id "
+                    "(inventory sizes[] or product variants[]), e.g. CCX04 B4BAT or KP075 BLK."
+                ),
+            ),
+            Param("zip", "str", required=True, doc="A US ZIP code: stores nearest it."),
+            _int(
+                "start",
+                "Stores to skip, a multiple of 5 (default 0): send next_start for the next five.",
+            ),
+            _int("page", "Or a page of five stores (1 = the nearest five)."),
+            *_COA_US_ONLY,
+        ),
+        credits=1,
+        credits_note=_COA_CREDITS_NOTE,
+    ),
+    Endpoint(
+        key="coach_stores",
+        namespace="coach",
+        method="stores",
+        http="POST",
+        path="/api/v1/coach/stores",
+        summary=(
+            f"The site's own store finder on {_COA_SITE} stores within 10 to 250 miles of a US "
+            "ZIP code. Returns zip, radius_miles, count, stores [{store_id, name, address1, "
+            "address2, city, state, postal_code, phone, latitude, longitude, hours [{days, "
+            "hours}]}], notes. phone is the store's published phone. Stock at these stores: "
+            f"store_stock. {_COA_US} {_COA_BILL}"
+        ),
+        params=(
+            Param("zip", "str", required=True, doc="A US ZIP code, e.g. 77056."),
+            _ilit(
+                "radius",
+                (10, 20, 50, 100, 250),
+                "Miles: 10, 20, 50, 100, 250 (default 100), the site's own choices.",
+            ),
+            *_COA_US_ONLY,
+        ),
+        credits=1,
+        credits_note=_COA_CREDITS_NOTE,
+    ),
+    Endpoint(
+        key="coach_reviews",
+        namespace="coach",
+        method="reviews",
+        http="POST",
+        path="/api/v1/coach/reviews",
+        summary=(
+            f"A style's reviews by UPC on {_COA_SITE} Returns upc, sort, offset, limit, total, "
+            "count, has_more, rating, review_count, rating_histogram, histograms, reviews [{id, "
+            "headline, text, rating, date, recommended, bottom_line, incentivized, locale, "
+            "properties, helpful_votes, not_helpful_votes, photo_count}], notes. Up to 100 per "
+            "call with offset paging. Reviewer names, ages and profiles and the site's review "
+            f"summary are never returned. {_COA_US} {_COA_BILL}"
+        ),
+        params=(
+            Param(
+                "upc",
+                "str",
+                required=True,
+                doc="A UPC of the style: upc or variants[].upc of product, e.g. 198685389098.",
+            ),
+            _lit(
+                "sort",
+                ("newest", "highest_rating", "lowest_rating"),
+                "newest (default), highest_rating or lowest_rating.",
+            ),
+            _int("limit", "Reviews per call, 1 to 100 (default 20)."),
+            _int(
+                "offset",
+                "How many reviews to skip (default 0): the next page is offset + limit.",
+            ),
+            *_COA_US_ONLY,
+        ),
+        credits=1,
+        credits_note=_COA_CREDITS_NOTE,
+    ),
+    Endpoint(
+        key="coach_suggestions",
+        namespace="coach",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/coach/suggestions",
+        summary=(
+            f"The site's own search suggestions as a shopper types on {_COA_SITE} Returns "
+            "query, count, products [{style, product_id, name, color, price, url, image}], "
+            "categories [{text, count, url}], notes. price is the one the box shows. "
+            f"{_COA_US} {_COA_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="What a shopper has typed so far, e.g. wallet.",
+            ),
+            *_COA_US_ONLY,
+        ),
+        credits=1,
+        credits_note=_COA_CREDITS_NOTE,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -90515,6 +90885,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_FARMANDFLEET_ENDPOINTS,
     *_TACKLEDIRECT_ENDPOINTS,
     *_ADIDAS_ENDPOINTS,
+    *_COACH_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -97589,6 +97960,7 @@ NAMESPACES: tuple[str, ...] = (
     "farmandfleet",
     "tackledirect",
     "adidas",
+    "coach",
 )
 
 

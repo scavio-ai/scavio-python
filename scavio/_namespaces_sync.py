@@ -269,6 +269,7 @@ __all__ = [
     "_FarmandfleetNamespace",
     "_TackledirectNamespace",
     "_AdidasNamespace",
+    "_CoachNamespace",
 ]
 
 class _GoogleNamespace:
@@ -50595,3 +50596,234 @@ class _AdidasNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("adidas_store_stock", {"store_id": store_id, "sku": sku, "country": country}, extra)
+
+class _CoachNamespace:
+    """Coach (brand coach: coach.com, US; search, product and inventory also Canada in English or French and Australia) and Kate Spade Outlet (brand katespadeoutlet: katespadeoutlet.com, US): search, category, categories, product, inventory, store_stock, stores, reviews and suggestions endpoints; prices as shown by the brand's site, 16 items a search page and up to 48 a category page in the site's sorts with its own filters and counts, the store's navigation, one product with its colors, variants and UPCs, the site's exact online units per color and size, its exact units of one variant at the stores near a US ZIP code, the store finder, a style's reviews (no reviewer names) and the search box's suggestions. 1 credit per call with brand coach, 2 with brand katespadeoutlet."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        sort: Optional[Literal["relevance", "price_desc", "price_asc", "top_rated"]] = None,
+        page: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, float, list[Union[str, float]]]]] = None,
+        brand: Optional[Literal["coach", "katespadeoutlet"]] = None,
+        country: Optional[Literal["us", "ca", "au"]] = None,
+        language: Optional[Literal["en", "fr"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Keyword search on Coach (brand coach: coach.com) or Kate Spade Outlet (brand katespadeoutlet: katespadeoutlet.com). Scavio fetches the public page on request. 16 items per page, the site's sorts (relevance, price, top rated) and its filters (category, color, size, bag size, material, collection, discount, gender) with counts. coach also answers for Canada (en, fr; CAD) and Australia (AUD). Returns query, search_term, redirected_to (a keyword the site answers with a category page), store, brand, country, language, currency, sort, page, page_size, total, total_pages, has_more, count, title, breadcrumbs, applied_filters, filters, items [product_id, style, vg_id, name, url, image, price, list_price, discount_percent, on_sale, comparable_price_hidden, member_only, member_flags, promotions, online_units, orderable, preorderable, rating, review_count, best_seller, new_arrival, top_rated, final_sale, clearance, is_set, colors [{vg_id, color_code, name, url, orderable}]], facets [{id, name, options [{value, label, count}]}], price_range, sorts, notes. filters take facets[].id -> facets[].options[].value exactly as an answer returns them (several values of one facet match any). The site's facet counts on search count colors, while total counts styles. Prices are as shown by the brand's site (price today, list_price the comparable price it shows, discount_percent its own percentage); savings are never computed. A hidden comparable price leaves list_price and discount_percent null (comparable_price_hidden true); a member-only or early-access price is never returned as a price (member_flags carries the site's flags). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit with brand coach (the default), 2 credits with brand katespadeoutlet.
+        credits_used in the response is the exact charge. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, e.g. tabby.
+            sort: relevance (default: the site's own order), price_desc, price_asc or top_rated.
+            page: Page number (default 1), up to 100.
+            filters: The site's own filters: facets[].id of an answer -> one or more facets[].options[].value, as returned (e.g. {'colorVal': 'Black'}, {'familyCollection': 'New York'}, {'filterCategory': ['Bags', 'Wallets and Wristlets']}). Several values of one facet match any of them; a value sent as its label is matched to the site's own.
+            brand: coach (default): coach.com, 1 credit per request. katespadeoutlet: katespadeoutlet.com (US), 2 credits per request.
+            country: us (default, USD). coach only: ca (Canada, CAD; language en or fr) or au (Australia, AUD), for search, product and inventory.
+            language: en (default) or fr (coach, country ca only).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("coach_search", {"query": query, "sort": sort, "page": page, "filters": filters, "brand": brand, "country": country, "language": language}, extra)
+
+    def category(
+        self,
+        path: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "best_sellers", "top_rated", "almost_gone", "newest"]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, float, list[Union[str, float]]]]] = None,
+        brand: Optional[Literal["coach", "katespadeoutlet"]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The items of one category (/shop/<path>: e.g. women/handbags/shoulder-bags-hobos or sale/view-all on coach; deals/clearance or deals/todays-deal on katespadeoutlet) on Coach (brand coach: coach.com) or Kate Spade Outlet (brand katespadeoutlet: katespadeoutlet.com). Scavio fetches the public page on request. Up to 48 per page with the page's own sorts and filters. US storefronts only. Returns path, url, store, brand, country, language, currency, sort, page, page_size, total, total_pages, has_more, count, title, breadcrumbs, applied_filters, filters, items [product_id, style, vg_id, name, url, image, price, list_price, discount_percent, on_sale, comparable_price_hidden, member_only, member_flags, promotions, online_units, orderable, preorderable, rating, review_count, best_seller, new_arrival, top_rated, final_sale, clearance, is_set, colors [{vg_id, color_code, name, url, orderable}]], facets [{id, name, options [{value, label, count}]}], price_range, sorts, notes. filters take facets[].id -> facets[].options[].value exactly as an answer returns them (several values of one facet match any). Prices are as shown by the brand's site (price today, list_price the comparable price it shows, discount_percent its own percentage); savings are never computed. A hidden comparable price leaves list_price and discount_percent null (comparable_price_hidden true); a member-only or early-access price is never returned as a price (member_flags carries the site's flags). Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit with brand coach (the default), 2 credits with brand katespadeoutlet.
+        credits_used in the response is the exact charge. Returns the API response as a dict.
+
+        Args:
+            path: A category's path as the site links it (/shop/<path>), e.g. women/handbags/shoulder-bags-hobos or sale/view-all (coach), deals/clearance or deals/todays-deal (katespadeoutlet). categories lists them all.
+            url: Or a category link, e.g. https://www.coach.com/shop/sale/view-all (its sort, page and filters are kept unless you send your own).
+            sort: relevance (default: the page's own order), price_asc or price_desc; katespadeoutlet also best_sellers, top_rated, almost_gone and newest.
+            page: Page number (default 1), up to 100.
+            page_size: Items per page, 1 to 48 (default 48).
+            filters: The site's own filters: facets[].id of an answer -> one or more facets[].options[].value, as returned (e.g. {'colorVal': 'Black'}, {'familyCollection': 'New York'}, {'filterCategory': ['Bags', 'Wallets and Wristlets']}). Several values of one facet match any of them; a value sent as its label is matched to the site's own.
+            brand: coach (default): coach.com, 1 credit per request. katespadeoutlet: katespadeoutlet.com (US), 2 credits per request.
+            country: us (default): the US storefront.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("coach_category", {"path": path, "url": url, "sort": sort, "page": page, "page_size": page_size, "filters": filters, "brand": brand, "country": country}, extra)
+
+    def categories(
+        self,
+        *,
+        brand: Optional[Literal["coach", "katespadeoutlet"]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The site's own navigation on Coach (brand coach: coach.com) or Kate Spade Outlet (brand katespadeoutlet: katespadeoutlet.com). Scavio fetches the public page on request. every category once: id, name, parent_id, path (for category), filters, url, sale. US storefronts only. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit with brand coach (the default), 2 credits with brand katespadeoutlet.
+        credits_used in the response is the exact charge. Returns the API response as a dict.
+
+        Args:
+            brand: coach (default): coach.com, 1 credit per request. katespadeoutlet: katespadeoutlet.com (US), 2 credits per request.
+            country: us (default): the US storefront.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("coach_categories", {"brand": brand, "country": country}, extra)
+
+    def product(
+        self,
+        id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        brand: Optional[Literal["coach", "katespadeoutlet"]] = None,
+        country: Optional[Literal["us", "ca", "au"]] = None,
+        language: Optional[Literal["en", "fr"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product as its page gives it on Coach (brand coach: coach.com) or Kate Spade Outlet (brand katespadeoutlet: katespadeoutlet.com). Scavio fetches the public page on request. Returns requested, style, name, brand_name, url, vg_id, color_code, color_name, price {price, list_price, discount_percent, on_sale, comparable_price_hidden, member_only}, online_units, online_units_for, orderable, availability, final_sale, clearance, member_flags, promotions, upc, rating, rating_count, review_count, material, style_group, category, breadcrumbs, details, sizes, images, colors [{vg_id, color_code, name, price, list_price, discount_percent, orderable, availability, final_sale, member_flags}], variants [{variant_id, vg_id, color_code, size, upc, price, list_price, orderable, availability, pickup_in_store}], selected_variant, notes. Prices are as shown by the brand's site (price today, list_price the comparable price it shows, discount_percent its own percentage); savings are never computed. A hidden comparable price leaves list_price and discount_percent null (comparable_price_hidden true); a member-only or early-access price is never returned as a price (member_flags carries the site's flags). Exact units per color and size: inventory. An unknown id is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit with brand coach (the default), 2 credits with brand katespadeoutlet.
+        credits_used in the response is the exact charge. Returns the API response as a dict.
+
+        Args:
+            id: A product id as the site gives it: a color (CCX04-B4BAT; katespadeoutlet KP075-001 or KQ335 RUH), a style (CCX04) or a size's variant id (CGT55 BRB  7   D). items[].vg_id or items[].product_id of search.
+            url: Or a product link, e.g. https://www.coach.com/products/tabby-shoulder-bag-26/CCX04-B4BAT.html.
+            brand: coach (default): coach.com, 1 credit per request. katespadeoutlet: katespadeoutlet.com (US), 2 credits per request.
+            country: us (default, USD). coach only: ca (Canada, CAD; language en or fr) or au (Australia, AUD), for search, product and inventory.
+            language: en (default) or fr (coach, country ca only).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("coach_product", {"id": id, "url": url, "brand": brand, "country": country, "language": language}, extra)
+
+    def inventory(
+        self,
+        vg_id: str,
+        *,
+        brand: Optional[Literal["coach", "katespadeoutlet"]] = None,
+        country: Optional[Literal["us", "ca", "au"]] = None,
+        language: Optional[Literal["en", "fr"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The site's own EXACT online units of one color, of every color of its style and of every size of that color on Coach (brand coach: coach.com) or Kate Spade Outlet (brand katespadeoutlet: katespadeoutlet.com). Scavio fetches the public page on request. Returns requested, vg_id, online_units, orderable, preorderable, backorderable, in_stock_date, colors [{vg_id, online_units, ...}], sizes [{variant_id, size, online_units, orderable, preorderable, backorderable, in_stock_date}], size_count, notes. Units are the site's figures, never derived; null means no stock record. An unknown color is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit with brand coach (the default), 2 credits with brand katespadeoutlet.
+        credits_used in the response is the exact charge. Returns the API response as a dict.
+
+        Args:
+            vg_id: A color's id STYLE-COLOR: items[].vg_id of search or colors[].vg_id of product (katespadeoutlet: KJ773-201).
+            brand: coach (default): coach.com, 1 credit per request. katespadeoutlet: katespadeoutlet.com (US), 2 credits per request.
+            country: us (default, USD). coach only: ca (Canada, CAD; language en or fr) or au (Australia, AUD), for search, product and inventory.
+            language: en (default) or fr (coach, country ca only).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("coach_inventory", {"vg_id": vg_id, "brand": brand, "country": country, "language": language}, extra)
+
+    def store_stock(
+        self,
+        product_id: str,
+        zip: str,
+        *,
+        start: Optional[int] = None,
+        page: Optional[int] = None,
+        brand: Optional[Literal["coach", "katespadeoutlet"]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The site's own EXACT units of one variant at each store near a US ZIP code on Coach (brand coach: coach.com) or Kate Spade Outlet (brand katespadeoutlet: katespadeoutlet.com). Scavio fetches the public page on request. 5 stores per page within the site's radius. Returns product_id, zip, start, page, radius_miles, count, has_more, next_start, stores [{store_id, name, address1, address2, city, state, postal_code, country, phone, latitude, longitude, distance_miles, store_type, pickup_offered, hours [{days, hours}], status, units}], notes. status is the store's own (IN_STOCK, LIMITED_INVENTORY or NOT_AVAILABLE); phone is the store's published phone. US storefronts only. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit with brand coach (the default), 2 credits with brand katespadeoutlet.
+        credits_used in the response is the exact charge. Returns the API response as a dict.
+
+        Args:
+            product_id: One variant: items[].product_id of search, or a size's variant_id (inventory sizes[] or product variants[]), e.g. CCX04 B4BAT or KP075 BLK.
+            zip: A US ZIP code: stores nearest it.
+            start: Stores to skip, a multiple of 5 (default 0): send next_start for the next five.
+            page: Or a page of five stores (1 = the nearest five).
+            brand: coach (default): coach.com, 1 credit per request. katespadeoutlet: katespadeoutlet.com (US), 2 credits per request.
+            country: us (default): the US storefront.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("coach_store_stock", {"product_id": product_id, "zip": zip, "start": start, "page": page, "brand": brand, "country": country}, extra)
+
+    def stores(
+        self,
+        zip: str,
+        *,
+        radius: Optional[Literal[10, 20, 50, 100, 250]] = None,
+        brand: Optional[Literal["coach", "katespadeoutlet"]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The site's own store finder on Coach (brand coach: coach.com) or Kate Spade Outlet (brand katespadeoutlet: katespadeoutlet.com). Scavio fetches the public page on request. stores within 10 to 250 miles of a US ZIP code. Returns zip, radius_miles, count, stores [{store_id, name, address1, address2, city, state, postal_code, phone, latitude, longitude, hours [{days, hours}]}], notes. phone is the store's published phone. Stock at these stores: store_stock. US storefronts only. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit with brand coach (the default), 2 credits with brand katespadeoutlet.
+        credits_used in the response is the exact charge. Returns the API response as a dict.
+
+        Args:
+            zip: A US ZIP code, e.g. 77056.
+            radius: Miles: 10, 20, 50, 100, 250 (default 100), the site's own choices.
+            brand: coach (default): coach.com, 1 credit per request. katespadeoutlet: katespadeoutlet.com (US), 2 credits per request.
+            country: us (default): the US storefront.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("coach_stores", {"zip": zip, "radius": radius, "brand": brand, "country": country}, extra)
+
+    def reviews(
+        self,
+        upc: str,
+        *,
+        sort: Optional[Literal["newest", "highest_rating", "lowest_rating"]] = None,
+        limit: Optional[int] = None,
+        offset: Optional[int] = None,
+        brand: Optional[Literal["coach", "katespadeoutlet"]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A style's reviews by UPC on Coach (brand coach: coach.com) or Kate Spade Outlet (brand katespadeoutlet: katespadeoutlet.com). Scavio fetches the public page on request. Returns upc, sort, offset, limit, total, count, has_more, rating, review_count, rating_histogram, histograms, reviews [{id, headline, text, rating, date, recommended, bottom_line, incentivized, locale, properties, helpful_votes, not_helpful_votes, photo_count}], notes. Up to 100 per call with offset paging. Reviewer names, ages and profiles and the site's review summary are never returned. US storefronts only. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit with brand coach (the default), 2 credits with brand katespadeoutlet.
+        credits_used in the response is the exact charge. Returns the API response as a dict.
+
+        Args:
+            upc: A UPC of the style: upc or variants[].upc of product, e.g. 198685389098.
+            sort: newest (default), highest_rating or lowest_rating.
+            limit: Reviews per call, 1 to 100 (default 20).
+            offset: How many reviews to skip (default 0): the next page is offset + limit.
+            brand: coach (default): coach.com, 1 credit per request. katespadeoutlet: katespadeoutlet.com (US), 2 credits per request.
+            country: us (default): the US storefront.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("coach_reviews", {"upc": upc, "sort": sort, "limit": limit, "offset": offset, "brand": brand, "country": country}, extra)
+
+    def suggestions(
+        self,
+        query: str,
+        *,
+        brand: Optional[Literal["coach", "katespadeoutlet"]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The site's own search suggestions as a shopper types on Coach (brand coach: coach.com) or Kate Spade Outlet (brand katespadeoutlet: katespadeoutlet.com). Scavio fetches the public page on request. Returns query, count, products [{style, product_id, name, color, price, url, image}], categories [{text, count, url}], notes. price is the one the box shows. US storefronts only. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit with brand coach (the default), 2 credits with brand katespadeoutlet.
+        credits_used in the response is the exact charge. Returns the API response as a dict.
+
+        Args:
+            query: What a shopper has typed so far, e.g. wallet.
+            brand: coach (default): coach.com, 1 credit per request. katespadeoutlet: katespadeoutlet.com (US), 2 credits per request.
+            country: us (default): the US storefront.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("coach_suggestions", {"query": query, "brand": brand, "country": country}, extra)
