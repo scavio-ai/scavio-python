@@ -282,6 +282,7 @@ __all__ = [
     "_LouisvuittonNamespace",
     "_SupremeNamespace",
     "_HersheysNamespace",
+    "_AsicsNamespace",
 ]
 
 class _GoogleNamespace:
@@ -52214,3 +52215,89 @@ class _HersheysNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("hersheys_suggestions", {"query": query}, extra)
+
+class _AsicsNamespace:
+    """ASICS' online stores in the UK and EU (gb, de, fr, it, es, nl; the US storefront is not available): search, category, categories and product endpoints; prices as shown by ASICS in the storefront's currency, one item per color, the site's menu, and one product with every size's EAN and in-stock flag and the color's online units over all sizes. Ratings and reviews are not available. 2 credits each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        sort: Optional[Literal["most_popular", "newest", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        country: Optional[Literal["gb", "de", "fr", "it", "es", "nl"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Keyword search in ASICS' online store for one country (UK and EU): 24 items per page with price, colors, the site's in-stock flag and its total, by popularity, newest or price. Each color is its own item. facets shows the site's filter values with counts; filtering by them is not available. Outlet products are not in the list. An item ASICS sells to members only is flagged and has no price. For some keywords ASICS shows a category instead of search results: the answer is then that category's list, with category_url set. Ratings and reviews are not available. Markets: gb (default, GBP, English), de (EUR, German), fr (EUR, French), it (EUR, Italian), es (EUR, Spanish) and nl (EUR, Dutch); each is that storefront's own products, prices and text. The US storefront is not available. Scavio fetches the public page on request. Returns store, country, language, currency, query, category_name, category_url, url, sort, page, page_size, total, total_pages, has_more, count, items [{product_id, style, name, type, url, price, price_text, list_price, list_price_text, members_only, in_stock, color, badges, image, colors [{product_id, color, in_stock, url}]}], facets [{name, values [{value, count}]}], notes. Prices are as shown by ASICS in the storefront's currency; list_price is the higher price the site shows next to a lower one, null when it shows none. Usually takes 2 to 20 s, up to about 120 s; a call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, in the storefront's language, e.g. gel-kayano.
+            sort: Default most_popular, the site's own order.
+            page: Page number (24 items per page; default 1, up to 100).
+            country: The storefront: gb (default), de, fr, it, es or nl. The US storefront is not available.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("asics_search", {"query": query, "sort": sort, "page": page, "country": country}, extra)
+
+    def category(
+        self,
+        url: str,
+        *,
+        sort: Optional[Literal["most_popular", "newest", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        country: Optional[Literal["gb", "de", "fr", "it", "es", "nl"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One category of ASICS' online store (UK and EU) by its link: 24 items per page with price, colors, the site's in-stock flag and its total, by popularity, newest or price. Each color is its own item. facets shows the site's filter values with counts; filtering by them is not available. Outlet products are not in the list. An item ASICS sells to members only is flagged and has no price. Ratings and reviews are not available. Markets: gb (default, GBP, English), de (EUR, German), fr (EUR, French), it (EUR, Italian), es (EUR, Spanish) and nl (EUR, Dutch); each is that storefront's own products, prices and text. The US storefront is not available. Scavio fetches the public page on request. Returns store, country, language, currency, category_name, category_url, url, sort, page, page_size, total, total_pages, has_more, count, items [{product_id, style, name, type, url, price, price_text, list_price, list_price_text, members_only, in_stock, color, badges, image, colors [{product_id, color, in_stock, url}]}], facets [{name, values [{value, count}]}], notes. Prices are as shown by ASICS in the storefront's currency; list_price is the higher price the site shows next to a lower one, null when it shows none. A link without a product list is a charged 404. Usually takes 2 to 20 s, up to about 120 s; a call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            url: A category link: url of categories, or categories[].url of product. Category links are per storefront.
+            sort: Default most_popular, the site's own order.
+            page: Page number (24 items per page; default 1, up to 100).
+            country: Not needed: the link's storefront picks the country. When sent, it must be the same.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("asics_category", {"url": url, "sort": sort, "page": page, "country": country}, extra)
+
+    def categories(
+        self,
+        *,
+        country: Optional[Literal["gb", "de", "fr", "it", "es", "nl"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The product categories in the menu of ASICS' online store for one country (UK and EU), each with its link for category. The outlet is left out, and a few entries have no products. Markets: gb (default, GBP, English), de (EUR, German), fr (EUR, French), it (EUR, Italian), es (EUR, Spanish) and nl (EUR, Dutch); each is that storefront's own products, prices and text. The US storefront is not available. Scavio fetches the public page on request. Returns store, country, language, currency, count, categories [{name, parents, url}], notes. Usually takes 2 to 20 s, up to about 120 s; a call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            country: The storefront: gb (default), de, fr, it, es or nl. The US storefront is not available.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("asics_categories", {"country": country}, extra)
+
+    def product(
+        self,
+        product_id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["gb", "de", "fr", "it", "es", "nl"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One ASICS product (one color of a style) in the UK or EU by product_id or link: price, every size with its EAN and in-stock flag, the online units of the color over all sizes (online_units, null when the page gives no clear figure), the other colors, specs, features and images. There is no unit count per size and no store stock; the EU storefronts share one stock. Ratings and reviews are not available. Markets: gb (default, GBP, English), de (EUR, German), fr (EUR, French), it (EUR, Italian), es (EUR, Spanish) and nl (EUR, Dutch); each is that storefront's own products, prices and text. The US storefront is not available. Scavio fetches the public page on request. Returns store, country, language, currency, product_id, style, name, type, gender, url, price, price_text, list_price, list_price_text, in_stock, online_units, color, size_label, sizes [{size, width, ean, price, in_stock}], colors [{product_id, color, in_stock, url}], badges, pre_order, back_order, members_only, app_only, specs {surface, cushioning, support, heel_drop, weight}, features, categories [{name, url}], images, notes. Prices are as shown by ASICS in the storefront's currency; list_price is the higher price the site shows next to a lower one, null when it shows none. A product ASICS sells to members or in its app only is flagged and has no price. A product the storefront does not have is a charged 404. Usually takes 2 to 20 s, up to about 120 s; a call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            product_id: Style and color: items[].product_id of search or category, e.g. 1011C167-001. Send this or url, not both.
+            url: A product link. Its storefront picks the country.
+            country: The storefront: gb (default), de, fr, it, es or nl. The US storefront is not available.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("asics_product", {"product_id": product_id, "url": url, "country": country}, extra)

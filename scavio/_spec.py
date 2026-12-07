@@ -75921,6 +75921,174 @@ _HERSHEYS_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-07: ASICS (online stores in the UK and EU: gb, de, fr, it, es, nl; no US storefront) ======
+# From the API's own request schema and OpenAPI descriptions: 2 credits per call on every endpoint and market. country
+# gb (default), de, fr, it, es or nl on every endpoint; us is refused. search takes query (required), sort and page (1 to
+# 100, 24 a page); category takes url (required), sort and page; the link's storefront picks the country. product takes
+# product_id (positional) or url (one_of; the server refuses both together). No filters. Timeout floor 120 s everywhere.
+
+_ASICS_SITE = "Scavio fetches the public page on request."
+_ASICS_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_ASICS_TIME = (
+    "Usually takes 2 to 20 s, up to about 120 s; a call that fails at the source is answered as "
+    "an unbilled 502."
+)
+_ASICS_MARKETS = (
+    "Markets: gb (default, GBP, English), de (EUR, German), fr (EUR, French), it (EUR, Italian), "
+    "es (EUR, Spanish) and nl (EUR, Dutch); each is that storefront's own products, prices and "
+    "text. The US storefront is not available."
+)
+_ASICS_PRICES = (
+    "Prices are as shown by ASICS in the storefront's currency; list_price is the higher price "
+    "the site shows next to a lower one, null when it shows none."
+)
+_ASICS_NO_RATINGS = "Ratings and reviews are not available."
+_ASICS_LIST_RETURNS = (
+    "category_name, category_url, url, sort, page, page_size, total, total_pages, has_more, "
+    "count, items [{product_id, style, name, type, url, price, price_text, list_price, "
+    "list_price_text, members_only, in_stock, color, badges, image, colors [{product_id, color, "
+    "in_stock, url}]}], facets [{name, values [{value, count}]}], notes"
+)
+_ASICS_LIST_NOTES = (
+    "Each color is its own item. facets shows the site's filter values with counts; filtering by "
+    "them is not available. Outlet products are not in the list. An item ASICS sells to members "
+    "only is flagged and has no price."
+)
+_ASICS_COUNTRIES = ("gb", "de", "fr", "it", "es", "nl")
+_ASICS_COUNTRY = _lit(
+    "country",
+    _ASICS_COUNTRIES,
+    "The storefront: gb (default), de, fr, it, es or nl. The US storefront is not available.",
+)
+_ASICS_LIST: tuple[Param, ...] = (
+    _lit(
+        "sort",
+        ("most_popular", "newest", "price_asc", "price_desc"),
+        "Default most_popular, the site's own order.",
+    ),
+    _int("page", "Page number (24 items per page; default 1, up to 100)."),
+)
+
+_ASICS_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="asics_search",
+        namespace="asics",
+        method="search",
+        http="POST",
+        path="/api/v1/asics/search",
+        summary=(
+            "Keyword search in ASICS' online store for one country (UK and EU): 24 items per page "
+            "with price, colors, the site's in-stock flag and its total, by popularity, newest or "
+            f"price. {_ASICS_LIST_NOTES} For some keywords ASICS shows a category instead of "
+            "search results: the answer is then that category's list, with category_url set. "
+            f"{_ASICS_NO_RATINGS} {_ASICS_MARKETS} {_ASICS_SITE} Returns store, country, language, "
+            f"currency, query, {_ASICS_LIST_RETURNS}. {_ASICS_PRICES} {_ASICS_TIME} {_ASICS_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Keywords, in the storefront's language, e.g. gel-kayano.",
+            ),
+            *_ASICS_LIST,
+            _ASICS_COUNTRY,
+        ),
+        credits=2,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="asics_category",
+        namespace="asics",
+        method="category",
+        http="POST",
+        path="/api/v1/asics/category",
+        summary=(
+            "One category of ASICS' online store (UK and EU) by its link: 24 items per page with "
+            "price, colors, the site's in-stock flag and its total, by popularity, newest or "
+            f"price. {_ASICS_LIST_NOTES} {_ASICS_NO_RATINGS} {_ASICS_MARKETS} {_ASICS_SITE} "
+            f"Returns store, country, language, currency, {_ASICS_LIST_RETURNS}. {_ASICS_PRICES} "
+            f"A link without a product list is a charged 404. {_ASICS_TIME} {_ASICS_BILL}"
+        ),
+        params=(
+            Param(
+                "url",
+                "str",
+                required=True,
+                doc=(
+                    "A category link: url of categories, or categories[].url of product. Category "
+                    "links are per storefront."
+                ),
+            ),
+            *_ASICS_LIST,
+            _lit(
+                "country",
+                _ASICS_COUNTRIES,
+                "Not needed: the link's storefront picks the country. When sent, it must be the "
+                "same.",
+            ),
+        ),
+        credits=2,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="asics_categories",
+        namespace="asics",
+        method="categories",
+        http="POST",
+        path="/api/v1/asics/categories",
+        summary=(
+            "The product categories in the menu of ASICS' online store for one country (UK and "
+            "EU), each with its link for category. The outlet is left out, and a few entries have "
+            f"no products. {_ASICS_MARKETS} {_ASICS_SITE} Returns store, country, language, "
+            "currency, count, categories [{name, parents, url}], notes. "
+            f"{_ASICS_TIME} {_ASICS_BILL}"
+        ),
+        params=(_ASICS_COUNTRY,),
+        credits=2,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="asics_product",
+        namespace="asics",
+        method="product",
+        http="POST",
+        path="/api/v1/asics/product",
+        summary=(
+            "One ASICS product (one color of a style) in the UK or EU by product_id or link: "
+            "price, every size with its EAN and in-stock flag, the online units of the color over "
+            "all sizes (online_units, null when the page gives no clear figure), the other "
+            "colors, specs, features and images. There is no unit count per size and no store "
+            f"stock; the EU storefronts share one stock. {_ASICS_NO_RATINGS} {_ASICS_MARKETS} "
+            f"{_ASICS_SITE} Returns store, country, language, currency, product_id, style, name, "
+            "type, gender, url, price, price_text, list_price, list_price_text, in_stock, "
+            "online_units, color, size_label, sizes [{size, width, ean, price, in_stock}], colors "
+            "[{product_id, color, in_stock, url}], badges, pre_order, back_order, members_only, "
+            "app_only, specs {surface, cushioning, support, heel_drop, weight}, features, "
+            f"categories [{{name, url}}], images, notes. {_ASICS_PRICES} A product ASICS sells to "
+            "members or in its app only is flagged and has no price. A product the storefront "
+            f"does not have is a charged 404. {_ASICS_TIME} {_ASICS_BILL}"
+        ),
+        params=(
+            Param(
+                "product_id",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "Style and color: items[].product_id of search or category, e.g. "
+                    "1011C167-001. Send this or url, not both."
+                ),
+            ),
+            _str("url", "A product link. Its storefront picks the country."),
+            _ASICS_COUNTRY,
+        ),
+        one_of=(("product_id", "url"),),
+        credits=2,
+        min_timeout=120.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -93636,6 +93804,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_LOUISVUITTON_ENDPOINTS,
     *_SUPREME_ENDPOINTS,
     *_HERSHEYS_ENDPOINTS,
+    *_ASICS_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -100723,6 +100892,7 @@ NAMESPACES: tuple[str, ...] = (
     "louisvuitton",
     "supreme",
     "hersheys",
+    "asics",
 )
 
 

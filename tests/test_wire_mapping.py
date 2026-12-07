@@ -29010,3 +29010,149 @@ def test_hersheys_docstrings_state_the_credits(module):
     for method in HSY:
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
+
+
+# --- 2026-12-07: asics (online stores in the UK and EU; no US storefront) ---
+
+ASICS = ("search", "category", "categories", "product")
+
+
+def test_asics_paths_credits_timeouts():
+    """Every endpoint: path, 2 credits, 120 s timeout floor, one_of, copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "asics"}
+    assert sorted(eps) == sorted(ASICS)
+    for method, ep in eps.items():
+        assert ep.key == f"asics_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/asics/{method}", ep.key
+        assert ep.credits == 2, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == 120.0, ep.key
+        one_of = (("product_id", "url"),) if method == "product" else ()
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|monitor\w*|track\w*|browser|official|affiliat\w*|"
+            r"cheap\w*|bargains?|real[- ]time|live|upstream|mining|timeout|resale|https)\b"
+        )
+        assert not re.search(banned, text), ep.key
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert "the us storefront is not available." in ep.summary.lower(), ep.key
+        assert "usually takes 2 to 20 s, up to about 120 s" in text, ep.key
+        assert "answered as an unbilled 502" in text, ep.key
+        assert "failed calls and refused inputs are not charged; a not-found is charged" in text
+    for method in ("search", "category", "product"):
+        summary = eps[method].summary
+        assert "Prices are as shown by ASICS" in summary, method
+        assert "Ratings and reviews are not available." in summary, method
+    for method in ("search", "category"):
+        summary = eps[method].summary
+        assert (
+            "items [{product_id, style, name, type, url, price, price_text, list_price, "
+            "list_price_text, members_only, in_stock, color, badges, image, colors [{product_id, "
+            "color, in_stock, url}]}], facets [{name, values [{value, count}]}], notes"
+        ) in summary, method
+        assert "filtering by them is not available" in summary, method
+    assert "categories [{name, parents, url}], notes" in eps["categories"].summary
+    assert "sizes [{size, width, ean, price, in_stock}]" in eps["product"].summary
+    assert "categories [{name, url}], images, notes" in eps["product"].summary
+    assert "no unit count per size and no store stock" in eps["product"].summary
+
+
+def test_asics_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "asics"}
+    market = {"country": 'Optional[Literal["gb", "de", "fr", "it", "es", "nl"]]'}
+    listing = {
+        "sort": 'Optional[Literal["most_popular", "newest", "price_asc", "price_desc"]]',
+        "page": "Optional[int]",
+        **market,
+    }
+    want = {
+        "search": {"query": "str", **listing},
+        "category": {"url": "str", **listing},
+        "categories": market,
+        "product": {"product_id": "Optional[str]", "url": "Optional[str]", **market},
+    }
+    required = {"search": ["query"], "category": ["url"]}
+    assert set(want) == set(ASICS)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert all(p.wire_field == p.name for p in ep.params), method
+        assert [p.name for p in ep.required_params] == required.get(method, []), method
+        positional = ["product_id"] if method == "product" else []
+        assert [p.name for p in ep.positional_optional_params] == positional, method
+
+
+ASICS_ID = "1011C167-001"
+ASICS_URL = "https://www.asics.com/gb/en-gb/gel-kayano-33/p/1011C167-001.html"
+ASICS_CAT = "https://www.asics.com/gb/en-gb/mens-running-shoes/c/as10201000/"
+ASICS_LISTING = {"sort": "price_asc", "page": 2, "country": "gb"}
+ASICS_WIRE = [
+    ("search", ("gel-kayano",), {}, {"query": "gel-kayano"}),
+    ("search", ("gel-kayano",), ASICS_LISTING, {"query": "gel-kayano", **ASICS_LISTING}),
+    ("category", (ASICS_CAT,), {}, {"url": ASICS_CAT}),
+    ("category", (ASICS_CAT,), ASICS_LISTING, {"url": ASICS_CAT, **ASICS_LISTING}),
+    ("categories", (), {}, {}),
+    ("categories", (), {"country": "nl"}, {"country": "nl"}),
+    ("product", (ASICS_ID,), {}, {"product_id": ASICS_ID}),
+    ("product", (ASICS_ID,), {"country": "de"}, {"product_id": ASICS_ID, "country": "de"}),
+    ("product", (), {"url": ASICS_URL}, {"url": ASICS_URL}),
+]
+
+
+def test_asics_every_endpoint_has_a_wire_case():
+    assert {row[0] for row in ASICS_WIRE} == set(ASICS)
+
+
+@pytest.mark.parametrize(("own", "sent"), [(None, 120.0), (10.0, 120.0), (300.0, 300.0)])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), ASICS_WIRE)
+def test_asics_wire(method, args, kwargs, body, own, sent, monkeypatch):
+    """Body on the wire, sync and async; the 120 s floor never lowers a longer timeout."""
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    config = {} if own is None else {"timeout": own}
+    getattr(ScavioClient(api_key="sk_test", **config).asics, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.asics, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/asics/{method}", body, sent)] * 2
+
+
+def test_asics_signatures():
+    asics = ScavioClient(api_key="sk_test").asics
+    for method in ("search", "category"):
+        with pytest.raises(TypeError):
+            getattr(asics, method)()
+    with pytest.raises(TypeError):
+        asics.search("gel-kayano", "price_asc")  # sort is keyword-only
+    with pytest.raises(ScavioError, match="product_id or url"):
+        asics.product()
+    with pytest.raises(ScavioError):
+        asics.product(ASICS_ID, url=ASICS_URL)
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_asics_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_AsicsNamespace", None) or mod._AsyncAsicsNamespace
+    for method in ASICS:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 2 credits. Returns" in doc, method
