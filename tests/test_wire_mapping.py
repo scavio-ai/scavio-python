@@ -26227,3 +26227,354 @@ def test_gap18_onrunning_docstrings_state_the_credits(module):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
         assert "On (www.on.com, the On running brand's own store)" in doc, method
+
+
+# --- gap batch 18 2026-12-07: underarmour (Under Armour, underarmour.com) ---
+
+GAP18_UAR = {
+    "search": "search",
+    "product": "product",
+    "reviews": "reviews",
+    "stores": "stores",
+    "store": "store",
+}
+GAP18_UAR_SLOW = {"search"}
+GAP18_UAR_ONE_OF = {
+    "underarmour_product": (("path", "url"),),
+    "underarmour_reviews": (("path", "url"),),
+    "underarmour_store": (("store_id", "url"),),
+}
+GAP18_UAR_MARKETS = 'Optional[Literal["us", "de"]]'
+GAP18_UAR_SORTS = 'Optional[Literal["now_trending", "price_low_high"]]'
+GAP18_UAR_FILTERS = "Optional[dict[str, Union[str, float, list[Union[str, float]]]]]"
+
+
+def test_gap18_underarmour_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 180 s floor on search only, one_of, copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "underarmour"}
+    assert sorted(eps) == sorted(GAP18_UAR)
+    for method, segment in GAP18_UAR.items():
+        ep = eps[method]
+        assert ep.key == f"underarmour_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/underarmour/{segment}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        if method in GAP18_UAR_SLOW:
+            assert ep.min_timeout == 180.0, ep.key
+            assert "usually takes 12 to 75 s, up to about 135 s" in ep.summary, ep.key
+            assert "unbilled 502, and trying again later usually works" in ep.summary, ep.key
+        else:
+            assert ep.min_timeout is None, ep.key
+            assert "12 to 75 s" not in ep.summary, ep.key
+        one_of = GAP18_UAR_ONE_OF.get(ep.key, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset|data sets?|machine learning)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        for word in (
+            "official",
+            "under armour api",
+            "affiliat",
+            "bargain",
+            "you save",
+            "hurry",
+            "limited time",
+            "cheap",
+            "market value",
+            "real price",
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "allow 180",
+            "browser",
+            "render",
+            "cookie",
+            "proxy",
+            "pool",
+            "418",
+            "salesforce",
+            "scene7",
+            "reviewer name:",
+        ):
+            assert word not in text, (ep.key, word)
+        assert "under armour (www.underarmour.com, the brand's own store)" in text, ep.key
+        assert "scavio fetches the public page on request" in text, ep.key
+        assert "failed calls and refused inputs are not charged" in text, ep.key
+        params = {p.name: p for p in ep.params}
+        if method in ("search", "product"):
+            assert params["country"].annotation == GAP18_UAR_MARKETS, ep.key
+            assert "prices are as shown by under armour" in text, ep.key
+            assert "savings are never computed" in text, ep.key
+        else:
+            assert params["country"].annotation == 'Optional[Literal["us"]]', ep.key
+        assert "language" not in params, ep.key
+    search = eps["search"].summary
+    assert "24 items per page" in search
+    assert "facets [{id, name, values [{value, count, selected}]}], reference_facets" in search
+    assert "the German store has no sorts or filters" in search
+    assert "Category pages are not available" in search
+    product = eps["product"].summary
+    for field in (
+        "variants [{sku, upc, color, size, length, price, list_price, online_units, orderable, "
+        "preorderable, purchase_limit, exclusive_type}]",
+        "promotions [{message, details, ends}]",
+        "rating {average, count}",
+    ):
+        assert field in product, field
+    assert "EXACT count of units available to sell online for that SKU" in product
+    assert "purchase_limit is the site's per-order limit, not a unit count" in product
+    assert "A style the site does not offer is a charged 404" in product
+    reviews = eps["reviews"].summary
+    assert "The first 10 reviews" in reviews
+    assert "Later pages are not available" in reviews
+    assert "Reviewer names, nicknames, ids and locations are never returned" in reviews
+    assert "brand_responses [{text, date}]" in reviews
+    stores = eps["stores"].summary
+    assert "countries [{country, regions [{region, name, url}]}]" in stores
+    assert "stores [{store_id, name, url}]" in stores
+    store = eps["store"].summary
+    assert "address {street, street2, city, state, postal_code, country}" in store
+    assert "special_hours [{date, hours}]" in store
+    for method in ("product", "stores", "store"):
+        assert "Store stock is not available" in eps[method].summary, method
+
+
+def test_gap18_underarmour_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "underarmour"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def pos(ep):
+        return [p.name for p in ep.positional_optional_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    assert req(eps["search"]) == ["query"]
+    for method in ("product", "reviews", "stores", "store"):
+        assert req(eps[method]) == [], method
+    assert pos(eps["search"]) == []
+    assert pos(eps["product"]) == ["path"]
+    assert pos(eps["reviews"]) == ["path"]
+    assert pos(eps["stores"]) == []
+    assert pos(eps["store"]) == ["store_id"]
+    assert names(eps["search"]) == {"query", "sort", "page", "filters", "country"}
+    assert names(eps["product"]) == {"path", "url", "color", "country"}
+    assert names(eps["reviews"]) == {"path", "url", "country"}
+    assert names(eps["stores"]) == {"region", "country"}
+    assert names(eps["store"]) == {"store_id", "url", "country"}
+    for ep in eps.values():
+        for p in ep.params:
+            assert p.wire_field == p.name, (ep.key, p.name)
+    search = eps["search"]
+    assert ann(search, "query") == "str"
+    assert ann(search, "sort") == GAP18_UAR_SORTS
+    assert ann(search, "page") == "Optional[int]"
+    assert ann(search, "filters") == GAP18_UAR_FILTERS
+    assert ann(eps["product"], "path") == "Optional[str]"
+    assert ann(eps["product"], "color") == "Optional[str]"
+    assert ann(eps["reviews"], "path") == "Optional[str]"
+    assert ann(eps["stores"], "region") == "Optional[str]"
+    assert ann(eps["store"], "store_id") == "Optional[str]"
+
+
+UAR_PATH = "/p/ua_rival_fleece_mens_hoodie/1379861.html"
+UAR_DE_PATH = "/p/ua-icon-fleece/6013544.html"
+UAR_DE_URL = "https://www.underarmour.de/de-de/p/ua-icon-fleece/6013544.html"
+UAR_URL = f"https://www.underarmour.com/en-us{UAR_PATH}"
+UAR_STORE = "UABH-10300LPPS2"
+UAR_STORE_URL = "https://www.underarmour.com/en-us/stores/detail/UABH-10300LPPS2/"
+GAP18_UAR_WIRE = [
+    ("search", {"query": "hoodie"}, {"query": "hoodie"}),
+    (
+        "search",
+        {"query": "hoodie", "filters": {"icons": "Keeps You Warm"}},
+        {"query": "hoodie", "filters": {"icons": "Keeps You Warm"}},
+    ),
+    (
+        "search",
+        {
+            "query": "running shorts",
+            "sort": "price_low_high",
+            "page": 2,
+            "filters": {"gender": ["Womens"], "subsilhouette": "Shorts"},
+            "country": "us",
+        },
+        {
+            "query": "running shorts",
+            "sort": "price_low_high",
+            "page": 2,
+            "filters": {"gender": ["Womens"], "subsilhouette": "Shorts"},
+            "country": "us",
+        },
+    ),
+    ("search", {"query": "hoodie", "country": "de"}, {"query": "hoodie", "country": "de"}),
+    ("product", {"path": UAR_PATH}, {"path": UAR_PATH}),
+    ("product", {"path": UAR_PATH, "color": "001"}, {"path": UAR_PATH, "color": "001"}),
+    (
+        "product",
+        {"path": UAR_DE_PATH, "country": "de"},
+        {"path": UAR_DE_PATH, "country": "de"},
+    ),
+    ("product", {"url": UAR_DE_URL}, {"url": UAR_DE_URL}),
+    ("reviews", {"path": UAR_PATH}, {"path": UAR_PATH}),
+    ("reviews", {"url": UAR_URL, "country": "us"}, {"url": UAR_URL, "country": "us"}),
+    ("stores", {}, {}),
+    ("stores", {"region": "US/TX"}, {"region": "US/TX"}),
+    ("stores", {"region": "US/MD", "country": "us"}, {"region": "US/MD", "country": "us"}),
+    ("store", {"store_id": UAR_STORE}, {"store_id": UAR_STORE}),
+    ("store", {"url": UAR_STORE_URL, "country": "us"}, {"url": UAR_STORE_URL, "country": "us"}),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs", "body"), GAP18_UAR_WIRE)
+def test_gap18_underarmour_wire(method, kwargs, body, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.underarmour, method)(**kwargs)
+    timeout = 180.0 if method in GAP18_UAR_SLOW else 30.0
+    assert seen == [(f"/api/v1/underarmour/{GAP18_UAR[method]}", body, timeout)]
+
+
+def test_gap18_underarmour_every_endpoint_has_a_wire_case():
+    assert {m for m, _, _ in GAP18_UAR_WIRE} == set(GAP18_UAR)
+
+
+def test_gap18_underarmour_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ua = ScavioClient(api_key="sk_test").underarmour
+    ua.search("hoodie", sort="price_low_high")
+    ua.product(UAR_PATH, color="001")
+    ua.reviews(UAR_PATH)
+    ua.stores(region="US/TX")
+    ua.store(UAR_STORE)
+    assert seen == [
+        ("/api/v1/underarmour/search", {"query": "hoodie", "sort": "price_low_high"}),
+        ("/api/v1/underarmour/product", {"path": UAR_PATH, "color": "001"}),
+        ("/api/v1/underarmour/reviews", {"path": UAR_PATH}),
+        ("/api/v1/underarmour/stores", {"region": "US/TX"}),
+        ("/api/v1/underarmour/store", {"store_id": UAR_STORE}),
+    ]
+
+
+def test_gap18_underarmour_requires_and_one_of():
+    ua = ScavioClient(api_key="sk_test").underarmour
+    with pytest.raises(TypeError):
+        ua.search()
+    with pytest.raises(TypeError):
+        ua.search("hoodie", "price_low_high")  # sort is keyword-only
+    with pytest.raises(TypeError):
+        ua.product(UAR_PATH, "de")  # country is keyword-only
+    with pytest.raises(TypeError):
+        ua.stores("US/TX")  # region is keyword-only
+    with pytest.raises(ScavioError):
+        ua.product()
+    with pytest.raises(ScavioError):
+        ua.product(country="de")
+    with pytest.raises(ScavioError):
+        ua.product(UAR_PATH, url=UAR_URL)
+    with pytest.raises(ScavioError):
+        ua.reviews()
+    with pytest.raises(ScavioError):
+        ua.reviews(UAR_PATH, url=UAR_URL)
+    with pytest.raises(ScavioError):
+        ua.store()
+    with pytest.raises(ScavioError):
+        ua.store(UAR_STORE, url=UAR_STORE_URL)
+
+
+def test_gap18_underarmour_stores_needs_no_argument(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ScavioClient(api_key="sk_test").underarmour.stores()
+    assert seen == [("/api/v1/underarmour/stores", {})]
+
+
+def test_gap18_underarmour_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    ua = AsyncScavioClient(api_key="sk_test").underarmour
+    asyncio.run(ua.search("hoodie", filters={"icons": "Keeps You Warm"}))
+    asyncio.run(ua.product(url=UAR_DE_URL))
+    asyncio.run(ua.reviews(UAR_PATH))
+    asyncio.run(ua.stores())
+    asyncio.run(ua.store(UAR_STORE))
+    assert seen == [
+        (
+            "/api/v1/underarmour/search",
+            {"query": "hoodie", "filters": {"icons": "Keeps You Warm"}},
+            180.0,
+        ),
+        ("/api/v1/underarmour/product", {"url": UAR_DE_URL}, 30.0),
+        ("/api/v1/underarmour/reviews", {"path": UAR_PATH}, 30.0),
+        ("/api/v1/underarmour/stores", {}, 30.0),
+        ("/api/v1/underarmour/store", {"store_id": UAR_STORE}, 30.0),
+    ]
+
+
+def test_gap18_underarmour_keeps_a_longer_client_timeout(monkeypatch):
+    seen: list[float] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(timeout)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ua = ScavioClient(api_key="sk_test", timeout=300.0).underarmour
+    ua.search("hoodie")
+    ua.product(UAR_PATH)
+    ua.reviews(UAR_PATH)
+    ua.stores()
+    ua.store(UAR_STORE)
+    assert seen == [300.0, 300.0, 300.0, 300.0, 300.0]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap18_underarmour_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_UnderarmourNamespace", None) or mod._AsyncUnderarmourNamespace
+    for method in GAP18_UAR:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert "Under Armour (www.underarmour.com, the brand's own store)" in doc, method

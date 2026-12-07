@@ -249,6 +249,7 @@ from ._namespaces_sync import (
     _TrustpilotNamespace,
     _UhaulNamespace,
     _UltaNamespace,
+    _UnderarmourNamespace,
     _UniqloNamespace,
     _VeepeeNamespace,
     _VestiaireNamespace,
@@ -595,6 +596,7 @@ class ScavioClient:
         self.coach = _CoachNamespace(self)
         self.crocs = _CrocsNamespace(self)
         self.onrunning = _OnrunningNamespace(self)
+        self.underarmour = _UnderarmourNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

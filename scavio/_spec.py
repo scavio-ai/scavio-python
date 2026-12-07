@@ -73585,6 +73585,238 @@ _ONRUNNING_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== gap batch 18 2026-12-07: Under Armour (underarmour.com) ======
+# From backend src/routes/underarmour.ts (each OpenAPI description is the summary and each schema field description the
+# param doc; the "allow 180 s" sentence and the fetch wording dropped, the speed of the plain pages left out, the credit
+# sentence left to the generated "Costs 1 credit" line), the Under Armour provider module (markets,
+# sorts, page and filter limits) and src/lib/credit-costs.ts underarmourCreditCost: 1 credit per call on every
+# endpoint and market. Markets (country): search and product take us (default) or de (Germany, EUR, in German);
+# reviews, stores and store take country "us" only. search takes query (required), sort (now_trending or
+# price_low_high, US store only; the German store has its default order only), page (1 to 100, 24 a page) and filters:
+# {facets[].id: ONE facets[].values[].value} up to 3 (a one-item list is accepted), US store only, sent unchanged.
+# product takes path (positional) or url (one_of), color and country. reviews takes path (positional) or url
+# (one_of). stores takes region (optional). store takes store_id (positional) or url (one_of). The module prefix is
+# _UAR_ (no other namespace uses it). Timeout floor 180 s on search only; product, reviews, stores and store keep the
+# client's own timeout.
+
+_UAR_SITE = (
+    "Under Armour (www.underarmour.com, the brand's own store). Scavio fetches the public page on "
+    "request."
+)
+_UAR_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_UAR_SLOW = (
+    "The search page usually takes 12 to 75 s, up to about 135 s, and sometimes fails at the "
+    "source: such a call is answered as an unbilled 502, and trying again later usually works."
+)
+_UAR_PRICES = (
+    "Prices are as shown by Under Armour in the store's currency: the price it sells at today and "
+    "its own list price, with the site's promotion callouts and their end dates as written; "
+    "savings are never computed. Items or colors the site sells to signed-in members only, and "
+    "SKUs it marks exclusive, carry no price."
+)
+_UAR_ITEM = (
+    "style_id, name, sub_header, product_path, url, image, price_min, price_max, list_price_min, "
+    "list_price_max, members_only, exclusive_type, orderable, preorderable, coming_soon_message, "
+    "badges, promotions [{message, details, ends}], color_count, colors [{color, name, hex, "
+    "orderable, members_only, price_min, price_max, list_price_min, list_price_max, image}]"
+)
+_UAR_MARKETS = (
+    "us (default: www.underarmour.com/en-us, USD) or de (www.underarmour.de/de-de, EUR, in German)"
+)
+_UAR_MARKET = _lit("country", ("us", "de"), f"The store: {_UAR_MARKETS}.")
+_UAR_US_ONLY = _lit("country", ("us",), "us (default): the US store.")
+
+_UNDERARMOUR_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="underarmour_search",
+        namespace="underarmour",
+        method="search",
+        http="POST",
+        path="/api/v1/underarmour/search",
+        summary=(
+            f"The results of the site's search box for the words typed on {_UAR_SITE} 24 items "
+            "per page with the site's total and its own refinement boxes and counts (gender, "
+            "product type, category, sport, color, size, fit, team, collection, age group, "
+            "features, and more), usable as filters on the US store. Sorts: now_trending (the "
+            "site's own order, the default) or price_low_high on the US store; the German store "
+            "has no sorts or filters and returns its default order only (its refinement boxes are "
+            "listed for reference). Category pages are not available: the site's refinements "
+            "(gender, subsilhouette, ...) stand in for them. Price and rating boxes are listed in "
+            f"reference_facets for reference only. Markets: {_UAR_MARKETS}. Returns store, "
+            "country, language, currency, query, url, sort, page, page_size, total, total_pages, "
+            f"has_more, count, filters, items [{_UAR_ITEM}], facets [{{id, name, values [{{value, "
+            "count, selected}]}], reference_facets, sorts, notes. "
+            f"{_UAR_PRICES} {_UAR_SLOW} {_UAR_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Words typed into the site's search box, e.g. hoodie.",
+            ),
+            _lit(
+                "sort",
+                ("now_trending", "price_low_high"),
+                "now_trending or price_low_high on the US store (default now_trending: the site's "
+                "own order); the German store returns its own order only.",
+            ),
+            _int("page", "Page number (24 items per page, default 1, up to 100)."),
+            Param(
+                "filters",
+                "Optional[dict[str, Union[str, float, list[Union[str, float]]]]]",
+                doc=(
+                    "The site's own refinements: facets[].id of an answer -> ONE of its "
+                    "facets[].values[].value, as returned (e.g. {'gender': 'Womens'}, "
+                    "{'subsilhouette': 'Hoodies and Sweatshirts'}, {'icons': 'Keeps You Warm'}). "
+                    "Up to 3 filters, one value each. They stand in for category pages. US store "
+                    "only."
+                ),
+            ),
+            _UAR_MARKET,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="underarmour_product",
+        namespace="underarmour",
+        method="product",
+        http="POST",
+        path="/api/v1/underarmour/product",
+        summary=(
+            f"One style as its page gives it on {_UAR_SITE} With every color and every SKU. "
+            "Returns store, country, language, currency, requested, style_id, name, sub_header, "
+            "gender, division, silhouette, fit_type, url, product_path, price_min, price_max, "
+            "list_price_min, list_price_max, members_only, exclusive_type, orderable, "
+            "preorderable, preorder_message, coming_soon_message, badges, promotions [{message, "
+            "details, ends}], description, features, specs, care, icons, breadcrumbs, rating "
+            "{average, count}, image, sizes, lengths, color_count, colors [{color, name, "
+            "colorway, hex, orderable, new_color, members_only, price_min, price_max, "
+            "list_price_min, list_price_max, promotions, image}], sku_count, variants [{sku, upc, "
+            "color, size, length, price, list_price, online_units, orderable, preorderable, "
+            "purchase_limit, exclusive_type}], notes. online_units is Under Armour's own EXACT "
+            "count of units available to sell online for that SKU; purchase_limit is the site's "
+            f"per-order limit, not a unit count. Markets: {_UAR_MARKETS}. {_UAR_PRICES} A style "
+            f"the site does not offer is a charged 404. Store stock is not available. {_UAR_BILL}"
+        ),
+        params=(
+            Param(
+                "path",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A product's path as the site links it: items[].product_path of search "
+                    "(/p/<name>/<style>.html), e.g. /p/ua_rival_fleece_mens_hoodie/1379861.html."
+                ),
+            ),
+            _str(
+                "url",
+                "Or a product link, e.g. https://www.underarmour.de/de-de/p/ua-rival-fleece/6013448.html "
+                "(its store picks the market).",
+            ),
+            _str(
+                "color",
+                "Optional: one color code (colors[].color, e.g. 001) to narrow variants to.",
+            ),
+            _UAR_MARKET,
+        ),
+        one_of=(("path", "url"),),
+        credits=1,
+    ),
+    Endpoint(
+        key="underarmour_reviews",
+        namespace="underarmour",
+        method="reviews",
+        http="POST",
+        path="/api/v1/underarmour/reviews",
+        summary=(
+            f"The first 10 reviews of a product as its page gives them on {_UAR_SITE} In the "
+            "site's own order, with the site's own totals: average, total, rating distribution, "
+            "recommendation counts, secondary rating averages (size, comfort, and more) and "
+            "question and answer counts. Later pages are not available. Reviewer names, "
+            "nicknames, ids and locations are never returned. US store. Returns store, country, "
+            "language, currency, requested, style_id, url, average, total, distribution [{rating, "
+            "count}], recommended {yes, no}, secondary_averages [{id, average, range}], "
+            "question_count, answer_count, count, reviews [{review_id, rating, title, text, "
+            "submitted_at, recommended, ratings_only, syndicated, featured, badges, "
+            "secondary_ratings [{id, value, range}], helpful_yes, helpful_no, photo_count, "
+            f"brand_responses [{{text, date}}]}}], notes. {_UAR_BILL}"
+        ),
+        params=(
+            Param(
+                "path",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A product's path as the site links it (items[].product_path of search), "
+                    "e.g. /p/ua_rival_fleece_mens_hoodie/1379861.html."
+                ),
+            ),
+            _str("url", "Or a product link on www.underarmour.com/en-us."),
+            _UAR_US_ONLY,
+        ),
+        one_of=(("path", "url"),),
+        credits=1,
+    ),
+    Endpoint(
+        key="underarmour_stores",
+        namespace="underarmour",
+        method="stores",
+        http="POST",
+        path="/api/v1/underarmour/stores",
+        summary=(
+            f"Under Armour's own store directory as its pages list it on {_UAR_SITE} Without "
+            "region, every country with its regions as the directory page lists them; with "
+            "region (e.g. US/TX), that region's stores with their ids and pages. Returns store, "
+            "url, region, country_count, region_count, countries [{country, regions [{region, "
+            "name, url}]}] or title, count, stores [{store_id, name, url}], notes. Address, phone "
+            f"and hours: store. Store stock is not available. {_UAR_BILL}"
+        ),
+        params=(
+            _str(
+                "region",
+                "Omit for the directory (countries and their regions); send one "
+                "regions[].region (e.g. US/MD, CA/ON or AE/*) for that region's stores.",
+            ),
+            _UAR_US_ONLY,
+        ),
+        credits=1,
+    ),
+    Endpoint(
+        key="underarmour_store",
+        namespace="underarmour",
+        method="store",
+        http="POST",
+        path="/api/v1/underarmour/store",
+        summary=(
+            f"One Under Armour store as its page gives it on {_UAR_SITE} Name, store type, "
+            "address, the store's published phone, weekly hours, special hours as written, "
+            "coordinates and in-store pickup flag. Returns store, store_id, store_number, name, "
+            "store_type, in_store_pickup, url, address {street, street2, city, state, "
+            "postal_code, country}, phone, hours [{day, hours}], special_hours [{date, hours}], "
+            f"latitude, longitude, notes. Store stock is not available. {_UAR_BILL}"
+        ),
+        params=(
+            Param(
+                "store_id",
+                "Optional[str]",
+                positional=True,
+                doc="A store id as stores[].store_id gives it, e.g. UABH-10300LPPS2.",
+            ),
+            _str(
+                "url",
+                "Or a store page link, e.g. "
+                "https://www.underarmour.com/en-us/stores/detail/UABH-10300LPPS2/.",
+            ),
+            _UAR_US_ONLY,
+        ),
+        one_of=(("store_id", "url"),),
+        credits=1,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -91283,6 +91515,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_COACH_ENDPOINTS,
     *_CROCS_ENDPOINTS,
     *_ONRUNNING_ENDPOINTS,
+    *_UNDERARMOUR_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -98360,6 +98593,7 @@ NAMESPACES: tuple[str, ...] = (
     "coach",
     "crocs",
     "onrunning",
+    "underarmour",
 )
 
 

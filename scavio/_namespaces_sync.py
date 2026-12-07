@@ -272,6 +272,7 @@ __all__ = [
     "_CoachNamespace",
     "_CrocsNamespace",
     "_OnrunningNamespace",
+    "_UnderarmourNamespace",
 ]
 
 class _GoogleNamespace:
@@ -51013,3 +51014,113 @@ class _OnrunningNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("onrunning_stores", {"region": region, "city": city, "query": query, "country": country}, extra)
+
+class _UnderarmourNamespace:
+    """Under Armour (underarmour.com, the brand's own store): search, product, reviews, stores and store endpoints; prices as shown by Under Armour, keyword search with the site's refinements and counts, one style in the US or Germany with every SKU's UPC and Under Armour's own exact online units, the first 10 reviews with the site's totals, and Under Armour's own store directory and store pages. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        sort: Optional[Literal["now_trending", "price_low_high"]] = None,
+        page: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, float, list[Union[str, float]]]]] = None,
+        country: Optional[Literal["us", "de"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The results of the site's search box for the words typed on Under Armour (www.underarmour.com, the brand's own store). Scavio fetches the public page on request. 24 items per page with the site's total and its own refinement boxes and counts (gender, product type, category, sport, color, size, fit, team, collection, age group, features, and more), usable as filters on the US store. Sorts: now_trending (the site's own order, the default) or price_low_high on the US store; the German store has no sorts or filters and returns its default order only (its refinement boxes are listed for reference). Category pages are not available: the site's refinements (gender, subsilhouette, ...) stand in for them. Price and rating boxes are listed in reference_facets for reference only. Markets: us (default: www.underarmour.com/en-us, USD) or de (www.underarmour.de/de-de, EUR, in German). Returns store, country, language, currency, query, url, sort, page, page_size, total, total_pages, has_more, count, filters, items [style_id, name, sub_header, product_path, url, image, price_min, price_max, list_price_min, list_price_max, members_only, exclusive_type, orderable, preorderable, coming_soon_message, badges, promotions [{message, details, ends}], color_count, colors [{color, name, hex, orderable, members_only, price_min, price_max, list_price_min, list_price_max, image}]], facets [{id, name, values [{value, count, selected}]}], reference_facets, sorts, notes. Prices are as shown by Under Armour in the store's currency: the price it sells at today and its own list price, with the site's promotion callouts and their end dates as written; savings are never computed. Items or colors the site sells to signed-in members only, and SKUs it marks exclusive, carry no price. The search page usually takes 12 to 75 s, up to about 135 s, and sometimes fails at the source: such a call is answered as an unbilled 502, and trying again later usually works. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Words typed into the site's search box, e.g. hoodie.
+            sort: now_trending or price_low_high on the US store (default now_trending: the site's own order); the German store returns its own order only.
+            page: Page number (24 items per page, default 1, up to 100).
+            filters: The site's own refinements: facets[].id of an answer -> ONE of its facets[].values[].value, as returned (e.g. {'gender': 'Womens'}, {'subsilhouette': 'Hoodies and Sweatshirts'}, {'icons': 'Keeps You Warm'}). Up to 3 filters, one value each. They stand in for category pages. US store only.
+            country: The store: us (default: www.underarmour.com/en-us, USD) or de (www.underarmour.de/de-de, EUR, in German).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("underarmour_search", {"query": query, "sort": sort, "page": page, "filters": filters, "country": country}, extra)
+
+    def product(
+        self,
+        path: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        color: Optional[str] = None,
+        country: Optional[Literal["us", "de"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One style as its page gives it on Under Armour (www.underarmour.com, the brand's own store). Scavio fetches the public page on request. With every color and every SKU. Returns store, country, language, currency, requested, style_id, name, sub_header, gender, division, silhouette, fit_type, url, product_path, price_min, price_max, list_price_min, list_price_max, members_only, exclusive_type, orderable, preorderable, preorder_message, coming_soon_message, badges, promotions [{message, details, ends}], description, features, specs, care, icons, breadcrumbs, rating {average, count}, image, sizes, lengths, color_count, colors [{color, name, colorway, hex, orderable, new_color, members_only, price_min, price_max, list_price_min, list_price_max, promotions, image}], sku_count, variants [{sku, upc, color, size, length, price, list_price, online_units, orderable, preorderable, purchase_limit, exclusive_type}], notes. online_units is Under Armour's own EXACT count of units available to sell online for that SKU; purchase_limit is the site's per-order limit, not a unit count. Markets: us (default: www.underarmour.com/en-us, USD) or de (www.underarmour.de/de-de, EUR, in German). Prices are as shown by Under Armour in the store's currency: the price it sells at today and its own list price, with the site's promotion callouts and their end dates as written; savings are never computed. Items or colors the site sells to signed-in members only, and SKUs it marks exclusive, carry no price. A style the site does not offer is a charged 404. Store stock is not available. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            path: A product's path as the site links it: items[].product_path of search (/p/<name>/<style>.html), e.g. /p/ua_rival_fleece_mens_hoodie/1379861.html.
+            url: Or a product link, e.g. https://www.underarmour.de/de-de/p/ua-rival-fleece/6013448.html (its store picks the market).
+            color: Optional: one color code (colors[].color, e.g. 001) to narrow variants to.
+            country: The store: us (default: www.underarmour.com/en-us, USD) or de (www.underarmour.de/de-de, EUR, in German).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("underarmour_product", {"path": path, "url": url, "color": color, "country": country}, extra)
+
+    def reviews(
+        self,
+        path: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The first 10 reviews of a product as its page gives them on Under Armour (www.underarmour.com, the brand's own store). Scavio fetches the public page on request. In the site's own order, with the site's own totals: average, total, rating distribution, recommendation counts, secondary rating averages (size, comfort, and more) and question and answer counts. Later pages are not available. Reviewer names, nicknames, ids and locations are never returned. US store. Returns store, country, language, currency, requested, style_id, url, average, total, distribution [{rating, count}], recommended {yes, no}, secondary_averages [{id, average, range}], question_count, answer_count, count, reviews [{review_id, rating, title, text, submitted_at, recommended, ratings_only, syndicated, featured, badges, secondary_ratings [{id, value, range}], helpful_yes, helpful_no, photo_count, brand_responses [{text, date}]}], notes. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            path: A product's path as the site links it (items[].product_path of search), e.g. /p/ua_rival_fleece_mens_hoodie/1379861.html.
+            url: Or a product link on www.underarmour.com/en-us.
+            country: us (default): the US store.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("underarmour_reviews", {"path": path, "url": url, "country": country}, extra)
+
+    def stores(
+        self,
+        *,
+        region: Optional[str] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Under Armour's own store directory as its pages list it on Under Armour (www.underarmour.com, the brand's own store). Scavio fetches the public page on request. Without region, every country with its regions as the directory page lists them; with region (e.g. US/TX), that region's stores with their ids and pages. Returns store, url, region, country_count, region_count, countries [{country, regions [{region, name, url}]}] or title, count, stores [{store_id, name, url}], notes. Address, phone and hours: store. Store stock is not available. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            region: Omit for the directory (countries and their regions); send one regions[].region (e.g. US/MD, CA/ON or AE/*) for that region's stores.
+            country: us (default): the US store.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("underarmour_stores", {"region": region, "country": country}, extra)
+
+    def store(
+        self,
+        store_id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Under Armour store as its page gives it on Under Armour (www.underarmour.com, the brand's own store). Scavio fetches the public page on request. Name, store type, address, the store's published phone, weekly hours, special hours as written, coordinates and in-store pickup flag. Returns store, store_id, store_number, name, store_type, in_store_pickup, url, address {street, street2, city, state, postal_code, country}, phone, hours [{day, hours}], special_hours [{date, hours}], latitude, longitude, notes. Store stock is not available. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            store_id: A store id as stores[].store_id gives it, e.g. UABH-10300LPPS2.
+            url: Or a store page link, e.g. https://www.underarmour.com/en-us/stores/detail/UABH-10300LPPS2/.
+            country: us (default): the US store.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("underarmour_store", {"store_id": store_id, "url": url, "country": country}, extra)
