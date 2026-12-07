@@ -307,6 +307,7 @@ class _AsyncGoogleNamespace:
         device: Optional[Literal["desktop", "mobile"]] = None,
         nfpr: Optional[bool] = None,
         no_cache: Optional[bool] = None,
+        resolve_goto: Optional[bool] = None,
         **extra: Any,
     ) -> dict[str, Any]:
         """Google search in the Custom Search JSON API format (drop-in for cse.list): returns customsearch#search with items[], searchInformation and queries.nextPage, plus a scavio billing object. For the full SERP (knowledge graph, AI overview, People Also Ask) use google.search. Unsupported CSE params (image search, sort, rights) raise BadRequestError.
@@ -336,10 +337,11 @@ class _AsyncGoogleNamespace:
             location: Canonical location name; auto-encoded to a UULE string.
             device: Device to emulate.
             nfpr: Disable spelling autocorrection when True.
-            no_cache: Skip the 24h result cache when True.
+            no_cache: Accepted and ignored: every request is live.
+            resolve_goto: Replace each result's google.com/goto redirect with the real page URL. The request waits for Google to release the redirects, about 2 minutes and at most about 4, so the timeout is raised to 300s for it. 1 credit per link resolved, on top of the search.
             extra: Additional wire parameters passed through verbatim.
         """
-        return await self._client._call("google_custom_search", {"q": q, "cx": cx, "num": num, "start": start, "gl": gl, "hl": hl, "lr": lr, "cr": cr, "safe": safe, "filter": filter, "date_restrict": date_restrict, "site_search": site_search, "site_search_filter": site_search_filter, "exact_terms": exact_terms, "exclude_terms": exclude_terms, "or_terms": or_terms, "hq": hq, "file_type": file_type, "googlehost": googlehost, "location": location, "device": device, "nfpr": nfpr, "no_cache": no_cache}, extra)
+        return await self._client._call("google_custom_search", {"q": q, "cx": cx, "num": num, "start": start, "gl": gl, "hl": hl, "lr": lr, "cr": cr, "safe": safe, "filter": filter, "date_restrict": date_restrict, "site_search": site_search, "site_search_filter": site_search_filter, "exact_terms": exact_terms, "exclude_terms": exclude_terms, "or_terms": or_terms, "hq": hq, "file_type": file_type, "googlehost": googlehost, "location": location, "device": device, "nfpr": nfpr, "no_cache": no_cache, "resolve_goto": resolve_goto}, extra)
 
     async def ai_mode(
         self,

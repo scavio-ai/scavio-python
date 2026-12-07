@@ -27,3 +27,11 @@ def test_min_timeout_endpoints_unchanged():
     assert slow
     for ep in slow:
         assert ep.timeout_for({}, 30.0) == ep.min_timeout
+
+
+def test_custom_search_resolve_goto_raises_the_timeout():
+    ep = ENDPOINTS["google_custom_search"]
+    body = build_body(ep, {"q": "x"}, {"resolve_goto": True})
+    assert body["resolve_goto"] is True
+    assert ep.timeout_for(body, 30.0) == 300.0
+    assert ep.timeout_for(build_body(ep, {"q": "x"}, {}), 30.0) is None

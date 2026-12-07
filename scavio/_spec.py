@@ -52392,8 +52392,15 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
             _LOCATION,
             _lit("device", ("desktop", "mobile"), "Device to emulate."),
             _bool("nfpr", "Disable spelling autocorrection when True."),
-            _bool("no_cache", "Skip the 24h result cache when True."),
+            _bool("no_cache", "Accepted and ignored: every request is live."),
+            _bool(
+                "resolve_goto",
+                "Replace each result's google.com/goto redirect with the real page URL. The request "
+                "waits for Google to release the redirects, about 2 minutes and at most about 4, so "
+                "the timeout is raised to 300s for it. 1 credit per link resolved, on top of the search.",
+            ),
         ),
+        slow_params=(("resolve_goto", 300.0),),
     ),
     Endpoint(
         key="google_ai_mode",
