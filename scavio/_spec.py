@@ -73376,6 +73376,215 @@ _CROCS_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== gap batch 18 2026-12-07: On (on.com) ======
+# From backend src/routes/onrunning.ts (each OpenAPI description is the summary and each schema field description the
+# param doc, at gap-wt a93649a6; the "allow 180 s" sentence and the fetch wording dropped, the credit sentence left to
+# the generated "Costs 1 credit" line) and src/lib/credit-costs.ts onrunningCreditCost: 1 credit per call on every
+# endpoint and market. Markets (country): product takes us (default), de, jp, gb, ca (French), kr, au, each in its own
+# currency and language, plus language (en, de, ja, fr, ko; only the store's own one is accepted); search, category and
+# stores take country "us" only. search takes query only (the site's search box: top 6 products and up to 8 suggested
+# searches; no paging, sort or filters). category takes path (positional; omitted = the whole shop) or url (the server
+# rejects both, neither is allowed), sort (4 values), page (1 to 18) and filters: {facets[].id: ONE
+# facets[].options[].value} (a one-item list is accepted) sent unchanged. product takes path (positional) or url
+# (one_of; the server rejects both and neither). stores takes region, city and query, all optional. The module prefix
+# is _ONR_ (no other namespace uses it). Timeout floor 180 s on search and category; product and stores keep the
+# client's own timeout.
+
+_ONR_SITE = (
+    "On (www.on.com, the On running brand's own store). Scavio fetches the public page on request."
+)
+_ONR_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_ONR_SLOW = (
+    "The page usually takes 15 to 80 s to answer; a call that fails at the source is answered as "
+    "an unbilled 502."
+)
+_ONR_PRICES = (
+    "Prices are as shown by On in the store's currency (the site's own price, base price where it "
+    "shows a discount, and its own discount percentage); savings are never computed. Members-only "
+    "items keep the price the site shows 'for members' and no other price field; early-access and "
+    "app-only items return no price."
+)
+_ONR_ITEM = (
+    "product_id, style_id, name, color, short_description, gender, product_type, product_subtype, "
+    "label, tags, members_only, url, product_path, image, currency, price, was_price, "
+    "discount_percent, can_be_purchased, color_count, colors [{product_id, color, purchasable, "
+    "product_path, url, image}]"
+)
+_ONR_MARKETS = (
+    "us (default: www.on.com/en-us, USD), de (de-de, EUR), jp (ja-jp, JPY), gb (en-gb, GBP), ca "
+    "(fr-ca: Canada in French, CAD), kr (ko-kr, KRW) or au (en-au, AUD)"
+)
+_ONR_US_ONLY = _lit("country", ("us",), "us (default): the US store.")
+
+_ONRUNNING_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="onrunning_search",
+        namespace="onrunning",
+        method="search",
+        http="POST",
+        path="/api/v1/onrunning/search",
+        summary=(
+            f"What the site's search box shows for the words typed on {_ONR_SITE} Its top 6 "
+            "products, the site's total count of matching styles and up to 8 suggested searches. "
+            "On has no search results page, so there is no paging, sort or filter here: for a "
+            "full listing use category. US store. Returns store, country, language, currency, "
+            f"query, total, count, items [{_ONR_ITEM}], suggestions, notes. {_ONR_PRICES} "
+            f"{_ONR_SLOW} {_ONR_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Words typed into the site's search box, e.g. cloudsurfer.",
+            ),
+            _ONR_US_ONLY,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="onrunning_category",
+        namespace="onrunning",
+        method="category",
+        http="POST",
+        path="/api/v1/onrunning/category",
+        summary=(
+            "The items of one listing (/shop/<path>: shoes, apparel, accessories, trail-running, "
+            f"shoes/cloudmonster, mens/shoes, or the whole shop) on {_ONR_SITE} In the site's "
+            "sorts (featured, price_asc, price_desc, newest), with the site's own filter boxes "
+            "(gender, product type, sizes, product model, activity, cushioning, conditions, "
+            "color, technology, terrain, ...), one value per filter. The site lists 24 or 55 "
+            "items per page and loads further pages below the first, so a deeper page takes "
+            "longer. US store. Returns store, country, language, currency, path, url, sort, page, "
+            "page_size, total, total_pages, has_more, count, filters, items "
+            f"[{_ONR_ITEM}], facets [{{id, name, options [{{value, label}}]}}], sorts, notes. "
+            "facets carry no counts: the page shows none. "
+            f"{_ONR_PRICES} {_ONR_SLOW} {_ONR_BILL}"
+        ),
+        params=(
+            Param(
+                "path",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A listing's path as the site links it (/shop/<path>): shoes, apparel, "
+                    "accessories, trail-running, shoes/cloudmonster, mens/shoes. Omit for the "
+                    "whole shop."
+                ),
+            ),
+            _str(
+                "url",
+                "Or a listing link, e.g. https://www.on.com/en-us/shop/trail-running?sortBy=price_asc "
+                "(its sort and page are kept unless you send your own).",
+            ),
+            _lit(
+                "sort",
+                ("featured", "price_asc", "price_desc", "newest"),
+                "featured, price_asc, price_desc or newest (default featured: the site's own order).",
+            ),
+            _int("page", "Page number (default 1, up to 18)."),
+            Param(
+                "filters",
+                "Optional[dict[str, Union[str, float, list[Union[str, float]]]]]",
+                doc=(
+                    "The site's own filters: facets[].id of an answer -> ONE of its "
+                    "facets[].options[].value, as returned (e.g. {'colorCodes': 'black'}, "
+                    "{'cushioning': 'mid'}, {'sizesShoesWomen': 'womens-size-8.5'}). One value per "
+                    "filter, as the site's own links carry them."
+                ),
+            ),
+            _ONR_US_ONLY,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="onrunning_product",
+        namespace="onrunning",
+        method="product",
+        http="POST",
+        path="/api/v1/onrunning/product",
+        summary=(
+            f"One product color as its page gives it on {_ONR_SITE} Returns store, country, "
+            "language, currency, requested, product_id, style_id, name, color, gender, label, "
+            "tags, url, product_path, price, was_price, discount_percent, status, backorderable, "
+            "available_in_store, members_only, early_access, app_only, retail_only, coming_soon, "
+            "last_season, subscription, product_type, product_subtype, age_group, activities, "
+            "materials, country_of_origin, fit, facts [{title, value}], scales [{title, value, "
+            "min, max}], technologies, breadcrumbs, images, color_count, colors [{product_id, "
+            "color, gender, price, availability, product_path, url, image}], size_count, variants "
+            "[{size, variant_sku, ean, price, discount_percent, online_units}], notes. "
+            "online_units is On's own EXACT count of units available online for that size. "
+            f"Markets: {_ONR_MARKETS}; each in its own currency and language, while color and "
+            f"style names stay in English in every market, as the site shows them. {_ONR_PRICES} "
+            f"A product or color the site does not offer is a charged 404. {_ONR_BILL}"
+        ),
+        params=(
+            Param(
+                "path",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A product's path as the site links it: items[].product_path of category or "
+                    "search, or colors[].product_path of product, e.g. "
+                    "/products/cloudmonster-3-hyper-ls-u-3ug1001/unisex/white-cherrywood-shoes-3UG10016459. "
+                    "/products/<style>/<gender> alone answers the style's default color."
+                ),
+            ),
+            _str(
+                "url",
+                "Or a product link, e.g. "
+                "https://www.on.com/de-de/products/cloud-6-m-3mf1007/mens/black-black-shoes-3MF10071043 "
+                "(its locale picks the market).",
+            ),
+            _lit(
+                "country",
+                ("us", "de", "jp", "gb", "ca", "kr", "au"),
+                f"The store: {_ONR_MARKETS}.",
+            ),
+            _lit(
+                "language",
+                ("en", "de", "ja", "fr", "ko"),
+                "The store's own language (the default); sent only to confirm it.",
+            ),
+        ),
+        one_of=(("path", "url"),),
+        credits=1,
+    ),
+    Endpoint(
+        key="onrunning_stores",
+        namespace="onrunning",
+        method="stores",
+        http="POST",
+        path="/api/v1/onrunning/stores",
+        summary=(
+            f"On's own stores worldwide as the stores page lists them on {_ONR_SITE} Each with "
+            "region, city, name, store page url, address and opening hours as the page writes "
+            "them, and its map link. On-owned stores only, not other retailers that sell On. Optional "
+            "region, city and query narrow the list. No phone numbers are listed. Returns store, "
+            "url, total, count, regions, filters, stores [{region, city, name, url, address, "
+            "hours, map_url}], notes. Product stock per store is not available. "
+            f"{_ONR_BILL}"
+        ),
+        params=(
+            _str(
+                "region",
+                "One of regions[] of an answer: Asia, Europe, North America, Oceania, South "
+                "America.",
+            ),
+            _str(
+                "city",
+                "A city, e.g. New York (matched in the page's city groups and addresses).",
+            ),
+            _str("query", "Words matched in store names, cities and addresses."),
+            _ONR_US_ONLY,
+        ),
+        credits=1,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -91073,6 +91282,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_ADIDAS_ENDPOINTS,
     *_COACH_ENDPOINTS,
     *_CROCS_ENDPOINTS,
+    *_ONRUNNING_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -98149,6 +98359,7 @@ NAMESPACES: tuple[str, ...] = (
     "adidas",
     "coach",
     "crocs",
+    "onrunning",
 )
 
 

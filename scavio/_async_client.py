@@ -180,6 +180,7 @@ from ._namespaces_async import (
     _AsyncOfferupNamespace,
     _AsyncOfficedepotNamespace,
     _AsyncOlxNamespace,
+    _AsyncOnrunningNamespace,
     _AsyncOreillyNamespace,
     _AsyncOttoNamespace,
     _AsyncPacsunNamespace,
@@ -588,6 +589,7 @@ class AsyncScavioClient:
         self.adidas = _AsyncAdidasNamespace(self)
         self.coach = _AsyncCoachNamespace(self)
         self.crocs = _AsyncCrocsNamespace(self)
+        self.onrunning = _AsyncOnrunningNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

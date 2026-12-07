@@ -178,6 +178,7 @@ from ._namespaces_sync import (
     _OfferupNamespace,
     _OfficedepotNamespace,
     _OlxNamespace,
+    _OnrunningNamespace,
     _OreillyNamespace,
     _OttoNamespace,
     _PacsunNamespace,
@@ -593,6 +594,7 @@ class ScavioClient:
         self.adidas = _AdidasNamespace(self)
         self.coach = _CoachNamespace(self)
         self.crocs = _CrocsNamespace(self)
+        self.onrunning = _OnrunningNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

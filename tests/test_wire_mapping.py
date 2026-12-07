@@ -25905,3 +25905,325 @@ def test_gap18_crocs_docstrings_state_the_credits(module):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
         assert "Crocs (crocs.com and its country storefronts)" in doc, method
+
+
+# --- gap batch 18 2026-12-07: onrunning (On, on.com) ---
+
+GAP18_ONR = {"search": "search", "category": "category", "product": "product", "stores": "stores"}
+GAP18_ONR_SLOW = {"search", "category"}
+GAP18_ONR_ONE_OF = {"onrunning_product": (("path", "url"),)}
+GAP18_ONR_COUNTRIES = 'Optional[Literal["us", "de", "jp", "gb", "ca", "kr", "au"]]'
+GAP18_ONR_LANGUAGES = 'Optional[Literal["en", "de", "ja", "fr", "ko"]]'
+GAP18_ONR_SORTS = 'Optional[Literal["featured", "price_asc", "price_desc", "newest"]]'
+GAP18_ONR_FILTERS = "Optional[dict[str, Union[str, float, list[Union[str, float]]]]]"
+
+
+def test_gap18_onrunning_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 180 s floor on search and category only, one_of, copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "onrunning"}
+    assert sorted(eps) == sorted(GAP18_ONR)
+    for method, segment in GAP18_ONR.items():
+        ep = eps[method]
+        assert ep.key == f"onrunning_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/onrunning/{segment}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        if method in GAP18_ONR_SLOW:
+            assert ep.min_timeout == 180.0, ep.key
+            assert "usually takes 15 to 80 s" in ep.summary, ep.key
+            assert "unbilled 502" in ep.summary, ep.key
+        else:
+            assert ep.min_timeout is None, ep.key
+            assert "15 to 80 s" not in ep.summary, ep.key
+        one_of = GAP18_ONR_ONE_OF.get(ep.key, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset|data sets?|machine learning)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        for word in (
+            "official",
+            "on api",
+            "affiliat",
+            "bargain",
+            "you save",
+            "hurry",
+            "limited time",
+            "cheap",
+            "market value",
+            "real price",
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "allow 180",
+            "browser",
+            "render",
+            "cookie",
+            "proxy",
+            "pool",
+            "algolia",
+            "contentful",
+            "next.js",
+            "phone number:",
+        ):
+            assert word not in text, (ep.key, word)
+        assert "on (www.on.com, the on running brand's own store)" in text, ep.key
+        assert "scavio fetches the public page on request" in text, ep.key
+        assert "failed calls and refused inputs are not charged" in text, ep.key
+        params = {p.name: p for p in ep.params}
+        if method == "product":
+            assert params["country"].annotation == GAP18_ONR_COUNTRIES, ep.key
+            assert params["language"].annotation == GAP18_ONR_LANGUAGES, ep.key
+        else:
+            assert params["country"].annotation == 'Optional[Literal["us"]]', ep.key
+            assert "language" not in params, ep.key
+        if method != "stores":
+            assert "prices are as shown by on" in text, ep.key
+            assert "savings are never computed" in text, ep.key
+    search = eps["search"].summary
+    assert "top 6 products" in search
+    assert "up to 8 suggested searches" in search
+    assert "no paging, sort or filter" in search
+    assert "US store." in search
+    category = eps["category"].summary
+    assert "facets [{id, name, options [{value, label}]}]" in category
+    assert "facets carry no counts" in category
+    assert "one value per filter" in category
+    assert "US store." in category
+    product = eps["product"].summary
+    for field in (
+        "variants [{size, variant_sku, ean, price, discount_percent, online_units}]",
+        "colors [{product_id, color, gender, price, availability, product_path, url, image}]",
+        "scales [{title, value, min, max}]",
+        "members_only, early_access, app_only, retail_only, coming_soon, last_season, subscription",
+    ):
+        assert field in product, field
+    assert "EXACT count of units available online for that size" in product
+    assert "color and style names stay in English in every market" in product
+    assert "A product or color the site does not offer is a charged 404" in product
+    stores = eps["stores"].summary
+    assert "stores [{region, city, name, url, address, hours, map_url}]" in stores
+    assert "On-owned stores only" in stores
+    assert "No phone numbers are listed" in stores
+
+
+def test_gap18_onrunning_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "onrunning"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def pos(ep):
+        return [p.name for p in ep.positional_optional_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    assert req(eps["search"]) == ["query"]
+    assert req(eps["category"]) == []
+    assert req(eps["product"]) == []
+    assert req(eps["stores"]) == []
+    assert pos(eps["search"]) == []
+    assert pos(eps["category"]) == ["path"]
+    assert pos(eps["product"]) == ["path"]
+    assert pos(eps["stores"]) == []
+    assert names(eps["search"]) == {"query", "country"}
+    assert names(eps["category"]) == {"path", "url", "sort", "page", "filters", "country"}
+    assert names(eps["product"]) == {"path", "url", "country", "language"}
+    assert names(eps["stores"]) == {"region", "city", "query", "country"}
+    for ep in eps.values():
+        for p in ep.params:
+            assert p.wire_field == p.name, (ep.key, p.name)
+    category = eps["category"]
+    assert ann(category, "sort") == GAP18_ONR_SORTS
+    assert ann(category, "page") == "Optional[int]"
+    assert ann(category, "filters") == GAP18_ONR_FILTERS
+    assert ann(category, "path") == "Optional[str]"
+    assert ann(eps["search"], "query") == "str"
+    assert ann(eps["product"], "path") == "Optional[str]"
+    for name in ("region", "city", "query"):
+        assert ann(eps["stores"], name) == "Optional[str]", name
+
+
+ONR_PATH = "/products/cloudmonster-3-hyper-ls-u-3ug1001/unisex/white-cherrywood-shoes-3UG10016459"
+ONR_DE_URL = (
+    "https://www.on.com/de-de/products/cloud-6-m-3mf1007/mens/navy-black-shoes-3MF10070516"
+)
+ONR_CAT_URL = "https://www.on.com/en-us/shop/trail-running?sortBy=price_asc"
+GAP18_ONR_WIRE = [
+    ("search", {"query": "cloudsurfer"}, {"query": "cloudsurfer"}),
+    (
+        "search",
+        {"query": "cloudmonster", "country": "us"},
+        {"query": "cloudmonster", "country": "us"},
+    ),
+    ("category", {}, {}),
+    (
+        "category",
+        {"path": "shoes", "sort": "price_desc", "filters": {"terrain": "all_terrain"}},
+        {"path": "shoes", "sort": "price_desc", "filters": {"terrain": "all_terrain"}},
+    ),
+    (
+        "category",
+        {"path": "trail-running", "page": 2, "filters": {"colorCodes": ["black"]}, "country": "us"},
+        {"path": "trail-running", "page": 2, "filters": {"colorCodes": ["black"]}, "country": "us"},
+    ),
+    ("category", {"url": ONR_CAT_URL}, {"url": ONR_CAT_URL}),
+    ("product", {"path": ONR_PATH}, {"path": ONR_PATH}),
+    (
+        "product",
+        {"path": "/products/cloud-6-m-3mf1007/mens/navy-black-shoes-3MF10070516", "country": "de"},
+        {"path": "/products/cloud-6-m-3mf1007/mens/navy-black-shoes-3MF10070516", "country": "de"},
+    ),
+    ("product", {"url": ONR_DE_URL}, {"url": ONR_DE_URL}),
+    (
+        "product",
+        {"path": ONR_PATH, "country": "ca", "language": "fr"},
+        {"path": ONR_PATH, "country": "ca", "language": "fr"},
+    ),
+    ("stores", {}, {}),
+    ("stores", {"region": "North America"}, {"region": "North America"}),
+    (
+        "stores",
+        {"city": "New York", "query": "soho", "country": "us"},
+        {"city": "New York", "query": "soho", "country": "us"},
+    ),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs", "body"), GAP18_ONR_WIRE)
+def test_gap18_onrunning_wire(method, kwargs, body, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.onrunning, method)(**kwargs)
+    timeout = 180.0 if method in GAP18_ONR_SLOW else 30.0
+    assert seen == [(f"/api/v1/onrunning/{GAP18_ONR[method]}", body, timeout)]
+
+
+def test_gap18_onrunning_every_endpoint_has_a_wire_case():
+    assert {m for m, _, _ in GAP18_ONR_WIRE} == set(GAP18_ONR)
+
+
+def test_gap18_onrunning_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    on = ScavioClient(api_key="sk_test").onrunning
+    on.search("cloudsurfer")
+    on.category("shoes", sort="newest")
+    on.product(ONR_PATH, country="jp")
+    on.stores(region="Europe")
+    assert seen == [
+        ("/api/v1/onrunning/search", {"query": "cloudsurfer"}),
+        ("/api/v1/onrunning/category", {"path": "shoes", "sort": "newest"}),
+        ("/api/v1/onrunning/product", {"path": ONR_PATH, "country": "jp"}),
+        ("/api/v1/onrunning/stores", {"region": "Europe"}),
+    ]
+
+
+def test_gap18_onrunning_requires_and_one_of():
+    on = ScavioClient(api_key="sk_test").onrunning
+    with pytest.raises(TypeError):
+        on.search()
+    with pytest.raises(TypeError):
+        on.product(ONR_PATH, "de")  # country is keyword-only
+    with pytest.raises(TypeError):
+        on.stores("Europe")  # region is keyword-only
+    with pytest.raises(ScavioError):
+        on.product()
+    with pytest.raises(ScavioError):
+        on.product(country="de")
+    with pytest.raises(ScavioError):
+        on.product(ONR_PATH, url=ONR_DE_URL)
+
+
+def test_gap18_onrunning_category_and_stores_need_no_argument(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    on = ScavioClient(api_key="sk_test").onrunning
+    on.category()
+    on.stores()
+    assert seen == [("/api/v1/onrunning/category", {}), ("/api/v1/onrunning/stores", {})]
+
+
+def test_gap18_onrunning_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    on = AsyncScavioClient(api_key="sk_test").onrunning
+    asyncio.run(on.search("cloudsurfer"))
+    asyncio.run(on.category("shoes", filters={"terrain": "all_terrain"}))
+    asyncio.run(on.product(url=ONR_DE_URL))
+    asyncio.run(on.stores(city="New York"))
+    assert seen == [
+        ("/api/v1/onrunning/search", {"query": "cloudsurfer"}, 180.0),
+        (
+            "/api/v1/onrunning/category",
+            {"path": "shoes", "filters": {"terrain": "all_terrain"}},
+            180.0,
+        ),
+        ("/api/v1/onrunning/product", {"url": ONR_DE_URL}, 30.0),
+        ("/api/v1/onrunning/stores", {"city": "New York"}, 30.0),
+    ]
+
+
+def test_gap18_onrunning_keeps_a_longer_client_timeout(monkeypatch):
+    seen: list[float] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(timeout)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    on = ScavioClient(api_key="sk_test", timeout=300.0).onrunning
+    on.search("cloudsurfer")
+    on.category("shoes")
+    on.product(ONR_PATH)
+    on.stores()
+    assert seen == [300.0, 300.0, 300.0, 300.0]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap18_onrunning_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_OnrunningNamespace", None) or mod._AsyncOnrunningNamespace
+    for method in GAP18_ONR:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert "On (www.on.com, the On running brand's own store)" in doc, method

@@ -271,6 +271,7 @@ __all__ = [
     "_AsyncAdidasNamespace",
     "_AsyncCoachNamespace",
     "_AsyncCrocsNamespace",
+    "_AsyncOnrunningNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -50918,3 +50919,97 @@ class _AsyncCrocsNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("crocs_product", {"id": id, "url": url, "color": color, "country": country, "language": language}, extra)
+
+class _AsyncOnrunningNamespace:
+    """On (on.com, the On running brand's own store): search, category, product and stores endpoints; prices as shown by On, the site's search box (top 6 products and suggested searches), US listings in the site's sorts with its own filters, one product color in the US, Germany, Japan, the UK, Canada (French), Korea or Australia with every size's EAN and On's own exact online units, and On's own stores worldwide. 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: str,
+        *,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """What the site's search box shows for the words typed on On (www.on.com, the On running brand's own store). Scavio fetches the public page on request. Its top 6 products, the site's total count of matching styles and up to 8 suggested searches. On has no search results page, so there is no paging, sort or filter here: for a full listing use category. US store. Returns store, country, language, currency, query, total, count, items [product_id, style_id, name, color, short_description, gender, product_type, product_subtype, label, tags, members_only, url, product_path, image, currency, price, was_price, discount_percent, can_be_purchased, color_count, colors [{product_id, color, purchasable, product_path, url, image}]], suggestions, notes. Prices are as shown by On in the store's currency (the site's own price, base price where it shows a discount, and its own discount percentage); savings are never computed. Members-only items keep the price the site shows 'for members' and no other price field; early-access and app-only items return no price. The page usually takes 15 to 80 s to answer; a call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Words typed into the site's search box, e.g. cloudsurfer.
+            country: us (default): the US store.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("onrunning_search", {"query": query, "country": country}, extra)
+
+    async def category(
+        self,
+        path: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        sort: Optional[Literal["featured", "price_asc", "price_desc", "newest"]] = None,
+        page: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, float, list[Union[str, float]]]]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The items of one listing (/shop/<path>: shoes, apparel, accessories, trail-running, shoes/cloudmonster, mens/shoes, or the whole shop) on On (www.on.com, the On running brand's own store). Scavio fetches the public page on request. In the site's sorts (featured, price_asc, price_desc, newest), with the site's own filter boxes (gender, product type, sizes, product model, activity, cushioning, conditions, color, technology, terrain, ...), one value per filter. The site lists 24 or 55 items per page and loads further pages below the first, so a deeper page takes longer. US store. Returns store, country, language, currency, path, url, sort, page, page_size, total, total_pages, has_more, count, filters, items [product_id, style_id, name, color, short_description, gender, product_type, product_subtype, label, tags, members_only, url, product_path, image, currency, price, was_price, discount_percent, can_be_purchased, color_count, colors [{product_id, color, purchasable, product_path, url, image}]], facets [{id, name, options [{value, label}]}], sorts, notes. facets carry no counts: the page shows none. Prices are as shown by On in the store's currency (the site's own price, base price where it shows a discount, and its own discount percentage); savings are never computed. Members-only items keep the price the site shows 'for members' and no other price field; early-access and app-only items return no price. The page usually takes 15 to 80 s to answer; a call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            path: A listing's path as the site links it (/shop/<path>): shoes, apparel, accessories, trail-running, shoes/cloudmonster, mens/shoes. Omit for the whole shop.
+            url: Or a listing link, e.g. https://www.on.com/en-us/shop/trail-running?sortBy=price_asc (its sort and page are kept unless you send your own).
+            sort: featured, price_asc, price_desc or newest (default featured: the site's own order).
+            page: Page number (default 1, up to 18).
+            filters: The site's own filters: facets[].id of an answer -> ONE of its facets[].options[].value, as returned (e.g. {'colorCodes': 'black'}, {'cushioning': 'mid'}, {'sizesShoesWomen': 'womens-size-8.5'}). One value per filter, as the site's own links carry them.
+            country: us (default): the US store.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("onrunning_category", {"path": path, "url": url, "sort": sort, "page": page, "filters": filters, "country": country}, extra)
+
+    async def product(
+        self,
+        path: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us", "de", "jp", "gb", "ca", "kr", "au"]] = None,
+        language: Optional[Literal["en", "de", "ja", "fr", "ko"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product color as its page gives it on On (www.on.com, the On running brand's own store). Scavio fetches the public page on request. Returns store, country, language, currency, requested, product_id, style_id, name, color, gender, label, tags, url, product_path, price, was_price, discount_percent, status, backorderable, available_in_store, members_only, early_access, app_only, retail_only, coming_soon, last_season, subscription, product_type, product_subtype, age_group, activities, materials, country_of_origin, fit, facts [{title, value}], scales [{title, value, min, max}], technologies, breadcrumbs, images, color_count, colors [{product_id, color, gender, price, availability, product_path, url, image}], size_count, variants [{size, variant_sku, ean, price, discount_percent, online_units}], notes. online_units is On's own EXACT count of units available online for that size. Markets: us (default: www.on.com/en-us, USD), de (de-de, EUR), jp (ja-jp, JPY), gb (en-gb, GBP), ca (fr-ca: Canada in French, CAD), kr (ko-kr, KRW) or au (en-au, AUD); each in its own currency and language, while color and style names stay in English in every market, as the site shows them. Prices are as shown by On in the store's currency (the site's own price, base price where it shows a discount, and its own discount percentage); savings are never computed. Members-only items keep the price the site shows 'for members' and no other price field; early-access and app-only items return no price. A product or color the site does not offer is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            path: A product's path as the site links it: items[].product_path of category or search, or colors[].product_path of product, e.g. /products/cloudmonster-3-hyper-ls-u-3ug1001/unisex/white-cherrywood-shoes-3UG10016459. /products/<style>/<gender> alone answers the style's default color.
+            url: Or a product link, e.g. https://www.on.com/de-de/products/cloud-6-m-3mf1007/mens/black-black-shoes-3MF10071043 (its locale picks the market).
+            country: The store: us (default: www.on.com/en-us, USD), de (de-de, EUR), jp (ja-jp, JPY), gb (en-gb, GBP), ca (fr-ca: Canada in French, CAD), kr (ko-kr, KRW) or au (en-au, AUD).
+            language: The store's own language (the default); sent only to confirm it.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("onrunning_product", {"path": path, "url": url, "country": country, "language": language}, extra)
+
+    async def stores(
+        self,
+        *,
+        region: Optional[str] = None,
+        city: Optional[str] = None,
+        query: Optional[str] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """On's own stores worldwide as the stores page lists them on On (www.on.com, the On running brand's own store). Scavio fetches the public page on request. Each with region, city, name, store page url, address and opening hours as the page writes them, and its map link. On-owned stores only, not other retailers that sell On. Optional region, city and query narrow the list. No phone numbers are listed. Returns store, url, total, count, regions, filters, stores [{region, city, name, url, address, hours, map_url}], notes. Product stock per store is not available. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            region: One of regions[] of an answer: Asia, Europe, North America, Oceania, South America.
+            city: A city, e.g. New York (matched in the page's city groups and addresses).
+            query: Words matched in store names, cities and addresses.
+            country: us (default): the US store.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("onrunning_stores", {"region": region, "city": city, "query": query, "country": country}, extra)
