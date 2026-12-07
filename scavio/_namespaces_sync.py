@@ -273,6 +273,7 @@ __all__ = [
     "_CrocsNamespace",
     "_OnrunningNamespace",
     "_UnderarmourNamespace",
+    "_YetiNamespace",
 ]
 
 class _GoogleNamespace:
@@ -51124,3 +51125,183 @@ class _UnderarmourNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("underarmour_store", {"store_id": store_id, "url": url, "country": country}, extra)
+
+class _YetiNamespace:
+    """YETI (yeti.com and yeti.ca, the brand's own store): search, category, product, variant, suggestions, reviews and stores endpoints; prices as shown by YETI in the US (English or Spanish, USD) and Canada (English or French, CAD), search and category pages with the site's sorts and its own filters and counts, one product with every color and size, one color and size with its UPC and the site's own stock status (no unit counts), search box suggestions, the newest reviews with the site's totals, and YETI's own stores. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        sort: Optional[Literal["best_matches", "price_asc", "price_desc", "best_selling", "newest"]] = None,
+        page: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, float, list[Union[str, float]]]]] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        country: Optional[Literal["us", "ca"]] = None,
+        language: Optional[Literal["en", "es", "fr"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The results of the site's search box for the words typed on YETI (www.yeti.com and www.yeti.ca, the brand's own store). Scavio fetches the public page on request. 32 items per page with the site's total, its own filters with counts (product type, product family, price band, size, color, features, collections, and more) and its sorts. Markets: country us (default: www.yeti.com, USD) in language en (default) or es, or country ca (www.yeti.ca, CAD) in language en or fr. Returns store, country, language, currency, query, sort, site_sort, page, page_size, total, has_more, count, filters, min_price, max_price, items [pid, style_id, master_id, name, subline, color, url, image, price, price_max, list_price, price_text, starting_price, badges, promotions, customizable, colors [{color, name, selectable, note}]], facets [{id, name, options [{value, count, selected, min_price, max_price}]}], sorts [{id, label}], notes. A filter value the site does not have answers an empty list. Prices are as shown by YETI in the store's currency: the price it sells at today and the struck list price it shows next to it, with the site's promotion callouts and badges as written; savings are never computed. A price the site writes as text (e.g. Starting at $270 for a set) is returned as written. The page usually takes 2 to 25 s, up to about 95 s; a call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Words typed into the site's search box, e.g. tumbler.
+            sort: One of best_matches, price_asc, price_desc, best_selling, newest (omit for the site's own default order).
+            page: Page number (32 items per page, the site's own page size; default 1, up to 60).
+            filters: The site's own filters: facets[].id of an answer -> one of its facets[].options[].value as returned, or a list of them (e.g. {'productType': 'Gift Sets'}, {'color': ['Navy', 'Black']}). Up to 6 filters.
+            min_price: Lowest price (the price facet's options carry min_price / max_price).
+            max_price: Highest price.
+            country: us (default, www.yeti.com, USD) or ca (www.yeti.ca, CAD).
+            language: en (default); es on us, fr on ca.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("yeti_search", {"query": query, "sort": sort, "page": page, "filters": filters, "min_price": min_price, "max_price": max_price, "country": country, "language": language}, extra)
+
+    def category(
+        self,
+        path: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        sort: Optional[Literal["best_matches", "price_asc", "price_desc", "best_selling", "newest"]] = None,
+        page: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, float, list[Union[str, float]]]]] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        country: Optional[Literal["us", "ca"]] = None,
+        language: Optional[Literal["en", "es", "fr"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One category page by its path (e.g. /coolers/hard-coolers or /drinkware/tumblers, as breadcrumbs link them) or link on YETI (www.yeti.com and www.yeti.ca, the brand's own store). Scavio fetches the public page on request. 32 items per page with the site's total, its filters with counts and its sorts. A /es or /fr path prefix sets the language. Markets: country us (default: www.yeti.com, USD) in language en (default) or es, or country ca (www.yeti.ca, CAD) in language en or fr. Returns store, country, language, currency, path, url, sort, site_sort, page, page_size, total, has_more, count, filters, min_price, max_price, items [pid, style_id, master_id, name, subline, color, url, image, price, price_max, list_price, price_text, starting_price, badges, promotions, customizable, colors [{color, name, selectable, note}]], facets [{id, name, options [{value, count, selected, min_price, max_price}]}], sorts [{id, label}], notes. Prices are as shown by YETI in the store's currency: the price it sells at today and the struck list price it shows next to it, with the site's promotion callouts and badges as written; savings are never computed. A price the site writes as text (e.g. Starting at $270 for a set) is returned as written. A path the site does not have is a charged 404. The page usually takes 2 to 25 s, up to about 95 s; a call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            path: A category path as breadcrumbs and the site's menu link it (e.g. /drinkware/tumblers, /fr/glacieres).
+            url: Or a category link on www.yeti.com or www.yeti.ca.
+            sort: One of best_matches, price_asc, price_desc, best_selling, newest (omit for the site's own default order).
+            page: Page number (32 items per page, the site's own page size; default 1, up to 60).
+            filters: The site's own filters: facets[].id of an answer -> one of its facets[].options[].value as returned, or a list of them (e.g. {'productType': 'Gift Sets'}, {'color': ['Navy', 'Black']}). Up to 6 filters.
+            min_price: Lowest price (the price facet's options carry min_price / max_price).
+            max_price: Highest price.
+            country: us (default, www.yeti.com, USD) or ca (www.yeti.ca, CAD).
+            language: en (default); es on us, fr on ca.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("yeti_category", {"path": path, "url": url, "sort": sort, "page": page, "filters": filters, "min_price": min_price, "max_price": max_price, "country": country, "language": language}, extra)
+
+    def product(
+        self,
+        pid: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us", "ca"]] = None,
+        language: Optional[Literal["en", "es", "fr"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product as its page gives it on YETI (www.yeti.com and www.yeti.ca, the brand's own store). Scavio fetches the public page on request. The variant shown with its price, list price and UPC, and every color and size the product comes in. Markets: country us (default: www.yeti.com, USD) in language en (default) or es, or country ca (www.yeti.ca, CAD) in language en or fr. Returns store, country, language, currency, requested, pid, sku, page_id, master_id, name, master_name, variation_name, subline, brand, upc, url, price, price_max, list_price, price_text, starting_price, availability, badges, promotions, breadcrumbs [{name, url}], features, options [{attribute, values [{value, name, selected, selectable, note, available_with}]}], images, combination_count, combinations [{color, size}], notes. upc is null on www.yeti.ca. For another color or size, call variant. YETI shows no unit counts. Prices are as shown by YETI in the store's currency: the price it sells at today and the struck list price it shows next to it, with the site's promotion callouts and badges as written; savings are never computed. A price the site writes as text (e.g. Starting at $270 for a set) is returned as written. A product the site does not offer is a charged 404. A call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            pid: A product id: items[].pid of search (the number in a product link, e.g. 21071503813) or a style id the site uses (e.g. rambler-30oz).
+            url: Or a product link on www.yeti.com or www.yeti.ca (its store and language pick the market).
+            country: us (default, www.yeti.com, USD) or ca (www.yeti.ca, CAD).
+            language: en (default); es on us, fr on ca.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("yeti_product", {"pid": pid, "url": url, "country": country, "language": language}, extra)
+
+    def variant(
+        self,
+        variant_id: Optional[Union[str, int]] = None,
+        *,
+        master_id: Optional[str] = None,
+        color: Optional[str] = None,
+        size: Optional[str] = None,
+        country: Optional[Literal["us", "ca"]] = None,
+        language: Optional[Literal["en", "es", "fr"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One color and size of a product as its page shows it when that color and size are picked on YETI (www.yeti.com and www.yeti.ca, the brand's own store). Scavio fetches the public page on request. Price, list price, UPC and the site's own stock status and message (e.g. In Stock, Out of Stock, Custom Only). YETI shows no unit counts. Send variant_id, or master_id with color and / or size as product options list them. Markets: country us (default: www.yeti.com, USD) in language en (default) or es, or country ca (www.yeti.ca, CAD) in language en or fr. Returns store, country, language, currency, requested, variant_id, product_type, master_id, name, master_name, variation_name, subline, upc, url, price, price_max, list_price, members_only, availability_status, availability_messages, in_stock_date, available, ready_to_order, custom_only, notify_me, end_of_life, min_order_quantity, max_order_quantity, badges, promotions, options [{attribute, label, selected, values [{value, name, selected, selectable, custom_only, limited_edition, available_with}]}], specs, images, notes. Prices are as shown by YETI in the store's currency: the price it sells at today and the struck list price it shows next to it, with the site's promotion callouts and badges as written; savings are never computed. A price the site writes as text (e.g. Starting at $270 for a set) is returned as written. An item sold to signed-in members only carries no price. A selection the site does not offer is a charged 404. A call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            variant_id: A variant number: pid of product, or items[].pid of search (e.g. 21071503808).
+            master_id: Or the master id product gives (master_id, e.g. rambler), with color and / or size.
+            color: A color as product options list it (options[].values[].value, e.g. black). With master_id only.
+            size: A size as product options list it (options[].values[].value, e.g. 30-oz). With master_id only.
+            country: us (default, www.yeti.com, USD) or ca (www.yeti.ca, CAD).
+            language: en (default); es on us, fr on ca.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("yeti_variant", {"variant_id": variant_id, "master_id": master_id, "color": color, "size": size, "country": country, "language": language}, extra)
+
+    def suggestions(
+        self,
+        query: str,
+        *,
+        country: Optional[Literal["us", "ca"]] = None,
+        language: Optional[Literal["en", "es", "fr"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """What the site's search box suggests for the words typed so far on YETI (www.yeti.com and www.yeti.ca, the brand's own store). Scavio fetches the public page on request. Related searches, the number of results it shows and its top products with their ids. Markets: country us (default: www.yeti.com, USD) in language en (default) or es, or country ca (www.yeti.ca, CAD) in language en or fr. Returns store, country, language, currency, query, count, term_count, product_count, result_count, terms, products [{pid, style_id, name, subline, url, image, badges, color_count}], notes. Suggested products carry no price on YETI. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Words typed into the search box so far, e.g. rambler.
+            country: us (default, www.yeti.com, USD) or ca (www.yeti.ca, CAD).
+            language: en (default); es on us, fr on ca.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("yeti_suggestions", {"query": query, "country": country, "language": language}, extra)
+
+    def reviews(
+        self,
+        pid: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us"]] = None,
+        language: Optional[Literal["en"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The newest reviews of a product on YETI (www.yeti.com and www.yeti.ca, the brand's own store). Scavio fetches the public page on request. Up to 8 (the first page its product page shows), with the site's own totals: total ratings, listed reviews, average, rating distribution, recommendation counts and question and answer counts. Older reviews are not available. YETI groups reviews across a product family, so each review names the item it was written for (product_reviewed). Reviewer names, nicknames, ids and locations are never returned. US store. Returns store, country, language, currency, requested, review_product_id, total_reviews, listed_reviews, average_rating, rating_distribution, recommended_count, not_recommended_count, secondary_ratings_averages, question_count, answer_count, count, reviews [{id, rating, rating_max, title, text, submitted_at, recommended, product_reviewed, language, helpful_votes, unhelpful_votes, verified_purchaser, incentivized, syndicated, secondary_ratings, photo_count, brand_response {text, date}}], notes. The page usually takes 20 to 75 s, up to about 180 s; a call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            pid: A product id: items[].pid of search (the number in a product link, e.g. 21071503813) or a style id the site uses (e.g. rambler-30oz).
+            url: Or a product link on www.yeti.com.
+            country: us (default): the US store.
+            language: en (default).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("yeti_reviews", {"pid": pid, "url": url, "country": country, "language": language}, extra)
+
+    def stores(
+        self,
+        store_id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us"]] = None,
+        language: Optional[Literal["en"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """YETI's own retail stores on YETI (www.yeti.com and www.yeti.ca, the brand's own store). Scavio fetches the public page on request. Without store_id, the store list as www.yeti.com shows it (US stores and its international store); with store_id, one store's address, published phone, weekly hours as written, parking note and coordinates. Independent dealers that also sell YETI are not listed, and store stock is not available. Returns store, count, stores [{store_id, name, group, url}], notes; or store, store_id, name, url, phone, address {street, city, region, postal_code, country}, address_text, hours [{day, hours}], parking, latitude, longitude, notes. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            store_id: Omit for the store list; send one stores[].store_id (e.g. houston-store) for that store's address, phone and hours.
+            url: Or a store page link, e.g. https://www.yeti.com/houston-store.html (not with store_id).
+            country: us (default): the US store.
+            language: en (default).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("yeti_stores", {"store_id": store_id, "url": url, "country": country, "language": language}, extra)

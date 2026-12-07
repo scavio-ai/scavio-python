@@ -73817,6 +73817,338 @@ _UNDERARMOUR_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== gap batch 18 2026-12-07: YETI (yeti.com, yeti.ca) ======
+# From the API's own request schema and OpenAPI descriptions (each description is the summary and each schema field
+# description the param doc; the "allow 180 s" sentence, the retry wording and the fetch wording dropped, the speed
+# of the plain pages left out, the credit sentence left to the generated "Costs 1 credit" line): 1 credit per call on
+# every endpoint and market. Markets: search, category, product, variant and suggestions take country us (default,
+# language en or es) or ca (language en or fr), each in its own currency and language; reviews and stores take country
+# "us" and language "en" only. search takes query (required), sort (5 values), page (1 to 60, 32 a page), filters:
+# {facets[].id: one facets[].options[].value or a list of them} up to 6, and min_price / max_price. category takes
+# path (positional) or url (one_of) and the same grid fields. product and reviews take pid (positional, text or
+# number) or url (one_of). variant takes variant_id (positional, text or number) or master_id (one_of) with color and
+# size; the server requires color and / or size with master_id and neither with variant_id. stores takes store_id
+# (positional) or url, both optional (the server rejects both together). The module prefix is _YTI_ (no other
+# namespace uses it). Timeout floor 180 s on search, category and reviews; product, variant, suggestions and stores
+# keep the client's own timeout.
+
+_YTI_SITE = (
+    "YETI (www.yeti.com and www.yeti.ca, the brand's own store). Scavio fetches the public page on "
+    "request."
+)
+_YTI_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_YTI_GRID_SLOW = (
+    "The page usually takes 2 to 25 s, up to about 95 s; a call that fails at the source is "
+    "answered as an unbilled 502."
+)
+_YTI_REVIEWS_SLOW = (
+    "The page usually takes 20 to 75 s, up to about 180 s; a call that fails at the source is "
+    "answered as an unbilled 502."
+)
+_YTI_FAILED = "A call that fails at the source is answered as an unbilled 502."
+_YTI_PRICES = (
+    "Prices are as shown by YETI in the store's currency: the price it sells at today and the "
+    "struck list price it shows next to it, with the site's promotion callouts and badges as "
+    "written; savings are never computed. A price the site writes as text (e.g. Starting at $270 "
+    "for a set) is returned as written."
+)
+_YTI_ITEM = (
+    "pid, style_id, master_id, name, subline, color, url, image, price, price_max, list_price, "
+    "price_text, starting_price, badges, promotions, customizable, colors [{color, name, "
+    "selectable, note}]"
+)
+_YTI_GRID_RETURNS = (
+    "sort, site_sort, page, page_size, total, has_more, count, filters, min_price, max_price, "
+    f"items [{_YTI_ITEM}], facets [{{id, name, options [{{value, count, selected, min_price, "
+    "max_price}]}], sorts [{id, label}], notes"
+)
+_YTI_MARKETS = (
+    "country us (default: www.yeti.com, USD) in language en (default) or es, or country ca "
+    "(www.yeti.ca, CAD) in language en or fr"
+)
+_YTI_COUNTRY = _lit(
+    "country", ("us", "ca"), "us (default, www.yeti.com, USD) or ca (www.yeti.ca, CAD)."
+)
+_YTI_LANGUAGE = _lit("language", ("en", "es", "fr"), "en (default); es on us, fr on ca.")
+_YTI_US_ONLY = _lit("country", ("us",), "us (default): the US store.")
+_YTI_EN_ONLY = _lit("language", ("en",), "en (default).")
+_YTI_FILTERS_ANN = "Optional[dict[str, Union[str, float, list[Union[str, float]]]]]"
+
+
+def _yti_grid() -> tuple[Param, ...]:
+    return (
+        _lit(
+            "sort",
+            ("best_matches", "price_asc", "price_desc", "best_selling", "newest"),
+            "One of best_matches, price_asc, price_desc, best_selling, newest (omit for the "
+            "site's own default order).",
+        ),
+        _int(
+            "page",
+            "Page number (32 items per page, the site's own page size; default 1, up to 60).",
+        ),
+        Param(
+            "filters",
+            _YTI_FILTERS_ANN,
+            doc=(
+                "The site's own filters: facets[].id of an answer -> one of its "
+                "facets[].options[].value as returned, or a list of them (e.g. "
+                "{'productType': 'Gift Sets'}, {'color': ['Navy', 'Black']}). Up to 6 filters."
+            ),
+        ),
+        _float(
+            "min_price",
+            "Lowest price (the price facet's options carry min_price / max_price).",
+        ),
+        _float("max_price", "Highest price."),
+        _YTI_COUNTRY,
+        _YTI_LANGUAGE,
+    )
+
+
+def _yti_pid(doc: str) -> Param:
+    return Param("pid", "Optional[Union[str, int]]", positional=True, doc=doc)
+
+
+_YTI_PID_DOC = (
+    "A product id: items[].pid of search (the number in a product link, e.g. 21071503813) or a "
+    "style id the site uses (e.g. rambler-30oz)."
+)
+
+_YETI_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="yeti_search",
+        namespace="yeti",
+        method="search",
+        http="POST",
+        path="/api/v1/yeti/search",
+        summary=(
+            f"The results of the site's search box for the words typed on {_YTI_SITE} 32 items per "
+            "page with the site's total, its own filters with counts (product type, product family, "
+            "price band, size, color, features, collections, and more) and its sorts. Markets: "
+            f"{_YTI_MARKETS}. Returns store, country, language, currency, query, "
+            f"{_YTI_GRID_RETURNS}. A filter value the site does not have answers an empty list. "
+            f"{_YTI_PRICES} {_YTI_GRID_SLOW} {_YTI_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Words typed into the site's search box, e.g. tumbler.",
+            ),
+            *_yti_grid(),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="yeti_category",
+        namespace="yeti",
+        method="category",
+        http="POST",
+        path="/api/v1/yeti/category",
+        summary=(
+            "One category page by its path (e.g. /coolers/hard-coolers or /drinkware/tumblers, as "
+            f"breadcrumbs link them) or link on {_YTI_SITE} 32 items per page with the site's total, "
+            "its filters with counts and its sorts. A /es or /fr path prefix sets "
+            f"the language. Markets: {_YTI_MARKETS}. Returns store, country, language, currency, "
+            f"path, url, {_YTI_GRID_RETURNS}. {_YTI_PRICES} A path the site does not have is a "
+            f"charged 404. {_YTI_GRID_SLOW} {_YTI_BILL}"
+        ),
+        params=(
+            Param(
+                "path",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A category path as breadcrumbs and the site's menu link it (e.g. "
+                    "/drinkware/tumblers, /fr/glacieres)."
+                ),
+            ),
+            _str("url", "Or a category link on www.yeti.com or www.yeti.ca."),
+            *_yti_grid(),
+        ),
+        one_of=(("path", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="yeti_product",
+        namespace="yeti",
+        method="product",
+        http="POST",
+        path="/api/v1/yeti/product",
+        summary=(
+            f"One product as its page gives it on {_YTI_SITE} The variant shown with its price, "
+            "list price and UPC, and every color and size the product comes in. Markets: "
+            f"{_YTI_MARKETS}. Returns store, country, language, currency, requested, pid, sku, "
+            "page_id, master_id, name, master_name, variation_name, subline, brand, upc, url, "
+            "price, price_max, list_price, price_text, starting_price, availability, badges, "
+            "promotions, breadcrumbs [{name, url}], features, options [{attribute, values "
+            "[{value, name, selected, selectable, note, available_with}]}], images, "
+            "combination_count, combinations [{color, size}], notes. upc is null on www.yeti.ca. "
+            "For another color or size, call variant. YETI shows no unit counts. "
+            f"{_YTI_PRICES} A product the site does not offer is a charged 404. {_YTI_FAILED} "
+            f"{_YTI_BILL}"
+        ),
+        params=(
+            _yti_pid(_YTI_PID_DOC),
+            _str(
+                "url",
+                "Or a product link on www.yeti.com or www.yeti.ca (its store and language pick the "
+                "market).",
+            ),
+            _YTI_COUNTRY,
+            _YTI_LANGUAGE,
+        ),
+        one_of=(("pid", "url"),),
+        credits=1,
+    ),
+    Endpoint(
+        key="yeti_variant",
+        namespace="yeti",
+        method="variant",
+        http="POST",
+        path="/api/v1/yeti/variant",
+        summary=(
+            "One color and size of a product as its page shows it when that color and size are "
+            f"picked on {_YTI_SITE} Price, list price, UPC and the site's own stock status and "
+            "message (e.g. In Stock, Out of Stock, Custom Only). YETI shows no unit counts. Send "
+            "variant_id, or master_id with color and / or size as product options list them. "
+            f"Markets: {_YTI_MARKETS}. Returns store, country, language, currency, requested, "
+            "variant_id, product_type, master_id, name, master_name, variation_name, subline, "
+            "upc, url, price, price_max, list_price, members_only, availability_status, "
+            "availability_messages, in_stock_date, available, ready_to_order, custom_only, "
+            "notify_me, end_of_life, min_order_quantity, max_order_quantity, badges, promotions, "
+            "options [{attribute, label, selected, values [{value, name, selected, selectable, "
+            "custom_only, limited_edition, available_with}]}], specs, images, notes. "
+            f"{_YTI_PRICES} An item sold to signed-in members only carries no price. A selection "
+            f"the site does not offer is a charged 404. {_YTI_FAILED} {_YTI_BILL}"
+        ),
+        params=(
+            Param(
+                "variant_id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc="A variant number: pid of product, or items[].pid of search (e.g. 21071503808).",
+            ),
+            _str(
+                "master_id",
+                "Or the master id product gives (master_id, e.g. rambler), with color and / or size.",
+            ),
+            _str(
+                "color",
+                "A color as product options list it (options[].values[].value, e.g. black). With "
+                "master_id only.",
+            ),
+            _str(
+                "size",
+                "A size as product options list it (options[].values[].value, e.g. 30-oz). With "
+                "master_id only.",
+            ),
+            _YTI_COUNTRY,
+            _YTI_LANGUAGE,
+        ),
+        one_of=(("variant_id", "master_id"),),
+        credits=1,
+    ),
+    Endpoint(
+        key="yeti_suggestions",
+        namespace="yeti",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/yeti/suggestions",
+        summary=(
+            f"What the site's search box suggests for the words typed so far on {_YTI_SITE} Related "
+            "searches, the number of results it shows and its top products with their ids. "
+            f"Markets: {_YTI_MARKETS}. Returns store, country, language, currency, query, count, "
+            "term_count, product_count, result_count, terms, products [{pid, style_id, name, "
+            "subline, url, image, badges, color_count}], notes. Suggested products carry no "
+            f"price on YETI. {_YTI_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Words typed into the search box so far, e.g. rambler.",
+            ),
+            _YTI_COUNTRY,
+            _YTI_LANGUAGE,
+        ),
+        credits=1,
+    ),
+    Endpoint(
+        key="yeti_reviews",
+        namespace="yeti",
+        method="reviews",
+        http="POST",
+        path="/api/v1/yeti/reviews",
+        summary=(
+            f"The newest reviews of a product on {_YTI_SITE} Up to 8 (the first page its product "
+            "page shows), with the site's own totals: total ratings, listed reviews, average, "
+            "rating distribution, recommendation counts and question and answer counts. Older "
+            "reviews are not available. YETI groups reviews across a product family, so each "
+            "review names the item it was written for (product_reviewed). Reviewer names, "
+            "nicknames, ids and locations are never returned. US store. Returns store, country, "
+            "language, currency, requested, review_product_id, total_reviews, listed_reviews, "
+            "average_rating, rating_distribution, recommended_count, not_recommended_count, "
+            "secondary_ratings_averages, question_count, answer_count, count, reviews [{id, "
+            "rating, rating_max, title, text, submitted_at, recommended, product_reviewed, "
+            "language, helpful_votes, unhelpful_votes, verified_purchaser, incentivized, "
+            "syndicated, secondary_ratings, photo_count, brand_response {text, date}}], notes. "
+            f"{_YTI_REVIEWS_SLOW} {_YTI_BILL}"
+        ),
+        params=(
+            _yti_pid(_YTI_PID_DOC),
+            _str("url", "Or a product link on www.yeti.com."),
+            _YTI_US_ONLY,
+            _YTI_EN_ONLY,
+        ),
+        one_of=(("pid", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="yeti_stores",
+        namespace="yeti",
+        method="stores",
+        http="POST",
+        path="/api/v1/yeti/stores",
+        summary=(
+            f"YETI's own retail stores on {_YTI_SITE} Without store_id, the store list as "
+            "www.yeti.com shows it (US stores and its international store); with store_id, one "
+            "store's address, published phone, weekly hours as written, parking note and "
+            "coordinates. Independent dealers that "
+            "also sell YETI are not listed, and store stock is not available. Returns store, "
+            "count, stores [{store_id, name, group, url}], notes; or store, store_id, name, url, "
+            "phone, address {street, city, region, postal_code, country}, address_text, hours "
+            f"[{{day, hours}}], parking, latitude, longitude, notes. {_YTI_BILL}"
+        ),
+        params=(
+            Param(
+                "store_id",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "Omit for the store list; send one stores[].store_id (e.g. houston-store) for "
+                    "that store's address, phone and hours."
+                ),
+            ),
+            _str(
+                "url",
+                "Or a store page link, e.g. https://www.yeti.com/houston-store.html (not with "
+                "store_id).",
+            ),
+            _YTI_US_ONLY,
+            _YTI_EN_ONLY,
+        ),
+        credits=1,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -91516,6 +91848,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_CROCS_ENDPOINTS,
     *_ONRUNNING_ENDPOINTS,
     *_UNDERARMOUR_ENDPOINTS,
+    *_YETI_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -98594,6 +98927,7 @@ NAMESPACES: tuple[str, ...] = (
     "crocs",
     "onrunning",
     "underarmour",
+    "yeti",
 )
 
 

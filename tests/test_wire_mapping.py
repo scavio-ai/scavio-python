@@ -26578,3 +26578,449 @@ def test_gap18_underarmour_docstrings_state_the_credits(module):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
         assert "Under Armour (www.underarmour.com, the brand's own store)" in doc, method
+
+
+# --- gap batch 18 2026-12-07: yeti (YETI, yeti.com + yeti.ca) ---
+
+GAP18_YTI = {
+    "search": "search",
+    "category": "category",
+    "product": "product",
+    "variant": "variant",
+    "suggestions": "suggestions",
+    "reviews": "reviews",
+    "stores": "stores",
+}
+GAP18_YTI_SLOW = {"search", "category", "reviews"}
+GAP18_YTI_ONE_OF = {
+    "yeti_category": (("path", "url"),),
+    "yeti_product": (("pid", "url"),),
+    "yeti_variant": (("variant_id", "master_id"),),
+    "yeti_reviews": (("pid", "url"),),
+}
+GAP18_YTI_COUNTRY = 'Optional[Literal["us", "ca"]]'
+GAP18_YTI_LANGUAGE = 'Optional[Literal["en", "es", "fr"]]'
+GAP18_YTI_SORTS = (
+    'Optional[Literal["best_matches", "price_asc", "price_desc", "best_selling", "newest"]]'
+)
+GAP18_YTI_FILTERS = "Optional[dict[str, Union[str, float, list[Union[str, float]]]]]"
+
+
+def test_gap18_yeti_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 180 s floor on search, category and reviews, one_of, copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "yeti"}
+    assert sorted(eps) == sorted(GAP18_YTI)
+    for method, segment in GAP18_YTI.items():
+        ep = eps[method]
+        assert ep.key == f"yeti_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/yeti/{segment}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        if method in GAP18_YTI_SLOW:
+            assert ep.min_timeout == 180.0, ep.key
+            assert "a call that fails at the source is answered as an unbilled 502" in ep.summary
+        else:
+            assert ep.min_timeout is None, ep.key
+            assert "usually takes" not in ep.summary, ep.key
+        if method in ("search", "category"):
+            assert "usually takes 2 to 25 s, up to about 95 s" in ep.summary, ep.key
+        if method == "reviews":
+            assert "usually takes 20 to 75 s, up to about 180 s" in ep.summary
+        one_of = GAP18_YTI_ONE_OF.get(ep.key, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset|data sets?|machine learning)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        for word in (
+            "official",
+            "yeti api",
+            "affiliat",
+            "bargain",
+            "you save",
+            "hurry",
+            "limited time",
+            "cheap",
+            "market value",
+            "real price",
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "allow 180",
+            "browser",
+            "render",
+            "cookie",
+            "proxy",
+            "pool",
+            "shopify",
+            "salesforce",
+            "demandware",
+            "bazaarvoice",
+            "geocode",
+            "reviewer name:",
+        ):
+            assert word not in text, (ep.key, word)
+        assert "yeti (www.yeti.com and www.yeti.ca, the brand's own store)" in text, ep.key
+        assert "scavio fetches the public page on request" in text, ep.key
+        assert "failed calls and refused inputs are not charged" in text, ep.key
+        params = {p.name: p for p in ep.params}
+        if method in ("reviews", "stores"):
+            assert params["country"].annotation == 'Optional[Literal["us"]]', ep.key
+            assert params["language"].annotation == 'Optional[Literal["en"]]', ep.key
+        else:
+            assert params["country"].annotation == GAP18_YTI_COUNTRY, ep.key
+            assert params["language"].annotation == GAP18_YTI_LANGUAGE, ep.key
+        if method in ("search", "category", "product", "variant"):
+            assert "prices are as shown by yeti" in text, ep.key
+            assert "savings are never computed" in text, ep.key
+    for method in ("search", "category"):
+        grid = eps[method].summary
+        assert "32 items per page" in grid, method
+        assert (
+            "facets [{id, name, options [{value, count, selected, min_price, max_price}]}], "
+            "sorts [{id, label}], notes"
+        ) in grid, method
+    assert "A filter value the site does not have answers an empty list" in eps["search"].summary
+    assert "A path the site does not have is a charged 404" in eps["category"].summary
+    product = eps["product"].summary
+    assert (
+        "options [{attribute, values [{value, name, selected, selectable, note, available_with}]}]"
+        in product
+    )
+    assert "combinations [{color, size}]" in product
+    assert "upc is null on www.yeti.ca" in product
+    assert "YETI shows no unit counts" in product
+    variant = eps["variant"].summary
+    for field in (
+        "availability_status, availability_messages, in_stock_date, available, ready_to_order, "
+        "custom_only, notify_me, end_of_life, min_order_quantity, max_order_quantity",
+        "YETI shows no unit counts",
+        "An item sold to signed-in members only carries no price",
+        "A selection the site does not offer is a charged 404",
+    ):
+        assert field in variant, field
+    assert "Suggested products carry no price on YETI" in eps["suggestions"].summary
+    reviews = eps["reviews"].summary
+    assert "Up to 8 (the first page its product page shows)" in reviews
+    assert "Older reviews are not available" in reviews
+    assert "Reviewer names, nicknames, ids and locations are never returned" in reviews
+    assert "brand_response {text, date}" in reviews
+    assert "US store" in reviews
+    stores = eps["stores"].summary
+    assert "stores [{store_id, name, group, url}]" in stores
+    assert "address {street, city, region, postal_code, country}" in stores
+    assert "store stock is not available" in stores
+
+
+def test_gap18_yeti_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "yeti"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def pos(ep):
+        return [p.name for p in ep.positional_optional_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    grid = {"sort", "page", "filters", "min_price", "max_price", "country", "language"}
+    assert req(eps["search"]) == ["query"]
+    assert req(eps["suggestions"]) == ["query"]
+    for method in ("category", "product", "variant", "reviews", "stores"):
+        assert req(eps[method]) == [], method
+    assert pos(eps["search"]) == []
+    assert pos(eps["category"]) == ["path"]
+    assert pos(eps["product"]) == ["pid"]
+    assert pos(eps["variant"]) == ["variant_id"]
+    assert pos(eps["suggestions"]) == []
+    assert pos(eps["reviews"]) == ["pid"]
+    assert pos(eps["stores"]) == ["store_id"]
+    assert names(eps["search"]) == {"query"} | grid
+    assert names(eps["category"]) == {"path", "url"} | grid
+    assert names(eps["product"]) == {"pid", "url", "country", "language"}
+    assert names(eps["variant"]) == {
+        "variant_id",
+        "master_id",
+        "color",
+        "size",
+        "country",
+        "language",
+    }
+    assert names(eps["suggestions"]) == {"query", "country", "language"}
+    assert names(eps["reviews"]) == {"pid", "url", "country", "language"}
+    assert names(eps["stores"]) == {"store_id", "url", "country", "language"}
+    for ep in eps.values():
+        for p in ep.params:
+            assert p.wire_field == p.name, (ep.key, p.name)
+    for method in ("search", "category"):
+        ep = eps[method]
+        assert ann(ep, "sort") == GAP18_YTI_SORTS, method
+        assert ann(ep, "page") == "Optional[int]", method
+        assert ann(ep, "filters") == GAP18_YTI_FILTERS, method
+        assert ann(ep, "min_price") == "Optional[float]", method
+        assert ann(ep, "max_price") == "Optional[float]", method
+    assert ann(eps["search"], "query") == "str"
+    assert ann(eps["category"], "path") == "Optional[str]"
+    assert ann(eps["product"], "pid") == "Optional[Union[str, int]]"
+    assert ann(eps["reviews"], "pid") == "Optional[Union[str, int]]"
+    assert ann(eps["variant"], "variant_id") == "Optional[Union[str, int]]"
+    assert ann(eps["variant"], "master_id") == "Optional[str]"
+    assert ann(eps["stores"], "store_id") == "Optional[str]"
+
+
+YTI_PID = "21071503813"
+YTI_URL = "https://www.yeti.com/drinkware/tumblers/21071503813.html"
+YTI_CA_PID = "70000005735"
+YTI_CAT = "/bags/backpacks"
+YTI_CAT_URL = "https://www.yeti.com/coolers/hard-coolers"
+YTI_VARIANT = "21071503808"
+YTI_STORE = "houston-store"
+YTI_STORE_URL = "https://www.yeti.com/houston-store.html"
+GAP18_YTI_WIRE = [
+    ("search", {"query": "tumbler"}, {"query": "tumbler"}),
+    (
+        "search",
+        {"query": "tumbler", "sort": "price_asc", "filters": {"productType": "Gift Sets"}},
+        {"query": "tumbler", "sort": "price_asc", "filters": {"productType": "Gift Sets"}},
+    ),
+    (
+        "search",
+        {
+            "query": "cooler",
+            "page": 2,
+            "filters": {"color": ["Navy", "Black"]},
+            "min_price": 100,
+            "max_price": 300.5,
+            "country": "ca",
+            "language": "fr",
+        },
+        {
+            "query": "cooler",
+            "page": 2,
+            "filters": {"color": ["Navy", "Black"]},
+            "min_price": 100,
+            "max_price": 300.5,
+            "country": "ca",
+            "language": "fr",
+        },
+    ),
+    ("category", {"path": YTI_CAT}, {"path": YTI_CAT}),
+    (
+        "category",
+        {"path": "/drinkware/tumblers", "sort": "newest", "page": 2, "language": "es"},
+        {"path": "/drinkware/tumblers", "sort": "newest", "page": 2, "language": "es"},
+    ),
+    ("category", {"url": YTI_CAT_URL}, {"url": YTI_CAT_URL}),
+    ("product", {"pid": YTI_PID}, {"pid": YTI_PID}),
+    ("product", {"pid": 21071503813}, {"pid": 21071503813}),
+    (
+        "product",
+        {"pid": YTI_CA_PID, "country": "ca", "language": "fr"},
+        {"pid": YTI_CA_PID, "country": "ca", "language": "fr"},
+    ),
+    ("product", {"url": YTI_URL}, {"url": YTI_URL}),
+    ("variant", {"variant_id": YTI_VARIANT}, {"variant_id": YTI_VARIANT}),
+    (
+        "variant",
+        {"master_id": "rambler", "color": "black", "size": "30-oz"},
+        {"master_id": "rambler", "color": "black", "size": "30-oz"},
+    ),
+    (
+        "variant",
+        {"master_id": "rambler", "size": "20-oz", "country": "us", "language": "es"},
+        {"master_id": "rambler", "size": "20-oz", "country": "us", "language": "es"},
+    ),
+    ("suggestions", {"query": "rambler"}, {"query": "rambler"}),
+    (
+        "suggestions",
+        {"query": "glaciere", "country": "ca", "language": "fr"},
+        {"query": "glaciere", "country": "ca", "language": "fr"},
+    ),
+    ("reviews", {"pid": YTI_PID}, {"pid": YTI_PID}),
+    (
+        "reviews",
+        {"url": YTI_URL, "country": "us", "language": "en"},
+        {"url": YTI_URL, "country": "us", "language": "en"},
+    ),
+    ("stores", {}, {}),
+    ("stores", {"store_id": YTI_STORE}, {"store_id": YTI_STORE}),
+    ("stores", {"url": YTI_STORE_URL, "country": "us"}, {"url": YTI_STORE_URL, "country": "us"}),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs", "body"), GAP18_YTI_WIRE)
+def test_gap18_yeti_wire(method, kwargs, body, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.yeti, method)(**kwargs)
+    timeout = 180.0 if method in GAP18_YTI_SLOW else 30.0
+    assert seen == [(f"/api/v1/yeti/{GAP18_YTI[method]}", body, timeout)]
+
+
+def test_gap18_yeti_every_endpoint_has_a_wire_case():
+    assert {m for m, _, _ in GAP18_YTI_WIRE} == set(GAP18_YTI)
+
+
+def test_gap18_yeti_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    yeti = ScavioClient(api_key="sk_test").yeti
+    yeti.search("tumbler", sort="price_asc")
+    yeti.category(YTI_CAT, page=2)
+    yeti.product(YTI_PID)
+    yeti.variant(YTI_VARIANT)
+    yeti.suggestions("rambler")
+    yeti.reviews(YTI_PID)
+    yeti.stores(YTI_STORE)
+    assert seen == [
+        ("/api/v1/yeti/search", {"query": "tumbler", "sort": "price_asc"}),
+        ("/api/v1/yeti/category", {"path": YTI_CAT, "page": 2}),
+        ("/api/v1/yeti/product", {"pid": YTI_PID}),
+        ("/api/v1/yeti/variant", {"variant_id": YTI_VARIANT}),
+        ("/api/v1/yeti/suggestions", {"query": "rambler"}),
+        ("/api/v1/yeti/reviews", {"pid": YTI_PID}),
+        ("/api/v1/yeti/stores", {"store_id": YTI_STORE}),
+    ]
+
+
+def test_gap18_yeti_requires_and_one_of():
+    yeti = ScavioClient(api_key="sk_test").yeti
+    with pytest.raises(TypeError):
+        yeti.search()
+    with pytest.raises(TypeError):
+        yeti.suggestions()
+    with pytest.raises(TypeError):
+        yeti.search("tumbler", "price_asc")  # sort is keyword-only
+    with pytest.raises(TypeError):
+        yeti.product(YTI_PID, "ca")  # country is keyword-only
+    with pytest.raises(TypeError):
+        yeti.variant(YTI_VARIANT, "rambler")  # master_id is keyword-only
+    with pytest.raises(ScavioError):
+        yeti.category()
+    with pytest.raises(ScavioError):
+        yeti.category(YTI_CAT, url=YTI_CAT_URL)
+    with pytest.raises(ScavioError):
+        yeti.product()
+    with pytest.raises(ScavioError):
+        yeti.product(country="ca")
+    with pytest.raises(ScavioError):
+        yeti.product(YTI_PID, url=YTI_URL)
+    with pytest.raises(ScavioError):
+        yeti.variant()
+    with pytest.raises(ScavioError):
+        yeti.variant(color="black", size="30-oz")
+    with pytest.raises(ScavioError):
+        yeti.variant(YTI_VARIANT, master_id="rambler")
+    with pytest.raises(ScavioError):
+        yeti.reviews()
+    with pytest.raises(ScavioError):
+        yeti.reviews(YTI_PID, url=YTI_URL)
+
+
+def test_gap18_yeti_stores_needs_no_argument(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    ScavioClient(api_key="sk_test").yeti.stores()
+    assert seen == [("/api/v1/yeti/stores", {})]
+
+
+def test_gap18_yeti_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    yeti = AsyncScavioClient(api_key="sk_test").yeti
+    asyncio.run(yeti.search("tumbler", filters={"productType": "Gift Sets"}))
+    asyncio.run(yeti.category(url=YTI_CAT_URL))
+    asyncio.run(yeti.product(YTI_CA_PID, country="ca", language="fr"))
+    asyncio.run(yeti.variant(master_id="rambler", color="black", size="30-oz"))
+    asyncio.run(yeti.suggestions("rambler"))
+    asyncio.run(yeti.reviews(url=YTI_URL))
+    asyncio.run(yeti.stores())
+    assert seen == [
+        (
+            "/api/v1/yeti/search",
+            {"query": "tumbler", "filters": {"productType": "Gift Sets"}},
+            180.0,
+        ),
+        ("/api/v1/yeti/category", {"url": YTI_CAT_URL}, 180.0),
+        (
+            "/api/v1/yeti/product",
+            {"pid": YTI_CA_PID, "country": "ca", "language": "fr"},
+            30.0,
+        ),
+        (
+            "/api/v1/yeti/variant",
+            {"master_id": "rambler", "color": "black", "size": "30-oz"},
+            30.0,
+        ),
+        ("/api/v1/yeti/suggestions", {"query": "rambler"}, 30.0),
+        ("/api/v1/yeti/reviews", {"url": YTI_URL}, 180.0),
+        ("/api/v1/yeti/stores", {}, 30.0),
+    ]
+
+
+def test_gap18_yeti_keeps_a_longer_client_timeout(monkeypatch):
+    seen: list[float] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(timeout)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    yeti = ScavioClient(api_key="sk_test", timeout=300.0).yeti
+    yeti.search("tumbler")
+    yeti.category(YTI_CAT)
+    yeti.product(YTI_PID)
+    yeti.variant(YTI_VARIANT)
+    yeti.suggestions("rambler")
+    yeti.reviews(YTI_PID)
+    yeti.stores()
+    assert seen == [300.0] * 7
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap18_yeti_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_YetiNamespace", None) or mod._AsyncYetiNamespace
+    for method in GAP18_YTI:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert "YETI (www.yeti.com and www.yeti.ca, the brand's own store)" in doc, method

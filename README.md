@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -208,6 +208,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Crocs Search, Categories and Products (3 endpoints) | Yes | No | No | No |
 | On Search, Categories, Products and Stores (4 endpoints) | Yes | No | No | No |
 | Under Armour Search, Products, Reviews, Stores and Store (5 endpoints) | Yes | No | No | No |
+| YETI Search, Categories, Products, Variants, Suggestions, Reviews and Stores (7 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -13876,6 +13877,105 @@ Columbia, MD) showed in-store pickup with its weekly and special hours.
 Failed calls and refused inputs are not charged; a not-found is
 charged.
 
+### 236. Outdoor and drinkware -- YETI search, categories, products, variants, suggestions, reviews and stores
+
+YETI (yeti.com and yeti.ca, the brand's own store). `search`,
+`category`, `product`, `variant` and `suggestions` answer on two
+stores, each in its own currency and language: `country` `us` (the
+default: yeti.com, USD) with `language` `en` (the default) or `es`, and
+`ca` (yeti.ca, CAD) with `language` `en` or `fr`. `reviews` and
+`stores` are US only. YETI's other country storefronts are not offered.
+`search` returns the site's search results for the words typed and
+`category` one category page by `path` (such as `/bags/backpacks`, as
+breadcrumbs link it; a `/es` or `/fr` prefix sets the language) or
+link: 32 items a page (`page` 1 to 60), the site's total, its own
+filters with their counts in `facets` and its 5 sorts (`best_matches`,
+`price_asc`, `price_desc`, `best_selling`, `newest`; omit `sort` for
+the site's own order). `filters` is a dict of `facets[].id` to one
+`facets[].options[].value` or a list of them, exactly as returned, up
+to 6 (for example `{"productType": "Gift Sets"}`); a price band goes in
+`min_price` / `max_price`. A filter value the site does not have
+answers an empty list. Each item carries its `pid`, name, `subline`,
+the price and list price as shown by YETI, a price the site writes as
+text (such as "Starting at") as written, the site's badges and
+promotion callouts and its color swatches. `product` by `pid` or link
+gives the variant shown with its price, list price and UPC (null on
+yeti.ca), the site's badges and promotions, breadcrumbs, features and
+every color and size it comes in with the site's selectable flag and
+note. `variant` gives one color and size, by `variant_id` or by
+`master_id` with `color` and / or `size` as `product` options list
+them: price, list price, UPC, the site's own stock status and message
+(such as "In Stock", "Out of Stock" or "Custom Only"), notify-me and
+the order quantity limits. YETI shows no unit counts. An item sold to
+signed-in members only carries no price. `suggestions` gives the
+search box's related searches, the result count it shows and its top
+products (no prices). `reviews` (by `pid` or link) gives the site's
+own totals (total ratings, listed reviews, average, distribution,
+recommendation counts) and the NEWEST 8 reviews only; older reviews
+are not available, each review names the item it was written for, and
+reviewer names and locations are never returned. `stores` lists YETI's
+own stores or, with `store_id`, gives one store's address, published
+phone, weekly hours as written, parking note and coordinates; dealer
+stock is not available. Scavio computes no saving. Namespace `yeti`, 7
+endpoints: `search`, `category`, `product`, `variant`, `suggestions`,
+`reviews`, `stores`. Credits: 1 per call on every endpoint and market.
+`search` and `category` usually take 2 to 25 seconds, up to about 95;
+`reviews` usually takes 20 to 75 seconds, up to about 180. The request
+timeout is raised to at least 180s on `search`, `category` and
+`reviews`; `product`, `variant`, `suggestions` and `stores` keep the
+client's own timeout. See the [YETI API
+page](https://scavio.dev/yeti-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/yeti-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+yeti = client.yeti
+found = yeti.search("tumbler", sort="price_asc", filters={"productType": "Gift Sets"})["data"]
+print(found["total"], found["has_more"], [f["id"] for f in found["facets"]][:5])
+for item in found["items"][:3]:
+    print(item["pid"], item["name"], item["subline"], item["price"], item["list_price"])
+packs = yeti.category("/bags/backpacks")["data"]
+print(packs["total"], [(i["name"], i["price"], i["list_price"]) for i in packs["items"][:3]])
+tumbler = yeti.product("21071503813")["data"]
+print(tumbler["name"], tumbler["upc"], tumbler["price"], tumbler["list_price"], tumbler["badges"])
+print([(o["attribute"], len(o["values"])) for o in tumbler["options"]], tumbler["combination_count"])
+black = yeti.variant(master_id="rambler", color="black", size="30-oz")["data"]
+print(black["variant_id"], black["upc"], black["price"], black["availability_messages"], black["notify_me"])
+# Canada in French: the same method with country="ca", language="fr" (CAD).
+bottle = yeti.product("70000005735", country="ca", language="fr")["data"]
+print(bottle["currency"], bottle["name"], bottle["price"], bottle["upc"])
+hints = yeti.suggestions("rambler")["data"]
+print(hints["terms"], hints["result_count"], [p["name"] for p in hints["products"]])
+reviews = yeti.reviews("21071503813")["data"]
+print(reviews["total_reviews"], reviews["listed_reviews"], reviews["average_rating"], reviews["rating_distribution"])
+print([(r["rating"], r["submitted_at"], r["product_reviewed"]) for r in reviews["reviews"][:3]])
+stores = yeti.stores()["data"]
+print(stores["count"], [(s["store_id"], s["name"], s["group"]) for s in stores["stores"][:2]])
+houston = yeti.stores("houston-store")["data"]
+print(houston["name"], houston["address"]["city"], houston["phone"], houston["hours"][:2])
+```
+
+Captured in December 2026: "tumbler" on yeti.com, filtered to the
+site's "Gift Sets" product type and sorted by price, held 2 items with
+9 filter boxes: the Rambler 2-Pack 16 oz Stackable Cups at $65 and the
+20 oz pair at $75. The /bags/backpacks category listed 23 items, led by
+the Crossroads 27L Carry On Backpack at $184 with a $230 list price.
+The Rambler 30 oz Tumbler (21071503813, UPC 888830371053) read $30
+with a $40 list price and the site's "25% Off" badge, in 14 colors
+and 3 sizes (29 combinations). Its black 30 oz variant (21071503808,
+UPC 888830371008) read "Out of Stock" with notify-me on and an order
+limit of 99. On yeti.ca in French, the Rambler Bouteille D'Eau 769 ML
+(70000005735) read 50 CAD with no UPC. The search box suggested 2
+related searches and 4 products for "rambler", out of 920 results.
+The tumbler's reviews read 15,781 total ratings, 8,597 listed reviews
+and an average of 4.73, 13,729 of them five stars. YETI listed 28
+stores (27 in the US and Calgary), and YETI Houston gave its
+Westheimer Road address, phone and weekly hours. Failed calls and
+refused inputs are not charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -14198,6 +14298,7 @@ Scavio works with popular AI/LLM frameworks:
 | Crocs (`crocs`) | `search`, `category`, `product`; crocs.com (`country` `us`, the default) and the stores `ca` (`en` or `fr`), `gb`, `de`, `fr`, `nl`, `fi`, `eu`, `jp`, `kr`, `au` and `sg`, each in its own currency and language, on `search` and `product`; `category` US only; prices as shown by Crocs (Scavio computes no saving); `search` and `category` (by `path` or `url`) 24 a page, up to 42 pages, the site's sorts, `filters` as a dict of `facets[].id` to a value or list of values from `facets`, and `price_min` / `price_max`; `product` by `id` or `url` (optional `color`) with every color and size, each variant's UPC and Crocs' own exact online units (none for Jibbitz charms) | 1 each |
 | On (`onrunning`) | `search`, `category`, `product`, `stores`; on.com, the On running brand's own store; `product` in `us` (the default), `de`, `jp`, `gb`, `ca` (French), `kr` and `au`, each in its own currency and language (color and style names stay in English); `search`, `category` and `stores` US only; prices as shown by On (Scavio computes no saving; members-only items keep only the shown price, early-access and app-only items return none); `search` is the site's search box: top 6 products, its total count and up to 8 suggested searches, no paging, sort or filters; `category` (by `path` or `url`, or neither for the whole shop) 55 a page, up to 18 pages, the site's four sorts and `filters` as a dict of `facets[].id` to one value from `facets` (no facet counts); `product` by `path` or `url` with every color and every size's EAN and On's own exact online units; `stores` On's own stores worldwide by `region`, `city` or `query`, no phone numbers; timeout raised to at least 180s on `search` and `category` | 1 each |
 | Under Armour (`underarmour`) | `search`, `product`, `reviews`, `stores`, `store`; underarmour.com, the brand's own store; `search` and `product` in `us` (the default) and `de` (Germany, EUR, in German); `reviews`, `stores` and `store` US only; prices as shown by Under Armour (Scavio computes no saving; members-only items and colors and exclusive SKUs carry no price); `search` 24 a page, up to 100 pages, the site's facets with counts, on the US store the sorts `now_trending` and `price_low_high` and `filters` as a dict of `facets[].id` to one value, up to 3 (the German store: its default order only, no sorts or filters); no category pages; `product` by `path` or `url` with every SKU's UPC and Under Armour's own exact online units; `reviews` the first 10 reviews with the site's totals; `stores` the directory or one `region`; `store` by `store_id` or `url` with the store's published phone and hours; no store stock; timeout raised to at least 180s on `search` | 1 each |
+| YETI (`yeti`) | `search`, `category`, `product`, `variant`, `suggestions`, `reviews`, `stores`; yeti.com and yeti.ca, the brand's own store; `search`, `category`, `product`, `variant` and `suggestions` in `us` (the default, USD, `language` `en` or `es`) and `ca` (CAD, `language` `en` or `fr`); `reviews` and `stores` US only; prices as shown by YETI (Scavio computes no saving; members-only items carry no price); `search` and `category` 32 a page, up to 60 pages, the site's 5 sorts and its facets with counts, `filters` as a dict of `facets[].id` to a value or a list, up to 6, plus `min_price` / `max_price`; `product` by `pid` or `url` with every color and size; `variant` by `variant_id` or `master_id` with `color` / `size`: UPC and the site's own stock status, no unit counts; `suggestions` related searches and top products; `reviews` the newest 8 with the site's totals; `stores` YETI's own stores or one `store_id` with its published phone and hours; timeout raised to at least 180s on `search`, `category` and `reviews` | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -14567,6 +14668,18 @@ for field-level details.
   Under Armour's own store directory and store pages. The request
   timeout is raised to at least 180s on `search`. No other method
   changed.
+- **New namespace** (sync and async), 7 endpoints: `yeti` (YETI: search,
+  category, product, variant, suggestions, reviews, stores; 1 credit
+  each). yeti.com and yeti.ca, the brand's own store: `search`,
+  `category`, `product`, `variant` and `suggestions` in the US (English
+  or Spanish, USD) and Canada (English or French, CAD); `reviews` and
+  `stores` on the US store. Prices as shown by YETI; `search` and
+  `category` return the site's sorts and its own `filters` with counts;
+  `product` gives every color and size; `variant` gives one color and
+  size with its UPC and the site's own stock status (no unit counts);
+  `reviews` gives the newest 8 reviews with the site's totals; `stores`
+  gives YETI's own stores. The request timeout is raised to at least
+  180s on `search`, `category` and `reviews`. No other method changed.
 
 ### Changed in 0.121.0
 
