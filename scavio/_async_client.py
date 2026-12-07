@@ -270,6 +270,7 @@ from ._namespaces_async import (
     _AsyncYesstyleNamespace,
     _AsyncYetiNamespace,
     _AsyncSharkninjaNamespace,
+    _AsyncTitleistNamespace,
     _AsyncYouTubeNamespace,
     _AsyncZapposNamespace,
     _AsyncZaraNamespace,
@@ -596,6 +597,7 @@ class AsyncScavioClient:
         self.underarmour = _AsyncUnderarmourNamespace(self)
         self.yeti = _AsyncYetiNamespace(self)
         self.sharkninja = _AsyncSharkninjaNamespace(self)
+        self.titleist = _AsyncTitleistNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

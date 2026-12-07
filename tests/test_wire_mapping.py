@@ -27453,3 +27453,419 @@ def test_gap18_sharkninja_docstrings_state_the_credits(module):
             "SharkNinja (www.sharkninja.com and its country stores, where Shark and Ninja are "
             "sold on one site)"
         ) in doc, method
+
+
+# --- gap batch 18 2026-12-07: titleist (titleist.com + its own stores in ca gb de jp kr) ---
+
+GAP18_TTL = {
+    "search": "search",
+    "category": "category",
+    "product": "product",
+    "variant": "variant",
+    "suggestions": "suggestions",
+    "fitters": "fitters",
+}
+GAP18_TTL_ONE_OF = {
+    "titleist_category": (("path", "url"),),
+    "titleist_product": (("pid", "url"),),
+    "titleist_variant": (("variant_id", "master_id"),),
+    "titleist_fitters": (("location", "zip"),),
+}
+GAP18_TTL_COUNTRY = 'Optional[Literal["us", "ca", "gb", "de", "jp", "kr"]]'
+GAP18_TTL_SORTS = (
+    'Optional[Literal["featured", "best_sellers", "newest", "price_desc", "price_asc"]]'
+)
+GAP18_TTL_FILTERS = "Optional[dict[str, Union[str, float, list[Union[str, float]]]]]"
+
+
+def test_gap18_titleist_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, no timeout floor, one_of, copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "titleist"}
+    assert sorted(eps) == sorted(GAP18_TTL)
+    for method, segment in GAP18_TTL.items():
+        ep = eps[method]
+        assert ep.key == f"titleist_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/titleist/{segment}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout is None, ep.key
+        assert "usually" not in ep.summary.lower(), ep.key
+        if method != "suggestions":
+            assert "a call that fails at the source is answered as an unbilled 502" in (
+                ep.summary.lower()
+            ), ep.key
+        one_of = GAP18_TTL_ONE_OF.get(ep.key, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset|data sets?|machine learning)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        for word in (
+            "official",
+            "titleist api",
+            "affiliat",
+            "bargain",
+            "you save",
+            "hurry",
+            "limited time",
+            "cheap",
+            "market value",
+            "real price",
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "allow 180",
+            "browser",
+            "render",
+            "cookie",
+            "proxy",
+            "pool",
+            "shopify",
+            "salesforce",
+            "demandware",
+            "geocode",
+            "scrape.do",
+            "1 to 10 s",
+            "1 to 12 s",
+            "1 to 6 s",
+        ):
+            assert word not in text, (ep.key, word)
+        assert (
+            "titleist (www.titleist.com and the brand's own stores in canada, the uk, germany, "
+            "japan and korea)"
+        ) in text, ep.key
+        assert "scavio fetches the public page on request" in text, ep.key
+        assert "failed calls and refused inputs are not charged" in text, ep.key
+        params = {p.name: p for p in ep.params}
+        if method == "fitters":
+            assert params["country"].annotation == 'Optional[Literal["us", "ca", "gb"]]', ep.key
+        else:
+            assert params["country"].annotation == GAP18_TTL_COUNTRY, ep.key
+        assert "language" not in params, ep.key
+        if method in ("search", "category", "product", "variant"):
+            assert "prices are as shown by titleist" in text, ep.key
+            assert "savings are never computed" in text, ep.key
+            assert "list_price is null unless the site shows a struck price" in text, ep.key
+    for method in ("search", "category"):
+        grid = eps[method].summary
+        assert (
+            "items [{pid, name, url, category, price, price_text, price_unit, list_price, "
+            "list_price_text, badges, members_only, members_type, colors_available, swatches "
+            "[{variant_id, name, color, members_only}]}]"
+        ) in grid, method
+        assert (
+            "facets [{id, name, options [{value, name, count, selected, min_price, max_price}]}], "
+            "sorts [{id, label}], notes"
+        ) in grid, method
+    search = eps["search"].summary
+    assert "12 items per page" in search
+    assert "redirect_url, categories [{name, url}]" in search
+    assert "A filter value the site did not apply is a charged 404" in search
+    category = eps["category"].summary
+    assert "24 items per page" in category
+    assert "A path the site does not have is a charged 404" in category
+    for method in ("product", "variant"):
+        summary = eps[method].summary
+        assert "play_numbers [{value, available, note}]" in summary, method
+        assert (
+            "custom_options [{id, label, values [{value, name, selected, brand, upcharge, "
+            "upcharge_text}]}]"
+        ) in summary, method
+        assert "Titleist shows no unit counts; no reviews, store stock or images are returned" in (
+            summary
+        ), method
+    product = eps["product"].summary
+    assert "never added into a price" in product
+    assert "family [{pid, name, url, selected}], customize_url, notes" in product
+    assert "a play number can cost more than the standard one" in eps["variant"].summary
+    suggestions = eps["suggestions"].summary
+    assert "products [{pid, name, url, price_text}], term_groups [{heading, terms}], notes" in (
+        suggestions
+    )
+    assert "(no price figure)" in suggestions
+    fitters = eps["fitters"].summary
+    assert "Contacts are never returned: no phone, e-mail or contact name" in fitters
+    assert "the other Titleist stores have no fitter locator" in fitters
+    assert "events [{starts, ends}]}], notes" in fitters
+
+
+def test_gap18_titleist_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "titleist"}
+
+    def req(ep):
+        return [p.name for p in ep.required_params]
+
+    def pos(ep):
+        return [p.name for p in ep.positional_optional_params]
+
+    def names(ep):
+        return {p.name for p in ep.params}
+
+    def ann(ep, name):
+        return next(p.annotation for p in ep.params if p.name == name)
+
+    grid = {"sort", "page", "filters", "min_price", "max_price", "country"}
+    assert req(eps["search"]) == ["query"]
+    assert req(eps["suggestions"]) == ["query"]
+    for method in ("category", "product", "variant", "fitters"):
+        assert req(eps[method]) == [], method
+    assert pos(eps["search"]) == []
+    assert pos(eps["category"]) == ["path"]
+    assert pos(eps["product"]) == ["pid"]
+    assert pos(eps["variant"]) == ["variant_id"]
+    assert pos(eps["suggestions"]) == []
+    assert pos(eps["fitters"]) == ["location"]
+    assert names(eps["search"]) == {"query"} | grid
+    assert names(eps["category"]) == {"path", "url"} | grid
+    assert names(eps["product"]) == {"pid", "url", "country"}
+    assert names(eps["variant"]) == {"variant_id", "master_id", "options", "country"}
+    assert names(eps["suggestions"]) == {"query", "country"}
+    assert names(eps["fitters"]) == {"location", "zip", "radius", "types", "sort", "country"}
+    for ep in eps.values():
+        for p in ep.params:
+            assert p.wire_field == p.name, (ep.key, p.name)
+    for method in ("search", "category"):
+        ep = eps[method]
+        assert ann(ep, "sort") == GAP18_TTL_SORTS, method
+        assert ann(ep, "page") == "Optional[int]", method
+        assert ann(ep, "filters") == GAP18_TTL_FILTERS, method
+        assert ann(ep, "min_price") == "Optional[float]", method
+        assert ann(ep, "max_price") == "Optional[float]", method
+    assert ann(eps["search"], "query") == "str"
+    assert ann(eps["suggestions"], "query") == "str"
+    assert ann(eps["category"], "path") == "Optional[str]"
+    assert ann(eps["product"], "pid") == "Optional[Union[str, int]]"
+    assert ann(eps["variant"], "variant_id") == "Optional[str]"
+    assert ann(eps["variant"], "master_id") == "Optional[str]"
+    assert ann(eps["variant"], "options") == "Optional[dict[str, Union[str, float]]]"
+    fitters = eps["fitters"]
+    assert ann(fitters, "location") == "Optional[str]"
+    assert ann(fitters, "zip") == "Optional[Union[str, int]]"
+    assert ann(fitters, "radius") == "Optional[Literal[5, 10, 25, 50, 75, 100]]"
+    assert ann(fitters, "types") == (
+        'Optional[list[Literal["fitting_center", "fitting_event", "premier_fitting_partner", '
+        '"fitting_partner", "retail_partner"]]]'
+    )
+    assert ann(fitters, "sort") == 'Optional[Literal["type", "distance"]]'
+
+
+TTL_PID = "005PV1T"
+TTL_JP_PID = "005PV1T-J"
+TTL_CLUB_PID = "862C:CA-RH:CBW-4410"
+TTL_URL = "https://www.titleist.com/product/pro-v1/005PV1T.html"
+TTL_CAT = "/golf-balls/"
+TTL_CAT_URL = "https://www.titleist.com/golf-clubs/golf-drivers/"
+TTL_VARIANT = "T2029S-H12"
+TTL_OPTIONS = {"color": "WHT", "playNumber": "12"}
+GAP18_TTL_WIRE = [
+    ("search", {"query": "pro v1"}, {"query": "pro v1"}),
+    (
+        "search",
+        {
+            "query": "pro v1",
+            "sort": "price_asc",
+            "page": 2,
+            "filters": {"color": ["White", "Yellow"]},
+            "min_price": 50,
+            "max_price": 59.99,
+            "country": "gb",
+        },
+        {
+            "query": "pro v1",
+            "sort": "price_asc",
+            "page": 2,
+            "filters": {"color": ["White", "Yellow"]},
+            "min_price": 50,
+            "max_price": 59.99,
+            "country": "gb",
+        },
+    ),
+    ("category", {"path": TTL_CAT}, {"path": TTL_CAT}),
+    (
+        "category",
+        {"path": TTL_CAT, "sort": "price_asc", "filters": {"golfBallFeel": "Very Soft"}},
+        {"path": TTL_CAT, "sort": "price_asc", "filters": {"golfBallFeel": "Very Soft"}},
+    ),
+    ("category", {"url": TTL_CAT_URL}, {"url": TTL_CAT_URL}),
+    ("product", {"pid": TTL_PID}, {"pid": TTL_PID}),
+    ("product", {"pid": TTL_JP_PID, "country": "jp"}, {"pid": TTL_JP_PID, "country": "jp"}),
+    ("product", {"pid": TTL_CLUB_PID}, {"pid": TTL_CLUB_PID}),
+    ("product", {"url": TTL_URL}, {"url": TTL_URL}),
+    ("variant", {"variant_id": TTL_VARIANT}, {"variant_id": TTL_VARIANT}),
+    (
+        "variant",
+        {"master_id": TTL_PID, "options": TTL_OPTIONS, "country": "kr"},
+        {"master_id": TTL_PID, "options": TTL_OPTIONS, "country": "kr"},
+    ),
+    ("suggestions", {"query": "pro v"}, {"query": "pro v"}),
+    ("suggestions", {"query": "pro v", "country": "de"}, {"query": "pro v", "country": "de"}),
+    ("fitters", {"location": "60601"}, {"location": "60601"}),
+    (
+        "fitters",
+        {
+            "zip": "M5V 3L9",
+            "radius": 25,
+            "types": ["fitting_center", "retail_partner"],
+            "sort": "distance",
+            "country": "ca",
+        },
+        {
+            "zip": "M5V 3L9",
+            "radius": 25,
+            "types": ["fitting_center", "retail_partner"],
+            "sort": "distance",
+            "country": "ca",
+        },
+    ),
+]
+
+
+@pytest.mark.parametrize(("method", "kwargs", "body"), GAP18_TTL_WIRE)
+def test_gap18_titleist_wire(method, kwargs, body, monkeypatch):
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    client = ScavioClient(api_key="sk_test")
+    getattr(client.titleist, method)(**kwargs)
+    assert seen == [(f"/api/v1/titleist/{GAP18_TTL[method]}", body, 30.0)]
+
+
+def test_gap18_titleist_every_endpoint_has_a_wire_case():
+    assert {m for m, _, _ in GAP18_TTL_WIRE} == set(GAP18_TTL)
+
+
+def test_gap18_titleist_positional_calls(monkeypatch):
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    tt = ScavioClient(api_key="sk_test").titleist
+    tt.search("pro v1", country="ca", sort="newest")
+    tt.category(TTL_CAT, page=2)
+    tt.product(TTL_PID)
+    tt.variant(TTL_VARIANT)
+    tt.suggestions("pro v")
+    tt.fitters("60601", radius=50)
+    assert seen == [
+        ("/api/v1/titleist/search", {"query": "pro v1", "sort": "newest", "country": "ca"}),
+        ("/api/v1/titleist/category", {"path": TTL_CAT, "page": 2}),
+        ("/api/v1/titleist/product", {"pid": TTL_PID}),
+        ("/api/v1/titleist/variant", {"variant_id": TTL_VARIANT}),
+        ("/api/v1/titleist/suggestions", {"query": "pro v"}),
+        ("/api/v1/titleist/fitters", {"location": "60601", "radius": 50}),
+    ]
+
+
+def test_gap18_titleist_requires_and_one_of():
+    tt = ScavioClient(api_key="sk_test").titleist
+    with pytest.raises(TypeError):
+        tt.search()
+    with pytest.raises(TypeError):
+        tt.suggestions()
+    with pytest.raises(TypeError):
+        tt.search("pro v1", "price_asc")  # sort is keyword-only
+    with pytest.raises(TypeError):
+        tt.product(TTL_PID, "jp")  # country is keyword-only
+    with pytest.raises(TypeError):
+        tt.fitters("60601", 25)  # radius is keyword-only
+    with pytest.raises(ScavioError):
+        tt.category()
+    with pytest.raises(ScavioError):
+        tt.category(TTL_CAT, url=TTL_CAT_URL)
+    with pytest.raises(ScavioError):
+        tt.product()
+    with pytest.raises(ScavioError):
+        tt.product(country="jp")
+    with pytest.raises(ScavioError):
+        tt.product(TTL_PID, url=TTL_URL)
+    with pytest.raises(ScavioError):
+        tt.variant()
+    with pytest.raises(ScavioError):
+        tt.variant(TTL_VARIANT, master_id=TTL_PID)
+    with pytest.raises(ScavioError):
+        tt.fitters()
+    with pytest.raises(ScavioError):
+        tt.fitters("60601", zip="60601")
+
+
+def test_gap18_titleist_async_wire(monkeypatch):
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    async def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._async_client.async_request", fake_request)
+    tt = AsyncScavioClient(api_key="sk_test").titleist
+    asyncio.run(tt.search("pro v1", filters={"golfBallFeel": "Very Soft"}))
+    asyncio.run(tt.category(url=TTL_CAT_URL))
+    asyncio.run(tt.product(TTL_JP_PID, country="jp"))
+    asyncio.run(tt.variant(master_id=TTL_PID, options=TTL_OPTIONS))
+    asyncio.run(tt.suggestions("pro v"))
+    asyncio.run(tt.fitters(zip=60601, country="us"))
+    assert seen == [
+        (
+            "/api/v1/titleist/search",
+            {"query": "pro v1", "filters": {"golfBallFeel": "Very Soft"}},
+            30.0,
+        ),
+        ("/api/v1/titleist/category", {"url": TTL_CAT_URL}, 30.0),
+        ("/api/v1/titleist/product", {"pid": TTL_JP_PID, "country": "jp"}, 30.0),
+        ("/api/v1/titleist/variant", {"master_id": TTL_PID, "options": TTL_OPTIONS}, 30.0),
+        ("/api/v1/titleist/suggestions", {"query": "pro v"}, 30.0),
+        ("/api/v1/titleist/fitters", {"zip": 60601, "country": "us"}, 30.0),
+    ]
+
+
+def test_gap18_titleist_keeps_the_client_timeout(monkeypatch):
+    seen: list[float] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append(timeout)
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    for own in (10.0, 300.0):
+        seen.clear()
+        tt = ScavioClient(api_key="sk_test", timeout=own).titleist
+        tt.search("pro v1")
+        tt.category(TTL_CAT)
+        tt.product(TTL_PID)
+        tt.variant(TTL_VARIANT)
+        tt.suggestions("pro v")
+        tt.fitters("60601")
+        assert seen == [own] * 6
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_gap18_titleist_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_TitleistNamespace", None) or mod._AsyncTitleistNamespace
+    for method in GAP18_TTL:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert (
+            "Titleist (www.titleist.com and the brand's own stores in Canada, the UK, Germany, "
+            "Japan and Korea)"
+        ) in doc, method

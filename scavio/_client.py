@@ -268,6 +268,7 @@ from ._namespaces_sync import (
     _YesstyleNamespace,
     _YetiNamespace,
     _SharkninjaNamespace,
+    _TitleistNamespace,
     _YouTubeNamespace,
     _ZapposNamespace,
     _ZaraNamespace,
@@ -601,6 +602,7 @@ class ScavioClient:
         self.underarmour = _UnderarmourNamespace(self)
         self.yeti = _YetiNamespace(self)
         self.sharkninja = _SharkninjaNamespace(self)
+        self.titleist = _TitleistNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

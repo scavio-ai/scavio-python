@@ -275,6 +275,7 @@ __all__ = [
     "_UnderarmourNamespace",
     "_YetiNamespace",
     "_SharkninjaNamespace",
+    "_TitleistNamespace",
 ]
 
 class _GoogleNamespace:
@@ -51462,3 +51463,153 @@ class _SharkninjaNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("sharkninja_reviews", {"pid": pid, "url": url, "country": country, "language": language}, extra)
+
+class _TitleistNamespace:
+    """Titleist (titleist.com and the brand's own stores in Canada, the UK, Germany, Japan and Korea): search, category, product, variant, suggestions and fitters endpoints; prices as shown by Titleist in each store's own currency with the unit it writes (e.g. /dozen), search and category pages with the site's filters, counts and sorts, one product with every color, play number and club build choice with its upcharge as shown, one variant with its own price and the site's stock status (no unit counts), search box suggestions, and club fitting centers, partners and events near a ZIP or postal code (US, Canada, UK; no contacts). 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        sort: Optional[Literal["featured", "best_sellers", "newest", "price_desc", "price_asc"]] = None,
+        page: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, float, list[Union[str, float]]]]] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        country: Optional[Literal["us", "ca", "gb", "de", "jp", "kr"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The product results of the search box for the words typed on Titleist (www.titleist.com and the brand's own stores in Canada, the UK, Germany, Japan and Korea). Scavio fetches the public page on request. 12 items per page with the site's product count, its own filters with counts (ball feel, flight and spin, family, color, category, price band and more), the categories it links and, where the store offers them, its sorts. A search the site sends to one of its own pages without products (e.g. a brand page) is an empty list with that page in redirect_url. A filter value the site did not apply is a charged 404. Markets: country us (default, www.titleist.com, USD), ca (CAD), gb (GBP), de (EUR, German), jp (JPY, Japanese) or kr (KRW, Korean); each is the store's own catalog, prices and product ids. Returns store, country, language, currency, query, sort, site_sort, page, page_size, total, has_more, count, filters, min_price, max_price, items [{pid, name, url, category, price, price_text, price_unit, list_price, list_price_text, badges, members_only, members_type, colors_available, swatches [{variant_id, name, color, members_only}]}], facets [{id, name, options [{value, name, count, selected, min_price, max_price}]}], sorts [{id, label}], notes, redirect_url, categories [{name, url}]. Prices are as shown by Titleist in the store's currency, with the unit it writes after a price (e.g. /dozen, /Iron) and the site's promotion callouts and badges as written; list_price is null unless the site shows a struck price, and savings are never computed. Items sold to signed-in Team Titleist members only are flagged members_only and carry no price figure, only the price text the site shows. A call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Words typed into the site's search box, e.g. pro v1.
+            sort: One of featured, best_sellers, newest, price_desc, price_asc (omit for the site's own default order). Each store offers its own set: jp has no newest. On search, sort is offered in ca, gb and de only.
+            page: Page number (12 items per page, the site's own page size; default 1, up to 50).
+            filters: The site's own filters: facets[].id of an answer -> one of its facets[].options[].value as returned (plain text), or a list of them (e.g. {'golfBallFeel': 'Very Soft'}, {'color': ['White', 'Yellow']}). Up to 6 filters.
+            min_price: Lowest price of a price band (the price facet's options carry min_price / max_price); send with max_price.
+            max_price: Highest price of a price band; send with min_price.
+            country: us (default, www.titleist.com, USD), ca (www.titleist.ca, CAD), gb (www.titleist.co.uk, GBP), de (www.titleist.de, EUR, German), jp (www.titleist.co.jp, JPY, Japanese) or kr (www.titleist.co.kr, KRW, Korean).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("titleist_search", {"query": query, "sort": sort, "page": page, "filters": filters, "min_price": min_price, "max_price": max_price, "country": country}, extra)
+
+    def category(
+        self,
+        path: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        sort: Optional[Literal["featured", "best_sellers", "newest", "price_desc", "price_asc"]] = None,
+        page: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, float, list[Union[str, float]]]]] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        country: Optional[Literal["us", "ca", "gb", "de", "jp", "kr"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One category page by its path (e.g. /golf-balls/, /golf-clubs/golf-drivers/ or /golf-gear/golf-gloves/, as breadcrumbs link them) or link on Titleist (www.titleist.com and the brand's own stores in Canada, the UK, Germany, Japan and Korea). Scavio fetches the public page on request. 24 items per page with the site's total, its filters with counts and its sorts (featured, best sellers, newest, price). Markets: country us (default, www.titleist.com, USD), ca (CAD), gb (GBP), de (EUR, German), jp (JPY, Japanese) or kr (KRW, Korean); each is the store's own catalog, prices and product ids. Returns store, country, language, currency, path, url, sort, site_sort, page, page_size, total, has_more, count, filters, min_price, max_price, items [{pid, name, url, category, price, price_text, price_unit, list_price, list_price_text, badges, members_only, members_type, colors_available, swatches [{variant_id, name, color, members_only}]}], facets [{id, name, options [{value, name, count, selected, min_price, max_price}]}], sorts [{id, label}], notes. Prices are as shown by Titleist in the store's currency, with the unit it writes after a price (e.g. /dozen, /Iron) and the site's promotion callouts and badges as written; list_price is null unless the site shows a struck price, and savings are never computed. Items sold to signed-in Team Titleist members only are flagged members_only and carry no price figure, only the price text the site shows. A path the site does not have is a charged 404. A call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            path: A category path as breadcrumbs and the site's menu link it (e.g. /golf-balls/, /golf-clubs/golf-wedges/, /golf-gear/golf-gloves/).
+            url: Or a category link on a Titleist store (its store picks the market).
+            sort: One of featured, best_sellers, newest, price_desc, price_asc (omit for the site's own default order). Each store offers its own set: jp has no newest. On search, sort is offered in ca, gb and de only.
+            page: Page number (24 items per page, the site's own page size; default 1, up to 50).
+            filters: The site's own filters: facets[].id of an answer -> one of its facets[].options[].value as returned (plain text), or a list of them (e.g. {'golfBallFeel': 'Very Soft'}, {'color': ['White', 'Yellow']}). Up to 6 filters.
+            min_price: Lowest price of a price band (the price facet's options carry min_price / max_price); send with max_price.
+            max_price: Highest price of a price band; send with min_price.
+            country: us (default, www.titleist.com, USD), ca (www.titleist.ca, CAD), gb (www.titleist.co.uk, GBP), de (www.titleist.de, EUR, German), jp (www.titleist.co.jp, JPY, Japanese) or kr (www.titleist.co.kr, KRW, Korean).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("titleist_category", {"path": path, "url": url, "sort": sort, "page": page, "filters": filters, "min_price": min_price, "max_price": max_price, "country": country}, extra)
+
+    def product(
+        self,
+        pid: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us", "ca", "gb", "de", "jp", "kr"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product as its page gives it on Titleist (www.titleist.com and the brand's own stores in Canada, the UK, Germany, Japan and Korea). Scavio fetches the public page on request. The variant shown with its price, stock status and shipping estimate, every color, size, hand and play number with the site's own availability flags, promotion callouts as written and, for clubs, the build choices (hand, loft, shaft) with the upcharge the site shows for each. Upcharges are returned as shown (e.g. 375 and (+$375)) and never added into a price. Titleist shows no unit counts; no reviews, store stock or images are returned. Markets: country us (default, www.titleist.com, USD), ca (CAD), gb (GBP), de (EUR, German), jp (JPY, Japanese) or kr (KRW, Korean); each is the store's own catalog, prices and product ids. Returns store, country, language, currency, requested, pid, master_id, sku, name, price, price_text, price_unit, list_price, list_price_text, availability, availability_text, ship_estimate, badges, promotions [{text, details}], members_only, members_type, subscription_available, options [{attribute, label, selected_value, selected_name, values [{value, name, selected, selectable, note, members_only}]}], play_numbers [{value, available, note}], custom_options [{id, label, values [{value, name, selected, brand, upcharge, upcharge_text}]}], url, category, breadcrumbs [{name, url}], family [{pid, name, url, selected}], customize_url, notes. For another variant, call variant. Prices are as shown by Titleist in the store's currency, with the unit it writes after a price (e.g. /dozen, /Iron) and the site's promotion callouts and badges as written; list_price is null unless the site shows a struck price, and savings are never computed. Items sold to signed-in Team Titleist members only are flagged members_only and carry no price figure, only the price text the site shows. A product the site does not offer is a charged 404. A call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            pid: A product id: items[].pid of search or category, or the id ending a product link (e.g. 005PV1T; 005PV1T-J on the Japan store). A variant id also works (the page opens on that variant). A club id carries its build (e.g. 862C:CA-RH:CBW-4410): send it whole.
+            url: Or a product link on a Titleist store, e.g. https://www.titleist.com/product/pro-v1/005PV1T.html (its store picks the market).
+            country: us (default, www.titleist.com, USD), ca (www.titleist.ca, CAD), gb (www.titleist.co.uk, GBP), de (www.titleist.de, EUR, German), jp (www.titleist.co.jp, JPY, Japanese) or kr (www.titleist.co.kr, KRW, Korean).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("titleist_product", {"pid": pid, "url": url, "country": country}, extra)
+
+    def variant(
+        self,
+        variant_id: Optional[str] = None,
+        *,
+        master_id: Optional[str] = None,
+        options: Optional[dict[str, Union[str, float]]] = None,
+        country: Optional[Literal["us", "ca", "gb", "de", "jp", "kr"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One variant of a product as its page shows it when that color, size, hand or play number is picked on Titleist (www.titleist.com and the brand's own stores in Canada, the UK, Germany, Japan and Korea). Scavio fetches the public page on request. Its own ids, its own price (a play number can cost more than the standard one), the site's stock status and words (e.g. Out of Stock Online) and its shipping estimate. Titleist shows no unit counts; no reviews, store stock or images are returned. Send variant_id, or master_id with options as product lists them. Markets: country us (default, www.titleist.com, USD), ca (CAD), gb (GBP), de (EUR, German), jp (JPY, Japanese) or kr (KRW, Korean); each is the store's own catalog, prices and product ids. Returns store, country, language, currency, requested, pid, master_id, sku, name, price, price_text, price_unit, list_price, list_price_text, availability, availability_text, ship_estimate, badges, promotions [{text, details}], members_only, members_type, subscription_available, options [{attribute, label, selected_value, selected_name, values [{value, name, selected, selectable, note, members_only}]}], play_numbers [{value, available, note}], custom_options [{id, label, values [{value, name, selected, brand, upcharge, upcharge_text}]}], notes. Prices are as shown by Titleist in the store's currency, with the unit it writes after a price (e.g. /dozen, /Iron) and the site's promotion callouts and badges as written; list_price is null unless the site shows a struck price, and savings are never computed. Items sold to signed-in Team Titleist members only are flagged members_only and carry no price figure, only the price text the site shows. A selection the site does not offer is a charged 404. A call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            variant_id: A variant id: pid of product or variant, or items[].swatches[].variant_id of search (e.g. T2029S-H12).
+            master_id: Or the product id (master_id of product, e.g. 005PV1T), with options.
+            options: With master_id: attribute -> value as product options list them (options[].attribute -> options[].values[].value), e.g. {'color': 'WHT', 'playNumber': '12'} or {'hand': 'Reg Rig', 'size': 'XL'}.
+            country: us (default, www.titleist.com, USD), ca (www.titleist.ca, CAD), gb (www.titleist.co.uk, GBP), de (www.titleist.de, EUR, German), jp (www.titleist.co.jp, JPY, Japanese) or kr (www.titleist.co.kr, KRW, Korean).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("titleist_variant", {"variant_id": variant_id, "master_id": master_id, "options": options, "country": country}, extra)
+
+    def suggestions(
+        self,
+        query: str,
+        *,
+        country: Optional[Literal["us", "ca", "gb", "de", "jp", "kr"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """What the search box suggests for the words typed so far on Titleist (www.titleist.com and the brand's own stores in Canada, the UK, Germany, Japan and Korea). Scavio fetches the public page on request. Its top products with their ids and the price text it shows (no price figure), and the term lists it shows. Markets: country us (default, www.titleist.com, USD), ca (CAD), gb (GBP), de (EUR, German), jp (JPY, Japanese) or kr (KRW, Korean); each is the store's own catalog, prices and product ids. Returns store, country, language, currency, query, count, products [{pid, name, url, price_text}], term_groups [{heading, terms}], notes. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Words typed into the search box so far, e.g. pro v.
+            country: us (default, www.titleist.com, USD), ca (www.titleist.ca, CAD), gb (www.titleist.co.uk, GBP), de (www.titleist.de, EUR, German), jp (www.titleist.co.jp, JPY, Japanese) or kr (www.titleist.co.kr, KRW, Korean).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("titleist_suggestions", {"query": query, "country": country}, extra)
+
+    def fitters(
+        self,
+        location: Optional[str] = None,
+        *,
+        zip: Optional[Union[str, int]] = None,
+        radius: Optional[Literal[5, 10, 25, 50, 75, 100]] = None,
+        types: Optional[list[Literal["fitting_center", "fitting_event", "premier_fitting_partner", "fitting_partner", "retail_partner"]]] = None,
+        sort: Optional[Literal["type", "distance"]] = None,
+        country: Optional[Literal["us", "ca", "gb"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Club fitting centers, fitting partners, fitting events and retail partners near a ZIP or postal code, as the fitter locator lists them on Titleist (www.titleist.com and the brand's own stores in Canada, the UK, Germany, Japan and Korea). Scavio fetches the public page on request. Business name, address, distance (miles in the US and the UK, km in Canada), coordinates, the location's fitting features and the event dates it lists. Contacts are never returned: no phone, e-mail or contact name. Offered for the US, Canada and the UK (country us, ca or gb); the other Titleist stores have no fitter locator. Returns store, country, language, currency, location, radius, distance_unit, types, sort, total, count, type_counts [{type, name, count}], fitters [{id, name, address {street, city, region, postal_code, country}, distance, latitude, longitude, flags, features, location_attributes, rating, website, booking_url, event_count, events [{starts, ends}]}], notes. A call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            location: A ZIP or postal code, or a city and state, as the locator's box takes them (e.g. 60601, M5V 3L9, Austin, TX).
+            zip: Or a ZIP or postal code (same as location).
+            radius: One of 5, 10, 25, 50, 75, 100 (the locator's own choices; miles in us and gb, km in ca; default 50).
+            types: Location types (the locator's checkboxes). Default fitting_center, fitting_event, premier_fitting_partner, fitting_partner (the locator's own default; retail partners only when asked).
+            sort: type (default, the locator's own order by location type) or distance.
+            country: us (default), ca or gb: the store whose fitter locator is asked (the other Titleist stores have no locator).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("titleist_fitters", {"location": location, "zip": zip, "radius": radius, "types": types, "sort": sort, "country": country}, extra)

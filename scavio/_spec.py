@@ -74442,6 +74442,337 @@ _SHARKNINJA_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== gap batch 18 2026-12-07: Titleist (titleist.com and its own stores in ca, gb, de, jp, kr) ======
+# From the API's own request schema and OpenAPI descriptions (each description is the summary and each schema field
+# description the param doc; the retry wording and the fetch wording dropped, the speed sentences left out, the credit
+# sentence left to the generated "Costs 1 credit" line): 1 credit per call on every endpoint and market. Markets: search,
+# category, product, variant and suggestions take country us (default, USD), ca (CAD), gb (GBP), de (EUR, German), jp
+# (JPY, Japanese) or kr (KRW, Korean); fitters takes us, ca or gb only (the other stores have no fitter locator). search
+# takes query (required), sort (5 values; on search only the ca, gb and de stores offer sorts; jp has no newest), page
+# (1 to 50, 12 a page), filters: {facets[].id: one facets[].options[].value or a list of them} up to 6, and min_price /
+# max_price (sent together). category takes path (positional) or url (one_of) and the same grid fields (24 a page).
+# product takes pid (positional, text or number; a club id keeps its build, e.g. 862C:CA-RH:CBW-4410) or url (one_of).
+# variant takes variant_id (positional) or master_id with options (one_of). fitters takes location (positional) or zip
+# (one_of), radius (5, 10, 25, 50, 75 or 100), types (5 locator types) and sort (type or distance). The module prefix
+# is _TTL_ (no other namespace uses it). No timeout floor: every method keeps the client's own timeout.
+
+_TTL_SITE = (
+    "Titleist (www.titleist.com and the brand's own stores in Canada, the UK, Germany, Japan and "
+    "Korea). Scavio fetches the public page on request."
+)
+_TTL_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_TTL_FAILED = "A call that fails at the source is answered as an unbilled 502."
+_TTL_PRICES = (
+    "Prices are as shown by Titleist in the store's currency, with the unit it writes after a "
+    "price (e.g. /dozen, /Iron) and the site's promotion callouts and badges as written; list_price "
+    "is null unless the site shows a struck price, and savings are never computed. Items sold to "
+    "signed-in Team Titleist members only are flagged members_only and carry no price figure, only "
+    "the price text the site shows."
+)
+_TTL_MARKETS = (
+    "country us (default, www.titleist.com, USD), ca (CAD), gb (GBP), de (EUR, German), jp (JPY, "
+    "Japanese) or kr (KRW, Korean); each is the store's own catalog, prices and product ids"
+)
+_TTL_ITEM = (
+    "pid, name, url, category, price, price_text, price_unit, list_price, list_price_text, "
+    "badges, members_only, members_type, colors_available, swatches [{variant_id, name, color, "
+    "members_only}]"
+)
+_TTL_GRID_RETURNS = (
+    "sort, site_sort, page, page_size, total, has_more, count, filters, min_price, max_price, "
+    f"items [{{{_TTL_ITEM}}}], facets [{{id, name, options [{{value, name, count, selected, "
+    "min_price, max_price}]}], sorts [{id, label}], notes"
+)
+_TTL_OPTIONS = (
+    "options [{attribute, label, selected_value, selected_name, values [{value, name, selected, "
+    "selectable, note, members_only}]}]"
+)
+_TTL_PRODUCT_FIELDS = (
+    "pid, master_id, sku, name, price, price_text, price_unit, list_price, list_price_text, "
+    "availability, availability_text, ship_estimate, badges, promotions [{text, details}], "
+    f"members_only, members_type, subscription_available, {_TTL_OPTIONS}, play_numbers [{{value, "
+    "available, note}], custom_options [{id, label, values [{value, name, selected, brand, "
+    "upcharge, upcharge_text}]}]"
+)
+_TTL_NO_EXTRAS = "Titleist shows no unit counts; no reviews, store stock or images are returned."
+_TTL_COUNTRY = _lit(
+    "country",
+    ("us", "ca", "gb", "de", "jp", "kr"),
+    "us (default, www.titleist.com, USD), ca (www.titleist.ca, CAD), gb (www.titleist.co.uk, "
+    "GBP), de (www.titleist.de, EUR, German), jp (www.titleist.co.jp, JPY, Japanese) or kr "
+    "(www.titleist.co.kr, KRW, Korean).",
+)
+_TTL_FITTER_COUNTRY = _lit(
+    "country",
+    ("us", "ca", "gb"),
+    "us (default), ca or gb: the store whose fitter locator is asked (the other Titleist stores "
+    "have no locator).",
+)
+_TTL_FILTERS_ANN = "Optional[dict[str, Union[str, float, list[Union[str, float]]]]]"
+_TTL_OPTIONS_ANN = "Optional[dict[str, Union[str, float]]]"
+
+
+def _ttl_grid(page_size: int) -> tuple[Param, ...]:
+    return (
+        _lit(
+            "sort",
+            ("featured", "best_sellers", "newest", "price_desc", "price_asc"),
+            "One of featured, best_sellers, newest, price_desc, price_asc (omit for the site's own "
+            "default order). Each store offers its own set: jp has no newest. On search, sort is "
+            "offered in ca, gb and de only.",
+        ),
+        _int(
+            "page",
+            f"Page number ({page_size} items per page, the site's own page size; default 1, up to 50).",
+        ),
+        Param(
+            "filters",
+            _TTL_FILTERS_ANN,
+            doc=(
+                "The site's own filters: facets[].id of an answer -> one of its "
+                "facets[].options[].value as returned (plain text), or a list of them (e.g. "
+                "{'golfBallFeel': 'Very Soft'}, {'color': ['White', 'Yellow']}). Up to 6 filters."
+            ),
+        ),
+        _float(
+            "min_price",
+            "Lowest price of a price band (the price facet's options carry min_price / max_price); "
+            "send with max_price.",
+        ),
+        _float("max_price", "Highest price of a price band; send with min_price."),
+        _TTL_COUNTRY,
+    )
+
+
+_TITLEIST_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="titleist_search",
+        namespace="titleist",
+        method="search",
+        http="POST",
+        path="/api/v1/titleist/search",
+        summary=(
+            f"The product results of the search box for the words typed on {_TTL_SITE} 12 items "
+            "per page with the site's product count, its own filters with counts (ball feel, "
+            "flight and spin, family, color, category, price band and more), the categories it "
+            "links and, where the store offers them, its sorts. A search the site sends to one of "
+            "its own pages without products (e.g. a brand page) is an empty list with that page in "
+            "redirect_url. A filter value the site did not apply is a charged 404. Markets: "
+            f"{_TTL_MARKETS}. Returns store, country, language, currency, query, "
+            f"{_TTL_GRID_RETURNS}, redirect_url, categories [{{name, url}}]. {_TTL_PRICES} "
+            f"{_TTL_FAILED} {_TTL_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Words typed into the site's search box, e.g. pro v1.",
+            ),
+            *_ttl_grid(12),
+        ),
+        credits=1,
+    ),
+    Endpoint(
+        key="titleist_category",
+        namespace="titleist",
+        method="category",
+        http="POST",
+        path="/api/v1/titleist/category",
+        summary=(
+            "One category page by its path (e.g. /golf-balls/, /golf-clubs/golf-drivers/ or "
+            f"/golf-gear/golf-gloves/, as breadcrumbs link them) or link on {_TTL_SITE} 24 items "
+            "per page with the site's total, its filters with counts and its sorts (featured, "
+            f"best sellers, newest, price). Markets: {_TTL_MARKETS}. Returns store, country, "
+            f"language, currency, path, url, {_TTL_GRID_RETURNS}. {_TTL_PRICES} A path the site "
+            f"does not have is a charged 404. {_TTL_FAILED} {_TTL_BILL}"
+        ),
+        params=(
+            Param(
+                "path",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A category path as breadcrumbs and the site's menu link it (e.g. "
+                    "/golf-balls/, /golf-clubs/golf-wedges/, /golf-gear/golf-gloves/)."
+                ),
+            ),
+            _str("url", "Or a category link on a Titleist store (its store picks the market)."),
+            *_ttl_grid(24),
+        ),
+        one_of=(("path", "url"),),
+        credits=1,
+    ),
+    Endpoint(
+        key="titleist_product",
+        namespace="titleist",
+        method="product",
+        http="POST",
+        path="/api/v1/titleist/product",
+        summary=(
+            f"One product as its page gives it on {_TTL_SITE} The variant shown with its price, "
+            "stock status and shipping estimate, every color, size, hand and play number with the "
+            "site's own availability flags, promotion callouts as written and, for clubs, the "
+            "build choices (hand, loft, shaft) with the upcharge the site shows for each. "
+            "Upcharges are returned as shown (e.g. 375 and (+$375)) and never added into a price. "
+            f"{_TTL_NO_EXTRAS} Markets: {_TTL_MARKETS}. Returns store, country, language, "
+            f"currency, requested, {_TTL_PRODUCT_FIELDS}, url, category, breadcrumbs [{{name, "
+            "url}], family [{pid, name, url, selected}], customize_url, notes. For another "
+            f"variant, call variant. {_TTL_PRICES} A product the site does not offer is a charged "
+            f"404. {_TTL_FAILED} {_TTL_BILL}"
+        ),
+        params=(
+            Param(
+                "pid",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc=(
+                    "A product id: items[].pid of search or category, or the id ending a product "
+                    "link (e.g. 005PV1T; 005PV1T-J on the Japan store). A variant id also works "
+                    "(the page opens on that variant). A club id carries its build (e.g. "
+                    "862C:CA-RH:CBW-4410): send it whole."
+                ),
+            ),
+            _str(
+                "url",
+                "Or a product link on a Titleist store, e.g. "
+                "https://www.titleist.com/product/pro-v1/005PV1T.html (its store picks the market).",
+            ),
+            _TTL_COUNTRY,
+        ),
+        one_of=(("pid", "url"),),
+        credits=1,
+    ),
+    Endpoint(
+        key="titleist_variant",
+        namespace="titleist",
+        method="variant",
+        http="POST",
+        path="/api/v1/titleist/variant",
+        summary=(
+            "One variant of a product as its page shows it when that color, size, hand or play "
+            f"number is picked on {_TTL_SITE} Its own ids, its own price (a play number can cost "
+            "more than the standard one), the site's stock status and words (e.g. Out of Stock "
+            f"Online) and its shipping estimate. {_TTL_NO_EXTRAS} Send variant_id, or master_id "
+            f"with options as product lists them. Markets: {_TTL_MARKETS}. Returns store, "
+            f"country, language, currency, requested, {_TTL_PRODUCT_FIELDS}, notes. "
+            f"{_TTL_PRICES} A selection the site does not offer is a charged 404. {_TTL_FAILED} "
+            f"{_TTL_BILL}"
+        ),
+        params=(
+            Param(
+                "variant_id",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A variant id: pid of product or variant, or items[].swatches[].variant_id of "
+                    "search (e.g. T2029S-H12)."
+                ),
+            ),
+            _str(
+                "master_id",
+                "Or the product id (master_id of product, e.g. 005PV1T), with options.",
+            ),
+            Param(
+                "options",
+                _TTL_OPTIONS_ANN,
+                doc=(
+                    "With master_id: attribute -> value as product options list them "
+                    "(options[].attribute -> options[].values[].value), e.g. {'color': 'WHT', "
+                    "'playNumber': '12'} or {'hand': 'Reg Rig', 'size': 'XL'}."
+                ),
+            ),
+            _TTL_COUNTRY,
+        ),
+        one_of=(("variant_id", "master_id"),),
+        credits=1,
+    ),
+    Endpoint(
+        key="titleist_suggestions",
+        namespace="titleist",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/titleist/suggestions",
+        summary=(
+            f"What the search box suggests for the words typed so far on {_TTL_SITE} Its top "
+            "products with their ids and the price text it shows (no price figure), and the term "
+            f"lists it shows. Markets: {_TTL_MARKETS}. Returns store, country, language, "
+            "currency, query, count, products [{pid, name, url, price_text}], term_groups "
+            f"[{{heading, terms}}], notes. {_TTL_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Words typed into the search box so far, e.g. pro v.",
+            ),
+            _TTL_COUNTRY,
+        ),
+        credits=1,
+    ),
+    Endpoint(
+        key="titleist_fitters",
+        namespace="titleist",
+        method="fitters",
+        http="POST",
+        path="/api/v1/titleist/fitters",
+        summary=(
+            "Club fitting centers, fitting partners, fitting events and retail partners near a "
+            f"ZIP or postal code, as the fitter locator lists them on {_TTL_SITE} Business name, "
+            "address, distance (miles in the US and the UK, km in Canada), coordinates, the "
+            "location's fitting features and the event dates it lists. Contacts are never "
+            "returned: no phone, e-mail or contact name. Offered for the US, Canada and the UK "
+            "(country us, ca or gb); the other Titleist stores have no fitter locator. Returns "
+            "store, country, language, currency, location, radius, distance_unit, types, sort, "
+            "total, count, type_counts [{type, name, count}], fitters [{id, name, address "
+            "{street, city, region, postal_code, country}, distance, latitude, longitude, flags, "
+            "features, location_attributes, rating, website, booking_url, event_count, events "
+            f"[{{starts, ends}}]}}], notes. {_TTL_FAILED} {_TTL_BILL}"
+        ),
+        params=(
+            Param(
+                "location",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A ZIP or postal code, or a city and state, as the locator's box takes them "
+                    "(e.g. 60601, M5V 3L9, Austin, TX)."
+                ),
+            ),
+            _str_or_int("zip", "Or a ZIP or postal code (same as location)."),
+            _ilit(
+                "radius",
+                (5, 10, 25, 50, 75, 100),
+                "One of 5, 10, 25, 50, 75, 100 (the locator's own choices; miles in us and gb, km "
+                "in ca; default 50).",
+            ),
+            _lit_list(
+                "types",
+                (
+                    "fitting_center",
+                    "fitting_event",
+                    "premier_fitting_partner",
+                    "fitting_partner",
+                    "retail_partner",
+                ),
+                "Location types (the locator's checkboxes). Default fitting_center, fitting_event, "
+                "premier_fitting_partner, fitting_partner (the locator's own default; retail "
+                "partners only when asked).",
+            ),
+            _lit(
+                "sort",
+                ("type", "distance"),
+                "type (default, the locator's own order by location type) or distance.",
+            ),
+            _TTL_FITTER_COUNTRY,
+        ),
+        one_of=(("location", "zip"),),
+        credits=1,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -92143,6 +92474,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_UNDERARMOUR_ENDPOINTS,
     *_YETI_ENDPOINTS,
     *_SHARKNINJA_ENDPOINTS,
+    *_TITLEIST_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -99223,6 +99555,7 @@ NAMESPACES: tuple[str, ...] = (
     "underarmour",
     "yeti",
     "sharkninja",
+    "titleist",
 )
 
 
