@@ -75447,6 +75447,154 @@ _STONEISLAND_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-07: Louis Vuitton (the brand's online store: us, fr, jp; US store locator; no keyword search) ======
+# From the API's own request schema and OpenAPI descriptions (each description is the summary and each schema field
+# description the param doc; the "allow 120 s" sentence, the second-attempt wording and the fetch wording dropped, the
+# credit sentence left to the generated "Costs 2 credits" line): 2 credits per call on every endpoint and market.
+# categories takes country us (default), fr or jp; category and product take url (required), whose storefront picks the
+# country (a country sent with it must be the same). category takes page (1 to 100, 24 a page). stores takes state and
+# city. Timeout floor 120 s on every endpoint.
+
+_LV_SITE = "Louis Vuitton's online store. Scavio fetches the public page on request."
+_LV_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_LV_TIME = (
+    "Usually takes 3 to 15 s, up to about 120 s; a call that fails at the source is answered as "
+    "an unbilled 502."
+)
+_LV_NO_SEARCH = "Keyword search is not available."
+_LV_MARKETS = (
+    "Markets: us (USD, English), fr (EUR, French) and jp (JPY, Japanese); each is that "
+    "storefront's own products, prices and text."
+)
+_LV_PRICES = (
+    "Prices are as shown by Louis Vuitton in the storefront's currency. An item the site marks "
+    "Price Upon Request has price_on_request true and no price."
+)
+_LV_PRICE_FIELDS = "price, price_text, price_from, price_on_request"
+_LV_SAME_COUNTRY = _lit(
+    "country",
+    ("us", "fr", "jp"),
+    "Not needed: the link's storefront (us, fr or jp) picks the country. When sent, it must be "
+    "the same.",
+)
+
+_LOUISVUITTON_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="louisvuitton_categories",
+        namespace="louisvuitton",
+        method="categories",
+        http="POST",
+        path="/api/v1/louisvuitton/categories",
+        summary=(
+            "The product categories in the menu, each with its link for category, on "
+            f"{_LV_SITE} {_LV_NO_SEARCH} Start here to find products. {_LV_MARKETS} Returns "
+            "store, country, language, currency, count, categories [{name, parents, url}], "
+            f"notes. {_LV_TIME} {_LV_BILL}"
+        ),
+        params=(
+            _lit(
+                "country",
+                ("us", "fr", "jp"),
+                "us (default, USD, in English), fr (EUR, in French) or jp (JPY, in Japanese).",
+            ),
+        ),
+        credits=2,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="louisvuitton_category",
+        namespace="louisvuitton",
+        method="category",
+        http="POST",
+        path="/api/v1/louisvuitton/category",
+        summary=(
+            f"One category by its link on {_LV_SITE} 24 items per page with price, the site's "
+            f"flag for buying online now (buy_online) and the site's total. {_LV_NO_SEARCH} "
+            "Sorting and filters are not available either. Some categories are shown by the site "
+            "in sections: those answer the first items of each section, up to 4 sections per "
+            f"page, with total null. {_LV_MARKETS} Returns store, country, language, currency, "
+            "category_name, url, page, page_size, total, total_pages, has_more, count, items "
+            f"[{{sku, product_id, name, url, {_LV_PRICE_FIELDS}, buy_online, tag, material, "
+            "variants [{sku, name, url}]}], sections [{title, total, skus}], notes. "
+            f"{_LV_PRICES} Send the current link: an old one can answer an unbilled 502. A "
+            f"category the storefront does not have is a charged 404. {_LV_TIME} {_LV_BILL}"
+        ),
+        params=(
+            Param(
+                "url",
+                "str",
+                required=True,
+                doc=(
+                    "A category link: url of categories, or categories[].url of product. Filtered "
+                    "and search links are refused."
+                ),
+            ),
+            _int("page", "Page number (24 items per page; default 1, up to 100)."),
+            _LV_SAME_COUNTRY,
+        ),
+        credits=2,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="louisvuitton_product",
+        namespace="louisvuitton",
+        method="product",
+        http="POST",
+        path="/api/v1/louisvuitton/product",
+        summary=(
+            f"One product by its link on {_LV_SITE} Price, whether the site sells it online "
+            "(sold_online: not stock, it can stay true while the item is out of stock), color, "
+            "material, size, dimensions, details, its categories, and its other colors and sizes "
+            "with their prices. The same design in other materials or models is listed with its "
+            "link, without a price. The site gives no unit counts and has no reviews. "
+            f"{_LV_NO_SEARCH} {_LV_MARKETS} Returns store, country, language, currency, sku, "
+            f"product_id, name, url, {_LV_PRICE_FIELDS}, sold_online, sold_by_client_services, "
+            "back_order, tag, color, material, size, dimensions, details, personalizable, "
+            "categories [{path, url}], variants [{sku, differs_by, name, color, material, size, "
+            f"{_LV_PRICE_FIELDS}, sold_online, url}}], skus, notes. {_LV_PRICES} Send the current "
+            "link: an old one can answer an unbilled 502. A product that is gone is a charged "
+            f"404. {_LV_TIME} {_LV_BILL}"
+        ),
+        params=(
+            Param(
+                "url",
+                "str",
+                required=True,
+                doc=(
+                    "A product link ending in the SKU: items[].url of category, variants[].url of "
+                    "product, or the link of the product page. A SKU alone does not work."
+                ),
+            ),
+            _LV_SAME_COUNTRY,
+        ),
+        credits=2,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="louisvuitton_stores",
+        namespace="louisvuitton",
+        method="stores",
+        http="POST",
+        path="/api/v1/louisvuitton/stores",
+        summary=(
+            "The US stores in Louis Vuitton's own store locator, by state or city, with address, "
+            f"phone, hours and departments, on {_LV_SITE} Product stock in a store is not "
+            "available. A closed store can stay listed, with (CLOSED) in its name. Returns store, "
+            "country, state, city, total, count, stores [{store_id, name, url, street, city, "
+            "state, postal_code, latitude, longitude, phone, hours [{day, hours}], closing_days, "
+            "pickup, flagship, departments}], states [{state, count}], notes. "
+            f"{_LV_TIME} {_LV_BILL}"
+        ),
+        params=(
+            _str("state", "A two-letter US state code, e.g. NY. Default: all states."),
+            _str("city", "Part of the city or store name, e.g. New York."),
+        ),
+        credits=2,
+        min_timeout=120.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -93159,6 +93307,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_TAYLORMADE_ENDPOINTS,
     *_HARLEYDAVIDSON_ENDPOINTS,
     *_STONEISLAND_ENDPOINTS,
+    *_LOUISVUITTON_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -100243,6 +100392,7 @@ NAMESPACES: tuple[str, ...] = (
     "taylormade",
     "harleydavidson",
     "stoneisland",
+    "louisvuitton",
 )
 
 

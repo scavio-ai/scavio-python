@@ -28507,3 +28507,181 @@ def test_stoneisland_docstrings_state_the_credits(module):
     for method in STONE:
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
+
+
+# --- 2026-12-07: louisvuitton (the brand's online store: us, fr, jp; US stores; no search) ---
+
+LV = ("categories", "category", "product", "stores")
+
+
+def test_louisvuitton_paths_credits_timeouts():
+    """Every endpoint: path, 2 credits, 120 s timeout floor, copy. No search."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "louisvuitton"}
+    assert sorted(eps) == sorted(LV)
+    assert not hasattr(ScavioClient(api_key="sk_test").louisvuitton, "search")
+    for method, ep in eps.items():
+        assert ep.key == f"louisvuitton_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/louisvuitton/{method}", ep.key
+        assert ep.credits == 2, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == 120.0, ep.key
+        assert tuple(ep.one_of) == (), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset|data sets?|machine learning)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        for word in (
+            "official",
+            "affiliat",
+            "authentic",
+            "bargain",
+            "you save",
+            "cheap",
+            "real price",
+            "real-time",
+            "real time",
+            "live ",
+            "every store",
+            "resale",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "allow 120",
+            "browser",
+            "cookie",
+            "proxy",
+            "scrape.do",
+            "https://",
+        ):
+            assert word not in text, (ep.key, word)
+        assert (
+            "louis vuitton's online store. scavio fetches the public page on request."
+        ) in text, ep.key
+        assert "usually takes 3 to 15 s, up to about 120 s" in text, ep.key
+        assert "answered as an unbilled 502" in text, ep.key
+        assert "failed calls and refused inputs are not charged; a not-found is charged" in text
+    for method in ("categories", "category", "product"):
+        summary = eps[method].summary
+        assert "Keyword search is not available." in summary, method
+        assert "us (USD, English), fr (EUR, French) and jp (JPY, Japanese)" in summary, method
+    for method in ("category", "product"):
+        summary = eps[method].summary
+        assert "Prices are as shown by Louis Vuitton" in summary, method
+        assert "has price_on_request true and no price" in summary, method
+        assert "an old one can answer an unbilled 502" in summary, method
+    assert "categories [{name, parents, url}], notes" in eps["categories"].summary
+    assert (
+        "items [{sku, product_id, name, url, price, price_text, price_from, price_on_request, "
+        "buy_online, tag, material, variants [{sku, name, url}]}], sections [{title, total, "
+        "skus}], notes"
+    ) in eps["category"].summary
+    assert "up to 4 sections per page, with total null" in eps["category"].summary
+    assert (
+        "variants [{sku, differs_by, name, color, material, size, price, price_text, price_from, "
+        "price_on_request, sold_online, url}], skus, notes"
+    ) in eps["product"].summary
+    assert "not stock, it can stay true while the item is out of stock" in eps["product"].summary
+    assert "gives no unit counts" in eps["product"].summary
+    assert (
+        "stores [{store_id, name, url, street, city, state, postal_code, latitude, longitude, "
+        "phone, hours [{day, hours}], closing_days, pickup, flagship, departments}], states "
+        "[{state, count}], notes"
+    ) in eps["stores"].summary
+    assert "Product stock in a store is not available" in eps["stores"].summary
+
+
+def test_louisvuitton_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "louisvuitton"}
+    market = {"country": 'Optional[Literal["us", "fr", "jp"]]'}
+    want = {
+        "categories": market,
+        "category": {"url": "str", "page": "Optional[int]", **market},
+        "product": {"url": "str", **market},
+        "stores": {"state": "Optional[str]", "city": "Optional[str]"},
+    }
+    assert set(want) == set(LV)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert all(p.wire_field == p.name for p in ep.params), method
+        required = ["url"] if "url" in params else []
+        assert [p.name for p in ep.required_params] == required, method
+        assert list(ep.positional_optional_params) == [], method
+
+
+LV_CAT_URL = "https://us.louisvuitton.com/eng-us/women/handbags/all-handbags/_/N-tfr7qdp"
+LV_URL = "https://us.louisvuitton.com/eng-us/products/high-rise-monogram-nvprod4690067v/M46784"
+LV_FR_URL = "https://fr.louisvuitton.com/fra-fr/produits/mocassin-major-nvprod8010184v/1AL23Y"
+LV_WIRE = [
+    ("categories", (), {}, {}),
+    ("categories", (), {"country": "jp"}, {"country": "jp"}),
+    ("category", (LV_CAT_URL,), {}, {"url": LV_CAT_URL}),
+    (
+        "category",
+        (LV_CAT_URL,),
+        {"page": 2, "country": "us"},
+        {"url": LV_CAT_URL, "page": 2, "country": "us"},
+    ),
+    ("product", (LV_URL,), {}, {"url": LV_URL}),
+    ("product", (), {"url": LV_FR_URL, "country": "fr"}, {"url": LV_FR_URL, "country": "fr"}),
+    ("stores", (), {}, {}),
+    ("stores", (), {"state": "NY", "city": "New York"}, {"state": "NY", "city": "New York"}),
+]
+
+
+def test_louisvuitton_every_endpoint_has_a_wire_case():
+    assert {row[0] for row in LV_WIRE} == set(LV)
+
+
+@pytest.mark.parametrize(("own", "sent"), [(None, 120.0), (10.0, 120.0), (300.0, 300.0)])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), LV_WIRE)
+def test_louisvuitton_wire(method, args, kwargs, body, own, sent, monkeypatch):
+    """Body on the wire, sync and async; the 120 s floor never lowers a longer timeout."""
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    config = {} if own is None else {"timeout": own}
+    getattr(ScavioClient(api_key="sk_test", **config).louisvuitton, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.louisvuitton, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/louisvuitton/{method}", body, sent)] * 2
+
+
+def test_louisvuitton_requires_url():
+    lv = ScavioClient(api_key="sk_test").louisvuitton
+    for call in (lv.category, lv.product):
+        with pytest.raises(TypeError):
+            call()
+    with pytest.raises(TypeError):
+        lv.category(LV_CAT_URL, 2)  # page is keyword-only
+    with pytest.raises(TypeError):
+        lv.stores("NY")  # state is keyword-only
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_louisvuitton_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_LouisvuittonNamespace", None) or mod._AsyncLouisvuittonNamespace
+    for method in LV:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 2 credits. Returns" in doc, method

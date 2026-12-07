@@ -279,6 +279,7 @@ __all__ = [
     "_TaylormadeNamespace",
     "_HarleydavidsonNamespace",
     "_StoneislandNamespace",
+    "_LouisvuittonNamespace",
 ]
 
 class _GoogleNamespace:
@@ -51958,3 +51959,81 @@ class _StoneislandNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("stoneisland_stores", {"country": country, "city": city}, extra)
+
+class _LouisvuittonNamespace:
+    """Louis Vuitton (the brand's online store in the US, France and Japan): categories, category, product and stores endpoints; no keyword search: categories, then category, then product; prices as shown by Louis Vuitton in the storefront's currency, a product's other colors and sizes, and the US store locator. 2 credits each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def categories(
+        self,
+        *,
+        country: Optional[Literal["us", "fr", "jp"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The product categories in the menu, each with its link for category, on Louis Vuitton's online store. Scavio fetches the public page on request. Keyword search is not available. Start here to find products. Markets: us (USD, English), fr (EUR, French) and jp (JPY, Japanese); each is that storefront's own products, prices and text. Returns store, country, language, currency, count, categories [{name, parents, url}], notes. Usually takes 3 to 15 s, up to about 120 s; a call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            country: us (default, USD, in English), fr (EUR, in French) or jp (JPY, in Japanese).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("louisvuitton_categories", {"country": country}, extra)
+
+    def category(
+        self,
+        url: str,
+        *,
+        page: Optional[int] = None,
+        country: Optional[Literal["us", "fr", "jp"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One category by its link on Louis Vuitton's online store. Scavio fetches the public page on request. 24 items per page with price, the site's flag for buying online now (buy_online) and the site's total. Keyword search is not available. Sorting and filters are not available either. Some categories are shown by the site in sections: those answer the first items of each section, up to 4 sections per page, with total null. Markets: us (USD, English), fr (EUR, French) and jp (JPY, Japanese); each is that storefront's own products, prices and text. Returns store, country, language, currency, category_name, url, page, page_size, total, total_pages, has_more, count, items [{sku, product_id, name, url, price, price_text, price_from, price_on_request, buy_online, tag, material, variants [{sku, name, url}]}], sections [{title, total, skus}], notes. Prices are as shown by Louis Vuitton in the storefront's currency. An item the site marks Price Upon Request has price_on_request true and no price. Send the current link: an old one can answer an unbilled 502. A category the storefront does not have is a charged 404. Usually takes 3 to 15 s, up to about 120 s; a call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            url: A category link: url of categories, or categories[].url of product. Filtered and search links are refused.
+            page: Page number (24 items per page; default 1, up to 100).
+            country: Not needed: the link's storefront (us, fr or jp) picks the country. When sent, it must be the same.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("louisvuitton_category", {"url": url, "page": page, "country": country}, extra)
+
+    def product(
+        self,
+        url: str,
+        *,
+        country: Optional[Literal["us", "fr", "jp"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product by its link on Louis Vuitton's online store. Scavio fetches the public page on request. Price, whether the site sells it online (sold_online: not stock, it can stay true while the item is out of stock), color, material, size, dimensions, details, its categories, and its other colors and sizes with their prices. The same design in other materials or models is listed with its link, without a price. The site gives no unit counts and has no reviews. Keyword search is not available. Markets: us (USD, English), fr (EUR, French) and jp (JPY, Japanese); each is that storefront's own products, prices and text. Returns store, country, language, currency, sku, product_id, name, url, price, price_text, price_from, price_on_request, sold_online, sold_by_client_services, back_order, tag, color, material, size, dimensions, details, personalizable, categories [{path, url}], variants [{sku, differs_by, name, color, material, size, price, price_text, price_from, price_on_request, sold_online, url}], skus, notes. Prices are as shown by Louis Vuitton in the storefront's currency. An item the site marks Price Upon Request has price_on_request true and no price. Send the current link: an old one can answer an unbilled 502. A product that is gone is a charged 404. Usually takes 3 to 15 s, up to about 120 s; a call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            url: A product link ending in the SKU: items[].url of category, variants[].url of product, or the link of the product page. A SKU alone does not work.
+            country: Not needed: the link's storefront (us, fr or jp) picks the country. When sent, it must be the same.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("louisvuitton_product", {"url": url, "country": country}, extra)
+
+    def stores(
+        self,
+        *,
+        state: Optional[str] = None,
+        city: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The US stores in Louis Vuitton's own store locator, by state or city, with address, phone, hours and departments, on Louis Vuitton's online store. Scavio fetches the public page on request. Product stock in a store is not available. A closed store can stay listed, with (CLOSED) in its name. Returns store, country, state, city, total, count, stores [{store_id, name, url, street, city, state, postal_code, latitude, longitude, phone, hours [{day, hours}], closing_days, pickup, flagship, departments}], states [{state, count}], notes. Usually takes 3 to 15 s, up to about 120 s; a call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            state: A two-letter US state code, e.g. NY. Default: all states.
+            city: Part of the city or store name, e.g. New York.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("louisvuitton_stores", {"state": state, "city": city}, extra)
