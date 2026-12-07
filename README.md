@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 214 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 284 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -158,6 +158,59 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Sainsbury's UK Grocery Prices, Nectar Prices, Offers, Reviews and Stores (9 endpoints) | Yes | No | No | No |
 | Asda UK Grocery Prices, Rollback and Multibuy Offers, Stores and Fuel Prices (8 endpoints) | Yes | No | No | No |
 | Marktplaats, 2dehands and 2ememain Classifieds Listings, Sellers and Asking-Price Ranges (8 endpoints) | Yes | No | No | No |
+| Cdiscount France Marketplace Products, Strike Prices, Offers and Sellers (5 endpoints) | Yes | No | No | No |
+| OTTO Germany Products, UVP, Deals, Reviews and Sellers (9 endpoints) | Yes | No | No | No |
+| MediaMarkt, Saturn and MediaWorld Electronics Prices, Deals and Stores in 10 Countries (8 endpoints) | Yes | No | No | No |
+| Fnac France, Belgium, Portugal, Spain and Switzerland Products, Offers, Reviews and Store Stock (9 endpoints) | Yes | No | No | No |
+| Darty France Electronics and Appliances Prices, Offers, Reviews and Click and Collect (11 endpoints) | Yes | No | No | No |
+| Currys UK and Ireland Electronics Prices, Was Prices, Reviews and Stores (7 endpoints) | Yes | No | No | No |
+| PcComponentes Spain and Europe PC Component Prices, Offers, Stock and Reviews (8 endpoints) | Yes | No | No | No |
+| Albert Heijn Netherlands and Belgium Grocery Prices, Bonus Offers and Stores (8 endpoints) | Yes | No | No | No |
+| Jumbo Supermarkten Netherlands Grocery Prices, Offers and Stores (8 endpoints) | Yes | No | No | No |
+| JB Hi-Fi Australia and New Zealand Electronics Prices, Store Availability, Deals and Reviews (11 endpoints) | Yes | No | No | No |
+| El Corte Ingles Spain and Portugal Prices, PVPR, Store Stock and Reviews (10 endpoints) | Yes | No | No | No |
+| Big W Australia Prices by State, Deals and Store Stock (10 endpoints) | Yes | No | No | No |
+| GOAT Sneaker and Apparel Size Prices by Condition, Recent Sales and Catalogue (8 endpoints) | Yes | No | No | No |
+| StockX Sneaker, Apparel and Collectibles Lowest Ask, Highest Bid and Last Sale by Size (6 endpoints) | Yes | No | No | No |
+| SSENSE Designer Fashion Prices, Sale Prices and Stock per Size in 36 Countries (7 endpoints) | Yes | No | No | No |
+| Vestiaire Collective Pre-Owned Luxury Listings, Sold Listings, Sellers and Designers (10 endpoints) | Yes | No | No | No |
+| eBid Online Auction Listings, Ended Listings, Sellers, Feedback and Stores on 23 Country Sites (10 endpoints) | Yes | No | No | No |
+| Bonanza Marketplace Listings, Sold Listings, Booths, Seller Feedback and Coupons (10 endpoints) | Yes | No | No | No |
+| Discogs Releases, Masters, Artists, Labels, Marketplace Listings, Sellers and Feedback (10 endpoints) | Yes | No | No | No |
+| Whatnot Live Shopping Listings, Live Shows, Categories, Sellers and Seller Reviews (10 endpoints) | Yes | No | No | No |
+| Grailed Listings, Sold Listings, Seller Sales, Sellers, Designers and Categories (10 endpoints) | Yes | No | No | No |
+| Curtsy Listings, Brands, Categories, Collections, Closets and Seller Reviews (12 endpoints) | Yes | No | No | No |
+| Reverb Listings, Catalog Products, Price Guide, Shops, Seller Feedback and Product Reviews (15 endpoints) | Yes | No | No | No |
+| Shopify Store Products, Collections, Search, Suggestions and Recommendations for any store built on Shopify (8 endpoints) | Yes | No | No | No |
+| Hot Topic and BoxLunch Products, Categories, Stores, Store Stock and Reviews (8 endpoints) | Yes | No | No | No |
+| Spencer's and Spirit Halloween Products, Categories, Stores, Store Stock and Reviews (8 endpoints) | Yes | No | No | No |
+| Party City Products, Collections, Store Pickup, Stores, Reviews and Promotions (9 endpoints) | Yes | No | No | No |
+| Five Below Products, Categories, Stores and Store Stock (8 endpoints) | Yes | No | No | No |
+| Family Dollar Products, Store Stock, Stores, Reviews, Coupons and Weekly Ad (11 endpoints) | Yes | No | No | No |
+| Office Depot and OfficeMax Products, Categories, Reviews and Stores (6 endpoints) | Yes | No | No | No |
+| Quill Products, Categories, Hot Deals and Reviews (6 endpoints) | Yes | No | No | No |
+| T.J. Maxx Products, Categories and Stores (7 endpoints) | Yes | No | No | No |
+| Albertsons, Safeway, Vons, Jewel-Osco and 8 more banners: Products, Departments, Stores, Weekly Ad and Suggestions (6 endpoints) | Yes | No | No | No |
+| Skate Warehouse Products, Categories, Brands and Reviews (6 endpoints) | Yes | No | No | No |
+| Books-A-Million Books, Bargains, Store Stock, Stores, Lists and Reviews (7 endpoints) | Yes | No | No | No |
+| Disney Store Search, Listings, Products, Availability, Suggestions, Reviews and Menu (7 endpoints) | Yes | No | No | No |
+| Build-A-Bear Search, Listings, Products, Workshops, Workshop Availability, Suggestions and Menu (7 endpoints) | Yes | No | No | No |
+| Hallmark Search, Listings, Products, Stores, Store Availability, Reviews, Suggestions and Menu (8 endpoints) | Yes | No | No | No |
+| Entertainment Earth Search, Listings, Products, Categories, Deals, Drop Zone and Suggestions (7 endpoints) | Yes | No | No | No |
+| Journeys Search, Categories, Brands, Products, Store Stock, Stores, Suggestions and Reviews (9 endpoints) | Yes | No | No | No |
+| PacSun Search, Categories, Brands, Sale, Products, Store Stock, Stores and Suggestions (9 endpoints) | Yes | No | No | No |
+| Rack Room Shoes Search, Categories, Sale, Brands, Products, Stores, Store Stock and Reviews (8 endpoints) | Yes | No | No | No |
+| Scheels Search, Categories, Brands, Products, Store Stock, Stores, Reviews and Suggestions (8 endpoints) | Yes | No | No | No |
+| Blain's Farm & Fleet Search, Categories, Deals, Products, Store Stock and Stores (6 endpoints) | Yes | No | No | No |
+| TackleDirect Search, Products, Product Groups, Reviews and Suggestions (5 endpoints) | Yes | No | No | No |
+| adidas Search, Categories, Deals, Products, Availability, Reviews, Stores and Store Stock (8 endpoints) | Yes | No | No | No |
+| Coach and Kate Spade Outlet Search, Categories, Products, Inventory, Store Stock, Stores, Reviews and Suggestions (9 endpoints) | Yes | No | No | No |
+| Crocs Search, Categories and Products (3 endpoints) | Yes | No | No | No |
+| On Search, Categories, Products and Stores (4 endpoints) | Yes | No | No | No |
+| Under Armour Search, Products, Reviews, Stores and Store (5 endpoints) | Yes | No | No | No |
+| YETI Search, Categories, Products, Variants, Suggestions, Reviews and Stores (7 endpoints) | Yes | No | No | No |
+| SharkNinja Search, Categories, Products, Variants, Suggestions and Reviews (6 endpoints) | Yes | No | No | No |
+| Titleist Search, Categories, Products, Variants, Suggestions and Fitters (6 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -9919,6 +9972,4219 @@ similar ads), 525-850 (720.81, 261) and 875-1,400 (1,083.38, 92). "velo" on
 2ememain.be matched 33,049 ads. Failed calls and refused inputs are not
 charged; a not-found is charged.
 
+### 186. French marketplace -- Cdiscount products, strike prices, marketplace offers and sellers
+
+Cdiscount (cdiscount.com, the French store and marketplace). Product search
+and category listings in the site's own order (no other sort is offered) with
+its facet filters, one product in full (taxes, offers summary, variants, specs,
+rating criteria, the five reviews and the questions the page shows), every
+offer of one product from Cdiscount and its marketplace sellers, and one
+seller's shop with its rating, sales count and legal details (for a sole
+trader, just the legal form). Strike prices come with the label Cdiscount shows
+(Prix de comparaison, Prix le + bas sur 30j). No reviewer or asker names; no
+seller e-mail, phone or address. France, EUR. Namespace `cdiscount`, 5
+endpoints: `search`, `product`, `offers`, `category`, `seller`. Credits: 2 per
+call; `offers` 5. The request timeout is raised to at least 120s (180s on
+`offers`). See the [Cdiscount API
+page](https://scavio.dev/cdiscount-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/cdiscount-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+cd = client.cdiscount
+res = cd.search("aspirateur dyson")["data"]
+print(res["total"], res["total_pages"])
+for it in res["items"][:3]:
+    print(it["product_id"], it["name"], it["price"], it["strike_price"], it["seller"]["name"])
+item = cd.product("airpods5")["data"]
+print(item["title"], item["price"], item["taxes"]["eco_participation"], item["offers_summary"])
+offers = cd.offers("dys1691797538506")["data"]
+print([(o["price"], o["condition"], o["seller"]["name"]) for o in offers["offers"]])
+```
+
+Captured in December 2026: "aspirateur dyson" matched 91 products. APPLE
+AirPods 5 (product airpods5) was 139 EUR sold by Cdiscount, with a 0.98 EUR
+eco-participation and a 4.59 rating from 27 reviews. The Dyson V8 Absolute
+had 2 offers, sorted by price from 299 EUR. Failed calls and refused inputs
+are not charged; a not-found is charged.
+
+### 187. German marketplace -- OTTO products, UVP, deals, reviews and sellers
+
+OTTO (otto.de, Germany). Product search with OTTO's own sorts (topseller,
+price, largest reduction as shown, newest, rating) and every facet as a
+filter, the filter panel for a search or category, category listings by rule,
+the category menu, campaign deals (Deal der Woche, Angebote der Woche and the
+rest) and reduced products, one product in full (variations, delivery,
+shipping, returns, seller), product reviews with sort and star filter, search
+suggestions and one marketplace seller. Prices, the UVP and discount labels
+are returned as shown by OTTO; Scavio computes no saving. Germany, EUR.
+Namespace `otto`, 9 endpoints: `search`, `filters`, `category`, `categories`,
+`deals`, `product`, `reviews`, `suggestions`, `seller`. Credits: 1 per call;
+`product` 2. The request timeout is raised to at least 120s. See the [OTTO API
+page](https://scavio.dev/otto-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/otto-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+ot = client.otto
+res = ot.search("kaffeevollautomat", brand="de-longhi", sort="preis-aufsteigend")["data"]
+print(res["total"], res["last_page"], res["next_offset"])
+for it in res["items"][:3]:
+    print(it["product_id"], it["name"], it["price"], it["uvp"], it["discount_label"])
+item = ot.product("2094820830")["data"]
+print(item["name"], item["price"], item["uvp_text"], item["seller"]["name"], item["rating"])
+deals = ot.deals("deal-der-woche")["data"]
+print(deals["total"], [i["name"] for i in deals["items"][:3]])
+```
+
+Captured in December 2026: "kaffeevollautomat" filtered to De'Longhi matched
+131 products, and the Deal der Woche held 191. The Samsung GU55U7099HU
+55-inch TV (product 2094820830) was 349 EUR with "UVP 749,00 €" as shown by
+OTTO, sold by OTTO, rated 4.6 from 112 reviews. Failed calls and refused
+inputs are not charged; a not-found is charged.
+
+### 188. European electronics -- MediaMarkt, Saturn and MediaWorld prices, deals and stores in 10 countries
+
+MediaMarkt (Germany, Austria, the Netherlands, Belgium in Dutch or French,
+Switzerland in German, French or Italian, Spain, Poland, Hungary, Turkey),
+MediaWorld (Italy, `country="it"`) and Saturn (Germany, `site="saturn"`), in
+each market's language and currency. Product search with six sorts, brand,
+seller, campaign, refurbished, price and site filters, category listings, the
+category tree, one product in full (offers, delivery, energy label, the other
+chain's price, rating), campaign deal pages, brand pages, the store list and
+one store with its hours. Strike prices are returned with their type and label
+as shown by the retailer (for example the manufacturer's UVP in Germany). Stock
+per store and search suggestions are not available. Namespace `mediamarkt`, 8
+endpoints: `search`, `category`, `categories`, `product`, `deals`, `brand`,
+`stores`, `store`. Credits: 1 per call; 2 in Spain (`country="es"` or a
+mediamarkt.es link). The request timeout is raised to at least 180s. See the
+[MediaMarkt API
+page](https://scavio.dev/mediamarkt-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/mediamarkt-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+mm = client.mediamarkt
+res = mm.search("iphone 16", sort="price_asc", seller="mediamarkt")["data"]
+print(res["storefront"], res["total"], res["max_page"])
+item = mm.product(2919001)["data"]
+print(item["name"], item["price"]["amount"], item["price"]["strike_price"]["label"])
+print(item["other_chain"]["chain"], item["other_chain"]["price"], item["rating"])
+it_stores = mm.stores(country="it")["data"]
+print(it_stores["storefront"], it_stores["count"])
+```
+
+Captured in December 2026: "iphone 16" on mediamarkt.de, sold by MediaMarkt
+and sorted by price, matched 348 products. The BOSCH WGG244ZECO washing
+machine (product 2919001) was 499 EUR with a struck UVP of 1,179 EUR as shown
+by MediaMarkt, 499 EUR at Saturn too, and rated 4.77 from 362 reviews.
+MediaWorld (Italy) listed 157 stores. Failed calls and refused inputs are not
+charged; a not-found is charged.
+
+### 189. French, Belgian, Portuguese, Spanish and Swiss retail -- Fnac products, offers, reviews and store stock
+
+Fnac (fnac.com, fnac.be in French or Dutch, fnac.pt, fnac.es and fnac.ch),
+chosen with `site`; prices in EUR, CHF on fnac.ch. Product search, category,
+hub and deal pages (Ventes Flash, Bons plans) with the site's sorts and
+facet filters, the category and deal page map, one product in full (eco-part,
+availability, marketplace summary and featured offers), the marketplace
+offers of one product (new, used or refurbished; a used offer's seller name is
+withheld where Fnac withholds it), product reviews, a product's stock at the
+Fnac stores near a point or postcode, and the stores themselves. Prices are
+the public prices shown to a visitor who is not logged in; strike prices as
+shown by Fnac. Namespace `fnac`, 9 endpoints: `search`, `category`,
+`categories`, `deals`, `product`, `offers`, `reviews`, `store_stock`,
+`stores`. Credits: 1 per call; `reviews` 2. The request timeout is raised to
+at least 180s. See the [Fnac API
+page](https://scavio.dev/fnac-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/fnac-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+fn = client.fnac
+res = fn.search("iphone 15")["data"]
+print(res["total"], res["total_pages"])
+item = fn.product(18573408)["data"]
+print(item["title"], item["price"], item["availability"]["store_text"])
+print(item["marketplace"]["offers"])
+stock = fn.store_stock(18573408, postcode="69002")["data"]
+print(stock["count"], stock["availability_counts"])
+for s in stock["stores"][:3]:
+    print(s["name"], s["distance_km"], s["stock_label"])
+```
+
+Captured in December 2026: "iphone 15" on fnac.com matched 11,425 products.
+The Apple iPhone 15 128 GB (prid 18573408) was 809.99 EUR, with 40 used
+offers from 403.99 EUR. Near postcode 69002 (Lyon) the site listed its stock
+at 25 stores. Failed calls and refused inputs are not charged; a not-found is
+charged.
+
+### 190. French electronics and appliances -- Darty products, strike prices, offers, reviews and click and collect
+
+Darty (darty.com, France). Product search, category listings and a
+category's Bons Plans page with five sorts, Darty's category map, one product
+in full (strike price with Darty's own label and explanation, delivery, click
+and collect, other offers), every offer of one product from Darty and its
+marketplace sellers, reviews after purchase or long-term reviews, click and
+collect availability for a product near a French postcode, one store, the
+store directory by region or city, and search suggestions. Strike prices and
+their labels (e.g. Prix le plus bas sur 30j) are returned verbatim as shown
+by Darty. France, EUR. Namespace `darty`, 11 endpoints: `search`, `category`,
+`categories`, `deals`, `product`, `offers`, `reviews`, `store_stock`,
+`store`, `stores`, `suggestions`. Credits: 1 per call; `offers` 2. The
+request timeout is raised to at least 180s. See the [Darty API
+page](https://scavio.dev/darty-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/darty-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+dt = client.darty
+res = dt.search("lave linge")["data"]
+print(res["total"], res["total_pages"])
+item = dt.product(7460252)["data"]
+print(item["title"], item["price"], item["strike_price"], item["strike_price_label"])
+stock = dt.store_stock(7460252, "75001")["data"]
+for s in stock["stores"][:3]:
+    print(s["name"], s["distance_km"], s["pickup_text"])
+reviews = dt.reviews(7460252, type="long_term")["data"]
+```
+
+Captured in December 2026: "lave linge" matched 1,440 products. The
+Electrolux EW2F7814FA washing machine (codic 7460252) was 399.99 EUR with a
+struck 479.99 EUR labelled "Prix le plus bas sur 30j" as shown by Darty. Near
+postcode 75001 the site listed 5 stores for click and collect, the nearest 200
+m away. Failed calls and refused inputs are not charged; a not-found is
+charged.
+
+### 191. UK and Irish electronics -- Currys prices, was prices, reviews and stores
+
+Currys (currys.co.uk, GBP, `country="gb"`, and currys.ie, EUR,
+`country="ie"`). Product search and listing pages (categories, brand pages,
+deal pages) with five sorts, brand, type, rating, price and facet filters, one
+product in full, product reviews, stores near a latitude and longitude,
+search suggestions and the category map. Was prices and save texts are
+returned verbatim as shown by Currys, with the date window the site gives.
+Delivery options by postcode and store stock are not available. Namespace
+`currys`, 7 endpoints: `search`, `category`, `product`, `reviews`, `stores`,
+`suggestions`, `categories`. Credits: 1 per call; `search` 2. The request
+timeout is raised to at least 180s. See the [Currys API
+page](https://scavio.dev/currys-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/currys-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+cy = client.currys
+res = cy.search("samsung galaxy buds")["data"]
+print(res["total"], res["total_pages"])
+for it in res["items"][:3]:
+    print(it["id"], it["name"], it["price"], it["was_price_text"], it["rating"])
+item = cy.product(10274386)["data"]
+print(item["name"], item["price"], item["save_text"], item["was_price_text"])
+near = cy.stores(53.4794, -2.2453)["data"]
+print([(s["name"], s["distance_miles"]) for s in near["stores"][:3]])
+```
+
+Captured in December 2026: "samsung galaxy buds" matched 315 products on
+currys.co.uk. The JVC LT-40CR350 40-inch TV (id 10274386) was 169 GBP with
+"Save £50.99" and "Was £219.99 (from 06/05/26 to 29/09/26)" as shown by
+Currys. The nearest store to central Manchester was Manchester Arndale, 0.3
+miles away. Failed calls and refused inputs are not charged; a not-found is
+charged.
+
+### 192. Spanish PC and electronics -- PcComponentes prices, offers, stock and reviews in 6 storefronts
+
+PcComponentes (pccomponentes.com and its .pt, .fr, .it, .de and .be
+storefronts, chosen with `country`; Belgium in Dutch or French). Product
+search with seven sorts and price, condition, seller type and brand filters,
+one product in full (every offer, stock units and Spain store stock folded in,
+strike price and the site's own 30, 60 and 90-day lowest prices as shown by
+PcComponentes, PcComponentes' own review summary), product reviews, the
+category map, category and brand listings, the weekly top offers (Spain only)
+and one marketplace seller's store. Prices are EUR including VAT. Namespace
+`pccomponentes`, 8 endpoints: `search`, `product`, `reviews`, `categories`,
+`category`, `brand`, `deals`, `seller`. Credits: 1 per call. The request
+timeout is raised to at least 180s. See the [PcComponentes API
+page](https://scavio.dev/pccomponentes-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/pccomponentes-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+pc = client.pccomponentes
+res = pc.search("ssd 1tb", sort="price_asc", condition="new")["data"]
+print(res["total"], res["total_pages"])
+item = pc.product(307638)["data"]
+print(item["name"], item["price"], item["strike_price"], item["stock_units"])
+print(item["lowest_prices"])
+for o in item["offers"][:3]:
+    print(o["seller"], o["price"], o["availability"])
+fr = pc.product(307638, country="fr")["data"]
+print(fr["site"], fr["price"])
+```
+
+Captured in December 2026: "ssd 1tb" (new, by price) matched 289 products on
+pccomponentes.com. The Crucial BX500 1TB (product 307638) was 169.95 EUR with
+a PVPR of 196.33 EUR and 18 units in stock, and a 30-day lowest price of
+172.07 EUR, as shown by PcComponentes. Failed calls and refused inputs are not
+charged; a not-found is charged.
+
+### 193. Dutch and Belgian grocery -- Albert Heijn prices, Bonus offers, categories and stores
+
+Albert Heijn (ah.nl, the Netherlands, and ah.be, Belgium, chosen with
+`country`; Dutch, EUR). Product search with the shop's eleven orders and
+brand, diet, allergy, Nutri-Score, price band, product type and Bonus filters,
+one product in full, this week's Bonus offers (and next week's from midweek)
+by Bonus category, the products of one Bonus group, the category tree,
+category listings, stores in a city and one store. Bonus prices and was prices
+are returned as shown by Albert Heijn; a Gall & Gall customer-card price is
+returned apart as `member_price`. The personal Bonus Box is not included.
+Namespace `albertheijn`, 8 endpoints: `search`, `product`, `bonus`,
+`bonus_group`, `categories`, `category`, `stores`, `store`. Credits: 1 per
+call. The request timeout is raised to at least 180s. See the [Albert Heijn
+API
+page](https://scavio.dev/albertheijn-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/albertheijn-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+ah = client.albertheijn
+res = ah.search("kaas", sort="PRICE_LOW_HIGH", bonus=True)["data"]
+print(res["total"], res["total_pages"])
+for it in res["items"][:3]:
+    print(it["product_id"], it["title"], it["price"], it["was_price"], it["nutri_score"])
+bonus = ah.bonus(category="kaas")["data"]
+print(bonus["period"], [(p["title"], p["product_count"]) for p in bonus["promotions"][:3]])
+be = ah.search("melk", country="be")["data"]
+print(be["country"], be["total"])
+```
+
+Captured in December 2026: "kaas" with the Bonus filter matched 87 products
+on ah.nl. Bonus week 49 (2026-11-30 to 2026-12-06) held 6 cheese promotions,
+among them "Alle Old Amsterdam" across 20 products. Failed calls and refused
+inputs are not charged; a not-found is charged.
+
+### 194. Dutch grocery -- Jumbo Supermarkten prices, offers, categories and stores
+
+Jumbo Supermarkten (jumbo.com online groceries, the Netherlands, EUR). Product
+search with the shop's four orders (popularity, price, price per kg / l /
+piece) and category, brand, on-offer and attribute filters, one product in
+full, the current offers (week and season), the products of one promotion, the
+category tree one level at a time, category listings, stores near a town or
+city and one store. Offer prices are returned as shown by Jumbo. Namespace
+`jumbo`, 8 endpoints: `search`, `product`, `offers`, `offer`, `categories`,
+`category`, `stores`, `store`. Credits: 1 per call. The request timeout is
+raised to at least 180s. See the [Jumbo Supermarkten API
+page](https://scavio.dev/jumbo-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/jumbo-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+jm = client.jumbo
+res = jm.search("melk", sort="unit_price_asc")["data"]
+print(res["total"], res["total_pages"])
+for it in res["items"][:3]:
+    print(it["sku"], it["title"], it["price"], it["promo_price"], it["unit_price"], it["unit"])
+offers = jm.offers()["data"]
+print(offers["count"], offers["groups"])
+near = jm.stores("Eindhoven")["data"]
+```
+
+Captured in December 2026: "melk" matched 331 products. The offers page held
+165 promotions, 140 for the week and 25 for the season. Failed calls and
+refused inputs are not charged; a not-found is charged.
+
+### 195. Australian and New Zealand electronics -- JB Hi-Fi prices, store availability, deals and reviews
+
+JB Hi-Fi (jbhifi.com.au, AUD, `country="au"`, and jbhifi.co.nz, NZD,
+`country="nz"`). Product search, collection (category), brand and deal
+listings with eight sorts and facet filters, one product in full, a product's
+availability at chosen stores or the stores nearest a postcode (in stock and
+on display flags per store; JB Hi-Fi shows no unit counts), the store list,
+the category menus, the current catalogues, search suggestions and product
+reviews. A was price is returned only when JB Hi-Fi shows one. SKUs and store
+ids differ between the two markets. Namespace `jbhifi`, 11 endpoints:
+`search`, `product`, `store_stock`, `stores`, `category`, `brand`, `deals`,
+`categories`, `catalogues`, `suggestions`, `reviews`. Credits: 1 per call;
+`store_stock` with a `postcode` 2, `reviews` by `sku` alone 2. The request
+timeout is raised to at least 120s (180s on the listing, store, catalogue and
+review endpoints). See the [JB Hi-Fi API
+page](https://scavio.dev/jbhifi-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/jbhifi-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+jb = client.jbhifi
+res = jb.search("airpods")["data"]
+print(res["total"], res["total_pages"])
+for it in res["items"][:3]:
+    print(it["sku"], it["title"], it["price"], it["was_price"], it["in_stock_store_count"])
+stock = jb.store_stock("apple-airpods-5", [99, 2])["data"]
+print(stock["in_stock_count"], [(s["name"], s["in_stock"], s["on_display"]) for s in stock["stores"]])
+nz = jb.search("airpods", country="nz")["data"]
+```
+
+Captured in December 2026: "airpods" matched 205 products on jbhifi.com.au.
+Apple AirPods 5 was 219 AUD and showed as in stock at 214 stores; both stores
+asked for (99 Claremont Quarter, WA, and 2 Camberwell, VIC) had it in stock. Failed calls and
+refused inputs are not charged; a not-found is charged.
+
+### 196. Spanish and Portuguese department store -- El Corte Ingles prices, PVPR, store stock and reviews
+
+El Corte Ingles (elcorteingles.es, Spain, and elcorteingles.pt, Portugal,
+chosen with `country`; EUR). Product search with the site's ten sorts (search
+takes no filters), one product in full (variants, availability, delivery
+estimate, returns), a product's stock at stores of a Spanish province or at
+chosen stores (in stock and pickup flags with dates; El Corte Ingles shows no
+unit counts), the store list, the category tree, category and brand listings
+with facet filters, a category's discount page, search suggestions and
+reviews (Spain only). The struck price is the PVPR, the supplier's recommended
+retail price, returned as shown by El Corte Ingles. Namespace
+`elcorteingles`, 10 endpoints: `search`, `product`, `store_stock`, `stores`,
+`categories`, `category`, `brand`, `deals`, `suggestions`, `reviews`.
+Credits: 1 per call. The request timeout is raised to at least 180s. See the
+[El Corte Ingles API
+page](https://scavio.dev/elcorteingles-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/elcorteingles-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+eci = client.elcorteingles
+res = eci.search("funda movil")["data"]
+print(res["total"], res["total_pages"])
+item = eci.product("A200840930")["data"]
+print(item["title"], item["price"], item["pvpr"], item["discount_percent"])
+print(item["availability"]["delivery_date"], item["seller"]["name"])
+stock = eci.store_stock("A200998377", province="08")["data"]
+print(stock["in_stock_count"], [(s["name"], s["in_stock"], s["pickup_date"]) for s in stock["stores"][:3]])
+```
+
+Captured in December 2026: the LG OLED48G66LS 48-inch TV (A200840930) was
+1,149 EUR with a PVPR of 1,899 EUR (39%) as shown by El Corte Ingles. A bath
+towel (A200998377) was in stock at 2 of the 7 stores of province 08
+(Barcelona). Failed calls and refused inputs are not charged; a not-found is
+charged.
+
+### 197. Australian discount department store -- Big W prices by state, deals and store stock
+
+Big W (bigw.com.au, the Australian discount department store chain; AUD).
+Product search with six sorts and in-stock, category, brand, deal and sold-by
+filters, search suggestions, one product in full, prices for up to 150 product
+codes in one call, category and brand listings, the category tree, deal
+listings (clearance, price drop, big deal, lowest price in 7 or 14 days, new,
+special: Big W's own labels), stores near a postcode, suburb or point, and a
+product's stock at up to 10 stores (in stock, low stock or out of stock as
+Big W shows it; no unit counts) with delivery options for a postcode. Prices
+are national by default or per state (`state`); was prices, was dates,
+savings and labels are returned as shown by Big W. Namespace `bigw`, 10
+endpoints: `search`, `suggestions`, `product`, `prices`, `category`,
+`categories`, `brand`, `deals`, `stores`, `store_stock`. Credits: 1 per call;
+`product` 2; `store_stock` 2, 3 with a `delivery_postcode` and no
+`delivery_suburb`. The request timeout is raised to at least 120s (180s on
+`product`, `categories` and `store_stock`). See the [Big W API
+page](https://scavio.dev/bigw-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/bigw-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+bw = client.bigw
+res = bw.search("air fryer", sort="price_asc")["data"]
+print(res["total"], res["max_page"])
+prices = bw.prices(["6000502", "6017521", "447607"], state="WA")["data"]
+print([(i["code"], i["name"], i["price"], i["was_price"]) for i in prices["items"]])
+stock = bw.store_stock("6017521", ["0130", "0121"], delivery_postcode="2171")["data"]
+print(stock["in_stock_count"], [(s["store_id"], s["in_store_status"]) for s in stock["stores"]])
+clearance = bw.deals("clearance")["data"]
+```
+
+Captured in December 2026: "air fryer" matched 3,639 products. The Breville
+Easy Flow kettle (code 6000502) was 69 AUD in WA. Product 6017521 showed as in
+stock at both stores asked for, with a minimum delivery fee of 8 AUD to
+postcode 2171. Failed calls and refused inputs are not charged; a not-found is
+charged.
+
+### 198. Sneaker and apparel marketplace -- GOAT size prices, recent sales and the catalogue
+
+GOAT (goat.com, the sneaker and apparel marketplace; one global catalogue,
+product text in English). Product search by keywords or style code with four
+sorts and condition, brand, category, product type, gender, color, year,
+size, price, instant-ship, under-retail and collection filters, one product
+in full with a row per size, shoe condition and box condition (lowest price,
+instant-ship lowest price, last sale and stock status, in GOAT's own codes),
+the same size prices on their own, a product's recent sales (newest first,
+20 a page, in US dollars in every market; no buyer data), the brands and the
+category tree with GOAT's counts, the products GOAT recommends on a product's
+page, and the countries and currencies GOAT lists. Prices are returned as
+shown by GOAT in the market currency chosen by `country` and `currency` (14
+currencies), with GOAT's own US dollar figure next to each; Scavio computes
+none. GOAT shows no sellers. Namespace `goat`, 8 endpoints: `search`,
+`product`, `prices`, `sales`, `brands`, `categories`, `related`, `countries`.
+Credits: 1 per call; `product` 2 (1 when the size prices do not answer);
+`countries` 0. The request timeout is raised to at least 120s. See the [GOAT
+API
+page](https://scavio.dev/goat-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/goat-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+goat = client.goat
+res = goat.search("jordan 4")["data"]
+print(res["total"], res["has_more"])
+for it in res["items"][:3]:
+    print(it["id"], it["name"], it["retail_price"], it["lowest_price"], it["instant_ship_lowest_price"])
+item = goat.product(1730008)["data"]
+print(item["name"], item["sku"], item["retail_price"], item["count"], item["in_stock_count"])
+for row in item["prices"][:3]:
+    print(row["size"], row["shoe_condition"], row["box_condition"], row["lowest_price"], row["last_sold_price"], row["stock_status"])
+jp = goat.prices("1068308", country="JP")["data"]
+print(jp["currency"], [(r["size"], r["lowest_price"], r["lowest_price_usd"]) for r in jp["prices"][:3]])
+sales = goat.sales("990v6-made-in-usa-castlerock-m990gl6")["data"]
+print([(s["size"], s["price"], s["purchased_at"]) for s in sales["sales"][:3]], sales["next_cursor"])
+```
+
+Captured in December 2026: "jordan 4" matched 1,040 products. The Air Jordan
+4 Retro OG 'Bred' 2026 (product 1730008, style IX8180 001, retail 230 USD)
+had 36 size and condition rows, 29 in stock; in size 10, new with the box in
+good condition, GOAT showed a lowest price of 241 USD, an instant-ship lowest
+price of 269 USD and a last sale of 241 USD. In Japan, size 10 of product
+1068308 (slug 990v6-made-in-usa-castlerock-m990gl6) showed a lowest price of
+39,930 JPY, GOAT's own figure 245.73 USD. Its recent sales came 20 a page in
+US dollars, the newest a size 10 at 179 USD. Failed calls and refused inputs are not charged; a
+not-found is charged.
+
+### 199. Sneaker, apparel and collectibles marketplace -- StockX asks, bids and last sales by size
+
+StockX (stockx.com, the resale marketplace for sneakers, apparel,
+collectibles, trading cards and electronics). US market only, prices in US
+dollars. Search by keywords or style id with four sorts and category, brand,
+gender, condition, color, below-retail, Available Now, Xpress Ship, price and
+size filters; one product's catalogue (style id, colorway, retail price,
+release date as listed, every size with its conversions); the per-size market
+numbers (lowest ask, highest bid and last sale, ask counts and lowest asks per
+shipping speed, the price with StockX's processing fee, the annual average,
+volatility, sales count and price premium, and the 90-day and 72-hour sales
+counts); a category's or a brand's listing; and the filters StockX offers with
+its counts. Every figure is returned as shown by StockX; Scavio computes none.
+Product-level numbers in listings are taken across all sizes, so a highest bid
+can be above the lowest ask. StockX caps a listing at 1,000 results, some
+release dates are placeholders far ahead, and promoted tiles are kept in place
+with `is_ad` true. StockX shows no sellers or buyers, so none are returned.
+StockX's own developer API needs an approved seller account and an API key.
+Namespace `stockx`, 6 endpoints: `search`, `product`, `market`, `category`,
+`brand`, `filters`. Credits: 2 per call; `market` 2 with `style_id`, 4 with
+`url_key` or `url` alone, 2 more when the size ladder runs onto a second page.
+The request timeout is raised to at least 180s. See the [StockX API
+page](https://scavio.dev/stockx-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/stockx-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+stockx = client.stockx
+res = stockx.search("jordan 4", sort="most_active")["data"]
+print(res["total"], res["total_capped"], res["page_count"], res["has_more"])
+for it in res["items"][:3]:
+    m = it["market"]
+    print(it["url_key"], it["title"], it["is_ad"], m["lowest_ask"], m["highest_bid"], m["last_sale"])
+item = stockx.product("nike-dunk-low-retro-white-black-2021")["data"]
+print(item["title"], item["style_id"], item["retail_price"], item["release_date"], item["size_count"])
+mk = stockx.market(style_id="IX8180-001", size_type="men")["data"]
+print(mk["url_key"], mk["matched_by"], mk["count"], mk["pages_read"])
+for row in mk["sizes"]:
+    if row["size"] == "US M 10":
+        std = row["asks"]["standard"]
+        print(row["lowest_ask"], row["highest_bid"], row["last_sale"], std["count"], std["lowest_ask_with_processing_fee"])
+        print(row["annual"]["sales_count"], row["annual"]["price_premium"], row["last_72_hours"]["sales_count"])
+cats = stockx.filters()["data"]["categories"]
+print([(c["slug"], c["count"]) for c in cats[:3]])
+```
+
+Captured in December 2026: "jordan 4" sorted most active hit StockX's cap of
+1,000 results (25 pages of 40); the first page carried 48 tiles, 8 of them
+promoted. The Jordan 4 Retro OG Bred (2026) led with a lowest ask of 218 USD,
+a highest bid of 250 USD and a last sale of 252 USD, taken across all sizes.
+The Nike Dunk Low Retro White Black Panda (style DD1391-100) listed a retail
+price of 115 USD, a release date of 2021-03-10 and 24 sizes. By style id
+IX8180-001 the market call matched that Jordan 4 and returned 25 men's sizes
+from one page; in US M 10 StockX showed a lowest ask of 234 USD (248.02 USD
+with the processing fee, 216 standard asks), a highest bid of 225 USD, a last
+sale of 234 USD, 1,197 sales over the year at a price premium of 0.017 and 239
+sales in the last 72 hours. Failed calls and refused inputs are not charged;
+a not-found is charged.
+
+### 200. Luxury and designer fashion -- SSENSE prices, sale prices and stock per size
+
+SSENSE (ssense.com, the luxury and designer fashion retailer). 36 storefront
+countries, chosen with `country` (default us), each in the currency SSENSE
+shows for it, with `language` where a country has two (ca and ch en or fr, jp
+en or ja, kr en or ko, cn en or zh); text comes back in that language as the
+storefront shows it, not translated. Prices and sale depth differ by country.
+Search by keywords within a department (`gender`: men, women or
+everything-else), optionally within one designer, one category or the sale;
+one designer's products; one category's products; the sale; every designer in
+SSENSE's designer filter; and the category tree with the product count SSENSE
+shows for each. Seven sorts, and `color` and `size` filters checked against the
+listing's own filter (an unknown size or colour is refused with a 400, not
+charged). Price, regular price, sale price, `price_source` (full_price or
+markdown) and `final_sale` are returned as shown by SSENSE; Scavio computes no
+discount. One product returns stock per size: exact units where the page shows
+them, otherwise in stock plus the low-stock number SSENSE shows
+(`stock_detail` says which), with garment measurements per size. A listing's
+`total` can be null when SSENSE shows only the number of pages
+(`total_pages`). SSENSE shows no reviews, so none are returned. SSENSE offers
+no public API. Namespace `ssense`, 7 endpoints: `search`, `product`,
+`designer`, `category`, `sale`, `designers`, `categories`. Credits: 1 per call.
+The request timeout is raised to at least 180s. See the [SSENSE API
+page](https://scavio.dev/ssense-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/ssense-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+ssense = client.ssense
+res = ssense.search("hoodie", "men", sort="price_desc")["data"]
+print(res["currency"], res["total"], res["total_pages"], res["count"], res["facets"]["sale_count"])
+for it in res["items"][:3]:
+    print(it["id"], it["brand"]["name"], it["name"], it["price"], it["regular_price"], it["sale_price"])
+item = ssense.product("19660831")["data"]
+print(item["brand"]["name"], item["name"], item["style_code"], item["currency"])
+print(item["price"], item["regular_price"], item["sale_price"], item["price_source"], item["final_sale"])
+print(item["stock_detail"], [(v["size"], v["in_stock"], v["low_stock"]) for v in item["variants"]])
+sale = ssense.sale("women", sort="discount_desc")["data"]
+print(sale["total"], sale["items"][0]["price"], sale["items"][0]["regular_price"], sale["items"][0]["final_sale"])
+cats = ssense.categories("women")["data"]["categories"]
+print([(c["slug"], c["product_count"]) for c in cats])
+designers = ssense.designers("men")["data"]
+print(designers["count"], designers["designers"][0]["slug"])
+```
+
+Captured in December 2026 on the US storefront (USD): "hoodie" in the men's
+department sorted by price, high to low, returned 120 products on page 1 of
+11 with `total` null (SSENSE showed only the page count) and a sale count of
+1,004; it led with a TOM FORD jacket at 3,390 USD, and the third row, a Rick
+Owens jacket, showed 2,673 USD against a regular price of 2,970 USD. Product
+19660831, a VETEMENTS hoodie (style code 262669M202006), showed 655 USD
+against a regular price of 1,310 USD, `price_source` markdown and
+`final_sale` false; `stock_detail` was in_stock_low_stock, with sizes XS to
+XL in stock and low-stock numbers of 3, 2, 1 and 3 on XS to L. The women's
+sale sorted by deepest discount counted 15,878 products and led with a 29 USD
+T-shirt regularly 195 USD, marked final sale. The women's category tree
+listed clothing (13,973 products), accessories (4,268), shoes (4,249) and bags
+(2,676); the men's designer filter listed 342 designers. Failed calls and
+refused inputs are not charged; a not-found is charged.
+
+### 201. Pre-owned luxury fashion marketplace -- Vestiaire Collective listings, sold listings and sellers
+
+Vestiaire Collective (vestiairecollective.com, the pre-owned luxury fashion
+marketplace). One catalogue for every market: the buyer `country` (US, GB,
+FR, DE, IT, ES, NL, SE, DK, CH, KR, HK, JP, SG, AU, CA; default US),
+`currency` (12) and `language` (10) are chosen per call and echoed as
+`market`. Item page prices depend on the buyer country, listings rank local
+items first, and names, conditions and categories come back in the market
+language as the site shows them. Search by keywords with four sorts and
+`availability` (for sale, sold or all), filtered by designer, model,
+universe, category, condition (the site's own grades), colour, material,
+seller, size, where the item is, seller badge, vintage, direct shipping,
+price bucket (0-100, 100-500 or 500+ in the market currency; the site offers
+no exact minimum or maximum) and price drop; sold listings; one item; a
+seller's public profile and listings; the designer directory and one
+designer's listings; the category tree; one category's listings by id or by
+catalog page path; and search suggestions. Prices are returned as shown by
+Vestiaire Collective; `original_price` is the seller's own earlier price for
+the item, never a retail price, and `price_drop_percent` is the site's own
+figure. Sold listings are the ones Vestiaire Collective still shows, a
+partial record. Vestiaire Collective counts at most 10,000 results
+(`total_capped`) and serves results up to offset 1,000, so about 1,050
+results are reachable per query: narrow with filters for more. Private
+sellers are returned without name, username or picture; business sellers
+with their shop name and username. There are no public seller reviews, price
+history or fee breakdown, so none are returned. Vestiaire Collective offers
+no public API. Namespace `vestiaire`, 10 endpoints: `search`, `sold`,
+`product`, `seller`, `seller_listings`, `brands`, `brand`, `categories`,
+`category`, `suggestions`. Credits: 1 per call; `category` by `path` 2 (the
+catalog page is read first). The request timeout is raised to at least 120s.
+See the [Vestiaire Collective API
+page](https://scavio.dev/vestiaire-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/vestiaire-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+vc = client.vestiaire
+res = vc.search("chanel bag", limit=12)["data"]
+print(res["market"], res["total"], res["total_capped"], res["count"], res["price_stats"])
+for it in res["items"][:3]:
+    was = it["original_price"]
+    print(it["id"], it["brand"]["name"], it["name"], it["price"]["formatted"], was and was["formatted"], it["price_drop_percent"])
+item = vc.product("74535422")["data"]
+print(item["name"], item["price"]["formatted"], item["original_price"]["formatted"], item["condition"]["name"])
+print(item["measurements_text"], item["authentication"]["included"])
+s = item["seller"]
+print(s["segment"], s["country_iso"], s["products_sold"], s["products_listed"], s["sales_history"])
+sold = vc.sold("hermes birkin", limit=12)["data"]
+print(sold["total"], [(i["name"], i["price"]["formatted"]) for i in sold["items"][:2]])
+seller = vc.seller("19199976")["data"]
+print(seller["segment"], seller["badges"], seller["products_sold"], seller["products_listed"], seller["followers"])
+cats = vc.categories("women")["data"]
+print([(t["top_category_id"], t["name"], t["count"]) for t in cats["universes"][0]["top_categories"][:3]])
+print([s["text"] for s in vc.suggestions("birk")["data"]["suggestions"][:3]])
+```
+
+Captured in December 2026 on the US market (USD): "chanel bag" reached
+Vestiaire Collective's count of 10,000 results (`total_capped` true) with
+listed prices from 105 to 95,300 USD. Its second row, a Chanel
+Timeless/Classique leather crossbody bag (item 74535422), showed 987 USD
+against the seller's own earlier price of 1,313 USD, a price drop of 25% as
+shown. That item was graded "Good condition", measured width 7.3 in, height
+4 in and depth 1.2 in, and `authentication.included` was false (the page
+offered it as an option at checkout). Its seller was a private (C2C) seller
+in the US, returned by id only, with 149 products sold and 45 listed, and a
+six-month record of 163 sold, 156 shipped and 7 cancelled. "hermes birkin"
+returned 689 sold listings still shown, led by a Birkin 25 leather bag at
+16,903 USD (the listing's last price as shown). Seller 19199976, a business
+(B2C) seller in Germany with the pro and direct-shipping badges, showed
+14,231 products sold, 7,277 listed and 25,235 followers. The women's category
+tree had 5 top categories, 52 categories and 144 subcategories, led by
+clothing (209,937 listings counted, for sale and sold) and bags (96,955);
+"birk" suggested birkin, birkin 25 and birkenstock. Failed calls and refused
+inputs are not charged; a not-found is charged.
+
+### 202. Online auction marketplace -- eBid listings, ended listings, sellers and stores
+
+eBid (ebid.net, the online auction and fixed-price marketplace, founded in
+the UK). One shared listing pool served through 23 country sites and the
+`eu` hub, chosen per call with `country` (default `uk`); translated sites
+answer in their own language, and every answer echoes `country` and `site`
+(code, name, currency, language). Prices are returned as shown by eBid in
+the seller's currency, with eBid's own estimate in the site currency when
+the seller lists in another one (`converted`, `price_estimate`). Search
+live listings (59 a page, eBid's own `total`, 9 sorts) filtered by category,
+condition, price range in the site currency, buy-now only, item location,
+postcode and distance, seller feedback score and description match; ended
+listings (`completed`); one listing, live, ended or sold, with its bid
+history (time and amount only) and the sale outcome as shown (method, date
+and amount); the category tree with live listing counts; a member's public
+profile, feedback (50 a page) and live listings; one store with its
+listings; store search by name or owner and the store directory; and a
+site's home page (featured, closing soon, new listings, and recently sold
+on the uk and us sites only). Ended is not sold: eBid's ended list includes
+listings that closed unsold, and a listing that ended with 0 bids did not
+sell; open it with `listing` for its bids and the sale outcome. Bidder,
+buyer and asker usernames are never returned, feedback never names the
+other party, and profiles carry no town or profile text. eBid runs a
+developer portal that needs registration and a token. Namespace `ebid`, 10
+endpoints: `search`, `completed`, `listing`, `categories`, `seller`,
+`seller_feedback`, `seller_listings`, `store`, `stores`, `home`. Credits: 1
+per call. The request timeout is raised to at least 180s. See the [eBid API
+page](https://scavio.dev/ebid-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/ebid-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+eb = client.ebid
+res = eb.search("lego", sort="price_asc")["data"]
+print(res["site"]["currency"], res["total"], res["page_size"], res["pages"])
+print([(c["name"], c["category_id"], c["count"]) for c in res["categories"][:3]])
+for it in res["items"][:2]:
+    price = it["buy_now_price"] or it["bid_price"]
+    print(it["listing_id"], it["title"], price["text"], price["converted"], it["shipping"]["text"])
+ended = eb.completed("lego")["data"]
+print(ended["total"], ended["sort"])
+for it in ended["items"][:2]:
+    print(it["title"], it["price"]["text"], it["price_estimate"]["text"], it["closed_at"])
+item = eb.listing("230666573")["data"]
+print(item["status"], item["title"], item["bid_price"]["text"], item["bid_price"]["estimate"]["text"])
+print(item["bids"], item["reserve_text"], item["condition_text"], item["item_location"], item["views"])
+print(item["shipping"]["services"][0]["text"], item["bid_history"], item["sale"])
+seller = eb.seller("gusfirefly", country="us")["data"]
+print(seller["feedback_score"], seller["positive_percent"], seller["positive"], seller["neutral"], seller["negative"])
+print(seller["account_status"], seller["member_since"], seller["listings_running"], seller["seller_country"])
+fb = eb.seller_feedback("gusfirefly", country="us")["data"]
+print(fb["page_size"], fb["has_more"], [(f["rating"], f["role"], f["comment"]) for f in fb["items"][:2]])
+store = eb.store("CoinOtter")["data"]
+print(store["name"], store["total"], [(c["name"], c["count"]) for c in store["store_categories"][:2]])
+cats = eb.categories("coins-banknotes")["data"]
+print(cats["name"], cats["category_id"], cats["total_listings"], [(c["name"], c["count"]) for c in cats["subcategories"][:2]])
+```
+
+Captured in December 2026: on the uk site (GBP) "lego" counted 1,276 live
+listings (59 a page, 22 pages), with Toys & Hobbies (category 17, 680
+listings) leading the category counts. A Star Wars AT-AT building guide
+showed a buy-now price of £14.65, eBid's estimate converted from the
+seller's currency (`converted` true), with free shipping. "lego" ended
+listings numbered 375, newest closed first; the first two, closed on 5
+December 2026, were priced US$29.00 and US$45.00 by their seller with eBid's
+estimates of £22.36 and £34.69 (ended, not necessarily sold). Listing
+230666573, an Australian 1935 one penny coin, was live at a bid price of
+A$0.45 (about £0.23) with 0 bids, No Reserve, Used, located in Australia,
+104 views and Economy Air shipping to the United Kingdom at A$6.50 (£3.32);
+its bid history was empty and it had no sale. On the us site, member
+gusfirefly showed a feedback score of 27,718 at 100% positive (27,763
+positive, 43 neutral, 45 negative), the PLATINUM tier, member since 8
+November 2010, 266 listings running and the United States as country; the
+newest feedback rows were positive with the member as SELLER. Store
+CoinOtter listed 322 items under its own categories (Farthing 78, Penny
+97), and the Coins & Banknotes category (642) counted 31,871 live listings,
+Banknotes 1,720 of them. Failed calls and refused inputs are not charged; a
+not-found is charged.
+
+### 203. Fixed-price marketplace -- Bonanza listings, sold listings, booths and coupons
+
+Bonanza (bonanza.com, the US fixed-price marketplace; no auctions). Prices
+are returned in USD as shown by Bonanza; with `currency` (CAD, GBP, EUR,
+MXN, AUD, BRL or INR) Bonanza's own display conversion is returned at the
+rate it states (`currency.rate_usd`), labelled as converted. Search listings
+by keyword and / or category (60 a page plus the Featured rows Bonanza
+places on top, flagged `featured`; 5 sorts; price range, free shipping and
+item-specific `traits` filters); listings sold within the last year
+(`sold`, the price shown on the sold listing; Bonanza shows no sale date,
+so none is returned); the refinements Bonanza shows (`filters`: categories,
+item specifics and price ranges with counts); one listing with condition,
+stock, item specifics, shipping, variations, the seller's booth and, with
+`include_description`, the seller's description as plain text; the
+category list and one category's listings; a seller's booth (24 listings a
+page, searchable, with an optional `include_profile`); a user's feedback
+(star counts, dated rows with the item, never the buyer's name); search box
+suggestions; and coupons (`deals`: the coupons page, or listings that carry
+a seller coupon). With a price range, free shipping or traits Bonanza
+serves only page 1 (`first_page_only` true, `has_more` false), and some
+categories serve only page 1 as well. `ebay_price_stated_by_seller` is the
+price the seller states the item sells for on eBay, as Bonanza shows it;
+Bonanza does not check it. A booth's feedback figure includes ratings
+imported from other marketplaces (`feedback.imported_from_other_sites`).
+Avatars, contact links and buyer or reviewer names are never returned, and
+emails and phone numbers in free text are replaced by `[removed]`.
+Bonanza's API needs developer registration. Namespace `bonanza`, 10
+endpoints: `search`, `sold`, `filters`, `listing`, `categories`,
+`category`, `booth`, `seller_feedback`, `suggestions`, `deals`. Credits: 1
+per call; `listing` with `include_description` and `booth` with
+`include_profile` 2. The request timeout is raised to at least 180s. See
+the [Bonanza API
+page](https://scavio.dev/bonanza-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/bonanza-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+bz = client.bonanza
+res = bz.search("nintendo switch", sort="price_asc")["data"]
+print(res["total"], res["page_size"], res["total_pages"], res["featured_count"], res["first_page_only"])
+for it in [i for i in res["items"] if not i["featured"]][:2]:
+    print(it["listing_id"], it["title"], it["price"], it["shipping"]["text"])
+sold = bz.sold("pokemon")["data"]
+print(sold["total"], sold["sold_note"])
+print([(it["title"], it["price"]) for it in sold["items"][:2]])
+filters = bz.filters("nintendo switch")["data"]
+print([(t["name"], t["trait_id"], len(t["values"])) for t in filters["traits"][:3]])
+item = bz.listing("776539556", include_description=True)["data"]
+print(item["status"], item["price"], item["price_range"], item["condition"], item["stock_text"])
+print(item["shipping"]["text"], item["ebay_price_stated_by_seller"], item["bcredits_price"])
+print(item["seller"]["booth"], item["seller"]["user_id"], item["seller"]["transactions"], item["description_status"])
+booth = bz.booth("RetroGamersUS", query="zelda", include_profile=True)["data"]
+print(booth["total"], booth["feedback_count"], booth["membership"], booth["profile"]["joined"])
+fb = bz.seller_feedback("32059770")["data"]
+print(fb["feedback"], fb["stars"]["5"], [(r["rating"], r["left_by"], r["date"]) for r in fb["rows"][:2]])
+cat = bz.category("139973", sort="newest")["data"]
+print(cat["total"], cat["total_pages"], cat["count"], cat["featured_count"])
+print(bz.suggestions("kitchenaid")["data"]["terms"][:3])
+deals = bz.deals()["data"]
+print(deals["mode"], deals["coupon_count"], [(c["discount"], c["booth"]) for c in deals["coupons"][:2]])
+```
+
+Captured in December 2026: "nintendo switch" sorted by price counted 765
+listings (60 a page, 13 pages) with 8 Featured rows on top; the first
+organic rows were priced $2 (calculated shipping) and $3.43 ($7.49
+shipping) as shown by Bonanza. "pokemon" returned 61 listings sold in the
+last year, the first two shown sold at $478 and $567, with no sale dates.
+The "nintendo switch" filters listed item specifics such as Color, Brand
+and Model. Listing 776539556, a Super Nintendo game, was available at
+$29.99 (variations $29.99 - $36.99), Brand New, 999 in stock, $5.50 via
+USPS Ground Advantage; the seller stated a $32.99 eBay price and Bonanza
+showed a bCredits price of $26.99; booth RetroGamersUS showed 2,070 Bonanza
+transactions. That booth had 35 listings matching "zelda", a feedback
+figure of 3,146 (2,983 of them imported from other marketplaces, 164 on
+Bonanza), Bonanza Gold Pro Member, joined 3 May 2018; 3,128 of its ratings
+were five stars. Category 139973 (Video Games) counted 18,527 listings
+over 167 pages. "kitchenaid" suggested kitchenaid dishwasher control and
+kitchenaid food processor, and the coupons page featured 10 coupons across
+18 categories, such as $1 off and 10% off. Failed calls and refused inputs
+are not charged; a not-found is charged.
+
+### 204. Music database and record marketplace -- Discogs releases, marketplace listings and sellers
+
+Discogs (discogs.com, the music database and record marketplace for
+vinyl, CDs and cassettes; one global site, visitor figures in USD as shown
+by Discogs). Search the Discogs database (25 a page; `type` all, release,
+master, artist or label, with format, genre, style, country, year and
+decade filters; search rows carry no prices); one release with its
+tracklist, formats, labels and catalogue numbers, identifiers, credits,
+have / want counts, rating, the marketplace's for-sale count and lowest
+price, and the release page's Statistics box as shown by Discogs (last sold
+date and the lowest / median / highest sold price; the full sales history
+needs a Discogs login and is not returned); one master release with the
+first 40 of its versions (`versions_total` gives the full count); one
+artist or label with its profile and the first 25 of its discography
+(`discography_total` / `releases_total` give the full count; a label keeps
+the business contacts Discogs lists); the marketplace offers for one
+release (25, 50, 100 or 250 a page, filtered by ships-from country, media
+grade or seller currency), each in the seller's own currency with the
+"about $X" USD figure Discogs shows, media and sleeve condition, ships-from
+country and the seller's public username, id and rating; one marketplace
+listing; a marketplace search across every seller (the first 25 listings
+only, with the total, facets and price buckets; later pages are not
+available); a seller's storefront (rating, payment methods, ships-from
+country, inventory, listings, and the business name and registration id
+when Discogs shows a Business Seller block); and a seller's feedback (3 /
+6 / 12-month counts, rating, comment and dates, filterable by rating).
+Buyer names, avatars, seller locations and seller terms are never
+returned. Discogs runs a developer API that needs a registered app for most
+uses, with per-minute limits. Namespace `discogs`, 10 endpoints: `search`, `release`, `master`,
+`release_listings`, `listing`, `marketplace_search`, `artist`, `label`,
+`seller`, `seller_feedback`. Credits: 1 per call. The request timeout is
+raised to at least 180s. See the [Discogs API
+page](https://scavio.dev/discogs-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/discogs-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+dg = client.discogs
+res = dg.search("nirvana nevermind", type="release", format="Vinyl")["data"]
+print(res["total"], res["total_pages"], res["per_page"])
+for r in res["results"][:2]:
+    print(r["release_id"], r["title"], r["released"], r["country"], r["labels"][0]["catalog_number"])
+rel = dg.release("249504")["data"]
+print(rel["title"], rel["country"], rel["released"], rel["community"]["have"], rel["community"]["want"])
+print(rel["statistics"])
+print(rel["marketplace"]["for_sale_count"], rel["marketplace"]["lowest_price"])
+offers = dg.release_listings("249504", sort="price_asc")["data"]
+print(offers["total"], offers["has_more"])
+for o in offers["listings"][:2]:
+    print(o["price"], o["currency"], o["media_condition"], o["ships_from"], o["about_total_usd"])
+master = dg.master("13814")["data"]
+print(master["title"], master["versions_total"], master["versions_count"], master["marketplace"]["lowest_price"])
+item = dg.listing("3742297405")["data"]
+print(item["price"], item["currency"], item["shipping"]["price_usd"], item["media_condition"], item["ships_from"])
+print(item["release"]["title"], item["release"]["released"], item["seller"]["username"])
+market = dg.marketplace_search("miles davis kind of blue", format="Vinyl", sort="price_asc")["data"]
+print(market["total"], market["count"], market["more_on_discogs"], market["price_buckets"][:2])
+artist = dg.artist("125246")["data"]
+print(artist["name"], artist["discography_total"], artist["discography_count"], artist["marketplace"]["for_sale_count"])
+label = dg.label("281")["data"]
+print(label["name"], label["releases_total"], label["releases_count"], label["parent_label"]["name"])
+seller = dg.seller("recordsale-de")["data"]
+print(seller["rating_percent"], seller["ratings_count"], seller["inventory_total"], seller["business_name"])
+fb = dg.seller_feedback("decks.de")["data"]
+print(fb["counts"], fb["recent"]["negative"], [(r["rating"], r["feedback_date"]) for r in fb["feedback"][:2]])
+```
+
+Captured in December 2026: "nirvana nevermind" as vinyl releases counted
+297 results over 12 pages. Release 249504, the 1987 UK 7" of Never Gonna
+Give You Up, showed 4,200 have and 598 want, 117 copies for sale from
+$0.65, and a Statistics box of lowest $0.45, median $2.58 and highest
+$11.69 sold, as shown by Discogs; its 118 offers sorted by price started at
+GBP 0.50 (Very Good, ships from the United Kingdom, about $42.21 with
+shipping as shown by Discogs) and SEK 10. Master 13814 (Nevermind) had 893
+versions, of which the first 40 are returned, with a lowest price of $0.50.
+Listing 3742297405 was a 1969 German release of Can's Monster Movie at
+EUR 6,585.60 in Good condition, shipped from Germany. The marketplace
+search for "miles davis kind of blue" on vinyl counted 2,742 listings and
+returned the first 25. Artist 125246 (Nirvana) had 130 main releases (the
+first 25 returned) and 22,839 items for sale; label 281 (Blue Note) had
+19,846 releases under Capitol Music Group. Seller recordsale-de showed a
+99.8% rating from 399,558 ratings and 1,364,066 items, as the business
+recordsale & musicberlin GmbH; seller decks.de had 36,269 ratings (38
+negative, 7 of them in the last 12 months). Failed calls and refused
+inputs are not charged; a not-found is charged.
+
+### 205. Live-shopping marketplace -- Whatnot listings, live shows and sellers
+
+Whatnot (whatnot.com, the live-shopping marketplace: live auction shows
+and buy it now listings). Every list is the first page only, because
+Whatnot loads more by scrolling and has no page parameter; narrow with
+filters, sorts or price bands instead. Search listings by keyword (24 a
+page; sorts relevance, price_asc, price_desc, newest; filters
+buying_format, price_min / price_max, condition, category, ship_from,
+premier_shop) with Whatnot's total (counts stop at 600,000 for very broad
+queries and `total_note` says so) and facets; `country` us (default), gb,
+ca, de, au, fr, nl or at reads `search` and `listing` as a visitor in that
+market. Prices are in the listing's own currency, as shown by Whatnot (USD,
+GBP, CAD, EUR or AUD); Whatnot does not convert them for price sorts or
+filters. In another market only the default best-match order puts that
+market's local sellers first; with an explicit sort rows come from all
+sellers, many of them in USD. One listing with its price, price type
+(starting price for an auction, buy it now price), condition, attributes,
+the show it is sold in, the seller and more of the seller's listings
+(shipping cost is not returned: Whatnot prices it for a buyer address).
+Live shows by keyword (live or upcoming, sorted by Whatnot's
+recommendation or viewers, filtered by category tag ids); one category's
+shows (live first, then upcoming, with `live_count` / `upcoming_count`);
+one show (title, status, start time, viewers, tags, and its shop's first
+items with flash-sale and giveaway counts); Whatnot's top-level categories
+with subcategories and show counts. A seller profile (rating, review
+count, followers, sold count, average ship days, Premier Shop, badges,
+live now; display name and bio only for accounts Whatnot marks as business
+sellers), a seller's shop (the first 20 listings with facets), a seller's
+latest reviews (overall, shipping, packaging and accuracy ratings, text,
+seller response and date; reviewers are never returned) and a seller
+search by username (accounts without sales are left out). Bidder, buyer,
+reviewer, viewer and chat names, avatars and pickup addresses are never
+returned. Live bids, timers and winners are shown only to signed-in
+viewers, and sold prices and price history are not shown to visitors, so
+none of them is returned. Whatnot's own Seller API covers a seller's own
+data, uses a per-seller token and is not accepting new applicants. Namespace `whatnot`, 10 endpoints: `search`,
+`listing`, `shows`, `category_shows`, `show`, `categories`, `seller`,
+`seller_shop`, `seller_reviews`, `seller_search`. Credits: 1 per call;
+`search` and `listing` with `country` set to another market (gb, ca, de,
+au, fr, nl or at) 2. The request timeout is raised to at least 180s. See
+the [Whatnot API
+page](https://scavio.dev/whatnot-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/whatnot-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+wn = client.whatnot
+res = wn.search("charizard", sort="price_desc", buying_format="auction")["data"]
+print(res["market"], res["total"], res["count"], res["has_more"])
+for it in res["items"][:2]:
+    print(it["title"], it["format"], it["price"], it["price_type"])
+item = wn.listing("TGlzdGluZ05vZGU6MjY5MjIwMDYwNg==")["data"]
+print(item["title"], item["format"], item["price"], item["condition"], item["accepts_offers"])
+print(item["attributes"], item["seller"]["rating"], item["seller"]["review_count"], len(item["more_from_seller"]))
+shows = wn.shows("jordan", status="upcoming")["data"]
+print(shows["live_total"], shows["upcoming_total"], shows["count"])
+cat = wn.category_shows("pokemon_cards")["data"]
+print(cat["category"]["label"], cat["category"]["tag_id"], cat["live_total"], cat["upcoming_total"], cat["live_count"])
+show = wn.show("21a2274f-7e60-4982-abb0-f808b6aa220f")["data"]
+print(show["status"], show["viewers"], show["categories"], show["shop"]["total"], show["shop"]["count"])
+for c in wn.categories()["data"]["categories"][:2]:
+    print(c["name"], c["label"], c["tag_id"], c["show_count"], len(c["subcategories"]))
+seller = wn.seller("clovrcards")["data"]
+print(seller["display_name"], seller["rating"], seller["review_count"], seller["followers"], seller["sold_count"])
+shop = wn.seller_shop("clovrcards")["data"]
+print(shop["total"], shop["count"], [(i["title"], i["price"]) for i in shop["items"][:1]])
+reviews = wn.seller_reviews("clovrcards")["data"]
+print(reviews["total"], [(r["overall"], r["shipping"], r["reviewed_at"]) for r in reviews["reviews"][:2]])
+found = wn.seller_search("sneakers")["data"]
+print(found["count"], found["accounts_left_out"], [(s["followers"], s["sold_count"], s["rating"]) for s in found["sellers"][:2]])
+```
+
+Captured in December 2026 as a US visitor: "charizard" auction listings
+sorted by price, highest first, counted 511 matches and returned the first
+24; the top starting price was JPY 10,800,000 for a graded Crystal
+Charizard card, ahead of rows at USD 12,000, each in its seller's currency
+as shown by Whatnot. Listing 2692200606, a used pair of Jordan 1 Low in
+size 14M, was buy it now at USD 949 with offers accepted, from a seller
+rated 4.8 over 7,918 reviews, with 10 more of the seller's listings.
+Upcoming shows for "jordan" counted 4,970 (127 live). The pokemon_cards
+category (tag 907, under Trading Card Games) had 435 live and 88,691
+upcoming shows, and its first page was 24 live shows. The show
+21a2274f-7e60-4982-abb0-f808b6aa220f was live with 111 viewers, its shop
+holding 404 items (the first 24 returned, 6 of them flash sales). The
+categories endpoint listed 24 top-level categories, the first Women's
+Fashion with 61,519 shows and 21 subcategories. The business seller
+clovrcards (Clovr Cards) showed a rating of 5 from 31,690 reviews, 236,269
+followers and 126,054 items sold; its shop held 32 listings (the first 20
+returned) and its reviews returned the latest 24 of 31,690, without
+reviewer names. A seller search for "sneakers" returned 23 sellers and
+left out 1 account without sales. Failed calls and refused inputs are not
+charged; a not-found is charged.
+
+### 206. Menswear resale -- Grailed listings, sold prices, sellers and designers
+
+Grailed (grailed.com, the menswear and womenswear resale marketplace for
+designer, streetwear and vintage clothing; one global storefront, prices
+in US dollars as shown by Grailed). Search listings for sale (40 a page,
+pages 1-25, 1,000 results per query as on Grailed; sorts most_relevant,
+latest_activity, new, heat, price_asc, price_desc; filters designers,
+category, size, condition, department, strata, location (ships from),
+badges and price_min / price_max) with Grailed's total, facets and price
+range. One listing (by `listing_id` or `url`) with its price, earlier
+prices, size, condition, designers, category, photos, the shipping price
+per buyer region and the seller's public stats; on a sold listing
+`sold_price` and `sold_shipping_price` as shown by Grailed, and the
+seller rating left on it without who left it. Up to 30 similar listings.
+A seller's rated sales, newest first, 25 a page: rating, note and tags,
+date and the listing with `sold_price_incl_shipping` as the feed shows
+it; sales without a rating do not appear. A seller's public stats (by
+`seller_id`, `listing_id` or `url`; by `seller_id` the seller needs at
+least one rated sale, otherwise a charged 404 asks for a `listing_id`)
+and a seller's listings for sale (the first 30 and the total; there is
+no next page). A designer's page (bio, followers, total and the first 40
+listings; designer pages ignore sort, so use `search` with `designers`
+for other orders and deeper pages), a category page (total and the first
+40 listings), Grailed's designer directory (7,315 designers, filtered by
+`query`) and the category tree with size charts. Sellers are returned by
+id and username with their public stats; real names, avatars, addresses,
+payment details, buyer identities and listing descriptions are never
+returned. Keyword search of sold listings and seller profile pages need
+a Grailed sign-in and are not available. Grailed has no public API. Namespace `grailed`, 10 endpoints: `search`,
+`listing`, `similar`, `seller_sales`, `seller`, `seller_listings`,
+`designer`, `category`, `designers`, `categories`. Credits: 1 per call;
+`search` pages 6-10 2, 11-15 3, 16-20 4 and 21-25 5; `seller_listings` by
+`seller_id` 2 (by `listing_id` or `url` 1). The request timeout is raised
+to at least 180s. See the [Grailed API
+page](https://scavio.dev/grailed-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/grailed-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+gr = client.grailed
+res = gr.search("rick owens geobasket", sort="price_asc")["data"]
+print(res["total"], res["total_pages"], res["count"], res["has_more"], res["price_range"])
+for it in res["items"][:2]:
+    print(it["title"], it["price"], it["designer_names"], it["size"], it["condition"], it["location"])
+item = gr.listing(106008416)["data"]
+print(item["title"], item["status"], item["price"], item["sold_price"], item["sold_shipping_price"])
+print(item["condition"], item["shipping"]["us"], item["seller"]["rating_average"], item["seller"]["rating_count"])
+similar = gr.similar(114379905)["data"]
+print(similar["count"], [(i["title"], i["price"]) for i in similar["items"][:2]])
+sales = gr.seller_sales(11211389)["data"]
+for s in sales["sales"][:2]:
+    print(s["rating"], s["tags"], s["rated_at"], s["listing"]["title"], s["listing"]["sold_price_incl_shipping"])
+seller = gr.seller(listing_id=114379905)["data"]["seller"]
+print(seller["location"], seller["sold_count"], seller["rating_average"], seller["rating_count"], seller["badges"])
+shop = gr.seller_listings(listing_id=114379905)["data"]
+print(shop["total"], shop["count"], [(i["title"], i["price"]) for i in shop["items"][:2]])
+designer = gr.designer("rick-owens")["data"]
+print(designer["designer"]["name"], designer["follower_count"], designer["total"], designer["count"])
+cat = gr.category("low-top-sneakers")["data"]
+print(cat["category"]["category_paths"], cat["total"], cat["count"], cat["facets"]["designers"][:3])
+print(gr.designers("margiela")["data"]["designers"])
+tree = gr.categories()["data"]
+print(tree["count"], [(c["path"], len(c["subcategories"])) for c in tree["categories"][:3]])
+print(tree["size_charts"]["footwear"][0])
+```
+
+Captured in December 2026: "rick owens geobasket" sorted by price,
+lowest first, counted 1,152 listings for sale over 25 pages of 40, priced
+from USD 162 to USD 14,321; the first was a worn pair in size 8 at USD
+162, shipping from Asia. Listing 106008416, an Eastpak x Walter Van
+Beirendonck mini bag in new condition, was sold: `sold_price` USD 220 and
+`sold_shipping_price` USD 39 as shown by Grailed, from a seller rated 5
+over 48 ratings. Listing 114379905 had 30 similar listings, the first two
+Maison Margiela Replica GAT low tops at USD 699. The rated sales of seller
+11211389 returned 25 a page, newest first; the first was that same bag at
+USD 259 with shipping included as the feed shows it, rated 5 with the
+tags item-as-described and fast-shipper, without who left the rating. The
+seller of listing 114379905 showed 5,845 sales and a 4.9 average over
+2,328 ratings, and its listings for sale returned the first 30 of 3,421
+(the listing passed is left out of both). The rick-owens designer page
+counted 59,345 listings for sale and 1,320,163 followers and returned the
+first 40; the low-top-sneakers category counted 313,215, with Nike first
+in the designer facet at 39,381. "margiela" matched 1 of 7,315 designers
+(Maison Margiela, 48,462 listings), and the category tree held 14
+top-level categories (6 menswear, 8 womenswear) with their size charts.
+Failed calls and refused inputs are not charged; a not-found is charged.
+
+### 207. Women's clothing resale -- Curtsy listings, brands, closets and seller reviews
+
+Curtsy (curtsyapp.com, the US women's clothing resale app; US listings,
+prices in US dollars as shown by Curtsy). Search listings for sale by
+keywords (24 a page, pages 1-100; sorts featured, recent, popularity,
+price_asc, price_desc; optionally within a `category` path or up to 5
+`brand_id`s; filters size, shoe_size, pant_size, color, price_min /
+price_max, nwt, free_shipping, occasion, formality, length and sleeve). A
+brand name in the keywords opens that brand's page, reported as
+`page_type` and `redirected_to`. One brand's, one category's or one of
+Curtsy's editorial collections' listings with the same sorts and pages.
+Curtsy shows no totals: `has_more` is true when a page came back full or
+nearly full (20 or more), because Curtsy leaves out listings that sold
+after the page was built. One listing (by `id` or `url`) with `price`,
+`price_with_fees` (the price with Curtsy's buyer fee, as shown by
+Curtsy), `buyer_fee`, `retail_price` (as entered on the listing),
+`shipping_price`, condition, size, brand, category, badges, images and
+the seller's public stats; `include_comments=True` adds the comments
+(text and date only). Up to 50 similar listings. A seller's closet (the
+listings for sale, 50 a page, and the public stats) and all the reviews
+Curtsy shows for a seller in one answer (rating, label, text, date,
+shipped label, compliments and problems; reviews Curtsy marks private
+are dropped and counted in `private_dropped`). Curtsy's brand directory
+(about 5,000 brands, by letter), the category tree (3 levels), search
+suggestions and trending searches. Every seller is a private individual:
+only the seller id and the closet's public stats (joined, last seen,
+sales, purchases, positive ratings, time to ship, response time, loves,
+item and review counts) are returned, never a name, handle, photo,
+birthday, bio or body measurement, and never who wrote a review or a
+comment. Sold listings and sold prices are not shown on Curtsy without
+an account and are not available. A price sort on the largest brands can
+take Curtsy over a minute and ends in an uncharged 502; recent,
+popularity and featured answer in seconds. Curtsy publishes no public
+API. Namespace `curtsy`, 12 endpoints: `search`,
+`product`, `similar`, `brand`, `category`, `collection`, `closet`,
+`seller_reviews`, `brands`, `categories`, `suggestions`, `trending`.
+Credits: 1 per call; `product` with `include_comments` 2 (1 when the
+comments do not answer, `comments_read` false). The request timeout is
+raised to at least 180s. See the [Curtsy API
+page](https://scavio.dev/curtsy-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/curtsy-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+ct = client.curtsy
+res = ct.search("red dress", sort="price_asc")["data"]
+print(res["page_type"], res["redirected_to"], res["count"], res["has_more"])
+for it in res["items"][:2]:
+    print(it["id"], it["price"], it["shipping_price"], it["size"], it["seller_id"])
+item = ct.product("XKLVmgckr0", include_comments=True)["data"]
+print(item["title"], item["condition"], item["size"], item["brand"]["name"])
+print(item["price"], item["price_with_fees"], item["buyer_fee"], item["retail_price"], item["shipping_price"])
+print(item["badges"], item["seller"]["seller_id"], item["seller"]["positive_ratings"], item["comments_read"])
+similar = ct.similar("XKLVmgckr0")["data"]
+print(similar["count"], [(i["title"], i["price"], i["price_with_fees"]) for i in similar["items"][:2]])
+brand = ct.brand("free-people")["data"]
+print(brand["brand"]["name"], brand["count"], brand["has_more"])
+print([(i["price"], i["price_with_fees"]) for i in brand["items"][:2]])
+cat = ct.category("/footwear", size="8")["data"]
+print(cat["category"]["name"], cat["size_filter"], cat["filters"]["shoe_size"], len(cat["subcategories"]))
+col = ct.collection("NJWfxwpxrH", slug="hiking-layers")["data"]
+print(col["collection"]["name"], col["collection"]["curated_by_curtsy"], col["count"])
+closet = ct.closet("0C7Dv1HWNQ")["data"]
+s = closet["seller"]
+print(s["joined"], s["sales"], s["positive_ratings"], s["time_to_ship"], closet["count"], closet["has_more"])
+reviews = ct.seller_reviews("vY8q0ubhYQ")["data"]
+print(reviews["review_count"], reviews["count"], reviews["private_dropped"])
+for r in reviews["reviews"][:2]:
+    print(r["rating"], r["rating_label"], r["date"], r["shipped_label"])
+brands = ct.brands("f")["data"]
+print(brands["total_brands"], brands["count"], [(b["name"], b["route"]) for b in brands["brands"][:3]])
+tree = ct.categories()["data"]
+print(tree["top_level"], tree["count"], [c["path"] for c in tree["categories"][:3]])
+print([(s["type"], s["text"]) for s in ct.suggestions("lulu")["data"]["suggestions"][:4]])
+print(ct.trending()["data"]["searches"])
+```
+
+Captured in December 2026: "red dress" opened Curtsy's /style/red-dress
+page (`page_type` search); sorted by price, lowest first, the first page
+held 24 listings from USD 1, with `has_more` true. Listing XKLVmgckr0,
+Free People barrel flare jeans in size 26 marked Never Worn, was USD 35:
+`price_with_fees` USD 39.50 with a `buyer_fee` of USD 4.50 as shown by
+Curtsy, `retail_price` USD 98.01 as entered on the listing, shipping USD
+0 and a cart_adds badge of 3; its seller, by id only, showed 97% positive
+ratings, and the comments were read. Curtsy showed 50 similar listings,
+the first two Free People barrel jeans at USD 70 (USD 77.64 and USD 77.48
+with Curtsy's buyer fee, as shown by Curtsy). The free-people brand page
+returned 24 listings with `has_more` true. The /footwear category with
+size 8 sent the size as a shoe size (`size_filter` shoe_size) and listed
+9 subcategories. The Hiking Layers collection, curated by Curtsy,
+returned 24 listings. Closet 0C7Dv1HWNQ showed a seller who joined in
+Mar 2025 with 4 sales, 100% positive ratings and 1.2 days to ship, and 15
+listings for sale on one page. For seller vY8q0ubhYQ Curtsy counted 88
+reviews: 82 were returned and 6 private ones dropped; the first two were
+rated 5 (Positive), shipped in 2 days and in 1 day, without who wrote
+them. The letter f held 176 of 5,086 brands, the category tree 14
+top-level categories and 498 in all, "lulu" returned 10 suggestions led
+by the brands lulus and lulu, and Curtsy showed 10 trending searches.
+Failed calls and refused inputs are not charged; a not-found is charged.
+
+### 208. Music gear marketplace -- Reverb listings, Price Guide, shops and reviews
+
+Reverb (reverb.com, the music gear marketplace for guitars, pedals,
+synths and pro audio; new, used and vintage). One global store priced
+for the buyer: `currency` USD (default), GBP, EUR, JPY, AUD or CAD,
+`shipping_region` the buyer's country as a 2-letter code (default the
+Continental U.S.; a multi-country region is refused) and `language` en,
+de, fr, es, it or ja (Reverb's condition names and filter labels only;
+listing titles stay as the seller wrote them). Prices, shipping and
+totals are Reverb's own for that buyer, and the market is echoed back.
+Search listings by keywords or filters (condition, `make`,
+`product_type` and `category`, price and year range, `item_region`,
+`country_of_origin`, deals, on sale, free shipping, accepts offers, local
+pickup, Preferred Sellers, handmade and the facet filter tokens; sorts
+best_match, newest, price_low, price_high), 60 a page up to 166 pages
+(about 9,960 results per search, as on Reverb), with facets. Listings a
+seller promoted are flagged `bumped`; Reverb mixes them into each page,
+so a page can hold more rows than `total` counts. `sold=True` lists the
+listings Reverb shows as sold, with the list price as shown and no sale
+date. One listing (by `id` or `url`) with the price in the buyer
+currency, condition, specs, shipping, views and watchers, the seller's
+description and the shop; a sold or ended listing answers `live` false.
+A catalog product (by `slug` or `url`) with its Price Guide ids, and the
+live listings of that product (30 a page, sorted in Reverb's own order).
+Reverb's Price Guide: products by name, the estimated value (low,
+middle and high, now and 30 days ago) per used condition, completed
+sales (date, condition and price, no buyer or seller) and monthly
+averages, always Reverb's estimated value as shown by Reverb, never
+Scavio's. A shop by storefront `slug` (business shops also name, city,
+region and description), its listings (`status` live, sold or all; sold
+returns sold and ended listings together, as the shop page mixes them,
+with the list price as shown and no sale date), the feedback its owner
+received (rating, message, date, item title, role) and the reviews of a
+catalog product (title, text, rating, date, helpful votes, verified
+purchase). Search suggestions, Reverb's brand directory (A to Z, about
+995 makes; `slug` is the `make` filter) and the category tree with
+listing counts for the shipping region. Private shops are returned by
+shop id and storefront slug only: never a shop name, city or
+description, and never an avatar or who left feedback or a review. Not
+available: the nearest sort (it needs the buyer's location), feedback by
+shop id and the Price Guide by product slug (`product` returns the Price
+Guide ids). Reverb's API needs developer registration and an API key. Namespace `reverb`, 15 endpoints: `search`,
+`listing`, `product`, `product_listings`, `price_guide_search`,
+`price_guide`, `price_guide_transactions`, `price_guide_history`, `shop`,
+`shop_listings`, `seller_feedback`, `product_reviews`, `suggestions`,
+`brands`, `categories`. Credits: 1 per call; `listing` 2 (1 for a sold
+or ended listing), `shop` 2, `seller_feedback` 2, `product_reviews` 2 by
+`slug` or `url` (1 by `product_id`). The request timeout is raised to at
+least 180s. See the [Reverb API
+page](https://scavio.dev/reverb-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/reverb-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+rv = client.reverb
+res = rv.search("fender stratocaster", condition="used", sort="price_low")["data"]
+print(res["total"], res["total_pages"], res["count"], res["has_more"], res["currency"])
+for it in res["listings"][:2]:
+    print(it["listing_id"], it["price"], it["condition"]["label"], it["bumped"], it["shop"]["business"])
+item = rv.listing(95766244)["data"]
+print(item["live"], item["title"], item["condition"]["label"], item["price"], item["original_price"])
+print(item["price_ribbon"], item["shipping"][0]["price"], item["price_guide_id"])
+print(item["shop"]["name"], item["shop"]["business"], item["shop"]["rating_percent"])
+product = rv.product("boss-ds-1-distortion")["data"]
+print(product["product_id"], product["title"], product["year"], product["price_guide_ids"], product["reviews"])
+offers = rv.product_listings("boss-ds-1-distortion", condition="used")["data"]
+print(offers["total"], offers["count"], [(c["condition"], c["count"]) for c in offers["condition_counts"][:3]])
+pg = rv.price_guide_search("boss ds-1")["data"]
+print(pg["total"], [(p["title"], p["price_guide_ids"], p["estimated_value"]) for p in pg["products"][:1]])
+est = rv.price_guide(881)["data"]
+for e in est["estimates"][:2]:
+    print(e["condition"], e["low"], e["middle"], e["high"], e["middle_30_days_ago"], e["currency"])
+tx = rv.price_guide_transactions(881)["data"]
+print(tx["total"], [(t["date"][:10], t["condition"], t["price"]) for t in tx["transactions"][:3]])
+hist = rv.price_guide_history(881)["data"]
+print(hist["since"], hist["count"], hist["months"][0], hist["months"][-1])
+shop = rv.shop("guitarpedalshoppe")["data"]
+print(shop["name"], shop["city"], shop["business"], shop["feedback_count"], shop["rating_percent"], shop["live_listings"])
+listed = rv.shop_listings("guitarpedalshoppe")["data"]
+print(listed["status"], listed["total"], listed["count"], listed["has_more"])
+fb = rv.seller_feedback("guitarpedalshoppe")["data"]
+print(fb["total"], fb["rating_percent"], [(f["rating"], f["date"][:10], f["received_as"]) for f in fb["feedback"][:2]])
+reviews = rv.product_reviews(61)["data"]
+print(reviews["review_count"], reviews["average_rating"], reviews["ratings"][-1])
+for r in reviews["reviews"][:2]:
+    print(r["title"], r["rating"], r["helpful_votes"], r["verified_purchase"])
+print([s["query"] for s in rv.suggestions("fender jazz")["data"]["suggestions"][:3]])
+brands = rv.brands("fender")["data"]
+print(brands["total"], [(b["name"], b["slug"]) for b in brands["brands"]])
+cats = rv.categories()["data"]
+print(cats["count"], [(c["slug"], c["count"], len(c["subcategories"])) for c in cats["categories"][:2]])
+```
+
+Captured in December 2026: used "fender stratocaster", lowest price
+first, counted 18,589 listings over 166 pages for a buyer in the
+Continental U.S.; the first page held 53 listings from USD 1.99. Listing
+95766244, a Fender Stratocaster in Very Good condition, was USD 501.49
+on sale from USD 589.99 ("$88.50 off" as shown), with USD 89.99 shipping
+and Price Guide id 195788, from GuitarPedalShoppe, a business shop in
+Plymouth, MA with a 98% rating. The boss-ds-1-distortion product (id 61)
+carried Price Guide id 881 and 248 reviews averaging 4.7; 217 of its 331
+listings were used, 30 on the first page. A Price Guide search for "boss
+ds-1" found 15 products. For id 881 Reverb's estimated value, as shown
+by Reverb, was USD 42 / 47 / 52 in Mint (middle USD 54 thirty days
+earlier) and USD 35 / 40 / 44 in Excellent; the Price Guide listed
+10,534 completed sales, the newest an Excellent one at USD 50 on
+2026-12-03, and monthly averages from December 2024 (115 sales, USD
+43.91) to December 2026 (5 sales so far, USD 37.03). The
+GuitarPedalShoppe shop, a physical store, showed 11,143 feedback at 98%
+and 1,091 live listings shipping to the US (45 on the first page); its
+two newest feedback entries were rated 5, received as seller, without
+who left them. Product 61 showed 248 reviews, 197 of them 5 stars; the
+first, "A Mandatory Pedal", had 27 helpful votes. "fender jazz" returned
+7 suggestions led by "fender jazz bass v", "fender" matched 1 of 995
+makes, and the category tree held 16 root categories, the largest
+Accessories with 665,720 listings. Failed calls and refused inputs are
+not charged; a not-found is charged.
+
+### 209. Any store built on Shopify -- store, products, collections, search and recommendations
+
+Any store built on Shopify, read by its domain (`domain`, the bare
+hostname such as example.com or shop.example.com, required first on
+every endpoint; IP addresses, localhost, internal names, paths, ports
+and users are refused before any call and not charged). Scavio is not
+affiliated with Shopify; each store's own terms apply. The store's
+identity (name, city, province, country, primary currency, the countries
+it ships to, its published product and collection counts; Shopify
+reports large catalogs as 25000+), its catalog newest published first
+(up to 250 a page; `page` times `limit` at most 25,000), one product by
+`handle` or product `url` (variants with price, compare-at price,
+availability, SKU, barcode and weight), its published collections
+(`products_count` is the store's own figure and can be higher than what
+the collection lists), one collection's products in the store's default
+order or one of 8 sorts (sorted pages follow the store's theme, often 16
+to 24 rows), the store's own search (sorts, `available_only`,
+`price_min` and `price_max` in the store's currency; no total, about the
+first 1,000 results, `page` up to 100), its search-box suggestions (up
+to 10 products, collections and queries, no paging) and the products it
+recommends with one product (by `product_id` or `handle`, up to 10).
+Prices and compare-at prices as shown by the store; availability true or
+false only, never a stock count. `country` (a 2-letter code) on every
+endpoint asks for that market: the store answers in the currency it
+prices that market in, and a country the store does not serve falls back
+silently to its primary market, so read `market.currency` for what you
+got; without `country` the answer is what a visitor from the United
+States sees. A store whose storefront is a custom site answers search
+and sorted collection pages with a charged 422, and its product
+availability can be null with a note. Not a Shopify store (400),
+password protected (403), not found (404) and a catalog that cannot be
+read (422) are charged; refused inputs and failed calls are not. Reviews
+are not offered (stores run them through separate review apps).
+Shopify's Admin API needs the store owner's access, and its Storefront
+API needs a token issued by each store. Namespace `shopify`, 8 endpoints:
+`store`, `products`, `product`, `collections`, `collection_products`,
+`search`, `suggestions`, `recommendations`. Credits: 1 per call. The
+request timeout is raised to at least 180s. See the [Shopify store API
+page](https://scavio.dev/shopify-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/shopify-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+sh = client.shopify
+store = sh.store("www.leatherman.com")["data"]
+info = store["store"]
+print(info["name"], info["city"], info["country"], info["currency"], len(info["ships_to_countries"]))
+print(info["published_products"], info["published_collections_count"], store["catalog_readable"])
+latest = sh.products("shop.pbs.org", limit=5)["data"]
+print(latest["count"], latest["has_more"], latest["market"]["currency"])
+for p in latest["products"][:2]:
+    print(p["title"], p["price_min"], p["available"], p["variant_count"])
+product = sh.product("www.leatherman.com", "curl")["data"]["product"]
+print(product["id"], product["title"], product["product_type"], product["price_min"], product["available"])
+v = product["variants"][0]
+print(v["title"], v["sku"], v["barcode"], v["price"], v["available"], v["weight"], v["weight_unit"])
+cols = sh.collections("www.leatherman.com", limit=10)["data"]
+print(cols["count"], cols["has_more"], [(c["handle"], c["products_count"]) for c in cols["collections"][:3]])
+ranked = sh.collection_products("www.leatherman.com", "multi-tools", sort="price-ascending")["data"]
+print(ranked["order"], ranked["count"], ranked["has_more"])
+print([(p["title"], p["variant_title"], p["price"]) for p in ranked["products"][:3]])
+found = sh.search("www.leatherman.com", "knife")["data"]
+print(found["count"], found["has_more"], [(p["title"], p["price"]) for p in found["products"][:2]])
+hints = sh.suggestions("www.leatherman.com", "knife", limit=5)["data"]
+print([p["title"] for p in hints["products"]], [c["handle"] for c in hints["collections"]], [q["text"] for q in hints["queries"]])
+recs = sh.recommendations("www.leatherman.com", 7818495262813)["data"]
+print(recs["count"], [(p["title"], p["price"], p["available"]) for p in recs["products"][:3]])
+```
+
+Captured in December 2026, without `country`: www.leatherman.com is
+Leatherman, in Portland, US, priced in USD, shipping to 28 countries,
+with 124 published products and 74 published collections, its catalog
+readable. The newest products on shop.pbs.org (5 a page) began with the
+PBS 1970s Single Color Garment Dyed Shirt at USD 29.99 (available, 6
+variants). The Curl (product 7818495262813, a Multi-Tool) was USD 89.95
+and not available; its one variant, Stainless Steel, had SKU 832930,
+barcode 037447007521 and weighed 212.62 g. The first 10 collections
+began with adventure-gift-guide (4 products by the store's count) and
+all (120). The multi-tools collection by price-ascending gave 24
+products on page 1, led by the Leatherman Gift Card at USD 10 ($10.00),
+then Rev and Wingman at USD 44.95 and 49.95. A store search for "knife"
+gave 16 rows on page 1, led by the Skeletool KB at USD 39.95. The
+suggestions for "knife" were 3 products led by Knifeless Rebar, the
+collection folding-knife and the query "knifeless rebar". The store
+recommended 5 products with the Curl, led by Rebar at USD 99.95. Failed
+calls and refused inputs are not charged; a not-found is charged.
+
+### 210. Pop culture merchandise -- Hot Topic and BoxLunch products, store stock and reviews
+
+Hot Topic and BoxLunch (hottopic.com and boxlunch.com, one company), the
+US store, prices in USD. `brand` picks the store on every endpoint:
+`hottopic` (the default) or `boxlunch`; product, category and store ids
+are per brand. Keyword search and category pages (departments, sale and
+clearance, license and band pages; a `path` from `categories`, a
+category link or a `category_id`), up to 120 a page, in the site's six
+sorts (featured, best_sellers, new_arrivals, price_asc, price_desc,
+top_rated) with `filters` (license, band, size, gender, product type,
+color, rating, plus brand on Hot Topic or silhouette on BoxLunch; values
+from an answer's `facets`), `clearance`, `min_price` / `max_price` and
+`store_id` (items available for pickup at that store); the site menu;
+one product by `pid` or product `url` (variants with SKU, color, size,
+list price and availability, the pre-order shipping window, the
+ship-to-me line, promotions and rating); the search box's suggestions;
+the brand's stores near a US ZIP or a point (Hot Topic lists US and
+Canadian stores, BoxLunch US stores; 25, 50 or 100 miles); one product's
+availability at the stores near a ZIP or a point as the product page's
+store panel shows it (pickup today, ship to store or unavailable, In
+Stock or Low Stock, the ready time, presale and backorder flags; no unit
+counts; for apparel send the variant SKU of one size); and the newest
+reviews (up to 8) of one product with its review statistics, never the
+reviewer's name, nickname or location. `price` is the price as shown by
+Hot Topic / BoxLunch, `was_price` the struck list price shown next to
+it, `price_is_from` marks a "From" price (lowest size); `promotions` are
+the site's own text and are never applied to a price, and the site's
+price sort may not follow the promotional price. Hot Topic publishes no
+public API. Namespace `hottopic`, 8 endpoints: `search`, `category`,
+`categories`, `product`, `suggestions`, `stores`, `store_stock`,
+`reviews`. Credits: 1 per call. The request timeout is raised to at
+least 180s (reviews take 30 to 80 seconds). See the [Hot Topic API
+page](https://scavio.dev/hottopic-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/hottopic-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+ht = client.hottopic
+found = ht.search("funko")["data"]
+print(found["total"], found["count"], found["has_more"], [f["name"] for f in found["facets"]])
+for item in found["items"][:2]:
+    print(item["pid"], item["name"], item["price"], item["was_price"], item["promotions"])
+pops = ht.category("/toys-collectibles/funko/pop-vinyl/", sort="new_arrivals")["data"]
+print(pops["total"], pops["count"], [(i["name"], i["price"]) for i in pops["items"][:2]])
+menu = ht.categories(brand="boxlunch")["data"]
+print(menu["section_count"], menu["category_count"], [c["name"] for c in menu["categories"][:3]])
+product = ht.product("35215555")["data"]
+print(product["name"], product["price"], product["was_price"], product["rating"])
+print(product["max_order_quantity"], product["restrictions"], product["variant_count"])
+print([(v["sku"], v["size"], v["list_price"], v["availability"]) for v in product["variants"][:3]])
+hints = ht.suggestions("funk")["data"]
+print(hints["found"], [(s["text"], s["in"]) for s in hints["suggestions"]])
+stores = ht.stores("60601")["data"]
+print(stores["count"], [(s["store_id"], s["name"], s["distance_mi"]) for s in stores["stores"][:2]])
+stock = ht.store_stock("36606204", zip="11234")["data"]
+print(stock["count"], stock["counts"])
+for s in stock["stores"][:2]:
+    print(s["store_id"], s["name"], s["distance_mi"], s["availability"], s["stock_level"], s["ready_time"])
+reviews = ht.reviews("35215555")["data"]
+print(reviews["total_reviews"], reviews["text_reviews"], reviews["average_rating"], reviews["count"])
+print([(r["rating"], r["submitted_at"], r["verified_purchaser"]) for r in reviews["reviews"][:2]])
+```
+
+Captured in December 2026 on Hot Topic unless noted: a search for
+"funko" gave 1,410 results, 20 a page, led by the Funko Disney X Formula
+1 Pop! Rides Super Deluxe Mickey Mouse & Formula 1 Car Vinyl Figure at
+USD 34.90 with no struck price, and eight filters (gender, license,
+band, color, size, rating, brand, product type). The Pop Vinyl category
+by new_arrivals held 1,270 items; its second, the Funko Elden Ring Pop!
+Games Ranni The Witch Vinyl Figure, was USD 15.90 with two promotion
+texts as shown by Hot Topic. The BoxLunch menu had 12 sections and 619
+category links, beginning with Holiday, New and Toys & Collectibles.
+Product 35215555, the Dungeons & Dragons Hell Creature Hoodie, showed
+USD 23.60 with a struck list price of USD 58.99, a 4.6 rating, at most
+5 per order and Final Sale, No Returns; its 7 sizes each listed at USD
+58.99, XS out_of_stock and the other six online_only. The suggestions
+for "funk" were 3 of the 11 the box found, led by Funkoween in Funko.
+Within 25 miles of ZIP 60601 there were 8 Hot Topic stores, nearest
+Lincolnwood Town Center (store 0585) at 9.89 miles. Product 36606204
+within 50 miles of ZIP 11234 was at 19 stores: 16 pickup today, none
+ship to store and 3 unavailable; the nearest, Kings Plaza (store 0809,
+0.55 miles), showed Low Stock, ready for pickup in 3 - 4 hours. The
+hoodie had 6 ratings (5 with text) averaging 5, and the 5 newest came
+back, the latest dated 2026-12-02 from a verified purchaser. Failed
+calls and refused inputs are not charged; a not-found is charged.
+
+### 211. Gifts and costumes -- Spencer's and Spirit Halloween products, store stock and reviews
+
+Spencer's and Spirit Halloween (spencersonline.com and
+spirithalloween.com, one company), the US store, prices in USD and the
+same online and in every store. `brand` picks the store on every
+endpoint: `spencers` (the default) or `spirithalloween`; product,
+category and store ids are per brand. Keyword search and category pages
+(departments, licenses and fandoms, sale and clearance; a `path` from
+`categories`, a category link or a `category_id`), 24 or 48 a page, in
+the site's six sorts (featured, newest, top_rated, price_asc,
+price_desc, best_sellers) with `filters` (one value per facet, names and
+values from an answer's `facets`, up to 5) and `in_stock`; a keyword the
+site answers with a category page returns that category's items
+(`redirected_to`); the site menu; one product by `product_id` or product
+`url` with every color and size (variants with their own price, original
+price, ship-to-me units and availability, and which delivery options the
+page offers); the search box's suggestions with its top products and
+categories; the brand's stores from its store locator by `zip` (the
+stores of the nearest cities in the ZIP's state within 10, 25, 50 or 100
+miles; stores across a state line are not included), by `state` (its
+cities), by `state` and `city` or by a locator link; store pickup for
+one product near a ZIP or a city as the product page's store picker
+shows it (up to 10 nearest stores for one variant, the exact units per
+variant at one store, and the same-day delivery check with a ZIP); and
+one page (6, newest first, up to page 10) of a product's reviews with
+the review summary, never the reviewer's name, nickname, location or
+photo captions. `price` and `original_price` are the prices as shown by
+Spencer's / Spirit Halloween, `on_sale` marks a price below the original
+price, and `promotions` are the site's own text, never applied to a
+price. Spirit Halloween stores are seasonal: store pickup runs only
+while its Halloween stores are open (about August to October), and
+off-season the store locator lists its Spirit Christmas pop-ups with
+their planned open and close dates. No public developer API is offered
+for either store. Namespace `spencers`, 8 endpoints: `search`,
+`category`, `categories`, `product`, `suggestions`, `stores`,
+`store_stock`, `reviews`. Credits: 1 per call. The request timeout is
+raised to at least 180s (stores, store stock and reviews take up to 15,
+20 and 45 seconds). See the [Spencer's API
+page](https://scavio.dev/spencers-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/spencers-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+sp = client.spencers
+found = sp.search("hoodie", page_size=24)["data"]
+print(found["total"], found["total_pages"], found["count"], [f["name"] for f in found["facets"]])
+for item in found["items"][:2]:
+    print(item["product_id"], item["name"], item["price"], item["original_price"], item["on_sale"])
+lamps = sp.category(category_id="310", sort="price_desc", page_size=24)["data"]
+print(lamps["total"], lamps["total_pages"], [(i["name"], i["price"]) for i in lamps["items"][:2]])
+menu = sp.categories(brand="spirithalloween")["data"]
+print(menu["section_count"], menu["category_count"], [c["name"] for c in menu["categories"][:3]])
+product = sp.product("279305")["data"]
+print(product["name"], product["price"], product["original_price"], product["rating"])
+print(product["ship_to_me_units"], product["fulfillment"], product["variant_count"])
+print([(v["variant_id"], v["size"], v["ship_to_me_units"], v["availability"]) for v in product["variants"]])
+hints = sp.suggestions("lava")["data"]
+print(hints["suggestions"], hints["total_products"], [c["name"] for c in hints["categories"][:2]])
+stores = sp.stores("60504", radius=25)["data"]
+print(stores["count"], [(s["store_id"], s["name"], s["city"], s["distance_mi"]) for s in stores["stores"]])
+stock = sp.store_stock("175091", zip="33101")["data"]
+print(stock["count"], stock["available_count"], stock["store_units"], stock["same_day_delivery"])
+for s in stock["stores"][:2]:
+    print(s["store_id"], s["name"], s["city"], s["distance_mi"], s["available"], s["pickup_text"])
+reviews = sp.reviews("175091")["data"]
+print(reviews["total_reviews"], reviews["rating_count"], reviews["average_rating"], reviews["pages_total"])
+print([(r["rating"], r["created_at"], r["verified_buyer"]) for r in reviews["reviews"][:2]])
+```
+
+Captured in December 2026 on Spencer's unless noted: a search for
+"hoodie" gave 124 results in 6 pages of 24, with five filters (color,
+price, license, size, product type). The Lava Lamps category (310) by
+price_desc held 64 items; its first, the 16.3 Inch Opalescent Pearl Lava
+Lamp, was USD 49.99 with an original price of USD 49.99 (not on sale),
+a 4.7 rating from 16 reviews and 266 units online as the site's search
+index lists them. The Spirit Halloween menu had 11 sections and 753
+category links, beginning with Christmas, Gifting and Halloween
+Costumes. Product 279305, the Sleep Token Hoodie, was USD 49.99 with a
+5 rating from 6 reviews and 413 units to ship; its 4 sizes were all
+in_stock, the XXL size with 9 units to ship, and the page offered ship to
+me, store pickup and same-day delivery. The suggestions for "lava" were
+5 terms led by "lava lamp", with 65 matching products and the Lava
+Lamps category first. Within 25 miles of ZIP 60504 there were 4
+Spencer's stores, nearest Fox Valley Mall in Aurora (store 00889) at
+1.75 miles. Product 175091, the 16 Inch Black Base Magma Lava Lamp, near
+ZIP 33101 was available for pickup at all 8 stores listed; the nearest,
+Dolphin in Miami (store 00622, 11.59 miles), showed 9 units of the
+variant, and no store was in same-day delivery range. The lamp had 74
+reviews and 84 ratings averaging 4.99 in 13 pages, the newest dated
+2026-05-09 from a verified buyer. Failed calls and refused inputs are
+not charged; a not-found is charged.
+
+### 212. Party supplies -- Party City products, collections, store pickup and stores
+
+Party City today is partycity.com: an online store (US only, prices in
+USD) with pickup at franchise stores and Party City at Staples
+locations. Party City's own product search, 24 a page, sorted by
+relevance or price, with `in_stock` and facet `filters` (occasion,
+themes, characters, color, material and more; keys and values from an
+answer's `facets`, one value or up to 5 per key, up to 6 keys) and the
+total the site states (the search reaches about the first 1,000
+results); the search box's suggestions (products, collections and
+queries); one product by `handle` or product `url` with every variant
+(sku, which is Party City's item number, UPC barcode where listed,
+price, `compare_at_price` and online availability); the published
+collections (categories, themes, occasions, characters) with their
+product counts; one collection's products in its default order (up to
+250 a page) or in one of 8 sorts as the site's own collection page
+shows it (36 a page when measured); store pickup for one variant
+(`variant_id`, or a product `handle` / `url` with `sku`): the franchise
+stores the site lists with its own availability text, address and
+business phone, with no unit counts or store prices, and the list order
+carries no meaning; locations from the store locator (Party City at
+Staples shop-in-shops and franchise stores) by `zip` (the 3 nearest
+locator cities in the ZIP's state within 10, 25, 50 or 100 miles;
+locations across a state line are not included), by `state` (its
+cities), by `state` and `city` or by a locator link, with weekly hours
+and services; a product's rating summary and its first 5 reviews, never
+the reviewer's name, location or photos; and the site's current
+promotions with their own terms and dates. Prices are as shown by Party
+City; `compare_at_price` is the store's own struck-through price, never
+a saving Scavio computed. Namespace `partycity`, 9 endpoints: `search`,
+`suggestions`, `product`, `collections`, `collection_products`,
+`pickup`, `stores`, `reviews`, `deals`. Credits: 1 per call. The request
+timeout is raised to at least 180s (collection products, stores and
+reviews take up to 15, 15 and 40 seconds). See the [Party City API
+page](https://scavio.dev/partycity-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/partycity-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+pc = client.partycity
+found = pc.search("birthday balloons", filters={"occasion": "Birthday Party"})["data"]
+print(found["total"], found["count"], found["has_more"], [f["key"] for f in found["facets"]])
+for item in found["products"][:2]:
+    print(item["handle"], item["title"], item["price"], item["currency"], item["variant_id"])
+hints = pc.suggestions("plate")["data"]
+print([q["text"] for q in hints["queries"]], [p["title"] for p in hints["products"][:2]])
+product = pc.product("modern-birthday-latex-balloons-15ct")["data"]["product"]
+print(product["title"], product["price_min"], product["compare_at_price_min"], product["available"])
+print([(v["id"], v["sku"], v["barcode"], v["price"]) for v in product["variants"]])
+cols = pc.collections()["data"]
+print(cols["count"], [(c["handle"], c["products_count"]) for c in cols["collections"][:3]])
+rows = pc.collection_products("balloons", sort="price-ascending")["data"]
+print(rows["collection"]["title"], rows["count"], rows["has_more"])
+print([(r["title"], r["price"]) for r in rows["products"][:2]])
+pickup = pc.pickup("52439124738327")["data"]
+print(pickup["product_title"], pickup["variant_text"], pickup["count"])
+for s in pickup["stores"][:2]:
+    print(s["name"], s["city"], s["state"], s["pickup_available"], s["availability_text"])
+stores = pc.stores("75201", radius=25)["data"]
+print(stores["count"], [(s["store_id"], s["name"], s["city"], s["distance_mi"]) for s in stores["stores"]])
+reviews = pc.reviews("34in-number-balloon")["data"]
+print(reviews["review_count"], reviews["average_rating"], reviews["star_distribution"])
+print([(r["rating"], r["created_at"], r["verified_buyer"]) for r in reviews["reviews"]])
+deals = pc.deals()["data"]
+print(deals["count"], [(d["title"], d["valid_text"]) for d in deals["deals"]])
+```
+
+Captured in December 2026: a search for "birthday balloons" with the
+occasion filter Birthday Party gave a total of 695, 24 on the first
+page with 16 facets; its first row, Black, Gold & White Better With Age
+Birthday Latex Balloons, 12in, 15ct, was USD 6. The suggestions for
+"plate" were 5 queries led by "plate plates", 4 products and 1
+collection. The Modern Birthday Latex Balloons, 15ct, had one variant
+(sku AM111402-PC, UPC 192937557624) at USD 6 with no struck-through
+price, available online. There were 208 published collections. The
+Balloons collection by price-ascending gave 36 rows on page 1 with more
+to come, led by Adhesive Balloons Tabs, 0.5in, 100pc at USD 1. Pickup
+for variant 52439124738327 (34in Number (0-9) Balloon, Color: White
+Gold, Number: 0) listed 5 franchise stores, the first Balcones Woods in
+Austin, TX, "Pickup available, usually ready within 2 hours". Within 25
+miles of ZIP 75201 there were 5 locations, nearest Party City at
+Staples Dallas (store S1750) at 5.9 miles. The 34in Number Balloon had
+4 reviews averaging 3. The promotions page listed 3 offers, the first
+valid from November 9, 2026 through December 31, 2026. Failed calls and
+refused inputs are not charged; a not-found is charged.
+
+### 213. Variety store -- Five Below products, categories, stores and store stock
+
+Five Below (fivebelow.com), US only, prices in USD. Five Below's own
+product search, 24 a page in the site's order (the search page has no
+sort menu), with the total, total pages and facets (when the site
+answers a keyword with a category page, `redirected_to_category` names
+it); one category's products by `path` (from `categories`) or category
+`url`, 24 a page, sorted `featured` (default), `best_seller`,
+`new_arrivals`, `price_asc` or `price_desc` (the category page's own
+sort menu; Clearance is a category); the site's category map (650
+paths); one product by `slug` or product `url` with every variant
+(sku, which is Five Below's item number, UPC, price, color, style,
+size, the site's product and price state, order limit, release date);
+`avg_units_sold_past_7_days` and `avg_units_sold_past_14_days` on the
+product and on search and category rows are Five Below's own published
+average units sold over the past 7 / 14 days, as given by the site;
+Scavio derives nothing from them (a listing normally carries only the
+7-day figure; product has both);
+exact units per SKU of one product at one store and at the online ship
+center, as Five Below's product page shows them; the store directory
+(by `state` its cities, by `state` and `city` or a directory link its
+stores, with the stores' public phones and weekly hours); one store by
+its page link or by `state`, `city` and `store_id` (address, phone,
+coordinates, weekly and holiday hours, services); and the search box's
+suggestions (up to 5) with the up to 5 searches it shows when empty.
+Prices are as shown by Five Below and national (no store price); the
+site shows no was or compare-at price: `on_clearance` is its own
+clearance flag and `sticker` its own multi-buy text. `in_stock_online`
+is a flag, not a unit count. Store stock is a two-step flow: `stores`
+-> `store` -> `store_stock` with the store's `store_id`, `latitude` and
+`longitude`; one store per request, stores near a ZIP code are not
+offered, and coordinates where the site answers another store are a
+charged 404 that names it. Namespace `fivebelow`, 8 endpoints:
+`search`, `category`, `categories`, `product`, `store_stock`, `stores`,
+`store`, `suggestions`. Credits: 1 per call. The request timeout is
+raised to at least 180s on every endpoint (search, category,
+suggestions and store stock take up to about 40 seconds). See the
+[Five Below API
+page](https://scavio.dev/fivebelow-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/fivebelow-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+fb = client.fivebelow
+found = fb.search("headphones")["data"]
+print(found["total"], found["total_pages"], found["count"], [f["name"] for f in found["facets"]])
+for item in found["products"][:2]:
+    print(item["slug"], item["name"], item["price"], item["currency"], item["in_stock_online"])
+rows = fb.category("tech/headphone-shop", sort="price_asc")["data"]
+print(rows["name"], rows["total"], rows["has_more"], [(r["name"], r["price"]) for r in rows["products"][:2]])
+cats = fb.categories()["data"]
+print(cats["count"], [(c["path"], c["level"]) for c in cats["categories"][:3]])
+product = fb.product("bluetooth-elite-wireless-headphones-with-mic")["data"]["product"]
+print(product["name"], product["style_number"], product["price_min"], product["variant_count"])
+print([(v["sku"], v["upc"], v["color"], v["price"]) for v in product["variants"][:3]])
+city = fb.stores("TX", city="Dallas")["data"]
+print(city["count"], [(s["store_id"], s["location_name"], s["url"]) for s in city["stores"]])
+store = fb.store("https://locations.fivebelow.com/ny/astoria/22-23-31st-street")["data"]["store"]
+print(store["store_id"], store["store_name"], store["phone"], store["services"])
+stock = fb.store_stock(
+    store["store_id"], store["latitude"], store["longitude"],
+    slug="bluetooth-elite-wireless-headphones-with-mic",
+)["data"]
+print(stock["store"]["name"], stock["ship_center"]["name"], stock["count"])
+print([(v["sku"], v["style"], v["store_units"], v["ship_center_units"]) for v in stock["variants"][:3]])
+hints = fb.suggestions("slime")["data"]
+print([s["text"] for s in hints["suggestions"]], [t["text"] for t in hints["trending"]])
+```
+
+Captured in December 2026: a search for "headphones" gave a total of
+137 in 6 pages, 24 on the first page with 10 facets; its first row,
+the Bluetooth Elite Wireless Headphones With Mic, was USD 8 with 17
+variants. The Headphones category (`tech/headphone-shop`) by
+`price_asc` gave a total of 98, led by the Silicone Headphone
+Accessory at USD 3. The category map listed 650 paths. The headphones
+product (style number 9097983, brand bass jaxx) had 17 variants at USD
+8. At store 8116 (31st St Queens NY, Astoria, NY) the Black variant
+(sku 9097984) showed 9 units at the store and 84 at Ship Center
+Indiana; 3 of the 17 SKUs had units at that store. The Dallas, TX
+directory page listed 7 stores. Store 8116 listed buy online and pick
+up in store, helium inflated balloons and same day delivery, open
+since 2023-10-06. The suggestions for "slime" were led by "slime kit",
+and the empty box showed 5 searches led by "christmas". Failed calls
+and refused inputs are not charged; a not-found is charged.
+
+### 214. Variety store -- Family Dollar products, store stock, stores, coupons and weekly ad
+
+Family Dollar (familydollar.com, the US variety store chain), US only,
+prices in USD. Keyword search, 48 a page, sorted `relevance`
+(default), `price_low`, `price_high`, `newest` or `rating`, filtered
+by `category`, `deals` (`sale` or `clearance`; `deals` alone lists
+every sale or clearance item, so `query` is optional with it),
+`brand`, `price_point`, `rating` (1-4 stars and up), `in_store_only`,
+a price range or any facet value id in `filters`; one category
+listing by `dimension_id`, id or category link, paged and filtered
+the same way (clearance is a category); the category tree; one item
+by item number (`FD` and digits) or product link with the list and
+sale price as shown, unit price text, case price and case pack,
+minimum quantity, UPCs, the clearance, new, SNAP and in-store-only
+flags, the rating and review count, specifications and its online
+stock; the online stock answer alone (`online_stock`); the units of
+one item on hand at one store (`store_stock`, with the store's
+`store_id` from `stores` or `store`) with Family Dollar's own status,
+the list and promo price the product page received for that store,
+and ship-to-store lines from the distribution centre Family Dollar
+names (units, whole cases, estimated date); the 12 stores nearest a
+US ZIP with hours, coordinates, the pickup flag and services (EBT,
+WIC, ATM, propane and more); the store directory by state, city or
+store page (`url` or `slug`); the 8 newest reviews with the rating
+breakdown (no paging, no reviewer names; brand responses as text and
+date only); the digital coupons as the coupon page lists them to a
+visitor who is not signed in (offer, terms and dates as shown); and
+the weekly ad for one store (`store_number` and `store_id` together)
+with each item's price text, pre and post text and validity dates
+exactly as the ad prints them. Prices are as shown by Family Dollar:
+online prices come from one national list, most items show out of
+stock online while a store's own stock differs, and weekly ad prices
+are regional. Namespace `familydollar`, 11 endpoints: `search`,
+`category`, `categories`, `product`, `online_stock`, `store_stock`,
+`stores`, `store`, `reviews`, `coupons`, `weekly_ad`. Credits: 1 per
+call. The request timeout is raised to at least 180s on every
+endpoint (store stock, stores, reviews, coupons and the weekly ad
+take about 15 to 30 seconds). See the
+[Family Dollar API
+page](https://scavio.dev/familydollar-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/familydollar-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+fd = client.familydollar
+found = fd.search("paper towels")["data"]
+print(found["total"], found["count"], [f["name"] for f in found["facets"]][:4])
+for item in found["items"][:2]:
+    print(item["item_id"], item["name"], item["price"], item["case_price"], item["case_pack"])
+rows = fd.category("2434039999", sort="price_low")["data"]
+print(rows["category"], rows["total"], rows["total_pages"], [(i["name"], i["price"]) for i in rows["items"][:2]])
+tree = fd.categories("fd-household")["data"]
+print(tree["count"], [(c["id"], c["name"], c["dimension_id"]) for c in tree["categories"][:3]])
+product = fd.product("FD3000628")["data"]
+print(product["name"], product["price"], product["rating"], product["review_count"], product["online_stock"])
+online = fd.online_stock("FD1402341")["data"]
+print(online["status"], online["units"])
+near = fd.stores("79603")["data"]
+print(near["count"], [(s["store_id"], s["store_number"], s["distance_miles"]) for s in near["stores"][:3]])
+store = fd.store(slug="tx/abilene/866-grape-street")["data"]["store"]
+print(store["store_id"], store["store_number"], store["address"]["line1"], store["services"]["ebt"])
+stock = fd.store_stock(store["store_id"], item_id="FD1402341", zip="79601", state="TX")["data"]
+print(stock["store"]["units"], stock["store"]["status"], stock["store_price"], stock["ship_to_store"])
+reviews = fd.reviews("FD3000628")["data"]
+print(reviews["rating"], reviews["review_count"], reviews["rating_breakdown"], len(reviews["reviews"]))
+coupons = fd.coupons(category="fd-household")["data"]
+print(coupons["total"], coupons["count"], [(c["offer"], c["brand"]) for c in coupons["coupons"][:2]])
+ad = fd.weekly_ad("1722", "21722")["data"]
+print(ad["ad"]["name"], ad["ad"]["valid_from"], ad["count"])
+print([(i["name"], i["pre_price_text"], i["price_text"]) for i in ad["items"][:3]])
+```
+
+Captured in December 2026: a search for "paper towels" gave a total of
+36, all on the first page, with 10 facets; its first row, the Viva
+Signature Cloth 1-Ply Towels (item FD3099443), was USD 2.95 with a
+case of 24 at USD 70.80, shown out of stock online. The Laundry Care
+category (`2434039999`) by `price_low` gave a total of 336 in 7 pages,
+led by the Plastic Children's Hangers, 7 pk. at USD 1.15. The
+Household department (`fd-household`) listed 10 sub-categories, 59
+at every level.
+Item FD3000628 (Sparkle Paper Towel White 6 Double Rolls) was USD 8,
+rated 4.75 from 16,655 reviews, out of stock online. Item FD1402341
+showed IN_STOCK online with 1,060 units. ZIP 79603 listed 12 stores,
+the nearest at 8.39 miles. Store 23635 (store number 3635, 866 Grape
+Street, Abilene, TX) listed EBT, propane and bill pay. At that store
+item FD1402341 (Snuggle Crystals Morning Breeze, 4/11.5oz) showed 3
+units on hand, LIMITED_STOCK, with a store list price of USD 4.20 and
+a promo price of USD 3.78 (online USD 4), and ship-to-store from
+distribution centre 9560 showed 232 units in 58 cases of 4, estimated
+2026-12-18. The newest 8 reviews of item FD3000628 came with a 4.75
+rating from 16,656 reviews, 13,635 of them 5 stars. The coupon page
+listed 231 coupons, 65 of them in `fd-household`. The weekly ad for
+store 1722 (Abilene, TX) had 4 flyers, the Current Ad valid December 6
+to 12, 2026 with 121 items. Failed calls and refused inputs are not
+charged; a not-found is charged.
+
+### 215. Office supplies -- Office Depot products, categories, reviews and stores
+
+Office Depot and OfficeMax share one online store (officedepot.com;
+officemax.com is the same site), US only, prices in USD. Keyword, item
+number or manufacturer number search, 24 a page up to page 100, sorted
+`relevance` (default), `newest`, `rating`, `price_asc` or
+`price_desc` and refined with up to 3 tokens in `filters`, exactly as
+an earlier answer gives them in `facets` (brand, color, availability
+and the Featured Items On Sale, Clearance and Pickup & Save); one
+category listing by id, path or link (`url`), sorted, refined and
+paged the same way, with the category's own tree (brand pages and
+deals are refinements of a category); one item by item number (`sku`)
+or product link with the price, the regular price and the site's own
+savings figures as shown, bulk price tiers, the subscription price,
+the quantity shown available online, the delivery message, the
+same-day, pickup, delivery-only, walk-in, clearance and overstock
+flags, specifications, images, breadcrumbs, alternate items, variants
+and review counts; the reviews of one item as its page shows them (the
+4 newest written reviews and the photo reviews the page loads, with
+the rating distribution; no paging, no reviewer names); what the
+search box suggests for a text (20 suggestions and categories); and
+one Office Depot or OfficeMax store by store number (address, the
+store's public phone, hours and services). Prices are as shown by
+Office Depot to a visitor who is not signed in; business account
+contract prices are not covered, and `online_quantity` is not a
+store's stock. Not offered: store stock or store prices, store search
+by ZIP or city, review paging, question and answer text. Namespace
+`officedepot`, 6 endpoints: `search`, `category`, `product`,
+`reviews`, `suggestions`, `store`. Credits: 1 per call. The request
+timeout is raised to at least 180s on every endpoint (search,
+category, product, reviews and suggestions take about 10 to 60
+seconds). See the
+[Office Depot API
+page](https://scavio.dev/officedepot-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/officedepot-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+od = client.officedepot
+found = od.search("stapler")["data"]
+print(found["total"], found["total_pages"], [f["name"] for f in found["facets"]][:4])
+for item in found["items"][:2]:
+    print(item["sku"], item["name"], item["price"], item["regular_price"], item["online_quantity"])
+deals = od.category("electronics/N-9021", filters=["Featured_Items--On_Sale"], sort="price_desc")["data"]
+print(deals["category"]["name"], deals["total"], [(i["sku"], i["price"], i["regular_price"]) for i in deals["items"][:2]])
+print([c["name"] for c in deals["categories"][:3]])
+product = od.product("196517")["data"]
+print(product["name"], product["price"], product["regular_price"], product["savings"]["text"])
+print(product["subscription"], product["online_quantity"], product["delivery_message"])
+reviews = od.reviews("196517")["data"]
+print(reviews["rating"], reviews["review_count"], reviews["total_written"], len(reviews["reviews"]))
+print(reviews["photo_reviews_total"], reviews["rating_distribution"])
+hints = od.suggestions("toner")["data"]
+print([s["text"] for s in hints["suggestions"][:3]], [(c["id"], c["name"]) for c in hints["categories"]])
+store = od.store("3248")["data"]["store"]
+print(store["brand"], store["address"]["city"], store["phone"], store["hours"][0], store["services"]["shredding"])
+```
+
+Captured in December 2026: a search for "stapler" gave a total of 120
+in 5 pages with 11 facets, led by the Swingline Standard Staplers (item
+7380230) at USD 8.99 with 27 shown available online. The Electronics
+category (`electronics/N-9021`) refined to On Sale and sorted
+`price_desc` gave a total of 283 in 12 pages, led by an Elite Screens
+120-inch projection screen (item 363348) at USD 671.99 with a regular
+price of USD 873.49, and its tree listed 12 sub-categories. Item 196517
+(Boise X-9 Multi-Use Printer & Copy Paper, 10 reams) was USD 48.99
+with a regular price of USD 71.89 and the site's own savings figure of
+$22.90 through 12/26/26, a subscription price of USD 46.54 (5%),
+9,762 shown available online and Next Business Day Delivery, rated
+4.68 from 20,121 reviews. Its reviews came as the 4 newest of 19,886
+written reviews and 50 of 217 photo reviews, with 16,555 five-star
+ratings. The suggestions for "toner" were 20, led by "brother toner",
+with 3 categories led by Ink & Toner (`1819363`). Store 3248 (Office
+Depot, Sterling, VA) listed USPS, shredding and curbside pickup.
+Failed calls and refused inputs are not charged; a not-found is
+charged.
+
+### 216. Office supplies -- Quill products, categories, Hot Deals and reviews
+
+Quill (quill.com, the US online office supply retailer), US only,
+prices in USD, online only (no stores). Keyword, item number or model
+number search, 24 a page up to page 100, sorted `best_match`
+(default), `price_asc`, `price_desc`, `rating` or `on_sale` and
+refined with up to 5 tokens in `filters`, exactly as an earlier answer
+gives them in `facets` (brand, category, delivery speed, price range,
+rating, product attributes; a token can hold spaces and commas, e.g.
+`Number of Reams_8,400-Ream`, and is sent as is); a search that Quill
+answers with one product or one category page says so in
+`redirected_to_product` or `redirected_to_category`, and a search with
+no results is an empty answer. One category listing (`cbc`, `cbk`,
+`cbl`, `cbd`) or department page (`cbu`) by path or link (`url`),
+sorted, refined and paged the same way, with the page's own category
+links; the first page of Quill's Hot Deals (up to 48, no input) with
+the deal price as shown on that page, which can differ from the item's
+own page, and a selection and total that change from one answer to the
+next; one item by SKU (`sku`) or product link with the price, was price
+and percent-off text as shown, the selling unit and per-unit price,
+quantity price tiers, the subscribe + save offer, availability, the
+delivery estimate, free shipping and returns terms, rating, key and
+full specifications, description bullets, breadcrumbs and the
+compatible printers for ink and toner; the reviews of one item, 10 a
+page, sorted `newest` (default), `helpful`, `rating_desc` or
+`rating_asc` (`sort_shown` is the order Quill applied), with the
+rating distribution, verified buyer flag and helpful votes, never who
+wrote them; and what the search box suggests for a text (keywords and
+top products with prices). Prices are as shown by Quill to a visitor
+who is not signed in; Rewards+ member and business account prices are
+not covered. Not offered: stores, question and answer text, delivery
+dates by ZIP, Hot Deals pages after the first. Namespace `quill`, 6
+endpoints: `search`, `category`, `deals`, `product`, `reviews`,
+`suggestions`. Credits: 1 per call. The request timeout is raised to
+at least 180s on every endpoint (Quill can take up to about 60
+seconds). See the
+[Quill API
+page](https://scavio.dev/quill-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/quill-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+ql = client.quill
+found = ql.search("copy paper")["data"]
+print(found["total"], found["total_pages"], [f["name"] for f in found["facets"]][:4])
+for item in found["items"][:2]:
+    print(item["sku"], item["name"], item["price"], item["unit"], item["unit_price_text"])
+paper = ql.category("copy-paper/cbc/228", filters=["Brand_Hammermill"], sort="price_asc")["data"]
+print(paper["category"]["name"], paper["total"], [(c["name"], c["count"]) for c in paper["categories"][:3]])
+deals = ql.deals()["data"]
+for item in deals["items"][:2]:
+    print(item["sku"], item["price"], item["was_price"], item["percent_off_text"])
+product = ql.product("200885")["data"]
+print(product["name"], product["price"], product["unit_conversion"], product["subscribe_save"])
+print(product["delivery_estimate"], product["returns"], product["key_specs"][:2])
+reviews = ql.reviews("200885", sort="newest")["data"]
+print(reviews["rating"], reviews["review_count"], reviews["total_pages"], reviews["rating_distribution"][0])
+for r in reviews["reviews"][:3]:
+    print(r["date"], r["rating"], r["title"], r["verified_buyer"])
+hints = ql.suggestions("toner")["data"]
+print(hints["keywords"][:3], [(p["sku"], p["price"]) for p in hints["products"]])
+```
+
+Captured in December 2026: a search for "copy paper" gave a total of
+2,005 in 84 pages with 20 facets, led by Quill Brand 8.5" x 11" Copy
+Paper, 10 reams (SKU 200885) at USD 72.99 per carton ($7.30/Ream as
+shown) with next-day delivery, rated 4.6 from 4,354 reviews. The Copy
+& Printer Paper category (`copy-paper/cbc/228`) gave a total of 1,754
+in 74 pages with 19 facets and 18 category links, led by 10 Ream copy
+paper (86). The Hot Deals page listed 48 of 1,671 deals, led by Quill
+Brand Multipurpose Copy Paper (SKU 163147) at USD 64.99 with a was
+price of USD 84.99 and "24% off" as shown. Item 200885 read USD 72.99
+per carton (1 carton = 10 each), subscribe + save "Extra 5% off" at
+USD 69.34, delivery "Tomorrow, Dec 7", free shipping and free returns
+within 30 days, with 5 key specs and 18 specifications. Its reviews
+came 10 a page over 436 pages, rated 4.6 from 4,355 reviews, 3,432 of
+them 5 stars (79%). The suggestions for "toner" were 14 keywords and 2
+products, led by an HP 148X black high yield toner cartridge (SKU
+55426809) at USD 281.99. Failed calls and refused inputs are not
+charged; a not-found is charged.
+
+### 217. Off-price retail -- T.J. Maxx products, categories and stores
+
+T.J. Maxx (tjmaxx.tjx.com, the US off-price retailer's online store),
+US only, prices in USD, online assortment only. Keyword search up to
+180 a page (`page_size`, default 180) up to page 200, sorted
+`relevance` (the site's featured order, default), `newest`,
+`brand_asc`, `brand_desc`, `price_asc` or `price_desc` and refined
+with up to 8 ids in `filters`, exactly as an earlier answer gives them
+in `facets` (category, size, color, price; each value carries a
+`selected` flag), sent as a list; a search with no results is an empty
+answer. One category listing by path, N- id or link (`url`), including
+clearance and new arrivals, sorted, refined and paged the same way,
+with breadcrumbs and the page's own subcategory links; the main menu;
+one item by style id (`style_id`) or product link with the price,
+`price_type`, the clearance flag, the original price and the Compare
+At price as shown by T.J. Maxx with the site's own explanation of it
+(`compare_at_help_text`), the exact units T.J. Maxx shows as available
+online per SKU and in total, colors, sizes, the shipping surcharge,
+detail bullets, breadcrumbs and images (an optional `color_id` picks
+the color; a collection id starting COL returns the collection and its
+items); the brand behind a grid tile whose brand is hidden
+(`brand_hidden`); the store directory (every US store it lists,
+including Puerto Rico) filtered by `state`, `city`, the start of a
+`zip` and `features` (`delivery_service`, `homegoods`, `the_runway`),
+in the directory's own order; and one store by `store_id` or store
+page link with hours, features, position and the page's own nearby
+stores. Not offered: stores near a ZIP by distance, search
+suggestions, reviews and questions (the site has none), store stock,
+store prices or pickup, UPCs. Namespace `tjmaxx`, 7 endpoints:
+`search`, `category`, `categories`, `product`, `reveal_brand`,
+`stores`, `store`. Credits: 1 per call. The request timeout is raised
+to at least 180s on every endpoint (a search without results can take
+up to about 60 seconds). See the
+[T.J. Maxx API
+page](https://scavio.dev/tjmaxx-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/tjmaxx-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+tj = client.tjmaxx
+found = tj.search("throw blanket")["data"]
+print(found["total"], found["total_pages"], [f["name"] for f in found["facets"]])
+for item in found["items"][:2]:
+    print(item["style_id"], item["brand"], item["title"], item["price"], item["compare_at_price_text"])
+under_25 = tj.search("throw blanket", filters=["58827"], sort="price_asc")["data"]
+print(under_25["total"], under_25["filters_applied"])
+clearance = tj.category("clearance/_/N-3951437597", sort="newest")["data"]
+print(clearance["category"]["name"], clearance["total"], [s["name"] for s in clearance["subcategories"][:3]])
+menu = tj.categories()["data"]
+print([c["name"] for c in menu["categories"]])
+lamp = tj.product("1001204350")["data"]
+print(lamp["name"], lamp["price"], lamp["price_type"], lamp["compare_at_price_text"], lamp["online_units_total"])
+for sku in lamp["skus"]:
+    print(sku["sku_id"], sku["color"]["name"], sku["size"]["name"], sku["online_units"])
+hidden = [i for i in found["items"] if i["brand_hidden"]]
+if hidden:
+    print(tj.reveal_brand(hidden[0]["style_id"])["data"]["brand"])
+pa = tj.stores(state="PA")["data"]
+print(pa["directory_total"], pa["total"], [s["store_id"] for s in pa["stores"][:3]])
+store = tj.store("611")["data"]
+print(store["name"], store["address"]["city"], store["hours"], store["features"], len(store["nearby_stores"]))
+```
+
+Captured in December 2026: a search for "throw blanket" gave a total of
+816 in 5 pages of 180 with 4 facets (category, size, color, price),
+led by a MARTHA STEWART Chenille Santa Hat Throw Blanket (style
+1001068078) at USD 34.99 with a Compare At price of $48 as shown by
+T.J. Maxx; 21 of the 180 tiles had the brand hidden. The clearance
+category (`clearance/_/N-3951437597`) gave a total of 13,889 in 78
+pages with 14 subcategory links, led by an MV FASHION Made In Italy
+Loose Fit Unstructured Blazer at USD 22.00, original price USD 39.99
+and a Compare At price of $58 as shown. The main menu had 11 top links,
+from new arrivals to trending now. Style 1001204350, an 18.5x26 Table
+Lamp With Linen Shade by ESTATE BY HUDSON VALLEY LIGHTING, read USD
+119.99 (`price_type` regular) with a Compare At price of $225 as shown
+and 22 units shown as available online in its one SKU (White/Brass,
+OS). The hidden brand of style 1001243798 was NAUTICA. The directory
+listed 1,374 stores, 60 of them in Pennsylvania; store 611 (Abington,
+PA) opens Mon-Thu 8:00AM-11:00PM and Fri-Sun 7:00AM-11:00PM, has the
+delivery_service feature and lists 3 nearby stores. Failed calls and
+refused inputs are not charged; a not-found is charged.
+
+### 218. Grocery -- Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners
+
+Twelve Albertsons Companies grocery banners on one namespace, one
+banner per request with `banner`: `safeway` (Safeway, default), `vons`
+(Vons), `pavilions` (Pavilions), `albertsons` (Albertsons),
+`jewelosco` (Jewel-Osco), `acmemarkets` (ACME Markets), `shaws`
+(Shaw's), `starmarket` (Star Market), `tomthumb` (Tom Thumb),
+`randalls` (Randalls), `carrsqc` (Carrs) and `haggen` (Haggen). US
+only, prices in USD, as each banner's site shows them to a visitor who
+is not signed in. One product by `product_id` (the same id works on
+every banner) or product link, priced at the banner's default store
+(`store_id` in the answer says which store; the product page does not
+take a store), with `price`, `regular_price`, unit prices and `promo`:
+the promotion exactly as shown, with its own label (Club Card Price,
+Member Price or Sale Price), its amount, the text verbatim and its end
+date; plus the UPC, aisle, the units shown for delivery, pickup and in
+store, nutrition, allergens, ingredients, images, the review rollup
+and the first page of reviews (never reviewer names). A product the
+store does not sell comes back with `available` false and every price
+null. One department (`department` from `categories`, or a department
+link) at one store (`store_id` from `stores`): the department page's
+own product carousels at that store's prices and stock, up to 14
+products each with the carousel's own total, and the department's
+aisles with their ids. The departments (with a `store_id`, each with
+its `department_id`). The grocery stores near a 5-digit `zip` from the
+banner's store locator, nearest first, with the business phone, hours,
+holiday hours, services and pharmacy flag; a ZIP with none is an empty
+answer. The current weekly ad of the banner's default store and its
+division (`weekly_ad` takes no store): the opened publication's items
+with the price line as the ad prints it and the ad's own deal line,
+plus the names and dates of the other publications it lists. The
+search box's suggestions for what a shopper has typed. Scavio computes
+no discount or saving. Not offered: keyword search, the deals listings
+and coupons. Namespace `albertsons`, 6 endpoints: `product`,
+`department`, `categories`, `stores`, `weekly_ad`, `suggestions`.
+Credits: 1 per call. The request timeout is raised to at least 180s on
+every endpoint (the weekly ad and suggestions take about 15-60
+seconds). See the
+[Albertsons API
+page](https://scavio.dev/albertsons-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/albertsons-product?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+ab = client.albertsons
+oat = ab.product("960536091")["data"]
+print(oat["name"], oat["store_id"], oat["price"], oat["regular_price"], oat["unit_price"], oat["unit"])
+print(oat["promo"]["label"], oat["promo"]["price"], oat["promo"]["ends_at"], oat["aisle"]["aisle"])
+print(oat["inventory"], oat["rating"]["average"], oat["reviews_total"], len(oat["reviews"]))
+stores = ab.stores("60657", banner="jewelosco")["data"]
+for s in stores["stores"][:3]:
+    print(s["store_id"], s["location_name"], s["address"]["street"], s["distance_miles"], s["phone"])
+menu = ab.categories(banner="vons", store_id="2053")["data"]
+print(menu["count"], [(d["department_id"], d["department"]) for d in menu["departments"][:4]])
+cereal = ab.department("breakfast-cereal", store_id="1635")["data"]
+print([a["name"] for a in cereal["subcategories"]])
+for carousel in cereal["carousels"]:
+    first = carousel["items"][0]
+    print(carousel["title"], carousel["total"], first["name"], first["price"], first["promo"])
+ad = ab.weekly_ad(banner="vons")["data"]
+pub = ad["publications"][0]
+print(ad["store"]["name"], ad["store"]["division"], pub["name"], pub["valid_from"], pub["valid_to"], pub["count"])
+for item in pub["items"][:3]:
+    print(item["name"], item["pre_price_text"], item["price_text"], item["post_price_text"], item["sale_story"])
+print([s["text"] for s in ab.suggestions("chees")["data"]["suggestions"][:5]])
+```
+
+Captured in December 2026: product 960536091 on Safeway, Oatly Full
+Fat Oatmilk - 64 Oz, was priced at the banner's default store 3132 at
+USD 4.99 (`regular_price` 5.99, USD 0.08 per fl.oz) with a promo
+labelled Club Card Price ending 2026-12-29, in the Dairy aisle (Milk &
+Cream, Milk Alternatives), 39 units shown for delivery, pickup and in
+store, rated 4.79 from 19 reviews (6 returned). Jewel-Osco listed 27
+grocery stores near ZIP 60657, nearest store 3514 (Broadway &
+Addison, 3531 N Broadway St, Chicago) at 0.57 miles, open 06:00 to
+midnight and closed on 2026-12-25. Vons store 2053 had 20 departments,
+from Baby Care to Wine, Beer & Spirits. The Breakfast & Cereal
+department at Safeway store 1635 had 6 aisles and two carousels
+(Trending now and Best sellers, 813 products each, 14 shown), led by
+Nature Valley Oats n Honey Crunchy Granola Bars - 6-1.49 Oz at USD
+2.99 (`regular_price` 5.99) with a Club Card Price promo ending
+2026-12-08, in Aisle 5. The Vons weekly ad (default store Vons Midway
+Dr, San Diego, division SoCal) opened Weekly Ad - SoCal, valid
+2026-12-02 to 2026-12-08 with 205 items, such as CLIF Bars at 7.99
+Member Price. Safeway's search box gave 20 suggestions for "chees",
+starting with cheese (Dairy, Eggs & Cheese, Lucerne), cheesecake and
+cheese slices. Failed calls and refused inputs are not charged; a
+not-found is charged.
+
+### 219. Skateboarding -- Skate Warehouse products, categories, brands and reviews
+
+Skate Warehouse (skatewarehouse.com, the US online skate shop), US
+only, prices in USD, online only (no store prices or store stock).
+Keyword search, 20, 50 (default) or 100 a page (`page_size`) up to page
+200, sorted `relevance` (default), `price_asc`, `price_desc`,
+`name_asc` or `name_desc` and filtered with up to 8 `filters`: a list
+of `{facet, value}` objects exactly as an earlier answer gives them in
+`facets` (Brand, Size, Color, Price, New, Clearance, Bestseller and
+type-specific facets, each value with its count), sent unchanged (a
+value can contain a comma). Search returns the site's full filtered
+list of matches, which can hold more items than the site's quick
+search box, since that box sends some words straight to a category
+page. One category, brand or clearance listing by code (`category`,
+e.g. `SALESHOE`, `BONESBR`), category page (`decks.html`) or link
+(`url`), sorted, filtered and paged the same way, with the page's own
+sub-category links; `product_type` (for example `Shoes`, `Wheels`,
+`Decks`) adds the filters the site offers within that type, and
+`category.name` is null for a category sent by code. One product by
+`code` or link (optional `color`) with every size and color the page
+offers to buy: price, GTIN-13 and the stock text exactly as shown
+(`in_stock_text` is "Yes", a number or "6+"; `in_stock_units` is set
+only when a plain number is shown), plus the MSRP and the site's own
+"You Save" line as shown, the sale badge, the deal line, the style
+number, the season code, the description bullets, the rating, the star
+distribution and the reviews. All of a product's reviews in one answer
+(rating, title, text, date, the site's own "Would Recommend" mark;
+never reviewer names or places). Every brand on the brands page (149
+in December 2026) and the category menu. Prices are as shown by Skate
+Warehouse; Scavio computes no saving of its own. Namespace
+`skatewarehouse`, 6 endpoints: `search`, `category`, `product`,
+`reviews`, `brands`, `categories`. Credits: 1 per call. The request
+timeout is raised to at least 180s on every endpoint (most calls answer
+in a few seconds). See the
+[Skate Warehouse API
+page](https://scavio.dev/skatewarehouse-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/skatewarehouse-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+sw = client.skatewarehouse
+found = sw.search("bones reds bearings", sort="price_asc", page_size=20)["data"]
+print(found["total"], found["total_pages"], [f["name"] for f in found["facets"]])
+for item in found["items"][:3]:
+    print(item["code"], item["name"], item["price_text"], item["flags"], item["rating"])
+brand = found["facets"][1]["values"][0]["filter"]  # {"facet": "Brand", "value": "Bones Bearings"}
+print(sw.search("bones reds bearings", filters=[brand])["data"]["filters_applied"])
+shoes = sw.category("SALESHOE", sort="price_asc", page_size=20)["data"]
+print(shoes["category"]["code"], shoes["total"], shoes["total_pages"])
+for item in shoes["items"][:2]:
+    print(item["name"], item["price_text"], item["msrp_text"], item["flags"])
+truck = sw.product("INELSTR", color="SI")["data"]
+print(truck["full_name"], truck["brand"], truck["price"], truck["price_high"], truck["style_number"])
+for sku in truck["skus"]:
+    print(sku["sku"], sku["price"], sku["in_stock_text"], sku["in_stock_units"], sku["gtin13"])
+wheels = sw.reviews("SFBNWH")["data"]
+print(wheels["name"], wheels["rating"], wheels["review_count"])
+for r in wheels["reviews"]:
+    print(r["rating"], r["title"], r["date"], r["would_recommend"])
+brands = sw.brands()["data"]
+print(brands["count"], [b["name"] for b in brands["brands"] if b["popular"]][:5])
+menu = sw.categories()["data"]
+print(menu["count"], [(c["name"], c["group"], c["code"] or c["path"]) for c in menu["categories"][:4]])
+```
+
+Captured in December 2026: a search for "bones reds bearings" sorted
+`price_asc` (20 a page) gave a total of 7 on one page with 3 facets
+(Bestseller, Brand, Price), from a Bones Swiss Type Filled Sticker Red
+at $2.99 to Bones Ceramic Super Reds Bearings at $79.95; Bones Reds
+Bearings (code BSREDBR) read $24.95 with the Best Seller badge, rated 5
+from 3 reviews. The SALESHOE category sorted
+`price_asc` gave a total of 34 in 2 pages of 20, led by Adidas Campus
+ADV Shoes Cardboard/Black/White at $40.00 with an MSRP of $100.00 as
+shown and the site's badge "Clearance -60%". Product INELSTR in color
+SI, the Independent Stage 11 Standard Truck Silver (style number
+33131982, season 26Q2-C1), read $20.95 to $30.95 across 6 truck sizes
+from 7.75" to 9", each with the stock text "6+" as shown (so
+`in_stock_units` is null) and its GTIN-13, with the notice "Trucks
+sold individually. For a pair (2 trucks) please select Quantity 2.".
+Spitfire Burners Wheels (SFBNWH) had 2 reviews, both 5 stars. The
+brands page listed 149 brands, 12 of them in its Popular Brands block,
+led by Independent, Nike SB and Spitfire, and the category menu 47
+links, from the Holiday Gift Guide and Clearance to Decks (`decks.html`)
+and Complete Skateboards. Failed calls and refused inputs are not
+charged; a not-found is charged.
+
+### 220. Books -- Books-A-Million books, bargains, store stock, lists and reviews
+
+Books-A-Million (booksamillion.com, the US bookstore chain), US only,
+prices in USD. Keyword search (a title, an author or an ISBN), 20 a
+page up to page 500, sorted `relevance` (default), `bestseller`,
+`release_date`, `price_asc` or `price_desc` and filtered with up to 6
+`filters`: a list of `{facet, value}` objects exactly as an earlier
+answer gives them in `facets` (product type, subject, author, format,
+series, price range, age range, language, new releases, each value with
+its count), one value per facet, sent unchanged (a value can contain a
+comma, e.g. the author `Frost, Mark`); `in_stores_only=True` keeps the
+items the site marks as available in its stores. The site counts at
+most 10,000 results (`total_capped` says when that cap is hit). `deals`
+is the same search on the site's Bargains product type (equal to
+`search` with the filter `product_type` = `Bargains`, so a
+`product_type` filter is refused there), bestselling first, with the
+struck-through retail price as shown. One product by `id` (ISBN-13,
+ISBN-10 or the site's id), `isbn` or link (`url`) with the price shown,
+the online, in-store, Millionaire's Club and retail prices and the
+site's own `savings_pct` / `savings_amt` as shown by Books-A-Million
+(online and in-store prices can differ for the same book), ISBN-13,
+ISBN-10, UPC, format, publisher, dates, dimensions, page count, other
+formats, subject paths, online availability, promotions and notices.
+`store_stock` gives the exact copies on hand (`units_on_hand`) at the
+stores within 50 miles of a US ZIP, with each store's status line,
+address, phone, hours and distance; `stores` the stores near a ZIP. The
+site's store locator lists at most 5 stores even when it counts more
+(`total_results` is its count, `count` the stores listed), and
+`units_on_hand` is null for items where the site shows no unit counts
+(some non-book items). `lists` reads a curated list (bestsellers, coming
+soon, staff and seasonal picks) by name or link, every item in the
+site's order. `reviews` gives 10 reviews a page, newest first, with the review summary
+(average, counts, star histogram, share who recommend it, tags); never
+reviewer names or places. Scavio computes no saving of its own.
+Namespace `booksamillion`, 7 endpoints: `search`, `deals`, `product`,
+`store_stock`, `stores`, `lists`, `reviews`. Credits: 1 per call. The
+request timeout is raised to at least 180s on every endpoint (search
+and reviews can take about 15-35 seconds). See the
+[Books-A-Million API
+page](https://scavio.dev/booksamillion-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/booksamillion-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+bam = client.booksamillion
+found = bam.search(
+    "cookbook",
+    filters=[
+        {"facet": "product_type", "value": "Books"},
+        {"facet": "bisac_descriptions", "value": "Courses & Dishes - General"},
+    ],
+    in_stores_only=True,
+)["data"]
+print(found["total"], found["total_capped"], found["total_pages"], [f["name"] for f in found["facets"]])
+for item in found["items"][:3]:
+    print(item["id"], item["title"], item["format"], item["price"], item["availability_text"])
+deals = bam.deals(filters=[{"facet": "bisac_descriptions", "value": "Fantasy - General"}])["data"]
+for item in deals["items"][:3]:
+    print(item["title"], item["format"], item["price"], item["retail_price"])
+author = deals["facets"][1]["values"][0]["filter"]  # {"facet": "authors", "value": "Frost, Mark"}
+print(bam.deals(filters=[author])["data"]["filters_applied"])
+book = bam.product("9780593201886")["data"]
+print(book["title"], book["online_price"], book["store_price"], book["club_price"], book["retail_price"])
+print(book["saving_text"], book["savings_pct"], book["savings_amt"], book["notices"])
+stock = bam.store_stock("32801", id="9780441172719")["data"]
+print(stock["total_results"], stock["count"], stock["stores_with_units"])
+for s in stock["stores"]:
+    print(s["store_id"], s["short_name"], s["distance_mi"], s["availability"], s["units_on_hand"])
+near = bam.stores("30303")["data"]
+print(near["total_results"], [(s["short_name"], s["phone"], s["hours"]) for s in near["stores"][:2]])
+fiction = bam.lists("bestfiction")["data"]
+print(fiction["name"], fiction["count"], [(i["title"], i["price"], i["saving_text"]) for i in fiction["items"][:3]])
+reviews = bam.reviews("9780441172719")["data"]
+print(reviews["summary"]["average_rating"], reviews["summary"]["review_count"], reviews["total_pages"])
+for r in reviews["reviews"][:3]:
+    print(r["rating"], r["title"], r["created_at"], r["would_recommend"], r["verified_buyer"])
+```
+
+Captured in December 2026: a search for "cookbook" filtered to
+`product_type` Books and the subject "Courses & Dishes - General", with
+`in_stores_only=True`, gave a total of 189 in 10 pages of 20 with 6
+facets (New Releases, Format, Series, Author, Price Range, Language),
+led by Best of the Best from Bell's Best Cookbook (paperback, $17.95,
+"In Stock") and Tasting History (hardcover, $32.50). The bargain books
+in "Fantasy - General" were 7, bestselling first, led by Alliance: The
+Paladin Prophecy Book 2 (Bargain - Paperback) at $3.97 with the retail
+price $9.99 struck through, and its Author facet listed the value
+"Frost, Mark". Frank Herbert's Dune Saga 6-Book Boxed Set
+(9780593201886) read $89.60 online and for Millionaire's Club members,
+$112.00 in stores and $112.00 retail, with the site's "Save 20%"
+($22.40) and the notice "Item may not be eligible for special
+discounts or coupons.". For Dune (9780441172719) near ZIP 32801 the
+locator counted 6 stores and listed 5, 4 of them with copies: 0 at
+Kissimmee (The Loop), 14.19 miles away ("OUT OF STOCK"), 3 at Orlando
+(Posner Commons), 4 at Leesburg, 3 at Merritt Island and 3 at Viera.
+Near ZIP 30303 it counted 7 stores and listed 5, nearest Sandy Springs
+at 8.82 miles. The Bestselling Fiction list held 63 items, led by A
+Court of Splintered Harmony (hardcover, $24.00, "Save 25%"). Dune had
+an average rating of 4.78 from 50 ratings and 43 reviews (5 pages of
+10). Failed calls and refused inputs are not charged; a not-found is
+charged.
+
+### 221. Toys and gifts -- Disney Store search, listings, products, availability, suggestions, reviews and menu
+
+Disney Store (disneystore.com, the US store), US only, prices in USD
+(`country` takes `us` only). Keyword search and listing pages (a
+category, brand, character, franchise or movie page, or `/sale/`, by
+`path` or link) share the same controls: the site's four sorts
+(`most_popular`, `newest`, `price_asc`, `price_desc`; omitted, the site's
+default order), `page` and `page_size` up to 48 (24 by default),
+`on_sale`, `min_price` / `max_price` and up to 6 `filters` as a dict of
+filter name to one value or a list of values (`product_type`,
+`character`, `franchise`, `movie_show`, `gender`, `age`, `size`,
+`brand`, `toys_by_age`, `department`), with values from an answer's
+`facets`. Filters are sent unchanged: a value with a comma, such as
+`Cars, Trains & RC Toys`, is one value and is never split. The site
+sends some keywords to a character, brand or category page:
+`redirected_to` names it and the items are that page's, with your sort,
+filters and page kept. A guessed listing path the site sends elsewhere
+also answers with `redirected_to`. `product` by `pid` (case-sensitive; a
+master id ends in M) or link gives the price, badges, every size and
+color with its variant id and price, details, features, images and the
+rating. `availability` gives one product or variant's price, was price,
+the date the shown price ends (e.g. a sale's end date), pre-order,
+back-order and low-stock flags, the maximum quantity and the promotion
+text as shown; stock is flags only, the site shows no unit counts (for a
+master id send `options`, e.g. `{"size": "M"}`). `suggestions` returns
+the search box's terms and products, `reviews` the newest reviews of a
+product, up to 8 (older reviews are not offered), with the totals and
+rating breakdown and no reviewer names, nicknames or places (customer
+photo links are kept), and `categories` the site menu. Prices are as
+shown by Disney Store; Scavio computes no saving. Namespace
+`disneystore`, 7 endpoints: `search`, `listing`, `product`,
+`availability`, `suggestions`, `reviews`, `categories`. Credits: 1 per
+call. The request timeout is raised to at least 180s on every endpoint
+(a page of 48 can take about 30 seconds, reviews about 15). See the
+[Disney Store API
+page](https://scavio.dev/disneystore-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/disneystore-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+ds = client.disneystore
+found = ds.search("lightsaber", page_size=24)["data"]
+print(found["total"], found["has_more"], found["redirected_to"], [f["name"] for f in found["facets"]])
+for item in found["items"][:3]:
+    print(item["pid"], item["name"], item["price"], item["was_price"], item["rating"], item["badges"])
+toys = ds.search("stitch", filters={"product_type": ["Cars, Trains & RC Toys", "Plush"]})["data"]
+print(toys["filters"], toys["count"])
+plush = ds.listing("/toys-plush/plush/", sort="newest")["data"]
+print(plush["canonical_url"], plush["total"], plush["price_range"])
+shirt = ds.product("5201058381487M")["data"]
+print(shirt["name"], shirt["price"], shirt["variant_count"], shirt["max_quantity"])
+for v in shirt["options"][0]["values"]:
+    print(v["value"], v["variant_id"], v["price"], v["selectable"])
+stock = ds.availability("5201058381487M", options={"size": "M"})["data"]
+print(stock["pid"], stock["price"], stock["price_ends_at"], stock["availability_messages"])
+print(stock["low_stock"], stock["pre_order"], stock["back_order"], stock["promotions"])
+typed = ds.suggestions("elsa")["data"]
+print([(t["text"], t["kind"], t["path"]) for t in typed["terms"]], typed["product_count"])
+reviews = ds.reviews("419079084116")["data"]
+print(reviews["total_reviews"], reviews["average_rating"], reviews["rating_distribution"], reviews["count"])
+for r in reviews["reviews"][:3]:
+    print(r["rating"], r["title"], r["submitted_at"], r["recommended"])
+menu = ds.categories()["data"]
+print(menu["section_count"], menu["category_count"], [c["name"] for c in menu["categories"]])
+```
+
+Captured in December 2026: a search for "lightsaber" counted 58 items
+(24 on the first page, prices from $19 to $401), led by the Obi-Wan
+Kenobi Legacy LIGHTSABER Set at $249.99, with six facets (Product Type,
+Gender, Age, Franchise, Movie/Show, Character). The Plush listing
+(`/toys-plush/plush/`) sorted newest held 353 items, led by the Mickey
+Mouse Basketball Plush mini bean bag at $19.99 with the site's "New"
+badge. The Sorcerer Mickey Mouse Pullover Sweatshirt for Adults
+(5201058381487M) read $69.99 in 6 sizes (S to 3XL) with a maximum
+quantity of 20; its size M (variant 452012202871) was available, "In
+Stock", not low stock, pre-order or back-order, priced from 2026-07-27
+with no end date. "elsa" suggested the Elsa character page and 6
+products, led by the Elsa Costume for Kids at $59.99. Product
+419079084116 had 9 ratings averaging 5, of which 8 had text, and all 8
+came back. The menu
+held 8 sections and 183 links. Failed calls and refused inputs are not
+charged; a not-found is charged.
+
+### 222. Toys and gifts -- Build-A-Bear search, listings, products, workshops, workshop availability, suggestions and menu
+
+Build-A-Bear Workshop (buildabear.com, the US store), prices in USD
+(`country` takes `us` only). Keyword search and listing pages (a
+category, character or collection page, `/new-arrivals` or `/sale`, by
+`path` or link) share the same controls: the site's six sorts
+(`best_match`, `best_sellers`, `newest`, `alphabetical`, `price_desc`,
+`price_asc`; omitted, the site's default order), `page` and `page_size`
+up to 48 (12 by default), `min_price` / `max_price` (a price band from
+the answer's `price_bands`) and up to 8 `filters` as a dict of the
+site's own refinement ids to one value or a list of values (several
+values of one id match any of them), with the ids and values from an
+answer's `facets` (`facets[].attribute`, e.g. `color` or
+`filtersAnimal`, and `options[].value`; the site shows no counts).
+Filters are sent unchanged: a value with a comma is one value and is
+never split. The site sends some keywords (a character or collection)
+to its listing page: `redirected_to` names it and the items are that
+page's, with your sort, filters and page applied. `product` by `pid`
+(a string; keep the leading zeros, e.g. `028682`; a gift set id joins
+several ids with underscores) or link gives the price, availability,
+the in-store pickup flags, UPC, promotions, the parts of a gift set
+(`bundle_items`), the average rating, breadcrumbs, FAQs and images.
+`stores` lists the workshops near a US ZIP or a point (`latitude` /
+`longitude`) within 15, 30 (default) or 50 miles; the US store's finder
+also lists Canadian workshops, returned as listed with their `country`.
+Each workshop has its published business phone, the `build_party` flag
+and `hours` as the site lists them: a dated list of days, as given,
+which can lag. `store_availability` tells which nearby workshops have a
+product: yes or no per workshop only, no unit counts. `suggestions`
+returns the search box's did-you-mean spelling and products, and
+`categories` the site menu. Reviews are not available. Prices are as
+shown by Build-A-Bear; Scavio computes no saving. Namespace
+`buildabear`, 7 endpoints: `search`, `listing`, `product`, `stores`,
+`store_availability`, `suggestions`, `categories`. Credits: 1 per call.
+The request timeout is raised to at least 180s on every endpoint (most
+answer in 1 to 8 seconds). See the [Build-A-Bear API
+page](https://scavio.dev/buildabear-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/buildabear-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+bab = client.buildabear
+found = bab.search("stitch", sort="price_asc")["data"]
+print(found["total"], found["has_more"], found["redirected_to"], [f["attribute"] for f in found["facets"]])
+for item in found["items"][:3]:
+    print(item["pid"], item["name"], item["price"], item["was_price"], item["in_stock"], item["badges"])
+bears = bab.search("bear", filters={"filtersAnimal": ["Teddy Bears", "Bunnies"], "color": "Pink"})["data"]
+print(bears["filters"], bears["count"], [(b["label"], b["min_price"], b["max_price"]) for b in bears["price_bands"]])
+plush = bab.listing("/stuffed-animals", sort="best_sellers", page_size=24)["data"]
+print(plush["canonical_url"], plush["total"], plush["count"])
+stitch = bab.product("028682")["data"]
+print(stitch["name"], stitch["price"], stitch["availability"], stitch["upc"], stitch["rating"])
+print(stitch["available_for_in_store_pickup"], stitch["sellable_in_store"], [p["name"] for p in stitch["promotions"]])
+gift = bab.product("35078_35060")["data"]
+for part in gift["bundle_items"]:
+    print(part["pid"], part["name"], part["price"], part["available"])
+near = bab.stores("63103", radius=50)["data"]
+for w in near["stores"][:3]:
+    print(w["store_id"], w["name"], w["city"], w["state"], w["country"], w["build_party"], w["hours"][:2])
+have = bab.store_availability("028682", zip="10001")["data"]
+print(have["nearby_store_count"], have["in_stock_count"], [w["name"] for w in have["not_in_stock_at"]])
+typed = bab.suggestions("poke")["data"]
+print([d["text"] for d in typed["did_you_mean"]], [(p["name"], p["price"]) for p in typed["products"]])
+menu = bab.categories()["data"]
+print(menu["section_count"], menu["category_count"], [c["name"] for c in menu["categories"]])
+```
+
+Captured in December 2026: Build-A-Bear sent the keyword "stitch" to
+its Stitch character page (`/stuffed-animals/shop-by-character/stitch`),
+which held 27 items; sorted price low to high, the first 12 were led by
+Disney's Stitch 6-in-1 Sound at $7.50, with 13 facets and 3 price bands.
+The Stuffed Animals listing (`/stuffed-animals`) sorted by best sellers
+held 553 items, led by the Timeless Teddy Bear at $30, with 10 facets
+and 6 price bands. The Disney Stitch Plush (028682) read $42, "In
+Stock", available for in-store pickup, UPC 889794060274, an average
+rating of 5 and 7 FAQs. The Moodicorn Unicorn Plush Gift Set
+(35078_35060) read $49.50 with the site's "Sold Out" badge; its parts
+were the Moodicorn Unicorn Plush at $36 (not available) and the Black
+and Pink Skull Dress at $13.50 (available). Within 50 miles of ZIP
+63103 the site listed 6 workshops, led by Build-A-Bear Workshop at
+Union Station in Saint Louis. Within 30 miles of ZIP 10001, 13 of 15
+nearby workshops had the Stitch plush. "poke" suggested "pokemon" and 5
+products, led by the Pokémon Giant-Sized Gengar Plush Bundle at $149.
+The menu held 8 sections and 185 categories. Failed calls and refused
+inputs are not charged; a not-found is charged.
+
+### 223. Cards, gifts and ornaments -- Hallmark search, listings, products, stores, store availability, reviews, suggestions and menu
+
+Hallmark (hallmark.com, the US store), prices in USD (`country` takes
+`us` only). Keyword search and listing pages (a category, collection or
+theme page, `/sale/` or a pre-order listing, by `path` or link) share
+the same controls: the site's eight sorts (`featured`, `best_sellers`,
+`newest`, `top_rated`, `price_asc`, `price_desc`, `our_picks`,
+`trending`; omitted, the site's default order), `page` and `page_size`
+up to 99 (99 by default), `min_price` / `max_price` (a price band from
+the answer's `price_bands`) and up to 8 `filters` as a dict of the
+site's own refinement ids to one value or a list of values (several
+values of one id match any of them), with the ids and values from an
+answer's `facets` (`facets[].attribute`, e.g. `occasion`, `recipient`
+or `Customer Rating`, and `options[].value`, each with the site's own
+count). Values are plain text, e.g. `For Her` or `4,5`, and are sent
+unchanged: a value with a comma is one value and is never split. The
+site sends some keywords to a listing page: `redirected_to` names it and
+the items are that page's, with your sort, filters and page applied; an
+item number can land straight on its `product`. Each item carries
+`units_available_online`, the site's own exact online unit count,
+returned as the site's figure and never totalled. `product` by item
+number (`pid`) or link gives the price, the was price and the site's own
+`discount_percent` as shown, `units_available_online` and the site's
+"Only N left" text, availability flags, pre-order, the delivery
+estimate, specs and the rating; member prices are not offered. `stores`
+lists Hallmark stores (most are independently owned Gold Crown stores)
+near a US ZIP or a point (`latitude` / `longitude`), 8 per page up to
+page 10, within the site's own 120-mile radius (there is no radius
+parameter), each with its published business phone, weekly hours and
+pickup flags. `store_availability` gives one product's status at those
+stores as the site shows it (in stock, out of stock, ships to store with
+its dates, call for availability, the site's own low-stock words): no
+unit counts per store. `reviews` returns 4 per page in 4 sorts and
+never names who wrote them. `suggestions` returns the search box's
+phrases, products, categories and popular searches, and `categories`
+the site menu. Prices are as shown by Hallmark; Scavio computes no
+saving. Namespace `hallmark`, 8 endpoints: `search`, `listing`,
+`product`, `stores`, `store_availability`, `reviews`, `suggestions`,
+`categories`. Credits: 1 per call. The request timeout is raised to at
+least 180s on every endpoint (most answer in 2 to 9 seconds). See the
+[Hallmark API
+page](https://scavio.dev/hallmark-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/hallmark-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+hmk = client.hallmark
+found = hmk.search("keepsake ornament", sort="best_sellers", page_size=24)["data"]
+print(found["total"], found["has_more"], found["redirected_to"], [f["attribute"] for f in found["facets"]])
+for item in found["items"][:3]:
+    print(item["pid"], item["name"], item["price"], item["was_price"], item["availability"], item["units_available_online"])
+sale = hmk.listing("/sale/", page_size=24)["data"]
+print(sale["canonical_url"], sale["total"], [(b["label"], b["min_price"], b["max_price"], b["count"]) for b in sale["price_bands"]])
+recipient = next(f for f in sale["facets"] if f["attribute"] == "recipient")
+print([(o["value"], o["count"]) for o in recipient["options"]])
+gifts = hmk.listing("/sale/", filters={"recipient": ["For Her", "For Him"]}, sort="price_asc")["data"]
+print(gifts["filters"], gifts["total"], [(i["name"], i["price"], i["was_price"], i["badges"]) for i in gifts["items"][:3]])
+ornament = hmk.product("5QXR8102")["data"]
+print(ornament["name"], ornament["price"], ornament["was_price"], ornament["discount_percent"], ornament["availability_messages"])
+print(ornament["units_available_online"], ornament["low_stock_message"], ornament["highlight"], ornament["rating"], ornament["review_count"])
+print([(d["name"], d["arrives"]) for d in ornament["delivery_options"]], [(s["name"], s["value"]) for s in ornament["specs"][:2]])
+near = hmk.stores("64108")["data"]
+print(near["radius_miles"], near["has_more"])
+for s in near["stores"][:3]:
+    print(s["store_id"], s["name"], s["city"], s["state"], s["distance"], s["phone"], s["store_pickup"], s["ship_to_store"])
+status = hmk.store_availability("5QXR8102", zip="64108")["data"]
+for s in status["stores"]:
+    print(s["name"], s["distance"], s["product"]["status"], s["product"]["label"], s["product"]["in_stock"])
+said = hmk.reviews("5QXR8102", sort="newest")["data"]
+print(said["has_more"], [(r["rating"], r["title"], r["date"], r["bought_for"]) for r in said["reviews"]])
+typed = hmk.suggestions("snoopy")["data"]
+print(typed["phrases"], [(p["pid"], p["name"], p["price"]) for p in typed["products"]], [c["path"] for c in typed["categories"]])
+menu = hmk.categories()["data"]
+print(menu["section_count"], menu["category_count"], [c["name"] for c in menu["categories"]])
+```
+
+Captured in December 2026: Hallmark sent the keyword "keepsake
+ornament" to its Keepsake Ornaments listing
+(`/ornaments/keepsake-ornaments/`), which held 585 items with 11 facets;
+sorted by best sellers, the first page of 24 was led by the Sweet Decade
+2026 Ornament at $19.99 with 19,999 units available online as the site
+gave them. The sale listing (`/sale/`) held 118 items with 10 facets
+and 5 price bands, led by the Suns Out Mugs Out Mug, 16 oz. at $8.49
+with a was price of $16.99, the site's SALE badge and 12 units online.
+The Sweet Decade 2026 Ornament (5QXR8102) read $19.99, "In Stock",
+"Only 19,800 left", Continuing Series, a rating of 5 from 36 reviews and
+shipping that "Arrives 12/14–12/16", with store pickup offered. Near ZIP
+64108 the site listed 8 stores on the first page within its 120-mile
+radius, with more pages; for the same ornament, 5 of those 8 showed "In
+stock", 2 "Call for availability" and the nearest "Ships to store
+12/14–12/16". Its 4 newest reviews were rated 5, 5, 4 and 5. "snoopy"
+suggested the phrase "snoopy", 3 products led by the Peanuts® Spotlight
+on Snoopy The Perfect Gift Ornament at $20.99, and the Snoopy category.
+The menu held 8 sections and 272 links. Failed calls and refused inputs
+are not charged; a not-found is charged.
+
+### 224. Collectibles, action figures and pre-orders -- Entertainment Earth search, listings, products, categories, deals, Drop Zone and suggestions
+
+Entertainment Earth (entertainmentearth.com, the US store), prices in
+USD (`country` takes `us` only). Keyword search and listing pages (a
+theme, product type, company, character, collection or shop page, or a
+combination, by `path` such as `/s/godzilla/t` or by link) share the
+same controls: the site's seven sorts (`best_sellers`, `price_asc`,
+`price_desc`, `newly_added`, `hot_off_the_truck`, `name_asc`,
+`name_desc`; omitted, the site's default order), `page`, `page_size` of
+60 (default), 99 or 198 (the site's own page sizes), `availability`
+(`in_stock` or `pre_order`) and up to 8 `filters` as a dict of facet
+names to one value or a list of values (several values of one facet
+match any of them), with the names and values from an answer's `facets`
+(`facets[].attribute`, e.g. `Theme`, `Product Type` or `Company`, and
+`options[].value`, each with the site's own count). Values are plain
+text as the facets show them, e.g. `Monsters, Inc.` or `Vinyl Figures`,
+and are sent unchanged: a value with a comma is one value and is never
+split. `applied_filters` is the site's own echo of what it applied; a
+value the site ignored gets a note. A keyword the site answers with one
+of its landing pages returns that page's items and its `landing_page`;
+an item number can land straight on its `product`. Each item carries
+the price and the was price as shown, the site's own stock words
+(`availability`, e.g. In Stock, Sold Out or Estimated to Arrive in
+February 2027), the pre-order `arrival_month` exactly as shown (a month
+and year, never a day) and the site's company, theme, product type and
+character labels. `product` by item number (`sku`) or link gives the
+price, the was price and the site's own savings words as shown, stock
+and pre-order flags, sizes for apparel, the UPC, company, theme, type,
+character, collection, studio, age, country of origin, package size and
+weight, the site's shipping notes and its related items; the site shows
+no reviews. `categories` returns the site's A-Z pages of companies,
+themes, product types or characters (`kind`; `letter` `top` for its Top
+100, `all`, a letter or `#`) with each category's item count as shown.
+`deals` returns the site's deals page with its current offers, or with
+`section="not_mint"` its discounted Not Mint listing with struck
+prices (sorts, paging, filters and availability apply to `not_mint`
+only). `drop_zone` returns the site's Drop Zone launch calendar with the
+date and time (Pacific Time) as shown, without a year. `suggestions`
+returns the search box's own suggestions (shops, themes, collections,
+characters, companies and items); a suggestion's count is the site's own
+field and is not always the listing's total. Prices are as shown by
+Entertainment Earth; Scavio computes no saving. Namespace
+`entertainmentearth`, 7 endpoints: `search`, `listing`, `product`,
+`categories`, `deals`, `drop_zone`, `suggestions`. Credits: 1 per call.
+The request timeout is raised to at least 180s on every endpoint (most
+calls answer in 3 to 15 seconds). See the [Entertainment Earth API
+page](https://scavio.dev/entertainmentearth-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/entertainmentearth-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+ee = client.entertainmentearth
+found = ee.search("black series", sort="price_desc", page_size=99)["data"]
+print(found["total"], found["has_more"], found["landing_page"], [f["attribute"] for f in found["facets"]])
+for item in found["items"][:3]:
+    print(item["sku"], item["name"], item["price"], item["was_price"], item["availability"], item["arrival_month"])
+pops = ee.listing("/s/funko/c", filters={"Theme": "Monsters, Inc.", "Product Type": "Vinyl Figures"})["data"]
+print(pops["total"], pops["applied_filters"], [(i["name"], i["price"], i["arrival_month"]) for i in pops["items"][:3]])
+figure = ee.product("SUP82734Z")["data"]
+print(figure["name"], figure["brand"], figure["price"], figure["was_price"], figure["availability"], figure["arrival_month"])
+print(figure["upc"], figure["studio"], figure["age"], figure["country_of_origin"], figure["package"], figure["free_usa_shipping"])
+print(figure["shipping_notes"], [(s["name"], s["value"]) for s in figure["specs"][:4]], len(figure["also_bought"]))
+themes = ee.categories(kind="theme", letter="g")["data"]
+print(themes["title"], [(c["name"], c["count"], c["path"]) for c in themes["categories"][:5]])
+not_mint = ee.deals(section="not_mint", sort="price_asc")["data"]
+print(not_mint["total"], [(i["name"], i["price"], i["was_price"]) for i in not_mint["items"][:3]])
+calendar = ee.drop_zone()["data"]
+print([(d["status"], d["date"], d["time"], d["label"]) for d in calendar["drops"][:5]])
+typed = ee.suggestions("godz")["data"]
+print([(s["term"], s["type"], s["count"], s["path"], s["query"]) for s in typed["suggestions"]])
+```
+
+Captured in December 2026: "black series" sorted by price, highest
+first, returned 721 items over 11 facets, 99 to a page, led by the Men
+in Black Noisy Cricket Limited Edition 1:1 Scale Prop Replica at
+$494.99, "Estimated to Arrive in January 2027". The Funko company
+listing (`/s/funko/c`) filtered to Theme "Monsters, Inc." and Product
+Type "Vinyl Figures" held 12 items, both values echoed in
+`applied_filters`, led by the Monsters, Inc. 20th Anniversary Mike with
+Mitts Funko Pop! Vinyl Figure #1155 at $14.99, arriving March 2027.
+The Godzilla ULTIMATES! Wave 09 King Ghidorah (Minus Zero) Action Figure
+(SUP82734Z, Super7) read $195, "Estimated to Arrive in February 2027",
+UPC 840418827345, studio Toho International, age 14 +, country of origin China,
+a 3.43 lb package, free USA shipping and 20 related items. The themes
+under G listed 50 entries led by G.I. Joe with 188 items. The Not Mint
+listing, lowest price first, held 339 items, led by the Space Jam: A
+New Legacy White Mamba Funko Pop! Vinyl Figure #1089, Not Mint at $4.80
+with a was price of $11.99. The Drop Zone listed 21 launches: one
+marked "Just Dropped" with its product, then 20 dated from "Monday,
+December 7" to "Thursday, December 31" with times such as "9:00 am PT".
+"godz" suggested the Godzilla shop, the godzilla theme (count 8), a
+collection, a character and 5 items. Failed calls and refused inputs
+are not charged; a not-found is charged.
+
+### 225. Shoes, sneakers and store stock -- Journeys search, categories, brands, products, store stock, stores, suggestions and reviews
+
+Journeys and Journeys Kidz (journeys.com, the US store), prices in USD
+(`country` takes `us` only). Keyword search, category pages (by `path`
+such as `/products/athletic-shoes-and-sneakers` or by link) and brand
+pages (by the brand page's slug such as `vans`, or by link) share the
+same controls: the site's five sorts (`relevance`, the default,
+`newest`, `best_sellers`, `price_desc`, `price_asc`), `page` (48 items a
+page, the site's fixed page size, so `page_size` takes only 48) and up
+to 8 `filters` as a dict of facet names to one value or a list of values
+(several values of one facet match any of them), with the names and
+values from an answer's `facets` (`facets[].attribute`, e.g. `brand`,
+`womens-sizes`, `price` or `product-type`, and `options[].value`, each
+with the site's own count). Values are plain text as the facets show
+them, e.g. `$50 - $75` or `casual shoes`, and are sent unchanged; a
+value may not contain a comma, so send several values as a list.
+`applied_filters` is the site's own echo of what it applied. `kidz=True`
+searches the Journeys Kidz section (category paths under `/kidz/` and
+Kidz brand links carry it themselves). Each item carries the price and
+the list price as shown, the site's own `on_sale` flag, and `quantity`
+(the style's stock quantity) and `times_bought` (its popularity figure):
+both are Journeys' own figures exactly as the grid gives them, never
+derived or totalled by Scavio. `product` by handle (`items[].handle`,
+the slug with the style id) or link gives the price, list price, rating,
+attributes, bullets, images, related colors and every size with its SKU,
+size id, UPC, price and the site's own `in_stock_units`,
+`warehouse_units` and `on_order_units` figures, backorder date and
+availability. `store_stock` takes a product, a `size` (as the size
+picker shows it, its short value or its `sku_id`) and a US `zip`, and
+returns the nearby stores the site's own pickup check shows, nearest
+first, each with its exact units for that size, pickup and
+ship-to-store flags, published phone and hours; the site leaves out
+stores in Puerto Rico, Hawaii and Alaska from this check. The check can
+take 15 to 45 seconds, and the site sometimes refuses its own store
+check: that call fails and is not charged. `stores` lists every store
+the site's directory shows for a state (Journeys, Journeys Kidz, SHI
+and Underground stores) and `store` one store's page with its weekly
+hours. `suggestions` returns the search box's own terms and products.
+`reviews` returns the review rollup (average, counts, star histogram,
+recommended ratio and the site's fit, comfort and quality figures where
+shown) and the 5 newest reviews only: later pages are not offered, and
+reviewer names and locations are never returned. Prices are as shown
+by Journeys; Scavio computes no saving. Namespace `journeys`, 9
+endpoints: `search`, `category`, `brand`, `product`, `store_stock`,
+`stores`, `store`, `suggestions`, `reviews`. Credits: 1 per call. The
+request timeout is raised to at least 180s on `search`, `category`,
+`brand`, `store_stock`, `suggestions` and `reviews`. See the [Journeys
+API
+page](https://scavio.dev/journeys-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/journeys-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+jr = client.journeys
+found = jr.search("vans", sort="price_asc", page=2, filters={"price": "$50 - $75"})["data"]
+print(found["total"], found["total_pages"], found["applied_filters"], [f["attribute"] for f in found["facets"]])
+for item in found["items"][:3]:
+    print(item["style_id"], item["name"], item["price"], item["list_price"], item["on_sale"], item["quantity"], item["times_bought"])
+sneakers = jr.category(
+    "/products/athletic-shoes-and-sneakers",
+    filters={"price": "$50 - $75", "product-type": ["casual shoes", "sneakers"]},
+)["data"]
+print(sneakers["total"], sneakers["applied_filters"], [(i["name"], i["price"], i["list_price"]) for i in sneakers["items"][:3]])
+old_skool = jr.brand("vans", filters={"brand-style": "vans old skool"})["data"]
+print(old_skool["total"], [(i["name"], i["price"], i["handle"]) for i in old_skool["items"][:3]])
+shoe = jr.product("vans-old-skool-skate-shoe-black-498066")["data"]
+print(shoe["name"], shoe["price"], shoe["list_price"], shoe["rating"], shoe["review_count"])
+for size in shoe["sizes"][:3]:
+    print(size["size"], size["sku_id"], size["upc"], size["in_stock_units"], size["warehouse_units"], size["on_order_units"])
+nearby = jr.store_stock(handle="vans-old-skool-skate-shoe-black-498066", size="8", zip="30301")["data"]
+print(nearby["size"], nearby["stores_with_units"])
+print([(s["name"], s["city"], s["distance_miles"], s["units"], s["pickup_available"]) for s in nearby["stores"][:5]])
+tennessee = jr.stores("tn")["data"]
+print(tennessee["count"], [(s["name"], s["banner"], s["slug"]) for s in tennessee["stores"][:3]])
+shop = jr.store("journeys-tanger-outlets-nashville")["data"]
+print(shop["title"], shop["address"], shop["city"], shop["hours"])
+typed = jr.suggestions("nik")["data"]
+print(typed["terms"], [(p["name"], p["price"], p["handle"]) for p in typed["products"]])
+said = jr.reviews("vans-old-skool-skate-shoe-black-498066")["data"]
+print(said["rollup"]["average_rating"], said["rollup"]["properties"], [(r["rating"], r["headline"]) for r in said["reviews"]])
+```
+
+Captured in December 2026: "vans" filtered to the price band "$50 -
+$75" and sorted by price, lowest first, held 68 items over 2 pages;
+page 2 held the last 20, led by the Vans Super Lowpro Skate Shoe - Big
+Kid - Black at $64.99 with a quantity of 347 and times_bought 344 as
+Journeys gives them. Page 2 of the athletic shoes and sneakers category
+in the same price band (178 items, 4 pages) was led by the Converse
+Chuck Taylor All Star High-Top Dark Swan Sneaker - Black / Pink at
+$59.98 with a list price of $74.99, marked on sale and Exclusive. The
+Vans brand page filtered to brand style "vans old skool" held 68 items,
+led by the Vans Old Skool Skate Shoe - Black at $74.99. That product
+(style 498066) read $74.99, a rating of 5 from 234 reviews and 21 sizes;
+Mens 8/Womens 9.5 showed UPC 700053803855 with in_stock_units 34,
+warehouse_units 769 and on_order_units 1. Store stock for size "8" near
+ZIP 30301 resolved to Mens 8/Womens 9.5 and listed 20 stores with
+units, nearest first: Locust Grove, GA at 10.51 miles with 2 units,
+Morrow, GA with 1, and Lithonia, GA with 30 (pickup flag off,
+ship-to-store flag on). The
+Tennessee directory listed 24 stores across Journeys, Journeys Kidz,
+SHI by Journeys and Underground by Journeys; the Tanger Outlets
+Nashville store page gave its address in Antioch, TN and its weekly
+hours. "nik" suggested 4 terms (nike, nike vomero 5, nike air force 1,
+nike socks) and 3 products. The reviews rollup read an average of 4.77
+from 2,617 ratings with a recommended ratio of 0.96 and a fit histogram
+led by "Just Right", followed by the 5 newest reviews. Failed calls and
+refused inputs are not charged; a not-found is charged.
+
+### 226. Apparel and streetwear -- PacSun search, categories, brands, sale, products, store stock, stores and suggestions
+
+PacSun (pacsun.com, the US store), prices in USD (`country` takes `us`
+only; other countries and currencies are not offered). Keyword search,
+listing pages (`category`, by `path` such as `/mens/graphic-tees/` or by
+link), brand pages (`brand`, by the brand page's slug such as `adidas`,
+with an optional `department` of `mens`, `womens` or `kids`) and the
+sale page (`sale`, all or one `department`) share the same controls: the
+site's five sorts (`featured`, `newest`, `best_sellers`, `price_asc`,
+`price_desc`; omitted = the site's default order), `page` and
+`page_size` (1 to 48 items a page, 48 by default) and up to 6 `filters`
+as a dict of refinement ids to one value or a list of values (several
+values of one refinement match any of them, up to 10 each), with the ids
+and values from an answer's `facets` (`facets[].attribute`, e.g.
+`brand`, `size`, `color` or `mens-shop-by-style`, and
+`options[].value`). Values are plain text as the facets show them, e.g.
+`Graphics & Tees` or `Fear of God ESSENTIALS`, and are sent unchanged;
+a value may not contain `|`, so send several values as a list.
+`applied_filters` is what the site reports as applied. Search returns
+the site's own matches, which are loose: an unusual query can still
+return items. Each item carries the price and the struck-through list
+price as shown by PacSun, the site's own price texts, `on_sale` (the
+site shows the price as reduced), the site's own promotion lines and
+badges returned verbatim, and `likes`, the site's own like count.
+`product` by `pid` (a product id or a variant id) or link gives the
+same price fields, breadcrumbs, features, images, colors and every size
+with its variant id (`sku`), the size picker's `in_stock` and
+`selectable` flags and `availability`; each color is its own product
+id. `store_stock` takes a US `zip` and either `sku` alone or `pid` /
+`url` with `size`, and returns the nearby stores the site's own pickup
+check lists, nearest first, each with the site's status for that size
+as shown (e.g. Available, Out of Stock): a status, never a unit count.
+`stores` lists the stores the site's store finder shows near a `zip` or
+a `latitude` / `longitude` point within a `radius` of 15, 30, 50, 100 or
+300 miles, and `store` one store's page with its in-store pickup flag
+and hours. `suggestions` returns the search box's own terms and
+products. Reviews are not offered. Scavio computes no saving. Namespace
+`pacsun`, 9 endpoints: `search`, `category`, `brand`, `sale`,
+`product`, `store_stock`, `stores`, `store`, `suggestions`. Credits: 1
+per call. The request timeout is raised to at least 180s on `category`,
+`brand`, `product` and `store_stock`. See the [PacSun API
+page](https://scavio.dev/pacsun-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/pacsun-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+ps = client.pacsun
+found = ps.search("hoodie", filters={"brand": "Fear of God ESSENTIALS"})["data"]
+print(found["total"], found["total_pages"], found["applied_filters"], [f["attribute"] for f in found["facets"]])
+for item in found["items"][:3]:
+    print(item["pid"], item["name"], item["price_text"], item["list_price_text"], item["on_sale"], item["likes"])
+tees = ps.category("/mens/graphic-tees/", sort="best_sellers", filters={"size": ["M", "L"]})["data"]
+print(tees["total"], [(i["name"], i["price"], i["list_price"], i["badges"]) for i in tees["items"][:3]])
+adidas = ps.brand("adidas", department="mens", filters={"mens-shop-by-style": "Graphics & Tees"})["data"]
+print(adidas["total"], adidas["applied_filters"], [(i["name"], i["price"]) for i in adidas["items"][:3]])
+womens_sale = ps.sale(department="womens")["data"]
+print(womens_sale["total"], [(i["name"], i["price"], i["list_price"], i["promotions"]) for i in womens_sale["items"][:3]])
+hoodie = ps.product("0193519271044")["data"]
+print(hoodie["name"], hoodie["price_text"], hoodie["list_price_text"], hoodie["promotions"], hoodie["badges"])
+for size in hoodie["sizes"]:
+    print(size["size"], size["sku"], size["in_stock"], size["availability"])
+nearby = ps.store_stock("60601", pid="0193519271044", size="MED")["data"]
+print(nearby["sku"], nearby["stores_available"], [(s["name"], s["city"], s["distance_miles"], s["status"]) for s in nearby["stores"]])
+near_me = ps.stores("92627", radius=50)["data"]
+print(near_me["count"], [(s["name"], s["slug"], s["distance_miles"]) for s in near_me["stores"][:3]])
+shop = ps.store("fashion-island-newport-beach-ca-1237")["data"]
+print(shop["title"], shop["address"], shop["phone"], shop["in_store_pickup"], shop["hours"])
+typed = ps.suggestions("jean")["data"]
+print([t["term"] for t in typed["terms"]], [(p["name"], p["price"], p["pid"]) for p in typed["products"]])
+```
+
+Captured in December 2026 (the grids were captured at `page_size` 12 to
+keep the samples small; the default is 48): "hoodie" filtered to the
+brand "Fear of God ESSENTIALS" held 23 items over 2 pages, led by the
+Women's Yellow Modern Hoodie at $126.00 with a list price of $180.00 as
+shown by PacSun and 51 likes. The men's graphic tees listing sorted by
+best sellers held 3,062 items, led by the West Coast Choppers Raid
+T-Shirt at $32.00 with a list price of $40.00 as shown, the badge "PS
+Exclusive" and 8,658 likes. The adidas men's page sorted by price,
+highest first, held 111 items, and the women's sale page filtered by
+one of the site's Special Offer values held 215. Product 0193519271044,
+the Pacsun Parallel Applique Striped Fleece Hoodie, read $67.96 with a
+list price of $84.95 as shown, three promotion lines and the badge "New
+Arrival" as shown by PacSun, 95 likes and five sizes, SML to XXLRG,
+with XXLRG out of stock. Store stock for size MED (variant 10043635)
+near ZIP 60601 listed 8 stores, nearest first from Skokie, IL at 13.7
+miles: the Woodfield store in Schaumburg, IL read Available and the
+other 7 read Out of Stock. The store finder near ZIP 92627 within 50
+miles listed 19 stores, nearest Fashion Island in Newport Beach, CA at
+3.36 miles; that store's page showed in-store pickup and its weekly
+hours. "jean" suggested 5 terms (jeans, jeans men, jean skirt, jeans
+for women, jean shorts) and 4 products. Failed calls and refused inputs
+are not charged; a not-found is charged.
+
+### 227. Shoes and store stock -- Rack Room Shoes search, categories, sale, brands, products, stores, store stock and reviews
+
+Rack Room Shoes (rackroomshoes.com, one US store shared with Off
+Broadway Shoe Warehouse), prices in USD (`country` takes `us` only).
+Keyword search, category pages (`category`, by `code` such as `womens`
+or `womens-boots`, or by link), the site's On Sale page (`sale`) and
+brand pages (`brand`, by the brand page's code such as `nike`, `crocs`
+or `dr.martens`) share the same controls: the site's seven sorts
+(`relevance`, `new_arrivals`, `top_rated`, `brand_asc`, `brand_desc`,
+`price_asc`, `price_desc`), `page` and `page_size` (30 or 90 items a
+page, 30 by default) and `filters` as a dict of facet names to one
+value or a list of values, with the names and values from an answer's
+`facets` (`facets[].name`, e.g. `category`, `style`, `sizeWomens` or
+`priceRange`, and `options[].value`). Values are plain text as the
+facets show them, e.g. `Bootie & Ankle Boots` or `$20 - $29.99`, and
+are sent unchanged; several values of a `multi_select` facet match any
+of them, several values of a facet with `multi_select` false must all
+match (the site's own rule). `applied_filters` is what the site
+applied; the site's own search can add a filter of its own for a
+keyword, and that shows there with a note. The site serves up to 1,000
+items of one grid (34 pages of 30, 12 of 90) even when `total` is
+higher; `total_exhaustive` is the site's own flag for an exact count.
+Each item carries `price` and `compare_price` as shown by Rack Room
+Shoes; when the site shows "See Price in Cart" instead, both are null
+and `price_visible` is false. `product` by `code` (6 digits) or link
+gives the same price fields, `price_type`, `min_price` / `max_price`,
+the site's own pickup, ship and expedited flags, categories, features,
+the style's other colors and every size with its 12-digit
+`variant_code`, width, size conversion, UPC and price. `stores` lists
+the store finder's stores near a `zip` or a `latitude` / `longitude`
+point (`radius_miles` up to 100), nearest first, each with its banner
+(Rack Room Shoes or Off Broadway Shoe Warehouse), published phone,
+status, pickup and curbside flags, weekly hours and dated special
+hours. `store_stock` takes a `variant` and either one `store` (its
+`store_number`) or a US `zip` with `max_stores` (1 to 20, 4 by
+default), and returns the site's own `stock_level` and `status`
+(`inStock`, `lowStock` or `outOfStock` as the site writes it) per
+store, nearest first, with the site's `value_rounded` flag; an unknown
+store is a charged 404, never a 0. `reviews` returns the rollup and the
+first page of 10 newest reviews only, with no reviewer names. Scavio
+computes no saving and never totals the stock figures. Namespace
+`rackroomshoes`, 8 endpoints: `search`, `category`, `sale`, `brand`,
+`product`, `stores`, `store_stock`, `reviews`. Credits: 1 per call,
+except `store_stock` by `zip`: ceil((N + 1) / 5) for N stores checked
+(4 stores = 1 credit, 5 = 2, 20 = 5; held for `max_stores`, charged
+for the stores actually checked); `credits_used` in the response is
+the exact charge. The request timeout is raised to at least 180s on
+`search`, `category`, `sale`, `brand`, `store_stock` and `reviews`. See
+the [Rack Room Shoes API
+page](https://scavio.dev/rackroomshoes-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/rackroomshoes-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+rr = client.rackroomshoes
+found = rr.search("boots", filters={"style": "Bootie & Ankle Boots"})["data"]
+print(found["total"], found["total_exhaustive"], found["total_pages"], found["applied_filters"], [f["name"] for f in found["facets"]])
+for item in found["items"][:3]:
+    print(item["code"], item["brand"], item["name"], item["price"], item["compare_price"], item["price_visible"], item["on_sale"])
+womens = rr.category("womens", page=2, filters={"style": "Bootie & Ankle Boots"})["data"]
+print(womens["total"], [(i["name"], i["price"], i["price_note"]) for i in womens["items"][:3]])
+on_sale = rr.sale(sort="price_asc", filters={"priceRange": "$20 - $29.99"})["data"]
+print(on_sale["total"], [(i["name"], i["price"], i["compare_price"]) for i in on_sale["items"][:3]])
+crocs = rr.brand("crocs", filters={"sizeWomens": ["8", "8.5"]})["data"]
+print(crocs["total"], crocs["applied_filters"], [(i["name"], i["price"]) for i in crocs["items"][:3]])
+shoe = rr.product("402698")["data"]
+print(shoe["brand"], shoe["name"], shoe["price"], shoe["compare_price"], shoe["price_type"], len(shoe["colors"]))
+for size in shoe["sizes"][:3]:
+    print(size["variant_code"], size["size"], size["width"], size["upc"], size["pickup_available"])
+near_me = rr.stores("27601")["data"]
+print(near_me["total"], [(s["store_number"], s["name"], s["banner"], s["distance_miles"]) for s in near_me["stores"][:3]])
+one_store = rr.store_stock("060724026984", store="442")["data"]
+print([(s["name"], s["stock_level"], s["status"], s["value_rounded"]) for s in one_store["stores"]])
+by_zip = rr.store_stock("070724026983", zip="27601", max_stores=4)["data"]
+print(by_zip["count"], by_zip["stores_in_stock"], [(s["name"], s["city"], s["stock_level"], s["status"]) for s in by_zip["stores"]])
+said = rr.reviews("402698")["data"]
+print(said["total"], said["rollup"]["average_rating"], said["rollup"]["recommended_ratio"], said["rollup"]["rating_histogram"])
+for review in said["reviews"][:3]:
+    print(review["rating"], review["headline"], review["created_at"], review["verified_buyer"])
+```
+
+Captured in December 2026: "boots" filtered to the style "Bootie &
+Ankle Boots" held about 747 items (not an exact count, as the site
+flags it) over 25 pages of 30, led by the Bjorndal Womens Judy Boot at
+$29.99 with a compare price of $84.99 as shown by Rack Room Shoes. Page
+2 of the womens category with the same style (689 items) opened with a
+Sorel boot showing "See Price in Cart" (price null). The On Sale page
+sorted by price, lowest first, and filtered to "$20 - $29.99" held 450
+items, and the crocs brand page held 479. Product 402698, the Nike
+Womens Court Vision Low Sneaker, read $59.97 with a compare price of
+$84.99 as shown (price type FROM), 10 sizes, each with its 12-digit
+variant code and UPC, and 30 other colors. The store finder near ZIP
+27601 listed 18 stores, nearest Crabtree Valley Mall in Raleigh, NC at
+5.3 miles. Store stock for variant 070724026983 at the 4 stores nearest
+ZIP 27601 (1 credit) read a stock level of 1 (inStock) at 2 of them and
+0 (outOfStock) at the other 2. The reviews of product 402698 showed a
+4.77 average from 200 ratings with a recommended ratio of 0.98, followed
+by the 10 newest reviews. Failed calls and refused inputs are not
+charged; a not-found is charged.
+
+### 228. Sporting goods and store stock -- Scheels search, categories, brands, products, store stock, stores, reviews and suggestions
+
+Scheels (scheels.com, one US store), prices in USD (`country` takes
+`us` only). Keyword search, category pages (`category`, by `slug` such
+as `running-shoes` or `fishing-reels`, optionally one `brand` within
+it, or by link) and brand pages (`brand`, by the brand name as the site
+shows it, optionally within a `category` slug) return the FIRST 24
+items of the grid only, in the site's own order: the site loads further
+items as the shopper scrolls, and that is not offered, so there is no
+`page` parameter. Use the site's four sorts (`most_popular`, `newest`,
+`price_asc`, `price_desc`) or `on_sale=True` (the site's own On Sale
+refinement) to reach other items; `total` is the site's own count and
+`has_more` says more items exist. No other filters of the site's filter
+panel are offered. Each item carries `min_price` / `max_price` and
+`min_regular_price` / `max_regular_price` as shown by Scheels, the
+site's own `on_sale` and `promotional_sale` flags, rating, review count,
+badge and its variants' SKUs. A category the site has moved answers a
+charged 404 naming its new address. `product` by `product_id`, `sku` or
+link gives the product's details as its page shows them (category,
+specifications, features, restricted states, the ships-from-vendor
+flag, the site's own social proof and callout labels) and every variant
+with its SKU, UPC, color, size, price, list price and the site's EXACT
+`online_units`. `store_stock` (same product reference) gives the
+site's EXACT units of each variant at each Scheels store, with
+`in_stock` and `low_stock` flags; filter by `sku` (one or a list),
+`store` (one or a list of store numbers), `state` or the stores nearest
+a `zip` (`max_stores`, 1 to 50, 5 by default; the distance is computed
+by Scavio). `other_channels` (a banquet table, Scheels Hardware, Canada
+availability) are never stores and never counted as stores. `stores`
+lists every Scheels store, or those in a `state`, or nearest first from
+a `zip`, with the published phone, weekly hours and the site's pickup
+flags. `reviews` returns the rollup (rating, 1-5 star breakdown, the
+averages of the rating dimensions) and the reviews the page shows in
+one visit, up to 63, with buyer comments; there is no paging, and no
+reviewer or commenter names. `suggestions` returns the search box's own
+terms and products for a few letters. Scavio computes no saving and
+never totals the stock figures. Namespace `scheels`, 8 endpoints:
+`search`, `category`, `brand`, `product`, `store_stock`, `stores`,
+`reviews`, `suggestions`. Credits: 1 per call. `search`, `category`,
+`brand`, `reviews` and `suggestions` can take 20 to 60 s; some calls
+fail at the source and are answered as an unbilled 502.
+The request timeout is raised to at least 180s on those five. See the
+[Scheels API
+page](https://scavio.dev/scheels-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/scheels-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+sc = client.scheels
+found = sc.search("yeti cooler", sort="price_asc")["data"]
+print(found["total"], found["has_more"], found["count"], [s["sort"] for s in found["sorts"]])
+for item in found["items"][:3]:
+    print(item["product_id"], item["sku"], item["name"], item["min_price"], item["max_price"], item["min_regular_price"], item["on_sale"])
+reels = sc.category("fishing-reels", sort="price_asc", on_sale=True)["data"]
+print(reels["url"], reels["total"], [(i["name"], i["min_price"], i["min_regular_price"]) for i in reels["items"][:3]])
+yeti = sc.brand("YETI", category="drinkware")["data"]
+print(yeti["total"], [(i["name"], i["min_price"], i["max_price"], i["badge"]) for i in yeti["items"][:3]])
+jacket = sc.product(sku="19277618041")["data"]
+print(jacket["product_id"], jacket["name"], jacket["min_price"], jacket["max_price"], jacket["restricted_states"], jacket["ships_from_vendor"])
+for v in jacket["variants"][:3]:
+    print(v["sku"], v["upc"], v["color"], v["size"], v["price"], v["list_price"], v["in_stock"], v["online_units"])
+stock = sc.store_stock("35481-104050", zip="58103", max_stores=3)["data"]
+for v in stock["variants"][:3]:
+    print(v["sku"], v["size"], v["online_units"], [(s["name"], s["units"], s["low_stock"], s["distance_miles"]) for s in v["stores"]], v["other_channels"])
+nd = sc.stores(state="ND")["data"]
+print(nd["count"], [(s["store_number"], s["name"], s["phone"], s["pickup_available"]) for s in nd["stores"]])
+said = sc.reviews("35481-104050")["data"]
+print(said["rating"], said["review_count"], said["rating_breakdown"], [(d["name"], d["average"]) for d in said["dimensions"]])
+for review in said["reviews"][:3]:
+    print(review["rating"], review["title"], review["text"], review["created_at"], review["recommended"])
+typed = sc.suggestions("yet")["data"]
+print(typed["suggestions"], [(p["name"], p["min_price"]) for p in typed["products"]])
+```
+
+Captured in December 2026: "yeti cooler" sorted by price, low to high,
+held 159 items (the first 24 offered), led by the YETI Replacement
+MagSlider at $3. The fishing-reels category On Sale, sorted the same
+way, held 27 items, led by the Abu Garcia Vengeance Tactical Spinning
+Reel at $19.99 with a regular price of $39.99 as shown by Scheels. YETI
+within drinkware held 232 items, led by the YETI Rambler with Magslider
+Lid 20 oz. Tumbler at $24.50 to $40 (regular $35 to $40) with the
+site's "Best Seller" badge. SKU 19277618041 opened the Men's Carhartt
+Washed Duck Insulated Active Jacket (product 35481-104050) at $129.99
+to $139.99 with 24 variants in 5 colors; that variant (Carhartt Brown,
+2XLarge) read $129.99 with 3,934 units online. Store stock of the same
+product at the 3 stores nearest ZIP 58103 (Fargo 2.1 miles, Moorhead
+2.7, Grand Forks 73.5) read 12 units of that variant at Fargo and 3 at
+Grand Forks. North Dakota has 4 Scheels stores. The reviews showed a 4.6
+average from 1,530 reviews with Sizing, Value and Quality averages,
+followed by 63 reviews and 9 buyer comments. "yet" suggested 5 searches
+(yeti, yeti cooler, yeti rambler, yeti tumbler, yeti camino) and 4
+products. Failed calls and refused inputs are not charged; a not-found
+is charged.
+
+### 229. Farm, home and outdoor -- Blain's Farm & Fleet search, categories, deals, products, store stock and stores
+
+Blain's Farm & Fleet (farmandfleet.com, one US store), prices in USD
+(`country` takes `us` only); its stores are in Wisconsin, Illinois,
+Iowa and Michigan. Keyword search, category pages (`category`, by
+`slug` such as `dog-food` or `chainsaws`, or by link) and the site's
+Today's Deals page (`deals`, by its own Current Offers: `clearance`,
+`on_sale`, `rewards_offer`, `special_offer`, `free_shipping`, one or a
+list; all five by default) return 60 items a page (`page` 1 to 200) in
+the site's six sorts (`best_match`, the page's own order, by default;
+`best_sellers`, `highest_rated`, `name_asc`, `price_asc`,
+`price_desc`), with the site's own filters and their counts in
+`facets`. Send `filters` as a dict of `facets[].param` to one
+`facets[].options[].value` or a list of values, plain text exactly as
+returned (for example `{"brand": ["Royal Canin"]}`); several values of
+one facet match any of them. A keyword the site sends to a category
+page answers that page's items with the requested sort, page and
+filters, and `redirected_to` names the page. Each item carries its
+Blain number, maker's item number, UPC, the price as shown by Blain's
+Farm & Fleet with the site's own `price_label` (such as "Today's Price"
+or "Clearance"), promotion text and dates as shown, the site's own
+flags and Blain's EXACT `online_units`. When the site hides a price on
+the page ("See Price In Cart"), `price_hidden` is true,
+`current_price` is null and `map_safe_price` is the price the page
+does show. `product` by `blain_number` or link gives the item as its
+page shows it: GTIN, specifications, key attributes, promotions,
+Blain's EXACT `online_units` and `online_status`, `incoming_stock` as
+the site lists it, every size or color as its own Blain number in
+`variants`, the rating and review count, up to the 10 newest reviews
+the page carries (no paging, no reviewer names) and `popularity`,
+Blain's own figures exactly as the page shows them ("5+ in carts now",
+"10+ purchased this week"; never sales figures). `store_stock` takes a
+`store` number with a `blain_number` or link (one item) or a `query`
+(a search's items, with `sort`, `page` and `filters`) and gives
+Blain's EXACT units on hand at that store, the units offered for
+pickup, the aisle, the site's not-carried flag, the nearest store with
+stock and incoming stock, plus the store record with its published
+phones and hours. `stores` lists every store, those in a `state`, or
+the nearest to a `zip` (`max_stores`, 1 to 50, 10 by default; the
+straight-line distance is computed by Scavio). Scavio computes no
+saving and never totals the stock figures. Namespace `farmandfleet`, 6
+endpoints: `search`, `category`, `deals`, `product`, `store_stock`,
+`stores`. Credits: 2 per call, on every endpoint. All six keep the
+client's own timeout. See the [Blain's Farm & Fleet API
+page](https://scavio.dev/farmandfleet-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/farmandfleet-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+ff = client.farmandfleet
+found = ff.search("muck boots")["data"]
+print(found["total"], found["total_pages"], [(f["param"], f["name"]) for f in found["facets"]])
+for item in found["items"][:3]:
+    print(item["blain_number"], item["name"], item["brand"], item["current_price"], item["online_units"], item["rating"], item["review_count"])
+brand = ff.search("muck boots", filters={"brand": "The Original Muck Boot Company"}, sort="price_asc")["data"]
+print(brand["filters"], brand["count"], [(i["name"], i["current_price"]) for i in brand["items"][:3]])
+dog = ff.category("dog-food", sort="price_asc", page=2)["data"]
+print(dog["total"], dog["total_pages"], dog["has_more"])
+for item in dog["items"][:3]:
+    print(item["name"], item["current_price"], item["price_hidden"], item["price_hidden_text"], item["map_safe_price"])
+clearance = ff.deals("clearance", sort="price_asc")["data"]
+print(clearance["offers"], clearance["total"], [(i["name"], i["current_price"], i["price_label"]) for i in clearance["items"][:3]])
+boots = ff.product("725537")["data"]
+print(boots["name"], boots["mfg_item_number"], boots["gtin13"], boots["current_price"], boots["price_label"], boots["online_units"], boots["online_status"])
+print(boots["rating"], boots["review_count"], len(boots["reviews"]), boots["popularity"]["shown"], [(v["blain_number"], v["options"]) for v in boots["variants"][:3]])
+stock = ff.store_stock("22", blain_number="725537")["data"]
+item = stock["product"]
+print(stock["store"]["name"], stock["store"]["hours"], item["store_units"], item["store_pickup_units"], item["aisle"], item["incoming_stock"])
+wi = ff.stores(state="WI")["data"]
+print(wi["count"], [(s["store_number"], s["name"], s["city"], s["phone"]) for s in wi["stores"][:3]])
+```
+
+Captured in December 2026: "muck boots" held 16 items with 11 filters,
+led by The Original Muck Boot Company Men's Hi Chore Waterproof
+Insulated Rubber Boots (Blain number 725527) at $129.99 with 72 units
+online and a 4.3 rating from 492 reviews. The dog-food category sorted
+by price, low to high, held 757 items over 13 pages; page 2 opened with
+IAMS ProActive Health Adult Canned Dinner Wet Dog Food at $2.59 with
+309 units online, and a Royal Canin puppy food on it read "See Price In
+Cart" with $2.79 as the price the page shows. Today's Deals on
+Clearance held 42 items, led by a 6 oz Palo Popcorn at $1.88 labeled
+"Clearance". Blain number 725537 opened the Men's Mid Chore Waterproof
+Insulated Rubber Boots (maker's item CHM-000A-6) at $124.99, labeled
+"Today's Price", with 56 units online (In Stock), a 4.3 rating from 245
+reviews with the 10 newest attached, "5+ in carts now" as the page
+shows it, and 9 sizes, each its own Blain number. At store 22
+(Madison, WI) the same boots read 2 units on hand, 2 offered for
+pickup, in aisle B10. Wisconsin has 16 Blain's Farm & Fleet stores.
+Failed calls and refused inputs are not charged; a not-found is
+charged.
+
+### 230. Fishing tackle -- TackleDirect search, products, product groups, reviews and suggestions
+
+TackleDirect (tackledirect.com, one US store), prices in USD (`country`
+takes `us` only). It is an online store: there are no store or store
+stock endpoints. Keyword search returns 50 items a page (`page` 1 to
+200; page 1 shows 49 items, its 50th slot being the site's own banner)
+in the site's seven sorts (`relevance` by default, `most_popular`,
+`highest_rated`, `best_selling`, `newest`, `price_asc`, `price_desc`),
+with the site's own filters and their counts in `facets`. Send
+`filters` as a dict of `facets[].param` to one `facets[].options[].value`
+or a list of values, plain text exactly as returned (for example
+`{"manufacturer": ["St. Croix"]}`); several values of one facet match
+any of them. The range facets (`ss_price`, `pd_rating`,
+`item_on_sale_percent`) take one `"low-high"` value with `*` for an
+open end (`"10-24.99"`, `"1499-*"`) or `{"low": ..., "high": ...}`.
+`query` is optional when `filters` are sent, which browses the whole
+store by filters. There is no category endpoint. The items on sale
+are a search filter, `{"nt_item_availability": "On Sale"}` (closeouts:
+`"Closeout"`). Each item carries its SKU, brand, image, the price as
+shown by TackleDirect (or `price_from` / `price_to` for a page of
+several models), the MSRP as shown, the site's own `on_sale`,
+`sale_percent_off`, `free_shipping` and `new` flags, and the site's
+own stock code and words (`stock_code` / `stock_text`: 1 In-Stock, 2
+Available, 3 Pre-Order). `product` by link or `sku` gives the item as
+its page shows it: SKU, UPC, MPN, GTIN, the price with the site's own
+label ("Now"), the Was price, the site's own "% Off" text, the MSRP,
+`in_stock`, `purchasable`, availability, rating and count, the
+Prop 65 text and the breadcrumbs. The site publishes no unit counts,
+and `product` has no image field (use `items[].image` of search). A
+page for several models answers `item_type` "group" with every price
+null: send its link to `product_group`, which lists each model's SKU,
+name, link, price, availability and image. `reviews` gives the rating,
+review count, 1-5 breakdown, the share who recommend the item as the
+site shows it, and the FIRST 10 reviews only (no paging): rating,
+title, text, date, the Verified Buyer badge, pros and cons; reviews
+are shared by a product family (`review_family`) and reviewer names
+and locations are never returned. `suggestions` gives the site's own
+search-box terms. Anonymous view only: members-only items are not
+offered and member prices are never returned. Scavio computes no
+saving. Namespace `tackledirect`, 5 endpoints: `search`, `product`,
+`product_group`, `reviews`, `suggestions`. Credits: 1 per call, on
+every endpoint. `product_group` is the slowest endpoint (20 to 60 s);
+its request timeout is raised to at least 180s. The other four keep
+the client's own timeout. See the [TackleDirect API
+page](https://scavio.dev/tackledirect-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/tackledirect-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+td = client.tackledirect
+found = td.search("gamakatsu octopus hook")["data"]
+print(found["total"], found["total_pages"], [(f["param"], f["label"], f["type"]) for f in found["facets"]])
+for item in found["items"][:3]:
+    print(item["sku"], item["name"], item["price"], item["price_from"], item["price_to"], item["rating"], item["stock_text"])
+cheap = td.search("gamakatsu octopus hook", filters={"ss_price": "*-10"}, sort="price_asc")["data"]
+print(cheap["applied_filters"], cheap["count"], [(i["name"], i["price"], i["price_from"]) for i in cheap["items"][:3]])
+on_sale = td.search(filters={"nt_item_availability": "On Sale", "manufacturer": "Gamakatsu"})["data"]
+print(on_sale["total"], [(i["sku"], i["price"], i["msrp"], i["sale_percent_off"]) for i in on_sale["items"][:3]])
+hooks = td.product(sku="OTI-5106-10")["data"]
+print(hooks["name"], hooks["upc"], hooks["price"], hooks["price_label"], hooks["was_price"], hooks["percent_off_text"], hooks["in_stock"])
+group = td.product_group("https://www.tackledirect.com/penn-ally-ii-boat-conventional-rods.html")["data"]
+print(group["name"], group["count"], [(m["sku"], m["price"], m["availability"]) for m in group["children"][:3]])
+said = td.reviews("https://www.tackledirect.com/seaguar-invisx-fluorocarbon-line.html")["data"]
+print(said["rating"], said["review_count"], said["rating_breakdown"], said["recommend_percent_text"])
+for review in said["reviews"][:3]:
+    print(review["rating"], review["title"], review["date"], review["verified_buyer"], review["pros"], review["cons"])
+print(td.suggestions("penn re")["data"]["suggestions"])
+```
+
+Captured in December 2026: "gamakatsu octopus hook" held 9 items with
+14 filters, led by Gamakatsu Octopus Hooks at $1.99 to $64.99 over 70
+models, rated 5, with the site's "Best Sellers" tag and Free Shipping.
+SKU OTI-5106-10 opened the OTI Raptor Lure Hooks 10/0 - 3 Pack (UPC
+810679012385) at $4.49, labeled "Now", with a Was price of $8.99 and
+"50% Off" as shown by TackleDirect, in stock, rated 5 from 15 ratings.
+The Penn Ally II Offshore Boat Conventional Rods page listed 11 models
+from $179.95 (PEN-2227) to $489.95, two of them in stock. Seaguar
+InvizX Fluorocarbon Fishing Line read 4.8 from 29 reviews, 25 of them
+5 stars, with 97% recommending it, followed by the first 10 reviews.
+"penn re" suggested 6 searches, led by "penn reel". Failed calls and
+refused inputs are not charged; a not-found is charged.
+
+### 231. Sportswear and sneakers -- adidas search, categories, deals, products, availability, reviews, stores and store stock
+
+adidas (adidas.com, the US store), prices in USD (`country` takes `us`
+only). Keyword search, category pages (`category`, by `path` such as
+`women-running-shoes` or `samba`, or by link) and the site's own Sale
+page (`deals`) return 48 items a page (`page` 1 to 100) in the site's
+sorts (`relevance`, the site's own order, by default; `price_asc`,
+`price_desc`, `newest`, `top_sellers`), with the site's own filters
+and their counts in `facets`. Send `filters` as a dict of
+`facets[].options[].param` to one `facets[].options[].value` or a list
+of values, exactly as returned (for example `{"searchcolor": "white"}`
+or `{"division": "shoes"}`); several values of one facet match any of
+them. `search` also returns `search_term` and `search_pass`, the
+keyword the site searched and its own match pass, as the site reports
+them. Each item carries its article number (`product_id`), model
+number (`model_id`), the price as shown by adidas (`price` the
+standard price, `sale_price` the price today, `sale_percentage` the
+site's own text), the site's badge, rating and rating count, its
+colors and the sizes on offer. `product` by `article` (such as
+`B75806`) or link gives the article as the site shows it: model
+number, name, color, category, sport, materials, the current and
+standard price as shown, `on_sale` and `outlet`, badges and promo
+callouts as shown, `orderable`, the maximum order quantity, the
+site's own launch flags (flash sale, waiting room, special launch),
+every size with its SKU and GTIN in `variants`, the other colors,
+images and highlights. `availability` by `article` or link gives each
+size's status and adidas' own online units: EXACT below 15; at the
+site's cap `online_units` is null, `online_units_text` is "15+" and
+`online_units_capped` is true (at least 15, never a plain 15).
+`reviews` by `model` (the model number) gives the newest or most
+helpful reviews, 1 to 10 a call (`limit`) with `offset` paging and the
+site's own `total`: rating, title, text, date, recommended, the
+verified purchaser and incentivized flags and the helpful votes;
+reviewer names and the site's review summary are never returned.
+`stores` by `zip` or `latitude` / `longitude` gives up to 20 nearest
+adidas stores with address, published phone, the site's own distance
+in km, weekly hours and features. `store_stock` by `store_id` and one
+size's `sku` gives adidas' own status and EXACT units of that size at
+that store. Member, app-only and early-access prices are never
+returned as a price; such flags appear as the site shows them. Scavio
+computes no saving. Namespace `adidas`, 8 endpoints: `search`,
+`category`, `deals`, `product`, `availability`, `reviews`, `stores`,
+`store_stock`. Credits: 2 per call, on every endpoint. Every method
+keeps the client's own timeout. See the [adidas API
+page](https://scavio.dev/adidas-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/adidas-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+ad = client.adidas
+found = ad.search("running shorts")["data"]
+print(found["search_term"], found["search_pass"], found["total"], found["total_pages"], [f["param"] for f in found["facets"]])
+for item in found["items"][:3]:
+    print(item["product_id"], item["model_id"], item["name"], item["price"], item["sale_price"], item["sale_percentage"], item["rating"], item["rating_count"])
+white = ad.search("samba", filters={"searchcolor": "white"}, sort="price_asc")["data"]
+print(white["applied_filters"], white["count"], [(i["name"], i["price"], i["sale_price"]) for i in white["items"][:3]])
+running = ad.category("women-running-shoes")["data"]
+print(running["title"], running["total"], running["total_pages"], running["has_more"])
+sale = ad.deals(sort="price_asc")["data"]
+print(sale["total"], [(i["name"], i["price"], i["sale_price"], i["sale_percentage"]) for i in sale["items"][:3]])
+samba = ad.product("B75806")["data"]
+print(samba["name"], samba["model_number"], samba["color"], samba["current_price"], samba["standard_price"], samba["on_sale"], samba["badges"], samba["max_order_quantity"])
+print([(v["sku"], v["size"], v["gtin"]) for v in samba["variants"][:3]], len(samba["colors"]))
+stock = ad.availability("B75806")["data"]
+for size in stock["sizes"][:5]:
+    print(size["sku"], size["size"], size["status"], size["online_units"], size["online_units_text"], size["online_units_capped"])
+said = ad.reviews("SAMBAU2312", sort="newest", limit=10)["data"]
+print(said["total"], said["has_more"], [(r["rating"], r["title"], r["date"], r["verified_purchaser"], r["incentivized"]) for r in said["reviews"][:3]])
+near = ad.stores("90012")["data"]
+print(near["count"], [(s["store_id"], s["name"], s["city"], s["phone"], s["distance_km"]) for s in near["stores"][:3]])
+units = ad.store_stock("9990004026", "B75806_590")["data"]
+print(units["status"], units["units"])
+```
+
+Captured in December 2026: "running shorts" was searched as "running
+shorts" with an EXACT match pass and held 52 items over 2 pages with
+12 filters, led by the ADI365 Running Iconic Shorts (article KQ8640,
+model VT717) at a $35 standard price and an $18 sale price with
+"45%" as shown by adidas, rated 4.7 from 357 ratings, in 12 colors.
+The women-running-shoes category held 213 items over 5 pages. The Sale page sorted by price, low to high, held
+5,453 items, led by Sock Holders for Soccer Shin Guards at $5, standard
+price $7, "25%" as shown. Article B75806 opened the Samba OG Shoes
+(model SAMBAU2312) in Cloud White / Core Black / gum at $100, not on
+sale, with the badge "Best selling gift", a maximum order of 12, 28
+sizes each with its SKU and GTIN, and 26 other colors. Its
+availability read 14 sizes at "15+" online (capped), one size (M 11.5
+/ W 12.5) with exactly 4 units online and 13 sizes not available. The
+model's reviews read a total of 4,233, the 10 newest attached. ZIP
+90012 found 13 adidas stores, nearest the adidas Store Glendale at
+9.073 km, and at the adidas Outlet Store Commerce, Citadel Outlets
+(store 9990004026) size M 7 / W 8 of the Samba OG (SKU B75806_590)
+read "LOW_ON_STOCK" with exactly 2 units. Failed calls and refused
+inputs are not charged; a not-found is charged.
+
+### 232. Handbags and accessories -- Coach and Kate Spade Outlet search, categories, products, inventory, store stock, stores, reviews and suggestions
+
+Coach (`brand` `coach`, the default: coach.com) and Kate Spade Outlet
+(`brand` `katespadeoutlet`: katespadeoutlet.com, the outlet store), on
+one namespace. Every method takes `brand`. Coach answers the US store
+in USD on every endpoint, and Canada (`country` `ca`, CAD, `language`
+`en` or `fr`) and Australia (`country` `au`, AUD) on `search`,
+`product` and `inventory` only; `category`, `categories`,
+`store_stock`, `stores`, `reviews` and `suggestions` are US only. Kate
+Spade Outlet is US only. Keyword search returns the site's own page
+size (16 items a page; `page` 1 to 100) in its sorts (`relevance`, the
+site's own order, by default; `price_desc`, `price_asc`,
+`top_rated`), with the site's own filters and their counts in
+`facets`; on search the site's facet counts count colors while `total`
+counts styles, so a filtered total can be below an option's count.
+`category` by `path` (such as `women/handbags/shoulder-bags-hobos` or
+`sale/view-all`; Kate Spade Outlet `deals/clearance` or
+`deals/todays-deal`) or by link returns up to 48 items a page
+(`page_size`) in the page's own sorts (Kate Spade Outlet also
+`best_sellers`, `top_rated`, `almost_gone`, `newest`). Send `filters`
+as a dict of `facets[].id` to one `facets[].options[].value` or a list
+of values, exactly as returned (for example
+`{"fabrication": "Smooth Leather"}` or `{"colorVal": "Black"}`);
+several values of one facet match any of them, and a value sent as its
+label is matched to the site's own. There is no price filter
+(`price_range` is information only). `categories` gives the store's
+navigation tree, every category once, with the `path` (and any
+`filters`) to send to `category`. Each item carries its ids
+(`product_id`, `style`, `vg_id`), the price as shown by Coach or by
+Kate Spade Outlet (`price` the price today, `list_price` the
+comparable price the site shows and `discount_percent` its own
+percentage), the site's own online units, rating and review count, its
+promotions as the site's own text, its flags (best seller, new
+arrival, final sale, clearance) and its colors. When the site hides a
+comparable price, `list_price` and `discount_percent` are null and
+`comparable_price_hidden` is true. A member-only, early-access or
+employee price is never returned as a price: every price field is null
+and `member_flags` carries the site's own flags. A coupon shows only
+inside the site's own promotion text, never as a price; Scavio
+computes no saving. `product` by `id` (a color such as `CCX04-B4BAT`,
+a style or a size's variant id) or link gives the product as its page
+shows it: prices, promotions, the final sale, clearance and member
+flags, rating and counts, the details list, every color with its
+price, and every variant with its UPC. `inventory` by `vg_id` gives
+the site's EXACT online units for that color, for every color of the
+style and for every size of the color (null means no stock record).
+`store_stock` by one variant's `product_id` and a US `zip` gives the
+site's EXACT units at each store near it, 5 stores a page (`start`,
+then `next_start`, or `page`), with the store's own status
+(`IN_STOCK`, `LIMITED_INVENTORY`, `NOT_AVAILABLE`), address and
+published phone. `stores` gives the store finder's stores within
+`radius` miles (10, 20, 50, 100 or 250; default 100) of a US `zip`.
+`reviews` by `upc` gives a style's reviews, up to 100 a call (`limit`)
+with `offset` paging, newest, highest or lowest rating first, with the
+rating histogram and the site's own review property histograms (such
+as "Best Uses" and "Product Standouts"): headline, text, rating, date,
+recommended, bottom line, the incentivized flag, properties, helpful
+votes and the photo count; reviewer names, locations, ages and sizes
+and the site's review summary are never returned. `suggestions` gives
+the search box's products (with the price the box shows) and
+categories. Namespace `coach`, 9 endpoints: `search`, `category`,
+`categories`, `product`, `inventory`, `store_stock`, `stores`,
+`reviews`, `suggestions`. Credits: 1 per call with `brand` `coach`
+(the default), 2 per call with `brand` `katespadeoutlet`, on every
+endpoint. Every method keeps the client's own timeout. See the [Coach
+API
+page](https://scavio.dev/coach-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/coach-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+co = client.coach
+found = co.search("tabby")["data"]
+print(found["total"], found["total_pages"], [f["id"] for f in found["facets"]])
+for item in found["items"][:3]:
+    print(item["vg_id"], item["product_id"], item["name"], item["price"], item["list_price"], item["discount_percent"], item["online_units"], item["rating"], item["review_count"])
+leather = co.category("women/handbags/shoulder-bags-hobos", filters={"fabrication": "Smooth Leather"}, page_size=24)["data"]
+print(leather["title"], leather["total"], leather["total_pages"], leather["applied_filters"], [(i["name"], i["price"], i["online_units"]) for i in leather["items"][:3]])
+nav = co.categories()["data"]
+print(nav["count"], [(c["id"], c["path"], c["filters"]) for c in nav["categories"][:5]])
+bag = co.product("CCX04-B4BAT")["data"]
+print(bag["name"], bag["color_name"], bag["price"], bag["online_units"], bag["upc"], bag["rating"], bag["review_count"])
+print([(v["variant_id"], v["upc"], v["price"], v["availability"]) for v in bag["variants"][:3]], len(bag["colors"]))
+units = co.inventory("CGT55-BRB")["data"]
+print(units["online_units"], units["size_count"], [(s["variant_id"], s["size"], s["online_units"]) for s in units["sizes"][:3]])
+near = co.store_stock("CCX04 B4BAT", "10001")["data"]
+print(near["has_more"], near["next_start"], [(s["name"], s["city"], s["distance_miles"], s["status"], s["units"]) for s in near["stores"]])
+finder = co.stores("10001", radius=20)["data"]
+print(finder["count"], [(s["store_id"], s["name"], s["phone"]) for s in finder["stores"][:3]])
+said = co.reviews("198685389098", sort="newest", limit=20)["data"]
+print(said["total"], said["rating_histogram"], [h["key"] for h in said["histograms"]])
+for r in said["reviews"][:3]:
+    print(r["rating"], r["headline"], r["date"], r["recommended"], r["incentivized"], r["properties"])
+typed = co.suggestions("wallet")["data"]
+print([(p["product_id"], p["name"], p["price"]) for p in typed["products"]])
+# Kate Spade Outlet: the same methods with brand="katespadeoutlet" (2 credits per call).
+kso = co.search("crossbody", brand="katespadeoutlet", sort="price_asc")["data"]
+print(kso["store"], kso["total"], [(i["vg_id"], i["name"], i["price"], i["list_price"], i["discount_percent"], i["promotions"]) for i in kso["items"][:3]])
+mini = co.product("KP075-001", brand="katespadeoutlet")["data"]
+print(mini["name"], mini["price"], mini["online_units"], mini["promotions"])
+```
+
+Captured in December 2026: "tabby" held 54 styles over 4 pages with 8
+filters, led by the Tabby Shoulder Bag 26 in Brass/Ballet Pink
+(CCX04-B4BAT) at $475 as shown by Coach, no comparable price shown,
+rated 4.8 from 158 reviews, with 3,240 units online. The
+women/handbags/shoulder-bags-hobos category filtered to Smooth
+Leather, 24 a page, held 53 items over 3 pages, led by the Chelsea
+Shoulder Bag 30 at $325. The
+store's navigation listed 297 categories. CCX04-B4BAT opened at $475
+with 3,239 units online, UPC 198685389098, rated 4.8 from 218 reviews,
+8 colors and 8 variants. The inventory of CGT55-BRB read 1,073 units
+online over 12 sizes, size 7 D with 44. Near ZIP 10001, CCX04 B4BAT
+read IN_STOCK at the five nearest stores, from 6 units at Hudson Yards
+(0.37 miles) to 12 at Soho, with more stores after `next_start` 5; the
+store finder listed 17 stores within 20 miles. The style's reviews
+read a total of 218, 198 of them five stars, with "Would you recommend
+it to a friend?" at 180 yes and 14 no. "wallet" suggested 3 products,
+led by the Restored L-Zip Card Case at $95. On Kate Spade Outlet,
+"crossbody" by price, low to high, held 275 styles over 18 pages, led
+by the Juliette Mini Crossbody Bag (KP075-001) at $59 with a $279
+comparable price and `discount_percent` 79, as shown by Kate Spade
+Outlet, with the promotion text "$25 OFF $150+". Failed calls
+and refused inputs are not charged; a not-found is charged.
+
+### 233. Footwear -- Crocs search, categories and products
+
+Crocs (crocs.com and its country storefronts). `country` picks the
+store: `us` (the default: crocs.com, USD), `ca` (crocs.ca, CAD;
+`language` `en` or `fr`), `gb` (GBP), `de`, `fr`, `nl`, `fi` and `eu`
+(crocs.eu, the pan-European store in English) in EUR, `jp` (JPY), `kr`
+(KRW), `au` (AUD) and `sg` (SGD). `search` and `product` answer on
+every store, each in its own currency and language (facet and badge
+text in the local language; many product and color names on the
+European stores stay in English, as the site shows them); `category`
+is US only. Keyword search returns 24 items a page (`page` 1 to 42:
+the site stops at 42 pages) in the site's sorts (`recommended`, the
+site's own order, by default; `price_asc`, `price_desc`, `newest`,
+`best_sellers`, `top_rated`), with the site's own filters and their
+counts in `facets` and `price_min` / `price_max` in the store's
+currency. Send `filters` as a dict of `facets[].id` (`lifestyle`,
+`size`, `color`, `jibbitable`, `jibbitz`) to one
+`facets[].options[].value` or a list of values, exactly as returned
+(for example `{"color": ["black", "white"]}` or `{"size": "W8"}`);
+several values of one facet match any of them. The site marks its
+facet counts as approximate (`facet_counts_exact` false), and a sorted,
+filtered page can hold fewer items than its own total, as on the site.
+`category` by `path` (such as `women/footwear`, `footwear/clogs`,
+`sale` or `jibbitz-deal`) or by link adds the title and breadcrumbs.
+Each item carries its `product_id`, name, the price fields as shown by
+Crocs (`sale_price_low` / `sale_price_high`, `regular_price` and the
+site's own `discount_percent`), the listing's rating summary, badges
+and its colors. `product` by `id` (a product such as `10001`, a color
+such as `10001-001` or one size such as `10001-001-M4W6`) or link, with
+an optional `color`, gives every color and size: each variant's UPC,
+`price`, `list_price`, Crocs' own EXACT `online_units`, the orderable
+flag, the back-in-stock alert flag and any coming-soon date, plus the
+colors with their hex, the sizes, the rating and rating count (the site
+has no review text) and badges. A Jibbitz charm (a simple product)
+carries no unit count, only orderable. The site's own unit figures are
+the same across the `gb`, `de`, `fr`, `nl`, `fi` and `eu` stores.
+Scavio computes no saving. No store locator, store stock, review text,
+suggestions or gender filter are offered. Namespace `crocs`, 3
+endpoints: `search`, `category`, `product`. Credits: 1 per call on
+every endpoint and store. Every method keeps the client's own timeout.
+See the [Crocs API
+page](https://scavio.dev/crocs-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/crocs-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+cr = client.crocs
+found = cr.search("clog")["data"]
+print(found["total"], found["total_pages"], found["facet_counts_exact"], [f["id"] for f in found["facets"]])
+for item in found["items"][:3]:
+    print(item["product_id"], item["name"], item["sale_price_low"], item["regular_price"], item["discount_percent"], item["rating_percent"], item["rating_count"])
+flips = cr.category("women/footwear", filters={"lifestyle": "Flip Flops"})["data"]
+print(flips["title"], flips["total"], [b["name"] for b in flips["breadcrumbs"]], [(i["name"], i["sale_price_low"], i["regular_price"]) for i in flips["items"][:3]])
+clog = cr.product("10001")["data"]
+print(clog["name"], clog["price"], clog["list_price"], clog["rating"], clog["rating_count"], clog["color_count"], clog["size_count"], clog["variant_count"])
+black = cr.product("10001", color="001")["data"]
+print([(v["variant_id"], v["upc"], v["price"], v["online_units"], v["orderable"]) for v in black["variants"][:3]])
+# Germany: the same methods with country="de" (EUR, German).
+de = cr.search("hausschuhe", country="de")["data"]
+print(de["currency"], de["total"], [(i["product_id"], i["name"], i["sale_price_low"]) for i in de["items"][:3]])
+slipper = cr.product("209386", country="de")["data"]
+print(slipper["name"], slipper["price"], slipper["list_price"], slipper["badges"])
+```
+
+Captured in December 2026: "clog" on crocs.com held 393 styles over 17
+pages with 5 filters (facet counts marked approximate), led by the
+Classic Clog (10001) at $30 with a $49.99 regular price as shown by
+Crocs, rated 90% from 28,392 ratings. The women/footwear category
+filtered to Flip Flops held 7 items, led by the Miami Square Flatform
+Flip at $29.99 with a $39.99 regular price. The Classic Clog opened at
+$30 with a $49.99 list price, rated 4.5 from 28,392 ratings, in 24
+colors and 16 sizes over 315 variants; in Black (001), size M4W6
+(variant 10001-001-M4W6) read 9,335 units online at $49.99. On crocs.de, "hausschuhe" held 25 styles over 2 pages, led by
+the Classic Cozzzy Slipper (209386) at 44.99 EUR, which opened at 44.99
+EUR with a 49.99 EUR list price and the badge "Neue Farben". Failed
+calls and refused inputs are not charged; a not-found is charged.
+
+### 234. Running shoes -- On search, categories, products and stores
+
+On (on.com, the On running brand's own store). `product` answers on
+seven stores, each in its own currency and language: `us` (the
+default, USD), `de` (EUR, German), `jp` (JPY, Japanese), `gb` (GBP),
+`ca` (CAD, Canada in French), `kr` (KRW, Korean) and `au` (AUD); color
+and style names stay in English in every market, as the site shows
+them. `search`, `category` and `stores` are US only (`country` `us`).
+On has no search results page: `search` returns what the search box
+in the site's navigation shows for the words typed, its top 6
+products, the site's total count of matching styles and up to 8
+suggested searches, with no paging, sort or filters; for a full
+listing use `category`. `category` by `path` (such as `shoes`,
+`apparel`, `trail-running` or `shoes/cloudmonster`), by link, or with
+neither for the whole shop, in the site's four sorts (`featured`, the
+site's own order, by default; `price_asc`, `price_desc`, `newest`),
+55 items a page (`page` 1 to 18; the site loads further pages below
+the first, so a deeper page takes longer). Its own filter boxes come
+back in `facets` with a value and a label each and no counts (the page
+shows none); send `filters` as a dict of `facets[].id` to ONE
+`facets[].options[].value`, exactly as returned (for example
+`{"terrain": "all_terrain"}` or `{"colorCodes": "black"}`). Each item
+carries its `product_id`, `style_id`, name, color, gender, the price
+fields as shown by On (`price`, `was_price` where the site shows a
+discount and its own `discount_percent`), the `members_only` flag and
+its colors with their `product_path`. `product` by `path` (an item's
+`product_path`) or link gives one color: `price`, `was_price` and
+`discount_percent` as shown, the site's flags (`members_only`,
+`early_access`, `app_only`, `retail_only`, `coming_soon`,
+`last_season`, `subscription`), facts, scales, materials,
+technologies, every color with its price and availability, and every
+size with its EAN and On's own EXACT `online_units`. A members-only
+item keeps only the price the site shows for members; an early-access
+or app-only item returns no price. `stores` lists On's own stores (not
+other retailers that sell On) with region, city, name, store page,
+address, opening hours and map link, narrowed by `region`, `city` or
+`query`; no phone numbers are listed. Reviews and store stock are not
+offered. Scavio computes no saving. Namespace `onrunning`, 4
+endpoints: `search`, `category`, `product`, `stores`. Credits: 1 per
+call on every endpoint and market. `search` and `category` usually take
+15 to 80 seconds, so the request timeout is raised to at least 180s on
+those two; `product` and `stores` keep the client's own timeout. See
+the [On API
+page](https://scavio.dev/onrunning-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/onrunning-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+on = client.onrunning
+found = on.search("cloudsurfer")["data"]
+print(found["total"], found["count"], found["suggestions"][:3])
+for item in found["items"][:3]:
+    print(item["product_id"], item["name"], item["color"], item["price"], item["was_price"], item["discount_percent"])
+trail = on.category("shoes", sort="price_desc", filters={"terrain": "all_terrain"})["data"]
+print(trail["total"], trail["page_size"], [f["id"] for f in trail["facets"]][:5])
+print([(i["name"], i["color"], i["price"]) for i in trail["items"][:3]])
+shoe = on.product("/products/cloudmonster-3-hyper-ls-u-3ug1001/unisex/white-cherrywood-shoes-3UG10016459")["data"]
+print(shoe["name"], shoe["color"], shoe["price"], shoe["label"], shoe["color_count"], shoe["size_count"])
+print([(v["size"], v["ean"], v["price"], v["online_units"]) for v in shoe["variants"][:3]])
+print([(s["title"], s["value"], s["max"]) for s in shoe["scales"]])
+# Germany: the same method with country="de" (EUR, German).
+de = on.product("/products/cloud-6-m-3mf1007/mens/navy-black-shoes-3MF10070516", country="de")["data"]
+print(de["currency"], de["name"], de["color"], de["price"], [(v["size"], v["online_units"]) for v in de["variants"][:3]])
+stores = on.stores(region="North America")["data"]
+print(stores["total"], stores["count"], [(s["city"], s["name"], s["hours"]) for s in stores["stores"][:2]])
+```
+
+Captured in December 2026: "cloudsurfer" in the search box of on.com
+showed the site's count of 21 matching styles and its top 6 products,
+led by the women's Cloudsurfer Next (3WE30051200) in White | White at
+$95 with a $150 was price and the site's own 35% discount, plus 8
+suggested searches such as "cloudsurfer next" and "cloudsurfer trail".
+The shoes listing filtered to all-terrain and sorted by price, high to
+low, held 22 styles on one page of 55 with 20 filter boxes, led by the
+women's Cloudultra Pro at $260. The LightSpray Cloudmonster 3 Hyper
+(3UG10016459) in White | Cherrywood opened at $280 with the label
+limited_edition, in 6 colors and 21 sizes; size W5.5 / M4 (EAN
+7619503167061) read 5 units online, and its scales read Cushioning 5
+of 5. On on.com/de-de, the men's Cloud 6 in Navy | Black read 160 EUR
+in 15 sizes, size 40 with 31 units online. The stores page listed 60
+On stores, 21 of them in North America, starting with Austin South
+Congress. Failed calls and refused inputs are not charged; a not-found
+is charged.
+
+### 235. Sportswear -- Under Armour search, products, reviews, stores and store
+
+Under Armour (underarmour.com, the brand's own store). `search` and
+`product` answer on two stores, each in its own currency and language:
+`us` (the default, USD) and `de` (Germany: underarmour.de, EUR, in
+German); `reviews`, `stores` and `store` are US only (`country` `us`).
+`search` returns the site's search results for the words typed, 24
+items a page (`page` 1 to 100), with the site's total and its own
+refinement boxes with their counts in `facets`. On the US store it
+takes the site's two sorts (`now_trending`, the site's own order, by
+default; `price_low_high`) and `filters` as a dict of `facets[].id` to
+ONE `facets[].values[].value`, exactly as returned, up to 3 filters
+(for example `{"icons": "Keeps You Warm"}` or `{"gender": "Womens"}`);
+price and rating boxes are listed in `reference_facets` for reference
+only. The German store has no sorts or filters: it returns its own
+default order, and its refinement boxes are listed for reference.
+Category pages are not available: the site's refinements (`gender`,
+`subsilhouette`, ...) stand in for them. Each item carries its
+`style_id`, name, `sub_header`, `product_path`, the price range as
+shown by Under Armour (`price_min` / `price_max` and the list price
+range), the site's promotion callouts with their end dates as written,
+the `members_only` flag and its colors with their own prices. `search`
+usually takes 12 to 75 seconds, up to about 135, and sometimes fails at
+the source: such a call is an unbilled 502, and trying again later
+usually works. `product` by `path` (an item's `product_path`) or link
+gives one style with every color and every SKU: price and list price
+per SKU as shown, promotions, UPC, sizes, lengths, colors, features,
+specs, care, icons, the rating, and Under Armour's own EXACT
+`online_units` per SKU (`purchase_limit` is the site's per-order
+limit, not a unit count); `color` narrows the variants to one color
+code. Items or colors sold to signed-in members only, and SKUs the site
+marks exclusive, carry no price. `reviews` gives a product's rating
+average, total, distribution, recommendation counts, secondary rating
+averages, question and answer counts and its FIRST 10 reviews (title,
+text, rating, date, recommended, badges, secondary ratings, helpful
+votes, `photo_count`, brand responses); later pages are not available,
+and reviewer names and locations are never returned. `stores` gives the
+store directory (countries and their regions) or, with `region` (such
+as `US/TX`), that region's stores with their `store_id`; `store` gives
+one store by `store_id` or link: address, the store's published phone,
+weekly and special hours as written, coordinates, store type and the
+in-store pickup flag. Store stock is not available. Scavio computes no
+saving. Namespace `underarmour`, 5 endpoints: `search`, `product`,
+`reviews`, `stores`, `store`. Credits: 1 per call on every endpoint and
+market. The request timeout is raised to at least 180s on `search`;
+`product`, `reviews`, `stores` and `store` keep the client's own
+timeout. See the [Under Armour API
+page](https://scavio.dev/underarmour-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/underarmour-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+ua = client.underarmour
+found = ua.search("hoodie", filters={"icons": "Keeps You Warm"})["data"]
+print(found["total"], found["total_pages"], [f["id"] for f in found["facets"]][:5])
+for item in found["items"][:3]:
+    print(item["style_id"], item["name"], item["sub_header"], item["price_min"], item["list_price_min"])
+style = ua.product("/p/ua_rival_fleece_mens_hoodie/1379861.html")["data"]
+print(style["name"], style["sub_header"], style["rating"], style["color_count"], style["sku_count"])
+print([(v["sku"], v["upc"], v["price"], v["list_price"], v["online_units"]) for v in style["variants"][:3]])
+# Germany: the same method with country="de" (EUR, German).
+de = ua.product("/p/ua-icon-fleece/6013544.html", country="de")["data"]
+print(de["currency"], de["name"], de["sub_header"], [(v["size"], v["price"], v["online_units"]) for v in de["variants"][:3]])
+reviews = ua.reviews("/p/ua_rival_fleece_mens_hoodie/1379861.html")["data"]
+print(reviews["average"], reviews["total"], reviews["distribution"], reviews["question_count"])
+print([(r["rating"], r["title"], r["submitted_at"]) for r in reviews["reviews"][:3]])
+texas = ua.stores(region="US/TX")["data"]
+print(texas["title"], texas["count"], [(s["store_id"], s["name"]) for s in texas["stores"][:2]])
+store = ua.store("UABH-10300LPPS2")["data"]
+print(store["name"], store["store_type"], store["address"]["city"], store["in_store_pickup"], store["hours"][:2])
+```
+
+Captured in December 2026: "hoodie" on underarmour.com, filtered to
+the site's "Keeps You Warm" refinement, held 267 styles on 12 pages of
+24 with 13 refinement boxes, led by the UA Rival Fleece Men's Hoodie
+(1379861) at $22.78 with a $60 list price and the site's "UA Holiday
+Countdown Sale" callout ending 12/14. Its product page listed 9 colors
+and 59 SKUs with a 4.8 rating from 1,730 reviews; SKU 1379861-390-SM
+(UPC 196884206482) read 399 units online at $22.78. Its reviews read
+an average of 4.83 from 1,730, 1,527 of them five stars, with 19
+questions and 22 answers. On underarmour.de, the UA Icon Fleece
+("Hoodie für Damen", 6013544) came in 5 colors and 30 SKUs, size XS in
+color 009 at 65 EUR with 33 units online. The Texas region listed 14
+stores, and the Under Armour Brand House - Columbia (UABH-10300LPPS2,
+Columbia, MD) showed in-store pickup with its weekly and special hours.
+Failed calls and refused inputs are not charged; a not-found is
+charged.
+
+### 236. Outdoor and drinkware -- YETI search, categories, products, variants, suggestions, reviews and stores
+
+YETI (yeti.com and yeti.ca, the brand's own store). `search`,
+`category`, `product`, `variant` and `suggestions` answer on two
+stores, each in its own currency and language: `country` `us` (the
+default: yeti.com, USD) with `language` `en` (the default) or `es`, and
+`ca` (yeti.ca, CAD) with `language` `en` or `fr`. `reviews` and
+`stores` are US only. YETI's other country storefronts are not offered.
+`search` returns the site's search results for the words typed and
+`category` one category page by `path` (such as `/bags/backpacks`, as
+breadcrumbs link it; a `/es` or `/fr` prefix sets the language) or
+link: 32 items a page (`page` 1 to 60), the site's total, its own
+filters with their counts in `facets` and its 5 sorts (`best_matches`,
+`price_asc`, `price_desc`, `best_selling`, `newest`; omit `sort` for
+the site's own order). `filters` is a dict of `facets[].id` to one
+`facets[].options[].value` or a list of them, exactly as returned, up
+to 6 (for example `{"productType": "Gift Sets"}`); a price band goes in
+`min_price` / `max_price`. A filter value the site does not have
+answers an empty list. Each item carries its `pid`, name, `subline`,
+the price and list price as shown by YETI, a price the site writes as
+text (such as "Starting at") as written, the site's badges and
+promotion callouts and its color swatches. `product` by `pid` or link
+gives the variant shown with its price, list price and UPC (null on
+yeti.ca), the site's badges and promotions, breadcrumbs, features and
+every color and size it comes in with the site's selectable flag and
+note. `variant` gives one color and size, by `variant_id` or by
+`master_id` with `color` and / or `size` as `product` options list
+them: price, list price, UPC, the site's own stock status and message
+(such as "In Stock", "Out of Stock" or "Custom Only"), notify-me and
+the order quantity limits. YETI shows no unit counts. An item sold to
+signed-in members only carries no price. `suggestions` gives the
+search box's related searches, the result count it shows and its top
+products (no prices). `reviews` (by `pid` or link) gives the site's
+own totals (total ratings, listed reviews, average, distribution,
+recommendation counts) and the NEWEST 8 reviews only; older reviews
+are not available, each review names the item it was written for, and
+reviewer names and locations are never returned. `stores` lists YETI's
+own stores or, with `store_id`, gives one store's address, published
+phone, weekly hours as written, parking note and coordinates; dealer
+stock is not available. Scavio computes no saving. Namespace `yeti`, 7
+endpoints: `search`, `category`, `product`, `variant`, `suggestions`,
+`reviews`, `stores`. Credits: 1 per call on every endpoint and market.
+`search` and `category` usually take 2 to 25 seconds, up to about 95;
+`reviews` usually takes 20 to 75 seconds, up to about 180. The request
+timeout is raised to at least 180s on `search`, `category` and
+`reviews`; `product`, `variant`, `suggestions` and `stores` keep the
+client's own timeout. See the [YETI API
+page](https://scavio.dev/yeti-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/yeti-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+yeti = client.yeti
+found = yeti.search("tumbler", sort="price_asc", filters={"productType": "Gift Sets"})["data"]
+print(found["total"], found["has_more"], [f["id"] for f in found["facets"]][:5])
+for item in found["items"][:3]:
+    print(item["pid"], item["name"], item["subline"], item["price"], item["list_price"])
+packs = yeti.category("/bags/backpacks")["data"]
+print(packs["total"], [(i["name"], i["price"], i["list_price"]) for i in packs["items"][:3]])
+tumbler = yeti.product("21071503813")["data"]
+print(tumbler["name"], tumbler["upc"], tumbler["price"], tumbler["list_price"], tumbler["badges"])
+print([(o["attribute"], len(o["values"])) for o in tumbler["options"]], tumbler["combination_count"])
+black = yeti.variant(master_id="rambler", color="black", size="30-oz")["data"]
+print(black["variant_id"], black["upc"], black["price"], black["availability_messages"], black["notify_me"])
+# Canada in French: the same method with country="ca", language="fr" (CAD).
+bottle = yeti.product("70000005735", country="ca", language="fr")["data"]
+print(bottle["currency"], bottle["name"], bottle["price"], bottle["upc"])
+hints = yeti.suggestions("rambler")["data"]
+print(hints["terms"], hints["result_count"], [p["name"] for p in hints["products"]])
+reviews = yeti.reviews("21071503813")["data"]
+print(reviews["total_reviews"], reviews["listed_reviews"], reviews["average_rating"], reviews["rating_distribution"])
+print([(r["rating"], r["submitted_at"], r["product_reviewed"]) for r in reviews["reviews"][:3]])
+stores = yeti.stores()["data"]
+print(stores["count"], [(s["store_id"], s["name"], s["group"]) for s in stores["stores"][:2]])
+houston = yeti.stores("houston-store")["data"]
+print(houston["name"], houston["address"]["city"], houston["phone"], houston["hours"][:2])
+```
+
+Captured in December 2026: "tumbler" on yeti.com, filtered to the
+site's "Gift Sets" product type and sorted by price, held 2 items with
+9 filter boxes: the Rambler 2-Pack 16 oz Stackable Cups at $65 and the
+20 oz pair at $75. The /bags/backpacks category listed 23 items, led by
+the Crossroads 27L Carry On Backpack at $184 with a $230 list price.
+The Rambler 30 oz Tumbler (21071503813, UPC 888830371053) read $30
+with a $40 list price and the site's "25% Off" badge, in 14 colors
+and 3 sizes (29 combinations). Its black 30 oz variant (21071503808,
+UPC 888830371008) read "Out of Stock" with notify-me on and an order
+limit of 99. On yeti.ca in French, the Rambler Bouteille D'Eau 769 ML
+(70000005735) read 50 CAD with no UPC. The search box suggested 2
+related searches and 4 products for "rambler", out of 920 results.
+The tumbler's reviews read 15,781 total ratings, 8,597 listed reviews
+and an average of 4.73, 13,729 of them five stars. YETI listed 28
+stores (27 in the US and Calgary), and YETI Houston gave its
+Westheimer Road address, phone and weekly hours. Failed calls and
+refused inputs are not charged; a not-found is charged.
+
+### 237. Home appliances -- SharkNinja search, categories, products, variants, suggestions and reviews
+
+SharkNinja (sharkninja.com and its country stores; Shark and Ninja are
+sold on one site, and `brand` `shark` or `ninja` is the site's own
+brand filter). `search`, `category`, `product`, `variant` and
+`suggestions` answer on seven stores, each in its own currency and
+language: `country` `us` (the default, USD), `ca` (CAD, `language`
+`en` or `fr`), `gb` (GBP), `de` (EUR, German), `fr` (EUR, French), `pl`
+(PLN, Polish) and `mx` (MXN, Spanish). `reviews` is US only. Other
+SharkNinja storefronts are not offered. `search` returns the site's
+search results for the words typed and `category` one category page by
+`path` (such as `/kitchen/small-kitchen-appliances`, as breadcrumbs
+link it; a `/fr` path is the Canadian store in French) or link: 16
+items a page (`page` 1 to 60), the site's total, its own filters in
+`facets` (no per-option counts) and its sorts (`best_match`,
+`price_asc`, `price_desc` on every store; `top_sellers` on `ca`, `pl`
+and `mx`, `highest_rated` on `ca` and `pl`, `most_popular` on `mx`;
+omit `sort` for the site's own order). `filters` is a dict of
+`facets[].id` to one `facets[].options[].value` or a list of them,
+exactly as returned, up to 6 with `brand` (for example
+`{"classificationSubSubCategory": "Air Fryers"}`); a price band goes in
+`min_price` / `max_price`. A filter value the site did not apply is a
+charged 404; when the site shows no results the list is empty. Each
+item carries its `pid`, name, model, the price and struck price as
+shown by SharkNinja, the site's badges and promotion texts and its
+color swatches with each color's `variant_id`. `product` by `pid` or
+link gives the variant shown with its price and struck price, every
+color it comes in with its own price, breadcrumbs, what is in the box,
+the review widget's rating and count and the 8 reviews the page lists
+(on the stores outside the US those can be in English, as the site
+shows them). `product` returns no stock: call `variant` for
+availability. `variant` (by `variant_id`, a model number such as
+`AF181SD`) gives one color: price, struck price, the site's own stock
+flag and message (such as "Out of Stock"), the back-in-stock date
+exactly as shown, the low-stock, discontinued and coming-soon flags,
+the order quantity limits, promotion texts, warranty and the product
+details. SharkNinja shows no unit counts, UPCs or store stock. An item
+sold to signed-in members only carries no price. `suggestions` gives
+the search box's top products with the price text it shows, categories
+and popular searches. `reviews` (by `pid` or link) gives the site's own
+totals (total ratings, listed reviews, average, distribution,
+recommendation counts, sub-rating averages, question and answer
+counts), the first 8 reviews in the site's order and the reviews with
+photos it loads (up to 50), each with the site's incentivized-review
+and verified-buyer badges and SharkNinja's own reply; later pages are
+not available and reviewer names and locations are never returned.
+Scavio computes no saving. Namespace `sharkninja`, 6 endpoints:
+`search`, `category`, `product`, `variant`, `suggestions`, `reviews`.
+Credits: 1 per call on every endpoint and market. `reviews` usually
+takes 20 to 60 seconds, up to about 180. The request timeout is raised
+to at least 180s on `reviews`; `search`, `category`, `product`,
+`variant` and `suggestions` keep the client's own timeout. See the
+[SharkNinja API
+page](https://scavio.dev/sharkninja-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/sharkninja-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+sn = client.sharkninja
+found = sn.search("air fryer", filters={"classificationSubSubCategory": "Air Fryers"})["data"]
+print(found["total"], found["has_more"], [f["id"] for f in found["facets"]][:5])
+for item in found["items"][:3]:
+    print(item["pid"], item["name"], item["price"], item["price_max"], item["list_price"])
+kitchen = sn.category("/kitchen/small-kitchen-appliances", sort="price_desc")["data"]
+print(kitchen["total"], [(i["name"], i["price"], i["list_price"]) for i in kitchen["items"][:3]])
+fryer = sn.product("AF181")["data"]
+print(fryer["name"], fryer["price"], fryer["list_price"], fryer["badges"], fryer["rating"])
+print([(v["sku"], v["color"], v["price"]) for v in fryer["variants"]])
+gold = sn.variant("AF181SD")["data"]
+print(gold["price"], gold["available"], gold["availability_messages"], gold["in_stock_date"])
+# Germany: the same method with country="de" (EUR, German).
+dual = sn.product("DZ300EU", country="de")["data"]
+print(dual["currency"], dual["name"], dual["price"], dual["list_price"], dual["rating"])
+hints = sn.suggestions("blend")["data"]
+print(hints["terms"], [p["pid"] for p in hints["products"]], [c["name"] for c in hints["categories"]])
+reviews = sn.reviews("BC151WH")["data"]
+print(reviews["total_reviews"], reviews["listed_reviews"], reviews["average_rating"], reviews["rating_distribution"])
+print([(r["rating"], r["submitted_at"], r["incentivized"]) for r in reviews["reviews"][:3]], reviews["photo_review_total"])
+```
+
+Captured in December 2026: "air fryer" on sharkninja.com, filtered to
+the site's "Air Fryers" category, held 153 items with 9 filter boxes,
+led by the Ninja 6.5-QT Air Fryer Pro (AF181) from $119.99 to $179.99
+across its colors. The /kitchen/small-kitchen-appliances category,
+sorted by price from high to low, listed 332 items, led by a Ninja
+Crispi countertop microwave and air fryer at $449.99. The Air Fryer Pro
+(AF181) read $119.99 with a $179.99 struck price and the site's "Sale"
+badge, in 2 colors (Black at $119.99, Stone Gold at $179.99), rated 4.7
+from 604 ratings. Its Stone Gold variant (AF181SD) read $179.99, "Out
+of Stock" with a back-in-stock date of "Mon Dec 07 2026" and an order
+limit of 3. On sharkninja.de, the Ninja Dual Zone Heißluftfritteuse
+7,6 L (DZ300EU), in German, read 129.99 EUR with a 199.99 EUR struck
+price, rated 4.8 from 9,381 ratings. The search box suggested 3 products, 3 categories
+and 3 popular searches for "blend". The Ninja Blast portable blender
+(BC151WH) read 2,221 total ratings, 2,205 listed reviews and an average
+of 4.3, 1,603 of them five stars, with 201 photo reviews. Failed calls
+and refused inputs are not charged; a not-found is charged.
+
+### 238. Golf -- Titleist search, categories, products, variants, suggestions and fitters
+
+Titleist (titleist.com and the brand's own stores). `search`,
+`category`, `product`, `variant` and `suggestions` answer on six
+stores, each with its own catalog, prices and product ids: `country`
+`us` (the default, USD), `ca` (CAD), `gb` (GBP), `de` (EUR, German),
+`jp` (JPY, Japanese) and `kr` (KRW, Korean). `fitters` answers in `us`,
+`ca` and `gb` only: the other stores have no fitter locator. Other
+Titleist stores, such as Australia, which shows no prices online, are
+not offered. `search` returns the site's search results for the words
+typed, 12 items a page, and `category` one category page by `path`
+(such as `/golf-balls/` or `/golf-clubs/golf-drivers/`, as breadcrumbs
+link it) or link, 24 items a page (`page` 1 to 50 on both): the site's
+product count, its own filters in `facets` with counts and its sorts
+(`featured`, `best_sellers`, `newest`, `price_desc`, `price_asc`; the
+`jp` store has no `newest`, and on `search` only `ca`, `gb` and `de`
+offer sorts; omit `sort` for the site's own order). `filters` is a dict
+of `facets[].id` to one `facets[].options[].value` or a list of them,
+exactly as returned, up to 6 (for example `{"golfBallFeel": "Very
+Soft"}`); a price band goes in `min_price` and `max_price`, sent
+together. A filter value the site did not apply is a charged 404. A
+search the site sends to one of its own pages without products answers
+an empty list with that page in `redirect_url`. Each item carries its
+`pid`, the price as shown by Titleist with `price_text` and
+`price_unit` (such as `/dozen`), the site's badges and its color
+swatches with each color's `variant_id`. `product` by `pid` or link
+gives the variant shown with its price, the site's stock status and
+words and the shipping estimate as written, every color, size, hand
+and play number with the site's own availability flags, promotion
+callouts as written and, for clubs, the build choices (hand, loft,
+shaft) with the upcharge the site shows for each, such as `375` and
+`(+$375)`, never added into a price. A club id carries its build (such
+as `862C:CA-RH:CBW-4410`); send it whole. `variant` (by `variant_id`,
+or `master_id` with `options` as `product` lists them) gives that
+selection's own price, which can be higher than the standard one (a
+play number can cost more), and its availability. `list_price` is null
+unless the site shows a struck price, and Scavio computes no saving.
+Items sold to signed-in Team Titleist members only carry no price
+figure, only the price text the site shows. Titleist shows no unit
+counts; no reviews, store stock or images are returned. `suggestions`
+gives the search box's top products with the price text it shows (no
+price figure) and its term lists. `fitters` (by `location`, a ZIP or
+postal code or a city, or `zip`) gives the fitting centers, fitting
+partners, fitting events and, when asked in `types`, retail partners
+near it: business name, address, distance (miles in `us` and `gb`, km
+in `ca`, `radius` 5 to 100), coordinates, the location's fitting
+features and flags, the business's website where the locator lists
+one, and the event count and dates. Contacts are never returned: no
+contact name, phone or e-mail. Namespace `titleist`, 6 endpoints:
+`search`, `category`, `product`, `variant`, `suggestions`, `fitters`.
+Credits: 1 per call on every endpoint and market. Every method keeps
+the client's own timeout. See the [Titleist API
+page](https://scavio.dev/titleist-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/titleist-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+tt = client.titleist
+found = tt.search("pro v1")["data"]
+print(found["total"], found["has_more"], [f["id"] for f in found["facets"]])
+for item in found["items"][:3]:
+    print(item["pid"], item["name"], item["price"], item["price_text"], item["members_only"])
+balls = tt.category("/golf-balls/", sort="price_asc", filters={"golfBallFeel": "Very Soft"})["data"]
+print(balls["total"], [(i["name"], i["price"]) for i in balls["items"]])
+pro_v1 = tt.product("005PV1T")["data"]
+print(pro_v1["name"], pro_v1["price"], pro_v1["price_unit"], pro_v1["availability"], pro_v1["badges"])
+print([(n["value"], n["note"]) for n in pro_v1["play_numbers"] if not n["available"]][:3])
+pick = tt.variant(master_id="005PV1T", options={"color": "WHT", "playNumber": "12"})["data"]
+print(pick["pid"], pick["price"], pick["availability"], pick["availability_text"])
+driver = tt.product("678C")["data"]
+shafts = next(o for o in driver["custom_options"] if o["id"] == "shaft-id")
+print(driver["name"], driver["price"], [(v["name"], v["upcharge_text"]) for v in shafts["values"][:2]])
+# Japan: the same method with country="jp" (JPY, Japanese).
+jp = tt.product("005PV1T-J", country="jp")["data"]
+print(jp["currency"], jp["price"], jp["price_text"], jp["price_unit"])
+hints = tt.suggestions("pro v")["data"]
+print([(p["pid"], p["price_text"]) for p in hints["products"]])
+near = tt.fitters("60601", radius=50)["data"]
+print(near["total"], near["distance_unit"], near["type_counts"])
+for f in near["fitters"][:3]:
+    print(f["name"], f["address"]["city"], f["distance"], f["features"], f["event_count"])
+```
+
+Captured in December 2026: "pro v1" on titleist.com held 20 products
+with 5 filter boxes, led by Pro V1x at $58; the Pro V1x Team Titleist,
+sold to signed-in members only, carried no price figure and the price
+text "$63". The /golf-balls/ category, filtered to a "Very Soft" feel
+and sorted by price from low to high, listed 4 balls from TruFeel at
+$25 to AVX at $50. Pro V1 (005PV1T) read $58 "/dozen", in stock, with
+the site's "$5 Off - #1 Gift in Golf" badge and 100 play numbers, 31
+of them "Out of Stock Online". Its white play number 12 (T2029S-H12)
+read $59 "/dozen" and "Out of Stock Online". The GTS2 Driver (678C)
+read $699, with 89 of its shafts showing an upcharge such as "(+$375)".
+On titleist.co.jp, Pro V1 (005PV1T-J) read ¥7,370 "/ダース". The search
+box suggested 4 products for "pro v". Within 50 miles of 60601, the
+fitter locator listed 34 fitting locations, led by a Titleist Fitting
+Center in Chicago 3.1 miles away with 12 fitting event dates. Failed
+calls and refused inputs are not charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -10191,6 +14457,59 @@ Scavio works with popular AI/LLM frameworks:
 | Sainsbury's (`sainsburys`) | `search`, `product`, `reviews`, `categories`, `category`, `offers`, `stores`, `store`, `trending`; UK, GBP; Nectar Prices with dates; `product` and `reviews` by `url`, `slug` or `product_uid`; `stores` by `lat` + `lng` | 1 each |
 | Asda (`asda`) | `search`, `product`, `category`, `categories`, `offers`, `stores`, `store`, `fuel_prices`; GBP; national online price; `offers` multibuys or rollback; `fuel_prices` pence per litre near a postcode | 1 each |
 | Marktplaats (`marktplaats`) | `search`, `browse`, `listing`, `seller`, `seller_listings`, `categories`, `suggestions`, `price_guide`; `site` marktplaats.nl, 2dehands.be or 2ememain.be, EUR; 30 ads a page, up to page 167; `price_guide` marktplaats.nl only, asking prices of live ads | 1; `seller_listings` page 2+ up to 2 |
+| Cdiscount (`cdiscount`) | `search`, `product`, `offers`, `category`, `seller`; France, EUR; listings in the site's own order, about 50 a page, up to page 200, facet `filters`; `product` and `offers` by `product_id` or `url` | 2; `offers` 5 |
+| OTTO (`otto`) | `search`, `filters`, `category`, `categories`, `deals`, `product`, `reviews`, `suggestions`, `seller`; Germany, EUR; OTTO's own sorts; listings by `page` (120 rows) or `offset`; UVP as shown by OTTO | 1; `product` 2 |
+| MediaMarkt (`mediamarkt`) | `search`, `category`, `categories`, `product`, `deals`, `brand`, `stores`, `store`; `country` de, at, nl, be, ch, it (MediaWorld), es, pl, hu, tr, `language` for be / ch, `site` mediamarkt or saturn (Germany); 12 a page, up to page 30; no store stock | 1; Spain 2 |
+| Fnac (`fnac`) | `search`, `category`, `categories`, `deals`, `product`, `offers`, `reviews`, `store_stock`, `stores`; `site` fr, be-fr, be-nl, pt, es, ch (CHF); 20 a page; `store_stock` and `stores` by `latitude` + `longitude` or `postcode` | 1; `reviews` 2 |
+| Darty (`darty`) | `search`, `category`, `categories`, `deals`, `product`, `offers`, `reviews`, `store_stock`, `store`, `stores`, `suggestions`; France, EUR; 30 a page; `reviews` after purchase or long term; `store_stock` click and collect by `zip_code` | 1; `offers` 2 |
+| Currys (`currys`) | `search`, `category`, `product`, `reviews`, `stores`, `suggestions`, `categories`; `country` gb (GBP) or ie (EUR); 20, 30 or 50 a page; `stores` by `lat` + `lng`; no delivery or store stock | 1; `search` 2 |
+| PcComponentes (`pccomponentes`) | `search`, `product`, `reviews`, `categories`, `category`, `brand`, `deals`, `seller`; `country` es, pt, fr, it, de, be (`language` nl or fr), EUR; `product` by `product_id`, `slug` or `url`; `deals` es only | 1 each |
+| Albert Heijn (`albertheijn`) | `search`, `product`, `bonus`, `bonus_group`, `categories`, `category`, `stores`, `store`; `country` nl or be, EUR; 36 a page; Bonus by `week` and `category`; `stores` by `city` | 1 each |
+| Jumbo Supermarkten (`jumbo`) | `search`, `product`, `offers`, `offer`, `categories`, `category`, `stores`, `store`; the Netherlands, EUR; 24 a page; `product` by `sku` or `url`; `stores` by `city` | 1 each |
+| JB Hi-Fi (`jbhifi`) | `search`, `product`, `store_stock`, `stores`, `category`, `brand`, `deals`, `categories`, `catalogues`, `suggestions`, `reviews`; `country` au (AUD) or nz (NZD); 36, 72 or 100 a page, up to page 8; `store_stock` by `store_id` (1-20) or `postcode`, flags only | 1; `store_stock` by `postcode` 2, `reviews` by `sku` alone 2 |
+| El Corte Ingles (`elcorteingles`) | `search`, `product`, `store_stock`, `stores`, `categories`, `category`, `brand`, `deals`, `suggestions`, `reviews`; `country` es or pt, EUR; 12 a page, up to page 300; `store_stock` by `province` or `store_ids` (Spain), flags only; `reviews` es only | 1 each |
+| Big W (`bigw`) | `search`, `suggestions`, `product`, `prices`, `category`, `categories`, `brand`, `deals`, `stores`, `store_stock`; Australia, AUD; `state` for state prices; 48 a page, up to page 42; `prices` up to 150 `codes`; `store_stock` up to 10 stores, flags only | 1; `product` 2; `store_stock` 2 or 3 |
+| GOAT (`goat`) | `search`, `product`, `prices`, `sales`, `brands`, `categories`, `related`, `countries`; one global catalogue, English product text; `country` (GOAT's codes, UK for Britain) and `currency` (14); 12 a page, up to page 100; `product` by `product_id`, `slug` or `url`; `sales` in USD in every market, by `slug` with `cursor` | 1; `product` 2; `countries` 0 |
+| StockX (`stockx`) | `search`, `product`, `market`, `category`, `brand`, `filters`; US market only, USD; 40 a page, up to page 25 (StockX caps a listing at 1,000); `product` and `market` by `url_key` or `url`, `market` also by `style_id` + `size_type`; `sizes` as StockX labels them | 2; `market` 4 by `url_key` or `url` alone, +2 for a second size page |
+| SSENSE (`ssense`) | `search`, `product`, `designer`, `category`, `sale`, `designers`, `categories`; 36 countries (`country`, default us) in the currency SSENSE shows, `language` where a country has two; `gender` men, women or everything-else; 120 a page, up to page 500; `product` by `id` or `url`; `color` and `size` from the listing's own filter | 1 each |
+| Vestiaire Collective (`vestiaire`) | `search`, `sold`, `product`, `seller`, `seller_listings`, `brands`, `brand`, `categories`, `category`, `suggestions`; one catalogue, buyer `country` (16), `currency` (12) and `language` (10) per call; up to 60 a page (default 48), results up to offset 1,000; `product` by `id` or `url`; `category` by ids or catalog `path`; `price_range` buckets only | 1; `category` by `path` 2 |
+| eBid (`ebid`) | `search`, `completed`, `listing`, `categories`, `seller`, `seller_feedback`, `seller_listings`, `store`, `stores`, `home`; 23 country sites + `eu` hub (`country`, default uk); 59 listings a page, up to page 500; `search` and `completed` by `query` or `category`; `listing` by `id` or `url`; `completed` = ended listings, not sales | 1 each |
+| Bonanza (`bonanza`) | `search`, `sold`, `filters`, `listing`, `categories`, `category`, `booth`, `seller_feedback`, `suggestions`, `deals`; one US marketplace in USD, optional display `currency` (Bonanza's conversion); 60 listings a page, up to page 167 (page 1 only with price, free-shipping or `traits` filters); `search`, `sold` and `filters` by `query` or `category_id`; `listing` by `listing_id` or `url`; `sold` has no sale dates | 1; `listing` with `include_description` and `booth` with `include_profile` 2 |
+| Discogs (`discogs`) | `search`, `release`, `master`, `release_listings`, `listing`, `marketplace_search`, `artist`, `label`, `seller`, `seller_feedback`; one global site, visitor figures in USD, offers in the seller's currency; `search` 25 a page up to page 400, by `query` or a filter; ids or `url` on `release`, `master`, `release_listings`, `listing`, `artist`, `label`; first 40 versions, first 25 of a discography, first 25 marketplace search listings | 1 |
+| Whatnot (`whatnot`) | `search`, `listing`, `shows`, `category_shows`, `show`, `categories`, `seller`, `seller_shop`, `seller_reviews`, `seller_search`; live-shopping marketplace, prices in the listing's own currency; `country` us (default), gb, ca, de, au, fr, nl or at on `search` and `listing`; first page of every list only (24 a page, a seller's shop 20); `listing` and `show` by `id` or `url`; `seller`, `seller_shop` and `seller_reviews` by `username` or `url` | 1; `search` and `listing` outside us 2 |
+| Grailed (`grailed`) | `search`, `listing`, `similar`, `seller_sales`, `seller`, `seller_listings`, `designer`, `category`, `designers`, `categories`; one global storefront, prices in USD as shown by Grailed; `search` 40 a page up to page 25; `listing` and `similar` by `listing_id` or `url`; `seller` and `seller_listings` by `seller_id`, `listing_id` or `url`; `seller_sales` by `seller_id`, 25 rated sales a page; first 30 of a seller's listings, first 40 of a designer or category page | 1; `search` pages 6-25 2 to 5 by page band; `seller_listings` by `seller_id` 2 |
+| Curtsy (`curtsy`) | `search`, `product`, `similar`, `brand`, `category`, `collection`, `closet`, `seller_reviews`, `brands`, `categories`, `suggestions`, `trending`; US listings in USD as shown by Curtsy, `price_with_fees` the price with Curtsy's buyer fee as shown by Curtsy; 24 listings a page up to page 100, no totals (`has_more`); `product` and `similar` by `id` or `url`; `collection` by `id` and `slug` or `url`; `closet` and `seller_reviews` by `seller_id`; sellers by id with public stats only; no sold listings | 1; `product` with `include_comments` 2 |
+| Reverb (`reverb`) | `search`, `listing`, `product`, `product_listings`, `price_guide_search`, `price_guide`, `price_guide_transactions`, `price_guide_history`, `shop`, `shop_listings`, `seller_feedback`, `product_reviews`, `suggestions`, `brands`, `categories`; one global store priced for the buyer by `currency` (USD, GBP, EUR, JPY, AUD, CAD), `shipping_region` and `language`; `search` 60 a page up to page 166; `listing` by `id` or `url`; `product`, `product_listings`, `shop`, `shop_listings` and `seller_feedback` by `slug` or `url`; `product_reviews` by `product_id`, `slug` or `url`; Price Guide by `price_guide_id`, Reverb's estimated value as shown by Reverb; private shops by shop id and slug only | 1; `listing` 2 (1 sold or ended), `shop` and `seller_feedback` 2, `product_reviews` by `slug` or `url` 2 |
+| Shopify stores (`shopify`) | `store`, `products`, `product`, `collections`, `collection_products`, `search`, `suggestions`, `recommendations`; any store built on Shopify by its bare `domain` (required first); `country` on every endpoint for one market, `market.currency` the currency the store answered in; `products` and `collections` up to 250 a page, `page` times `limit` at most 25,000; `product` by `handle` or `url`; `collection_products` in the store's order or one of 8 sorts; `search` up to page 100, no total; `suggestions` and `recommendations` up to 10; `recommendations` by `product_id` or `handle`; availability true or false only | 1 |
+| Hot Topic + BoxLunch (`hottopic`) | `search`, `category`, `categories`, `product`, `suggestions`, `stores`, `store_stock`, `reviews`; `brand` hottopic (default) or boxlunch on every endpoint, ids per brand; US store, prices in USD as shown by Hot Topic / BoxLunch, promotions as the site's own text; `search` and `category` up to 120 a page with the site's six sorts and filters; `category` by `path`, `url` or `category_id`; `product`, `store_stock` and `reviews` by `pid` or `url`; `stores` and `store_stock` by `zip` or `latitude` and `longitude`; store availability without unit counts; the newest 8 reviews, never who wrote them | 1 |
+| Spencer's + Spirit Halloween (`spencers`) | `search`, `category`, `categories`, `product`, `suggestions`, `stores`, `store_stock`, `reviews`; `brand` spencers (default) or spirithalloween on every endpoint, ids per brand; US store, prices in USD as shown by Spencer's / Spirit Halloween, promotions as the site's own text; `search` and `category` 24 or 48 a page with the site's six sorts, facet `filters` and `in_stock`; `category` by `path`, `url` or `category_id`; `product`, `store_stock` and `reviews` by `product_id` or `url`; `stores` by `zip`, `state` (with `city`) or `url`; `store_stock` by `zip` or `address`, exact units per variant at one store; Spirit Halloween stores are seasonal; reviews 6 a page up to page 10, never who wrote them | 1 |
+| Party City (`partycity`) | `search`, `suggestions`, `product`, `collections`, `collection_products`, `pickup`, `stores`, `reviews`, `deals`; partycity.com, an online store (US only, USD) with pickup at franchise stores and Party City at Staples locations; prices and `compare_at_price` as shown by Party City, online availability without unit counts; `search` 24 a page, sorted by relevance or price, facet `filters` and `in_stock`; `product` and `reviews` by `handle` or `url`; `collection_products` by collection `handle`, default order up to 250 a page or one of 8 sorts (the site's own page, 36 when measured); `pickup` by `variant_id` or `handle` / `url` with `sku`, franchise stores with the site's own availability text, no unit counts or store prices; `stores` by `zip`, `state` (with `city`) or `url`; `reviews` first 5 only, never who wrote them; `deals` the site's current promotions as shown | 1 |
+| Five Below (`fivebelow`) | `search`, `category`, `categories`, `product`, `store_stock`, `stores`, `store`, `suggestions`; fivebelow.com, US only, USD; prices as shown by Five Below and national (no store price), no was or compare-at price, `on_clearance` and `sticker` the site's own; `search` 24 a page in the site's order (no sort), total and facets; `category` by `path` or `url`, sorted `featured`, `best_seller`, `new_arrivals`, `price_asc` or `price_desc`; `categories` the category map; `product` by `slug` or `url`, every variant, Five Below's own average units sold over the past 7 / 14 days as given; `store_stock` by `slug` or `url` with `store_id`, `latitude` and `longitude` from `store`, exact units per SKU at that store and at the online ship center; `stores` by `state` (its cities), `state` and `city` or a directory `url`; `store` by `url` or `state`, `city` and `store_id`; `suggestions` up to 5 plus up to 5 searches the empty box shows | 1 |
+| Family Dollar (`familydollar`) | `search`, `category`, `categories`, `product`, `online_stock`, `store_stock`, `stores`, `store`, `reviews`, `coupons`, `weekly_ad`; familydollar.com, US only, USD; prices as shown by Family Dollar, online prices from one national list, most items out of stock online while store stock differs; `search` 48 a page with five sorts and filters (`query` optional with `deals`); `category` by `dimension_id`, id or link; `product`, `online_stock` and `reviews` by `item_id` or `url`; `store_stock` by `item_id` or `url` with `store_id` (from `stores` or `store`), exact units on hand at that store, the store's list and promo price as given and ship-to-store lines; `stores` by `zip` (12 nearest); `store` by `url` or `slug`; `reviews` the 8 newest, never who wrote them; `coupons` as listed to a visitor who is not signed in; `weekly_ad` by `store_number` and `store_id`, regional prices | 1 |
+| Office Depot (`officedepot`) | `search`, `category`, `product`, `reviews`, `suggestions`, `store`; officedepot.com (officemax.com is the same site), US only, USD; online prices as shown by Office Depot to a visitor who is not signed in, `regular_price` and the site's own savings figures as shown, business account contract prices not covered; `online_quantity` is online, not a store's stock; `search` 24 a page up to page 100, five sorts and up to 3 `filters` tokens from `facets`; `category` by id, path or `url` (brand pages and deals are refinements); `product` and `reviews` by `sku` or `url`; `reviews` the 4 newest plus the photo reviews, no paging, never who wrote them; `suggestions` 20 plus categories; `store` by store number; no store stock, store prices or store search | 1 |
+| Quill (`quill`) | `search`, `category`, `deals`, `product`, `reviews`, `suggestions`; quill.com, US only, USD, online only (no stores); online prices, `was_price` and `percent_off_text` as shown by Quill to a visitor who is not signed in, Rewards+ member and business account prices not covered; `search` 24 a page up to page 100, five sorts and up to 5 `filters` tokens from `facets` (sent as is); `category` by path or `url` (`cbc`, `cbk`, `cbl`, `cbd` listings or a `cbu` department page); `deals` the first page of Hot Deals (up to 48), the deal price as shown on that page; `product` and `reviews` by `sku` or `url`; `reviews` 10 a page with four sorts, never who wrote them; `suggestions` keywords and top products | 1 |
+| T.J. Maxx (`tjmaxx`) | `search`, `category`, `categories`, `product`, `reveal_brand`, `stores`, `store`; tjmaxx.tjx.com, US only, USD, online assortment only (no store prices, store stock or pickup); online prices, `original_price` and the Compare At price as shown by T.J. Maxx; `search` up to 180 a page up to page 200, six sorts and up to 8 `filters` ids from `facets` (sent as a list); `category` by path, N- id or `url` (clearance and new arrivals included); `categories` the main menu; `product` by `style_id` or `url` (optional `color_id`) with the exact units shown as available online per SKU; `reveal_brand` the brand behind a hidden-brand tile; `stores` the directory (US incl. Puerto Rico) by `state`, `city`, `zip` start and `features`, no distance search; `store` by `store_id` or `url` | 1 |
+| Albertsons Companies banners (`albertsons`) | `product`, `department`, `categories`, `stores`, `weekly_ad`, `suggestions`; `banner` safeway (default), vons, pavilions, albertsons, jewelosco, acmemarkets, shaws, starmarket, tomthumb, randalls, carrsqc or haggen; US only, USD; prices as shown by the banner's site to a visitor who is not signed in, the promotion with its own label (Club Card, Member or Sale Price), text and end date; `product` by `product_id` or `url`, priced at the banner's default store (`store_id` in the answer); `department` by `department` or `url` with `store_id`, that store's carousels and aisles; `categories` the departments (with `store_id`, their ids); `stores` by `zip`, nearest first; `weekly_ad` the banner's default store's ad only (no `store_id`); `suggestions` by `query`; no keyword search, deals listings or coupons | 1 |
+| Skate Warehouse (`skatewarehouse`) | `search`, `category`, `product`, `reviews`, `brands`, `categories`; skatewarehouse.com, US only, USD, online only (no store prices or store stock); online prices and the struck-through MSRP as shown by Skate Warehouse; `search` 20, 50 or 100 a page up to page 200, five sorts and up to 8 `filters` as `{facet, value}` objects from `facets` (sent unchanged); `category` by code, category page or `url` (optional `product_type`); `product` by `code` or `url` (optional `color`) with every SKU's price, GTIN-13 and the stock text as shown (`in_stock_units` only for a plain number); `reviews` by `code` or `url`, every review in one answer, no reviewer names; `brands` the brands page; `categories` the menu | 1 |
+| Books-A-Million (`booksamillion`) | `search`, `deals`, `product`, `store_stock`, `stores`, `lists`, `reviews`; booksamillion.com, US only, USD; prices as shown by Books-A-Million (online, in-store, Millionaire's Club and retail, with the site's own savings; online and in-store prices can differ); `search` 20 a page up to page 500, five sorts, up to 6 `filters` as `{facet, value}` objects from `facets` (sent unchanged) and `in_stores_only`, the site's total capped at 10,000 (`total_capped`); `deals` the Bargains product type; `product` by `id`, `isbn` or `url`; `store_stock` exact `units_on_hand` per store within 50 miles of a `zip` (the locator lists at most 5 stores); `stores` near a `zip`; `lists` by `list` or `url`; `reviews` 10 a page, no reviewer names | 1 |
+| Disney Store (`disneystore`) | `search`, `listing`, `product`, `availability`, `suggestions`, `reviews`, `categories`; disneystore.com, US only, USD (`country` `us`); prices and was prices as shown by Disney Store; `search` and `listing` (by `path` or `url`) up to 48 a page, four sorts, `on_sale`, `min_price` / `max_price` and up to 6 `filters` as a dict of name to value or list of values from `facets` (sent unchanged), `redirected_to` when the site sends a keyword or path to another listing; `product` by `pid` or `url` with every size and color; `availability` by `pid` or `url` (`options` for a master id): price, was price, sale end date and stock flags (no unit counts); `suggestions` by `query`; `reviews` the newest up to 8, no reviewer names; `categories` the menu | 1 |
+| Build-A-Bear (`buildabear`) | `search`, `listing`, `product`, `stores`, `store_availability`, `suggestions`, `categories`; buildabear.com, the US store, USD (`country` `us`); prices and was prices as shown by Build-A-Bear; `search` and `listing` (by `path` or `url`) up to 48 a page, six sorts, `min_price` / `max_price` and up to 8 `filters` as a dict of the site's refinement ids to a value or list of values from `facets` (sent unchanged), `redirected_to` when the site sends a keyword to a listing; `product` by `pid` (keep the leading zeros) or `url` with pickup flags, promotions and the parts of a gift set; `stores` near a `zip` or `latitude` / `longitude` (15, 30 or 50 miles; Canadian workshops listed with their country); `store_availability` yes or no per nearby workshop (no unit counts); `suggestions` by `query`; `categories` the menu; reviews are not available | 1 |
+| Hallmark (`hallmark`) | `search`, `listing`, `product`, `stores`, `store_availability`, `reviews`, `suggestions`, `categories`; hallmark.com, the US store, USD (`country` `us`); prices, was prices and the site's own discount percent as shown by Hallmark; `search` and `listing` (by `path` or `url`) up to 99 a page, eight sorts, `min_price` / `max_price` and up to 8 `filters` as a dict of the site's refinement ids to a plain-text value or list of values from `facets` (sent unchanged), `redirected_to` when the site sends a keyword to a listing; `units_available_online` is the site's own online unit count; `product` by `pid` (item number) or `url`; `stores` near a `zip` or `latitude` / `longitude`, 8 a page, the site's own 120-mile radius; `store_availability` each nearby store's status as shown (no unit counts); `reviews` 4 a page, four sorts, no reviewer names; `suggestions` by `query`; `categories` the menu; no member prices | 1 |
+| Entertainment Earth (`entertainmentearth`) | `search`, `listing`, `product`, `categories`, `deals`, `drop_zone`, `suggestions`; entertainmentearth.com, the US store, USD (`country` `us`); prices and was prices as shown by Entertainment Earth; `search` and `listing` (by `path` or `url`) 60, 99 or 198 a page, seven sorts, `availability` (`in_stock` / `pre_order`) and up to 8 `filters` as a dict of facet names to a plain-text value or list of values from `facets` (sent unchanged; `applied_filters` is the site's own echo), `landing_page` when the site sends a keyword to a landing page; `arrival_month` is the pre-order month and year as shown (never a day); `product` by `sku` (item number) or `url` with UPC, studio, age, country of origin and package size, no reviews; `categories` the A-Z pages by `kind` and `letter` with counts; `deals` the deals page or `section` `not_mint`; `drop_zone` the launch calendar (date and time as shown, no year); `suggestions` by `query` | 1 |
+| Journeys (`journeys`) | `search`, `category`, `brand`, `product`, `store_stock`, `stores`, `store`, `suggestions`, `reviews`; journeys.com with Journeys Kidz (`kidz`), the US store, USD (`country` `us`); prices and list prices as shown by Journeys with the site's own `on_sale` flag; `quantity` and `times_bought` are the site's own figures as given; `search`, `category` (by `path` or `url`) and `brand` (by `brand` slug or `url`) 48 a page, five sorts and up to 8 `filters` as a dict of facet names to a plain-text value or list of values from `facets` (sent unchanged; no commas inside a value; `applied_filters` is the site's own echo); `product` by `handle` or `url` with every size's SKU, UPC and the site's own unit figures; `store_stock` by `handle` or `url`, `size` and `zip`: exact units per nearby store (Puerto Rico, Hawaii and Alaska stores left out by the site); `stores` by `state`; `store` by `slug` or `url`; `suggestions` by `query`; `reviews` the rollup and the 5 newest only, no reviewer names | 1 |
+| PacSun (`pacsun`) | `search`, `category`, `brand`, `sale`, `product`, `store_stock`, `stores`, `store`, `suggestions`; pacsun.com, the US store, USD (`country` `us`); prices, list prices, promotion lines and badges as shown by PacSun with the site's own `on_sale` flag and `likes` count; `search`, `category` (by `path` or `url`), `brand` (by `brand` slug, optional `department`) and `sale` (optional `department`) up to 48 a page, five sorts and up to 6 `filters` as a dict of refinement ids to a plain-text value or list of values from `facets` (sent unchanged; no `\|` inside a value; `applied_filters` is the site's echo); `product` by `pid` or `url` with every size's variant id and stock words; `store_stock` by `zip` with `sku`, or `pid` / `url` and `size`: the site's pickup status per nearby store, never a count; `stores` by `zip` or `latitude` / `longitude` with `radius`; `store` by `slug` or `url`; `suggestions` by `query`; no reviews | 1 |
+| Rack Room Shoes (`rackroomshoes`) | `search`, `category`, `sale`, `brand`, `product`, `stores`, `store_stock`, `reviews`; rackroomshoes.com with Off Broadway Shoe Warehouse, one US store, USD (`country` `us`); prices and compare prices as shown by Rack Room Shoes (null with `price_visible` false when the site shows "See Price in Cart"); `search`, `category` (by `code` or `url`), `sale` and `brand` (by `brand` code) 30 or 90 a page, seven sorts and `filters` as a dict of facet names to a plain-text value or list of values from `facets` (sent unchanged; `applied_filters` is what the site applied), up to 1,000 items a grid; `product` by `code` or `url` with every size's 12-digit `variant_code` and UPC; `stores` by `zip` or `latitude` / `longitude` with each store's banner; `store_stock` by `variant` with one `store` or a `zip` and `max_stores`: the site's own stock level and status per store; `reviews` the rollup and the 10 newest only, no reviewer names | 1; `store_stock` by `zip` ceil((N + 1) / 5) for N stores |
+| Scheels (`scheels`) | `search`, `category`, `brand`, `product`, `store_stock`, `stores`, `reviews`, `suggestions`; scheels.com, one US store, USD (`country` `us`); prices and regular prices as shown by Scheels; `search`, `category` (by `slug` or `url`, optional `brand`) and `brand` (by `brand`, optional `category`) the first 24 items of a grid only, four sorts and `on_sale` (no other filters); `product` by `product_id`, `sku` or `url` with every variant's SKU, UPC and the site's exact `online_units`; `store_stock` the site's exact units of each variant per Scheels store, by `sku`, `store`, `state` or nearest a `zip`; `stores` every store, by `state` or nearest a `zip`; `reviews` the rollup and up to 63 reviews, no reviewer names; `suggestions` the search box's terms and products | 1 each |
+| Blain's Farm & Fleet (`farmandfleet`) | `search`, `category`, `deals`, `product`, `store_stock`, `stores`; farmandfleet.com, one US store, USD (`country` `us`); prices as shown by Blain's Farm & Fleet with the site's own `price_label` (a price the site hides on the page is never returned: `price_hidden`, `map_safe_price`); `search`, `category` (by `slug` or `url`) and `deals` (by `offer`: `clearance`, `on_sale`, `rewards_offer`, `special_offer`, `free_shipping`) 60 a page, six sorts and `filters` as a dict of `facets[].param` to a plain-text value or list of values from `facets` (sent unchanged); `product` by `blain_number` or `url` with Blain's exact online units, variants, up to the 10 newest reviews and the site's own popularity figures as shown; `store_stock` by `store` with `blain_number`, `url` or `query`: Blain's exact units on hand, pickup units and the aisle at that store; `stores` every store, by `state` or nearest a `zip` | 2 each |
+| TackleDirect (`tackledirect`) | `search`, `product`, `product_group`, `reviews`, `suggestions`; tackledirect.com, one US online store, USD (`country` `us`); prices, MSRP and Was prices as shown by TackleDirect with the site's own `price_label` and "% Off" text (Scavio computes no saving); `search` 50 a page (page 1 shows 49), seven sorts and `filters` as a dict of `facets[].param` to a plain-text value, a list of values or a range (`"low-high"` or `{low, high}`) from `facets`, `query` optional with `filters`; sale items are a filter, no category endpoint; `product` by `url` or `sku` with UPC, MPN, GTIN, stock flags and the site's stock words, no unit counts; `product_group` by `url`: each model's SKU, price and availability; `reviews` by `url`: the rollup and the first 10 reviews only, no reviewer names; `suggestions` the search box's terms; members-only items and member prices never returned | 1 each |
+| adidas (`adidas`) | `search`, `category`, `deals`, `product`, `availability`, `reviews`, `stores`, `store_stock`; adidas.com, the US store, USD (`country` `us`); prices as shown by adidas (standard price, sale price and the site's own sale percentage; Scavio computes no saving; member and app-only prices never returned as a price); `search`, `category` (by `path` or `url`) and `deals` (the Sale page) 48 a page, the site's sorts and `filters` as a dict of `facets[].options[].param` to a value or list of values from `facets`; `product` by `article` or `url` with every size's SKU and GTIN and the site's launch flags; `availability` adidas' own online units per size, exact below 15, `online_units_text` "15+" with `online_units_capped` at the site's cap; `reviews` by `model`, 1 to 10 a call with `offset` paging, no reviewer names; `stores` up to 20 nearest a `zip` or a point; `store_stock` by `store_id` and `sku`: adidas' exact units of one size at one store | 2 each |
+| Coach (`coach`) | `search`, `category`, `categories`, `product`, `inventory`, `store_stock`, `stores`, `reviews`, `suggestions`; `brand` `coach` (coach.com, the default) or `katespadeoutlet` (katespadeoutlet.com, US); Coach US on every endpoint, Canada (`ca`, `en` or `fr`, CAD) and Australia (`au`, AUD) on `search`, `product` and `inventory` only; prices as shown by the brand's site (`list_price` the comparable price it shows, `discount_percent` its own percentage; Scavio computes no saving; member and early-access prices never returned as a price); `search` 16 a page and `category` (by `path` or `url`) up to 48 a page, the site's sorts and `filters` as a dict of `facets[].id` to a value or list of values from `facets`; `categories` the store's navigation; `product` by `id` or `url` with every color and every variant's UPC; `inventory` the site's exact online units per color and size; `store_stock` the site's exact units of one variant at the stores near a US `zip`, 5 a page; `stores` within `radius` miles of a `zip`; `reviews` by `upc`, up to 100 a call with `offset` paging, no reviewer names; `suggestions` the search box's products and categories | 1 each with `brand` `coach`, 2 each with `katespadeoutlet` |
+| Crocs (`crocs`) | `search`, `category`, `product`; crocs.com (`country` `us`, the default) and the stores `ca` (`en` or `fr`), `gb`, `de`, `fr`, `nl`, `fi`, `eu`, `jp`, `kr`, `au` and `sg`, each in its own currency and language, on `search` and `product`; `category` US only; prices as shown by Crocs (Scavio computes no saving); `search` and `category` (by `path` or `url`) 24 a page, up to 42 pages, the site's sorts, `filters` as a dict of `facets[].id` to a value or list of values from `facets`, and `price_min` / `price_max`; `product` by `id` or `url` (optional `color`) with every color and size, each variant's UPC and Crocs' own exact online units (none for Jibbitz charms) | 1 each |
+| On (`onrunning`) | `search`, `category`, `product`, `stores`; on.com, the On running brand's own store; `product` in `us` (the default), `de`, `jp`, `gb`, `ca` (French), `kr` and `au`, each in its own currency and language (color and style names stay in English); `search`, `category` and `stores` US only; prices as shown by On (Scavio computes no saving; members-only items keep only the shown price, early-access and app-only items return none); `search` is the site's search box: top 6 products, its total count and up to 8 suggested searches, no paging, sort or filters; `category` (by `path` or `url`, or neither for the whole shop) 55 a page, up to 18 pages, the site's four sorts and `filters` as a dict of `facets[].id` to one value from `facets` (no facet counts); `product` by `path` or `url` with every color and every size's EAN and On's own exact online units; `stores` On's own stores worldwide by `region`, `city` or `query`, no phone numbers; timeout raised to at least 180s on `search` and `category` | 1 each |
+| Under Armour (`underarmour`) | `search`, `product`, `reviews`, `stores`, `store`; underarmour.com, the brand's own store; `search` and `product` in `us` (the default) and `de` (Germany, EUR, in German); `reviews`, `stores` and `store` US only; prices as shown by Under Armour (Scavio computes no saving; members-only items and colors and exclusive SKUs carry no price); `search` 24 a page, up to 100 pages, the site's facets with counts, on the US store the sorts `now_trending` and `price_low_high` and `filters` as a dict of `facets[].id` to one value, up to 3 (the German store: its default order only, no sorts or filters); no category pages; `product` by `path` or `url` with every SKU's UPC and Under Armour's own exact online units; `reviews` the first 10 reviews with the site's totals; `stores` the directory or one `region`; `store` by `store_id` or `url` with the store's published phone and hours; no store stock; timeout raised to at least 180s on `search` | 1 each |
+| YETI (`yeti`) | `search`, `category`, `product`, `variant`, `suggestions`, `reviews`, `stores`; yeti.com and yeti.ca, the brand's own store; `search`, `category`, `product`, `variant` and `suggestions` in `us` (the default, USD, `language` `en` or `es`) and `ca` (CAD, `language` `en` or `fr`); `reviews` and `stores` US only; prices as shown by YETI (Scavio computes no saving; members-only items carry no price); `search` and `category` 32 a page, up to 60 pages, the site's 5 sorts and its facets with counts, `filters` as a dict of `facets[].id` to a value or a list, up to 6, plus `min_price` / `max_price`; `product` by `pid` or `url` with every color and size; `variant` by `variant_id` or `master_id` with `color` / `size`: UPC and the site's own stock status, no unit counts; `suggestions` related searches and top products; `reviews` the newest 8 with the site's totals; `stores` YETI's own stores or one `store_id` with its published phone and hours; timeout raised to at least 180s on `search`, `category` and `reviews` | 1 each |
+| SharkNinja (`sharkninja`) | `search`, `category`, `product`, `variant`, `suggestions`, `reviews`; sharkninja.com and its country stores, Shark and Ninja on one site; `search`, `category`, `product`, `variant` and `suggestions` in `us` (the default, USD), `ca` (CAD, `language` `en` or `fr`), `gb` (GBP), `de` (EUR), `fr` (EUR), `pl` (PLN) and `mx` (MXN), each in its own language; `reviews` US only; prices as shown by SharkNinja (Scavio computes no saving; members-only items carry no price); `search` and `category` 16 a page, up to 60 pages, the site's sorts per store and its facets (no per-option counts), `brand` (`shark` or `ninja`), `filters` as a dict of `facets[].id` to a value or a list, up to 6 with `brand`, plus `min_price` / `max_price`; `product` by `pid` or `url` with every color and its price and the page's 8 reviews, no stock; `variant` by `variant_id`: the site's own stock flag and message and the back-in-stock date as shown, no unit counts or UPCs; `suggestions` top products, categories and popular searches; `reviews` the first 8 with the site's totals and up to 50 photo reviews; timeout raised to at least 180s on `reviews` | 1 each |
+| Titleist (`titleist`) | `search`, `category`, `product`, `variant`, `suggestions`, `fitters`; titleist.com and the brand's own stores; `search`, `category`, `product`, `variant` and `suggestions` in `us` (the default, USD), `ca` (CAD), `gb` (GBP), `de` (EUR), `jp` (JPY) and `kr` (KRW), each with its own catalog and language; `fitters` in `us`, `ca` and `gb` only; prices as shown by Titleist with the unit it writes, such as `/dozen` (Scavio computes no saving; members-only items carry no price figure, only the price text); `search` 12 and `category` 24 a page, up to 50 pages, the site's facets with counts and its sorts (on `search` only in `ca`, `gb` and `de`), `filters` as a dict of `facets[].id` to a value or a list, up to 6, plus `min_price` / `max_price` together; `product` by `pid` or `url` with every color, size, hand and play number and its availability, and club build choices with their upcharges as shown, never added into a price; `variant` by `variant_id` or `master_id` with `options`: that selection's own price and the site's stock status, no unit counts; `suggestions` top products with their price text and term lists; `fitters` by `location` or `zip`: fitting centers, partners and events near it with address, distance, features and event dates, no contacts; no reviews, store stock or images | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -10199,6 +14518,436 @@ Scavio works with popular AI/LLM frameworks:
 Every method's full parameter list is available inline in your editor (typed
 keyword arguments with docstrings). See the [API docs](https://scavio.dev/docs?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
 for field-level details.
+
+### Changed in 0.122.0
+
+- **New namespace** (sync and async), 8 endpoints: `goat` (GOAT, the sneaker
+  and apparel marketplace: search, product, prices, sales, brands,
+  categories, related, countries; 1 credit, `product` 2, `countries` 0). Size
+  prices per size, shoe condition and box condition as shown by GOAT in the
+  market currency chosen by `country` and `currency`; recent sales in US
+  dollars in every market. The request timeout is raised to at least 120s on
+  every new endpoint. No other method changed.
+- **New namespace** (sync and async), 6 endpoints: `stockx` (StockX, US
+  market: search, product, market, category, brand, filters; 2 credits,
+  `market` 4 by `url_key` or `url` alone). Lowest ask, highest bid, last sale,
+  asks per shipping speed and the annual, 90-day and 72-hour figures per size
+  as shown by StockX. The request timeout is raised to at least 180s on every
+  `stockx` endpoint. No other method changed.
+- **New namespace** (sync and async), 7 endpoints: `ssense` (SSENSE, 36
+  storefront countries: search, product, designer, category, sale, designers,
+  categories; 1 credit each). Price, regular price, sale price,
+  `price_source` and `final_sale` as shown by SSENSE in the market currency,
+  stock per size and garment measurements. The request timeout is raised to
+  at least 180s on every `ssense` endpoint. No other method changed.
+- **New namespace** (sync and async), 10 endpoints: `vestiaire`
+  (Vestiaire Collective, the pre-owned luxury fashion marketplace: search,
+  sold, product, seller, seller_listings, brands, brand, categories,
+  category, suggestions; 1 credit, `category` by `path` 2). Prices as shown
+  by Vestiaire Collective for the buyer country, currency and language
+  chosen per call; `original_price` is the seller's own earlier price. The
+  request timeout is raised to at least 120s on every `vestiaire` endpoint.
+  No other method changed.
+- **New namespace** (sync and async), 10 endpoints: `ebid` (eBid, the online
+  auction and fixed-price marketplace on 23 country sites and the eu hub:
+  search, completed, listing, categories, seller, seller_feedback,
+  seller_listings, store, stores, home; 1 credit each). Prices as shown by
+  eBid in the seller's currency with eBid's own estimate in the site
+  currency; `completed` returns ended listings, which are not necessarily
+  sold. The request timeout is raised to at least 180s on every `ebid`
+  endpoint. No other method changed.
+- **New namespace** (sync and async), 10 endpoints: `bonanza` (Bonanza, the
+  US fixed-price marketplace: search, sold, filters, listing, categories,
+  category, booth, seller_feedback, suggestions, deals; 1 credit, `listing`
+  with `include_description` and `booth` with `include_profile` 2). Prices
+  in USD as shown by Bonanza, with Bonanza's own conversion when another
+  `currency` is asked; `sold` returns listings sold within the last year
+  with no sale dates. The request timeout is raised to at least 180s on
+  every `bonanza` endpoint. No other method changed.
+- **New namespace** (sync and async), 10 endpoints: `discogs` (Discogs, the
+  music database and record marketplace: search, release, master,
+  release_listings, listing, marketplace_search, artist, label, seller,
+  seller_feedback; 1 credit each). Values as shown by Discogs: a release's
+  Statistics box (last sold date, lowest / median / highest sold), offers
+  in the seller's currency with Discogs' USD figure; the first 40 versions
+  of a master, the first 25 of a discography and the first 25 marketplace
+  search listings. The request timeout is raised to at least 180s on every
+  `discogs` endpoint. No other method changed.
+- **New namespace** (sync and async), 10 endpoints: `whatnot` (Whatnot, the
+  live-shopping marketplace: search, listing, shows, category_shows, show,
+  categories, seller, seller_shop, seller_reviews, seller_search; 1 credit
+  each, search and listing with a `country` other than us 2). Prices in the
+  listing's own currency as shown by Whatnot; the first page of every list
+  only (Whatnot has no page parameter); display name and bio for business
+  sellers only; seller reviews without reviewer names. The request timeout
+  is raised to at least 180s on every `whatnot` endpoint. No other method
+  changed.
+- **New namespace** (sync and async), 10 endpoints: `grailed` (Grailed, the
+  menswear and womenswear resale marketplace: search, listing, similar,
+  seller_sales, seller, seller_listings, designer, category, designers,
+  categories; 1 credit, search pages 6-25 2 to 5 by page band,
+  seller_listings by seller_id 2). Prices in US dollars as shown by
+  Grailed; sold prices on a listing and on a seller's rated sales as shown
+  by Grailed, never who left a rating; the first 30 of a seller's listings
+  and the first 40 of a designer or category page. The request timeout is
+  raised to at least 180s on every `grailed` endpoint. No other method
+  changed.
+- **New namespace** (sync and async), 12 endpoints: `curtsy` (Curtsy, the
+  US women's clothing resale app: search, product, similar, brand,
+  category, collection, closet, seller_reviews, brands, categories,
+  suggestions, trending; 1 credit, product with include_comments 2).
+  Prices in US dollars as shown by Curtsy; `price_with_fees` is the price
+  with Curtsy's buyer fee as shown by Curtsy. Listings for sale only, no
+  totals (`has_more`); sellers by id with their public closet stats only,
+  never who wrote a review or a comment. The request timeout is raised to
+  at least 180s on every `curtsy` endpoint. No other method changed.
+- **New namespace** (sync and async), 15 endpoints: `reverb` (Reverb, the
+  music gear marketplace: search, listing, product, product_listings,
+  price_guide_search, price_guide, price_guide_transactions,
+  price_guide_history, shop, shop_listings, seller_feedback,
+  product_reviews, suggestions, brands, categories; 1 credit, `listing` 2
+  (1 sold or ended), `shop` and `seller_feedback` 2, `product_reviews` by
+  `slug` or `url` 2). Prices, shipping and totals as shown by Reverb for
+  the `currency`, `shipping_region` and `language` sent; Price Guide
+  values are Reverb's estimated value as shown by Reverb; private shops by
+  shop id and storefront slug only, never who left feedback or a review.
+  The request timeout is raised to at least 180s on every `reverb`
+  endpoint. No other method changed.
+- **New namespace** (sync and async), 8 endpoints: `shopify` (any store
+  built on Shopify, by its `domain`: store, products, product,
+  collections, collection_products, search, suggestions,
+  recommendations; 1 credit each). Prices and compare-at prices as shown
+  by the store, in the currency the store answered in for `country`;
+  availability true or false only. Not affiliated with Shopify. The
+  request timeout is raised to at least 180s on every `shopify`
+  endpoint. No other method changed.
+- **New namespace** (sync and async), 8 endpoints: `hottopic` (Hot Topic
+  and BoxLunch, `brand` hottopic or boxlunch: search, category,
+  categories, product, suggestions, stores, store_stock, reviews; 1
+  credit each). US store, prices in USD as shown by Hot Topic / BoxLunch,
+  promotions as the site's own text; store availability without unit
+  counts; reviews never name who wrote them. The request timeout is
+  raised to at least 180s on every `hottopic` endpoint. No other method
+  changed.
+- **New namespace** (sync and async), 8 endpoints: `spencers`
+  (Spencer's and Spirit Halloween, `brand` spencers or spirithalloween:
+  search, category, categories, product, suggestions, stores,
+  store_stock, reviews; 1 credit each). US store, prices in USD as shown
+  by Spencer's / Spirit Halloween, promotions as the site's own text;
+  store pickup with exact units per variant at one store; Spirit
+  Halloween stores are seasonal; reviews never name who wrote them. The
+  request timeout is raised to at least 180s on every `spencers`
+  endpoint. No other method changed.
+- **New namespace** (sync and async), 9 endpoints: `partycity` (Party
+  City: search, suggestions, product, collections, collection_products,
+  pickup, stores, reviews, deals; 1 credit each). partycity.com, an
+  online store (US only, USD) with pickup at franchise stores and Party
+  City at Staples locations; prices and `compare_at_price` as shown by
+  Party City; store pickup without unit counts or store prices; reviews
+  never name who wrote them. The request timeout is raised to at least
+  180s on every `partycity` endpoint. No other method changed.
+- **New namespace** (sync and async), 8 endpoints: `fivebelow` (Five
+  Below: search, category, categories, product, store_stock, stores,
+  store, suggestions; 1 credit each). fivebelow.com, US only, USD;
+  prices as shown by Five Below and national; exact units per SKU at
+  one store and at the online ship center via `stores` -> `store` ->
+  `store_stock` (the store's `store_id`, `latitude` and `longitude`);
+  `avg_units_sold_past_7_days` / `avg_units_sold_past_14_days` are Five
+  Below's own published figures, as given by the site.
+  The request timeout is raised to at least 180s on every `fivebelow`
+  endpoint. No other method changed.
+- **New namespace** (sync and async), 11 endpoints: `familydollar`
+  (Family Dollar: search, category, categories, product, online_stock,
+  store_stock, stores, store, reviews, coupons, weekly_ad; 1 credit
+  each). familydollar.com, US only, USD; prices as shown by Family
+  Dollar (online prices from one national list); exact units on hand at
+  one store via `stores` -> `store_stock` (the store's `store_id`); the
+  weekly ad needs `store_number` and `store_id` together and its prices
+  are regional. The request timeout is raised to at least 180s on every
+  `familydollar` endpoint. No other method changed.
+- **New namespace** (sync and async), 6 endpoints: `officedepot` (Office
+  Depot: search, category, product, reviews, suggestions, store; 1
+  credit each). officedepot.com, where Office Depot and OfficeMax share
+  one online store; US only, USD; online prices as shown by Office Depot
+  to a visitor who is not signed in; one store by store number (no store
+  stock, store prices or store search). The request timeout is raised
+  to at least 180s on every `officedepot` endpoint. No other method
+  changed.
+- **New namespace** (sync and async), 6 endpoints: `quill` (Quill:
+  search, category, deals, product, reviews, suggestions; 1 credit
+  each). quill.com, US only, USD, online only; online prices as shown
+  by Quill to a visitor who is not signed in; `deals` is the first page
+  of Hot Deals; reviews 10 a page. The request timeout is raised to at
+  least 180s on every `quill` endpoint. No other method changed.
+- **New namespace** (sync and async), 7 endpoints: `tjmaxx` (T.J. Maxx:
+  search, category, categories, product, reveal_brand, stores, store;
+  1 credit each). tjmaxx.tjx.com, US only, USD, online assortment only;
+  online prices, original prices and the Compare At price as shown by
+  T.J. Maxx; the exact units shown as available online per SKU; the
+  store directory (US incl. Puerto Rico) without distance search. The
+  request timeout is raised to at least 180s on every `tjmaxx`
+  endpoint. No other method changed.
+- **New namespace** (sync and async), 6 endpoints: `albertsons`
+  (Albertsons Companies banners: product, department, categories,
+  stores, weekly_ad, suggestions; 1 credit each). `banner` picks one of
+  12 banners (safeway default, vons, pavilions, albertsons, jewelosco,
+  acmemarkets, shaws, starmarket, tomthumb, randalls, carrsqc,
+  haggen). US only, USD; prices as each banner's site shows them, with
+  the promotion's own label, text and end date; `product` and
+  `weekly_ad` answer for the banner's default store; `department`
+  takes a `store_id`. No keyword search, deals listings or coupons.
+  The request timeout is raised to at least 180s on every `albertsons`
+  endpoint. No other method changed.
+- **New namespace** (sync and async), 6 endpoints: `skatewarehouse`
+  (Skate Warehouse: search, category, product, reviews, brands,
+  categories; 1 credit each). skatewarehouse.com, US only, USD, online
+  only; prices and the struck-through MSRP as shown by Skate Warehouse;
+  `filters` are `{facet, value}` objects sent unchanged; per-SKU price,
+  GTIN-13 and stock text exactly as shown ("Yes", a number or "6+");
+  reviews never name who wrote them. The request timeout is raised to
+  at least 180s on every `skatewarehouse` endpoint. No other method
+  changed.
+- **New namespace** (sync and async), 7 endpoints: `booksamillion`
+  (Books-A-Million: search, deals, product, store_stock, stores, lists,
+  reviews; 1 credit each). booksamillion.com, US only, USD; prices and
+  the site's own savings as shown by Books-A-Million (online, in-store,
+  Millionaire's Club and retail); `filters` are `{facet, value}` objects
+  sent unchanged; `store_stock` gives the exact copies on hand per store
+  near a ZIP; reviews never name who wrote them. The request timeout is
+  raised to at least 180s on every `booksamillion` endpoint. No other
+  method changed.
+- **New namespace** (sync and async), 7 endpoints: `disneystore`
+  (Disney Store: search, listing, product, availability, suggestions,
+  reviews, categories; 1 credit each). disneystore.com, US only, USD;
+  prices and was prices as shown by Disney Store; `filters` is a dict of
+  filter name to a value or a list of values, sent unchanged (a value
+  with a comma stays one value); `availability` gives stock flags only
+  (no unit counts); `reviews` gives the newest reviews, up to 8, and
+  never names who wrote them. The request timeout is raised to at least
+  180s on every `disneystore` endpoint. No other method changed.
+- **New namespace** (sync and async), 7 endpoints: `buildabear`
+  (Build-A-Bear: search, listing, product, stores, store_availability,
+  suggestions, categories; 1 credit each). buildabear.com, the US store,
+  USD; prices and was prices as shown by Build-A-Bear; `filters` is a
+  dict of the site's refinement ids (from `facets`) to a value or a list
+  of values, sent unchanged (a value with a comma stays one value);
+  `store_availability` gives yes or no per nearby workshop (no unit
+  counts); reviews are not available. The request timeout is raised to
+  at least 180s on every `buildabear` endpoint. No other method changed.
+- **New namespace** (sync and async), 8 endpoints: `hallmark`
+  (Hallmark: search, listing, product, stores, store_availability,
+  reviews, suggestions, categories; 1 credit each). hallmark.com, the
+  US store, USD; prices, was prices and the site's own discount percent
+  as shown by Hallmark; `filters` is a dict of the site's refinement ids
+  (from `facets`) to a plain-text value or a list of values, sent
+  unchanged (a value with a comma stays one value);
+  `units_available_online` is the site's own online figure;
+  `store_availability` gives each nearby store's status as shown (no
+  unit counts); `reviews` never names who wrote them. The request
+  timeout is raised to at least 180s on every `hallmark` endpoint. No
+  other method changed.
+- **New namespace** (sync and async), 7 endpoints: `entertainmentearth`
+  (Entertainment Earth: search, listing, product, categories, deals,
+  drop_zone, suggestions; 1 credit each). entertainmentearth.com, the
+  US store, USD; prices and was prices as shown by Entertainment Earth;
+  `filters` is a dict of facet names (from `facets`) to a plain-text
+  value or a list of values, sent unchanged (a value with a comma stays
+  one value); `arrival_month` is the pre-order month and year as shown;
+  `deals` covers the deals page and the Not Mint listing; `drop_zone`
+  is the site's launch calendar. The request timeout is raised to at
+  least 180s on every `entertainmentearth` endpoint. No other method
+  changed.
+- **New namespace** (sync and async), 9 endpoints: `journeys`
+  (Journeys and Journeys Kidz: search, category, brand, product,
+  store_stock, stores, store, suggestions, reviews; 1 credit each).
+  journeys.com, the US store, USD; prices and list prices as shown by
+  Journeys; `quantity` and `times_bought` are the site's own figures as
+  given; `filters` is a dict of facet names (from `facets`) to a
+  plain-text value or a list of values, sent unchanged (a value may not
+  contain a comma: send a list); `store_stock` gives the exact units of
+  one size at the stores near a US ZIP code; `reviews` returns the
+  rollup and the 5 newest reviews only. The request timeout is raised
+  to at least 180s on `search`, `category`, `brand`, `store_stock`,
+  `suggestions` and `reviews`. No other method changed.
+- **New namespace** (sync and async), 9 endpoints: `pacsun` (PacSun:
+  search, category, brand, sale, product, store_stock, stores, store,
+  suggestions; 1 credit each). pacsun.com, the US store, USD; prices,
+  list prices, promotion lines and badges as shown by PacSun; `filters`
+  is a dict of refinement ids (from `facets`) to a plain-text value or a
+  list of values, sent unchanged; `store_stock` gives the site's own
+  pickup status of one size at the stores near a US ZIP code (a status,
+  never a count). The request timeout is raised to at least 180s on
+  `category`, `brand`, `product` and `store_stock`. No other method
+  changed.
+- **New namespace** (sync and async), 8 endpoints: `rackroomshoes`
+  (Rack Room Shoes and Off Broadway Shoe Warehouse: search, category,
+  sale, brand, product, stores, store_stock, reviews; 1 credit each,
+  `store_stock` by `zip` ceil((N + 1) / 5) for N stores checked).
+  rackroomshoes.com, one US store, USD; prices and compare prices as
+  shown by Rack Room Shoes; `filters` is a dict of facet names (from
+  `facets`) to a plain-text value or a list of values, sent unchanged;
+  `store_stock` gives the site's own stock level and status of one size
+  at one store or at the stores nearest a US ZIP code; `reviews`
+  returns the rollup and the 10 newest reviews only. The request
+  timeout is raised to at least 180s on `search`, `category`, `sale`,
+  `brand`, `store_stock` and `reviews`. No other method changed.
+- **New namespace** (sync and async), 8 endpoints: `scheels` (Scheels:
+  search, category, brand, product, store_stock, stores, reviews,
+  suggestions; 1 credit each). scheels.com, one US store, USD; prices
+  and regular prices as shown by Scheels; `search`, `category` and
+  `brand` return the first 24 items of a grid only, with four sorts and
+  `on_sale` (no `page`, no other filters); `product` gives every
+  variant with the site's exact online units; `store_stock` gives the
+  site's exact units of each variant at each Scheels store; `reviews`
+  returns the rollup and up to 63 reviews, with no paging. The request
+  timeout is raised to at least 180s on `search`, `category`, `brand`,
+  `reviews` and `suggestions`. No other method changed.
+- **New namespace** (sync and async), 6 endpoints: `farmandfleet`
+  (Blain's Farm & Fleet: search, category, deals, product,
+  store_stock, stores; 2 credits each). farmandfleet.com, one US
+  store, USD; prices as shown by Blain's Farm & Fleet; `search`,
+  `category` and `deals` return 60 items a page with six sorts and
+  the site's own `filters`; `product` gives Blain's exact online
+  units, variants and up to the 10 newest reviews; `store_stock` gives
+  Blain's exact units on hand and the aisle at one store, for one item
+  or a search's items. Every method keeps the client's own timeout. No
+  other method changed.
+- **New namespace** (sync and async), 5 endpoints: `tackledirect`
+  (TackleDirect: search, product, product_group, reviews, suggestions;
+  1 credit each). tackledirect.com, one US online store, USD; prices as
+  shown by TackleDirect; `search` returns 50 items a page with seven
+  sorts and the site's own `filters` (values, lists or ranges; the
+  items on sale are a filter); `product` by link or SKU gives the
+  site's own price label, Was price and stock flags (no unit counts);
+  `product_group` lists each model of a group page; `reviews` returns
+  the rollup and the first 10 reviews only. The request timeout is
+  raised to at least 180s on `product_group`; every other method keeps
+  the client's own timeout. No other method changed.
+- **New namespace** (sync and async), 8 endpoints: `adidas` (adidas:
+  search, category, deals, product, availability, reviews, stores,
+  store_stock; 2 credits each). adidas.com, the US store, USD; prices
+  as shown by adidas; `search`, `category` and `deals` (the Sale page)
+  return 48 items a page with the site's sorts and its own `filters`;
+  `product` gives every size's SKU and GTIN; `availability` gives
+  adidas' own online units per size (exact below 15, "15+" with
+  `online_units_capped` at the site's cap); `reviews` pages a model's
+  reviews 10 at a time; `stores` lists the nearest adidas stores;
+  `store_stock` gives adidas' exact units of one size at one store.
+  Every method keeps the client's own timeout. No other method changed.
+- **New namespace** (sync and async), 9 endpoints: `coach` (Coach and
+  Kate Spade Outlet: search, category, categories, product, inventory,
+  store_stock, stores, reviews, suggestions; 1 credit per call with
+  `brand` `coach`, the default, 2 with `brand` `katespadeoutlet`).
+  coach.com in the US, plus Canada (English or French) and Australia
+  on `search`, `product` and `inventory`; katespadeoutlet.com in the
+  US. Prices as shown by the brand's site; `search` and `category`
+  return the site's sorts and its own `filters`; `inventory` gives the
+  site's exact online units per color and size; `store_stock` gives
+  its exact units of one variant at the stores near a US ZIP code;
+  `reviews` pages a style's reviews up to 100 at a time. Every method
+  keeps the client's own timeout. No other method changed.
+- **New namespace** (sync and async), 3 endpoints: `crocs` (Crocs:
+  search, category, product; 1 credit each). crocs.com plus the stores in
+  Canada (English or French), the UK, Germany, France, the Netherlands,
+  Finland, the pan-European store, Japan, Korea, Australia and Singapore
+  on `search` and `product`, each in its own currency and language;
+  `category` on crocs.com. Prices as shown by Crocs; `search` and
+  `category` return the site's sorts, its own `filters` and a price
+  range; `product` gives every color and size with Crocs' own exact
+  online units. Every method keeps the client's own timeout. No other
+  method changed.
+- **New namespace** (sync and async), 4 endpoints: `onrunning` (On:
+  search, category, product, stores; 1 credit each). on.com, the On
+  running brand's own store: `product` in the US, Germany, Japan, the
+  UK, Canada (French), Korea and Australia, each in its own currency
+  and language; `search`, `category` and `stores` on the US store.
+  Prices as shown by On; `search` is the site's search box (top 6
+  products and suggested searches); `category` returns the site's
+  sorts and its own `filters`; `product` gives every size's EAN and
+  On's own exact online units; `stores` lists On's own stores
+  worldwide. The request timeout is raised to at least 180s on
+  `search` and `category`. No other method changed.
+- **New namespace** (sync and async), 5 endpoints: `underarmour` (Under
+  Armour: search, product, reviews, stores, store; 1 credit each).
+  underarmour.com, the brand's own store: `search` and `product` in the
+  US and Germany, each in its own currency and language; `reviews`,
+  `stores` and `store` on the US store. Prices as shown by Under Armour;
+  `search` returns the site's refinements with counts, and on the US
+  store its sorts and its own `filters`; `product` gives every SKU's
+  UPC and Under Armour's own exact online units; `reviews` gives the
+  first 10 reviews with the site's totals; `stores` and `store` give
+  Under Armour's own store directory and store pages. The request
+  timeout is raised to at least 180s on `search`. No other method
+  changed.
+- **New namespace** (sync and async), 7 endpoints: `yeti` (YETI: search,
+  category, product, variant, suggestions, reviews, stores; 1 credit
+  each). yeti.com and yeti.ca, the brand's own store: `search`,
+  `category`, `product`, `variant` and `suggestions` in the US (English
+  or Spanish, USD) and Canada (English or French, CAD); `reviews` and
+  `stores` on the US store. Prices as shown by YETI; `search` and
+  `category` return the site's sorts and its own `filters` with counts;
+  `product` gives every color and size; `variant` gives one color and
+  size with its UPC and the site's own stock status (no unit counts);
+  `reviews` gives the newest 8 reviews with the site's totals; `stores`
+  gives YETI's own stores. The request timeout is raised to at least
+  180s on `search`, `category` and `reviews`. No other method changed.
+- **New namespace** (sync and async), 6 endpoints: `sharkninja`
+  (SharkNinja: search, category, product, variant, suggestions,
+  reviews; 1 credit each). sharkninja.com and its country stores, Shark
+  and Ninja on one site: `search`, `category`, `product`, `variant` and
+  `suggestions` in the US, Canada (English or French), the UK, Germany,
+  France, Poland and Mexico, each in its own currency and language;
+  `reviews` on the US store. Prices as shown by SharkNinja; `search` and
+  `category` return the site's sorts per store, its `brand` filter and
+  its own `filters`; `product` gives every color with its price;
+  `variant` gives one color with the site's own stock flag and
+  back-in-stock date (no unit counts); `reviews` gives the first 8
+  reviews with the site's totals and up to 50 photo reviews. The
+  request timeout is raised to at least 180s on `reviews`. No other
+  method changed.
+- **New namespace** (sync and async), 6 endpoints: `titleist`
+  (Titleist: search, category, product, variant, suggestions, fitters;
+  1 credit each). titleist.com and the brand's own stores: `search`,
+  `category`, `product`, `variant` and `suggestions` in the US, Canada,
+  the UK, Germany, Japan and Korea, each with its own catalog, prices
+  and language; `fitters` in the US, Canada and the UK. Prices as shown
+  by Titleist with the unit it writes; `search` and `category` return
+  the site's facets with counts, its sorts and its own `filters`;
+  `product` gives every color, size, hand and play number with its
+  availability and club build choices with their upcharges as shown;
+  `variant` gives one selection's own price and the site's stock status
+  (no unit counts); `fitters` gives club fitting centers, partners and
+  events near a ZIP or postal code (no contacts). Every method keeps
+  the client's own timeout. No other method changed.
+
+- **12 new namespaces** (sync and async), 104 endpoints: `cdiscount`
+  (Cdiscount, France: search, product, offers, category, seller; 5, 2 credits,
+  `offers` 5), `otto` (OTTO, Germany: search, filters, category, categories,
+  deals, product, reviews, suggestions, seller; 9, 1 credit, `product` 2),
+  `mediamarkt` (MediaMarkt, Saturn and MediaWorld in 10 countries: search,
+  category, categories, product, deals, brand, stores, store; 8, 1 credit,
+  Spain 2), `fnac` (Fnac, 6 storefronts: search, category, categories, deals,
+  product, offers, reviews, store_stock, stores; 9, 1 credit, `reviews` 2),
+  `darty` (Darty, France: search, category, categories, deals, product,
+  offers, reviews, store_stock, store, stores, suggestions; 11, 1 credit,
+  `offers` 2), `currys` (Currys, UK and Ireland: search, category, product,
+  reviews, stores, suggestions, categories; 7, 1 credit, `search` 2),
+  `pccomponentes` (PcComponentes, 6 storefronts: search, product, reviews,
+  categories, category, brand, deals, seller; 8, 1 credit each),
+  `albertheijn` (Albert Heijn, the Netherlands and Belgium: search, product,
+  bonus, bonus_group, categories, category, stores, store; 8, 1 credit each),
+  `jumbo` (Jumbo Supermarkten, the Netherlands: search, product, offers,
+  offer, categories, category, stores, store; 8, 1 credit each), `jbhifi`
+  (JB Hi-Fi, Australia and New Zealand: search, product, store_stock, stores,
+  category, brand, deals, categories, catalogues, suggestions, reviews; 11, 1
+  credit, `store_stock` by postcode and `reviews` by sku 2), `elcorteingles`
+  (El Corte Ingles, Spain and Portugal: search, product, store_stock, stores,
+  categories, category, brand, deals, suggestions, reviews; 10, 1 credit each)
+  and `bigw` (Big W, Australia: search, suggestions, product, prices,
+  category, categories, brand, deals, stores, store_stock; 10, 1 credit,
+  `product` 2, `store_stock` 2 or 3). The request timeout is raised to at
+  least 120s on every new endpoint, 180s on the slow ones. No other method
+  changed.
 
 ### Changed in 0.120.0
 

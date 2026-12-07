@@ -10,8 +10,11 @@ from ._namespaces_sync import (
     _AcademyNamespace,
     _AcehardwareNamespace,
     _ActionNamespace,
+    _AdidasNamespace,
     _AffordablehousingNamespace,
     _AirbnbNamespace,
+    _AlbertHeijnNamespace,
+    _AlbertsonsNamespace,
     _AldiNamespace,
     _Alibaba1688Namespace,
     _AlibabaNamespace,
@@ -33,13 +36,17 @@ from ._namespaces_sync import (
     _BedbathbeyondNamespace,
     _BelkNamespace,
     _BestBuyNamespace,
+    _BigWNamespace,
     _BjsNamespace,
     _BolcomNamespace,
+    _BonanzaNamespace,
     _BookingNamespace,
+    _BooksamillionNamespace,
     _BootsNamespace,
     _BoticarioNamespace,
     _BringatrailerNamespace,
     _BstockNamespace,
+    _BuildabearNamespace,
     _BunningsNamespace,
     _BuscapeNamespace,
     _CanadianTireNamespace,
@@ -51,60 +58,82 @@ from ._namespaces_sync import (
     _CarscomNamespace,
     _CarvanaNamespace,
     _CasasbahiaNamespace,
+    _CdiscountNamespace,
     _CeaNamespace,
     _CentauroNamespace,
     _ChatGPTNamespace,
     _ChewyNamespace,
+    _CoachNamespace,
     _CobasiNamespace,
     _ColesNamespace,
     _CompaniesHouseNamespace,
     _CompanyNamespace,
     _CompassNamespace,
     _CostcoNamespace,
+    _CrocsNamespace,
     _CultbeautyNamespace,
+    _CurrysNamespace,
+    _CurtsyNamespace,
     _CvsNamespace,
     _DafitiNamespace,
+    _DartyNamespace,
     _DecathlonNamespace,
     _DepopNamespace,
     _DermstoreNamespace,
     _DicksNamespace,
     _DigikeyNamespace,
+    _DiscogsNamespace,
     _DiscountTireNamespace,
+    _DisneystoreNamespace,
     _DollarGeneralNamespace,
     _DollarTreeNamespace,
     _DouglasNamespace,
     _EbayNamespace,
+    _EbidNamespace,
     _EdmundsNamespace,
+    _ElCorteInglesNamespace,
     _EnjoeiNamespace,
+    _EntertainmentearthNamespace,
     _EstantevirtualNamespace,
     _EstatesalesNamespace,
     _ExpediaNamespace,
     _ExtraspaceNamespace,
+    _FamilydollarNamespace,
     _FanaticsNamespace,
+    _FarmandfleetNamespace,
     _FashionnovaNamespace,
     _FergusonNamespace,
+    _FivebelowNamespace,
+    _FnacNamespace,
     _FootlockerNamespace,
     _G2Namespace,
     _GapNamespace,
     _GeminiNamespace,
     _GlassdoorNamespace,
     _GlobalindustrialNamespace,
+    _GoatNamespace,
     _GoodreadsNamespace,
     _GoogleAdsNamespace,
     _GoogleNamespace,
     _GooglePlayNamespace,
+    _GrailedNamespace,
+    _HallmarkNamespace,
     _HarborFreightNamespace,
     _HebNamespace,
     _HemaNamespace,
     _HmNamespace,
     _HomeDepotNamespace,
     _HotpadsNamespace,
+    _HottopicNamespace,
     _IherbNamespace,
     _IkeaNamespace,
     _IndeedNamespace,
     _InstacartNamespace,
     _InstagramNamespace,
+    _JbHifiNamespace,
     _JcpenneyNamespace,
+    _JourneysNamespace,
+    _JumboNamespace,
     _KabumNamespace,
     _KbbNamespace,
     _KohlsNamespace,
@@ -124,6 +153,7 @@ from ._namespaces_sync import (
     _MarktplaatsNamespace,
     _McmasterNamespace,
     _MediaExpertNamespace,
+    _MediaMarktNamespace,
     _MeijerNamespace,
     _MenardsNamespace,
     _MercadoLibreNamespace,
@@ -146,8 +176,14 @@ from ._namespaces_sync import (
     _NordstromRackNamespace,
     _NotinoNamespace,
     _OfferupNamespace,
+    _OfficedepotNamespace,
     _OlxNamespace,
+    _OnrunningNamespace,
     _OreillyNamespace,
+    _OttoNamespace,
+    _PacsunNamespace,
+    _PartycityNamespace,
+    _PcComponentesNamespace,
     _PcexpressNamespace,
     _PetcoNamespace,
     _PetsmartNamespace,
@@ -156,7 +192,9 @@ from ._namespaces_sync import (
     _PoshmarkNamespace,
     _PublicstorageNamespace,
     _PublixNamespace,
+    _QuillNamespace,
     _QvcNamespace,
+    _RackroomshoesNamespace,
     _RakutenNamespace,
     _RdsaudeNamespace,
     _RealtorNamespace,
@@ -167,6 +205,7 @@ from ._namespaces_sync import (
     _RennerNamespace,
     _RentcafeNamespace,
     _RentcomNamespace,
+    _ReverbNamespace,
     _RiachueloNamespace,
     _RightmoveNamespace,
     _RockautoNamespace,
@@ -176,15 +215,22 @@ from ._namespaces_sync import (
     _SaksNamespace,
     _SallybeautyNamespace,
     _SamsClubNamespace,
+    _ScheelsNamespace,
     _SECNamespace,
     _SephoraNamespace,
+    _ShopifyNamespace,
+    _SkatewarehouseNamespace,
     _SpacenkNamespace,
     _SpecsNamespace,
+    _SpencersNamespace,
     _SportchekNamespace,
+    _SsenseNamespace,
     _StaplesNamespace,
+    _StockXNamespace,
     _StreeteasyNamespace,
     _SupplyhouseNamespace,
     _SweetwaterNamespace,
+    _TackledirectNamespace,
     _TargetNamespace,
     _TcgplayerNamespace,
     _TerabyteNamespace,
@@ -194,6 +240,7 @@ from ._namespaces_sync import (
     _ThriftbooksNamespace,
     _TikTokNamespace,
     _TikTokShopNamespace,
+    _TjmaxxNamespace,
     _TractorsupplyNamespace,
     _TrendyolNamespace,
     _TripadvisorNamespace,
@@ -202,20 +249,26 @@ from ._namespaces_sync import (
     _TrustpilotNamespace,
     _UhaulNamespace,
     _UltaNamespace,
+    _UnderarmourNamespace,
     _UniqloNamespace,
     _VeepeeNamespace,
+    _VestiaireNamespace,
     _VevorNamespace,
     _VintedNamespace,
     _VrboNamespace,
     _WalgreensNamespace,
     _WalmartNamespace,
     _WayfairNamespace,
+    _WhatnotNamespace,
     _WholeFoodsNamespace,
     _WilliamssonomaNamespace,
     _WoolworthsNamespace,
     _XNamespace,
     _YelpNamespace,
     _YesstyleNamespace,
+    _YetiNamespace,
+    _SharkninjaNamespace,
+    _TitleistNamespace,
     _YouTubeNamespace,
     _ZapposNamespace,
     _ZaraNamespace,
@@ -497,6 +550,59 @@ class ScavioClient:
         self.sainsburys = _SainsburysNamespace(self)
         self.asda = _AsdaNamespace(self)
         self.marktplaats = _MarktplaatsNamespace(self)
+        self.cdiscount = _CdiscountNamespace(self)
+        self.otto = _OttoNamespace(self)
+        self.mediamarkt = _MediaMarktNamespace(self)
+        self.fnac = _FnacNamespace(self)
+        self.darty = _DartyNamespace(self)
+        self.currys = _CurrysNamespace(self)
+        self.pccomponentes = _PcComponentesNamespace(self)
+        self.albertheijn = _AlbertHeijnNamespace(self)
+        self.jumbo = _JumboNamespace(self)
+        self.jbhifi = _JbHifiNamespace(self)
+        self.elcorteingles = _ElCorteInglesNamespace(self)
+        self.bigw = _BigWNamespace(self)
+        self.goat = _GoatNamespace(self)
+        self.stockx = _StockXNamespace(self)
+        self.ssense = _SsenseNamespace(self)
+        self.vestiaire = _VestiaireNamespace(self)
+        self.ebid = _EbidNamespace(self)
+        self.bonanza = _BonanzaNamespace(self)
+        self.discogs = _DiscogsNamespace(self)
+        self.whatnot = _WhatnotNamespace(self)
+        self.grailed = _GrailedNamespace(self)
+        self.curtsy = _CurtsyNamespace(self)
+        self.reverb = _ReverbNamespace(self)
+        self.shopify = _ShopifyNamespace(self)
+        self.hottopic = _HottopicNamespace(self)
+        self.spencers = _SpencersNamespace(self)
+        self.partycity = _PartycityNamespace(self)
+        self.fivebelow = _FivebelowNamespace(self)
+        self.familydollar = _FamilydollarNamespace(self)
+        self.officedepot = _OfficedepotNamespace(self)
+        self.quill = _QuillNamespace(self)
+        self.tjmaxx = _TjmaxxNamespace(self)
+        self.albertsons = _AlbertsonsNamespace(self)
+        self.skatewarehouse = _SkatewarehouseNamespace(self)
+        self.booksamillion = _BooksamillionNamespace(self)
+        self.disneystore = _DisneystoreNamespace(self)
+        self.buildabear = _BuildabearNamespace(self)
+        self.hallmark = _HallmarkNamespace(self)
+        self.entertainmentearth = _EntertainmentearthNamespace(self)
+        self.journeys = _JourneysNamespace(self)
+        self.pacsun = _PacsunNamespace(self)
+        self.rackroomshoes = _RackroomshoesNamespace(self)
+        self.scheels = _ScheelsNamespace(self)
+        self.farmandfleet = _FarmandfleetNamespace(self)
+        self.tackledirect = _TackledirectNamespace(self)
+        self.adidas = _AdidasNamespace(self)
+        self.coach = _CoachNamespace(self)
+        self.crocs = _CrocsNamespace(self)
+        self.onrunning = _OnrunningNamespace(self)
+        self.underarmour = _UnderarmourNamespace(self)
+        self.yeti = _YetiNamespace(self)
+        self.sharkninja = _SharkninjaNamespace(self)
+        self.titleist = _TitleistNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

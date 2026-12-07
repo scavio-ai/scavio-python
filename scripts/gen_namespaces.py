@@ -1224,6 +1224,489 @@ _NS_META = {
         "no private seller names or contact details. 1 credit (seller_listings page 2 and later "
         "up to 2)."
     ),
+    "cdiscount": (
+        "Cdiscount",
+        "Cdiscount (cdiscount.com, the French store and marketplace) search, product, offers, "
+        "category and seller endpoints; prices in EUR with the strike price and its label as shown "
+        "by Cdiscount (Prix de comparaison, Prix le + bas sur 30j), marketplace offers with their "
+        "sellers, a seller's shop with its legal details (a sole trader's legal form only). Search "
+        "is in the site's own order. France, EUR. 2 credits; offers 5."
+    ),
+    "otto": (
+        "Otto",
+        "OTTO (otto.de, Germany) search, filters, category, categories, deals, product, reviews, "
+        "suggestions and seller endpoints; prices in EUR with the UVP and reductions as shown by "
+        "OTTO, OTTO's own sorts and facets, campaign deals and marketplace seller details. "
+        "Germany, EUR. 1 credit; product 2."
+    ),
+    "mediamarkt": (
+        "MediaMarkt",
+        "MediaMarkt and Saturn (and MediaWorld in Italy) search, category, categories, product, "
+        "deals, brand, stores and store endpoints across 10 countries (de, at, nl, be, ch, it, es, "
+        "pl, hu, tr; site mediamarkt or saturn); local prices with the strike price as shown by "
+        "the retailer, store addresses and hours. No store stock and no search suggestions. 1 "
+        "credit; Spain 2."
+    ),
+    "fnac": (
+        "Fnac",
+        "Fnac (fnac.com, fnac.be in French and Dutch, fnac.pt, fnac.es, fnac.ch) search, category, "
+        "categories, deals, product, offers, reviews, store_stock and stores endpoints; prices "
+        "with the strike price as shown by Fnac, marketplace offers (used-offer seller names "
+        "withheld), store stock near a point or postcode. EUR; CHF on fnac.ch. 1 credit; reviews "
+        "2."
+    ),
+    "darty": (
+        "Darty",
+        "Darty (darty.com, France) search, category, categories, deals, product, offers, reviews, "
+        "store_stock, store, stores and suggestions endpoints; prices with the strike price and "
+        "its label as shown by Darty, marketplace offers, reviews after purchase or long term, "
+        "click and collect availability near a French postcode. France, EUR. 1 credit; offers 2."
+    ),
+    "currys": (
+        "Currys",
+        "Currys (currys.co.uk, GBP, and currys.ie, EUR) search, category, product, reviews, "
+        "stores, suggestions and categories endpoints; prices with was and save texts verbatim "
+        "with the date window Currys shows, stores near a latitude and longitude. No delivery or "
+        "store stock. country gb or ie. 1 credit; search 2."
+    ),
+    "pccomponentes": (
+        "PcComponentes",
+        "PcComponentes (pccomponentes.com and its pt, fr, it, de and be storefronts) search, "
+        "product, reviews, categories, category, brand, deals and seller endpoints; prices in EUR "
+        "with the strike price and the site's own 30, 60 and 90-day lows as shown, marketplace "
+        "offers and Spain store stock on product. Deals on es only. 1 credit each."
+    ),
+    "albertheijn": (
+        "AlbertHeijn",
+        "Albert Heijn (ah.nl, the Netherlands, and ah.be, Belgium) search, product, bonus, "
+        "bonus_group, categories, category, stores and store endpoints; prices in EUR with Bonus "
+        "prices as shown by Albert Heijn (this week and next week), the Gall & Gall card price as "
+        "member_price, stores by city. country nl or be. 1 credit each."
+    ),
+    "jumbo": (
+        "Jumbo",
+        "Jumbo Supermarkten (jumbo.com, the Dutch supermarket chain) search, product, offers, "
+        "offer, categories, category, stores and store endpoints; prices in EUR with offers as "
+        "shown by Jumbo, stores by city. The Netherlands, EUR. 1 credit each."
+    ),
+    "jbhifi": (
+        "JbHifi",
+        "JB Hi-Fi (jbhifi.com.au, AUD, and jbhifi.co.nz, NZD) search, product, store_stock, "
+        "stores, category, brand, deals, categories, catalogues, suggestions and reviews "
+        "endpoints; prices with the was price only when JB Hi-Fi shows one, in stock and on "
+        "display flags per store (no unit counts). SKUs and store ids differ per market. 1 "
+        "credit; store_stock by postcode and reviews by sku 2."
+    ),
+    "elcorteingles": (
+        "ElCorteIngles",
+        "El Corte Ingles (elcorteingles.es, Spain, and elcorteingles.pt, Portugal) search, "
+        "product, store_stock, stores, categories, category, brand, deals, suggestions and reviews "
+        "endpoints; prices in EUR with the PVPR (the supplier's recommended retail price) as "
+        "shown, in stock and pickup flags per store (no unit counts), reviews on es only. 1 credit "
+        "each."
+    ),
+    "bigw": (
+        "BigW",
+        "Big W (bigw.com.au, the Australian discount department store chain) search, suggestions, "
+        "product, prices, category, categories, brand, deals, stores and store_stock endpoints; "
+        "prices by state with the was price and was date as shown by Big W, prices for up to 150 "
+        "codes in one call, deal listings (clearance, price drop, lowest in 7 or 14 days, new, "
+        "special), in, low or out of stock per store (no unit counts). Australia, AUD. 1 credit; "
+        "product 2, store_stock 2 or 3."
+    ),
+    "goat": (
+        "Goat",
+        "GOAT (goat.com, the sneaker and apparel marketplace; one global catalogue, product text in "
+        "English) search, product, prices, sales, brands, categories, related and countries "
+        "endpoints; size prices per size, shoe condition and box condition (lowest ask, "
+        "instant-ship lowest, last sale and stock status) as shown by GOAT in the market currency "
+        "chosen by country and currency (14 currencies); recent sales in US dollars in every "
+        "market, with no buyer data. 1 credit; product 2, countries 0."
+    ),
+    "stockx": (
+        "StockX",
+        "StockX (stockx.com, the resale marketplace for sneakers, apparel, collectibles, trading "
+        "cards and electronics; US market, US dollars) search, product, market, category, brand "
+        "and filters endpoints; lowest ask, highest bid, last sale, ask counts per shipping speed, "
+        "the price with StockX's processing fee and the annual, 90-day and 72-hour figures per "
+        "size, as shown by StockX; no seller or buyer data. 2 credits; market 4 with url_key "
+        "alone (+2 when the size ladder runs onto a second page)."
+    ),
+    "ssense": (
+        "Ssense",
+        "SSENSE (ssense.com, luxury and designer fashion; 36 storefront countries, each with the "
+        "currency SSENSE shows for it, and language where a country has two) search, product, "
+        "designer, category, sale, designers and categories endpoints; price, sale price, "
+        "price_source and final_sale as shown by SSENSE, stock per size (exact units where the "
+        "page shows them), garment measurements, designers and the category tree with product "
+        "counts. 1 credit each."
+    ),
+    "vestiaire": (
+        "Vestiaire",
+        "Vestiaire Collective (vestiairecollective.com, the pre-owned luxury fashion marketplace; "
+        "buyer country, currency and language chosen per call) search, sold, product, seller, "
+        "seller_listings, brands, brand, categories, category and suggestions endpoints; prices "
+        "as shown by Vestiaire Collective, original_price as the seller's own earlier price, "
+        "sold listings as a partial record, public seller profiles (no name, username or picture "
+        "for private sellers), the designer directory and the category tree. 1 credit each; "
+        "category by path 2."
+    ),
+    "ebid": (
+        "Ebid",
+        "eBid (ebid.net, the online auction and fixed-price marketplace; 23 country sites and the "
+        "eu hub, chosen per call) search, completed, listing, categories, seller, seller_feedback, "
+        "seller_listings, store, stores and home endpoints; values as shown by eBid, prices in the "
+        "seller's currency with eBid's own estimate in the site currency, ended listings (ended is "
+        "not sold), one listing with its bid times and amounts and the sale outcome as shown (never "
+        "a bidder or buyer name), public member profiles and feedback, stores and the category "
+        "tree with live listing counts. 1 credit each."
+    ),
+    "bonanza": (
+        "Bonanza",
+        "Bonanza (bonanza.com, the US fixed-price marketplace; no auctions; prices in USD) search, "
+        "sold, filters, listing, categories, category, booth, seller_feedback, suggestions and deals "
+        "endpoints; values as shown by Bonanza, with an optional display currency converted by "
+        "Bonanza at its own stated rate, listings sold within the last year (no sale dates), one "
+        "listing with the price the seller states on eBay labelled as the seller's, seller booths, "
+        "feedback without buyer names, search suggestions and coupons. 1 credit each; listing with "
+        "include_description and booth with include_profile 2."
+    ),
+    "discogs": (
+        "Discogs",
+        "Discogs (discogs.com, the music database and record marketplace; one global site; visitor "
+        "figures in USD) search, release, master, release_listings, listing, marketplace_search, "
+        "artist, label, seller and seller_feedback endpoints; values as shown by Discogs, with a "
+        "release's Statistics box (last sold date, lowest / median / highest sold) as shown by "
+        "Discogs, the first 40 versions of a master, the first 25 of an artist's or label's "
+        "discography, the first 25 marketplace search listings, offers in the seller's own currency "
+        "with Discogs' USD conversion, seller storefronts and feedback without buyer names. 1 credit "
+        "each."
+    ),
+    "whatnot": (
+        "Whatnot",
+        "Whatnot (whatnot.com, the live-shopping marketplace; live auction shows and buy it now) search, "
+        "listing, shows, category_shows, show, categories, seller, seller_shop, seller_reviews and "
+        "seller_search endpoints; values as shown by Whatnot, with prices in the listing's own currency, "
+        "the first page of every list only (Whatnot has no page parameter), search and listing as a "
+        "visitor in us, gb, ca, de, au, fr, nl or at, display name and bio for business sellers only, and "
+        "seller reviews without reviewer names. 1 credit each; search and listing in a market other than "
+        "us 2."
+    ),
+    "grailed": (
+        "Grailed",
+        "Grailed (grailed.com, the menswear and womenswear resale marketplace for designer, streetwear and "
+        "vintage clothing) search, listing, similar, seller_sales, seller, seller_listings, designer, "
+        "category, designers and categories endpoints; values as shown by Grailed in US dollars (one global "
+        "storefront), sold prices on listings and a seller's rated sales as shown by Grailed, sellers by id "
+        "and username with their public stats, and never who left a rating. 1 credit each; search pages "
+        "6-25 2 to 5 by page band, seller_listings by seller_id 2."
+    ),
+    "curtsy": (
+        "Curtsy",
+        "Curtsy (curtsyapp.com, the US women's clothing resale app; US listings in USD) search, product, "
+        "similar, brand, category, collection, closet, seller_reviews, brands, categories, suggestions and "
+        "trending endpoints; prices as shown by Curtsy, price_with_fees the price with Curtsy's buyer fee as "
+        "shown by Curtsy, listings for sale only (no sold prices), sellers by id with their public closet "
+        "stats only, and never who wrote a review or a comment. 1 credit each; product with "
+        "include_comments 2."
+    ),
+    "reverb": (
+        "Reverb",
+        "Reverb (reverb.com, the music gear marketplace for guitars, pedals, synths and pro audio; new, used "
+        "and vintage) search, listing, product, product_listings, price_guide_search, price_guide, "
+        "price_guide_transactions, price_guide_history, shop, shop_listings, seller_feedback, "
+        "product_reviews, suggestions, brands and categories endpoints; prices in the buyer currency for a "
+        "shipping region as shown by Reverb, Price Guide values as Reverb's estimated value as shown by "
+        "Reverb, private shops by shop id and storefront slug only, and never who left feedback or a review. "
+        "1 credit each; listing 2 (1 sold or ended), shop and seller_feedback 2, product_reviews by slug "
+        "or url 2."
+    ),
+    "shopify": (
+        "Shopify",
+        "Any store built on Shopify, read by its domain: store, products, product, collections, "
+        "collection_products, search, suggestions and recommendations endpoints; prices and "
+        "compare-at prices as shown by the store, in the currency the store answered in for "
+        "`country`, availability true or false only (no stock counts). Not affiliated with "
+        "Shopify. 1 credit each."
+    ),
+    "hottopic": (
+        "Hottopic",
+        "Hot Topic and BoxLunch (one company; brand = hottopic, the default, or boxlunch on every "
+        "endpoint): search, category, categories, product, suggestions, stores, store_stock and "
+        "reviews endpoints; US store, prices in USD as shown by Hot Topic / BoxLunch, promotions "
+        "as the site's own text, store availability without unit counts, ids per brand. "
+        "1 credit each."
+    ),
+    "spencers": (
+        "Spencers",
+        "Spencer's and Spirit Halloween (one company; brand = spencers, the default, or "
+        "spirithalloween on every endpoint): search, category, categories, product, suggestions, "
+        "stores, store_stock and reviews endpoints; US store, prices in USD as shown by Spencer's "
+        "/ Spirit Halloween, promotions as the site's own text, exact units per variant at one "
+        "store, ids per brand. Spirit Halloween stores are seasonal. 1 credit each."
+    ),
+    "partycity": (
+        "Partycity",
+        "Party City (partycity.com, an online store, US only, USD, with pickup at franchise stores "
+        "and Party City at Staples locations): search, suggestions, product, collections, "
+        "collection_products, pickup, stores, reviews and deals endpoints; prices and "
+        "compare_at_price as shown by Party City, online availability without unit counts, "
+        "franchise store pickup without unit counts or store prices. 1 credit each."
+    ),
+    "fivebelow": (
+        "Fivebelow",
+        "Five Below (fivebelow.com, US only, USD): search, category, categories, product, "
+        "store_stock, stores, store and suggestions endpoints; prices as shown by Five Below "
+        "(national, no store price), exact units per SKU at one store and at the online ship "
+        "center via stores -> store -> store_stock. 1 credit each."
+    ),
+    "familydollar": (
+        "Familydollar",
+        "Family Dollar (familydollar.com, the US variety store chain, US only, USD): search, "
+        "category, categories, product, online_stock, store_stock, stores, store, reviews, "
+        "coupons and weekly_ad endpoints; online prices as shown by Family Dollar (one national "
+        "list), exact units on hand at one store via stores -> store_stock, and a store's "
+        "regional weekly ad. 1 credit each."
+    ),
+    "officedepot": (
+        "Officedepot",
+        "Office Depot and OfficeMax (officedepot.com, the US office supply retailer; officemax.com "
+        "is the same site, US only, USD): search, category, product, reviews, suggestions and "
+        "store endpoints; online prices as shown by Office Depot to a visitor who is not signed "
+        "in, the site's own refinements (brand, On Sale, Clearance, Pickup & Save), one item with "
+        "bulk and subscription prices, the newest reviews, and one store by store number. 1 "
+        "credit each."
+    ),
+    "quill": (
+        "Quill",
+        "Quill (quill.com, the US online office supply retailer; US only, USD, online only): "
+        "search, category, deals, product, reviews and suggestions endpoints; online prices, "
+        "was prices and percent-off text as shown by Quill to a visitor who is not signed in, "
+        "the site's own sorts and refinements, the first page of Hot Deals, one item with "
+        "quantity price tiers, subscribe + save and specifications, and its reviews 10 a page. "
+        "1 credit each."
+    ),
+    "tjmaxx": (
+        "Tjmaxx",
+        "T.J. Maxx (tjmaxx.tjx.com, the US off-price retailer's online store; US only, USD, "
+        "online assortment only): search, category, categories, product, reveal_brand, stores "
+        "and store endpoints; online prices, original prices and the Compare At price as shown "
+        "by T.J. Maxx, the site's own sorts and refinements, the exact units shown as available "
+        "online per SKU, the brand behind a hidden-brand tile, and the store directory (US incl. "
+        "Puerto Rico) with one store's hours, features and nearby stores. 1 credit each."
+    ),    "albertsons": (
+        "Albertsons",
+        "Albertsons Companies grocery banners (Safeway, Vons, Pavilions, Albertsons, Jewel-Osco, "
+        "ACME Markets, Shaw's, Star Market, Tom Thumb, Randalls, Carrs, Haggen; one banner per "
+        "request via banner, default safeway; US only, USD): product, department, categories, "
+        "stores, weekly_ad and suggestions endpoints; one product at the banner's default store "
+        "with the Club Card, Member or Sale price as shown, unit prices, aisle, nutrition and "
+        "the first page of reviews, one store's department carousels at that store's prices, "
+        "departments, stores near a ZIP, the weekly ad and search-box suggestions. Keyword "
+        "search, the deals listings and coupons are not offered. 1 credit each."
+    ),
+    "skatewarehouse": (
+        "Skatewarehouse",
+        "Skate Warehouse (skatewarehouse.com, the US online skate shop; US only, USD, online "
+        "only): search, category, product, reviews, brands and categories endpoints; online "
+        "prices and the struck-through MSRP as shown by Skate Warehouse, the site's own sorts "
+        "and filters, each product's sizes and colors with price, GTIN and the stock text "
+        "exactly as shown, the product's reviews (no reviewer names), the brands and the "
+        "category menu. 1 credit each."
+    ),
+    "booksamillion": (
+        "Booksamillion",
+        "Books-A-Million (booksamillion.com, the US bookstore chain; US only, USD): search, deals, "
+        "product, store_stock, stores, lists and reviews endpoints; prices as shown by "
+        "Books-A-Million (online, in-store, Millionaire's Club and retail, with the site's own "
+        "savings), the site's own sorts and filters, the bargain books, the copies on hand at its "
+        "stores near a ZIP, store details, its curated lists and a product's reviews (no reviewer "
+        "names). 1 credit each."
+    ),
+    "disneystore": (
+        "Disneystore",
+        "Disney Store (disneystore.com, the US store; US only, USD): search, listing, product, "
+        "availability, suggestions, reviews and categories endpoints; prices and was prices as "
+        "shown by Disney Store, the site's own sorts and filters, listing pages (categories, "
+        "brands, characters, sale), every size and color of a product, price and stock flags of "
+        "a variant (no unit counts), the search box's suggestions, a product's newest reviews (up "
+        "to 8, no reviewer names) and the site menu. 1 credit each."
+    ),
+    "buildabear": (
+        "Buildabear",
+        "Build-A-Bear Workshop (buildabear.com, the US store; USD): search, listing, product, "
+        "stores, store_availability, suggestions and categories endpoints; prices and was prices "
+        "as shown by Build-A-Bear, the site's own sorts, filters and price bands, listing pages "
+        "(categories, characters, collections, sale), one product with availability, pickup "
+        "flags, promotions and the parts of a gift set, workshops near a ZIP or a point with "
+        "hours as the site lists them, which nearby workshops have a product (yes or no, no unit "
+        "counts), the search box's suggestions and the site menu. 1 credit each."
+    ),
+    "hallmark": (
+        "Hallmark",
+        "Hallmark (hallmark.com, the US store; USD): search, listing, product, stores, "
+        "store_availability, reviews, suggestions and categories endpoints; prices, was prices "
+        "and the site's own discount percent as shown by Hallmark, the site's own sorts, filters "
+        "with counts and price bands, listing pages (categories, collections, sale, pre-order), "
+        "the site's own online unit counts, one product with availability, delivery estimate and "
+        "specs, Hallmark stores near a ZIP or a point with business phones, hours and pickup "
+        "flags, one product's status at nearby stores (no unit counts), reviews (4 a page, no "
+        "reviewer names), the search box's suggestions and the site menu. 1 credit each."
+    ),
+    "entertainmentearth": (
+        "Entertainmentearth",
+        "Entertainment Earth (entertainmentearth.com, the US store; USD): search, listing, "
+        "product, categories, deals, drop_zone and suggestions endpoints; prices and was prices "
+        "as shown by Entertainment Earth, the site's own stock words and pre-order arrival month "
+        "as shown, the site's seven sorts, filters with counts sent back as plain text, listing "
+        "pages (themes, product types, companies, characters, collections, shops), one product "
+        "with UPC, company, theme, character, studio, package size and related items, the A-Z "
+        "category pages with counts, the deals page and the Not Mint listing, the Drop Zone "
+        "launch calendar and the search box's suggestions. 1 credit each."
+    ),
+    "journeys": (
+        "Journeys",
+        "Journeys and Journeys Kidz (journeys.com, the US store; USD): search, category, brand, "
+        "product, store_stock, stores, store, suggestions and reviews endpoints; prices and list "
+        "prices as shown by Journeys, the site's own on_sale flag, quantity and times_bought "
+        "figures as given, the site's five sorts, 48 items a page, filters with counts sent back "
+        "as plain text, one product with every size's SKU, UPC and the site's own unit figures, "
+        "the exact units of one size at the stores near a US ZIP code, the store directory by "
+        "state, one store's hours, the search box's suggestions and the review rollup with the "
+        "5 newest reviews. 1 credit each."
+    ),
+    "pacsun": (
+        "Pacsun",
+        "PacSun (pacsun.com, the US store; USD): search, category, brand, sale, product, "
+        "store_stock, stores, store and suggestions endpoints; prices, list prices, promotion "
+        "lines and badges as shown by PacSun, the site's own on_sale flag and like counts, the "
+        "site's five sorts, up to 48 items a page, filters with counts sent back as plain text, "
+        "one product with every color and size with its variant id and stock words, the "
+        "site's own pickup status of one size at the stores near a US ZIP code (a status, "
+        "never a count), the store finder near a ZIP code or a point, one store's hours and the "
+        "search box's suggestions. 1 credit each."
+    ),
+    "rackroomshoes": (
+        "Rackroomshoes",
+        "Rack Room Shoes (rackroomshoes.com, one US store shared with Off Broadway Shoe "
+        "Warehouse; USD): search, category, sale, brand, product, stores, store_stock and "
+        "reviews endpoints; prices and compare prices as shown by Rack Room Shoes, the site's "
+        "seven sorts, 30 or 90 items a page, filters with counts sent back as plain text, one "
+        "product with every size's 12-digit variant code, UPC and the site's own pickup and "
+        "ship flags, the store finder near a ZIP code or a point with each store's banner, the "
+        "site's own stock figure of one size at one store or at the nearest stores to a ZIP "
+        "code, and the review rollup with the 10 newest reviews. 1 credit each; store_stock "
+        "by ZIP ceil((N + 1) / 5) for N stores."
+    ),
+    "scheels": (
+        "Scheels",
+        "Scheels (scheels.com, one US store; USD): search, category, brand, product, "
+        "store_stock, stores, reviews and suggestions endpoints; prices and regular prices as "
+        "shown by Scheels, the first 24 items of a grid in the site's four sorts with its On Sale "
+        "refinement, one product with every variant's SKU, UPC, price and the site's exact online "
+        "units, the site's exact units of each variant at each Scheels store, the store list by "
+        "state or nearest a ZIP code, the review rollup with up to 63 reviews, and the search "
+        "box's suggestions. 1 credit each."
+    ),
+    "farmandfleet": (
+        "Farmandfleet",
+        "Blain's Farm & Fleet (farmandfleet.com, one US store; USD; stores in WI, IL, IA and "
+        "MI): search, category, deals, product, store_stock and stores endpoints; prices as "
+        "shown by Blain's Farm & Fleet, 60 items a page in the site's six sorts with its own "
+        "filters and counts, Today's Deals by the site's Current Offers, one item with its "
+        "specifications, promotions, Blain's exact online units, variants and up to the 10 "
+        "newest reviews, Blain's exact units and the aisle at one store, and the store list by "
+        "state or nearest a ZIP code. 2 credits each."
+    ),
+    "tackledirect": (
+        "Tackledirect",
+        "TackleDirect (tackledirect.com, one US store; USD): search, product, product_group, "
+        "reviews and suggestions endpoints; prices as shown by TackleDirect, 50 items a page in "
+        "the site's seven sorts with its own filters and counts (the items on sale are a "
+        "filter), one product with its SKU, UPC, price, Was price and stock flags (no unit "
+        "counts), each model of a group page with its price and availability, the review "
+        "rollup with the first 10 reviews (no reviewer names), and the search box's "
+        "suggestions. 1 credit each."
+    ),
+    "adidas": (
+        "Adidas",
+        "adidas (adidas.com, the US store; USD): search, category, deals, product, availability, "
+        "reviews, stores and store_stock endpoints; prices as shown by adidas, 48 items a page in "
+        "the site's sorts with its own filters and counts, the site's Sale page, one article with "
+        "its sizes, SKUs and GTINs, adidas' own online units per size (exact below 15, capped at "
+        "15+ as the site shows it), a model's reviews (no reviewer names), the nearest adidas "
+        "stores to a ZIP code or a point, and adidas' exact units of one size at one store. 2 "
+        "credits each."
+    ),
+    "coach": (
+        "Coach",
+        "Coach (brand coach: coach.com, US; search, product and inventory also Canada in English "
+        "or French and Australia) and Kate Spade Outlet (brand katespadeoutlet: "
+        "katespadeoutlet.com, US): search, category, categories, product, inventory, store_stock, "
+        "stores, reviews and suggestions endpoints; prices as shown by the brand's site, 16 items "
+        "a search page and up to 48 a category page in the site's sorts with its own filters and "
+        "counts, the store's navigation, one product with its colors, variants and UPCs, the "
+        "site's exact online units per color and size, its exact units of one variant at the "
+        "stores near a US ZIP code, the store finder, a style's reviews (no reviewer names) and "
+        "the search box's suggestions. 1 credit per call with brand coach, 2 with brand "
+        "katespadeoutlet."
+    ),
+    "crocs": (
+        "Crocs",
+        "Crocs (crocs.com and its storefronts in Canada in English or French, the UK, Germany, "
+        "France, the Netherlands, Finland, the pan-European store, Japan, Korea, Australia and "
+        "Singapore, each in its own currency and language): search, category and product "
+        "endpoints; prices as shown by Crocs, 24 items a page in the site's sorts with its own "
+        "filters and counts and a price range, US category pages, and one product with every "
+        "color and size, its UPC and Crocs' own exact online units. 1 credit each."
+    ),
+    "onrunning": (
+        "Onrunning",
+        "On (on.com, the On running brand's own store): search, category, product and stores "
+        "endpoints; prices as shown by On, the site's search box (top 6 products and suggested "
+        "searches), US listings in the site's sorts with its own filters, one product color in the "
+        "US, Germany, Japan, the UK, Canada (French), Korea or Australia with every size's EAN and "
+        "On's own exact online units, and On's own stores worldwide. 1 credit each."
+    ),
+    "underarmour": (
+        "Underarmour",
+        "Under Armour (underarmour.com, the brand's own store): search, product, reviews, stores "
+        "and store endpoints; prices as shown by Under Armour, keyword search with the site's "
+        "refinements and counts, one style in the US or Germany with every SKU's UPC and Under "
+        "Armour's own exact online units, the first 10 reviews with the site's totals, and Under "
+        "Armour's own store directory and store pages. 1 credit each."
+    ),
+    "yeti": (
+        "Yeti",
+        "YETI (yeti.com and yeti.ca, the brand's own store): search, category, product, variant, "
+        "suggestions, reviews and stores endpoints; prices as shown by YETI in the US (English or "
+        "Spanish, USD) and Canada (English or French, CAD), search and category pages with the "
+        "site's sorts and its own filters and counts, one product with every color and size, one "
+        "color and size with its UPC and the site's own stock status (no unit counts), search box "
+        "suggestions, the newest reviews with the site's totals, and YETI's own stores. 1 credit "
+        "each."
+    ),
+    "sharkninja": (
+        "Sharkninja",
+        "SharkNinja (sharkninja.com and its country stores, Shark and Ninja on one site): search, "
+        "category, product, variant, suggestions and reviews endpoints; prices as shown by "
+        "SharkNinja in the US, Canada (English or French), the UK, Germany, France, Poland and "
+        "Mexico, each in its own currency and language, search and category pages with the site's "
+        "sorts and its own filters, one product with every color and its price, one color with the "
+        "site's own stock flag and back-in-stock date (no unit counts), search box suggestions, "
+        "and the first 8 reviews with the site's totals and photo reviews (US). 1 credit each."
+    ),
+    "titleist": (
+        "Titleist",
+        "Titleist (titleist.com and the brand's own stores in Canada, the UK, Germany, Japan and "
+        "Korea): search, category, product, variant, suggestions and fitters endpoints; prices as "
+        "shown by Titleist in each store's own currency with the unit it writes (e.g. /dozen), "
+        "search and category pages with the site's filters, counts and sorts, one product with "
+        "every color, play number and club build choice with its upcharge as shown, one variant "
+        "with its own price and the site's stock status (no unit counts), search box suggestions, "
+        "and club fitting centers, partners and events near a ZIP or postal code (US, Canada, UK; "
+        "no contacts). 1 credit each."
+    ),
 }
 
 _HEADER = '''# This file is auto-generated by scripts/gen_namespaces.py from scavio/_spec.py.

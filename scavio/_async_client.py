@@ -12,8 +12,11 @@ from ._namespaces_async import (
     _AsyncAcademyNamespace,
     _AsyncAcehardwareNamespace,
     _AsyncActionNamespace,
+    _AsyncAdidasNamespace,
     _AsyncAffordablehousingNamespace,
     _AsyncAirbnbNamespace,
+    _AsyncAlbertHeijnNamespace,
+    _AsyncAlbertsonsNamespace,
     _AsyncAldiNamespace,
     _AsyncAlibaba1688Namespace,
     _AsyncAlibabaNamespace,
@@ -35,13 +38,17 @@ from ._namespaces_async import (
     _AsyncBedbathbeyondNamespace,
     _AsyncBelkNamespace,
     _AsyncBestBuyNamespace,
+    _AsyncBigWNamespace,
     _AsyncBjsNamespace,
     _AsyncBolcomNamespace,
+    _AsyncBonanzaNamespace,
     _AsyncBookingNamespace,
+    _AsyncBooksamillionNamespace,
     _AsyncBootsNamespace,
     _AsyncBoticarioNamespace,
     _AsyncBringatrailerNamespace,
     _AsyncBstockNamespace,
+    _AsyncBuildabearNamespace,
     _AsyncBunningsNamespace,
     _AsyncBuscapeNamespace,
     _AsyncCanadianTireNamespace,
@@ -53,60 +60,82 @@ from ._namespaces_async import (
     _AsyncCarscomNamespace,
     _AsyncCarvanaNamespace,
     _AsyncCasasbahiaNamespace,
+    _AsyncCdiscountNamespace,
     _AsyncCeaNamespace,
     _AsyncCentauroNamespace,
     _AsyncChatGPTNamespace,
     _AsyncChewyNamespace,
+    _AsyncCoachNamespace,
     _AsyncCobasiNamespace,
     _AsyncColesNamespace,
     _AsyncCompaniesHouseNamespace,
     _AsyncCompanyNamespace,
     _AsyncCompassNamespace,
     _AsyncCostcoNamespace,
+    _AsyncCrocsNamespace,
     _AsyncCultbeautyNamespace,
+    _AsyncCurrysNamespace,
+    _AsyncCurtsyNamespace,
     _AsyncCvsNamespace,
     _AsyncDafitiNamespace,
+    _AsyncDartyNamespace,
     _AsyncDecathlonNamespace,
     _AsyncDepopNamespace,
     _AsyncDermstoreNamespace,
     _AsyncDicksNamespace,
     _AsyncDigikeyNamespace,
+    _AsyncDiscogsNamespace,
     _AsyncDiscountTireNamespace,
+    _AsyncDisneystoreNamespace,
     _AsyncDollarGeneralNamespace,
     _AsyncDollarTreeNamespace,
     _AsyncDouglasNamespace,
     _AsyncEbayNamespace,
+    _AsyncEbidNamespace,
     _AsyncEdmundsNamespace,
+    _AsyncElCorteInglesNamespace,
     _AsyncEnjoeiNamespace,
+    _AsyncEntertainmentearthNamespace,
     _AsyncEstantevirtualNamespace,
     _AsyncEstatesalesNamespace,
     _AsyncExpediaNamespace,
     _AsyncExtraspaceNamespace,
+    _AsyncFamilydollarNamespace,
     _AsyncFanaticsNamespace,
+    _AsyncFarmandfleetNamespace,
     _AsyncFashionnovaNamespace,
     _AsyncFergusonNamespace,
+    _AsyncFivebelowNamespace,
+    _AsyncFnacNamespace,
     _AsyncFootlockerNamespace,
     _AsyncG2Namespace,
     _AsyncGapNamespace,
     _AsyncGeminiNamespace,
     _AsyncGlassdoorNamespace,
     _AsyncGlobalindustrialNamespace,
+    _AsyncGoatNamespace,
     _AsyncGoodreadsNamespace,
     _AsyncGoogleAdsNamespace,
     _AsyncGoogleNamespace,
     _AsyncGooglePlayNamespace,
+    _AsyncGrailedNamespace,
+    _AsyncHallmarkNamespace,
     _AsyncHarborFreightNamespace,
     _AsyncHebNamespace,
     _AsyncHemaNamespace,
     _AsyncHmNamespace,
     _AsyncHomeDepotNamespace,
     _AsyncHotpadsNamespace,
+    _AsyncHottopicNamespace,
     _AsyncIherbNamespace,
     _AsyncIkeaNamespace,
     _AsyncIndeedNamespace,
     _AsyncInstacartNamespace,
     _AsyncInstagramNamespace,
+    _AsyncJbHifiNamespace,
     _AsyncJcpenneyNamespace,
+    _AsyncJourneysNamespace,
+    _AsyncJumboNamespace,
     _AsyncKabumNamespace,
     _AsyncKbbNamespace,
     _AsyncKohlsNamespace,
@@ -126,6 +155,7 @@ from ._namespaces_async import (
     _AsyncMarktplaatsNamespace,
     _AsyncMcmasterNamespace,
     _AsyncMediaExpertNamespace,
+    _AsyncMediaMarktNamespace,
     _AsyncMeijerNamespace,
     _AsyncMenardsNamespace,
     _AsyncMercadoLibreNamespace,
@@ -148,8 +178,14 @@ from ._namespaces_async import (
     _AsyncNordstromRackNamespace,
     _AsyncNotinoNamespace,
     _AsyncOfferupNamespace,
+    _AsyncOfficedepotNamespace,
     _AsyncOlxNamespace,
+    _AsyncOnrunningNamespace,
     _AsyncOreillyNamespace,
+    _AsyncOttoNamespace,
+    _AsyncPacsunNamespace,
+    _AsyncPartycityNamespace,
+    _AsyncPcComponentesNamespace,
     _AsyncPcexpressNamespace,
     _AsyncPetcoNamespace,
     _AsyncPetsmartNamespace,
@@ -158,7 +194,9 @@ from ._namespaces_async import (
     _AsyncPoshmarkNamespace,
     _AsyncPublicstorageNamespace,
     _AsyncPublixNamespace,
+    _AsyncQuillNamespace,
     _AsyncQvcNamespace,
+    _AsyncRackroomshoesNamespace,
     _AsyncRakutenNamespace,
     _AsyncRdsaudeNamespace,
     _AsyncRealtorNamespace,
@@ -169,6 +207,7 @@ from ._namespaces_async import (
     _AsyncRennerNamespace,
     _AsyncRentcafeNamespace,
     _AsyncRentcomNamespace,
+    _AsyncReverbNamespace,
     _AsyncRiachueloNamespace,
     _AsyncRightmoveNamespace,
     _AsyncRockautoNamespace,
@@ -178,15 +217,22 @@ from ._namespaces_async import (
     _AsyncSaksNamespace,
     _AsyncSallybeautyNamespace,
     _AsyncSamsClubNamespace,
+    _AsyncScheelsNamespace,
     _AsyncSECNamespace,
     _AsyncSephoraNamespace,
+    _AsyncShopifyNamespace,
+    _AsyncSkatewarehouseNamespace,
     _AsyncSpacenkNamespace,
     _AsyncSpecsNamespace,
+    _AsyncSpencersNamespace,
     _AsyncSportchekNamespace,
+    _AsyncSsenseNamespace,
     _AsyncStaplesNamespace,
+    _AsyncStockXNamespace,
     _AsyncStreeteasyNamespace,
     _AsyncSupplyhouseNamespace,
     _AsyncSweetwaterNamespace,
+    _AsyncTackledirectNamespace,
     _AsyncTargetNamespace,
     _AsyncTcgplayerNamespace,
     _AsyncTerabyteNamespace,
@@ -196,6 +242,7 @@ from ._namespaces_async import (
     _AsyncThriftbooksNamespace,
     _AsyncTikTokNamespace,
     _AsyncTikTokShopNamespace,
+    _AsyncTjmaxxNamespace,
     _AsyncTractorsupplyNamespace,
     _AsyncTrendyolNamespace,
     _AsyncTripadvisorNamespace,
@@ -204,20 +251,26 @@ from ._namespaces_async import (
     _AsyncTrustpilotNamespace,
     _AsyncUhaulNamespace,
     _AsyncUltaNamespace,
+    _AsyncUnderarmourNamespace,
     _AsyncUniqloNamespace,
     _AsyncVeepeeNamespace,
+    _AsyncVestiaireNamespace,
     _AsyncVevorNamespace,
     _AsyncVintedNamespace,
     _AsyncVrboNamespace,
     _AsyncWalgreensNamespace,
     _AsyncWalmartNamespace,
     _AsyncWayfairNamespace,
+    _AsyncWhatnotNamespace,
     _AsyncWholeFoodsNamespace,
     _AsyncWilliamssonomaNamespace,
     _AsyncWoolworthsNamespace,
     _AsyncXNamespace,
     _AsyncYelpNamespace,
     _AsyncYesstyleNamespace,
+    _AsyncYetiNamespace,
+    _AsyncSharkninjaNamespace,
+    _AsyncTitleistNamespace,
     _AsyncYouTubeNamespace,
     _AsyncZapposNamespace,
     _AsyncZaraNamespace,
@@ -492,6 +545,59 @@ class AsyncScavioClient:
         self.sainsburys = _AsyncSainsburysNamespace(self)
         self.asda = _AsyncAsdaNamespace(self)
         self.marktplaats = _AsyncMarktplaatsNamespace(self)
+        self.cdiscount = _AsyncCdiscountNamespace(self)
+        self.otto = _AsyncOttoNamespace(self)
+        self.mediamarkt = _AsyncMediaMarktNamespace(self)
+        self.fnac = _AsyncFnacNamespace(self)
+        self.darty = _AsyncDartyNamespace(self)
+        self.currys = _AsyncCurrysNamespace(self)
+        self.pccomponentes = _AsyncPcComponentesNamespace(self)
+        self.albertheijn = _AsyncAlbertHeijnNamespace(self)
+        self.jumbo = _AsyncJumboNamespace(self)
+        self.jbhifi = _AsyncJbHifiNamespace(self)
+        self.elcorteingles = _AsyncElCorteInglesNamespace(self)
+        self.bigw = _AsyncBigWNamespace(self)
+        self.goat = _AsyncGoatNamespace(self)
+        self.stockx = _AsyncStockXNamespace(self)
+        self.ssense = _AsyncSsenseNamespace(self)
+        self.vestiaire = _AsyncVestiaireNamespace(self)
+        self.ebid = _AsyncEbidNamespace(self)
+        self.bonanza = _AsyncBonanzaNamespace(self)
+        self.discogs = _AsyncDiscogsNamespace(self)
+        self.whatnot = _AsyncWhatnotNamespace(self)
+        self.grailed = _AsyncGrailedNamespace(self)
+        self.curtsy = _AsyncCurtsyNamespace(self)
+        self.reverb = _AsyncReverbNamespace(self)
+        self.shopify = _AsyncShopifyNamespace(self)
+        self.hottopic = _AsyncHottopicNamespace(self)
+        self.spencers = _AsyncSpencersNamespace(self)
+        self.partycity = _AsyncPartycityNamespace(self)
+        self.fivebelow = _AsyncFivebelowNamespace(self)
+        self.familydollar = _AsyncFamilydollarNamespace(self)
+        self.officedepot = _AsyncOfficedepotNamespace(self)
+        self.quill = _AsyncQuillNamespace(self)
+        self.tjmaxx = _AsyncTjmaxxNamespace(self)
+        self.albertsons = _AsyncAlbertsonsNamespace(self)
+        self.skatewarehouse = _AsyncSkatewarehouseNamespace(self)
+        self.booksamillion = _AsyncBooksamillionNamespace(self)
+        self.disneystore = _AsyncDisneystoreNamespace(self)
+        self.buildabear = _AsyncBuildabearNamespace(self)
+        self.hallmark = _AsyncHallmarkNamespace(self)
+        self.entertainmentearth = _AsyncEntertainmentearthNamespace(self)
+        self.journeys = _AsyncJourneysNamespace(self)
+        self.pacsun = _AsyncPacsunNamespace(self)
+        self.rackroomshoes = _AsyncRackroomshoesNamespace(self)
+        self.scheels = _AsyncScheelsNamespace(self)
+        self.farmandfleet = _AsyncFarmandfleetNamespace(self)
+        self.tackledirect = _AsyncTackledirectNamespace(self)
+        self.adidas = _AsyncAdidasNamespace(self)
+        self.coach = _AsyncCoachNamespace(self)
+        self.crocs = _AsyncCrocsNamespace(self)
+        self.onrunning = _AsyncOnrunningNamespace(self)
+        self.underarmour = _AsyncUnderarmourNamespace(self)
+        self.yeti = _AsyncYetiNamespace(self)
+        self.sharkninja = _AsyncSharkninjaNamespace(self)
+        self.titleist = _AsyncTitleistNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------
