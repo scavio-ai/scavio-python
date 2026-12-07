@@ -233,6 +233,7 @@ from ._namespaces_sync import (
     _SweetwaterNamespace,
     _TackledirectNamespace,
     _TargetNamespace,
+    _TaylormadeNamespace,
     _TcgplayerNamespace,
     _TerabyteNamespace,
     _TescoNamespace,
@@ -603,6 +604,7 @@ class ScavioClient:
         self.yeti = _YetiNamespace(self)
         self.sharkninja = _SharkninjaNamespace(self)
         self.titleist = _TitleistNamespace(self)
+        self.taylormade = _TaylormadeNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

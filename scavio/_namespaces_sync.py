@@ -276,6 +276,7 @@ __all__ = [
     "_YetiNamespace",
     "_SharkninjaNamespace",
     "_TitleistNamespace",
+    "_TaylormadeNamespace",
 ]
 
 class _GoogleNamespace:
@@ -51615,3 +51616,125 @@ class _TitleistNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("titleist_fitters", {"location": location, "zip": zip, "radius": radius, "types": types, "sort": sort, "country": country}, extra)
+
+class _TaylormadeNamespace:
+    """TaylorMade (taylormadegolf.com and its UK store): search, category, product, reviews and suggestions endpoints; prices and struck prices as shown by TaylorMade in USD or GBP, search and category pages with the site's filters and price sorts, one product with the site's stock text, its choices and the custom-build choices with their upcharges as shown, the first 8 reviews with the site's totals (no reviewer names) and search box suggestions (reviews and suggestions US only). 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        sort: Optional[Literal["price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, float, list[Union[str, float]]]]] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        country: Optional[Literal["us", "gb"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The results of the search box for the words typed on TaylorMade's own online store (taylormadegolf.com and taylormadegolf.co.uk). Scavio fetches the public page on request. 24 items per page with the site's total, its own filters (price band, color, size and more) and its price sorts. TaylorMade answers some words with one of its own pages (e.g. tp5 or headcover): landing_url names it and its items are returned; with a sort, filter, price band or later page such a search is a charged 404 that names the page to send to category. A filter value the site did not apply is a charged 404. An item without a price can be a page that groups several products. Markets: country us (default, USD) or gb (the UK store, GBP). Returns store, country, language, currency, query, landing_url, sort, site_sort, page, page_size, total, has_more, count, filters, min_price, max_price, items [{pid, name, url, price, price_max, price_text, list_price, list_price_text, price_hidden, price_message, member_price_shown, badges, promotions, colors [{value, name}]}], facets [{id, name, options [{value, label, selected, min_price, max_price}]}], sorts, notes. Prices are as shown by TaylorMade in the store's currency: the price it sells at today and the struck price it shows next to it (list_price, null when none is shown), with the site's own badges and promotion texts as written; savings are never computed. An item whose price the store does not show on the page has null prices with price_hidden and price_message; a price for signed-in members is never returned (member_price_shown says the site has one). Usually takes 5 to 70 s, up to about 180 s; a call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Words typed into the site's search box, e.g. spider putter.
+            sort: price_asc or price_desc (omit for the site's own order).
+            page: Page number (24 items per page, the site's own page size; default 1, up to 60).
+            filters: The site's own filters: facets[].id of an answer -> one of its facets[].options[].value as returned, or a list of them, up to 10 (e.g. {'tm_player_type': 'Game Improvement'}, {'tm_enrich_hand': 'Left'}). Up to 6 filters. Each list offers its own.
+            min_price: Lowest price in the store's currency (the price facet's options carry min_price / max_price).
+            max_price: Highest price in the store's currency.
+            country: us (default, taylormadegolf.com, USD) or gb (taylormadegolf.co.uk, GBP).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("taylormade_search", {"query": query, "sort": sort, "page": page, "filters": filters, "min_price": min_price, "max_price": max_price, "country": country}, extra)
+
+    def category(
+        self,
+        path: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        sort: Optional[Literal["price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, float, list[Union[str, float]]]]] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        country: Optional[Literal["us", "gb"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One category page by its path (e.g. /drivers/, /irons/ or /putters/, as breadcrumbs link them) or link on TaylorMade's own online store (taylormadegolf.com and taylormadegolf.co.uk). Scavio fetches the public page on request. 24 items per page with the site's total, its filters (family, player type, hand, flex, price band, sale and more) and its price sorts. A filter value the site did not apply is a charged 404. An item without a price can be a page that groups several products. Markets: country us (default, USD) or gb (the UK store, GBP). Returns store, country, language, currency, path, url, title, sort, site_sort, page, page_size, total, has_more, count, filters, min_price, max_price, items [{pid, name, url, price, price_max, price_text, list_price, list_price_text, price_hidden, price_message, member_price_shown, badges, promotions, colors [{value, name}]}], facets [{id, name, options [{value, label, selected, min_price, max_price}]}], sorts, notes. Prices are as shown by TaylorMade in the store's currency: the price it sells at today and the struck price it shows next to it (list_price, null when none is shown), with the site's own badges and promotion texts as written; savings are never computed. An item whose price the store does not show on the page has null prices with price_hidden and price_message; a price for signed-in members is never returned (member_price_shown says the site has one). A path without a product list is a charged 404. Usually takes 5 to 70 s, up to about 180 s; a call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            path: A category path as breadcrumbs and the site's menu link it (e.g. /irons/, /putters/, /balls-core/).
+            url: Or a category link on a TaylorMade store, such as landing_url of a search (its store picks the country).
+            sort: price_asc or price_desc (omit for the site's own order).
+            page: Page number (24 items per page, the site's own page size; default 1, up to 60).
+            filters: The site's own filters: facets[].id of an answer -> one of its facets[].options[].value as returned, or a list of them, up to 10 (e.g. {'tm_player_type': 'Game Improvement'}, {'tm_enrich_hand': 'Left'}). Up to 6 filters. Each list offers its own.
+            min_price: Lowest price in the store's currency (the price facet's options carry min_price / max_price).
+            max_price: Highest price in the store's currency.
+            country: us (default, taylormadegolf.com, USD) or gb (taylormadegolf.co.uk, GBP).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("taylormade_category", {"path": path, "url": url, "sort": sort, "page": page, "filters": filters, "min_price": min_price, "max_price": max_price, "country": country}, extra)
+
+    def product(
+        self,
+        pid: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us", "gb"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product as its page gives it on TaylorMade's own online store (taylormadegolf.com and taylormadegolf.co.uk). Scavio fetches the public page on request. Price and struck price, the site's stock text, its stock choices (hand, shaft, flex, loft, color, size), the custom-build choices with the upcharge shown next to each (e.g. a shaft), badges, loyalty points and the rating line (US store). Upcharges are returned as shown (e.g. 420 and +$420.00) and never added into a price; custom_options can be empty. Unit counts, stock per variant and store stock are not offered. Markets: country us (default, USD) or gb (the UK store, GBP). Returns store, country, language, currency, requested, redirected, pid, master_id, name, brand, url, price, price_max, price_text, list_price, list_price_text, price_hidden, price_message, member_price_shown, availability, available, badges, loyalty_points, breadcrumbs [{name, url}], options [{id, name, values [{value, name, selected, selectable}]}], custom_options [{name, values [{name, upcharge, upcharge_text}]}], rating {average, count}, notes. Prices are as shown by TaylorMade in the store's currency: the price it sells at today and the struck price it shows next to it (list_price, null when none is shown), with the site's own badges and promotion texts as written; savings are never computed. An item whose price the store does not show on the page has null prices with price_hidden and price_message; a price for signed-in members is never returned (member_price_shown says the site has one). A product the store does not offer is a charged 404. Usually takes 5 to 70 s, up to about 180 s; a call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            pid: A product id: items[].pid of search or category, or the id that ends a product link (e.g. DW-TC416).
+            url: Or a product link on a TaylorMade store (its store picks the country).
+            country: us (default, taylormadegolf.com, USD) or gb (taylormadegolf.co.uk, GBP).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("taylormade_product", {"pid": pid, "url": url, "country": country}, extra)
+
+    def reviews(
+        self,
+        pid: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The first 8 reviews of a product, in the site's order, on TaylorMade's own online store (taylormadegolf.com and taylormadegolf.co.uk). Scavio fetches the public page on request. With the site's own totals: total ratings, listed reviews, average, rating distribution and recommendation counts. Later pages of reviews are not available. Reviewer names, nicknames, ids and locations are never returned. US store only. Returns store, country, language, currency, requested, count, name, review_product_id, total_reviews, listed_reviews, average_rating, rating_distribution, recommended_count, not_recommended_count, reviews [{id, rating, rating_max, title, text, submitted_at, recommended, product_reviewed, language, helpful_votes, unhelpful_votes, verified_purchaser, incentivized, syndicated, secondary_ratings, photo_count, brand_response {text, date}, pros, cons, loyalty_points_badge}], notes. A product the store does not offer is a charged 404. Usually takes 5 to 70 s, up to about 180 s; a call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            pid: A product id: items[].pid of search or category, or the id that ends a product link (e.g. DW-TC416).
+            url: Or a product link on the US store.
+            country: us (default): the US store.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("taylormade_reviews", {"pid": pid, "url": url, "country": country}, extra)
+
+    def suggestions(
+        self,
+        query: str,
+        *,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """What the search box suggests for the words typed so far on TaylorMade's own online store (taylormadegolf.com and taylormadegolf.co.uk). Scavio fetches the public page on request. Up to 3 products with their ids, and the searches it proposes. The box shows no prices, and nothing for fewer than 3 characters (a shorter query is an uncharged 400). US store only. Returns store, country, language, currency, query, count, product_count, term_count, products [{pid, name, url}], terms, notes. Usually takes 5 to 70 s, up to about 180 s; a call that fails at the source is answered as an unbilled 502. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Words typed into the search box so far, e.g. spider (at least 3 characters: the box suggests nothing for less).
+            country: us (default): the US store.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("taylormade_suggestions", {"query": query, "country": country}, extra)

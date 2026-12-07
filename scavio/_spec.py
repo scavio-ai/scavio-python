@@ -74773,6 +74773,240 @@ _TITLEIST_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-07: TaylorMade (taylormadegolf.com and its UK store) ======
+# From the API's own request schema and OpenAPI descriptions (each description is the summary and each schema field
+# description the param doc; the "allow 180 s" sentence, the retry wording and the fetch wording dropped, the credit
+# sentence left to the generated "Costs 1 credit" line): 1 credit per call on every endpoint and market. Markets:
+# search, category and product take country us (default, USD) or gb (GBP); reviews and suggestions take "us" only.
+# search takes query (required), sort (price_asc or price_desc), page (1 to 60, 24 a page), filters: {facets[].id: one
+# facets[].options[].value or a list of them} up to 6, and min_price / max_price. category takes path (positional) or
+# url (one_of) and the same grid fields. product and reviews take pid (positional, text) or url (one_of). suggestions
+# takes query (required, 3 characters or more). The module prefix is _TMG_ (no other namespace uses it). Timeout floor
+# 180 s on every endpoint.
+
+_TMG_SITE = (
+    "TaylorMade's own online store (taylormadegolf.com and taylormadegolf.co.uk). Scavio fetches "
+    "the public page on request."
+)
+_TMG_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_TMG_SLOW = (
+    "Usually takes 5 to 70 s, up to about 180 s; a call that fails at the source is answered as "
+    "an unbilled 502."
+)
+_TMG_PRICES = (
+    "Prices are as shown by TaylorMade in the store's currency: the price it sells at today and "
+    "the struck price it shows next to it (list_price, null when none is shown), with the site's "
+    "own badges and promotion texts as written; savings are never computed. An item whose price "
+    "the store does not show on the page has null prices with price_hidden and price_message; a "
+    "price for signed-in members is never returned (member_price_shown says the site has one)."
+)
+_TMG_MARKETS = "Markets: country us (default, USD) or gb (the UK store, GBP)."
+_TMG_US = "US store only."
+_TMG_PRICE_FIELDS = (
+    "price, price_max, price_text, list_price, list_price_text, price_hidden, price_message, "
+    "member_price_shown"
+)
+_TMG_GRID_RETURNS = (
+    "sort, site_sort, page, page_size, total, has_more, count, filters, min_price, max_price, "
+    f"items [{{pid, name, url, {_TMG_PRICE_FIELDS}, badges, promotions, colors [{{value, "
+    "name}]}], facets [{id, name, options [{value, label, selected, min_price, max_price}]}], "
+    "sorts, notes"
+)
+_TMG_GROUP = "An item without a price can be a page that groups several products."
+_TMG_FILTER_404 = "A filter value the site did not apply is a charged 404."
+_TMG_COUNTRY = _lit(
+    "country",
+    ("us", "gb"),
+    "us (default, taylormadegolf.com, USD) or gb (taylormadegolf.co.uk, GBP).",
+)
+_TMG_US_COUNTRY = _lit("country", ("us",), "us (default): the US store.")
+_TMG_PID = Param(
+    "pid",
+    "Optional[str]",
+    positional=True,
+    doc=(
+        "A product id: items[].pid of search or category, or the id that ends a product link "
+        "(e.g. DW-TC416)."
+    ),
+)
+_TMG_GRID: tuple[Param, ...] = (
+    _lit(
+        "sort",
+        ("price_asc", "price_desc"),
+        "price_asc or price_desc (omit for the site's own order).",
+    ),
+    _int("page", "Page number (24 items per page, the site's own page size; default 1, up to 60)."),
+    Param(
+        "filters",
+        "Optional[dict[str, Union[str, float, list[Union[str, float]]]]]",
+        doc=(
+            "The site's own filters: facets[].id of an answer -> one of its "
+            "facets[].options[].value as returned, or a list of them, up to 10 (e.g. "
+            "{'tm_player_type': 'Game Improvement'}, {'tm_enrich_hand': 'Left'}). Up to 6 "
+            "filters. Each list offers its own."
+        ),
+    ),
+    _float(
+        "min_price",
+        "Lowest price in the store's currency (the price facet's options carry min_price / "
+        "max_price).",
+    ),
+    _float("max_price", "Highest price in the store's currency."),
+    _TMG_COUNTRY,
+)
+
+_TAYLORMADE_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="taylormade_search",
+        namespace="taylormade",
+        method="search",
+        http="POST",
+        path="/api/v1/taylormade/search",
+        summary=(
+            f"The results of the search box for the words typed on {_TMG_SITE} 24 items per page "
+            "with the site's total, its own filters (price band, color, size and more) and its "
+            "price sorts. TaylorMade answers some words with one of its own pages (e.g. tp5 or "
+            "headcover): landing_url names it and its items are returned; with a sort, filter, "
+            "price band or later page such a search is a charged 404 that names the page to send "
+            f"to category. {_TMG_FILTER_404} {_TMG_GROUP} {_TMG_MARKETS} Returns store, country, "
+            f"language, currency, query, landing_url, {_TMG_GRID_RETURNS}. {_TMG_PRICES} "
+            f"{_TMG_SLOW} {_TMG_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Words typed into the site's search box, e.g. spider putter.",
+            ),
+            *_TMG_GRID,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="taylormade_category",
+        namespace="taylormade",
+        method="category",
+        http="POST",
+        path="/api/v1/taylormade/category",
+        summary=(
+            "One category page by its path (e.g. /drivers/, /irons/ or /putters/, as breadcrumbs "
+            f"link them) or link on {_TMG_SITE} 24 items per page with the site's total, its "
+            "filters (family, player type, hand, flex, price band, sale and more) and its price "
+            f"sorts. {_TMG_FILTER_404} {_TMG_GROUP} {_TMG_MARKETS} Returns store, country, "
+            f"language, currency, path, url, title, {_TMG_GRID_RETURNS}. {_TMG_PRICES} A path "
+            f"without a product list is a charged 404. {_TMG_SLOW} {_TMG_BILL}"
+        ),
+        params=(
+            Param(
+                "path",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A category path as breadcrumbs and the site's menu link it (e.g. /irons/, "
+                    "/putters/, /balls-core/)."
+                ),
+            ),
+            _str(
+                "url",
+                "Or a category link on a TaylorMade store, such as landing_url of a search (its "
+                "store picks the country).",
+            ),
+            *_TMG_GRID,
+        ),
+        one_of=(("path", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="taylormade_product",
+        namespace="taylormade",
+        method="product",
+        http="POST",
+        path="/api/v1/taylormade/product",
+        summary=(
+            f"One product as its page gives it on {_TMG_SITE} Price and struck price, the site's "
+            "stock text, its stock choices (hand, shaft, flex, loft, color, size), the "
+            "custom-build choices with the upcharge shown next to each (e.g. a shaft), badges, "
+            "loyalty points and the rating line (US store). Upcharges are returned as shown (e.g. "
+            "420 and +$420.00) and never added into a price; custom_options can be empty. Unit "
+            f"counts, stock per variant and store stock are not offered. {_TMG_MARKETS} Returns "
+            "store, country, language, currency, requested, redirected, pid, master_id, name, "
+            f"brand, url, {_TMG_PRICE_FIELDS}, availability, available, badges, loyalty_points, "
+            "breadcrumbs [{name, url}], options [{id, name, values [{value, name, selected, "
+            "selectable}]}], custom_options [{name, values [{name, upcharge, upcharge_text}]}], "
+            f"rating {{average, count}}, notes. {_TMG_PRICES} A product the store does not offer "
+            f"is a charged 404. {_TMG_SLOW} {_TMG_BILL}"
+        ),
+        params=(
+            _TMG_PID,
+            _str("url", "Or a product link on a TaylorMade store (its store picks the country)."),
+            _TMG_COUNTRY,
+        ),
+        one_of=(("pid", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="taylormade_reviews",
+        namespace="taylormade",
+        method="reviews",
+        http="POST",
+        path="/api/v1/taylormade/reviews",
+        summary=(
+            f"The first 8 reviews of a product, in the site's order, on {_TMG_SITE} With the "
+            "site's own totals: total ratings, listed reviews, average, rating distribution and "
+            "recommendation counts. Later pages of reviews are not available. Reviewer names, "
+            f"nicknames, ids and locations are never returned. {_TMG_US} Returns store, country, "
+            "language, currency, requested, count, name, review_product_id, total_reviews, "
+            "listed_reviews, average_rating, rating_distribution, recommended_count, "
+            "not_recommended_count, reviews [{id, rating, rating_max, title, text, submitted_at, "
+            "recommended, product_reviewed, language, helpful_votes, unhelpful_votes, "
+            "verified_purchaser, incentivized, syndicated, secondary_ratings, photo_count, "
+            "brand_response {text, date}, pros, cons, loyalty_points_badge}], notes. A product "
+            f"the store does not offer is a charged 404. {_TMG_SLOW} {_TMG_BILL}"
+        ),
+        params=(
+            _TMG_PID,
+            _str("url", "Or a product link on the US store."),
+            _TMG_US_COUNTRY,
+        ),
+        one_of=(("pid", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="taylormade_suggestions",
+        namespace="taylormade",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/taylormade/suggestions",
+        summary=(
+            f"What the search box suggests for the words typed so far on {_TMG_SITE} Up to 3 "
+            "products with their ids, and the searches it proposes. The box shows no prices, and "
+            "nothing for fewer than 3 characters (a shorter query is an uncharged 400). "
+            f"{_TMG_US} Returns store, country, language, currency, query, count, product_count, "
+            f"term_count, products [{{pid, name, url}}], terms, notes. {_TMG_SLOW} {_TMG_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc=(
+                    "Words typed into the search box so far, e.g. spider (at least 3 characters: "
+                    "the box suggests nothing for less)."
+                ),
+            ),
+            _TMG_US_COUNTRY,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -92482,6 +92716,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_YETI_ENDPOINTS,
     *_SHARKNINJA_ENDPOINTS,
     *_TITLEIST_ENDPOINTS,
+    *_TAYLORMADE_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -99563,6 +99798,7 @@ NAMESPACES: tuple[str, ...] = (
     "yeti",
     "sharkninja",
     "titleist",
+    "taylormade",
 )
 
 

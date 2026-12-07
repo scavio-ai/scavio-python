@@ -27869,3 +27869,210 @@ def test_gap18_titleist_docstrings_state_the_credits(module):
             "Titleist (www.titleist.com and the brand's own stores in Canada, the UK, Germany, "
             "Japan and Korea)"
         ) in doc, method
+
+
+# --- 2026-12-07: taylormade (taylormadegolf.com + its UK store) ---
+
+TMG = ("search", "category", "product", "reviews", "suggestions")
+TMG_ONE_OF = {
+    "category": (("path", "url"),),
+    "product": (("pid", "url"),),
+    "reviews": (("pid", "url"),),
+}
+
+
+def test_taylormade_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 180 s timeout floor, one_of, copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "taylormade"}
+    assert sorted(eps) == sorted(TMG)
+    for method, ep in eps.items():
+        assert ep.key == f"taylormade_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/taylormade/{method}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == 180.0, ep.key
+        assert tuple(tuple(g) for g in ep.one_of) == TMG_ONE_OF.get(method, ()), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        ai = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|"
+            r"dataset|data sets?|machine learning)\b"
+        )
+        assert not re.search(ai, text), ep.key
+        for word in (
+            "official",
+            "affiliat",
+            "bargain",
+            "you save",
+            "cheap",
+            "real price",
+            "real-time",
+            "real time",
+            "upstream",
+            "monitor",
+            "mining",
+            "timeout",
+            "allow 180",
+            "browser",
+            "render",
+            "cookie",
+            "proxy",
+            "shopify",
+            "salesforce",
+            "demandware",
+            "scrape.do",
+            "https://",
+            "canada",
+            "korea",
+        ):
+            assert word not in text, (ep.key, word)
+        assert (
+            "taylormade's own online store (taylormadegolf.com and taylormadegolf.co.uk). scavio "
+            "fetches the public page on request."
+        ) in text, ep.key
+        assert "usually takes 5 to 70 s, up to about 180 s" in text, ep.key
+        assert "answered as an unbilled 502" in text, ep.key
+        assert "failed calls and refused inputs are not charged; a not-found is charged" in text
+        if method in ("search", "category", "product"):
+            assert "prices are as shown by taylormade" in text, ep.key
+            assert "savings are never computed" in text, ep.key
+            assert "a price for signed-in members is never returned" in text, ep.key
+        else:
+            assert "us store only." in text, ep.key
+    for method in ("search", "category"):
+        grid = eps[method].summary
+        assert "24 items per page" in grid, method
+        assert (
+            "items [{pid, name, url, price, price_max, price_text, list_price, list_price_text, "
+            "price_hidden, price_message, member_price_shown, badges, promotions, colors [{value, "
+            "name}]}], facets [{id, name, options [{value, label, selected, min_price, "
+            "max_price}]}], sorts, notes"
+        ) in grid, method
+        assert "A filter value the site did not apply is a charged 404" in grid, method
+    assert "a charged 404 that names the page to send to category" in eps["search"].summary
+    assert "A path without a product list is a charged 404" in eps["category"].summary
+    product = eps["product"].summary
+    assert "never added into a price; custom_options can be empty" in product
+    assert "Unit counts, stock per variant and store stock are not offered" in product
+    assert "custom_options [{name, values [{name, upcharge, upcharge_text}]}]" in product
+    reviews = eps["reviews"].summary
+    assert "Later pages of reviews are not available" in reviews
+    assert "Reviewer names, nicknames, ids and locations are never returned" in reviews
+    assert "a shorter query is an uncharged 400" in eps["suggestions"].summary
+
+
+def test_taylormade_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "taylormade"}
+    both = 'Optional[Literal["us", "gb"]]'
+    us = 'Optional[Literal["us"]]'
+    grid = {
+        "sort": 'Optional[Literal["price_asc", "price_desc"]]',
+        "page": "Optional[int]",
+        "filters": "Optional[dict[str, Union[str, float, list[Union[str, float]]]]]",
+        "min_price": "Optional[float]",
+        "max_price": "Optional[float]",
+        "country": both,
+    }
+    ref = {"pid": "Optional[str]", "url": "Optional[str]"}
+    want = {
+        "search": {"query": "str", **grid},
+        "category": {"path": "Optional[str]", "url": "Optional[str]", **grid},
+        "product": {**ref, "country": both},
+        "reviews": {**ref, "country": us},
+        "suggestions": {"query": "str", "country": us},
+    }
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert all(p.wire_field == p.name for p in ep.params), method
+        required = ["query"] if "query" in params else []
+        assert [p.name for p in ep.required_params] == required, method
+    assert [p.name for p in eps["category"].positional_optional_params] == ["path"]
+    for method in ("product", "reviews"):
+        assert [p.name for p in eps[method].positional_optional_params] == ["pid"], method
+
+
+TMG_PID = "DW-TC438"
+TMG_URL = "https://www.taylormadegolf.com/Qi4D-LS-Driver/DW-TC438.html"
+TMG_CAT_URL = "https://www.taylormadegolf.co.uk/drivers/"
+TMG_GRID = {
+    "sort": "price_asc",
+    "page": 2,
+    "filters": {"refinementColor": ["Black", "White"], "tm_comfil_size": '34"'},
+    "min_price": 200,
+    "max_price": 399.99,
+    "country": "gb",
+}
+TMG_WIRE = [
+    ("search", ("spider",), {}, {"query": "spider"}),
+    ("search", ("spider",), TMG_GRID, {"query": "spider", **TMG_GRID}),
+    ("category", ("/irons/",), {}, {"path": "/irons/"}),
+    ("category", ("/irons/",), TMG_GRID, {"path": "/irons/", **TMG_GRID}),
+    ("category", (), {"url": TMG_CAT_URL}, {"url": TMG_CAT_URL}),
+    ("product", (TMG_PID,), {}, {"pid": TMG_PID}),
+    ("product", ("DW-TC893",), {"country": "gb"}, {"pid": "DW-TC893", "country": "gb"}),
+    ("product", (), {"url": TMG_URL}, {"url": TMG_URL}),
+    ("reviews", (TMG_PID,), {"country": "us"}, {"pid": TMG_PID, "country": "us"}),
+    ("reviews", (), {"url": TMG_URL}, {"url": TMG_URL}),
+    ("suggestions", ("putter",), {}, {"query": "putter"}),
+]
+
+
+def test_taylormade_every_endpoint_has_a_wire_case():
+    assert {row[0] for row in TMG_WIRE} == set(TMG)
+
+
+@pytest.mark.parametrize(("own", "sent"), [(None, 180.0), (10.0, 180.0), (300.0, 300.0)])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), TMG_WIRE)
+def test_taylormade_wire(method, args, kwargs, body, own, sent, monkeypatch):
+    """Body on the wire, sync and async; the 180 s floor never lowers a longer timeout."""
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    config = {} if own is None else {"timeout": own}
+    getattr(ScavioClient(api_key="sk_test", **config).taylormade, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.taylormade, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/taylormade/{method}", body, sent)] * 2
+
+
+def test_taylormade_requires_and_one_of():
+    tm = ScavioClient(api_key="sk_test").taylormade
+    with pytest.raises(TypeError):
+        tm.search()
+    with pytest.raises(TypeError):
+        tm.suggestions()
+    with pytest.raises(TypeError):
+        tm.search("spider", "price_asc")  # sort is keyword-only
+    with pytest.raises(TypeError):
+        tm.product(TMG_PID, "gb")  # country is keyword-only
+    for call in (tm.category, tm.product, tm.reviews):
+        with pytest.raises(ScavioError):
+            call()
+        with pytest.raises(ScavioError):
+            call("x", url=TMG_URL)
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_taylormade_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_TaylormadeNamespace", None) or mod._AsyncTaylormadeNamespace
+    for method in TMG:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method

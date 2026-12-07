@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 284 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 284 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -211,6 +211,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | YETI Search, Categories, Products, Variants, Suggestions, Reviews and Stores (7 endpoints) | Yes | No | No | No |
 | SharkNinja Search, Categories, Products, Variants, Suggestions and Reviews (6 endpoints) | Yes | No | No | No |
 | Titleist Search, Categories, Products, Variants, Suggestions and Fitters (6 endpoints) | Yes | No | No | No |
+| TaylorMade Search, Categories, Products, Reviews and Suggestions (5 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -14185,6 +14186,91 @@ fitter locator listed 34 fitting locations, led by a Titleist Fitting
 Center in Chicago 3.1 miles away with 12 fitting event dates. Failed
 calls and refused inputs are not charged; a not-found is charged.
 
+### 239. Golf -- TaylorMade search, categories, products, reviews and suggestions
+
+TaylorMade's own online store (taylormadegolf.com and its UK store,
+taylormadegolf.co.uk). Scavio fetches the public page on request.
+`search`, `category` and `product` answer on both stores: `country`
+`us` (the default, USD) and `gb` (GBP). `reviews` and `suggestions`
+answer on the US store only. Other TaylorMade stores are not offered.
+`search` returns the site's search results for the words typed and
+`category` one category page by `path` (such as `/drivers/` or
+`/irons/`, as breadcrumbs link it) or link, both 24 items a page
+(`page` 1 to 60): the site's total, its own filters in `facets` (no
+per-option counts) and its price sorts (`price_asc`, `price_desc`; omit
+`sort` for the site's own order). `filters` is a dict of `facets[].id`
+to one `facets[].options[].value` or a list of them, exactly as
+returned, up to 6 (for example `{"tm_player_type": "Game
+Improvement"}`); a price band goes in `min_price` and `max_price`. A
+filter value the site did not apply is a charged 404. Some words (such
+as `tp5` or `headcover`) lead to one of TaylorMade's own pages: a plain
+search returns its items with that page in `landing_url`; with a sort,
+filter, price band or later page it is a charged 404 that names the
+page to send to `category`. An item without a price can be a page that
+groups several products. `product` by `pid` or link gives the price and
+the struck price as shown by TaylorMade, the site's stock text, its
+choices (hand, shaft, flex, loft, color, size), the custom-build
+choices with the upcharge shown next to each, such as `420` and
+`+$420.00`, never added into a price (the list can be empty), badges,
+loyalty points and, on the US store, the rating line. Scavio computes
+no saving. An item whose price the store does not show on the page has
+null prices with `price_hidden` and the text it shows in
+`price_message`; prices for signed-in members are never returned. Unit
+counts, stock per variant and store stock are not offered. `reviews`
+gives the first 8 reviews in the site's order with its totals (average,
+distribution, recommendation counts); later pages are not available and
+reviewer names are never returned. `suggestions` gives up to 3 products
+and the searches the search box proposes for 3 or more characters (a
+shorter query is an uncharged 400), without prices. Namespace
+`taylormade`, 5 endpoints: `search`, `category`, `product`, `reviews`,
+`suggestions`. Credits: 1 per call on every endpoint and market. Calls
+usually take 5 to 70 s, up to about 180 s: every method raises the
+request timeout to at least 180s and never lowers a longer one. See the
+[TaylorMade API
+page](https://scavio.dev/taylormade-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/taylormade-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+tm = client.taylormade
+found = tm.search("spider", sort="price_asc", filters={"tm_comfil_size": '34"'})["data"]
+print(found["total"], found["has_more"], [f["id"] for f in found["facets"]])
+for item in found["items"][:3]:
+    print(item["pid"], item["name"], item["price"], item["list_price"], item["price_hidden"])
+irons = tm.category("/irons/", sort="price_desc", filters={"tm_player_type": "Game Improvement"})["data"]
+print(irons["total"], [(i["name"], i["price"], i["list_price"], i["badges"]) for i in irons["items"]])
+driver = tm.product("DW-TC438")["data"]
+print(driver["name"], driver["price"], driver["availability"], driver["rating"], driver["loyalty_points"])
+for option in driver["custom_options"]:
+    extra = [(v["name"], v["upcharge_text"]) for v in option["values"] if v["upcharge_text"]]
+    if extra:
+        print(option["name"], extra[:2])
+# UK store: the same method with country="gb" (GBP).
+uk = tm.product("DW-TC893", country="gb")["data"]
+print(uk["currency"], uk["price"], uk["price_text"])
+reviews = tm.reviews("DW-TC441")["data"]
+print(reviews["total_reviews"], reviews["average_rating"], reviews["rating_distribution"])
+hints = tm.suggestions("putter")["data"]
+print([p["name"] for p in hints["products"]], hints["terms"])
+```
+
+Captured in December 2026: "spider" on taylormadegolf.com, filtered to
+the 34" size and sorted by price from low to high, held 25 products,
+led by Spider Ghost White at $249.99. The /irons/ category, filtered to
+"Game Improvement" and sorted by price from high to low, listed 6 sets,
+led by Qi Max Irons at $1,099.99; Qi Irons read $899.99 next to a
+struck $999.99, with the site's "SALE" badge. The Qi4D LS Driver
+(DW-TC438) read $649.99, "In Stock", rated 4.8 from 120 ratings, with
+73 of its 98 shaft models showing an upcharge such as "+$420.00". The
+Qi4D Driver (DW-TC441) had 604 reviews with an average of 4.89, 566 of
+them five stars. On the UK store, the Kalea Gold Spider S Putter
+(DW-TC893) read £249.00. The search box suggested 3 products and 2
+searches for "putter". Failed calls and refused inputs are not charged;
+a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -14510,6 +14596,7 @@ Scavio works with popular AI/LLM frameworks:
 | YETI (`yeti`) | `search`, `category`, `product`, `variant`, `suggestions`, `reviews`, `stores`; yeti.com and yeti.ca, the brand's own store; `search`, `category`, `product`, `variant` and `suggestions` in `us` (the default, USD, `language` `en` or `es`) and `ca` (CAD, `language` `en` or `fr`); `reviews` and `stores` US only; prices as shown by YETI (Scavio computes no saving; members-only items carry no price); `search` and `category` 32 a page, up to 60 pages, the site's 5 sorts and its facets with counts, `filters` as a dict of `facets[].id` to a value or a list, up to 6, plus `min_price` / `max_price`; `product` by `pid` or `url` with every color and size; `variant` by `variant_id` or `master_id` with `color` / `size`: UPC and the site's own stock status, no unit counts; `suggestions` related searches and top products; `reviews` the newest 8 with the site's totals; `stores` YETI's own stores or one `store_id` with its published phone and hours; timeout raised to at least 180s on `search`, `category` and `reviews` | 1 each |
 | SharkNinja (`sharkninja`) | `search`, `category`, `product`, `variant`, `suggestions`, `reviews`; sharkninja.com and its country stores, Shark and Ninja on one site; `search`, `category`, `product`, `variant` and `suggestions` in `us` (the default, USD), `ca` (CAD, `language` `en` or `fr`), `gb` (GBP), `de` (EUR), `fr` (EUR), `pl` (PLN) and `mx` (MXN), each in its own language; `reviews` US only; prices as shown by SharkNinja (Scavio computes no saving; members-only items carry no price); `search` and `category` 16 a page, up to 60 pages, the site's sorts per store and its facets (no per-option counts), `brand` (`shark` or `ninja`), `filters` as a dict of `facets[].id` to a value or a list, up to 6 with `brand`, plus `min_price` / `max_price`; `product` by `pid` or `url` with every color and its price and the page's 8 reviews, no stock; `variant` by `variant_id`: the site's own stock flag and message and the back-in-stock date as shown, no unit counts or UPCs; `suggestions` top products, categories and popular searches; `reviews` the first 8 with the site's totals and up to 50 photo reviews; timeout raised to at least 180s on `reviews` | 1 each |
 | Titleist (`titleist`) | `search`, `category`, `product`, `variant`, `suggestions`, `fitters`; titleist.com and the brand's own stores; `search`, `category`, `product`, `variant` and `suggestions` in `us` (the default, USD), `ca` (CAD), `gb` (GBP), `de` (EUR), `jp` (JPY) and `kr` (KRW), each with its own catalog and language; `fitters` in `us`, `ca` and `gb` only; prices as shown by Titleist with the unit it writes, such as `/dozen` (Scavio computes no saving; members-only items carry no price figure, only the price text); `search` 12 and `category` 24 a page, up to 50 pages, the site's facets with counts and its sorts (on `search` only in `ca`, `gb` and `de`), `filters` as a dict of `facets[].id` to a value or a list, up to 6, plus `min_price` / `max_price` together; `product` by `pid` or `url` with every color, size, hand and play number and its availability, and club build choices with their upcharges as shown, never added into a price; `variant` by `variant_id` or `master_id` with `options`: that selection's own price and the site's stock status, no unit counts; `suggestions` top products with their price text and term lists; `fitters` by `location` or `zip`: fitting centers, partners and events near it with address, distance, features and event dates, no contacts; no reviews, store stock or images | 1 each |
+| TaylorMade (`taylormade`) | `search`, `category`, `product`, `reviews`, `suggestions`; taylormadegolf.com and its UK store; `search`, `category` and `product` in `us` (the default, USD) and `gb` (GBP); `reviews` and `suggestions` US only; prices and struck prices as shown by TaylorMade (Scavio computes no saving; hidden prices are null with `price_hidden`, member prices are never returned); `search` and `category` 24 a page, up to 60 pages, sorts `price_asc` and `price_desc`, the site's facets (no per-option counts), `filters` as a dict of `facets[].id` to a value or a list, up to 6, plus `min_price` / `max_price`; `landing_url` when a search leads to one of the site's own pages; `product` by `pid` or `url` with the site's stock text, its choices and the custom-build choices with their upcharges as shown, never added into a price; `reviews` the first 8 with the site's totals, no reviewer names; `suggestions` up to 3 products and the proposed searches for 3 or more characters, no prices; no unit counts, variant stock or store stock | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -14518,6 +14605,21 @@ Scavio works with popular AI/LLM frameworks:
 Every method's full parameter list is available inline in your editor (typed
 keyword arguments with docstrings). See the [API docs](https://scavio.dev/docs?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
 for field-level details.
+
+### Changed in 0.123.0
+
+- **New namespace** (sync and async), 5 endpoints: `taylormade`
+  (TaylorMade: search, category, product, reviews, suggestions; 1
+  credit each). taylormadegolf.com and its UK store: `search`,
+  `category` and `product` in the US and the UK, `reviews` and
+  `suggestions` in the US. Prices and struck prices as shown by
+  TaylorMade; `search` and `category` return the site's facets and take
+  its price sorts and its own `filters`; `product` gives the site's
+  stock text, its choices and the custom-build choices with their
+  upcharges as shown (no unit counts); `reviews` gives the first 8
+  reviews with the site's totals (no reviewer names). The request
+  timeout is raised to at least 180s on every `taylormade` endpoint. No
+  other method changed.
 
 ### Changed in 0.122.0
 
