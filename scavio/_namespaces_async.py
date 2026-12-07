@@ -280,6 +280,7 @@ __all__ = [
     "_AsyncHarleydavidsonNamespace",
     "_AsyncStoneislandNamespace",
     "_AsyncLouisvuittonNamespace",
+    "_AsyncSupremeNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -52037,3 +52038,67 @@ class _AsyncLouisvuittonNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("louisvuitton_stores", {"state": state, "city": city}, extra)
+
+class _AsyncSupremeNamespace:
+    """Supreme (the brand's online stores in the US, the EU, the UK and Japan): catalog, product and stores endpoints; no site search: catalog lists a store whole or by category, with a keyword filter; prices as shown by Supreme in the store's currency, sizes with their availability, and the brand's shops worldwide. 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def catalog(
+        self,
+        *,
+        market: Optional[Literal["us", "eu", "uk", "jp"]] = None,
+        category: Optional[Literal["all", "new", "sale", "jackets", "shirts", "tops-sweaters", "sweatshirts", "pants", "shorts", "t-shirts", "hats", "bags", "accessories", "shoes", "skate"]] = None,
+        keyword: Optional[str] = None,
+        limit: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """What one of Supreme's online stores lists, whole or by category: each item with its price, the store's new and sold-out flags, and which sizes are available. Each color is its own item. The site has no search: keyword filters this one list. There are no pages. The answer is a snapshot of the page at that moment. Markets: us (USD), eu (EUR, as shown in Germany), uk (GBP) and jp (JPY); each is that store's own items, prices and availability. Scavio fetches the public page on request. Returns store, market, language, currency, category, keyword, url, catalog_total, total, count, items [{handle, name, color, style, category, url, price, was_price, on_sale, is_new, sold_out, image, sizes [{size, available}]}], categories [{category, count}], notes. Prices are as shown by Supreme in the store's currency. An empty category is a charged empty list. When the online store is closed, in a queue or behind a waiting page, the answer is an uncharged 503: try again later. The client raises it at once and does not repeat the call. Usually takes 1 to 6 s, sometimes about 25 s, up to about 120 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            market: us (default, USD), eu (EUR), uk (GBP) or jp (JPY).
+            category: One category of the store's menu (default all).
+            keyword: Keeps the items of this one list that match, e.g. box logo: each word must start a word of the name, color, style code or category. A filter, not a site search.
+            limit: The most items to return, 1 to 500 (default: every match).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("supreme_catalog", {"market": market, "category": category, "keyword": keyword, "limit": limit}, extra)
+
+    async def product(
+        self,
+        handle: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        market: Optional[Literal["us", "eu", "uk", "jp"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One item of Supreme's online store by its handle or link: price, description, images, and every size with its availability, SKU and barcode. The site gives no unit counts and has no reviews. The answer is a snapshot of the page at that moment. Markets: us (USD), eu (EUR, as shown in Germany), uk (GBP) and jp (JPY); each is that store's own items, prices and availability. Scavio fetches the public page on request. Returns store, market, language, currency, handle, name, color, style, category, url, price, was_price, on_sale, is_new, sold_out, description, sizes [{size, available, price, was_price, sku, barcode}], images, notes. Prices are as shown by Supreme in the store's currency. Handles differ per market; the colors of one design share its style code. An item that is gone is a charged 404. When the online store is closed, in a queue or behind a waiting page, the answer is an uncharged 503: try again later. The client raises it at once and does not repeat the call. Usually takes 1 to 6 s, sometimes about 25 s, up to about 120 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            handle: items[].handle of catalog, from the same market. Send handle or url, not both.
+            url: A product link (items[].url of catalog). Its store picks the market.
+            market: The store of the handle: us (default), eu, uk or jp. Not needed with url; when sent, it must be the same store.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("supreme_product", {"handle": handle, "url": url, "market": market}, extra)
+
+    async def stores(
+        self,
+        *,
+        city: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Supreme's own shops worldwide with address, position, phone and hours. Product stock in a shop is not available. Scavio fetches the public page on request. Returns store, city, total, count, stores [{store_id, name, address, latitude, longitude, phone, hours}], notes. When the site is behind a waiting page, the answer is an uncharged 503: try again later. The client raises it at once and does not repeat the call. Usually takes 1 to 6 s, sometimes about 25 s, up to about 120 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            city: Part of the shop name or address, e.g. Seoul. Default: every shop.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("supreme_stores", {"city": city}, extra)

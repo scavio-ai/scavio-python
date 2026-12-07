@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any, Optional
+from typing import Any, Optional, Sequence
 
 from ._exceptions import ScavioError
 from ._extract import ExtractNamespace
@@ -233,6 +233,7 @@ from ._namespaces_sync import (
     _StoneislandNamespace,
     _StreeteasyNamespace,
     _SupplyhouseNamespace,
+    _SupremeNamespace,
     _SweetwaterNamespace,
     _TackledirectNamespace,
     _TargetNamespace,
@@ -611,12 +612,17 @@ class ScavioClient:
         self.harleydavidson = _HarleydavidsonNamespace(self)
         self.stoneisland = _StoneislandNamespace(self)
         self.louisvuitton = _LouisvuittonNamespace(self)
+        self.supreme = _SupremeNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------
 
     def _post(
-        self, path: str, body: dict[str, Any], timeout: Optional[float] = None
+        self,
+        path: str,
+        body: dict[str, Any],
+        timeout: Optional[float] = None,
+        no_retry: Sequence[int] = (),
     ) -> dict[str, Any]:
         return sync_request(
             "POST",
@@ -625,7 +631,7 @@ class ScavioClient:
             base_url=self._base_url,
             timeout=timeout if timeout is not None else self._timeout,
             rate_limiter=self._rate_limiter,
-            retry=self._retry,
+            retry=self._retry.without(no_retry) if no_retry else self._retry,
             json=body,
         )
 
@@ -674,7 +680,7 @@ class ScavioClient:
             return self._get(endpoint.path)
         body = build_body(endpoint, values, extra)
         timeout = endpoint.timeout_for(body, self._timeout)
-        return self._post(endpoint.path, body, timeout)
+        return self._post(endpoint.path, body, timeout, endpoint.no_retry)
 
     # -- convenience -------------------------------------------------------
 

@@ -6,7 +6,7 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 284 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 284 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
 > One API key, 60 data sources, 355 endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
@@ -215,6 +215,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Harley-Davidson Search, Categories and Products (3 endpoints) | Yes | No | No | No |
 | Stone Island Search, Categories, Products, Store Availability and Stores (6 endpoints) | Yes | No | No | No |
 | Louis Vuitton Categories, Products and US Stores (4 endpoints) | Yes | No | No | No |
+| Supreme Catalog, Products and Shops (3 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -333,7 +334,8 @@ client.google.search("openai", **{"some_new_param": "value"})
 
 The client automatically retries transient failures (HTTP 429 and 5xx, plus
 network/timeout errors) with exponential backoff, jitter, and `Retry-After`
-support. Configure or disable it with `max_retries`.
+support. Configure or disable it with `max_retries`. One exception: a 503 from
+`supreme` means try again later and is raised at once.
 
 
 
@@ -14524,6 +14526,84 @@ New York State. In France, the Mocassin Major (1AL23Y) in "Noir" read
 1 000,00€. Failed calls and refused inputs are not charged; a not-found
 is charged.
 
+### 243. Streetwear -- Supreme catalog, products and shops
+
+Supreme's online stores and its own shops. Scavio fetches the public
+page on request. The site has no search: `catalog` lists what one store
+shows at that moment, whole or by `category`, and `product` reads one
+item. Four stores, by `market`: `us` (the default, USD), `eu` (EUR,
+prices and availability as shown in Germany), `uk` (GBP) and `jp` (JPY;
+the store is set to Japanese, product names and most text are in
+English). `catalog` is a snapshot: each color is its own item with its
+price, the store's new and sold-out flags and its sizes with their
+availability. `keyword` is a filter over that one list, not a site
+search: each word must start a word of the name, color, style code or
+category. `limit` caps the items returned (1 to 500); there are no
+pages. A category can be empty (`sale`, `shorts` and `t-shirts` at
+times): that is a charged empty list. `product` takes a `handle` from
+`catalog` (with the same `market`) or a product `url`, not both, and
+gives the description, images and every size with its availability,
+price, SKU and barcode. Handles differ per market; the colors of one
+design share `style`. Prices are as shown by Supreme; `was_price` is
+null when the store gives none. There are no unit counts. `stores`
+lists the brand's shops worldwide with address, phone and hours, by
+`city`. When the online store is closed, in a queue or behind a waiting
+page, the API answers an uncharged 503: try again later. The client
+raises it at once as `ScavioAPIError` (`status_code` 503) and, unlike
+on other namespaces, does not retry it. Shop stock, reviews, price
+history, cart and checkout are not offered. Namespace `supreme`, 3
+endpoints: `catalog`, `product`, `stores`. Credits: 1 per call on every
+endpoint and market. Calls usually take 1 to 6 s, sometimes about 25 s:
+every method raises the request timeout to at least 120s and never
+lowers a longer one. See the [Supreme API
+page](https://scavio.dev/supreme-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/supreme-catalog?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioAPIError, ScavioClient
+
+client = ScavioClient()
+supreme = client.supreme
+
+try:
+    hats = supreme.catalog(category="hats")["data"]
+except ScavioAPIError as err:
+    if err.status_code != 503:
+        raise
+    raise SystemExit("The online store is closed or behind a waiting page: try again later.")
+
+print(hats["catalog_total"], hats["total"], hats["categories"])
+for item in hats["items"][:3]:
+    sizes = [s["size"] for s in item["sizes"] if s["available"]]
+    print(item["name"], item["color"], item["price"], item["sold_out"], sizes)
+
+# keyword filters the list of this one answer
+logo = supreme.catalog(keyword="box logo", limit=20)["data"]
+print(logo["total"], [(i["style"], i["name"], i["color"]) for i in logo["items"]])
+
+if hats["items"]:
+    hat = supreme.product(hats["items"][0]["handle"])["data"]
+    print(hat["name"], hat["price"], hat["description"])
+    for s in hat["sizes"]:
+        print(s["size"], s["available"], s["sku"], s["barcode"])
+
+# Japan: its own items, handles and prices (JPY).
+jp = supreme.catalog(market="jp", category="jackets")["data"]
+print(jp["currency"], jp["catalog_total"], jp["total"])
+
+shops = supreme.stores(city="Seoul")["data"]
+print(shops["count"], [(s["name"], s["phone"], s["hours"]) for s in shops["stores"]])
+```
+
+Captured on December 7, 2026: the US store listed 189 items, among them
+34 accessories, 32 pants, 30 bags and 29 hats. It listed 19
+sweatshirts; the first 10 were $168 each and sold out. The Japanese
+store listed 246 items; the Facemask Cordura Down Puffer Jacket (J64)
+in purple read 73,700 yen, with all five sizes available. The shop list
+held 19 shops, two of them in Seoul. Failed calls and refused inputs
+are not charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -14853,6 +14933,7 @@ Scavio works with popular AI/LLM frameworks:
 | Harley-Davidson (`harleydavidson`) | `search`, `category`, `product`; Harley-Davidson's online store (riding gear, clothing, parts and accessories); all three in `us` (the default, USD), `ca` (CAD, `language` `en` or `fr`) and `de` (EUR, German); prices as shown by Harley-Davidson (Scavio computes no saving); `search` and `category` 48 a page, up to 200 pages, sorts `relevance`, `price_asc`, `price_desc` and `top_rated`, the site's facets with counts, `filters` as a dict of `facets[].id` to a value or a list, up to 6, and up to 60 category codes; `category` by code or `url`; no motorcycles in the lists; `product` by `product_id` or `url` with each size, fit and color, its own price and `online_units` (null for sizes offered for dealer pickup only), backorder and preorder flags, shipping and dealer pickup estimates as written; no dealers, dealer stock, fitment or review text | 1 each |
 | Stone Island (`stoneisland`) | `search`, `category`, `categories`, `product`, `store_availability`, `stores`; Stone Island's online store; the first four in `us` (the default, USD), `gb` (GBP), `de` (EUR, German), `jp` (JPY, Japanese), `kr` (KRW, Korean), `au` (AUD), `ch` (CHF), `se` (SEK) and `pl` (PLN); prices as shown by Stone Island (the site shows no earlier price); `search` and `category` 25 a page, up to 100 pages, one item per color, sorts `relevance`, `price_asc` and `price_desc`, `filters` as a dict of `color`, `category`, `style`, `size`, `collection`, `material` or `fit` to a value or a list; `category` by id or `url`; `product` by `product_id` or `url` with each size's price and `online_units`; `store_availability` by `product_id` + `size` or a sku: the stores of `us`, `gb`, `de`, `jp` or `kr` that hold the size, with the site's `units` per store (no outlets; call the store before a trip); `stores` worldwide by `country` or `city`; no reviews, suggestions or images | 1 each |
 | Louis Vuitton (`louisvuitton`) | `categories`, `category`, `product`, `stores`; Louis Vuitton's online store; no keyword search: `categories`, then `category`, then `product`; these three in `us` (the default, USD), `fr` (EUR, French) and `jp` (JPY, Japanese), `stores` US only; prices as shown by Louis Vuitton, null with `price_on_request` when the site shows none; `category` by `url`, 24 a page, up to 100 pages, with the site's total and its `buy_online` flag, no sorts or filters (a category shown in sections gives the first items of each section and a null `total`); `product` by a `url` ending in the SKU with color, material, size, dimensions, details, `sold_online` (not stock) and the other colors and sizes with their prices; `stores` by `state` or `city`; no unit counts, store stock, reviews, suggestions or images | 2 each |
+| Supreme (`supreme`) | `catalog`, `product`, `stores`; Supreme's online stores and its own shops; no site search; `market` `us` (the default, USD), `eu` (EUR, as shown in Germany), `uk` (GBP) or `jp` (JPY); prices as shown by Supreme; `catalog` is a snapshot of one store's list, whole or by `category`, each color its own item with sizes and their availability, `keyword` a filter over that list, optional `limit`, no pages; `product` by `handle` (from the same market) or `url` with every size's availability, SKU and barcode; `stores` worldwide, by `city`; an uncharged 503 (store closed, in a queue or behind a waiting page) means try again later and is not retried; no unit counts, shop stock, reviews or price history | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -14905,6 +14986,16 @@ for field-level details.
   sizes. Prices as shown by Louis Vuitton (null when the site shows
   none); no unit counts. The request timeout is raised to at least 120s
   on every `louisvuitton` endpoint.
+- **New namespace** (sync and async), 3 endpoints: `supreme` (Supreme:
+  catalog, product, stores; 1 credit each). The brand's online stores in
+  the US, the EU, the UK and Japan, and its shops worldwide. The site has
+  no search: `catalog` lists one store whole or by category, as a
+  snapshot, with a keyword filter over that list, and `product` reads one
+  item with every size's availability. Prices as shown by Supreme; no
+  unit counts. The request timeout is raised to at least 120s on every
+  `supreme` endpoint. A 503 there means try again later (the online store
+  is closed, in a queue or behind a waiting page): it is raised at once
+  and not retried.
 - No other method changed.
 
 ### Changed in 0.122.0

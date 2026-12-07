@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any, Optional
+from typing import Any, Optional, Sequence
 
 import httpx
 
@@ -235,6 +235,7 @@ from ._namespaces_async import (
     _AsyncStoneislandNamespace,
     _AsyncStreeteasyNamespace,
     _AsyncSupplyhouseNamespace,
+    _AsyncSupremeNamespace,
     _AsyncSweetwaterNamespace,
     _AsyncTackledirectNamespace,
     _AsyncTargetNamespace,
@@ -606,6 +607,7 @@ class AsyncScavioClient:
         self.harleydavidson = _AsyncHarleydavidsonNamespace(self)
         self.stoneisland = _AsyncStoneislandNamespace(self)
         self.louisvuitton = _AsyncLouisvuittonNamespace(self)
+        self.supreme = _AsyncSupremeNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------
@@ -618,7 +620,11 @@ class AsyncScavioClient:
         return self._http_client
 
     async def _post(
-        self, path: str, body: dict[str, Any], timeout: Optional[float] = None
+        self,
+        path: str,
+        body: dict[str, Any],
+        timeout: Optional[float] = None,
+        no_retry: Sequence[int] = (),
     ) -> dict[str, Any]:
         return await async_request(
             "POST",
@@ -628,7 +634,7 @@ class AsyncScavioClient:
             timeout=timeout if timeout is not None else self._timeout,
             http_client=self._ensure_client(),
             rate_limiter=self._rate_limiter,
-            retry=self._retry,
+            retry=self._retry.without(no_retry) if no_retry else self._retry,
             json=body,
         )
 
@@ -679,7 +685,7 @@ class AsyncScavioClient:
             return await self._get(endpoint.path)
         body = build_body(endpoint, values, extra)
         timeout = endpoint.timeout_for(body, self._timeout)
-        return await self._post(endpoint.path, body, timeout)
+        return await self._post(endpoint.path, body, timeout, endpoint.no_retry)
 
     # -- convenience -------------------------------------------------------
 

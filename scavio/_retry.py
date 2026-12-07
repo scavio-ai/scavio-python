@@ -2,7 +2,8 @@ from __future__ import annotations
 
 import email.utils
 import random
-from dataclasses import dataclass, field
+from collections.abc import Iterable
+from dataclasses import dataclass, field, replace
 from typing import Optional
 
 # Statuses that are safe to retry: rate limiting plus transient server errors.
@@ -26,6 +27,10 @@ class RetryConfig:
     base_delay: float = 0.5
     max_delay: float = 8.0
     retry_statuses: frozenset[int] = field(default=DEFAULT_RETRY_STATUSES)
+
+    def without(self, statuses: Iterable[int]) -> RetryConfig:
+        """The same policy, with ``statuses`` raised at once instead of retried."""
+        return replace(self, retry_statuses=self.retry_statuses - frozenset(statuses))
 
     def should_retry_status(self, status_code: int, attempt: int) -> bool:
         return attempt < self.max_retries and status_code in self.retry_statuses

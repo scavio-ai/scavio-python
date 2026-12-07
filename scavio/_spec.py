@@ -59,6 +59,8 @@ class Endpoint:
         slow_params: Body fields that make one request slow, with the timeout
             (seconds) to raise to when the field is truthy. google.search's
             resolve_goto waits about 2 minutes, at most about 4.
+        no_retry: Statuses raised at once on this endpoint, never retried by the
+            client. supreme's 503 means "try again later", not in a few seconds.
     """
 
     key: str
@@ -73,6 +75,7 @@ class Endpoint:
     credits_note: Optional[str] = None
     min_timeout: Optional[float] = None
     slow_params: Sequence[tuple[str, float]] = ()
+    no_retry: Sequence[int] = ()
 
     def timeout_for(self, body: Mapping[str, Any], client_timeout: float) -> Optional[float]:
         """The raised timeout for this request, or None to keep the client's own."""
@@ -75595,6 +75598,145 @@ _LOUISVUITTON_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-07: Supreme (the brand's online stores: us, eu, uk, jp; its shops; no site search) ======
+# From the API's own request schema and OpenAPI descriptions: 1 credit per call on every endpoint and market. catalog
+# takes market, category, keyword (a filter over that one list) and limit (1 to 500); product takes handle (positional)
+# or url (one_of; the server refuses both together); stores takes city. Timeout floor 120 s on every endpoint. A 503
+# means "try again later" (the store is closed, in a queue or behind a waiting page): no_retry raises it at once.
+
+_SUP_SITE = "Scavio fetches the public page on request."
+_SUP_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_SUP_TIME = "Usually takes 1 to 6 s, sometimes about 25 s, up to about 120 s."
+_SUP_LATER = (
+    "When the online store is closed, in a queue or behind a waiting page, the answer is an "
+    "uncharged 503: try again later. The client raises it at once and does not repeat the call."
+)
+_SUP_SNAPSHOT = "The answer is a snapshot of the page at that moment."
+_SUP_MARKETS = (
+    "Markets: us (USD), eu (EUR, as shown in Germany), uk (GBP) and jp (JPY); each is that "
+    "store's own items, prices and availability."
+)
+_SUP_PRICES = "Prices are as shown by Supreme in the store's currency."
+_SUP_ITEM = (
+    "handle, name, color, style, category, url, price, was_price, on_sale, is_new, sold_out"
+)
+
+_SUPREME_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="supreme_catalog",
+        namespace="supreme",
+        method="catalog",
+        http="POST",
+        path="/api/v1/supreme/catalog",
+        summary=(
+            "What one of Supreme's online stores lists, whole or by category: each item with its "
+            "price, the store's new and sold-out flags, and which sizes are available. Each color "
+            "is its own item. The site has no search: keyword filters this one list. There are no "
+            f"pages. {_SUP_SNAPSHOT} {_SUP_MARKETS} {_SUP_SITE} Returns store, market, language, "
+            "currency, category, keyword, url, catalog_total, total, count, items "
+            f"[{{{_SUP_ITEM}, image, sizes [{{size, available}}]}}], categories [{{category, "
+            f"count}}], notes. {_SUP_PRICES} An empty category is a charged empty list. "
+            f"{_SUP_LATER} {_SUP_TIME} {_SUP_BILL}"
+        ),
+        params=(
+            _lit(
+                "market",
+                ("us", "eu", "uk", "jp"),
+                "us (default, USD), eu (EUR), uk (GBP) or jp (JPY).",
+            ),
+            _lit(
+                "category",
+                (
+                    "all",
+                    "new",
+                    "sale",
+                    "jackets",
+                    "shirts",
+                    "tops-sweaters",
+                    "sweatshirts",
+                    "pants",
+                    "shorts",
+                    "t-shirts",
+                    "hats",
+                    "bags",
+                    "accessories",
+                    "shoes",
+                    "skate",
+                ),
+                "One category of the store's menu (default all).",
+            ),
+            _str(
+                "keyword",
+                "Keeps the items of this one list that match, e.g. box logo: each word must start "
+                "a word of the name, color, style code or category. A filter, not a site search.",
+            ),
+            _int("limit", "The most items to return, 1 to 500 (default: every match)."),
+        ),
+        credits=1,
+        min_timeout=120.0,
+        no_retry=(503,),
+    ),
+    Endpoint(
+        key="supreme_product",
+        namespace="supreme",
+        method="product",
+        http="POST",
+        path="/api/v1/supreme/product",
+        summary=(
+            "One item of Supreme's online store by its handle or link: price, description, "
+            "images, and every size with its availability, SKU and barcode. The site gives no "
+            f"unit counts and has no reviews. {_SUP_SNAPSHOT} {_SUP_MARKETS} {_SUP_SITE} Returns "
+            f"store, market, language, currency, {_SUP_ITEM}, description, sizes [{{size, "
+            f"available, price, was_price, sku, barcode}}], images, notes. {_SUP_PRICES} Handles "
+            "differ per market; the colors of one design share its style code. An item that is "
+            f"gone is a charged 404. {_SUP_LATER} {_SUP_TIME} {_SUP_BILL}"
+        ),
+        params=(
+            Param(
+                "handle",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "items[].handle of catalog, from the same market. Send handle or url, not "
+                    "both."
+                ),
+            ),
+            _str("url", "A product link (items[].url of catalog). Its store picks the market."),
+            _lit(
+                "market",
+                ("us", "eu", "uk", "jp"),
+                "The store of the handle: us (default), eu, uk or jp. Not needed with url; when "
+                "sent, it must be the same store.",
+            ),
+        ),
+        one_of=(("handle", "url"),),
+        credits=1,
+        min_timeout=120.0,
+        no_retry=(503,),
+    ),
+    Endpoint(
+        key="supreme_stores",
+        namespace="supreme",
+        method="stores",
+        http="POST",
+        path="/api/v1/supreme/stores",
+        summary=(
+            "Supreme's own shops worldwide with address, position, phone and hours. Product stock "
+            f"in a shop is not available. {_SUP_SITE} Returns store, city, total, count, stores "
+            "[{store_id, name, address, latitude, longitude, phone, hours}], notes. When the site "
+            "is behind a waiting page, the answer is an uncharged 503: try again later. The "
+            f"client raises it at once and does not repeat the call. {_SUP_TIME} {_SUP_BILL}"
+        ),
+        params=(
+            _str("city", "Part of the shop name or address, e.g. Seoul. Default: every shop."),
+        ),
+        credits=1,
+        min_timeout=120.0,
+        no_retry=(503,),
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -93308,6 +93450,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_HARLEYDAVIDSON_ENDPOINTS,
     *_STONEISLAND_ENDPOINTS,
     *_LOUISVUITTON_ENDPOINTS,
+    *_SUPREME_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -100393,6 +100536,7 @@ NAMESPACES: tuple[str, ...] = (
     "harleydavidson",
     "stoneisland",
     "louisvuitton",
+    "supreme",
 )
 
 

@@ -10,15 +10,18 @@ import requests
 
 import scavio._http as http
 from scavio import (
+    AsyncScavioClient,
     BadRequestError,
     RateLimitError,
     ScavioAPIError,
+    ScavioClient,
     ScavioConnectionError,
     ScavioTimeoutError,
 )
 from scavio._http import async_request, sync_request
 from scavio._ratelimit import AsyncRateLimiter, SyncRateLimiter
 from scavio._retry import RetryConfig
+from scavio._spec import ENDPOINTS
 
 
 class FakeResp:
@@ -184,3 +187,56 @@ async def test_async_network_error_wrapped(monkeypatch):
 async def test_async_timeout_wrapped(monkeypatch):
     with pytest.raises(ScavioTimeoutError):
         await _run_async(monkeypatch, [httpx.ReadTimeout("slow")], max_retries=0)
+
+
+# ------------------------- per-endpoint no_retry ----------------------------
+
+
+def test_only_supreme_opts_out_of_a_retry():
+    assert {ep.namespace for ep in ENDPOINTS.values() if ep.no_retry} == {"supreme"}
+
+
+SUPREME_CALLS = [("catalog", {}), ("product", {"handle": "zwliej0szfmljotq"}), ("stores", {})]
+
+
+@pytest.mark.parametrize(("method", "kwargs"), SUPREME_CALLS)
+@pytest.mark.parametrize(("statuses", "calls"), [([503], 1), ([502, 503], 2)])
+async def test_supreme_503_is_raised_at_once(monkeypatch, method, kwargs, statuses, calls):
+    """"Try again later" is never repeated, not even after a retried 502; sync and async."""
+    later = {"error": "Please try again later."}
+
+    def answers():
+        tail = [FakeResp(200, {"ok": 1})] * 3
+        return [FakeResp(s, later, {"Retry-After": "900"}) for s in statuses] + tail
+
+    async def no_sleep(_s):
+        return None
+
+    fake = FakeAsyncClient(answers())
+    seq, sent = iter(answers()), []
+
+    def transport(url, **_):
+        sent.append(url)
+        return next(seq)
+
+    monkeypatch.setattr(http.requests, "post", transport)
+    monkeypatch.setattr(http.time, "sleep", lambda _s: None)
+    monkeypatch.setattr(http.asyncio, "sleep", no_sleep)
+    with pytest.raises(ScavioAPIError) as err:
+        getattr(ScavioClient(api_key="k", max_retries=5).supreme, method)(**kwargs)
+    assert err.value.status_code == 503
+    assert len(sent) == calls
+
+    client = AsyncScavioClient(api_key="k", max_retries=5)
+    monkeypatch.setattr(client, "_ensure_client", lambda: fake)
+    with pytest.raises(ScavioAPIError) as err:
+        await getattr(client.supreme, method)(**kwargs)
+    assert err.value.status_code == 503
+    assert fake.calls == calls
+
+
+def test_other_namespaces_still_retry_a_503(monkeypatch):
+    seq = iter([FakeResp(503), FakeResp(200, {"ok": 1})])
+    monkeypatch.setattr(http.requests, "post", lambda url, **_: next(seq))
+    monkeypatch.setattr(http.time, "sleep", lambda _s: None)
+    assert ScavioClient(api_key="k").louisvuitton.stores() == {"ok": 1}

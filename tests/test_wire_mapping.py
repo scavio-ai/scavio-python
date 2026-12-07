@@ -28685,3 +28685,159 @@ def test_louisvuitton_docstrings_state_the_credits(module):
     for method in LV:
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 2 credits. Returns" in doc, method
+
+
+# --- 2026-12-07: supreme (the brand's online stores: us, eu, uk, jp; its shops; no site search) ---
+
+SUP = ("catalog", "product", "stores")
+
+
+def test_supreme_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 120 s timeout floor, 503 never retried, copy. No search."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "supreme"}
+    assert sorted(eps) == sorted(SUP)
+    assert not hasattr(ScavioClient(api_key="sk_test").supreme, "search")
+    for method, ep in eps.items():
+        assert ep.key == f"supreme_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/supreme/{method}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == 120.0, ep.key
+        assert tuple(ep.no_retry) == (503,), ep.key
+        assert tuple(ep.one_of) == ((("handle", "url"),) if method == "product" else ()), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|drops?|alerts?|track\w*|restock\w*|snip\w*|bots?|"
+            r"monitor\w*|resale|resell\w*|previews?|browser|shopify|official|affiliat\w*|"
+            r"authentic\w*|cheap\w*|real[- ]time|live|upstream|mining|timeout|https)\b"
+        )
+        assert not re.search(banned, text), ep.key
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert "usually takes 1 to 6 s, sometimes about 25 s, up to about 120 s" in text, ep.key
+        assert "the answer is an uncharged 503: try again later" in text, ep.key
+        assert "failed calls and refused inputs are not charged; a not-found is charged" in text
+    item = "handle, name, color, style, category, url, price, was_price, on_sale, is_new, sold_out"
+    for method in ("catalog", "product"):
+        summary = eps[method].summary
+        assert "us (USD), eu (EUR, as shown in Germany), uk (GBP) and jp (JPY)" in summary, method
+        assert "Prices are as shown by Supreme" in summary, method
+        assert "a snapshot of the page at that moment" in summary, method
+        assert "closed, in a queue or behind a waiting page" in summary, method
+    assert "The site has no search: keyword filters this one list." in eps["catalog"].summary
+    assert (
+        f"items [{{{item}, image, sizes [{{size, available}}]}}], categories [{{category, count}}]"
+    ) in eps["catalog"].summary
+    assert (
+        f"currency, {item}, description, sizes [{{size, available, price, was_price, sku, "
+        "barcode}], images, notes"
+    ) in eps["product"].summary
+    assert "gives no unit counts" in eps["product"].summary
+    assert (
+        "stores [{store_id, name, address, latitude, longitude, phone, hours}], notes"
+    ) in eps["stores"].summary
+    assert "Product stock in a shop is not available" in eps["stores"].summary
+
+
+def test_supreme_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "supreme"}
+    market = 'Optional[Literal["us", "eu", "uk", "jp"]]'
+    category = (
+        'Optional[Literal["all", "new", "sale", "jackets", "shirts", "tops-sweaters", '
+        '"sweatshirts", "pants", "shorts", "t-shirts", "hats", "bags", "accessories", "shoes", '
+        '"skate"]]'
+    )
+    want = {
+        "catalog": {
+            "market": market,
+            "category": category,
+            "keyword": "Optional[str]",
+            "limit": "Optional[int]",
+        },
+        "product": {"handle": "Optional[str]", "url": "Optional[str]", "market": market},
+        "stores": {"city": "Optional[str]"},
+    }
+    assert set(want) == set(SUP)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert all(p.wire_field == p.name for p in ep.params), method
+        assert list(ep.required_params) == [], method
+        positional = ["handle"] if method == "product" else []
+        assert [p.name for p in ep.positional_optional_params] == positional, method
+
+
+SUP_URL = "https://us.supreme.com/products/zwliej0szfmljotq"
+SUP_WIRE = [
+    ("catalog", (), {}, {}),
+    (
+        "catalog",
+        (),
+        {"market": "jp", "category": "jackets", "keyword": "puffer", "limit": 10},
+        {"market": "jp", "category": "jackets", "keyword": "puffer", "limit": 10},
+    ),
+    ("product", ("zwliej0szfmljotq",), {}, {"handle": "zwliej0szfmljotq"}),
+    (
+        "product",
+        (),
+        {"handle": "_woxrpfxobuojlkl", "market": "jp"},
+        {"handle": "_woxrpfxobuojlkl", "market": "jp"},
+    ),
+    ("product", (), {"url": SUP_URL}, {"url": SUP_URL}),
+    ("stores", (), {}, {}),
+    ("stores", (), {"city": "Seoul"}, {"city": "Seoul"}),
+]
+
+
+def test_supreme_every_endpoint_has_a_wire_case():
+    assert {row[0] for row in SUP_WIRE} == set(SUP)
+
+
+@pytest.mark.parametrize(("own", "sent"), [(None, 120.0), (10.0, 120.0), (300.0, 300.0)])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), SUP_WIRE)
+def test_supreme_wire(method, args, kwargs, body, own, sent, monkeypatch):
+    """Body on the wire, sync and async; the 120 s floor never lowers a longer timeout."""
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    config = {} if own is None else {"timeout": own}
+    getattr(ScavioClient(api_key="sk_test", **config).supreme, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.supreme, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/supreme/{method}", body, sent)] * 2
+
+
+def test_supreme_signatures():
+    supreme = ScavioClient(api_key="sk_test").supreme
+    with pytest.raises(ScavioError, match="handle or url"):
+        supreme.product()
+    with pytest.raises(TypeError):
+        supreme.catalog("jp")  # market is keyword-only
+    with pytest.raises(TypeError):
+        supreme.stores("Seoul")  # city is keyword-only
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_supreme_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_SupremeNamespace", None) or mod._AsyncSupremeNamespace
+    for method in SUP:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
