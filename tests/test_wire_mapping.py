@@ -29553,3 +29553,243 @@ def test_subito_docstrings_state_the_credits(module):
     for method in SUB:
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
+
+
+# --- 2026-12-12: wallapop (Wallapop, Spain / Italy / Portugal) ---
+
+WAL = ("search", "item", "categories", "seller_items", "seller_reviews")
+
+
+def test_wallapop_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 60 s floor, normal retries, privacy and descriptive copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "wallapop"}
+    assert sorted(eps) == sorted(WAL)
+    for method, ep in eps.items():
+        assert ep.key == f"wallapop_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/wallapop/{method}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == 60.0, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        one_of = {"item": (("slug", "id", "url"),)}.get(method, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|track\w*|monitor\w*|resale|resell\w*|flip\w*|"
+            r"notif\w*|browser|official|affiliat\w*|cheap\w*|real[- ]time|live|upstream|mining|"
+            r"timeout|https|largest|avatars?|coordinates|names? of the reviewer)\b"
+        )
+        assert not re.search(banned, text), ep.key
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert "usually takes 1 to 8 s; allow 60 s." in text, ep.key
+        assert (
+            "spain, italy and portugal (country es, it, pt): prices in eur, text in the language "
+            "of each wallapop site." in text
+        )
+        assert "failed calls and refused inputs are not charged; a not-found is charged" in text
+    for method in ("search", "item", "seller_items"):
+        summary = eps[method].summary
+        assert "asking prices as shown by Wallapop" in summary, method
+        assert "Savings are never computed." in summary, method
+    for method in ("search", "item"):
+        summary = eps[method].summary
+        assert "user id with the site's own top-profile and professional flags" in summary
+        assert "name, picture, profile link, join date and location are never returned" in summary
+        assert "nor the map point of a listing or seller" in summary, method
+    for method in ("search", "item", "seller_items", "seller_reviews"):
+        assert "[phone removed] / [email removed]" in eps[method].summary, method
+    assert "seller {user_id, is_top_profile}}], notes" in eps["search"].summary
+    assert "Wallapop gives no total count" in eps["search"].summary
+    assert "mixes listings from its other markets" in eps["search"].summary
+    assert "seller {user_id, is_professional, is_top_profile, business_name}, notes" in (
+        eps["item"].summary
+    )
+    assert "A listing that was removed is a charged 404." in eps["item"].summary
+    assert "categories [{id, name, category_id, subcategory_id, children}], notes" in (
+        eps["categories"].summary
+    )
+    assert "The seller is given by user id only." in eps["seller_items"].summary
+    assert "Reviewers are never returned." in eps["seller_reviews"].summary
+    for method in ("seller_items", "seller_reviews"):
+        assert "An unknown user id is a charged 404." in eps[method].summary, method
+
+
+def test_wallapop_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "wallapop"}
+    country = 'Optional[Literal["es", "it", "pt"]]'
+    want = {
+        "search": {
+            "query": "Optional[str]",
+            "country": country,
+            "category_id": "Optional[Union[str, int]]",
+            "subcategory_id": "Optional[Union[str, int]]",
+            "city": "Optional[str]",
+            "latitude": "Optional[float]",
+            "longitude": "Optional[float]",
+            "distance_km": "Optional[int]",
+            "min_price": "Optional[float]",
+            "max_price": "Optional[float]",
+            "condition": "Optional[Union[str, list[str]]]",
+            "shippable_only": "Optional[bool]",
+            "posted_within": 'Optional[Literal["today", "last_7_days", "last_30_days"]]',
+            "sort": (
+                'Optional[Literal["relevance", "newest", "closest", "price_asc", "price_desc"]]'
+            ),
+            "next_page": "Optional[str]",
+        },
+        "item": {
+            "slug": "Optional[str]",
+            "id": "Optional[str]",
+            "url": "Optional[str]",
+            "country": country,
+        },
+        "categories": {"country": country},
+        "seller_items": {"user_id": "str", "country": country, "next_page": "Optional[str]"},
+        "seller_reviews": {"user_id": "str", "country": country, "page": "Optional[int]"},
+    }
+    positional = {"search": ["query"], "item": ["slug"]}
+    required = {"seller_items": ["user_id"], "seller_reviews": ["user_id"]}
+    assert set(want) == set(WAL)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert all(p.wire_field == p.name for p in ep.params), method
+        assert [p.name for p in ep.required_params] == required.get(method, []), method
+        assert [p.name for p in ep.positional_optional_params] == positional.get(method, [])
+
+
+WAL_ITEM = "https://es.wallapop.com/item/iphone-13-verde-como-nuevo---funda-de-regalo-1333868098"
+WAL_SLUG = "iphone-13-verde-como-nuevo---funda-de-regalo-1333868098"
+WAL_NEXT = "eyJhbGciOiJIUzI1NiJ9.eyJwYXJhbXMiOnt9fQ.uUJO7N5ArH8MjqZq0dm3w9JJ7uXEfdj9AKQlCPyqdV4"
+WAL_SEARCH = {"city": "Sevilla", "distance_km": 30, "sort": "newest"}
+WAL_WIRE = [
+    ("search", ("iphone 13",), WAL_SEARCH, {"query": "iphone 13", **WAL_SEARCH}),
+    (
+        "search",
+        (),
+        {
+            "category_id": "17000",
+            "country": "it",
+            "latitude": 45.4642,
+            "longitude": 9.19,
+            "distance_km": 50,
+            "min_price": 100,
+            "max_price": 500.5,
+            "condition": ["new", "as_good_as_new"],
+            "shippable_only": True,
+            "posted_within": "last_7_days",
+            "sort": "price_asc",
+        },
+        {
+            "category_id": "17000",
+            "country": "it",
+            "latitude": 45.4642,
+            "longitude": 9.19,
+            "distance_km": 50,
+            "min_price": 100,
+            "max_price": 500.5,
+            "condition": ["new", "as_good_as_new"],
+            "shippable_only": True,
+            "posted_within": "last_7_days",
+            "sort": "price_asc",
+        },
+    ),
+    (
+        "search",
+        ("bicicleta",),
+        {"category_id": 17000, "subcategory_id": 10108, "condition": "good"},
+        {"query": "bicicleta", "category_id": 17000, "subcategory_id": 10108, "condition": "good"},
+    ),
+    ("search", (), {"next_page": WAL_NEXT}, {"next_page": WAL_NEXT}),
+    (
+        "search",
+        (),
+        {"next_page": WAL_NEXT, "country": "pt"},
+        {"next_page": WAL_NEXT, "country": "pt"},
+    ),
+    ("item", (WAL_SLUG,), {}, {"slug": WAL_SLUG}),
+    ("item", (), {"id": "pzpkv3wd25j3"}, {"id": "pzpkv3wd25j3"}),
+    ("item", (), {"id": "pzpkv3wd25j3", "country": "it"}, {"id": "pzpkv3wd25j3", "country": "it"}),
+    ("item", (), {"url": WAL_ITEM}, {"url": WAL_ITEM}),
+    ("categories", (), {}, {}),
+    ("categories", (), {"country": "pt"}, {"country": "pt"}),
+    ("seller_items", ("xzo88yg4ll69",), {}, {"user_id": "xzo88yg4ll69"}),
+    (
+        "seller_items",
+        ("xzo88yg4ll69",),
+        {"country": "es", "next_page": "SSMxMzE5MDQ3NDg3X0RfVSM0MDU1MjMwMzNfUCMy"},
+        {
+            "user_id": "xzo88yg4ll69",
+            "country": "es",
+            "next_page": "SSMxMzE5MDQ3NDg3X0RfVSM0MDU1MjMwMzNfUCMy",
+        },
+    ),
+    ("seller_reviews", ("qzm437l2eyzv",), {}, {"user_id": "qzm437l2eyzv"}),
+    (
+        "seller_reviews",
+        ("qzm437l2eyzv",),
+        {"country": "it", "page": 2},
+        {"user_id": "qzm437l2eyzv", "country": "it", "page": 2},
+    ),
+]
+
+
+def test_wallapop_every_endpoint_has_a_wire_case():
+    assert {row[0] for row in WAL_WIRE} == set(WAL)
+
+
+@pytest.mark.parametrize(("own", "sent"), [(None, 60.0), (10.0, 60.0), (300.0, 300.0)])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), WAL_WIRE)
+def test_wallapop_wire(method, args, kwargs, body, own, sent, monkeypatch):
+    """Body on the wire, sync and async; the 60 s floor never lowers a longer timeout."""
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    config = {} if own is None else {"timeout": own}
+    getattr(ScavioClient(api_key="sk_test", **config).wallapop, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.wallapop, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/wallapop/{method}", body, sent)] * 2
+
+
+def test_wallapop_signatures():
+    wal = ScavioClient(api_key="sk_test").wallapop
+    with pytest.raises(TypeError):
+        wal.search("bicicleta", "es")  # country is keyword-only
+    with pytest.raises(TypeError):
+        wal.categories("es")  # country is keyword-only
+    with pytest.raises(TypeError):
+        wal.item(WAL_SLUG, "es")  # country is keyword-only
+    with pytest.raises(TypeError):
+        wal.seller_items()  # user_id is required
+    with pytest.raises(TypeError):
+        wal.seller_reviews("qzm437l2eyzv", 2)  # page is keyword-only
+    with pytest.raises(ScavioError, match="slug or id or url"):
+        wal.item()
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_wallapop_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_WallapopNamespace", None) or mod._AsyncWallapopNamespace
+    for method in WAL:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method

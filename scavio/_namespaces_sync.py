@@ -285,6 +285,7 @@ __all__ = [
     "_AsicsNamespace",
     "_PokemoncenterNamespace",
     "_SubitoNamespace",
+    "_WallapopNamespace",
 ]
 
 class _GoogleNamespace:
@@ -52517,3 +52518,131 @@ class _SubitoNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("subito_shop", {"shop_id": shop_id, "url": url, "category_id": category_id, "sort": sort, "page": page}, extra)
+
+class _WallapopNamespace:
+    """Wallapop, the second-hand marketplace of Spain, Italy and Portugal: search, item, categories, seller_items and seller_reviews endpoints; listings by words, category and place with Wallapop's sorts and filters (40 a page, next_page to go on), one listing with its attributes and delivery options, the category tree, a seller's listings and reviews. EUR, text in each site's language; asking prices as shown by Wallapop. Sellers come as a user id with the site's flags only. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: Optional[str] = None,
+        *,
+        country: Optional[Literal["es", "it", "pt"]] = None,
+        category_id: Optional[Union[str, int]] = None,
+        subcategory_id: Optional[Union[str, int]] = None,
+        city: Optional[str] = None,
+        latitude: Optional[float] = None,
+        longitude: Optional[float] = None,
+        distance_km: Optional[int] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        condition: Optional[Union[str, list[str]]] = None,
+        shippable_only: Optional[bool] = None,
+        posted_within: Optional[Literal["today", "last_7_days", "last_30_days"]] = None,
+        sort: Optional[Literal["relevance", "newest", "closest", "price_asc", "price_desc"]] = None,
+        next_page: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Listings on Wallapop, the second-hand marketplace of Spain, Italy and Portugal, for the words typed and the category chosen, around a city or a point: 40 listings per page in Wallapop's own order or by newest, closest or price, with its distance, price, condition, shippable-only and date-posted filters, and the next_page value for the following 40 (Wallapop gives no total count). Spain, Italy and Portugal (country es, it, pt): prices in EUR, text in the language of each Wallapop site. Scavio fetches the public page on request. Returns site, country, language, currency, query, category_id, subcategory_id, city, latitude, longitude, distance_km, min_price, max_price, condition, shippable_only, posted_within, sort, page_size, count, has_more, next_page, items [{id, slug, url, title, description, price, currency, category_id, categories [{id, name}], images, reserved, shipping {shippable, seller_ships}, location {city, region, province, postal_code, country_code}, promoted, is_refurbished, has_warranty, created_at, modified_at, seller {user_id, is_top_profile}}], notes. Prices are the asking prices as shown by Wallapop. Savings are never computed. A seller is returned as a Wallapop user id with the site's own top-profile and professional flags; a professional seller adds the shop name Wallapop shows. A private seller's name, picture, profile link, join date and location are never returned, nor the map point of a listing or seller. Phone numbers and email addresses written into listings and reviews are replaced with [phone removed] / [email removed]. Without a place the search is centred on the market's main city (Madrid, Roma, Lisboa). Wallapop mixes listings from its other markets into results, most of all without distance_km (location.country_code is the listing's own country). posted_within goes by a listing's last update. Usually takes 1 to 8 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Words typed into Wallapop's search box, e.g. bicicleta. Send query, category_id or both.
+            country: es (default, Spain), it (Italy) or pt (Portugal): the Wallapop site to read.
+            category_id: categories[].category_id of categories, e.g. '17000' (bikes) or '100' (cars).
+            subcategory_id: subcategory_id of a deeper node of categories, e.g. '10108'. Needs its category_id.
+            city: A main city of the market (province or district capitals and other big cities, e.g. Madrid, Barcelona, Sevilla, Milano, Lisboa, Porto). Or send latitude and longitude.
+            latitude: Centre of the search, with longitude.
+            longitude: Centre of the search, with latitude.
+            distance_km: Only listings within this many km of the city or point (1 to 500). Needs city, or latitude and longitude.
+            min_price: Lowest price in EUR.
+            max_price: Highest price in EUR.
+            condition: One or more of: new, as_good_as_new, good, fair, has_given_it_all, e.g. ['new', 'as_good_as_new'].
+            shippable_only: True: only listings that can be shipped.
+            posted_within: today, last_7_days or last_30_days: Wallapop's own date filter, by a listing's last update.
+            sort: relevance (default), newest, closest, price_asc or price_desc. closest needs city, or latitude and longitude.
+            next_page: next_page of the previous answer, unchanged: the next 40 listings. Send it with country only; it lasts about a day.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("wallapop_search", {"query": query, "country": country, "category_id": category_id, "subcategory_id": subcategory_id, "city": city, "latitude": latitude, "longitude": longitude, "distance_km": distance_km, "min_price": min_price, "max_price": max_price, "condition": condition, "shippable_only": shippable_only, "posted_within": posted_within, "sort": sort, "next_page": next_page}, extra)
+
+    def item(
+        self,
+        slug: Optional[str] = None,
+        *,
+        id: Optional[str] = None,
+        url: Optional[str] = None,
+        country: Optional[Literal["es", "it", "pt"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One listing on Wallapop by its slug, id or link: title, description, price (and the instalment price on cars where shown), condition, brand, model, every attribute Wallapop lists (size, colour, storage; year, km, engine and gearbox on cars), categories, photos, the reserved and sold flags, views and favourites as shown, Wallapop's delivery options with their cost and delivery days, whether it can be bought on Wallapop, the city and postal code, and the seller. Spain, Italy and Portugal (country es, it, pt): prices in EUR, text in the language of each Wallapop site. Scavio fetches the public page on request. Returns site, country, language, currency, requested, id, slug, url, title, description, type, price, currency, financed_price, retail_price, condition {code, name}, brand, model, color, size, characteristics, attributes [{key, name, value, code}], category_id, categories, images, reserved, sold, expired, on_hold, promoted, is_refurbished, views, favorites, location {city, postal_code, country_code}, modified_at, shipping {shippable, seller_ships, options [{carrier, method, cost, currency, discounted_cost}], delivery_days {from, to}, buy_online, offers_accepted, installment_methods}, availability, item_condition, seller {user_id, is_professional, is_top_profile, business_name}, notes. Prices are the asking prices as shown by Wallapop. Savings are never computed. A seller is returned as a Wallapop user id with the site's own top-profile and professional flags; a professional seller adds the shop name Wallapop shows. A private seller's name, picture, profile link, join date and location are never returned, nor the map point of a listing or seller. Phone numbers and email addresses written into listings and reviews are replaced with [phone removed] / [email removed]. A listing that was removed is a charged 404. Usually takes 1 to 8 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            slug: items[].slug of search or seller_items, e.g. 'iphone-13-87-128gb-1333360034'. Send slug, id or url.
+            id: items[].id of search, e.g. '8j3832nkeyz9'.
+            url: An item link of es, it or pt.wallapop.com (items[].url of search); its site sets the market.
+            country: es (default), it or pt. With an id and no country, the item's own market is used.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("wallapop_item", {"slug": slug, "id": id, "url": url, "country": country}, extra)
+
+    def categories(
+        self,
+        *,
+        country: Optional[Literal["es", "it", "pt"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Wallapop's own category tree for a market, in the language of its site: every category and subcategory with the category_id and subcategory_id to send to search. Spain, Italy and Portugal (country es, it, pt): prices in EUR, text in the language of each Wallapop site. Scavio fetches the public page on request. Returns site, country, language, currency, count, categories [{id, name, category_id, subcategory_id, children}], notes. Usually takes 1 to 8 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            country: es (default, Spain), it (Italy) or pt (Portugal): the Wallapop site to read.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("wallapop_categories", {"country": country}, extra)
+
+    def seller_items(
+        self,
+        user_id: str,
+        *,
+        country: Optional[Literal["es", "it", "pt"]] = None,
+        next_page: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The listings a seller has on Wallapop, by the seller's user id: 40 per page with the next_page value for the following page, each with price, condition, attributes, photos and shipping. Spain, Italy and Portugal (country es, it, pt): prices in EUR, text in the language of each Wallapop site. Scavio fetches the public page on request. Returns site, country, language, currency, user_id, page_size, count, has_more, next_page, items [{id, slug, url, title, description, price, currency, category_id, condition {code, name}, attributes, images, shipping {shippable, seller_ships}, promoted, is_refurbished, has_warranty}], notes. Prices are the asking prices as shown by Wallapop. Savings are never computed. The seller is given by user id only. Phone numbers and email addresses written into listings are replaced with [phone removed] / [email removed]. An unknown user id is a charged 404. Usually takes 1 to 8 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            user_id: items[].seller.user_id of search or seller.user_id of item, e.g. 'wzyn587ge2j5'.
+            country: es (default, Spain), it (Italy) or pt (Portugal): the Wallapop site to read.
+            next_page: next_page of the previous seller_items answer, unchanged: the next 40.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("wallapop_seller_items", {"user_id": user_id, "country": country, "next_page": next_page}, extra)
+
+    def seller_reviews(
+        self,
+        user_id: str,
+        *,
+        country: Optional[Literal["es", "it", "pt"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The reviews a seller has on Wallapop, by the seller's user id, 40 per page, newest first: rating from 1 to 5, Wallapop's 0 to 100 score, the comment where one was written, the date, the kind of deal (buy or sell) and whether it was shipped, and the item reviewed where Wallapop names it. Spain, Italy and Portugal (country es, it, pt): prices in EUR, text in the language of each Wallapop site. Scavio fetches the public page on request. Returns site, country, language, currency, user_id, page, page_size, count, has_more, reviews [{id, rating, score, comment, date, published, type, shipped, item {id, title, slug, url, category_id}}], notes. Reviewers are never returned. Phone numbers and email addresses written into comments are replaced with [phone removed] / [email removed]. An unknown user id is a charged 404. Usually takes 1 to 8 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            user_id: items[].seller.user_id of search or seller.user_id of item, e.g. 'wzyn587ge2j5'.
+            country: es (default, Spain), it (Italy) or pt (Portugal): the Wallapop site to read.
+            page: Page number, 40 reviews per page (default 1, up to 100).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("wallapop_seller_reviews", {"user_id": user_id, "country": country, "page": page}, extra)

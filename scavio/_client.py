@@ -268,6 +268,7 @@ from ._namespaces_sync import (
     _VintedNamespace,
     _VrboNamespace,
     _WalgreensNamespace,
+    _WallapopNamespace,
     _WalmartNamespace,
     _WayfairNamespace,
     _WhatnotNamespace,
@@ -621,6 +622,7 @@ class ScavioClient:
         self.asics = _AsicsNamespace(self)
         self.pokemoncenter = _PokemoncenterNamespace(self)
         self.subito = _SubitoNamespace(self)
+        self.wallapop = _WallapopNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

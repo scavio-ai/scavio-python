@@ -76534,6 +76534,265 @@ _SUBITO_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-12: Wallapop (es / it / pt.wallapop.com, second-hand marketplace) ======
+# From the API's own request schema and OpenAPI descriptions: 1 credit per call on every endpoint (item by id too).
+# Spain, Italy and Portugal (country es, it, pt), EUR. search needs query or category_id, but a next_page call carries
+# the whole search and goes with country only, so no one_of here (the server refuses a bare call); item takes slug
+# (positional), id or url (one_of; the server refuses more than one); seller_items and seller_reviews take user_id.
+# Usually 1 to 8 s; allow 60 s: timeout floor 60 s everywhere.
+
+_WAL_SITE = "Scavio fetches the public page on request."
+_WAL_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_WAL_TIME = "Usually takes 1 to 8 s; allow 60 s."
+_WAL_MARKET = (
+    "Spain, Italy and Portugal (country es, it, pt): prices in EUR, text in the language of "
+    "each Wallapop site."
+)
+_WAL_PRICES = "Prices are the asking prices as shown by Wallapop. Savings are never computed."
+_WAL_SELLERS = (
+    "A seller is returned as a Wallapop user id with the site's own top-profile and "
+    "professional flags; a professional seller adds the shop name Wallapop shows. A private "
+    "seller's name, picture, profile link, join date and location are never returned, nor the "
+    "map point of a listing or seller. Phone numbers and email addresses written into "
+    "listings and reviews are replaced with [phone removed] / [email removed]."
+)
+_WAL_ROW = (
+    "id, slug, url, title, description, price, currency, category_id, categories [{id, "
+    "name}], images, reserved, shipping {shippable, seller_ships}, location {city, region, "
+    "province, postal_code, country_code}, promoted, is_refurbished, has_warranty, "
+    "created_at, modified_at, seller {user_id, is_top_profile}"
+)
+_WAL_COUNTRIES = ("es", "it", "pt")
+_WAL_SORTS = ("relevance", "newest", "closest", "price_asc", "price_desc")
+_WAL_POSTED = ("today", "last_7_days", "last_30_days")
+
+
+def _wal_country() -> Param:
+    return _lit(
+        "country",
+        _WAL_COUNTRIES,
+        "es (default, Spain), it (Italy) or pt (Portugal): the Wallapop site to read.",
+    )
+
+
+_WALLAPOP_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="wallapop_search",
+        namespace="wallapop",
+        method="search",
+        http="POST",
+        path="/api/v1/wallapop/search",
+        summary=(
+            "Listings on Wallapop, the second-hand marketplace of Spain, Italy and Portugal, for "
+            "the words typed and the category chosen, around a city or a point: 40 listings per "
+            "page in Wallapop's own order or by newest, closest or price, with its distance, "
+            "price, condition, shippable-only and date-posted filters, and the next_page value "
+            f"for the following 40 (Wallapop gives no total count). {_WAL_MARKET} {_WAL_SITE} "
+            "Returns site, country, language, currency, query, category_id, subcategory_id, "
+            "city, latitude, longitude, distance_km, min_price, max_price, condition, "
+            "shippable_only, posted_within, sort, page_size, count, has_more, next_page, items "
+            f"[{{{_WAL_ROW}}}], notes. {_WAL_PRICES} {_WAL_SELLERS} Without a place the search "
+            "is centred on the market's main city (Madrid, Roma, Lisboa). Wallapop mixes "
+            "listings from its other markets into results, most of all without distance_km "
+            "(location.country_code is the listing's own country). posted_within goes by a "
+            f"listing's last update. {_WAL_TIME} {_WAL_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "Words typed into Wallapop's search box, e.g. bicicleta. Send query, "
+                    "category_id or both."
+                ),
+            ),
+            _wal_country(),
+            _str_or_int(
+                "category_id",
+                "categories[].category_id of categories, e.g. '17000' (bikes) or '100' (cars).",
+            ),
+            _str_or_int(
+                "subcategory_id",
+                "subcategory_id of a deeper node of categories, e.g. '10108'. Needs its "
+                "category_id.",
+            ),
+            _str(
+                "city",
+                "A main city of the market (province or district capitals and other big cities, "
+                "e.g. Madrid, Barcelona, Sevilla, Milano, Lisboa, Porto). Or send latitude and "
+                "longitude.",
+            ),
+            _float("latitude", "Centre of the search, with longitude."),
+            _float("longitude", "Centre of the search, with latitude."),
+            _int(
+                "distance_km",
+                "Only listings within this many km of the city or point (1 to 500). Needs city, "
+                "or latitude and longitude.",
+            ),
+            _float("min_price", "Lowest price in EUR."),
+            _float("max_price", "Highest price in EUR."),
+            _str_or_list(
+                "condition",
+                "One or more of: new, as_good_as_new, good, fair, has_given_it_all, e.g. "
+                "['new', 'as_good_as_new'].",
+            ),
+            _bool("shippable_only", "True: only listings that can be shipped."),
+            _lit(
+                "posted_within",
+                _WAL_POSTED,
+                "today, last_7_days or last_30_days: Wallapop's own date filter, by a listing's "
+                "last update.",
+            ),
+            _lit(
+                "sort",
+                _WAL_SORTS,
+                "relevance (default), newest, closest, price_asc or price_desc. closest needs "
+                "city, or latitude and longitude.",
+            ),
+            _str(
+                "next_page",
+                "next_page of the previous answer, unchanged: the next 40 listings. Send it with "
+                "country only; it lasts about a day.",
+            ),
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="wallapop_item",
+        namespace="wallapop",
+        method="item",
+        http="POST",
+        path="/api/v1/wallapop/item",
+        summary=(
+            "One listing on Wallapop by its slug, id or link: title, description, price (and the "
+            "instalment price on cars where shown), condition, brand, model, every attribute "
+            "Wallapop lists (size, colour, storage; year, km, engine and gearbox on cars), "
+            "categories, photos, the reserved and sold flags, views and favourites as shown, "
+            "Wallapop's delivery options with their cost and delivery days, whether it can be "
+            "bought on Wallapop, the city and postal code, and the seller. "
+            f"{_WAL_MARKET} {_WAL_SITE} Returns site, country, language, currency, requested, "
+            "id, slug, url, title, description, type, price, currency, financed_price, "
+            "retail_price, condition {code, name}, brand, model, color, size, characteristics, "
+            "attributes [{key, name, value, code}], category_id, categories, images, reserved, "
+            "sold, expired, on_hold, promoted, is_refurbished, views, favorites, location "
+            "{city, postal_code, country_code}, modified_at, shipping {shippable, seller_ships, "
+            "options [{carrier, method, cost, currency, discounted_cost}], delivery_days {from, "
+            "to}, buy_online, offers_accepted, installment_methods}, availability, "
+            "item_condition, seller {user_id, is_professional, is_top_profile, business_name}, "
+            f"notes. {_WAL_PRICES} {_WAL_SELLERS} A listing that was removed is a charged 404. "
+            f"{_WAL_TIME} {_WAL_BILL}"
+        ),
+        params=(
+            Param(
+                "slug",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "items[].slug of search or seller_items, e.g. "
+                    "'iphone-13-87-128gb-1333360034'. Send slug, id or url."
+                ),
+            ),
+            _str("id", "items[].id of search, e.g. '8j3832nkeyz9'."),
+            _str(
+                "url",
+                "An item link of es, it or pt.wallapop.com (items[].url of search); its site "
+                "sets the market.",
+            ),
+            _lit(
+                "country",
+                _WAL_COUNTRIES,
+                "es (default), it or pt. With an id and no country, the item's own market is "
+                "used.",
+            ),
+        ),
+        one_of=(("slug", "id", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="wallapop_categories",
+        namespace="wallapop",
+        method="categories",
+        http="POST",
+        path="/api/v1/wallapop/categories",
+        summary=(
+            "Wallapop's own category tree for a market, in the language of its site: every "
+            "category and subcategory with the category_id and subcategory_id to send to "
+            f"search. {_WAL_MARKET} {_WAL_SITE} Returns site, country, language, currency, "
+            "count, categories [{id, name, category_id, subcategory_id, children}], notes. "
+            f"{_WAL_TIME} {_WAL_BILL}"
+        ),
+        params=(_wal_country(),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="wallapop_seller_items",
+        namespace="wallapop",
+        method="seller_items",
+        http="POST",
+        path="/api/v1/wallapop/seller_items",
+        summary=(
+            "The listings a seller has on Wallapop, by the seller's user id: 40 per page with "
+            "the next_page value for the following page, each with price, condition, "
+            f"attributes, photos and shipping. {_WAL_MARKET} {_WAL_SITE} Returns site, country, "
+            "language, currency, user_id, page_size, count, has_more, next_page, items [{id, "
+            "slug, url, title, description, price, currency, category_id, condition {code, "
+            "name}, attributes, images, shipping {shippable, seller_ships}, promoted, "
+            f"is_refurbished, has_warranty}}], notes. {_WAL_PRICES} The seller is given by user "
+            "id only. Phone numbers and email addresses written into listings are replaced "
+            "with [phone removed] / [email removed]. An unknown user id is a charged 404. "
+            f"{_WAL_TIME} {_WAL_BILL}"
+        ),
+        params=(
+            _req(
+                "user_id",
+                "items[].seller.user_id of search or seller.user_id of item, e.g. "
+                "'wzyn587ge2j5'.",
+            ),
+            _wal_country(),
+            _str(
+                "next_page",
+                "next_page of the previous seller_items answer, unchanged: the next 40.",
+            ),
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="wallapop_seller_reviews",
+        namespace="wallapop",
+        method="seller_reviews",
+        http="POST",
+        path="/api/v1/wallapop/seller_reviews",
+        summary=(
+            "The reviews a seller has on Wallapop, by the seller's user id, 40 per page, newest "
+            "first: rating from 1 to 5, Wallapop's 0 to 100 score, the comment where one was "
+            "written, the date, the kind of deal (buy or sell) and whether it was shipped, and "
+            f"the item reviewed where Wallapop names it. {_WAL_MARKET} {_WAL_SITE} Returns site, "
+            "country, language, currency, user_id, page, page_size, count, has_more, reviews "
+            "[{id, rating, score, comment, date, published, type, shipped, item {id, title, "
+            "slug, url, category_id}}], notes. Reviewers are never returned. Phone numbers and "
+            "email addresses written into comments are replaced with [phone removed] / [email "
+            f"removed]. An unknown user id is a charged 404. {_WAL_TIME} {_WAL_BILL}"
+        ),
+        params=(
+            _req(
+                "user_id",
+                "items[].seller.user_id of search or seller.user_id of item, e.g. "
+                "'wzyn587ge2j5'.",
+            ),
+            _wal_country(),
+            _int("page", "Page number, 40 reviews per page (default 1, up to 100)."),
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -94259,6 +94518,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_ASICS_ENDPOINTS,
     *_POKEMONCENTER_ENDPOINTS,
     *_SUBITO_ENDPOINTS,
+    *_WALLAPOP_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -101349,6 +101609,7 @@ NAMESPACES: tuple[str, ...] = (
     "asics",
     "pokemoncenter",
     "subito",
+    "wallapop",
 )
 
 
