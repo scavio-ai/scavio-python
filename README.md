@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 297 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 298 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 297 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 298 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -224,6 +224,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Victoria's Secret and PINK Search, Products, Categories and Stores, US, Canada and Germany (5 endpoints) | Yes | No | No | No |
 | Microsoft Store Hardware Search, Products and Suggestions, 13 Storefronts (3 endpoints) | Yes | No | No | No |
 | PlayStation Direct Search and Products, US (2 endpoints) | Yes | No | No | No |
+| B&H Photo Search and Products, US (2 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -15237,6 +15238,90 @@ wireless controller (1000035016) read $169.00 against a regular $199
 until December 14, in stock, with a per-order limit of 5. Failed calls
 and refused inputs are not charged; a not-found is charged.
 
+### 252. Cameras and pro gear -- B&H Photo search and products
+
+B&H Photo (bhphotovideo.com), the US store for cameras, lenses, audio,
+lighting, computers and pro video gear. Scavio fetches the public page
+on request. The US store only (`country` `us`, the default, USD).
+`search` takes the words typed into the site's search box and gives 28
+items a page (`page` up to 100) with the site's total and page count:
+the price it shows now, the higher price it shows struck through beside
+it (`regular_price`), its own savings labels with the amounts it prints,
+the stock status code (`stock_status`) and message (`stock_message`)
+and the text the results page prints beside the item (`stock_text`),
+all three returned apart and never combined, rating and review count,
+the lowest used, open-box and refurbished offer, mail-in rebates, badges
+and key features. It takes the site's nine sorts (`relevance`, the
+default, `best_sellers`, `price_asc`, `price_desc`, `top_rated`,
+`most_rated`, `brand_asc`, `brand_desc`, `newest`) and ONE filter per
+search in total, as `{facet id: value}` (`facets[].id` and
+`facets[].options[].value` of an answer, e.g. `{"fct_a_filter_by":
+"03_INSTOCK"}` for in-stock items or `{"fct_brand_name": "sandisk"}`); a
+second pair is refused, and there is no price-range filter
+(`price_range` is for information). A value the site did not apply
+comes back in `unmatched_filters`. `product` takes B&H Photo's product
+number (`id`, `items[].id` of `search`) or one product page link
+(`url`): price, regular price and savings labels, stock status and
+message, every configuration and kit option with its own price and
+stock, the site's delivery estimate with the place it assumed
+(`delivery.estimated_for`; the place can differ between requests),
+pickup status at its New York City SuperStore with that store's
+published address, the lowest used, open-box and refurbished offer,
+what is in the box, full specifications with UPC, mail-in rebates,
+protection plans with their prices, the per-order limit
+(`max_per_order`) and where the item cannot ship. A number the site
+does not know is a charged 404. Prices are in USD as shown by B&H
+Photo; savings are never computed, and an item whose price the site
+does not show comes back with `price` `None`. The site shows no unit
+counts. When the site refuses a request the answer is an uncharged 502:
+try again later. Not offered: review text (rating and count only),
+category pages, used and open-box item pages, a price-range filter,
+several filters at once and other countries. Namespace `bhphoto`, 2
+endpoints: `search`, `product`. Credits: 2 per call on both endpoints.
+Calls usually take 4 to 12 s: the request timeout is raised to at least
+90s, and a longer one is never lowered. B&H Photo is a trademark of its
+owner; Scavio is not affiliated with B&H Photo. See the [B&H Photo API
+page](https://scavio.dev/bhphoto-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/bhphoto-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+bh = client.bhphoto
+found = bh.search("sony a7 iv", sort="price_asc")["data"]
+print(found["total"], found["pages"], found["count"], found["used_count"])
+for item in found["items"]:
+    print(item["id"], item["name"], item["price"], item["regular_price"], item["stock_status"], item["stock_text"])
+    print([(s["label"], s["amount"]) for s in item["savings"]], item["used"])
+print([(f["id"], [o["value"] for o in f["options"]]) for f in found["facets"]])
+in_stock = bh.search("sony a7 iv", filters={"fct_a_filter_by": "03_INSTOCK"})["data"]
+p = bh.product("1667800")["data"]["product"]
+print(p["name"], p["price"], p["regular_price"], p["stock_status"], p["max_per_order"])
+print(p["delivery"], p["store_pickup"]["status"], p["store_pickup"]["store"])
+for group in p["configurations"]:
+    print(group["name"], [(o["name"], o["id"], o["price"]) for o in group["options"]])
+print([(plan["name"], plan["price"]) for plan in p["warranty"]["protection_plans"]])
+```
+
+Captured on December 12, 2026: "sony a7 iv" by price from low to high
+had a site total of 21 on one page, from the Sony a7 IV Mirrorless
+Camera (1667800) at $1,998 against a struck-through $2,498 with the
+site's Holiday Savings label of $500 upward; 17 had the status
+`IN_STOCK`, 3 `NO_LONGER_AVAILABLE` and 1 `DYNAMIC` (printed as
+Discontinued), all four of those with no price shown, 4 items carried a
+lowest used offer (the a7 IV body from $1,637.95, grade 8+), and the
+site counted 8 used items for the words, with 5 facets (Savings & Stock,
+still image resolution, bodies / kits, display type, LCD size). The
+`product` call for 1667800 returned 2 configuration groups (5 lens
+options and 3 kit options, each with its own number, price and stock),
+a delivery estimate of December 15, 2026, pickup at the New York City
+SuperStore (420 9th Ave.), 9 items in the box, a per-order limit of 50
+and 6 protection plans from $95.99 (2-Year Drops & Spills) to $211.99
+(4-Year Protect Plus). Failed calls and refused inputs are not charged;
+a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -15575,6 +15660,7 @@ Scavio works with popular AI/LLM frameworks:
 | Victoria's Secret (`victoriassecret`) | `search`, `product`, `category`, `categories`, `stores`; victoriassecret.com, Victoria's Secret and PINK on one site: `brand` `vs` (the default) or `pink` on `search`, `category` and `categories`; `country` `us` (the default, USD), `ca` (CAD) or `de` (EUR) on `search`, `product` and `category`; prices as shown by Victoria's Secret, savings never computed; `search` 100 a page with the site's total, rating and review count, `facets` with counts, `filters` as a dict of `facets[].id` to a value or a list (`unmatched_filters` for values the site did not apply), sorts `relevance`, `price_desc`, `price_asc`, `rating`, `newest` (in `ca` and `de` a price sort follows the US prices), `page_token` from `next_page_token`; `product` by `id` or `url` with every style, color and size, price and original price, status, availability and the site's online stock figure per size, callouts, band and cup sizes, description and fabric (no rating); `category` by `id` or `url`, sections with totals and up to 100 items each, `section_id` + `offset` for more, seven sorts; `categories` the US main menu with listing ids (they work in `ca` and `de`); `stores` the 15 nearest to a US ZIP, place or `latitude` / `longitude`; models' names and measurements never returned; no review text, UK store, store stock or delivery dates | 1 each |
 | Microsoft Store (`microsoftstore`) | `search`, `product`, `suggestions`; the Microsoft Store's hardware on microsoft.com (Surface, Xbox consoles, controllers, accessories, Certified Refurbished devices and replacement parts): `country` `us` (the default, USD), `ca` (CAD, `language` `en` or `fr`), `gb`, `au`, `nz`, `ie`, `de`, `fr`, `it`, `es`, `nl` or `jp`, each in its own language and currency; prices and tax wording as shown by the Microsoft Store, savings never computed; `search` by words (required), about 90 a page with the site's total, `facets` with counts, `filters` as a dict of `facets[].id` to one value (`unmatched_filters` for values the site did not apply), sorts `relevance`, `newest`, `price_asc`, `price_desc`, `page` up to 30 (pages can repeat a few items: keep the first of each id); `product` by `id` or `url` with every version's price, original price, savings badge and availability, plus choices, stock and pre-order flags, release date and stock code for Surface and Xbox consoles; an app, game or subscription is a charged not-found; `suggestions` up to 5 products and 5 terms; no sale, category or refurbished listing pages, trade-in values, delivery dates or reviews | 1 each |
 | PlayStation Direct (`playstationdirect`) | `search`, `product`; PlayStation Direct (direct.playstation.com), Sony's own US store (PS5 consoles, controllers, headsets, accessories, games, Certified Refurbished hardware and merchandise): `country` `us` only, USD; prices as shown by PlayStation Direct, with the regular price and the promotion's start and end dates during a promotion, savings never computed; `search` with or without words, up to 100 a page (`page_size`, default 24; `page` up to 50), the store's total, five sorts (`newest`, `name_asc`, `name_desc`, `price_asc`, `price_desc`), `filters` (one value or a list per facet: `playable_device`, `featured_games`, `genre`, `age_rating`, `category` code, `badge` `DEAL` / `EXCLUSIVE` / `COMING_SOON`; `unmatched_filters` for values the store did not apply; a `DEAL` badge does not always come with a promotional price); `product` by `id`, up to 100 `ids` in one call or a page `url`, with stock status, low-stock flag, pre-order, release date, per-order limit, category path and compatibility notices, unknown codes in `not_found` (none known = charged 404); an uncharged 503 while the store's waiting room is on is raised at once (try again later); no reviews, suggestions, stores or other countries | 1 each |
+| B&H Photo (`bhphoto`) | `search`, `product`; B&H Photo (bhphotovideo.com), the US store for cameras, lenses, audio, lighting, computers and pro video gear: `country` `us` only, USD; prices as shown by B&H Photo with the struck-through regular price and the site's savings labels, savings never computed, `price` `None` when the site shows none; `search` by words (required), 28 a page (`page` up to 100) with the site's total, nine sorts (`relevance`, `best_sellers`, `price_asc`, `price_desc`, `top_rated`, `most_rated`, `brand_asc`, `brand_desc`, `newest`), `filters` ONE `{facet id: value}` pair per search in total (a second pair is refused; `unmatched_filters` for a value the site did not apply), stock status, stock message and the results page's stock text returned apart, rating and review count, lowest used / open-box / refurbished offer; `product` by `id` or `url` with configurations and kits, delivery estimate and the place it assumed (can differ between requests), New York City SuperStore pickup, specifications, what is in the box, protection plan prices and the per-order limit; unknown number = charged 404; a refused request is an uncharged 502; no review text, category pages, used / open-box item pages, price-range filter or other countries | 2 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -15659,6 +15745,17 @@ for field-level details.
   every `playstationdirect` endpoint, and an uncharged 503 (the store
   is holding visitors in its waiting room: try again later) is raised
   at once, never repeated.
+- **New namespace** (sync and async), 2 endpoints: `bhphoto` (B&H
+  Photo: search, product; 2 credits each). The US store (`country`
+  `us`, USD) for cameras, lenses, audio, computers and pro video gear.
+  `search` gives 28 items a page with the site's total, nine sorts and
+  one `{facet id: value}` filter per search in total (a second pair is
+  refused); `product` takes a B&H Photo number or a page link, with
+  configurations and kits, stock status and message, the delivery
+  estimate and the place it assumed, New York City SuperStore pickup,
+  specifications and protection plan prices. Prices as shown by B&H
+  Photo. The request timeout is raised to at least 90s on every
+  `bhphoto` endpoint.
 - No other method changed.
 
 ### Changed in 0.123.0

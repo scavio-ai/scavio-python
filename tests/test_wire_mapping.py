@@ -30385,3 +30385,177 @@ def test_playstationdirect_docstrings_state_the_credits(module):
     for method in PSD:
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
+
+
+# --- 2026-12-12: bhphoto (B&H Photo, bhphotovideo.com, US) ---
+
+BH = ("search", "product")
+BH_COUNTRY = 'Optional[Literal["us"]]'
+
+
+def test_bhphoto_paths_credits_timeouts():
+    """Every endpoint: path, 2 credits, 90 s floor, default retry, copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "bhphoto"}
+    assert sorted(eps) == sorted(BH)
+    for method, ep in eps.items():
+        assert ep.key == f"bhphoto_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/bhphoto/{method}", ep.key
+        assert ep.credits == 2, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == 90.0, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        one_of = {"product": (("id", "url"),)}.get(method, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|track\w*|monitor\w*|resale|resell\w*|flip\w*|"
+            r"notif\w*|browser|official|affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|"
+            r"upstream|mining|timeout|largest|restock\w*|drops?|snip\w*|carts?|checkout|"
+            r"beat|bypass\w*|skip\w*|suggestions?|reviews)\b"
+        )
+        assert not re.search(banned, text), ep.key
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert "usually takes 4 to 12 s; allow 90 s." in text, ep.key
+        assert "failed calls and refused inputs are not charged; a not-found is charged" in text
+        assert "store: united states (usd)." in text, ep.key
+        assert (
+            "When the site refuses a request, the answer is an uncharged 502: try again later."
+            in ep.summary
+        ), method
+        assert "Prices are in USD as shown by B&H Photo" in ep.summary, method
+        assert "Savings are never computed; a price the site does not show is null." in ep.summary
+        assert "The site shows no unit counts." in ep.summary, method
+    assert "28 items a page with the site's total" in eps["search"].summary
+    assert "(stock_text, returned apart from the status and message)" in eps["search"].summary
+    assert "One facet value applies per search" in eps["search"].summary
+    assert "price_range, sorts, related_searches, used_count, notes." in eps["search"].summary
+    assert "(the place can differ between requests)" in eps["product"].summary
+    assert "New York City SuperStore with the store's published address" in (
+        eps["product"].summary
+    )
+    assert "protection_plans [{name, plan, years, price, regular_price, item_code}]}, " in (
+        eps["product"].summary
+    )
+    assert "A number the site does not know is a charged 404." in eps["product"].summary
+
+
+def test_bhphoto_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "bhphoto"}
+    want = {
+        "search": {
+            "query": "str",
+            "country": BH_COUNTRY,
+            "sort": (
+                'Optional[Literal["relevance", "best_sellers", "price_asc", "price_desc", '
+                '"top_rated", "most_rated", "brand_asc", "brand_desc", "newest"]]'
+            ),
+            "filters": "Optional[dict[str, Union[str, int]]]",
+            "page": "Optional[int]",
+        },
+        "product": {
+            "id": "Optional[Union[str, int]]",
+            "url": "Optional[str]",
+            "country": BH_COUNTRY,
+        },
+    }
+    required = {"search": ["query"], "product": []}
+    positional = {"search": [], "product": ["id"]}
+    assert set(want) == set(BH)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert all(p.wire_field == p.name for p in ep.params), method
+        assert [p.name for p in ep.required_params] == required[method], method
+        assert [p.name for p in ep.positional_optional_params] == positional[method], method
+
+
+BH_PAGE = (
+    "https://www.bhphotovideo.com/c/product/1667800-REG/sony_ilce_7m4_b_alpha_a7_iv_mirrorless.html"
+)
+BH_WIRE = [
+    (
+        "search",
+        ("sony a7 iv",),
+        {"sort": "price_asc"},
+        {"query": "sony a7 iv", "sort": "price_asc"},
+    ),
+    (
+        "search",
+        ("sd card",),
+        {"filters": {"fct_a_filter_by": "03_INSTOCK"}, "page": 2},
+        {"query": "sd card", "filters": {"fct_a_filter_by": "03_INSTOCK"}, "page": 2},
+    ),
+    (
+        "search",
+        ("sd card",),
+        {"country": "us", "sort": "top_rated", "filters": {"fct_brand_name": "sandisk"}},
+        {
+            "query": "sd card",
+            "country": "us",
+            "sort": "top_rated",
+            "filters": {"fct_brand_name": "sandisk"},
+        },
+    ),
+    ("product", ("1667800",), {}, {"id": "1667800"}),
+    ("product", (1667800,), {"country": "us"}, {"id": 1667800, "country": "us"}),
+    ("product", (), {"url": BH_PAGE}, {"url": BH_PAGE}),
+]
+
+
+def test_bhphoto_every_endpoint_has_a_wire_case():
+    assert {row[0] for row in BH_WIRE} == set(BH)
+
+
+@pytest.mark.parametrize(("own", "sent"), [(None, 90.0), (10.0, 90.0), (300.0, 300.0)])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), BH_WIRE)
+def test_bhphoto_wire(method, args, kwargs, body, own, sent, monkeypatch):
+    """Body on the wire, sync and async; the 90 s floor never lowers a longer timeout."""
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    config = {} if own is None else {"timeout": own}
+    getattr(ScavioClient(api_key="sk_test", **config).bhphoto, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.bhphoto, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/bhphoto/{method}", body, sent)] * 2
+
+
+def test_bhphoto_signatures():
+    bh = ScavioClient(api_key="sk_test").bhphoto
+    with pytest.raises(TypeError):
+        bh.search()  # query is required
+    with pytest.raises(TypeError):
+        bh.search("sony a7 iv", "us")  # country is keyword-only
+    with pytest.raises(TypeError):
+        bh.product("1667800", BH_PAGE)  # url is keyword-only
+    with pytest.raises(ScavioError, match="id or url"):
+        bh.product()
+    with pytest.raises(ScavioError, match="id or url"):
+        bh.product(country="us")
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_bhphoto_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_BhphotoNamespace", None) or mod._AsyncBhphotoNamespace
+    for method in BH:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 2 credits. Returns" in doc, method

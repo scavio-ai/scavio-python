@@ -289,6 +289,7 @@ __all__ = [
     "_VictoriassecretNamespace",
     "_MicrosoftstoreNamespace",
     "_PlaystationdirectNamespace",
+    "_BhphotoNamespace",
 ]
 
 class _GoogleNamespace:
@@ -52895,3 +52896,53 @@ class _PlaystationdirectNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("playstationdirect_product", {"id": id, "ids": ids, "url": url, "country": country}, extra)
+
+class _BhphotoNamespace:
+    """B&H Photo (bhphotovideo.com, US): search and product endpoints; search 28 a page with the site's total, one filter per search in total and nine sorts, and one product with its configurations and kits, stock status and message, delivery estimate, New York City store pickup, specifications and protection plan prices. US store only, USD; prices as shown by B&H Photo. 2 credits each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        country: Optional[Literal["us"]] = None,
+        sort: Optional[Literal["relevance", "best_sellers", "price_asc", "price_desc", "top_rated", "most_rated", "brand_asc", "brand_desc", "newest"]] = None,
+        filters: Optional[dict[str, Union[str, int]]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """What B&H Photo (bhphotovideo.com) finds for the words typed: cameras, lenses, audio, lighting, computers and pro video gear. 28 items a page with the site's total, price and struck-through regular price, savings labels, stock status and the text shown beside each item (stock_text, returned apart from the status and message), rating and review count, the lowest used, open-box and refurbished offer, mail-in rebates, badges and key features; the site's filters with counts (category, brand, in stock, free shipping, rating and the category's own specs) and its nine sorts. Store: United States (USD). Scavio fetches the public page on request. Returns store, country, currency, query, sort, filters, unmatched_filters, page, page_size, total, pages, count, has_more, items [{id, item_code, mfr_part, name, url, image, price, regular_price, savings [{type, label, amount, ends}], map_message, call_for_price, price_shown, stock_status, stock_message, stock_text, rating, review_count, badge, key_features, used, open_box, refurbished, rebates [{description, type, expires, redeemable_online}], shipping_type, store_pickup, flags}], facets [{id, name, options [{value, name, count, selected}]}], price_range, sorts, related_searches, used_count, notes. Prices are in USD as shown by B&H Photo: the price it shows now, the higher price it shows struck through beside it, and its own savings labels with the amounts it prints. Savings are never computed; a price the site does not show is null. Stock is the site's own status code and message, both returned: B&H Photo shows "In Stock" for the status IN_STOCK and the message for every other status. The site shows no unit counts. One facet value applies per search; a value the site did not apply comes back in unmatched_filters. When the site refuses a request, the answer is an uncharged 502: try again later. Usually takes 4 to 12 s; allow 90 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            query: Words typed into the site's search box, e.g. sony a7 iv.
+            country: us (the only store served; default). Prices are in USD.
+            sort: One of relevance, best_sellers, price_asc, price_desc, top_rated, most_rated, brand_asc, brand_desc, newest (default relevance, the site's Best Match order).
+            filters: One facet value per search, as {facet id: value}: facets[].id and facets[].options[].value of an answer, e.g. {'fct_a_filter_by': '03_INSTOCK'} for in-stock items or {'fct_brand_name': 'sandisk'}. One filter in total: a second {facet id: value} pair is refused; the price band is not a filter (price_range is for information).
+            page: The page of results, 28 items a page (default 1, up to 100).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("bhphoto_search", {"query": query, "country": country, "sort": sort, "filters": filters, "page": page}, extra)
+
+    def product(
+        self,
+        id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One B&H Photo product by its number or page link: price, struck-through regular price and savings labels, stock status and message, the site's delivery estimate with the place it assumed (the place can differ between requests), pickup status at its New York City SuperStore with the store's published address, the lowest used, open-box and refurbished offer, every configuration and kit option with its own price and stock, rating and review count, key features, what is in the box, full specifications with UPC, mail-in rebates, protection plan prices and the per-order limit. Store: United States (USD). Scavio fetches the public page on request. Returns store, country, currency, requested, product {id, item_code, mfr_part, upc, name, brand, authorized_dealer, url, image, price, regular_price, savings, map_message, call_for_price, price_shown, stock_status, stock_message, delivery {estimated_day, order_by, estimated_for, shipping_type}, store_pickup {status, on_display, store_purchase, store}, buying_options {used, open_box, refurbished}, configurations [{name, options [{name, selected, disabled, id, item_code, price, regular_price, stock_status, stock_message, url}]}], rating, review_count, badge, key_features, in_the_box, specifications [{item, upc, groups [{name, key_specs, specs [{name, value}]}]}], rebates, warranty {manufacturer, protection_plans [{name, plan, years, price, regular_price, item_code}]}, max_per_order, cannot_ship_to, flags}, notes. Prices are in USD as shown by B&H Photo: the price it shows now, the higher price it shows struck through beside it, and its own savings labels with the amounts it prints. Savings are never computed; a price the site does not show is null. Stock is the site's own status code and message, both returned: B&H Photo shows "In Stock" for the status IN_STOCK and the message for every other status. The site shows no unit counts. A number the site does not know is a charged 404. When the site refuses a request, the answer is an uncharged 502: try again later. Usually takes 4 to 12 s; allow 90 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            id: B&H Photo's product number: items[].id of search (the number in a product link before -REG), e.g. '1667800'. Send id or url.
+            url: A product page link, e.g. https://www.bhphotovideo.com/c/product/1667800-REG/sony_ilce_7m4_b_alpha_a7_iv_mirrorless.html.
+            country: us (the only store served; default). Prices are in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("bhphoto_product", {"id": id, "url": url, "country": country}, extra)

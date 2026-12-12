@@ -37,6 +37,7 @@ from ._namespaces_sync import (
     _BedbathbeyondNamespace,
     _BelkNamespace,
     _BestBuyNamespace,
+    _BhphotoNamespace,
     _BigWNamespace,
     _BjsNamespace,
     _BolcomNamespace,
@@ -629,6 +630,7 @@ class ScavioClient:
         self.victoriassecret = _VictoriassecretNamespace(self)
         self.microsoftstore = _MicrosoftstoreNamespace(self)
         self.playstationdirect = _PlaystationdirectNamespace(self)
+        self.bhphoto = _BhphotoNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

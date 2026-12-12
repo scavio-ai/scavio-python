@@ -77327,6 +77327,147 @@ _PLAYSTATIONDIRECT_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-12: B&H Photo (bhphotovideo.com, US) ======
+# From backend src/routes/bhphoto.ts (each OpenAPI description is the summary and each schema field description the
+# param doc; the credit sentence is the generated one) and src/lib/credit-costs.ts: 2 credits per call on both
+# endpoints. The US store only (country us, USD). search needs query (positional), 28 a page, page 1 to 100, nine
+# sorts, ONE facet value per search (a second one is refused with a 400). product takes id (positional) or url
+# (one_of; the server refuses both). Usually 4 to 12 s; allow 90 s: timeout floor 90 s everywhere. A refused request
+# is an uncharged 502 ("try again later"); the default retry applies. Prefix _BH_.
+
+_BH_SITE = "Scavio fetches the public page on request."
+_BH_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_BH_TIME = "Usually takes 4 to 12 s; allow 90 s."
+_BH_MARKET = "Store: United States (USD)."
+_BH_REFUSED = "When the site refuses a request, the answer is an uncharged 502: try again later."
+_BH_PRICES = (
+    "Prices are in USD as shown by B&H Photo: the price it shows now, the higher price it shows "
+    "struck through beside it, and its own savings labels with the amounts it prints. Savings are "
+    "never computed; a price the site does not show is null."
+)
+_BH_STOCK = (
+    "Stock is the site's own status code and message, both returned: B&H Photo shows \"In "
+    "Stock\" for the status IN_STOCK and the message for every other status. The site shows no "
+    "unit counts."
+)
+_BH_COUNTRY = _lit(
+    "country",
+    ("us",),
+    "us (the only store served; default). Prices are in USD.",
+)
+
+_BHPHOTO_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="bhphoto_search",
+        namespace="bhphoto",
+        method="search",
+        http="POST",
+        path="/api/v1/bhphoto/search",
+        summary=(
+            "What B&H Photo (bhphotovideo.com) finds for the words typed: cameras, lenses, audio, "
+            "lighting, computers and pro video gear. 28 items a page with the site's total, price "
+            "and struck-through regular price, savings labels, stock status and the text shown "
+            "beside each item (stock_text, returned apart from the status and message), rating and "
+            "review count, the lowest used, open-box and refurbished offer, mail-in rebates, badges "
+            "and key features; the site's filters with counts (category, brand, in stock, free "
+            "shipping, rating and the category's own specs) and its nine sorts. "
+            f"{_BH_MARKET} {_BH_SITE} Returns store, country, currency, query, sort, filters, "
+            "unmatched_filters, page, page_size, total, pages, count, has_more, items [{id, "
+            "item_code, mfr_part, name, url, image, price, regular_price, savings [{type, label, "
+            "amount, ends}], map_message, call_for_price, price_shown, stock_status, "
+            "stock_message, stock_text, rating, review_count, badge, key_features, used, "
+            "open_box, refurbished, rebates [{description, type, expires, redeemable_online}], "
+            "shipping_type, store_pickup, flags}], facets [{id, name, options [{value, name, "
+            "count, selected}]}], price_range, sorts, related_searches, used_count, notes. "
+            f"{_BH_PRICES} {_BH_STOCK} One facet value applies per search; a value the site did "
+            f"not apply comes back in unmatched_filters. {_BH_REFUSED} {_BH_TIME} {_BH_BILL}"
+        ),
+        params=(
+            _req("query", "Words typed into the site's search box, e.g. sony a7 iv."),
+            _BH_COUNTRY,
+            _lit(
+                "sort",
+                (
+                    "relevance",
+                    "best_sellers",
+                    "price_asc",
+                    "price_desc",
+                    "top_rated",
+                    "most_rated",
+                    "brand_asc",
+                    "brand_desc",
+                    "newest",
+                ),
+                "One of relevance, best_sellers, price_asc, price_desc, top_rated, most_rated, "
+                "brand_asc, brand_desc, newest (default relevance, the site's Best Match order).",
+            ),
+            Param(
+                "filters",
+                "Optional[dict[str, Union[str, int]]]",
+                doc=(
+                    "One facet value per search, as {facet id: value}: facets[].id and "
+                    "facets[].options[].value of an answer, e.g. {'fct_a_filter_by': "
+                    "'03_INSTOCK'} for in-stock items or {'fct_brand_name': 'sandisk'}. One "
+                    "filter in total: a second {facet id: value} pair is refused; the price band "
+                    "is not a filter (price_range is for information)."
+                ),
+            ),
+            _int("page", "The page of results, 28 items a page (default 1, up to 100)."),
+        ),
+        credits=2,
+        min_timeout=90.0,
+    ),
+    Endpoint(
+        key="bhphoto_product",
+        namespace="bhphoto",
+        method="product",
+        http="POST",
+        path="/api/v1/bhphoto/product",
+        summary=(
+            "One B&H Photo product by its number or page link: price, struck-through regular price "
+            "and savings labels, stock status and message, the site's delivery estimate with the "
+            "place it assumed (the place can differ between requests), pickup status at its New "
+            "York City SuperStore with the store's published address, the lowest used, open-box "
+            "and refurbished offer, every configuration and kit option with its own price and "
+            "stock, rating and review count, key features, what is in the box, full "
+            "specifications with UPC, mail-in rebates, protection plan prices and the per-order "
+            f"limit. {_BH_MARKET} {_BH_SITE} Returns store, country, currency, requested, product "
+            "{id, item_code, mfr_part, upc, name, brand, authorized_dealer, url, image, price, "
+            "regular_price, savings, map_message, call_for_price, price_shown, stock_status, "
+            "stock_message, delivery {estimated_day, order_by, estimated_for, shipping_type}, "
+            "store_pickup {status, on_display, store_purchase, store}, buying_options {used, "
+            "open_box, refurbished}, configurations [{name, options [{name, selected, disabled, "
+            "id, item_code, price, regular_price, stock_status, stock_message, url}]}], rating, "
+            "review_count, badge, key_features, in_the_box, specifications [{item, upc, groups "
+            "[{name, key_specs, specs [{name, value}]}]}], rebates, warranty {manufacturer, "
+            "protection_plans [{name, plan, years, price, regular_price, item_code}]}, "
+            f"max_per_order, cannot_ship_to, flags}}, notes. {_BH_PRICES} {_BH_STOCK} A number "
+            f"the site does not know is a charged 404. {_BH_REFUSED} {_BH_TIME} {_BH_BILL}"
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc=(
+                    "B&H Photo's product number: items[].id of search (the number in a product "
+                    "link before -REG), e.g. '1667800'. Send id or url."
+                ),
+            ),
+            _str(
+                "url",
+                "A product page link, e.g. https://www.bhphotovideo.com/c/product/1667800-REG/"
+                "sony_ilce_7m4_b_alpha_a7_iv_mirrorless.html.",
+            ),
+            _BH_COUNTRY,
+        ),
+        one_of=(("id", "url"),),
+        credits=2,
+        min_timeout=90.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -95056,6 +95197,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_VICTORIASSECRET_ENDPOINTS,
     *_MICROSOFTSTORE_ENDPOINTS,
     *_PLAYSTATIONDIRECT_ENDPOINTS,
+    *_BHPHOTO_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -102150,6 +102292,7 @@ NAMESPACES: tuple[str, ...] = (
     "victoriassecret",
     "microsoftstore",
     "playstationdirect",
+    "bhphoto",
 )
 
 
