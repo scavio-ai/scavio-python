@@ -159,6 +159,7 @@ from ._namespaces_async import (
     _AsyncLookfantasticNamespace,
     _AsyncLouisvuittonNamespace,
     _AsyncLowesNamespace,
+    _AsyncLululemonNamespace,
     _AsyncMacysNamespace,
     _AsyncMagaluNamespace,
     _AsyncMaisonsDuMondeNamespace,
@@ -646,6 +647,7 @@ class AsyncScavioClient:
         self.americaneagle = _AsyncAmericaneagleNamespace(self)
         self.scan = _AsyncScanNamespace(self)
         self.lg = _AsyncLgNamespace(self)
+        self.lululemon = _AsyncLululemonNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

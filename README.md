@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 308 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 309 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 308 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 309 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -235,6 +235,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | American Eagle & Aerie Products, Categories and Menus, 3 Markets (3 endpoints) | Yes | No | No | No |
 | Scan Search, Categories and Products, UK (4 endpoints) | Yes | No | No | No |
 | LG Products, Listings and Menu, US (3 endpoints) | Yes | No | No | No |
+| lululemon Search, Listings, Products and Menu, 3 Markets (4 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -16356,6 +16357,121 @@ sub-listings. The menu had 4 sections with 17 groups and 62 listings
 under them. Failed calls and refused inputs are not charged; a
 not-found is charged.
 
+### 263. Fashion -- lululemon search, listings, products and menu
+
+lululemon's own shop (shop.lululemon.com, and www.lululemon.com.au for
+Australia): yoga and running clothing, leggings, shoes and bags. Scavio
+fetches the public page on request. `country` and `language` pick the
+market: `us` (the default, USD, English), `ca` (CAD; `language` `en`,
+the default, or `fr`) or `au` (AUD, English); the other lululemon
+country sites are not offered. A link's market is read from it (a
+`country` or `language` that disagrees is refused). `search` takes the
+words a shopper types and gives 20 products a page (`page` 1 to 50) in
+the site's order or one of its sorts, with the site's total and the
+words it searched for when it corrected the spelling
+(`corrected_query`); both are on page 1 only, later pages give the
+items and `has_next_page`. No matching products is an answer with
+`total` 0. There are no search filters: narrow by browsing a listing
+with `category`. `category` by a listing `id` (the name and the id of a
+listing link, as `categories`, `facets` or `breadcrumbs` give it, e.g.
+`women-leggings/n1udsq`) or a listing link (`url`; its market, sort and
+page are read from it) gives 40 items a page (`page` 1 to 50) with the
+site's total for the whole listing, the site's refinements with counts
+(`facets`: size, inseam, rise, fit, colour, collection, activity,
+fabric and more), where each option's `id` is a listing of its own (the
+listing narrowed by that option) to send back to `category`, the
+applied options and the breadcrumbs. `sort` on both is `featured` (the
+default: the site's own order, relevance for search), `new_arrivals`,
+`top_rated`, `price_desc` or `price_asc`. An item is one product with
+all its colors: `price_min` / `price_max` are the lowest and highest
+price asked now over its colors, `list_price_min` / `list_price_max`
+the same for the regular price, `on_sale` whether any color shows a
+sale price, and `colors` lists each color with its own price, list
+price and whether the site shows it available; `highlights` are the
+site's own labels (e.g. Bestseller). A listing the store does not have
+is a charged 404. `product` by `id` (`items[].id` of `search` or
+`category`, the last part of a product link, e.g. `i4goprzy85`) or by a
+product link (`url`; older links ending in `/_/prod<number>` are
+refused: open the product on the site and send its link) gives the
+name, category, breadcrumbs, gender, length, the price range asked now
+and the list price range, the site's labels, every size x color (x
+length) the site lists (`skus`) with its own price, list price, sale
+and final-sale flags and the site's own online availability
+(`available`, and `low_stock` with the site's own `low_stock_message`
+when it shows only a few left); no unit counts are given.
+`early_access_markdown` only flags a SKU with a members' early-access
+price; that price is never returned. The answer also carries the colors
+with their images, materials and care, the styles with their fabric,
+features and fit text, the same product in other lengths
+(`other_lengths`, each with its own id), the rating summary over all
+reviews (`rating`: average, count, star distribution and the fit
+rating) and the first reviews the product page shows (`reviews`:
+rating, title, text, date, verified buyer, size bought, usual size and
+fit; never reviewer names; `response` is lululemon's own reply). A
+product the store does not have is a charged 404. `categories` gives
+the main menu: its sections (New & Featured, Women, Men, Accessories,
+Activity, We Made Too Much, Gifts) and their links; an entry with
+`listing` true has the id to send to `category`. Prices are as shown by
+lululemon in the market's currency: the price it asks now and the
+higher list price it shows next to a sale price, such as a We Made Too
+Much markdown; savings are never computed. Not offered: search filters,
+reviews past the first ones a product page shows, store list and store
+stock, back-in-stock notices, Like New, ordering and other countries.
+Namespace `lululemon`, 4 endpoints: `search`, `category`, `product`,
+`categories`. Credits: 1 per call. Calls usually take 2 to 12 s: the
+request timeout is raised to at least 60s, and a longer one is never
+lowered. lululemon is a trademark of its owner; Scavio is not
+affiliated with lululemon. See the [lululemon API
+page](https://scavio.dev/lululemon-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/lululemon-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+lulu = client.lululemon
+bags = lulu.search("belt bag")["data"]
+print(bags["total"], bags["corrected_query"], bags["has_next_page"], bags["sorts"])
+for item in bags["items"]:
+    print(item["id"], item["name"], item["price_min"], item["price_max"], item["on_sale"])
+leggings = lulu.category("women-leggings/n1udsq", sort="price_asc")["data"]
+print(leggings["name"], leggings["total"], leggings["count"], leggings["has_next_page"])
+for facet in leggings["facets"]:
+    print(facet["name"], [(o["label"], o["id"], o["count"]) for o in facet["options"]])
+page2 = lulu.category("women-leggings/n1udsq", sort="price_asc", page=2)["data"]
+pant = lulu.product("i4goprzy85")["data"]
+print(pant["name"], pant["price_min"], pant["price_max"], pant["list_price_min"], pant["on_sale"])
+print(pant["rating"]["average"], pant["rating"]["count"], pant["rating"]["fit"])
+for sku in pant["skus"]:
+    if sku["available"]:
+        print(sku["color"], sku["size"], sku["price"], sku["final_sale"], sku["low_stock_message"])
+print([(o["length"], o["id"]) for o in pant["other_lengths"]])
+for review in pant["reviews"]["items"]:
+    print(review["rating"], review["title"], review["fit"], review["response"])
+menu = lulu.categories()["data"]
+print(menu["count"], [(c["name"], [k["id"] for k in c["children"]]) for c in menu["categories"]])
+canada = lulu.product("i4goprzy85", country="ca", language="fr")["data"]
+```
+
+Captured on December 12, 2026 on the US store: the search "belt bag"
+found 14 products on one page, led by the Everywhere Belt Bag 1.3L
+*Evolve at $44 in 7 colors; the Fast and Free Running Belt read $24 to
+$44 against a list price of $44 and the Mini Everywhere Belt Bag
+Keychain $9 to $18 against $18. The listing women-leggings/n1udsq,
+"Women's Leggings", lowest price first, had a site total of 98 and gave
+its first 40 items, led by the lululemon Glow Up Super-High-Rise Tight
+25" at $39 to $89 against a list price of $118, with 11 refinements
+from Size to Climate. Product i4goprzy85, the lululemon Align High-Rise
+Pant 25" (Leggings), read $49 to $98 against a list price of $98 to
+$118 USD; it listed 460 size x color SKUs over 47 colors and 11 sizes,
+87 of them available (9 shown as "Only a few left") and 387 marked
+final sale, two other lengths (28" and 31"), a rating of 3.99 from
+22,852 reviews with a fit rating of True to size, and the first 6
+reviews, 4 of them with lululemon's reply. The menu had 7 sections,
+from New & Featured to Gifts, with 203 links. Failed calls and refused
+inputs are not charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -16705,6 +16821,7 @@ Scavio works with popular AI/LLM frameworks:
 | American Eagle & Aerie (`americaneagle`) | `product`, `category`, `categories`; American Eagle and Aerie on their own site (ae.com: jeans, clothing, intimates, activewear and accessories): `country` `us` (the default, USD, English), `ca` (CAD, `language` `en` or `fr`) or `mx` (MXN, `language` `es` or `en`; its own catalog, an id from another market can be a charged 404); prices as shown by American Eagle, the price asked now and the list price during a sale, savings never computed; no keyword search and no suggestions; `product` by `id` (one color of a style, e.g. `0117_6981_483`) or `url`: every size with its SKU, own price and the site's own online stock level (`stock_status` `available`, `few_left`, `sold_out`; no unit counts), the style's other colors, labels, offer texts, details, materials, fit and images; `category` by `id` (from `categories`) or `url`: the listing's first 30 items and the site's total (no paging), `sort` `featured`, `price_asc`, `price_desc`, `newest`, `online_exclusives`, `filters` as a dict of `facets[].id` to a value or a list (up to 10 facets, 20 values each; `unmatched_filters` for values the site did not apply), facets with counts and sub-listings; `categories` = the main menu of `brand` `ae` (default) or `aerie` with the listing ids; unknown product or listing = charged 404; no store pickup, store stock, reviews or international store | 1 each |
 | Scan (`scan`) | `search`, `category`, `product`, `suggestions`; Scan (www.scan.co.uk, the UK PC components and computer shop: graphics cards, processors, custom gaming PCs, laptops, monitors, peripherals and pro audio): UK only, GBP including VAT, no `country`; prices as shown by Scan with the struck-through Was or RRP price, savings never computed, every price `None` when Scan shows none; `availability` = Scan's stock line and `in_stock` its own flag (no unit counts); `search` by words, an LN code or a model number (required) and `category` by `path` or `url` (a listing, a section page ending in `/all` or `todayonly`, the offers page): Scan lists every match on one page and Scavio applies `sort` (the store's own sort menu: `featured` default, `price_asc`, `price_desc`, `name_asc`, `name_desc`, `brand`), `brand` (up to 10), `in_stock`, `price_min` / `price_max` in GBP, `page` (up to 100) and `page_size` (up to 100, default 50) over that full list, with the brands and counts; `product` by `id` (LN code) or `url` with condition, delivery day, cut-off line, delivery and pickup choices with prices, part and barcode numbers, breadcrumb, star average and review count, model variants, full spec table, warranty terms and items bought together; `suggestions` = the search box's categories and products; unknown product, path or a department page = charged 404; no review texts, Q&A, ex-VAT prices or brand shop pages | 1 each |
 | LG (`lg`) | `product`, `category`, `categories`; LG's own US shop (www.lg.com/us: TVs, monitors, laptops, home appliances, audio): US only, USD, no `country`; prices as shown by LG (the price asked now, MSRP and discount), savings never computed, `price` `None` where LG shows no price and points to retailers; no keyword search: browse with `categories` and `category`; `product` by `path` (two parts, e.g. `tvs/lg-oled48c6pua-oled-4k-tv`; not a bare SKU) or `url`: LG's own stock code shown without a ZIP code with backorder and in-transit flags, LG or a marketplace seller on its site, online or retailers only, other sizes or colors with their prices and stock, add-on services by type (extended protection, installation, haul-away, TV setup) with prices, outlet price when shown, package items, rating summary, key features, specs and images; `category` by `path` (one part, from `categories`) or `url`: the listing's first 48 items in LG's order (no total, paging, sort or filters; listing availability can differ from `product`) with sub-listings; `categories` = LG's product menu with the path of every listing; unknown page or a path that is not a listing = charged 404; no review texts, store or ZIP code stock, offer pages or other countries | 1 each |
+| lululemon (`lululemon`) | `search`, `category`, `product`, `categories`; lululemon's own shop (shop.lululemon.com and www.lululemon.com.au: yoga and running clothing, leggings, shoes and bags): `country` `us` (the default, USD, English), `ca` (CAD, `language` `en` or `fr`) or `au` (AUD, English); prices as shown by lululemon, the price asked now and the list price during a sale (e.g. We Made Too Much), savings never computed; `search` by words: 20 a page (`page` 1 to 50), the site's total and spelling correction on page 1, no search filters; `category` by `id` (e.g. `women-leggings/n1udsq`, from `categories`, `facets` or `breadcrumbs`) or `url`: 40 a page (`page` 1 to 50), the site's total, refinements with counts whose options are listing ids of their own, breadcrumbs; `sort` `featured`, `new_arrivals`, `top_rated`, `price_desc`, `price_asc` on both; `product` by `id` (e.g. `i4goprzy85`) or `url` (old `/_/prod<number>` links refused): every size x color with its own price, final-sale flag and the site's own online availability (`available`, `low_stock` with its message; no unit counts), members' early-access price as a flag only, colors with materials and care, fabric, features and fit, other lengths, the rating summary with its fit rating and the first reviews the page shows (no reviewer names; lululemon's replies kept); `categories` = the main menu with the listing ids; unknown product or listing = charged 404; no reviews paging, store list or store stock, back-in-stock, Like New, ordering or other countries | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -16925,6 +17042,20 @@ for field-level details.
   `categories` gives LG's product menu. No keyword search. Prices as
   shown by LG. The request timeout is raised to at least 60s on every
   `lg` endpoint.
+- **New namespace** (sync and async), 4 endpoints: `lululemon`
+  (lululemon: search, category, product, categories; 1 credit each).
+  lululemon's own shop: `country` `us` (the default), `ca` (`language`
+  `en` or `fr`) and `au`, each in its own currency. `search` by words
+  gives 20 products a page with the site's total and spelling
+  correction (no search filters); `category` by an id or link gives 40
+  items a page with the site's total, its refinements as listing ids
+  and breadcrumbs; `product` by its id or a link gives every size x
+  color with its own price, final-sale flag and the site's own online
+  availability (no unit counts), materials, care, fabric and fit, other
+  lengths, the rating summary and the first reviews the page shows
+  (never reviewer names); `categories` gives the main menu. Prices as
+  shown by lululemon. The request timeout is raised to at least 60s on
+  every `lululemon` endpoint.
 - No other method changed.
 
 ### Changed in 0.123.0

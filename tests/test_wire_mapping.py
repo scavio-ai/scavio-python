@@ -32712,3 +32712,248 @@ def test_lg_docstrings_state_the_credits(module):
     for method in LGE:
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
+
+
+# --- 2026-12-12: lululemon (shop.lululemon.com: us, ca en / fr; www.lululemon.com.au: au) ---
+
+LULU = ("search", "category", "product", "categories")
+LULU_COUNTRY = 'Optional[Literal["us", "ca", "au"]]'
+LULU_LANGUAGE = 'Optional[Literal["en", "fr"]]'
+LULU_SORT = 'Optional[Literal["featured", "new_arrivals", "top_rated", "price_desc", "price_asc"]]'
+
+
+def test_lululemon_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 60 s floor, normal retries and descriptive copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "lululemon"}
+    assert sorted(eps) == sorted(LULU)
+    for method, ep in eps.items():
+        assert ep.key == f"lululemon_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/lululemon/{method}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == 60.0, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        one_of = {"product": (("id", "url"),), "category": (("id", "url"),)}.get(method, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|track\w*|monitoring|resale|resell\w*|flip\w*|"
+            r"browser|render\w*|proxy|official|affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|"
+            r"upstream|mining|timeout|largest|restock\w*|back[- ]in[- ]stock|drops?|third-party|"
+            r"bots?|scrap\w*|crawl\w*|like new|stores? stock|units? left)\b"
+        )
+        assert not re.search(banned, text), ep.key
+        assert "scavio fetches the public page on request." in text, ep.key
+        # the backend TIME const, verbatim
+        assert "usually 2 to 12 s; allow 60 s." in text, ep.key
+        assert "failed calls and refused inputs are not charged; a not-found is charged" in text
+        assert "Credits: 1 per request." not in ep.summary, ep.key
+        assert "Markets: us (en), ca (en or fr), au (en), each in its own currency." in (
+            ep.summary
+        )
+    for method in ("search", "category", "product"):
+        summary = eps[method].summary
+        assert "Prices are as shown by lululemon in the market's currency" in summary
+        assert "such as a We Made Too Much markdown. Savings are never computed." in summary
+    search = eps["search"].summary
+    # LL_SEARCH_PAGE_SIZE 20 from the backend
+    assert "20 a page in the site's order or one of its sorts" in search
+    assert "with the site's total and its spelling correction" in search
+    assert "query, corrected_query, sort, page, total, count, has_next_page, items [{id, " in search
+    assert "color_count, colors [{style_id, color_id, name, price, list_price, available, " in (
+        search
+    )
+    assert "No matching products is an answer with total 0." in search
+    category = eps["category"].summary
+    # LL_PAGE_SIZE 40 from the backend
+    assert "40 items a page in the site's order or one of its sorts" in category
+    assert "each option is a listing id of its own" in category
+    assert "facets [{name, multi_select, options [{label, id, count, selected}]}], applied" in (
+        category
+    )
+    assert "A listing the store does not have is a charged 404." in category
+    product = eps["product"].summary
+    assert "the site's own online availability (available, only a few left)" in product
+    assert "never reviewer names" in product
+    assert "rating {average, count, distribution, fit}" in product
+    assert "early_access_markdown, final_sale, available, low_stock, low_stock_message}]" in (
+        product
+    )
+    assert "likes, photo_count, response}]}, notes" in product
+    assert "A product the store does not have is a charged 404." in product
+    categories = eps["categories"].summary
+    assert "children [{name, id, url, listing, group, children}]}], notes" in categories
+    assert not any(ep.method in ("suggestions", "reviews", "stores") for ep in eps.values())
+
+
+def test_lululemon_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "lululemon"}
+    want = {
+        "search": {
+            "query": "str",
+            "country": LULU_COUNTRY,
+            "language": LULU_LANGUAGE,
+            "sort": LULU_SORT,
+            "page": "Optional[int]",
+        },
+        "category": {
+            "id": "Optional[str]",
+            "url": "Optional[str]",
+            "country": LULU_COUNTRY,
+            "language": LULU_LANGUAGE,
+            "sort": LULU_SORT,
+            "page": "Optional[int]",
+        },
+        "product": {
+            "id": "Optional[str]",
+            "url": "Optional[str]",
+            "country": LULU_COUNTRY,
+            "language": LULU_LANGUAGE,
+        },
+        "categories": {"country": LULU_COUNTRY, "language": LULU_LANGUAGE},
+    }
+    required = {"search": ["query"]}
+    positional = {"product": ["id"], "category": ["id"]}
+    assert set(want) == set(LULU)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert all(p.wire_field == p.name for p in ep.params), method
+        assert [p.name for p in ep.required_params] == required.get(method, []), method
+        assert [p.name for p in ep.positional_optional_params] == positional.get(method, [])
+    # no search filters: the search endpoint takes only the words, market, sort and page
+    search_params = [p.name for p in eps["search"].params]
+    assert search_params == ["query", "country", "language", "sort", "page"]
+    docs = {(m, p.name): p.doc for m, ep in eps.items() for p in ep.params}
+    # LL_MAX_PAGE 50 from the backend
+    assert docs[("search", "page")] == "Page number, 1 to 50 (default 1)."
+    assert docs[("category", "page")] == "Page number, 1 to 50 (default 1)."
+    assert "(default featured: the site's own order, relevance for search)" in docs[
+        ("search", "sort")
+    ]
+    assert "(USD, CAD, AUD)" in docs[("product", "country")]
+    assert "the first is the default" in docs[("categories", "language")]
+    assert "'i4goprzy85'" in docs[("product", "id")]
+    assert "https://shop.lululemon.com/p/align-pant-2/i4goprzy85" in docs[("product", "url")]
+    assert "women-leggings/n1udsq" in docs[("category", "id")]
+    assert "its market, sort and page are read from it" in docs[("category", "url")]
+
+
+def test_lululemon_has_its_own_namespace():
+    client = ScavioClient(api_key="sk_test")
+    assert type(client.lululemon).__name__ == "_LululemonNamespace"
+    async_client = AsyncScavioClient(api_key="sk_test")
+    assert type(async_client.lululemon).__name__ == "_AsyncLululemonNamespace"
+    assert not hasattr(client.lululemon, "suggestions")
+    assert not hasattr(client.lululemon, "reviews")
+    # `lululemon` is a fresh attribute: no client method or other namespace uses the name
+    assert "lululemon" not in vars(ScavioClient) and "lululemon" not in vars(AsyncScavioClient)
+    assert sum(1 for ep in ENDPOINTS.values() if ep.key.startswith("lululemon_")) == len(LULU)
+    for ep in ENDPOINTS.values():
+        if ep.namespace != "lululemon":
+            assert not ep.path.startswith("/api/v1/lululemon/"), ep.key
+
+
+LULU_PRODUCT = "https://shop.lululemon.com/p/align-pant-2/i4goprzy85"
+LULU_LISTING = "https://shop.lululemon.com/c/women-leggings/n1udsq"
+LULU_WIRE = [
+    ("search", ("belt bag",), {}, {"query": "belt bag"}),
+    (
+        "search",
+        ("belt bag",),
+        {"country": "ca", "language": "fr", "sort": "price_asc", "page": 2},
+        {"query": "belt bag", "country": "ca", "language": "fr", "sort": "price_asc", "page": 2},
+    ),
+    ("category", ("women-leggings/n1udsq",), {}, {"id": "women-leggings/n1udsq"}),
+    (
+        "category",
+        ("women-leggings/n1udsq",),
+        {"country": "au", "sort": "top_rated", "page": 3},
+        {"id": "women-leggings/n1udsq", "country": "au", "sort": "top_rated", "page": 3},
+    ),
+    ("category", (), {"url": LULU_LISTING}, {"url": LULU_LISTING}),
+    ("product", ("i4goprzy85",), {}, {"id": "i4goprzy85"}),
+    (
+        "product",
+        ("i4goprzy85",),
+        {"country": "ca", "language": "en"},
+        {"id": "i4goprzy85", "country": "ca", "language": "en"},
+    ),
+    ("product", (), {"url": LULU_PRODUCT}, {"url": LULU_PRODUCT}),
+    ("categories", (), {}, {}),
+    ("categories", (), {"country": "au"}, {"country": "au"}),
+]
+
+
+def test_lululemon_every_endpoint_has_a_wire_case():
+    assert {row[0] for row in LULU_WIRE} == set(LULU)
+
+
+@pytest.mark.parametrize(("own", "sent"), [(None, 60.0), (10.0, 60.0), (300.0, 300.0)])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), LULU_WIRE)
+def test_lululemon_wire(method, args, kwargs, body, own, sent, monkeypatch):
+    """Body on the wire, sync and async; the 60 s floor never lowers a longer timeout."""
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    config = {} if own is None else {"timeout": own}
+    getattr(ScavioClient(api_key="sk_test", **config).lululemon, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.lululemon, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/lululemon/{method}", body, sent)] * 2
+
+
+def test_lululemon_signatures(monkeypatch):
+    def no_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    monkeypatch.setattr("scavio._client.sync_request", no_network)
+    lulu = ScavioClient(api_key="sk_test").lululemon
+    with pytest.raises(TypeError):
+        lulu.search()  # query is required
+    with pytest.raises(TypeError):
+        lulu.search("belt bag", "ca")  # country is keyword-only
+    # no search filters: only the words, the market, a sort and a page
+    params = inspect.signature(lulu.search).parameters
+    assert [n for n in params if n != "extra"] == ["query", "country", "language", "sort", "page"]
+    with pytest.raises(TypeError):
+        lulu.category("women-leggings/n1udsq", LULU_LISTING)  # url is keyword-only
+    with pytest.raises(TypeError):
+        lulu.product("i4goprzy85", LULU_PRODUCT)  # url is keyword-only
+    with pytest.raises(TypeError):
+        lulu.categories("us")  # country is keyword-only
+    with pytest.raises(ScavioError, match="id or url"):
+        lulu.product()
+    with pytest.raises(ScavioError, match="id or url"):
+        lulu.product(country="ca", language="fr")
+    with pytest.raises(ScavioError, match="id or url"):
+        lulu.category()
+    with pytest.raises(ScavioError, match="id or url"):
+        lulu.category(sort="price_asc", page=2)
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_lululemon_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_LululemonNamespace", None) or mod._AsyncLululemonNamespace
+    for method in LULU:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method

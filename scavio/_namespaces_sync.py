@@ -300,6 +300,7 @@ __all__ = [
     "_AmericaneagleNamespace",
     "_ScanNamespace",
     "_LgNamespace",
+    "_LululemonNamespace",
 ]
 
 class _GoogleNamespace:
@@ -53870,3 +53871,99 @@ class _LgNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("lg_categories", {}, extra)
+
+class _LululemonNamespace:
+    """lululemon (shop.lululemon.com and www.lululemon.com.au: yoga and running clothing, leggings, shoes and bags): search, category, product and categories endpoints; the site's own search, 20 a page with its total and spelling correction (no search filters); a listing by its id or link, 40 a page with the site's total, its refinements as listing ids and breadcrumbs; one product with every size x color, its price, list price, final-sale flag and the site's own online availability (available, only a few left; no unit counts), materials, care, fabric, fit, other lengths, the rating summary with its fit rating and the first reviews the page shows (never reviewer names); the main menu. Markets us (en), ca (en, fr) and au (en), each in its own currency; prices as shown by lululemon. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        country: Optional[Literal["us", "ca", "au"]] = None,
+        language: Optional[Literal["en", "fr"]] = None,
+        sort: Optional[Literal["featured", "new_arrivals", "top_rated", "price_desc", "price_asc"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Products of lululemon (shop.lululemon.com, its yoga and running clothing, leggings, shoes and bags) for the words you send, as its own search shows them: 20 a page in the site's order or one of its sorts, with the site's total and its spelling correction. Markets: us (en), ca (en or fr), au (en), each in its own currency. Scavio fetches the public page on request. Returns store, country, language, currency, query, corrected_query, sort, page, total, count, has_next_page, items [{id, name, url, category, price_min, price_max, list_price_min, list_price_max, on_sale, highlights, sizes, inseams, activities, color_count, colors [{style_id, color_id, name, price, list_price, available, image}]}], sorts, notes. Prices are as shown by lululemon in the market's currency: the price it asks now and the higher list price it shows next to a sale price, such as a We Made Too Much markdown. Savings are never computed. No matching products is an answer with total 0. Usually 2 to 12 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Words to look for, as a shopper types them in the site's search box.
+            country: The store's market: us (default), ca or au. Prices come in that market's currency (USD, CAD, AUD).
+            language: The store's language: us (en), ca (en or fr), au (en); the first is the default.
+            sort: One of featured, new_arrivals, top_rated, price_desc, price_asc (default featured: the site's own order, relevance for search).
+            page: Page number, 1 to 50 (default 1).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("lululemon_search", {"query": query, "country": country, "language": language, "sort": sort, "page": page}, extra)
+
+    def category(
+        self,
+        id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us", "ca", "au"]] = None,
+        language: Optional[Literal["en", "fr"]] = None,
+        sort: Optional[Literal["featured", "new_arrivals", "top_rated", "price_desc", "price_asc"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One listing of lululemon by its id or link, such as women's leggings, men's clothes, bags or We Made Too Much: 40 items a page in the site's order or one of its sorts, the site's total, its refinements with counts (size, color, collection, activity, fabric and more; each option is a listing id of its own) and breadcrumbs. Markets: us (en), ca (en or fr), au (en), each in its own currency. Scavio fetches the public page on request. Returns store, country, language, currency, id, name, sort, page, total, count, has_next_page, items [{id, name, url, category, price_min, price_max, list_price_min, list_price_max, on_sale, highlights, sizes, inseams, activities, color_count, colors [{style_id, color_id, name, price, list_price, available, image}]}], facets [{name, multi_select, options [{label, id, count, selected}]}], applied, breadcrumbs, sorts, notes. Prices are as shown by lululemon in the market's currency: the price it asks now and the higher list price it shows next to a sale price, such as a We Made Too Much markdown. Savings are never computed. A listing the store does not have is a charged 404. Usually 2 to 12 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: A listing id as categories, facets or breadcrumbs give it: the name and the id of a listing link, e.g. women-leggings/n1udsq. Send id or url.
+            url: A listing link, e.g. https://shop.lululemon.com/c/women-leggings/n1udsq; its market, sort and page are read from it.
+            country: The store's market: us (default), ca or au. Prices come in that market's currency (USD, CAD, AUD).
+            language: The store's language: us (en), ca (en or fr), au (en); the first is the default.
+            sort: One of featured, new_arrivals, top_rated, price_desc, price_asc (default featured: the site's own order, relevance for search).
+            page: Page number, 1 to 50 (default 1).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("lululemon_category", {"id": id, "url": url, "country": country, "language": language, "sort": sort, "page": page}, extra)
+
+    def product(
+        self,
+        id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us", "ca", "au"]] = None,
+        language: Optional[Literal["en", "fr"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product of lululemon by its id or link: name, category, the price asked now and the list price during a sale, every size x color with its own price, final-sale flag and the site's own online availability (available, only a few left), colors with images, materials and care, fabric and fit text, other lengths, the rating summary with its fit rating, and the first reviews the page shows (rating, title, text, date, verified buyer, size bought and fit; never reviewer names). Markets: us (en), ca (en or fr), au (en), each in its own currency. Scavio fetches the public page on request. Returns store, country, language, currency, requested, id, name, url, category, category_id, breadcrumbs, gender, length, price_min, price_max, list_price_min, list_price_max, on_sale, sold_out, highlights, rating {average, count, distribution, fit}, colors [{code, name, swatch, style_id, images, materials, care}], styles [{id, designed_for, fabric, features, fit}], other_lengths, sizes, size_count, available_skus, skus [{sku, style_id, color_code, color, size, inseam, price, list_price, on_sale, early_access_markdown, final_sale, available, low_stock, low_stock_message}], reviews {total, shown, items [{id, rating, title, text, date, verified_buyer, staff, syndicated, badges, fit, size_purchased, usual_size, likes, photo_count, response}]}, notes. Prices are as shown by lululemon in the market's currency: the price it asks now and the higher list price it shows next to a sale price, such as a We Made Too Much markdown. Savings are never computed. A product the store does not have is a charged 404. Usually 2 to 12 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: items[].id of search or category, the last part of a product link, e.g. 'i4goprzy85'. Send id or url.
+            url: A product link, e.g. https://shop.lululemon.com/p/align-pant-2/i4goprzy85; its market is read from it.
+            country: The store's market: us (default), ca or au. Prices come in that market's currency (USD, CAD, AUD).
+            language: The store's language: us (en), ca (en or fr), au (en); the first is the default.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("lululemon_product", {"id": id, "url": url, "country": country, "language": language}, extra)
+
+    def categories(
+        self,
+        *,
+        country: Optional[Literal["us", "ca", "au"]] = None,
+        language: Optional[Literal["en", "fr"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The main menu of lululemon: its sections (new and featured, women, men, accessories, We Made Too Much, gifts) and every listing link with the id to send to category. Markets: us (en), ca (en or fr), au (en), each in its own currency. Scavio fetches the public page on request. Returns store, country, language, currency, count, categories [{name, id, url, listing, children [{name, id, url, listing, group, children}]}], notes. Usually 2 to 12 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            country: The store's market: us (default), ca or au. Prices come in that market's currency (USD, CAD, AUD).
+            language: The store's language: us (en), ca (en or fr), au (en); the first is the default.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("lululemon_categories", {"country": country, "language": language}, extra)

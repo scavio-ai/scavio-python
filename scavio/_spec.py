@@ -79479,6 +79479,194 @@ _LGE_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-12: lululemon (shop.lululemon.com: us, ca en / fr; www.lululemon.com.au: au) ======
+# From backend src/routes/lululemon.ts (each OpenAPI description is the summary and each schema field description the
+# param doc; the credit sentence is the generated one), the backend lululemon input module (input rules and limits:
+# LL_COUNTRIES us (en), ca (en, fr), au (en), the first language the default; LL_SEARCH_PAGE_SIZE 20, LL_PAGE_SIZE 40,
+# LL_MAX_PAGE 50; LL_SORTS featured / new_arrivals / top_rated / price_desc / price_asc with relevance and recommended
+# read as featured, new and newest as new_arrivals, rating as top_rated; query max 100 characters; a product id is the
+# last part of a product link, 6 to 16 letters and digits; old /_/prod<number> links are refused; a listing id is the
+# slug and the id of a listing link) and src/lib/credit-costs.ts: 1 credit per call on every endpoint. No search
+# filters, no reviews paging. search needs query (positional). category takes id (positional) or url (one_of; the
+# server refuses both). product takes id (positional) or url (one_of; with both they must name the same product).
+# categories takes only the market. A link's market is read from it; a country / language that disagrees is a 400.
+# TIME const "Usually 2 to 12 s; allow 60 s.": timeout floor 60 s everywhere. The module prefix is _LULU_ (no other
+# name in the spec starts with it).
+
+_LULU_SITE = "Scavio fetches the public page on request."
+_LULU_MARKETS = "Markets: us (en), ca (en or fr), au (en), each in its own currency."
+_LULU_CREDITS = "Failed calls and refused inputs are not charged; a not-found is charged."
+_LULU_TIME = "Usually 2 to 12 s; allow 60 s."
+_LULU_PRICES = (
+    "Prices are as shown by lululemon in the market's currency: the price it asks now and the "
+    "higher list price it shows next to a sale price, such as a We Made Too Much markdown. "
+    "Savings are never computed."
+)
+_LULU_ITEMS = (
+    "items [{id, name, url, category, price_min, price_max, list_price_min, list_price_max, "
+    "on_sale, highlights, sizes, inseams, activities, color_count, colors [{style_id, color_id, "
+    "name, price, list_price, available, image}]}]"
+)
+_LULU_COUNTRY = _lit(
+    "country",
+    ("us", "ca", "au"),
+    "The store's market: us (default), ca or au. Prices come in that market's currency (USD, "
+    "CAD, AUD).",
+)
+_LULU_LANGUAGE = _lit(
+    "language",
+    ("en", "fr"),
+    "The store's language: us (en), ca (en or fr), au (en); the first is the default.",
+)
+_LULU_SORT = _lit(
+    "sort",
+    ("featured", "new_arrivals", "top_rated", "price_desc", "price_asc"),
+    "One of featured, new_arrivals, top_rated, price_desc, price_asc (default featured: the "
+    "site's own order, relevance for search).",
+)
+_LULU_PAGE = _int("page", "Page number, 1 to 50 (default 1).")
+
+_LULU_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="lululemon_search",
+        namespace="lululemon",
+        method="search",
+        http="POST",
+        path="/api/v1/lululemon/search",
+        summary=(
+            "Products of lululemon (shop.lululemon.com, its yoga and running clothing, leggings, "
+            "shoes and bags) for the words you send, as its own search shows them: 20 a page in "
+            "the site's order or one of its sorts, with the site's total and its spelling "
+            f"correction. {_LULU_MARKETS} {_LULU_SITE} Returns store, country, language, "
+            "currency, query, corrected_query, sort, page, total, count, has_next_page, "
+            f"{_LULU_ITEMS}, sorts, notes. {_LULU_PRICES} No matching products is an answer with "
+            f"total 0. {_LULU_TIME} {_LULU_CREDITS}"
+        ),
+        params=(
+            _req(
+                "query",
+                "Words to look for, as a shopper types them in the site's search box.",
+            ),
+            _LULU_COUNTRY,
+            _LULU_LANGUAGE,
+            _LULU_SORT,
+            _LULU_PAGE,
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="lululemon_category",
+        namespace="lululemon",
+        method="category",
+        http="POST",
+        path="/api/v1/lululemon/category",
+        summary=(
+            "One listing of lululemon by its id or link, such as women's leggings, men's clothes, "
+            "bags or We Made Too Much: 40 items a page in the site's order or one of its sorts, "
+            "the site's total, its refinements with counts (size, color, collection, activity, "
+            "fabric and more; each option is a listing id of its own) and breadcrumbs. "
+            f"{_LULU_MARKETS} {_LULU_SITE} Returns store, country, language, currency, id, name, "
+            f"sort, page, total, count, has_next_page, {_LULU_ITEMS}, facets [{{name, "
+            "multi_select, options [{label, id, count, selected}]}], applied, breadcrumbs, sorts, "
+            f"notes. {_LULU_PRICES} A listing the store does not have is a charged 404. "
+            f"{_LULU_TIME} {_LULU_CREDITS}"
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A listing id as categories, facets or breadcrumbs give it: the name and the "
+                    "id of a listing link, e.g. women-leggings/n1udsq. Send id or url."
+                ),
+            ),
+            _str(
+                "url",
+                "A listing link, e.g. https://shop.lululemon.com/c/women-leggings/n1udsq; its "
+                "market, sort and page are read from it.",
+            ),
+            _LULU_COUNTRY,
+            _LULU_LANGUAGE,
+            _LULU_SORT,
+            _LULU_PAGE,
+        ),
+        one_of=(("id", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="lululemon_product",
+        namespace="lululemon",
+        method="product",
+        http="POST",
+        path="/api/v1/lululemon/product",
+        summary=(
+            "One product of lululemon by its id or link: name, category, the price asked now and "
+            "the list price during a sale, every size x color with its own price, final-sale "
+            "flag and the site's own online availability (available, only a few left), colors "
+            "with images, materials and care, fabric and fit text, other lengths, the rating "
+            "summary with its fit rating, and the first reviews the page shows (rating, title, "
+            "text, date, verified buyer, size bought and fit; never reviewer names). "
+            f"{_LULU_MARKETS} {_LULU_SITE} Returns store, country, language, currency, "
+            "requested, id, name, url, category, category_id, breadcrumbs, gender, length, "
+            "price_min, price_max, list_price_min, list_price_max, on_sale, sold_out, "
+            "highlights, rating {average, count, distribution, fit}, colors [{code, name, "
+            "swatch, style_id, images, materials, care}], styles [{id, designed_for, fabric, "
+            "features, fit}], other_lengths, sizes, size_count, available_skus, skus [{sku, "
+            "style_id, color_code, color, size, inseam, price, list_price, on_sale, "
+            "early_access_markdown, final_sale, available, low_stock, low_stock_message}], "
+            "reviews {total, shown, items [{id, rating, title, text, date, verified_buyer, "
+            "staff, syndicated, badges, fit, size_purchased, usual_size, likes, photo_count, "
+            f"response}}]}}, notes. {_LULU_PRICES} A product the store does not have is a "
+            f"charged 404. {_LULU_TIME} {_LULU_CREDITS}"
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "items[].id of search or category, the last part of a product link, e.g. "
+                    "'i4goprzy85'. Send id or url."
+                ),
+            ),
+            _str(
+                "url",
+                "A product link, e.g. https://shop.lululemon.com/p/align-pant-2/i4goprzy85; its "
+                "market is read from it.",
+            ),
+            _LULU_COUNTRY,
+            _LULU_LANGUAGE,
+        ),
+        one_of=(("id", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="lululemon_categories",
+        namespace="lululemon",
+        method="categories",
+        http="POST",
+        path="/api/v1/lululemon/categories",
+        summary=(
+            "The main menu of lululemon: its sections (new and featured, women, men, "
+            "accessories, We Made Too Much, gifts) and every listing link with the id to send to "
+            f"category. {_LULU_MARKETS} {_LULU_SITE} Returns store, country, language, currency, "
+            "count, categories [{name, id, url, listing, children [{name, id, url, listing, "
+            f"group, children}}]}}], notes. {_LULU_TIME} {_LULU_CREDITS}"
+        ),
+        params=(
+            _LULU_COUNTRY,
+            _LULU_LANGUAGE,
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+)
+
+
 
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
@@ -97220,6 +97408,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_AE_ENDPOINTS,
     *_SCAN_ENDPOINTS,
     *_LGE_ENDPOINTS,
+    *_LULU_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -104325,6 +104514,7 @@ NAMESPACES: tuple[str, ...] = (
     "americaneagle",
     "scan",
     "lg",
+    "lululemon",
 )
 
 
