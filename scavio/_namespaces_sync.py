@@ -303,6 +303,7 @@ __all__ = [
     "_LululemonNamespace",
     "_WootNamespace",
     "_UggNamespace",
+    "_RevolveNamespace",
 ]
 
 class _GoogleNamespace:
@@ -54135,3 +54136,75 @@ class _UggNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("ugg_product", {"id": id, "url": url, "color": color, "country": country}, extra)
+
+class _RevolveNamespace:
+    """Revolve (www.revolve.com, Revolve's own US shop: women's and men's clothing, dresses, shoes, bags, designer brands): search, category and product endpoints; keyword search and the shop's designer, sale and top-level listings, 50 items a page in the site's order or sorted by newest, popularity, price or designer with the site's total, each with its style number, brand, price and sale price as shown, colors and image, and the sizes in stock for the first 25 rows of the first page when the page shows them; one product with every size's own price and the site's sold-out, last-one, pre-order and final-sale flags, the delivery window shown, details, the size the model wears and product measurements. US only, USD; prices as shown by Revolve. 2 credits each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        sort: Optional[Literal["featured", "newest", "popular", "price_asc", "price_desc", "designer"]] = None,
+        page: Optional[int] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search Revolve by keyword: 50 products a page in the site's order or sorted by newest, popularity, price or designer, with the site's total and page count. Each row has the style number, name, brand, price and sale price, other colors and image; color, category, the pre-order flag and the sizes in stock come for the first 25 rows of the first page, when the page shows them (null elsewhere). Revolve's own US shop (women's and men's clothing, dresses, shoes, bags, designer brands), prices in USD. Scavio fetches the public page on request. Returns store, country, currency, query, sort, sort_requested, page, page_size, total, total_pages, count, has_more, items [{id, name, brand, department, url, image, price, price_text, was_price, was_price_text, color, category, sizes_in_stock, preorder_only, colors [{id, name}]}], sorts, notes. Prices are as shown by Revolve: the price it asks now and the earlier price it shows struck through during a sale. Savings are never computed. No results is a charged empty answer. Usually 5 to 25 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            query: Words to search Revolve for, as typed in its search box, e.g. maxi dress.
+            sort: One of featured, newest, popular, price_asc, price_desc, designer (default featured, the site's own order). Each listing offers its own set (sorts in an answer); a sort it does not offer returns rows in the site's order with a note.
+            page: Page number, 50 items a page, 1 to 200 (default 1).
+            country: us, the only market served (default), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("revolve_search", {"query": query, "sort": sort, "page": page, "country": country}, extra)
+
+    def category(
+        self,
+        url: Optional[str] = None,
+        *,
+        path: Optional[str] = None,
+        sort: Optional[Literal["featured", "newest", "newest_markdowns", "popular", "price_asc", "price_desc", "designer"]] = None,
+        page: Optional[int] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Revolve listing by its link or path: a designer page, a sale page or a top-level listing such as clothing, dresses or sale. 50 products a page in the site's order or sorted by newest, popularity, price or designer (sale listings add newest_markdowns), with the listing's title, the site's total and page count. Each row has the style number, name, brand, price and sale price, other colors and image; color, category, the pre-order flag and the sizes in stock come for the first 25 rows of the first page, when the page shows them (null elsewhere). Revolve's own US shop (women's and men's clothing, dresses, shoes, bags, designer brands), prices in USD. Scavio fetches the public page on request. Returns store, country, currency, requested, path, url, title, sort, sort_requested, page, page_size, total, total_pages, count, has_more, items [{id, name, brand, department, url, image, price, price_text, was_price, was_price_text, color, category, sizes_in_stock, preorder_only, colors [{id, name}]}], sorts, notes. Prices are as shown by Revolve: the price it asks now and the earlier price it shows struck through during a sale. Savings are never computed. Some subcategory listings cannot be read: those answer an unbilled 502 (use search, a designer page or a sale page). A listing Revolve does not have is a charged 404. Usually 5 to 25 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            url: A Revolve listing link: a category, designer or sale page (its path ends in /br/ and a six-character id), e.g. https://www.revolve.com/sale/all-sale-items/br/54cc7b/. Send url or path.
+            path: The same listing as a path, e.g. dresses/br/a8e981, la-fuori/br/7a5c4c or sale/all-sale-items/br/54cc7b.
+            sort: One of featured, newest, newest_markdowns (sale listings), popular, price_asc, price_desc, designer (default featured, the site's own order). Each listing offers its own set (sorts in an answer); a sort it does not offer returns rows in the site's order with a note.
+            page: Page number, 50 items a page, 1 to 200 (default 1).
+            country: us, the only market served (default), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("revolve_category", {"url": url, "path": path, "sort": sort, "page": page, "country": country}, extra)
+
+    def product(
+        self,
+        id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Revolve product by its style number or link: name, brand, category, the price asked now and the earlier price during a sale, in-stock, pre-order and final-sale flags, every size with its own price and the site's sold-out, last-one, pre-order and final-sale flags, the style's colors, the delivery window shown, details, the size the model wears, product measurements and images. Revolve's own US shop (women's and men's clothing, dresses, shoes, bags, designer brands), prices in USD. Scavio fetches the public page on request. Returns store, country, currency, requested, product {id, name, title, brand, department, category, url, currency, price, price_text, was_price, was_price_text, in_stock, preorder_only, final_sale, estimated_delivery, color, colors [{id, name, selected, url}], size_count, available_sizes, sizes [{size, label, sold_out, last_one, preorder, final_sale, price, price_text, was_price, was_price_text}], details, model_size, product_measurements, images}, notes. Prices are as shown by Revolve: the price it asks now and the earlier price it shows struck through during a sale. Savings are never computed. No unit counts, ratings or reviews. A style number Revolve does not have is a charged 404. Usually 5 to 25 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            id: Revolve's style number: items[].id of search or category, e.g. 'LFUO-WD76'. Send id or url.
+            url: A Revolve product link, e.g. https://www.revolve.com/la-fuori-botanical-symphony-printed-bodycon-dress-in-printed/dp/LFUO-WD76/.
+            country: us, the only market served (default), prices in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("revolve_product", {"id": id, "url": url, "country": country}, extra)

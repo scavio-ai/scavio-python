@@ -224,6 +224,7 @@ from ._namespaces_sync import (
     _RentcafeNamespace,
     _RentcomNamespace,
     _ReverbNamespace,
+    _RevolveNamespace,
     _RiachueloNamespace,
     _RightmoveNamespace,
     _RockautoNamespace,
@@ -657,6 +658,7 @@ class ScavioClient:
         self.lululemon = _LululemonNamespace(self)
         self.woot = _WootNamespace(self)
         self.ugg = _UggNamespace(self)
+        self.revolve = _RevolveNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

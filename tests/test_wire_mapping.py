@@ -33521,3 +33521,310 @@ def test_ugg_docstrings_state_the_credits(module, monkeypatch):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 2 credits. Returns" in doc, method
         assert UGG_TIME in doc, method
+
+
+# --- 2026-12-12: revolve (Revolve, www.revolve.com, the US shop) ---
+
+REVOLVE = ("search", "category", "product")
+# The backend TIME const, verbatim; floor 60 s on every endpoint.
+REVOLVE_TIME = "Usually 5 to 25 s; allow 60 s."
+
+
+def _revolve_block_network(monkeypatch):
+    """No Revolve test may reach the network: any request that is not expected fails the test."""
+
+    def no_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    async def no_async_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    monkeypatch.setattr("scavio._client.sync_request", no_network)
+    monkeypatch.setattr("scavio._async_client.async_request", no_async_network)
+
+
+def _revolve_record(monkeypatch):
+    """Record (path, body, timeout) of every request, sync and async, without sending it."""
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    return seen
+
+
+def test_revolve_paths_credits_timeouts(monkeypatch):
+    """Every endpoint: path, 2 credits, a 60 s floor, normal retries, descriptive copy."""
+    _revolve_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "revolve"}
+    assert sorted(eps) == sorted(REVOLVE)
+    for method, ep in eps.items():
+        assert ep.key == f"revolve_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/revolve/{method}", ep.key
+        assert ep.credits == 2, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == 60.0, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        one_of = {"category": (("url", "path"),), "product": (("id", "url"),)}.get(method, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|track\w*|monitoring|resale|resell\w*|flip\w*|"
+            r"browser|official|affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|upstream|"
+            r"mining|timeout|largest|restock\w*|drops?|third-party|suggestions?|breach\w*|"
+            r"lawsuits?|protection|blocked|savings? of|you save|stock counts? of|units left|"
+            r"model'?s? (?:name|height|measurements?))\b"
+        )
+        assert not re.search(banned, text), ep.key
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert (
+            "Revolve's own US shop (women's and men's clothing, dresses, shoes, bags, designer "
+            "brands), prices in USD." in ep.summary
+        ), method
+        assert "failed calls and refused inputs are not charged; a not-found is charged" in text
+        assert ep.summary.count(REVOLVE_TIME) == 1, method
+        assert (
+            "Prices are as shown by Revolve: the price it asks now and the earlier price it shows "
+            "struck through during a sale. Savings are never computed." in ep.summary
+        ), method
+        # country: us only (the backend refuses any other value with a 400)
+        country = {p.name: p for p in ep.params}["country"]
+        assert country.annotation == 'Optional[Literal["us"]]', method
+        assert country.doc == "us, the only market served (default), prices in USD.", method
+    listing = (
+        "sort, sort_requested, page, page_size, total, total_pages, count, has_more, items [{id, "
+        "name, brand, department, url, image, price, price_text, was_price, was_price_text, "
+        "color, category, sizes_in_stock, preorder_only, colors [{id, name}]}], sorts, notes"
+    )
+    rows = (
+        "color, category, the pre-order flag and the sizes in stock come for the first 25 rows "
+        "of the first page, when the page shows them (null elsewhere)."
+    )
+    search = eps["search"].summary
+    # RV_PAGE_SIZE 50 in the backend
+    assert "Search Revolve by keyword: 50 products a page" in search
+    assert f"Returns store, country, currency, query, {listing}." in search
+    assert rows in search
+    assert "No results is a charged empty answer." in search
+    category = eps["category"].summary
+    assert "a designer page, a sale page or a top-level listing such as clothing, dresses" in (
+        category
+    )
+    assert "50 products a page" in category
+    assert "(sale listings add newest_markdowns)" in category
+    assert f"Returns store, country, currency, requested, path, url, title, {listing}." in category
+    assert rows in category
+    # the backend NO_ROWS case: an unbilled 502, never a reason
+    assert (
+        "Some subcategory listings cannot be read: those answer an unbilled 502 (use search, a "
+        "designer page or a sale page)." in category
+    )
+    assert "A listing Revolve does not have is a charged 404." in category
+    product = eps["product"].summary
+    assert "One Revolve product by its style number or link" in product
+    assert "every size with its own price and the site's sold-out, last-one, pre-order" in product
+    assert "the size the model wears, product measurements and images" in product
+    assert "sizes [{size, label, sold_out, last_one, preorder, final_sale, " in product
+    assert "estimated_delivery, color, colors [{id, name, selected, url}], size_count, " in product
+    assert "details, model_size, product_measurements, images}, notes." in product
+    assert "No unit counts, ratings or reviews." in product
+    assert "A style number Revolve does not have is a charged 404." in product
+    assert not any(ep.method in ("reviews", "stores", "suggestions") for ep in eps.values())
+
+
+def test_revolve_params(monkeypatch):
+    _revolve_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "revolve"}
+    search_sorts = (
+        'Optional[Literal["featured", "newest", "popular", "price_asc", "price_desc", "designer"]]'
+    )
+    category_sorts = (
+        'Optional[Literal["featured", "newest", "newest_markdowns", "popular", "price_asc", '
+        '"price_desc", "designer"]]'
+    )
+    us = 'Optional[Literal["us"]]'
+    want = {
+        "search": {
+            "query": "str",
+            "sort": search_sorts,
+            "page": "Optional[int]",
+            "country": us,
+        },
+        "category": {
+            "url": "Optional[str]",
+            "path": "Optional[str]",
+            "sort": category_sorts,
+            "page": "Optional[int]",
+            "country": us,
+        },
+        "product": {"id": "Optional[str]", "url": "Optional[str]", "country": us},
+    }
+    required = {"search": ["query"]}
+    positional = {"category": ["url"], "product": ["id"]}
+    assert set(want) == set(REVOLVE)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert all(p.wire_field == p.name for p in ep.params), method
+        assert [p.name for p in ep.required_params] == required.get(method, []), method
+        assert [p.name for p in ep.positional_optional_params] == positional.get(method, [])
+    docs = {(m, p.name): p.doc for m, ep in eps.items() for p in ep.params}
+    # RV_SORTS in the backend, featured the default; newest_markdowns on sale listings
+    assert docs[("search", "sort")].startswith(
+        "One of featured, newest, popular, price_asc, price_desc, designer (default featured, "
+        "the site's own order)."
+    )
+    assert docs[("category", "sort")].startswith(
+        "One of featured, newest, newest_markdowns (sale listings), popular, price_asc, "
+        "price_desc, designer (default featured, the site's own order)."
+    )
+    for method in ("search", "category"):
+        assert "a sort it does not offer returns rows in the site's order with a note." in (
+            docs[(method, "sort")]
+        )
+        # RV_PAGE_SIZE 50 and RV_MAX_PAGE 200 in the backend
+        assert docs[(method, "page")] == "Page number, 50 items a page, 1 to 200 (default 1)."
+    assert "as typed in its search box, e.g. maxi dress" in docs[("search", "query")]
+    assert "(its path ends in /br/ and a six-character id)" in docs[("category", "url")]
+    assert "https://www.revolve.com/sale/all-sale-items/br/54cc7b/" in docs[("category", "url")]
+    assert "dresses/br/a8e981, la-fuori/br/7a5c4c or sale/all-sale-items/br/54cc7b" in (
+        docs[("category", "path")]
+    )
+    assert "items[].id of search or category, e.g. 'LFUO-WD76'" in docs[("product", "id")]
+    assert "/dp/LFUO-WD76/" in docs[("product", "url")]
+
+
+def test_revolve_has_its_own_namespace(monkeypatch):
+    _revolve_block_network(monkeypatch)
+    client = ScavioClient(api_key="sk_test")
+    aclient = AsyncScavioClient(api_key="sk_test")
+    assert type(client.revolve).__name__ == "_RevolveNamespace"
+    assert type(aclient.revolve).__name__ == "_AsyncRevolveNamespace"
+    assert not hasattr(client.revolve, "reviews")
+    assert not hasattr(client.revolve, "stores")
+    assert not hasattr(client.revolve, "suggestions")
+    # `revolve` is a fresh attribute: no client method or other namespace uses the name
+    for cls in (ScavioClient, AsyncScavioClient):
+        for base in cls.__mro__:
+            assert "revolve" not in vars(base), base
+    assert sum(1 for ep in ENDPOINTS.values() if ep.key.startswith("revolve_")) == len(REVOLVE)
+    for ep in ENDPOINTS.values():
+        if ep.namespace != "revolve":
+            assert not ep.path.startswith("/api/v1/revolve/"), ep.key
+    # the reverb namespace (a neighbour by name) is untouched
+    assert type(client.reverb).__name__ == "_ReverbNamespace"
+
+
+REVOLVE_PRODUCT = (
+    "https://www.revolve.com/la-fuori-botanical-symphony-printed-bodycon-dress-in-printed/dp/LFUO-WD76/"
+)
+REVOLVE_LISTING = "https://www.revolve.com/sale/all-sale-items/br/54cc7b/"
+REVOLVE_WIRE = [
+    ("search", ("maxi dress",), {}, {"query": "maxi dress"}),
+    (
+        "search",
+        ("maxi dress",),
+        {"sort": "price_asc", "page": 2, "country": "us"},
+        {"query": "maxi dress", "sort": "price_asc", "page": 2, "country": "us"},
+    ),
+    ("category", (REVOLVE_LISTING,), {}, {"url": REVOLVE_LISTING}),
+    (
+        "category",
+        (REVOLVE_LISTING,),
+        {"sort": "newest_markdowns", "page": 3},
+        {"url": REVOLVE_LISTING, "sort": "newest_markdowns", "page": 3},
+    ),
+    (
+        "category",
+        (),
+        {"path": "dresses/br/a8e981", "sort": "designer"},
+        {"path": "dresses/br/a8e981", "sort": "designer"},
+    ),
+    ("product", ("LFUO-WD76",), {}, {"id": "LFUO-WD76"}),
+    ("product", ("LFUO-WD76",), {"country": "us"}, {"id": "LFUO-WD76", "country": "us"}),
+    ("product", (), {"url": REVOLVE_PRODUCT}, {"url": REVOLVE_PRODUCT}),
+]
+
+
+def test_revolve_every_endpoint_has_a_wire_case(monkeypatch):
+    _revolve_block_network(monkeypatch)
+    assert {row[0] for row in REVOLVE_WIRE} == set(REVOLVE)
+
+
+@pytest.mark.parametrize("own", [None, 10.0, 100.0])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), REVOLVE_WIRE)
+def test_revolve_wire(method, args, kwargs, body, own, monkeypatch):
+    """Body on the wire, sync and async; the 60 s floor raises a shorter timeout, never a longer."""
+    import asyncio
+
+    seen = _revolve_record(monkeypatch)
+    config = {} if own is None else {"timeout": own}
+    sent = max(60.0, own) if own is not None else 60.0
+    getattr(ScavioClient(api_key="sk_test", **config).revolve, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.revolve, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/revolve/{method}", body, sent)] * 2
+
+
+def test_revolve_unknown_keyword_is_sent_as_is(monkeypatch):
+    """An unknown keyword is a wire field: the transport is patched, nothing leaves the machine."""
+    seen = _revolve_record(monkeypatch)
+    ScavioClient(api_key="sk_test").revolve.product("LFUO-WD76", size="S")
+    assert seen == [("/api/v1/revolve/product", {"id": "LFUO-WD76", "size": "S"}, 60.0)]
+
+
+def test_revolve_signatures(monkeypatch):
+    import asyncio
+
+    _revolve_block_network(monkeypatch)
+    revolve = ScavioClient(api_key="sk_test").revolve
+    with pytest.raises(TypeError):
+        revolve.search()  # query is required
+    with pytest.raises(TypeError):
+        revolve.search("maxi dress", "price_asc")  # sort is keyword-only
+    with pytest.raises(TypeError):
+        revolve.category(REVOLVE_LISTING, "dresses/br/a8e981")  # path is keyword-only
+    with pytest.raises(TypeError):
+        revolve.product("LFUO-WD76", REVOLVE_PRODUCT)  # url is keyword-only
+    with pytest.raises(ScavioError, match="url or path"):
+        revolve.category()
+    with pytest.raises(ScavioError, match="url or path"):
+        revolve.category(sort="newest")
+    with pytest.raises(ScavioError, match="id or url"):
+        revolve.product()
+    with pytest.raises(ScavioError, match="id or url"):
+        revolve.product(country="us")
+    arevolve = AsyncScavioClient(api_key="sk_test").revolve
+    with pytest.raises(ScavioError, match="url or path"):
+        asyncio.run(arevolve.category())
+    with pytest.raises(ScavioError, match="id or url"):
+        asyncio.run(arevolve.product())
+    names = lambda fn: [n for n in inspect.signature(fn).parameters if n != "extra"]  # noqa: E731
+    assert names(revolve.search) == ["query", "sort", "page", "country"]
+    assert names(revolve.category) == ["url", "path", "sort", "page", "country"]
+    assert names(revolve.product) == ["id", "url", "country"]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_revolve_docstrings_state_the_credits(module, monkeypatch):
+    import importlib
+
+    _revolve_block_network(monkeypatch)
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_RevolveNamespace", None) or mod._AsyncRevolveNamespace
+    for method in REVOLVE:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 2 credits. Returns" in doc, method
+        assert REVOLVE_TIME in doc, method

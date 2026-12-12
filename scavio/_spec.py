@@ -80004,6 +80004,175 @@ _UGG_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-12: Revolve (www.revolve.com, Revolve's own US shop) ======
+# From backend src/routes/revolve.ts (each OpenAPI description is the summary and each schema field description the
+# param doc; the credit sentence is the generated one), the backend Revolve input module (input rules and limits:
+# RV_PAGE_SIZE 50, RV_MAX_PAGE 200; RV_SORTS featured / newest / newest_markdowns / popular / price_desc / price_asc /
+# designer, featured the default, newest_markdowns offered on sale listings; query max 100 characters with a letter or a
+# digit; a listing path is one to four slug parts then /br/ and a six-character id; a style number is like LFUO-WD76,
+# max 20 characters; links must be on www.revolve.com; url and path (category) or id and url (product) together are
+# refused; country accepts us only, anything else is a 400) and src/lib/credit-costs.ts: 2 credits per call on every
+# endpoint. search needs query (positional); category takes url (positional) or path (one_of); product takes id
+# (positional) or url (one_of). TIME const "Usually 5 to 25 s; allow 60 s.": timeout floor 60 s everywhere. The module
+# prefix is _REVOLVE_ (no other name in the spec starts with it).
+
+_REVOLVE_SITE = "Scavio fetches the public page on request."
+_REVOLVE_SHOP = (
+    "Revolve's own US shop (women's and men's clothing, dresses, shoes, bags, designer brands), "
+    "prices in USD."
+)
+_REVOLVE_CREDITS = "Failed calls and refused inputs are not charged; a not-found is charged."
+_REVOLVE_TIME = "Usually 5 to 25 s; allow 60 s."
+_REVOLVE_PRICES = (
+    "Prices are as shown by Revolve: the price it asks now and the earlier price it shows struck "
+    "through during a sale. Savings are never computed."
+)
+_REVOLVE_LISTING_OUT = (
+    "sort, sort_requested, page, page_size, total, total_pages, count, has_more, items [{id, "
+    "name, brand, department, url, image, price, price_text, was_price, was_price_text, color, "
+    "category, sizes_in_stock, preorder_only, colors [{id, name}]}], sorts, notes"
+)
+_REVOLVE_ROWS = (
+    "Each row has the style number, name, brand, price and sale price, other colors and image; "
+    "color, category, the pre-order flag and the sizes in stock come for the first 25 rows of the "
+    "first page, when the page shows them (null elsewhere)."
+)
+_REVOLVE_COUNTRY = _lit("country", ("us",), "us, the only market served (default), prices in USD.")
+_REVOLVE_SORT_DOC = (
+    "(default featured, the site's own order). Each listing offers its own set (sorts in an "
+    "answer); a sort it does not offer returns rows in the site's order with a note."
+)
+_REVOLVE_PAGE = _int("page", "Page number, 50 items a page, 1 to 200 (default 1).")
+
+_REVOLVE_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="revolve_search",
+        namespace="revolve",
+        method="search",
+        http="POST",
+        path="/api/v1/revolve/search",
+        summary=(
+            "Search Revolve by keyword: 50 products a page in the site's order or sorted by "
+            "newest, popularity, price or designer, with the site's total and page count. "
+            f"{_REVOLVE_ROWS} {_REVOLVE_SHOP} {_REVOLVE_SITE} Returns store, country, currency, "
+            f"query, {_REVOLVE_LISTING_OUT}. {_REVOLVE_PRICES} No results is a charged empty "
+            f"answer. {_REVOLVE_TIME} {_REVOLVE_CREDITS}"
+        ),
+        params=(
+            _req(
+                "query", "Words to search Revolve for, as typed in its search box, e.g. maxi dress."
+            ),
+            _lit(
+                "sort",
+                ("featured", "newest", "popular", "price_asc", "price_desc", "designer"),
+                f"One of featured, newest, popular, price_asc, price_desc, designer {_REVOLVE_SORT_DOC}",
+            ),
+            _REVOLVE_PAGE,
+            _REVOLVE_COUNTRY,
+        ),
+        credits=2,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="revolve_category",
+        namespace="revolve",
+        method="category",
+        http="POST",
+        path="/api/v1/revolve/category",
+        summary=(
+            "One Revolve listing by its link or path: a designer page, a sale page or a "
+            "top-level listing such as clothing, dresses or sale. 50 products a page in the "
+            "site's order or sorted by newest, popularity, price or designer (sale listings add "
+            "newest_markdowns), with the listing's title, the site's total and page count. "
+            f"{_REVOLVE_ROWS} {_REVOLVE_SHOP} {_REVOLVE_SITE} Returns store, country, currency, "
+            f"requested, path, url, title, {_REVOLVE_LISTING_OUT}. {_REVOLVE_PRICES} Some "
+            "subcategory listings cannot be read: those answer an unbilled 502 (use search, a "
+            "designer page or a sale page). A listing Revolve does not have is a charged 404. "
+            f"{_REVOLVE_TIME} {_REVOLVE_CREDITS}"
+        ),
+        params=(
+            Param(
+                "url",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A Revolve listing link: a category, designer or sale page (its path ends in "
+                    "/br/ and a six-character id), e.g. "
+                    "https://www.revolve.com/sale/all-sale-items/br/54cc7b/. Send url or path."
+                ),
+            ),
+            _str(
+                "path",
+                "The same listing as a path, e.g. dresses/br/a8e981, la-fuori/br/7a5c4c or "
+                "sale/all-sale-items/br/54cc7b.",
+            ),
+            _lit(
+                "sort",
+                (
+                    "featured",
+                    "newest",
+                    "newest_markdowns",
+                    "popular",
+                    "price_asc",
+                    "price_desc",
+                    "designer",
+                ),
+                "One of featured, newest, newest_markdowns (sale listings), popular, price_asc, "
+                f"price_desc, designer {_REVOLVE_SORT_DOC}",
+            ),
+            _REVOLVE_PAGE,
+            _REVOLVE_COUNTRY,
+        ),
+        one_of=(("url", "path"),),
+        credits=2,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="revolve_product",
+        namespace="revolve",
+        method="product",
+        http="POST",
+        path="/api/v1/revolve/product",
+        summary=(
+            "One Revolve product by its style number or link: name, brand, category, the price "
+            "asked now and the earlier price during a sale, in-stock, pre-order and final-sale "
+            "flags, every size with its own price and the site's sold-out, last-one, pre-order "
+            "and final-sale flags, the style's colors, the delivery window shown, details, the "
+            "size the model wears, product measurements and images. "
+            f"{_REVOLVE_SHOP} {_REVOLVE_SITE} Returns store, country, currency, requested, "
+            "product {id, name, title, brand, department, category, url, currency, price, "
+            "price_text, was_price, was_price_text, in_stock, preorder_only, final_sale, "
+            "estimated_delivery, color, colors [{id, name, selected, url}], size_count, "
+            "available_sizes, sizes [{size, label, sold_out, last_one, preorder, final_sale, "
+            "price, price_text, was_price, was_price_text}], details, model_size, "
+            f"product_measurements, images}}, notes. {_REVOLVE_PRICES} No unit counts, ratings "
+            "or reviews. A style number Revolve does not have is a charged 404. "
+            f"{_REVOLVE_TIME} {_REVOLVE_CREDITS}"
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "Revolve's style number: items[].id of search or category, e.g. 'LFUO-WD76'. "
+                    "Send id or url."
+                ),
+            ),
+            _str(
+                "url",
+                "A Revolve product link, e.g. "
+                "https://www.revolve.com/la-fuori-botanical-symphony-printed-bodycon-dress-in-printed/dp/LFUO-WD76/.",
+            ),
+            _REVOLVE_COUNTRY,
+        ),
+        one_of=(("id", "url"),),
+        credits=2,
+        min_timeout=60.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -97747,6 +97916,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_LULU_ENDPOINTS,
     *_WOOT_ENDPOINTS,
     *_UGG_ENDPOINTS,
+    *_REVOLVE_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -104855,6 +105025,7 @@ NAMESPACES: tuple[str, ...] = (
     "lululemon",
     "woot",
     "ugg",
+    "revolve",
 )
 
 
