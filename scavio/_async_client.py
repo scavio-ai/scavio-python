@@ -148,6 +148,7 @@ from ._namespaces_async import (
     _AsyncKrogerNamespace,
     _AsyncKuaishouNamespace,
     _AsyncLennarNamespace,
+    _AsyncLenovoNamespace,
     _AsyncLeroymerlinNamespace,
     _AsyncLinkedInNamespace,
     _AsyncLiquidationNamespace,
@@ -630,6 +631,7 @@ class AsyncScavioClient:
         self.bhphoto = _AsyncBhphotoNamespace(self)
         self.adorama = _AsyncAdoramaNamespace(self)
         self.dyson = _AsyncDysonNamespace(self)
+        self.lenovo = _AsyncLenovoNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

@@ -146,6 +146,7 @@ from ._namespaces_sync import (
     _KrogerNamespace,
     _KuaishouNamespace,
     _LennarNamespace,
+    _LenovoNamespace,
     _LeroymerlinNamespace,
     _LinkedInNamespace,
     _LiquidationNamespace,
@@ -635,6 +636,7 @@ class ScavioClient:
         self.bhphoto = _BhphotoNamespace(self)
         self.adorama = _AdoramaNamespace(self)
         self.dyson = _DysonNamespace(self)
+        self.lenovo = _LenovoNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

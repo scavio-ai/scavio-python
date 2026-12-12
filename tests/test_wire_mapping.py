@@ -30965,3 +30965,210 @@ def test_dyson_docstrings_state_the_credits(module):
     for method in DY:
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
+
+
+# --- 2026-12-12: lenovo (Lenovo's own shops, 34 countries, 40 shops, and the US outlet) ---
+
+LN = ("search", "product", "suggestions")
+LN_COUNTRY = (
+    'Optional[Literal["us", "ca", "gb", "ie", "de", "at", "ch", "fr", "be", "nl", "it", "es", '
+    '"pt", "fi", "dk", "se", "no", "au", "nz", "in", "sg", "my", "ph", "th", "hk", "tw", "jp", '
+    '"kr", "br", "mx", "ar", "cl", "co", "pe"]]'
+)
+LN_LANGUAGE = 'Optional[Literal["en", "fr", "de", "nl", "th", "zh"]]'
+LN_SHOP = 'Optional[Literal["main", "outlet"]]'
+
+
+def test_lenovo_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 60 s floor, normal retries and descriptive copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "lenovo"}
+    assert sorted(eps) == sorted(LN)
+    for method, ep in eps.items():
+        assert ep.key == f"lenovo_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/lenovo/{method}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == 60.0, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        one_of = {"search": (), "product": (("id", "url"),), "suggestions": ()}[method]
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|track\w*|monitor\w*|resale|resell\w*|flip\w*|"
+            r"browser|official|affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|upstream|"
+            r"mining|timeout|largest|restock\w*|drops?|china|reviews? text|id\.me|education)\b"
+        )
+        assert not re.search(banned, text), ep.key
+        assert "scavio fetches the public page on request." in text, ep.key
+        time = "5 to 12" if method == "product" else "2 to 6"
+        assert f"usually takes {time} s; allow 60 s." in text, ep.key
+        assert "failed calls and refused inputs are not charged; a not-found is charged" in text
+        assert (
+            "Shops: us, ca (en, fr), gb, ie, de, at, ch (de, fr, en), fr, be (fr, nl), nl, it, es, "
+            "pt, fi, dk, se, no, au, nz, in, sg, my, ph, th (th, en), hk (zh, en), tw, jp, kr, br, "
+            "mx, ar, cl, co, pe; default us, each in its own language and currency." in ep.summary
+        ), method
+    for method in ("search", "product"):
+        summary = eps[method].summary
+        assert "Prices are as shown by Lenovo in the shop's currency" in summary, method
+        assert "Scavio never computes a saving; member and sign-in prices are never" in summary
+    assert "shop outlet searches Lenovo's US outlet" in eps["search"].summary
+    assert "has_more, items [{id, type, type_code, name, url, image, price, list_price, " in (
+        eps["search"].summary
+    )
+    assert "facets [{id, name, type, options [{value, name, count}]}], sorts, notes" in (
+        eps["search"].summary
+    )
+    assert "page_offer {price, currency, availability, condition}}, notes" in (
+        eps["product"].summary
+    )
+    assert "by id they are a charged 404" in eps["product"].summary
+    assert "A product the shop does not have is a charged 404." in eps["product"].summary
+    assert "products [{id, name, url, image, price_text, starting_at, rating}], notes" in (
+        eps["suggestions"].summary
+    )
+
+
+def test_lenovo_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "lenovo"}
+    sorts = ("recommended", "price_asc", "price_desc", "best_selling", "newest")
+    want = {
+        "search": {
+            "query": "str",
+            "country": LN_COUNTRY,
+            "language": LN_LANGUAGE,
+            "shop": LN_SHOP,
+            "sort": "Optional[Literal[" + ", ".join(f'"{s}"' for s in sorts) + "]]",
+            "filters": "Optional[dict[str, Union[str, list[str]]]]",
+            "page": "Optional[int]",
+            "page_size": "Optional[int]",
+        },
+        "product": {
+            "id": "Optional[str]",
+            "url": "Optional[str]",
+            "country": LN_COUNTRY,
+            "language": LN_LANGUAGE,
+            "shop": LN_SHOP,
+        },
+        "suggestions": {
+            "query": "str",
+            "country": LN_COUNTRY,
+            "language": LN_LANGUAGE,
+        },
+    }
+    required = {"search": ["query"], "product": [], "suggestions": ["query"]}
+    positional = {"search": [], "product": ["id"], "suggestions": []}
+    assert set(want) == set(LN)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert all(p.wire_field == p.name for p in ep.params), method
+        assert [p.name for p in ep.required_params] == required[method], method
+        assert [p.name for p in ep.positional_optional_params] == positional[method]
+
+
+LN_PRODUCT = (
+    "https://www.lenovo.com/us/en/p/laptops/ideapad/ideapad-2-in-1-series/"
+    "lenovo-ideapad-5-2-in-1-gen-10-14-inch-amd/83kt001tus"
+)
+LN_WIRE = [
+    (
+        "search",
+        ("thinkpad",),
+        {"sort": "price_asc", "filters": {"lengs_US_Memory_facet_704": "32 GB"}},
+        {
+            "query": "thinkpad",
+            "sort": "price_asc",
+            "filters": {"lengs_US_Memory_facet_704": "32 GB"},
+        },
+    ),
+    (
+        "search",
+        ("yoga",),
+        {"country": "ch", "language": "fr", "page": 2, "page_size": 60},
+        {"query": "yoga", "country": "ch", "language": "fr", "page": 2, "page_size": 60},
+    ),
+    (
+        "search",
+        ("thinkpad",),
+        {"shop": "outlet", "sort": "newest"},
+        {"query": "thinkpad", "shop": "outlet", "sort": "newest"},
+    ),
+    ("product", ("83KT001TUS",), {}, {"id": "83KT001TUS"}),
+    ("product", ("83KT001TUS",), {"country": "jp"}, {"id": "83KT001TUS", "country": "jp"}),
+    (
+        "product",
+        ("21V7CTO1WW-PF6CLTR6",),
+        {"shop": "outlet"},
+        {"id": "21V7CTO1WW-PF6CLTR6", "shop": "outlet"},
+    ),
+    ("product", (), {"url": LN_PRODUCT}, {"url": LN_PRODUCT}),
+    ("suggestions", ("thinkpad x1",), {}, {"query": "thinkpad x1"}),
+    (
+        "suggestions",
+        ("legion",),
+        {"country": "hk", "language": "en"},
+        {"query": "legion", "country": "hk", "language": "en"},
+    ),
+]
+
+
+def test_lenovo_every_endpoint_has_a_wire_case():
+    assert {row[0] for row in LN_WIRE} == set(LN)
+
+
+@pytest.mark.parametrize(("own", "sent"), [(None, 60.0), (10.0, 60.0), (300.0, 300.0)])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), LN_WIRE)
+def test_lenovo_wire(method, args, kwargs, body, own, sent, monkeypatch):
+    """Body on the wire, sync and async; the 60 s floor never lowers a longer timeout."""
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    config = {} if own is None else {"timeout": own}
+    getattr(ScavioClient(api_key="sk_test", **config).lenovo, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.lenovo, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/lenovo/{method}", body, sent)] * 2
+
+
+def test_lenovo_signatures():
+    ln = ScavioClient(api_key="sk_test").lenovo
+    with pytest.raises(TypeError):
+        ln.search("thinkpad", "gb")  # country is keyword-only
+    with pytest.raises(TypeError):
+        ln.search(country="gb")  # query is required
+    with pytest.raises(TypeError):
+        ln.product("83KT001TUS", "gb")  # country is keyword-only
+    with pytest.raises(TypeError):
+        ln.suggestions(country="gb")  # query is required
+    with pytest.raises(ScavioError, match="id or url"):
+        ln.product()
+    with pytest.raises(ScavioError, match="id or url"):
+        ln.product(country="gb", shop="outlet")
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_lenovo_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_LenovoNamespace", None) or mod._AsyncLenovoNamespace
+    for method in LN:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method

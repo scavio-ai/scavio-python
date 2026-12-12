@@ -292,6 +292,7 @@ __all__ = [
     "_AsyncBhphotoNamespace",
     "_AsyncAdoramaNamespace",
     "_AsyncDysonNamespace",
+    "_AsyncLenovoNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -53094,3 +53095,83 @@ class _AsyncDysonNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("dyson_product", {"id": id, "url": url, "country": country, "language": language}, extra)
+
+class _AsyncLenovoNamespace:
+    """Lenovo's own shops (lenovo.com country shops and the US outlet): search, product and suggestions endpoints; search up to 60 a page with the site's total, its filters with counts and five sorts, one product with its price, list price, Lenovo's own savings and eCoupon figures, status, delivery text and spec tables, and what the search box suggests. 34 countries, each in its own language and currency; prices as shown by Lenovo. 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: str,
+        *,
+        country: Optional[Literal["us", "ca", "gb", "ie", "de", "at", "ch", "fr", "be", "nl", "it", "es", "pt", "fi", "dk", "se", "no", "au", "nz", "in", "sg", "my", "ph", "th", "hk", "tw", "jp", "kr", "br", "mx", "ar", "cl", "co", "pe"]] = None,
+        language: Optional[Literal["en", "fr", "de", "nl", "th", "zh"]] = None,
+        shop: Optional[Literal["main", "outlet"]] = None,
+        sort: Optional[Literal["recommended", "price_asc", "price_desc", "best_selling", "newest"]] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """What Lenovo's own shop finds for the words typed: laptops, desktops, workstations, tablets, displays, accessories and software. Up to 60 rows a page with the site's total, the price as shown, the list price and Lenovo's own savings and eCoupon figures, the status and delivery text it shows, key specs, flags and the star rating with its review count; the site's filters with counts (memory, screen size, processor, storage, price, brand, graphics, product type, availability and more) and its five sorts (recommended, price up or down, best-selling, newest). shop outlet searches Lenovo's US outlet (one row per unit, with its condition). Shops: us, ca (en, fr), gb, ie, de, at, ch (de, fr, en), fr, be (fr, nl), nl, it, es, pt, fi, dk, se, no, au, nz, in, sg, my, ph, th (th, en), hk (zh, en), tw, jp, kr, br, mx, ar, cl, co, pe; default us, each in its own language and currency. Scavio fetches the public page on request. Returns store, country, language, currency, shop, query, sort, filters, unmatched_filters, page, page_size, total, total_pages, count, has_more, items [{id, type, type_code, name, url, image, price, list_price, savings, savings_percent, instant_savings, coupon_code, price_without_coupon, coupon_savings, order_limit_text, status, marketing_status, available, inventory_status, ships_text, ready_to_ship, preorder, outlet, condition, rating, specs [{name, value}], flags, special_offers, series_id, category_path, models_count}], facets [{id, name, type, options [{value, name, count}]}], sorts, notes. Prices are as shown by Lenovo in the shop's currency: the price it shows now, its list price, its own savings figures and the eCoupon it names. Scavio never computes a saving; member and sign-in prices are never returned. Usually takes 2 to 6 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Words typed into Lenovo's search box, or a product code, e.g. thinkpad.
+            country: The shop's country: us (default), ca, gb, ie, de, at, ch, fr, be, nl, it, es, pt, fi, dk, se, no, au, nz, in, sg, my, ph, th, hk, tw, jp, kr, br, mx, ar, cl, co or pe. Prices come in that shop's currency.
+            language: The shop's language where it has several: ca en (default) or fr; ch de (default), fr or en; be fr (default) or nl; th th (default) or en; hk zh (default) or en. Every other country has one.
+            shop: main (default) or outlet: Lenovo's US outlet (country us).
+            sort: One of recommended, price_asc, price_desc, best_selling, newest (default recommended): the site's own sorts.
+            filters: The site's own filters: {facet id: value or [values]} from facets[].id and facets[].options[].value of an answer, e.g. {'lengs_US_Memory_facet_704': '32 GB'}; several values of one facet match any of them (up to 10, up to 8 facets). Facet ids differ by shop.
+            page: The page of results (default 1, up to 100).
+            page_size: Results per page, 1 to 60 (default 20, as on Lenovo's own page).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("lenovo_search", {"query": query, "country": country, "language": language, "shop": shop, "sort": sort, "filters": filters, "page": page, "page_size": page_size}, extra)
+
+    async def product(
+        self,
+        id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us", "ca", "gb", "ie", "de", "at", "ch", "fr", "be", "nl", "it", "es", "pt", "fi", "dk", "se", "no", "au", "nz", "in", "sg", "my", "ph", "th", "hk", "tw", "jp", "kr", "br", "mx", "ar", "cl", "co", "pe"]] = None,
+        language: Optional[Literal["en", "fr", "de", "nl", "th", "zh"]] = None,
+        shop: Optional[Literal["main", "outlet"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Lenovo product by its code or link: every field of a search row (price, list price, savings and eCoupon figures as shown, status, delivery text, key specs, rating) plus the spec tables of its product page, its breadcrumbs, the series name and the offer the page declares. Outlet items come with their serial number and condition. Shops: us, ca (en, fr), gb, ie, de, at, ch (de, fr, en), fr, be (fr, nl), nl, it, es, pt, fi, dk, se, no, au, nz, in, sg, my, ph, th (th, en), hk (zh, en), tw, jp, kr, br, mx, ar, cl, co, pe; default us, each in its own language and currency. Scavio fetches the public page on request. Returns store, country, language, currency, shop, requested, product {id, type, type_code, name, url, image, price, list_price, savings, savings_percent, instant_savings, coupon_code, price_without_coupon, coupon_savings, order_limit_text, status, marketing_status, available, inventory_status, ships_text, ready_to_ship, preorder, outlet, condition, rating, specs [{name, value}], flags, special_offers, series_id, category_path, models_count, series_name, serial_number, breadcrumbs, tech_specs [{group, specs [{name, value}]}], specs_for, page_offer {price, currency, availability, condition}}, notes. Prices are as shown by Lenovo in the shop's currency: the price it shows now, its list price, its own savings figures and the eCoupon it names. Scavio never computes a saving; member and sign-in prices are never returned. Some configurable models are not listed by Lenovo's search: by link they answer from their product page alone (no savings, eCoupon, stock code or delivery text), by id they are a charged 404. A product the shop does not have is a charged 404. Usually takes 5 to 12 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: Lenovo's product code: items[].id of search (a model, a configurable model, an accessory, an outlet item or a series code), e.g. '83KT001TUS'. Send id or url.
+            url: A product link on a Lenovo shop served here, e.g. https://www.lenovo.com/us/en/p/laptops/ideapad/ideapad-2-in-1-series/lenovo-ideapad-5-2-in-1-gen-10-14-inch-amd/83kt001tus; its shop is read from it.
+            country: The shop's country: us (default), ca, gb, ie, de, at, ch, fr, be, nl, it, es, pt, fi, dk, se, no, au, nz, in, sg, my, ph, th, hk, tw, jp, kr, br, mx, ar, cl, co or pe. Prices come in that shop's currency.
+            language: The shop's language where it has several: ca en (default) or fr; ch de (default), fr or en; be fr (default) or nl; th th (default) or en; hk zh (default) or en. Every other country has one.
+            shop: main (default) or outlet: Lenovo's US outlet (country us).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("lenovo_product", {"id": id, "url": url, "country": country, "language": language, "shop": shop}, extra)
+
+    async def suggestions(
+        self,
+        query: str,
+        *,
+        country: Optional[Literal["us", "ca", "gb", "ie", "de", "at", "ch", "fr", "be", "nl", "it", "es", "pt", "fi", "dk", "se", "no", "au", "nz", "in", "sg", "my", "ph", "th", "hk", "tw", "jp", "kr", "br", "mx", "ar", "cl", "co", "pe"]] = None,
+        language: Optional[Literal["en", "fr", "de", "nl", "th", "zh"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """What Lenovo's search box suggests for the words typed so far: the search words it completes and the products it suggests, each with its code, link, image, the price text it shows (flagged when it is a starting price) and the star rating with its review count. Suggestions come from the main shop of each country (not the outlet). Shops: us, ca (en, fr), gb, ie, de, at, ch (de, fr, en), fr, be (fr, nl), nl, it, es, pt, fi, dk, se, no, au, nz, in, sg, my, ph, th (th, en), hk (zh, en), tw, jp, kr, br, mx, ar, cl, co, pe; default us, each in its own language and currency. Scavio fetches the public page on request. Returns store, country, language, currency, shop, query, count, completions, products [{id, name, url, image, price_text, starting_at, rating}], notes. Usually takes 2 to 6 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: The words typed so far (2 characters or more), e.g. thinkpad x1.
+            country: The shop's country: us (default), ca, gb, ie, de, at, ch, fr, be, nl, it, es, pt, fi, dk, se, no, au, nz, in, sg, my, ph, th, hk, tw, jp, kr, br, mx, ar, cl, co or pe. Prices come in that shop's currency.
+            language: The shop's language where it has several: ca en (default) or fr; ch de (default), fr or en; be fr (default) or nl; th th (default) or en; hk zh (default) or en. Every other country has one.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("lenovo_suggestions", {"query": query, "country": country, "language": language}, extra)

@@ -77838,6 +77838,211 @@ _DYSON_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-12: Lenovo (lenovo.com country shops and the US outlet: 34 countries, 40 shops) ======
+# From backend src/routes/lenovo.ts (each OpenAPI description is the summary and each schema field description the
+# param doc; the credit sentence is the generated one) and src/lib/credit-costs.ts: 1 credit per call on every
+# endpoint. Shops via country (+ language where a country has several): us (default), ca (en or fr), gb, ie, de, at,
+# ch (de, fr or en), fr, be (fr or nl), nl, it, es, pt, fi, dk, se, no, au, nz, in, sg, my, ph, th (th or en), hk (zh
+# or en), tw, jp, kr, br, mx, ar, cl, co, pe, each in its own language and currency; shop outlet = the US outlet
+# (country us). search takes query (required), page up to 100, page_size up to 60. product takes id (positional) or
+# url (one_of). suggestions come from the main shop only, so it takes no shop. TIME "Usually 2 to 6 s; allow 60 s."
+# (search, suggestions) and PRODUCT_TIME "Usually 5 to 12 s; allow 60 s." (product): timeout floor 60 s everywhere.
+# The module prefix is _LN_.
+
+_LN_SITE = "Scavio fetches the public page on request."
+_LN_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_LN_TIME = "Usually takes 2 to 6 s; allow 60 s."
+_LN_PRODUCT_TIME = "Usually takes 5 to 12 s; allow 60 s."
+_LN_MARKETS = (
+    "Shops: us, ca (en, fr), gb, ie, de, at, ch (de, fr, en), fr, be (fr, nl), nl, it, es, pt, "
+    "fi, dk, se, no, au, nz, in, sg, my, ph, th (th, en), hk (zh, en), tw, jp, kr, br, mx, ar, "
+    "cl, co, pe; default us, each in its own language and currency."
+)
+_LN_PRICES = (
+    "Prices are as shown by Lenovo in the shop's currency: the price it shows now, its list "
+    "price, its own savings figures and the eCoupon it names. Scavio never computes a saving; "
+    "member and sign-in prices are never returned."
+)
+_LN_ITEM = (
+    "id, type, type_code, name, url, image, price, list_price, savings, savings_percent, "
+    "instant_savings, coupon_code, price_without_coupon, coupon_savings, order_limit_text, "
+    "status, marketing_status, available, inventory_status, ships_text, ready_to_ship, "
+    "preorder, outlet, condition, rating, specs [{name, value}], flags, special_offers, "
+    "series_id, category_path, models_count"
+)
+_LN_COUNTRY = _lit(
+    "country",
+    (
+        "us",
+        "ca",
+        "gb",
+        "ie",
+        "de",
+        "at",
+        "ch",
+        "fr",
+        "be",
+        "nl",
+        "it",
+        "es",
+        "pt",
+        "fi",
+        "dk",
+        "se",
+        "no",
+        "au",
+        "nz",
+        "in",
+        "sg",
+        "my",
+        "ph",
+        "th",
+        "hk",
+        "tw",
+        "jp",
+        "kr",
+        "br",
+        "mx",
+        "ar",
+        "cl",
+        "co",
+        "pe",
+    ),
+    "The shop's country: us (default), ca, gb, ie, de, at, ch, fr, be, nl, it, es, pt, fi, dk, "
+    "se, no, au, nz, in, sg, my, ph, th, hk, tw, jp, kr, br, mx, ar, cl, co or pe. Prices come "
+    "in that shop's currency.",
+)
+_LN_LANGUAGE = _lit(
+    "language",
+    ("en", "fr", "de", "nl", "th", "zh"),
+    "The shop's language where it has several: ca en (default) or fr; ch de (default), fr or "
+    "en; be fr (default) or nl; th th (default) or en; hk zh (default) or en. Every other "
+    "country has one.",
+)
+_LN_SHOP = _lit(
+    "shop",
+    ("main", "outlet"),
+    "main (default) or outlet: Lenovo's US outlet (country us).",
+)
+
+_LENOVO_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="lenovo_search",
+        namespace="lenovo",
+        method="search",
+        http="POST",
+        path="/api/v1/lenovo/search",
+        summary=(
+            "What Lenovo's own shop finds for the words typed: laptops, desktops, workstations, "
+            "tablets, displays, accessories and software. Up to 60 rows a page with the site's "
+            "total, the price as shown, the list price and Lenovo's own savings and eCoupon "
+            "figures, the status and delivery text it shows, key specs, flags and the star rating "
+            "with its review count; the site's filters with counts (memory, screen size, "
+            "processor, storage, price, brand, graphics, product type, availability and more) and "
+            "its five sorts (recommended, price up or down, best-selling, newest). shop outlet "
+            "searches Lenovo's US outlet (one row per unit, with its condition). "
+            f"{_LN_MARKETS} {_LN_SITE} Returns store, country, language, currency, shop, query, "
+            "sort, filters, unmatched_filters, page, page_size, total, total_pages, count, "
+            f"has_more, items [{{{_LN_ITEM}}}], facets [{{id, name, type, options [{{value, name, "
+            f"count}}]}}], sorts, notes. {_LN_PRICES} {_LN_TIME} {_LN_BILL}"
+        ),
+        params=(
+            _req("query", "Words typed into Lenovo's search box, or a product code, e.g. thinkpad."),
+            _LN_COUNTRY,
+            _LN_LANGUAGE,
+            _LN_SHOP,
+            _lit(
+                "sort",
+                ("recommended", "price_asc", "price_desc", "best_selling", "newest"),
+                "One of recommended, price_asc, price_desc, best_selling, newest (default "
+                "recommended): the site's own sorts.",
+            ),
+            Param(
+                "filters",
+                "Optional[dict[str, Union[str, list[str]]]]",
+                doc=(
+                    "The site's own filters: {facet id: value or [values]} from facets[].id and "
+                    "facets[].options[].value of an answer, e.g. {'lengs_US_Memory_facet_704': "
+                    "'32 GB'}; several values of one facet match any of them (up to 10, up to 8 "
+                    "facets). Facet ids differ by shop."
+                ),
+            ),
+            _int("page", "The page of results (default 1, up to 100)."),
+            _int("page_size", "Results per page, 1 to 60 (default 20, as on Lenovo's own page)."),
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="lenovo_product",
+        namespace="lenovo",
+        method="product",
+        http="POST",
+        path="/api/v1/lenovo/product",
+        summary=(
+            "One Lenovo product by its code or link: every field of a search row (price, list "
+            "price, savings and eCoupon figures as shown, status, delivery text, key specs, "
+            "rating) plus the spec tables of its product page, its breadcrumbs, the series name "
+            "and the offer the page declares. Outlet items come with their serial number and "
+            f"condition. {_LN_MARKETS} {_LN_SITE} Returns store, country, language, currency, "
+            f"shop, requested, product {{{_LN_ITEM}, series_name, serial_number, breadcrumbs, "
+            "tech_specs [{group, specs [{name, value}]}], specs_for, page_offer {price, currency, "
+            f"availability, condition}}}}, notes. {_LN_PRICES} Some configurable models are not "
+            "listed by Lenovo's search: by link they answer from their product page alone (no "
+            "savings, eCoupon, stock code or delivery text), by id they are a charged 404. A "
+            f"product the shop does not have is a charged 404. {_LN_PRODUCT_TIME} {_LN_BILL}"
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "Lenovo's product code: items[].id of search (a model, a configurable model, "
+                    "an accessory, an outlet item or a series code), e.g. '83KT001TUS'. Send id "
+                    "or url."
+                ),
+            ),
+            _str(
+                "url",
+                "A product link on a Lenovo shop served here, e.g. https://www.lenovo.com/us/en/p/"
+                "laptops/ideapad/ideapad-2-in-1-series/lenovo-ideapad-5-2-in-1-gen-10-14-inch-amd/"
+                "83kt001tus; its shop is read from it.",
+            ),
+            _LN_COUNTRY,
+            _LN_LANGUAGE,
+            _LN_SHOP,
+        ),
+        one_of=(("id", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="lenovo_suggestions",
+        namespace="lenovo",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/lenovo/suggestions",
+        summary=(
+            "What Lenovo's search box suggests for the words typed so far: the search words it "
+            "completes and the products it suggests, each with its code, link, image, the price "
+            "text it shows (flagged when it is a starting price) and the star rating with its "
+            "review count. Suggestions come from the main shop of each country (not the outlet). "
+            f"{_LN_MARKETS} {_LN_SITE} Returns store, country, language, currency, shop, query, "
+            "count, completions, products [{id, name, url, image, price_text, starting_at, "
+            f"rating}}], notes. {_LN_TIME} {_LN_BILL}"
+        ),
+        params=(
+            _req("query", "The words typed so far (2 characters or more), e.g. thinkpad x1."),
+            _LN_COUNTRY,
+            _LN_LANGUAGE,
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -95570,6 +95775,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_BHPHOTO_ENDPOINTS,
     *_ADORAMA_ENDPOINTS,
     *_DYSON_ENDPOINTS,
+    *_LENOVO_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -102667,6 +102873,7 @@ NAMESPACES: tuple[str, ...] = (
     "bhphoto",
     "adorama",
     "dyson",
+    "lenovo",
 )
 
 
