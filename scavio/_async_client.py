@@ -292,6 +292,7 @@ from ._namespaces_async import (
     _AsyncWholeFoodsNamespace,
     _AsyncWilliamssonomaNamespace,
     _AsyncWoolworthsNamespace,
+    _AsyncWootNamespace,
     _AsyncXNamespace,
     _AsyncYelpNamespace,
     _AsyncYesstyleNamespace,
@@ -648,6 +649,7 @@ class AsyncScavioClient:
         self.scan = _AsyncScanNamespace(self)
         self.lg = _AsyncLgNamespace(self)
         self.lululemon = _AsyncLululemonNamespace(self)
+        self.woot = _AsyncWootNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

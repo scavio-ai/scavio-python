@@ -32957,3 +32957,290 @@ def test_lululemon_docstrings_state_the_credits(module):
     for method in LULU:
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
+
+
+# --- 2026-12-12: woot (Woot, www.woot.com, US daily deals) ---
+
+WOOT = ("offer", "event", "clearance", "category", "events")
+# The two backend time consts: TIME on offer / event / clearance, TIME_LISTING on category / events.
+WOOT_TIME = "Usually 2 to 18 s; allow 60 s."
+WOOT_TIME_LISTING = "Usually 8 to 40 s; allow 150 s."
+WOOT_FLOOR = {"offer": 60.0, "event": 60.0, "clearance": 60.0, "category": 150.0, "events": 150.0}
+
+
+def test_woot_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, its own timeout floor, normal retries, descriptive copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "woot"}
+    assert sorted(eps) == sorted(WOOT)
+    for method, ep in eps.items():
+        assert ep.key == f"woot_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/woot/{method}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == WOOT_FLOOR[method], ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        one_of = {"offer": (("slug", "url"),), "event": (("slug", "url"),)}.get(method, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        assert all(p.name != "country" for p in ep.params), ep.key  # US only, no country
+        assert all(p.name not in ("query", "keyword", "q") for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|track\w*|monitoring|resale|resell\w*|flip\w*|"
+            r"browser|official|affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|upstream|"
+            r"mining|timeout|largest|restock\w*|drops?|third-party|suggestions?|search box|"
+            r"savings? of|you save|amazon-owned|owned by)\b"
+        )
+        assert not re.search(banned, text), ep.key
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert "Woot sells in the US only: prices in USD." in ep.summary, method
+        assert "failed calls and refused inputs are not charged; a not-found is charged" in text
+        # the backend TIME / TIME_LISTING consts, verbatim, one per endpoint
+        want, other = (
+            (WOOT_TIME_LISTING, WOOT_TIME)
+            if WOOT_FLOOR[method] == 150.0
+            else (WOOT_TIME, WOOT_TIME_LISTING)
+        )
+        assert want in ep.summary and other not in ep.summary, method
+    prices = (
+        'Prices are as shown by Woot: the price asked now and the price Woot labels "Reference '
+        'Price", which Woot says may not be the prevailing market price. Savings are never '
+        "computed."
+    )
+    for method in ("offer", "event", "category", "events"):
+        assert prices in eps[method].summary, method
+    offer = eps["offer"].summary
+    assert "items [{id, asin, sku, attributes, price, reference_price, discount, quantity, " in (
+        offer
+    )
+    assert "available, warranty, rating}], features, warranty, shipping_note, specs, images" in (
+        offer
+    )
+    assert "purchase_limit is the per-customer limit Woot shows" in offer
+    assert "never above the purchase limit when checked, so they are not stock counts." in offer
+    assert "An offer Woot does not have is a charged 404." in offer
+    event = eps["event"].summary
+    assert "teaser, ends, count, sold_out_count, offers [{slug, event_slug, url, title, " in event
+    assert "has event_slug instead of slug and no price: send it to event." in event
+    assert "An event Woot does not have is a charged 404." in event
+    clearance = eps["clearance"].summary
+    assert "the first 24 clearance offers the page shows" in clearance
+    assert "Clearance takes no page: later items are not offered." in clearance
+    assert "today {title, url, slug, event_slug, price, price_max, time_left, teaser}" in clearance
+    assert eps["clearance"].params == ()
+    category = eps["category"].summary
+    # WOOT_PAGE_SIZE 12 in the backend
+    assert "listing (12 offers) in one of the site's five sorts" in category
+    assert "Keyword search does not exist on Woot: browse with category, events and event." in (
+        category
+    )
+    assert "reference_price, reference_price_max, conditions, variant_count, sold_out, " in (
+        category
+    )
+    assert "A subcategory the category does not list is a charged 404 naming the ones it does." in (
+        category
+    )
+    events = eps["events"].summary
+    assert "events [{slug, url, site, title, subtitle, type, ends_at, image}], today {" in events
+    assert "conditions, rating, ends_at, image}]}, subcategories [{slug, name}], notes" in events
+    assert not any(ep.method in ("search", "suggestions") for ep in eps.values())
+
+
+def test_woot_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "woot"}
+    sorts = '"bestselling", "discount", "newest", "price_asc", "price_desc"'
+    want = {
+        "offer": {"slug": "Optional[str]", "url": "Optional[str]"},
+        "event": {"slug": "Optional[str]", "url": "Optional[str]"},
+        "clearance": {},
+        "category": {
+            "category": "str",
+            "subcategory": "Optional[str]",
+            "sort": f"Optional[Literal[{sorts}]]",
+            "page": "Optional[int]",
+        },
+        "events": {"category": "str"},
+    }
+    required = {"category": ["category"], "events": ["category"]}
+    positional = {"offer": ["slug"], "event": ["slug"]}
+    assert set(want) == set(WOOT)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert all(p.wire_field == p.name for p in ep.params), method
+        assert [p.name for p in ep.required_params] == required.get(method, []), method
+        assert [p.name for p in ep.positional_optional_params] == positional.get(method, [])
+    docs = {(m, p.name): p.doc for m, ep in eps.items() for p in ep.params}
+    # WOOT_CATEGORIES in the backend
+    for method in ("category", "events"):
+        doc = docs[(method, "category")]
+        assert "One of home, electronics, computers, tools, sport, grocery" in doc
+    assert "'thrustmaster-sol-r1-flight-joystick-10'" in docs[("offer", "slug")]
+    assert "https://electronics.woot.com/offers/" in docs[("offer", "url")]
+    assert "'best-of-woot-22'" in docs[("event", "slug")]
+    assert "https://sport.woot.com/plus/smartwool-socks-apparel" in docs[("event", "url")]
+    # WOOT_MAX_PAGE 500 in the backend
+    assert docs[("category", "page")] == "Page of 12 offers, 1 to 500 (default 1)."
+    assert "all (the default) is the whole category" in docs[("category", "subcategory")]
+
+
+def test_woot_has_its_own_namespace():
+    client = ScavioClient(api_key="sk_test")
+    assert type(client.woot).__name__ == "_WootNamespace"
+    assert type(AsyncScavioClient(api_key="sk_test").woot).__name__ == "_AsyncWootNamespace"
+    assert not hasattr(client.woot, "search")
+    assert not hasattr(client.woot, "suggestions")
+    # `woot` is a fresh attribute: no client method or other namespace uses the name
+    assert "woot" not in vars(ScavioClient) and "woot" not in vars(AsyncScavioClient)
+    assert client.woolworths is not client.woot
+    assert sum(1 for ep in ENDPOINTS.values() if ep.key.startswith("woot_")) == len(WOOT)
+    for ep in ENDPOINTS.values():
+        if ep.namespace != "woot":
+            assert not ep.path.startswith("/api/v1/woot/"), ep.key
+
+
+WOOT_OFFER = "https://electronics.woot.com/offers/thrustmaster-sol-r1-flight-joystick-10"
+WOOT_SHIRT = "https://shirt.woot.com/offers/some-shirt-slug"
+WOOT_EVENT = "https://sport.woot.com/plus/smartwool-socks-apparel"
+WOOT_WIRE = [
+    (
+        "offer",
+        ("6pk-dove-men-care-invisible-dry-spray-150ml-3",),
+        {},
+        {"slug": "6pk-dove-men-care-invisible-dry-spray-150ml-3"},
+    ),
+    ("offer", (), {"url": WOOT_OFFER}, {"url": WOOT_OFFER}),
+    ("offer", (), {"url": WOOT_SHIRT}, {"url": WOOT_SHIRT}),
+    ("event", ("best-of-woot-22",), {}, {"slug": "best-of-woot-22"}),
+    ("event", (), {"url": WOOT_EVENT}, {"url": WOOT_EVENT}),
+    ("clearance", (), {}, {}),
+    ("category", ("electronics",), {}, {"category": "electronics"}),
+    (
+        "category",
+        ("electronics",),
+        {"subcategory": "headphones", "sort": "discount", "page": 2},
+        {"category": "electronics", "subcategory": "headphones", "sort": "discount", "page": 2},
+    ),
+    ("events", ("electronics",), {}, {"category": "electronics"}),
+]
+
+
+def test_woot_every_endpoint_has_a_wire_case():
+    assert {row[0] for row in WOOT_WIRE} == set(WOOT)
+
+
+@pytest.mark.parametrize("own", [None, 10.0, 100.0, 300.0])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), WOOT_WIRE)
+def test_woot_wire(method, args, kwargs, body, own, monkeypatch):
+    """Body on the wire, sync and async; a floor raises a shorter timeout, never lowers one."""
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    config = {} if own is None else {"timeout": own}
+    floor = WOOT_FLOOR[method]
+    sent = max(floor, own) if own is not None else floor
+    getattr(ScavioClient(api_key="sk_test", **config).woot, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.woot, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/woot/{method}", body, sent)] * 2
+
+
+def test_woot_listing_floors_are_150_and_page_floors_60(monkeypatch):
+    """A 100 s client timeout: kept on offer / event / clearance, 150 s on category / events."""
+    import asyncio
+
+    seen: dict[str, float] = {}
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen[path.rsplit("/", 1)[1]] = timeout
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    woot = ScavioClient(api_key="sk_test", timeout=100.0).woot
+    woot.offer("best-of-woot-22")
+    woot.event("best-of-woot-22")
+    woot.clearance()
+    woot.category("electronics")
+    woot.events("electronics")
+    assert seen == {
+        "offer": 100.0,
+        "event": 100.0,
+        "clearance": 100.0,
+        "category": 150.0,
+        "events": 150.0,
+    }
+    seen.clear()
+    awoot = AsyncScavioClient(api_key="sk_test").woot
+    asyncio.run(awoot.category("electronics"))
+    asyncio.run(awoot.offer("best-of-woot-22"))
+    assert seen == {"category": 150.0, "offer": 60.0}
+
+
+def test_woot_signatures(monkeypatch):
+    import asyncio
+
+    def no_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    async def no_async_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    monkeypatch.setattr("scavio._client.sync_request", no_network)
+    monkeypatch.setattr("scavio._async_client.async_request", no_async_network)
+    woot = ScavioClient(api_key="sk_test").woot
+    with pytest.raises(TypeError):
+        woot.offer("best-of-woot-22", WOOT_OFFER)  # url is keyword-only
+    with pytest.raises(TypeError):
+        woot.event("best-of-woot-22", WOOT_EVENT)  # url is keyword-only
+    with pytest.raises(TypeError):
+        woot.clearance(2)  # takes no parameters
+    with pytest.raises(TypeError):
+        woot.category()  # category is required
+    with pytest.raises(TypeError):
+        woot.category("electronics", "headphones")  # subcategory is keyword-only
+    with pytest.raises(TypeError):
+        woot.events()  # category is required
+    with pytest.raises(ScavioError, match="slug or url"):
+        woot.offer()
+    with pytest.raises(ScavioError, match="slug or url"):
+        woot.event()
+    awoot = AsyncScavioClient(api_key="sk_test").woot
+    with pytest.raises(ScavioError, match="slug or url"):
+        asyncio.run(awoot.offer())
+    with pytest.raises(ScavioError, match="slug or url"):
+        asyncio.run(awoot.event())
+    # no keyword search anywhere: only the five browse endpoints
+    params = inspect.signature(woot.category).parameters
+    assert [n for n in params if n != "extra"] == ["category", "subcategory", "sort", "page"]
+    assert [n for n in inspect.signature(woot.events).parameters if n != "extra"] == ["category"]
+    assert [n for n in inspect.signature(woot.clearance).parameters if n != "extra"] == []
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_woot_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_WootNamespace", None) or mod._AsyncWootNamespace
+    for method in WOOT:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method

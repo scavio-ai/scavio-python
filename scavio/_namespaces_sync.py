@@ -301,6 +301,7 @@ __all__ = [
     "_ScanNamespace",
     "_LgNamespace",
     "_LululemonNamespace",
+    "_WootNamespace",
 ]
 
 class _GoogleNamespace:
@@ -53967,3 +53968,95 @@ class _LululemonNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("lululemon_categories", {"country": country, "language": language}, extra)
+
+class _WootNamespace:
+    """Woot (woot.com, the daily deals shop): offer, event, clearance, category and events endpoints; one offer by its slug or link with every item's ASIN, SKU, price, reference price and discount text as shown, the per-customer limit and the site's quantity figures (capped, not stock counts), condition, sold-out state, time left, shipping with the estimated delivery, features, specs and images; one sale (event) with every offer in it; the first 24 clearance offers with the site's total and the deal of the day; a category or subcategory listing, 12 a page in one of five sorts with the site's total; a category's running sales, its deal of the day and subcategories. No keyword search: browse with category, events and event. US only, USD; prices as shown by Woot. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def offer(
+        self,
+        slug: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One offer of Woot (woot.com, the daily deals shop) by its slug or link: title, the sale's name, the price asked now and the reference price with the site's discount text, every item of the offer (color, size or model) with its ASIN, SKU, price, quantity figure and Amazon rating summary, the per-customer limit, condition, sold-out state, time left, shipping methods with the estimated delivery, features, specs and images. Woot sells in the US only: prices in USD. Scavio fetches the public page on request. Returns store, country, currency, requested, id, slug, url, site, title, category, event, sold_out, price, price_max, reference_price, discount, purchase_limit, available_quantity, attributes, options, time_left, shipping, shipping_offers, fulfilled_by_amazon, item_count, items [{id, asin, sku, attributes, price, reference_price, discount, quantity, available, warranty, rating}], features, warranty, shipping_note, specs, images, notes. Prices are as shown by Woot: the price asked now and the price Woot labels "Reference Price", which Woot says may not be the prevailing market price. Savings are never computed. purchase_limit is the per-customer limit Woot shows; available_quantity and items[].quantity are the site's own quantity figures, never above the purchase limit when checked, so they are not stock counts. An offer Woot does not have is a charged 404. Usually 2 to 18 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            slug: The last part of an offer link: items[].slug of category, event or clearance, e.g. 'thrustmaster-sol-r1-flight-joystick-10'. Send slug or url.
+            url: An offer link, e.g. https://electronics.woot.com/offers/thrustmaster-sol-r1-flight-joystick-10.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("woot_offer", {"slug": slug, "url": url}, extra)
+
+    def event(
+        self,
+        slug: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One sale (event) of Woot by its slug or link, such as a brand sale or a holiday sale: its title, teaser and end text, and every offer in it with its price or price range, reference price, discount text and sold-out flag. Woot sells in the US only: prices in USD. Scavio fetches the public page on request. Returns store, country, currency, requested, slug, url, site, title, teaser, ends, count, sold_out_count, offers [{slug, event_slug, url, title, price, price_max, reference_price, discount, sold_out, image}], notes. Prices are as shown by Woot: the price asked now and the price Woot labels "Reference Price", which Woot says may not be the prevailing market price. Savings are never computed. A tile that is a sale of its own has event_slug instead of slug and no price: send it to event. An event Woot does not have is a charged 404. Usually 2 to 18 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            slug: The last part of an event link: events[].slug of events, or event.slug of an offer, e.g. 'best-of-woot-22'. Send slug or url.
+            url: An event link, e.g. https://sport.woot.com/plus/smartwool-socks-apparel.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("woot_event", {"slug": slug, "url": url}, extra)
+
+    def clearance(
+        self,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Woot Clearance: the first 24 clearance offers the page shows, in the site's order, with the site's total, each with its price, Amazon rating summary, condition text and the Fulfilled by Amazon label, plus the featured deal of the day. Clearance takes no page: later items are not offered. Woot sells in the US only: prices in USD. Scavio fetches the public page on request. Returns store, country, currency, category, category_name, total, count, items [{id, slug, url, title, price, rating, fulfilled_by_amazon, notes, image}], today {title, url, slug, event_slug, price, price_max, time_left, teaser}, notes. Prices are as shown by Woot in USD. Send an item's slug to offer for the reference price, items, limits and the delivery estimate. Takes no parameters. Usually 2 to 18 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("woot_clearance", {}, extra)
+
+    def category(
+        self,
+        category: str,
+        *,
+        subcategory: Optional[str] = None,
+        sort: Optional[Literal["bestselling", "discount", "newest", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One page of a Woot category or subcategory listing (12 offers) in one of the site's five sorts (Bestselling, Discount %, Newest First, price low to high or high to low) with the site's total: each offer's price and price range, reference price, conditions, variant count, sold-out flag, end time and sale. Keyword search does not exist on Woot: browse with category, events and event. Woot sells in the US only: prices in USD. Scavio fetches the public page on request. Returns store, country, currency, category, category_name, subcategory, subcategory_name, sort, sorts, page, page_size, pages, total, count, items [{id, slug, url, site, title, price, price_max, reference_price, reference_price_max, conditions, variant_count, sold_out, ends_at, event, image}], subcategories [{slug, name}], notes. Prices are as shown by Woot: the price asked now and the price Woot labels "Reference Price", which Woot says may not be the prevailing market price. Savings are never computed. A subcategory the category does not list is a charged 404 naming the ones it does. Usually 8 to 40 s; allow 150 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: One of home, electronics, computers, tools, sport, grocery (Clearance has its own endpoint, clearance).
+            subcategory: A subcategory slug as category or events lists it (subcategories[].slug), e.g. headphones; all (the default) is the whole category.
+            sort: One of bestselling, discount, newest, price_asc, price_desc (default bestselling, the site's Bestselling).
+            page: Page of 12 offers, 1 to 500 (default 1).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("woot_category", {"category": category, "subcategory": subcategory, "sort": sort, "page": page}, extra)
+
+    def events(
+        self,
+        category: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The sales (events) running now in one Woot category with their end times, the category's featured deal of the day, and its subcategories. Woot sells in the US only: prices in USD. Scavio fetches the public page on request. Returns store, country, currency, category, category_name, count, events [{slug, url, site, title, subtitle, type, ends_at, image}], today {ends_at, sold_out, offers [{slug, event_slug, url, title, price, price_max, reference_price, conditions, rating, ends_at, image}]}, subcategories [{slug, name}], notes. Prices are as shown by Woot: the price asked now and the price Woot labels "Reference Price", which Woot says may not be the prevailing market price. Savings are never computed. Usually 8 to 40 s; allow 150 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: One of home, electronics, computers, tools, sport, grocery (Clearance has its own endpoint, clearance).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("woot_events", {"category": category}, extra)

@@ -290,6 +290,7 @@ from ._namespaces_sync import (
     _WholeFoodsNamespace,
     _WilliamssonomaNamespace,
     _WoolworthsNamespace,
+    _WootNamespace,
     _XNamespace,
     _YelpNamespace,
     _YesstyleNamespace,
@@ -653,6 +654,7 @@ class ScavioClient:
         self.scan = _ScanNamespace(self)
         self.lg = _LgNamespace(self)
         self.lululemon = _LululemonNamespace(self)
+        self.woot = _WootNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

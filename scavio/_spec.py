@@ -79667,6 +79667,196 @@ _LULU_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-12: Woot (www.woot.com, US daily deals) ======
+# From backend src/routes/woot.ts (each OpenAPI description is the summary and each schema field description the
+# param doc; the credit sentence is the generated one), the backend Woot input module (input rules and limits:
+# WOOT_CATEGORIES home / electronics / computers / tools / sport / grocery; WOOT_SORTS bestselling / discount / newest /
+# price_asc / price_desc, bestselling the default; WOOT_PAGE_SIZE 12, WOOT_MAX_PAGE 500; a slug is the last part of an
+# offer (/offers/) or event (/plus/) link, letters and digits joined by hyphens, max 200 characters; links must be https on
+# a Woot host, shirt.woot.com included; slug and url together are refused) and src/lib/credit-costs.ts: 1 credit per
+# call on every endpoint. The US only (USD); the routes take no country. No keyword search on the site. offer and event
+# take slug (positional) or url (one_of); category takes category (required) with subcategory, sort and page; events
+# takes category; clearance takes no parameters. Two backend time consts: TIME "Usually 2 to 18 s; allow 60 s." (offer,
+# event, clearance: floor 60 s) and TIME_LISTING "Usually 8 to 40 s; allow 150 s." (category, events: floor 150 s).
+# The module prefix is _WOOT_ (no other name in the spec starts with it).
+
+_WOOT_SITE = "Scavio fetches the public page on request."
+_WOOT_MARKET = "Woot sells in the US only: prices in USD."
+_WOOT_CREDITS = "Failed calls and refused inputs are not charged; a not-found is charged."
+_WOOT_TIME = "Usually 2 to 18 s; allow 60 s."
+_WOOT_TIME_LISTING = "Usually 8 to 40 s; allow 150 s."
+_WOOT_PRICES = (
+    'Prices are as shown by Woot: the price asked now and the price Woot labels "Reference '
+    'Price", which Woot says may not be the prevailing market price. Savings are never computed.'
+)
+_WOOT_NO_SEARCH = (
+    "Keyword search does not exist on Woot: browse with category, events and event."
+)
+_WOOT_CATEGORY = _req(
+    "category",
+    "One of home, electronics, computers, tools, sport, grocery (Clearance has its own "
+    "endpoint, clearance).",
+)
+
+_WOOT_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="woot_offer",
+        namespace="woot",
+        method="offer",
+        http="POST",
+        path="/api/v1/woot/offer",
+        summary=(
+            "One offer of Woot (woot.com, the daily deals shop) by its slug or link: title, the "
+            "sale's name, the price asked now and the reference price with the site's discount "
+            "text, every item of the offer (color, size or model) with its ASIN, SKU, price, "
+            "quantity figure and Amazon rating summary, the per-customer limit, condition, "
+            "sold-out state, time left, shipping methods with the estimated delivery, features, "
+            f"specs and images. {_WOOT_MARKET} {_WOOT_SITE} Returns store, country, currency, "
+            "requested, id, slug, url, site, title, category, event, sold_out, price, price_max, "
+            "reference_price, discount, purchase_limit, available_quantity, attributes, options, "
+            "time_left, shipping, shipping_offers, fulfilled_by_amazon, item_count, items [{id, "
+            "asin, sku, attributes, price, reference_price, discount, quantity, available, "
+            "warranty, rating}], features, warranty, shipping_note, specs, images, notes. "
+            f"{_WOOT_PRICES} purchase_limit is the per-customer limit Woot shows; "
+            "available_quantity and items[].quantity are the site's own quantity figures, never "
+            "above the purchase limit when checked, so they are not stock counts. An offer Woot "
+            f"does not have is a charged 404. {_WOOT_TIME} {_WOOT_CREDITS}"
+        ),
+        params=(
+            Param(
+                "slug",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "The last part of an offer link: items[].slug of category, event or "
+                    "clearance, e.g. 'thrustmaster-sol-r1-flight-joystick-10'. Send slug or url."
+                ),
+            ),
+            _str(
+                "url",
+                "An offer link, e.g. "
+                "https://electronics.woot.com/offers/thrustmaster-sol-r1-flight-joystick-10.",
+            ),
+        ),
+        one_of=(("slug", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="woot_event",
+        namespace="woot",
+        method="event",
+        http="POST",
+        path="/api/v1/woot/event",
+        summary=(
+            "One sale (event) of Woot by its slug or link, such as a brand sale or a holiday "
+            "sale: its title, teaser and end text, and every offer in it with its price or price "
+            f"range, reference price, discount text and sold-out flag. {_WOOT_MARKET} "
+            f"{_WOOT_SITE} Returns store, country, currency, requested, slug, url, site, title, "
+            "teaser, ends, count, sold_out_count, offers [{slug, event_slug, url, title, price, "
+            f"price_max, reference_price, discount, sold_out, image}}], notes. {_WOOT_PRICES} "
+            "A tile that is a sale of its own has event_slug instead of slug and no price: send "
+            "it to event. An event Woot does not have is a charged 404. "
+            f"{_WOOT_TIME} {_WOOT_CREDITS}"
+        ),
+        params=(
+            Param(
+                "slug",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "The last part of an event link: events[].slug of events, or event.slug of "
+                    "an offer, e.g. 'best-of-woot-22'. Send slug or url."
+                ),
+            ),
+            _str(
+                "url",
+                "An event link, e.g. https://sport.woot.com/plus/smartwool-socks-apparel.",
+            ),
+        ),
+        one_of=(("slug", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="woot_clearance",
+        namespace="woot",
+        method="clearance",
+        http="POST",
+        path="/api/v1/woot/clearance",
+        summary=(
+            "Woot Clearance: the first 24 clearance offers the page shows, in the site's order, "
+            "with the site's total, each with its price, Amazon rating summary, condition text "
+            "and the Fulfilled by Amazon label, plus the featured deal of the day. Clearance "
+            f"takes no page: later items are not offered. {_WOOT_MARKET} {_WOOT_SITE} Returns "
+            "store, country, currency, category, category_name, total, count, items [{id, slug, "
+            "url, title, price, rating, fulfilled_by_amazon, notes, image}], today {title, url, "
+            "slug, event_slug, price, price_max, time_left, teaser}, notes. Prices are as shown "
+            "by Woot in USD. Send an item's slug to offer for the reference price, items, limits "
+            f"and the delivery estimate. Takes no parameters. {_WOOT_TIME} {_WOOT_CREDITS}"
+        ),
+        params=(),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="woot_category",
+        namespace="woot",
+        method="category",
+        http="POST",
+        path="/api/v1/woot/category",
+        summary=(
+            "One page of a Woot category or subcategory listing (12 offers) in one of the site's "
+            "five sorts (Bestselling, Discount %, Newest First, price low to high or high to "
+            "low) with the site's total: each offer's price and price range, reference price, "
+            f"conditions, variant count, sold-out flag, end time and sale. {_WOOT_NO_SEARCH} "
+            f"{_WOOT_MARKET} {_WOOT_SITE} Returns store, country, currency, category, "
+            "category_name, subcategory, subcategory_name, sort, sorts, page, page_size, pages, "
+            "total, count, items [{id, slug, url, site, title, price, price_max, "
+            "reference_price, reference_price_max, conditions, variant_count, sold_out, ends_at, "
+            "event, image}], subcategories [{slug, name}], notes. "
+            f"{_WOOT_PRICES} A subcategory the category does not list is a charged 404 naming "
+            f"the ones it does. {_WOOT_TIME_LISTING} {_WOOT_CREDITS}"
+        ),
+        params=(
+            _WOOT_CATEGORY,
+            _str(
+                "subcategory",
+                "A subcategory slug as category or events lists it (subcategories[].slug), e.g. "
+                "headphones; all (the default) is the whole category.",
+            ),
+            _lit(
+                "sort",
+                ("bestselling", "discount", "newest", "price_asc", "price_desc"),
+                "One of bestselling, discount, newest, price_asc, price_desc (default "
+                "bestselling, the site's Bestselling).",
+            ),
+            _int("page", "Page of 12 offers, 1 to 500 (default 1)."),
+        ),
+        credits=1,
+        min_timeout=150.0,
+    ),
+    Endpoint(
+        key="woot_events",
+        namespace="woot",
+        method="events",
+        http="POST",
+        path="/api/v1/woot/events",
+        summary=(
+            "The sales (events) running now in one Woot category with their end times, the "
+            f"category's featured deal of the day, and its subcategories. {_WOOT_MARKET} "
+            f"{_WOOT_SITE} Returns store, country, currency, category, category_name, count, "
+            "events [{slug, url, site, title, subtitle, type, ends_at, image}], today {ends_at, "
+            "sold_out, offers [{slug, event_slug, url, title, price, price_max, reference_price, "
+            "conditions, rating, ends_at, image}]}, subcategories [{slug, name}], notes. "
+            f"{_WOOT_PRICES} {_WOOT_TIME_LISTING} {_WOOT_CREDITS}"
+        ),
+        params=(_WOOT_CATEGORY,),
+        credits=1,
+        min_timeout=150.0,
+    ),
+)
+
 
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
@@ -97409,6 +97599,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_SCAN_ENDPOINTS,
     *_LGE_ENDPOINTS,
     *_LULU_ENDPOINTS,
+    *_WOOT_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -104515,6 +104706,7 @@ NAMESPACES: tuple[str, ...] = (
     "scan",
     "lg",
     "lululemon",
+    "woot",
 )
 
 

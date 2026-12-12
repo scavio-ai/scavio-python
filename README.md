@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 309 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 310 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 309 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 310 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -236,6 +236,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Scan Search, Categories and Products, UK (4 endpoints) | Yes | No | No | No |
 | LG Products, Listings and Menu, US (3 endpoints) | Yes | No | No | No |
 | lululemon Search, Listings, Products and Menu, 3 Markets (4 endpoints) | Yes | No | No | No |
+| Woot Offers, Sales, Clearance and Category Listings, US (5 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -16472,6 +16473,118 @@ reviews, 4 of them with lululemon's reply. The menu had 7 sections,
 from New & Featured to Gifts, with 203 links. Failed calls and refused
 inputs are not charged; a not-found is charged.
 
+### 264. Deals -- Woot offers, sales, clearance and category listings
+
+Woot (woot.com, the US daily deals shop): offers grouped into sales
+(events) across Home & Kitchen, Electronics, Computers, Tools & Garden,
+Sports & Outdoors and Grocery & Household, plus a Clearance page.
+Scavio fetches the public page on request. US only, prices in USD as
+shown; there is no `country` parameter. Keyword search does not exist
+on Woot: browse with `category`, `events` and `event`. `offer` takes an
+offer's `slug` (the last part of an offer link: `items[].slug` of
+`category`, `event` or `clearance`, e.g.
+`thrustmaster-sol-r1-flight-joystick-10`) or an offer link (`url`, on
+any Woot site, shirt.woot.com included) and gives the title, the
+category and the sale it belongs to (`event`), the price asked now
+(`price`, and `price_max` when the items differ), the price Woot
+labels "Reference Price" (`reference_price`) with the site's own
+discount text (`discount`, e.g. "26% off"), every item of the offer
+(color, size or model) with its ASIN, SKU, attributes, price,
+reference price, discount text, quantity figure, availability,
+warranty and the Amazon rating summary Woot shows for that ASIN, the
+per-customer limit (`purchase_limit`), the condition and other
+attributes, the sold-out state, the time left as Woot words it, the
+shipping methods with the estimated delivery, shipping offers, the
+Fulfilled by Amazon label, features, specs and images.
+`available_quantity` and `items[].quantity` are the site's own quantity
+figures: they never went above the purchase limit when checked, so
+they are capped figures, not stock counts. An offer Woot does not have
+is a charged 404. `event` takes a sale's `slug` (`events[].slug` of
+`events`, or `event.slug` of an offer) or an event link (`url`) and
+gives its title, teaser and end text (`ends`) and every offer tile in
+the site's order with its price or price range, reference price,
+discount text and sold-out flag; a tile that is a sale of its own has
+`event_slug` instead of `slug` and no price: send it to `event`. An
+event Woot does not have is a charged 404. `clearance` takes no
+parameters and gives the first 24 clearance offers the page shows with
+the site's total (later items are not offered: Clearance takes no
+page), each with its price, Amazon rating summary, condition text and
+the Fulfilled by Amazon label, plus the featured deal of the day
+(`today`). `category` takes one of `home`, `electronics`, `computers`,
+`tools`, `sport` or `grocery`, an optional `subcategory` (a slug as
+`category` or `events` lists it in `subcategories`; `all`, the
+default, is the whole category), a `sort` (`bestselling`, the default,
+`discount`, `newest`, `price_asc` or `price_desc`) and a `page` (1 to
+500) and gives 12 offers a page with the site's total and page count:
+each offer's price and price range, reference price, conditions,
+variant count, sold-out flag, end time (UTC) and the sale it belongs
+to. A subcategory the category does not list is a charged 404 naming
+the ones it does. `events` takes a `category` and gives the sales
+running there now with their end times, the category's featured deal
+of the day (`today`, with its rating for a single offer) and its
+subcategories. Prices are as shown by Woot: the price asked now and the
+price Woot labels "Reference Price", which Woot says may not be the
+prevailing market price; savings are never computed. Not offered:
+keyword search, clearance paging, the Shirt shop's listings, sales
+stats, the forum and Q&A, and ordering. Namespace `woot`, 5 endpoints:
+`offer`, `event`, `clearance`, `category`, `events`. Credits: 1 per
+call. Calls usually take 2 to 18 s on `offer`, `event` and `clearance`
+(the request timeout is raised to at least 60s) and 8 to 40 s on
+`category` and `events` (raised to at least 150s); a longer timeout is
+never lowered. Woot is a trademark of its owner; Scavio is not
+affiliated with Woot or Amazon. See the [Woot API
+page](https://scavio.dev/woot-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/woot-offer?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+woot = client.woot
+deal = woot.offer("6pk-dove-men-care-invisible-dry-spray-150ml-3")["data"]
+print(deal["title"], deal["price"], deal["reference_price"], deal["discount"], deal["sold_out"])
+print(deal["purchase_limit"], deal["available_quantity"], deal["attributes"], deal["time_left"])
+print(deal["event"]["slug"], [(s["method"], s["estimated_delivery"]) for s in deal["shipping"]])
+for item in deal["items"]:
+    print(item["asin"], item["sku"], item["price"], item["quantity"], item["available"], item["rating"])
+sale = woot.event("best-of-woot-22")["data"]
+print(sale["title"], sale["ends"], sale["count"], sale["sold_out_count"])
+for tile in sale["offers"]:
+    print(tile["slug"] or tile["event_slug"], tile["title"], tile["price"], tile["reference_price"])
+clearance = woot.clearance()["data"]
+print(clearance["total"], clearance["count"], clearance["today"]["title"], clearance["today"]["time_left"])
+for item in clearance["items"]:
+    print(item["slug"], item["price"], item["rating"], item["fulfilled_by_amazon"], item["notes"])
+headphones = woot.category("electronics", subcategory="headphones", sort="discount")["data"]
+print(headphones["total"], headphones["pages"], [s["slug"] for s in headphones["subcategories"]])
+for item in headphones["items"]:
+    print(item["slug"], item["price"], item["reference_price"], item["conditions"], item["ends_at"])
+page2 = woot.category("electronics", subcategory="headphones", sort="discount", page=2)["data"]
+sales = woot.events("electronics")["data"]
+print(sales["count"], [(e["slug"], e["ends_at"]) for e in sales["events"]])
+print([(o["title"], o["price"], o["rating"]) for o in sales["today"]["offers"]])
+```
+
+Captured on December 12, 2026: offer
+`6pk-dove-men-care-invisible-dry-spray-150ml-3`, 6 cans of Dove
+Men+Care Invisible Dry spray in the "Best of Woot!" sale, read $19.99
+against a Reference Price of $26.99 with Woot's own "26% off", one item
+(new, ASIN B013Z9SB5I), a limit of 1 per customer with a quantity
+figure of 1, "5 days left - OR - until sold out", and Standard shipping
+estimated for Dec 29 - Dec 31. The sale `best-of-woot-22` ("Ends on
+December 18 at 12AM CT") held 34 offers from $4.19 to $1,275.99, none
+sold out. Clearance gave its first 24 offers from $3.99 to $167.70
+against a site total of 3,526, 19 of them with a rating summary and 18
+labelled Fulfilled by Amazon, with SmartWool Socks & Apparel at $7.99
+to $74.99 as the deal of the day. The Electronics > Headphones listing
+by discount had a site total of 95 over 8 pages, its first 12 offers
+from $3.99 to $149.99, led by a Bluetooth headset at $5.99 against a
+Reference Price of $37.99. Electronics had 25 sales running and 14
+subcategories, and its deal of the day read $69.99 against $79.99 with
+3.9 stars from 1,360 ratings. Failed calls and refused inputs are not
+charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -16822,6 +16935,7 @@ Scavio works with popular AI/LLM frameworks:
 | Scan (`scan`) | `search`, `category`, `product`, `suggestions`; Scan (www.scan.co.uk, the UK PC components and computer shop: graphics cards, processors, custom gaming PCs, laptops, monitors, peripherals and pro audio): UK only, GBP including VAT, no `country`; prices as shown by Scan with the struck-through Was or RRP price, savings never computed, every price `None` when Scan shows none; `availability` = Scan's stock line and `in_stock` its own flag (no unit counts); `search` by words, an LN code or a model number (required) and `category` by `path` or `url` (a listing, a section page ending in `/all` or `todayonly`, the offers page): Scan lists every match on one page and Scavio applies `sort` (the store's own sort menu: `featured` default, `price_asc`, `price_desc`, `name_asc`, `name_desc`, `brand`), `brand` (up to 10), `in_stock`, `price_min` / `price_max` in GBP, `page` (up to 100) and `page_size` (up to 100, default 50) over that full list, with the brands and counts; `product` by `id` (LN code) or `url` with condition, delivery day, cut-off line, delivery and pickup choices with prices, part and barcode numbers, breadcrumb, star average and review count, model variants, full spec table, warranty terms and items bought together; `suggestions` = the search box's categories and products; unknown product, path or a department page = charged 404; no review texts, Q&A, ex-VAT prices or brand shop pages | 1 each |
 | LG (`lg`) | `product`, `category`, `categories`; LG's own US shop (www.lg.com/us: TVs, monitors, laptops, home appliances, audio): US only, USD, no `country`; prices as shown by LG (the price asked now, MSRP and discount), savings never computed, `price` `None` where LG shows no price and points to retailers; no keyword search: browse with `categories` and `category`; `product` by `path` (two parts, e.g. `tvs/lg-oled48c6pua-oled-4k-tv`; not a bare SKU) or `url`: LG's own stock code shown without a ZIP code with backorder and in-transit flags, LG or a marketplace seller on its site, online or retailers only, other sizes or colors with their prices and stock, add-on services by type (extended protection, installation, haul-away, TV setup) with prices, outlet price when shown, package items, rating summary, key features, specs and images; `category` by `path` (one part, from `categories`) or `url`: the listing's first 48 items in LG's order (no total, paging, sort or filters; listing availability can differ from `product`) with sub-listings; `categories` = LG's product menu with the path of every listing; unknown page or a path that is not a listing = charged 404; no review texts, store or ZIP code stock, offer pages or other countries | 1 each |
 | lululemon (`lululemon`) | `search`, `category`, `product`, `categories`; lululemon's own shop (shop.lululemon.com and www.lululemon.com.au: yoga and running clothing, leggings, shoes and bags): `country` `us` (the default, USD, English), `ca` (CAD, `language` `en` or `fr`) or `au` (AUD, English); prices as shown by lululemon, the price asked now and the list price during a sale (e.g. We Made Too Much), savings never computed; `search` by words: 20 a page (`page` 1 to 50), the site's total and spelling correction on page 1, no search filters; `category` by `id` (e.g. `women-leggings/n1udsq`, from `categories`, `facets` or `breadcrumbs`) or `url`: 40 a page (`page` 1 to 50), the site's total, refinements with counts whose options are listing ids of their own, breadcrumbs; `sort` `featured`, `new_arrivals`, `top_rated`, `price_desc`, `price_asc` on both; `product` by `id` (e.g. `i4goprzy85`) or `url` (old `/_/prod<number>` links refused): every size x color with its own price, final-sale flag and the site's own online availability (`available`, `low_stock` with its message; no unit counts), members' early-access price as a flag only, colors with materials and care, fabric, features and fit, other lengths, the rating summary with its fit rating and the first reviews the page shows (no reviewer names; lululemon's replies kept); `categories` = the main menu with the listing ids; unknown product or listing = charged 404; no reviews paging, store list or store stock, back-in-stock, Like New, ordering or other countries | 1 each |
+| Woot (`woot`) | `offer`, `event`, `clearance`, `category`, `events`; Woot (woot.com, the US daily deals shop: offers grouped into sales across Home & Kitchen, Electronics, Computers, Tools & Garden, Sports & Outdoors and Grocery & Household, plus Clearance): US only, USD, no `country`; prices as shown by Woot, the price asked now and the price Woot labels "Reference Price" (which Woot says may not be the prevailing market price) with its own discount text, savings never computed; no keyword search: browse with `category`, `events` and `event`; `offer` by `slug` or `url` (shirt.woot.com included): every item with ASIN, SKU, price, quantity figure and Amazon rating summary, the per-customer limit, condition, sold-out state, time left, shipping with the estimated delivery, features, specs and images (`available_quantity` and `items[].quantity` are capped figures, not stock counts); `event` by `slug` or `url`: title, teaser, end text and every offer tile; `clearance` (no parameters): the first 24 clearance offers with the site's total (no paging) and the deal of the day; `category` by `category` (`home`, `electronics`, `computers`, `tools`, `sport`, `grocery`), optional `subcategory`, `sort` (`bestselling`, `discount`, `newest`, `price_asc`, `price_desc`) and `page` (1 to 500): 12 offers a page with the site's total; `events` by `category`: the sales running now, the deal of the day and subcategories; unknown offer, event or subcategory = charged 404; 60 s timeout floor on `offer`, `event`, `clearance` and 150 s on `category`, `events`; no clearance paging, Shirt shop listings, sales stats, forum or Q&A, or ordering | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -17056,6 +17170,19 @@ for field-level details.
   (never reviewer names); `categories` gives the main menu. Prices as
   shown by lululemon. The request timeout is raised to at least 60s on
   every `lululemon` endpoint.
+- **New namespace** (sync and async), 5 endpoints: `woot` (Woot:
+  offer, event, clearance, category, events; 1 credit each). Woot's US
+  daily deals shop, USD, no `country`. `offer` by its slug or link
+  gives every item with its ASIN, SKU, price and quantity figure (a
+  capped figure, not a stock count), the per-customer limit, condition,
+  time left, shipping with the estimated delivery, features and specs;
+  `event` gives a sale's every offer; `clearance` the first 24
+  clearance offers with the site's total and the deal of the day;
+  `category` 12 offers a page in one of five sorts with the site's
+  total; `events` a category's running sales, its deal of the day and
+  subcategories. No keyword search. Prices as shown by Woot. The
+  request timeout is raised to at least 60s on `offer`, `event` and
+  `clearance` and to at least 150s on `category` and `events`.
 - No other method changed.
 
 ### Changed in 0.123.0
