@@ -32088,3 +32088,212 @@ def test_jellycat_docstrings_state_the_credits(module):
     for method in JC:
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
+
+
+# --- 2026-12-12: americaneagle (American Eagle & Aerie: us, ca en / fr, mx es / en) ---
+
+AE = ("product", "category", "categories")
+AE_COUNTRY = 'Optional[Literal["us", "ca", "mx"]]'
+AE_LANGUAGE = 'Optional[Literal["en", "fr", "es"]]'
+AE_SORT = 'Optional[Literal["featured", "price_asc", "price_desc", "newest", "online_exclusives"]]'
+
+
+def test_americaneagle_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 60 s floor, normal retries and descriptive copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "americaneagle"}
+    assert sorted(eps) == sorted(AE)
+    for method, ep in eps.items():
+        assert ep.key == f"americaneagle_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/americaneagle/{method}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == 60.0, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        one_of = {"product": (("id", "url"),), "category": (("id", "url"),)}.get(method, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|track\w*|monitoring|resale|resell\w*|flip\w*|"
+            r"browser|render\w*|proxy|official|affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|"
+            r"upstream|mining|timeout|largest|restock\w*|drops?|third-party|bots?|scrap\w*|"
+            r"crawl\w*|international|units? left|search box|suggestions?)\b"
+        )
+        assert not re.search(banned, text), ep.key
+        assert "scavio fetches the public page on request." in text, ep.key
+        # the backend TIME const, verbatim
+        assert "usually 2 to 12 s; allow 60 s." in text, ep.key
+        assert "failed calls and refused inputs are not charged; a not-found is charged" in text
+        assert "Markets: us (en), ca (en or fr), mx (es or en), each in its own currency." in (
+            ep.summary
+        )
+    for method in ("product", "category"):
+        summary = eps[method].summary
+        assert "Prices are as shown by American Eagle in the market's currency" in summary
+        assert "Savings are never computed." in summary
+    product = eps["product"].summary
+    assert "one color of a style" in product
+    assert "(available, only a few left online, sold out)" in product
+    assert "list_price, online_only, stock_level, stock_status}], notes" in product
+    assert "No unit counts are given." in product
+    assert "A product the store does not have is a charged 404." in product
+    category = eps["category"].summary
+    assert "the listing's first 30 items in the site's order with the site's total" in category
+    assert "There is no page parameter" in category
+    assert "Keyword search is not offered: browse with categories and category." in category
+    assert "facets [{id, name, options [{value, name, group, count, selected}]}]" in category
+    assert "A listing the store does not have is a charged 404." in category
+    categories = eps["categories"].summary
+    assert "Pick brand ae (American Eagle, the default) or aerie (Aerie)." in categories
+    assert "children [{name, url, id, listing, group}]}], notes" in categories
+    assert not any(ep.method in ("search", "suggestions") for ep in eps.values())
+
+
+def test_americaneagle_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "americaneagle"}
+    want = {
+        "product": {
+            "id": "Optional[str]",
+            "url": "Optional[str]",
+            "country": AE_COUNTRY,
+            "language": AE_LANGUAGE,
+        },
+        "category": {
+            "id": "Optional[str]",
+            "url": "Optional[str]",
+            "country": AE_COUNTRY,
+            "language": AE_LANGUAGE,
+            "sort": AE_SORT,
+            "filters": "Optional[dict[str, Union[str, list[str]]]]",
+        },
+        "categories": {
+            "brand": 'Optional[Literal["ae", "aerie"]]',
+            "country": AE_COUNTRY,
+            "language": AE_LANGUAGE,
+        },
+    }
+    positional = {"product": ["id"], "category": ["id"]}
+    assert set(want) == set(AE)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert all(p.wire_field == p.name for p in ep.params), method
+        assert ep.required_params == [], method
+        assert [p.name for p in ep.positional_optional_params] == positional.get(method, [])
+    docs = {(m, p.name): p.doc for m, ep in eps.items() for p in ep.params}
+    assert "up to 10 facets and 20 values each" in docs[("category", "filters")]
+    assert "(default featured" in docs[("category", "sort")]
+    assert "Mexico has its own catalog" in docs[("product", "country")]
+    assert "the first is the default" in docs[("categories", "language")]
+    assert "0117_6981_483" in docs[("product", "id")]
+    assert "cat870009" in docs[("category", "id")]
+
+
+def test_americaneagle_has_its_own_namespace():
+    client = ScavioClient(api_key="sk_test")
+    assert type(client.americaneagle).__name__ == "_AmericaneagleNamespace"
+    assert not hasattr(client.americaneagle, "search")
+    assert not hasattr(client.americaneagle, "suggestions")
+    for ep in ENDPOINTS.values():
+        if ep.namespace != "americaneagle":
+            assert not ep.path.startswith("/api/v1/americaneagle/"), ep.key
+
+
+AE_PRODUCT = "https://www.ae.com/us/en/p/men/jeans/slim-fit-jeans/ae-slim-jean/0117_6981_483"
+AE_LISTING = "https://www.ae.com/us/en/c/aerie/clothing/cat870009"
+AE_WIRE = [
+    ("product", ("0117_6981_483",), {}, {"id": "0117_6981_483"}),
+    (
+        "product",
+        ("0117_6981_483",),
+        {"country": "ca", "language": "fr"},
+        {"id": "0117_6981_483", "country": "ca", "language": "fr"},
+    ),
+    ("product", (), {"url": AE_PRODUCT}, {"url": AE_PRODUCT}),
+    ("category", ("cat870009",), {"sort": "price_asc"}, {"id": "cat870009", "sort": "price_asc"}),
+    (
+        "category",
+        ("cat870009",),
+        {"country": "mx", "filters": {"Color": ["black", "white"], "brand": "Aerie"}},
+        {
+            "id": "cat870009",
+            "country": "mx",
+            "filters": {"Color": ["black", "white"], "brand": "Aerie"},
+        },
+    ),
+    ("category", (), {"url": AE_LISTING}, {"url": AE_LISTING}),
+    ("categories", (), {}, {}),
+    ("categories", (), {"brand": "aerie"}, {"brand": "aerie"}),
+    (
+        "categories",
+        (),
+        {"brand": "ae", "country": "mx", "language": "en"},
+        {"brand": "ae", "country": "mx", "language": "en"},
+    ),
+]
+
+
+def test_americaneagle_every_endpoint_has_a_wire_case():
+    assert {row[0] for row in AE_WIRE} == set(AE)
+
+
+@pytest.mark.parametrize(("own", "sent"), [(None, 60.0), (10.0, 60.0), (300.0, 300.0)])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), AE_WIRE)
+def test_americaneagle_wire(method, args, kwargs, body, own, sent, monkeypatch):
+    """Body on the wire, sync and async; the 60 s floor never lowers a longer timeout."""
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    config = {} if own is None else {"timeout": own}
+    getattr(ScavioClient(api_key="sk_test", **config).americaneagle, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.americaneagle, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/americaneagle/{method}", body, sent)] * 2
+
+
+def test_americaneagle_signatures():
+    ae = ScavioClient(api_key="sk_test").americaneagle
+    with pytest.raises(TypeError):
+        ae.product("0117_6981_483", AE_PRODUCT)  # url is keyword-only
+    with pytest.raises(TypeError):
+        ae.product("0117_6981_483", "us")  # country is keyword-only
+    with pytest.raises(TypeError):
+        ae.category("cat870009", AE_LISTING)  # url is keyword-only
+    with pytest.raises(TypeError):
+        ae.category("cat870009", "price_asc")  # sort is keyword-only
+    with pytest.raises(TypeError):
+        ae.categories("aerie")  # brand is keyword-only
+    with pytest.raises(ScavioError, match="id or url"):
+        ae.product()
+    with pytest.raises(ScavioError, match="id or url"):
+        ae.product(country="mx", language="es")
+    with pytest.raises(ScavioError, match="id or url"):
+        ae.category()
+    with pytest.raises(ScavioError, match="id or url"):
+        ae.category(sort="newest", filters={"Color": "black"})
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_americaneagle_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_AmericaneagleNamespace", None) or mod._AsyncAmericaneagleNamespace
+    for method in AE:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method

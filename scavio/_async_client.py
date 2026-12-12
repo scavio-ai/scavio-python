@@ -24,6 +24,7 @@ from ._namespaces_async import (
     _AsyncAliExpressNamespace,
     _AsyncAllegroNamespace,
     _AsyncAmazonNamespace,
+    _AsyncAmericaneagleNamespace,
     _AsyncAnkorstoreNamespace,
     _AsyncApartmentlistNamespace,
     _AsyncAppStoreNamespace,
@@ -640,6 +641,7 @@ class AsyncScavioClient:
         self.overclockers = _AsyncOverclockersNamespace(self)
         self.michaelkors = _AsyncMichaelkorsNamespace(self)
         self.jellycat = _AsyncJellycatNamespace(self)
+        self.americaneagle = _AsyncAmericaneagleNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

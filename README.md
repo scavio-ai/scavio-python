@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 305 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 306 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 305 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 306 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -232,6 +232,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Overclockers UK Search, Categories and Products, UK (5 endpoints) | Yes | No | No | No |
 | Michael Kors Search, Categories and Products, 5 Countries (3 endpoints) | Yes | No | No | No |
 | Jellycat Search, Categories, Products, Sizes and Reviews, 6 Stores (6 endpoints) | Yes | No | No | No |
+| American Eagle & Aerie Products, Categories and Menus, 3 Markets (3 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -16048,6 +16049,106 @@ of product 1288, the Smudge Elephant, gave 5 reviews of 58 pages, 5
 stars from 286 reviews. Failed calls and refused inputs are not
 charged; a not-found is charged.
 
+### 260. Fashion -- American Eagle & Aerie products, categories and menus
+
+American Eagle and Aerie on their own site (ae.com, one store for both
+brands): jeans, clothing, intimates, activewear and accessories. Scavio
+fetches the public page on request. `country` and `language` pick the
+market: `us` (the default, USD, English), `ca` (CAD; `language` `en`,
+the default, or `fr`) or `mx` (MXN; `language` `es`, the default, or
+`en`). Mexico has its own catalog: an id from another market can be a
+charged 404 there. A link's market is read from it (a `country` or
+`language` that disagrees is refused). Keyword search and search
+suggestions are not offered: browse with `categories` and `category`
+and narrow a listing with the site's filters and sorts. `product` by
+`id` (one color of a style: `items[].id` of `category`, `colors[].id`
+of `product` or the last part of a product link, e.g. `0117_6981_483`)
+or by a product link (`url`) gives the name, brand, gender, color, the
+price asked now (`price`) and the higher list price the site shows next
+to a sale price (`list_price`), the lowest and highest current price
+over the sizes (`price_range`), the site's clearance, sold-out,
+coming-soon and online-only flags, its labels (`flags`, e.g. High
+Stretch) and offer texts (`promotions`, returned as shown; they never
+change a price here), description, details, materials, fit notes,
+category, breadcrumbs, images, the style's other colors with their ids
+(`colors`) and every size of the color (`sizes`) with its SKU, its own
+price and list price, an online-only flag and the site's own online
+stock level for the size as shown (`stock_status` `available`,
+`few_left` for "Only a Few Left Online" or `sold_out`, with the site's
+`stock_level` 0, 1 or 2); no unit counts are given. `size_count` and
+`available_sizes` count the sizes and those not sold out. A product the
+store does not have is a charged 404. `category` by a listing `id`
+(`categories[].id` or `subcategories[].id`, e.g. `cat870009`) or a
+listing link (`url`; its filter and sort are read from it) gives the
+listing's name and brand, the site's total for the whole listing and
+its first 30 items in the site's order (id, name, brand, link, price,
+list price, flags, offer texts, image and the other colors); later
+items are not offered and there is no page parameter, so narrow the
+listing to reach them. `sort` is `featured` (the default, the site's
+own order), `price_asc`, `price_desc`, `newest` or `online_exclusives`
+(online-only items first). Send `filters` as a dict of `facets[].id` to
+one value or a list of `facets[].options[].value`, exactly as returned
+(e.g. `{"Color": "black"}`; up to 10 facets and 20 values each; several
+values of one facet match any of them); a value the site did not apply
+comes back in `unmatched_filters`. The answer carries the site's
+filters with counts (`facets`: category, size, color, price, brand, fit
+and more), the sorts, the sub-listings and the breadcrumbs; a listing
+the store does not have is a charged 404. `categories` gives the main
+menu of one brand (`brand` `ae`, American Eagle, the default, or
+`aerie`): its sections and, under each, the links of its columns; an
+entry with `listing` true has the id to send to `category`. Prices are
+as shown by American Eagle in the market's currency; savings are never
+computed. Not offered: keyword search, search suggestions, store pickup
+and store stock, reviews, the international store, and items past the
+first 30 of a listing. Namespace `americaneagle`, 3 endpoints:
+`product`, `category`, `categories`. Credits: 1 per call. Calls usually
+take 2 to 12 s: the request timeout is raised to at least 60s, and a
+longer one is never lowered. American Eagle and Aerie are trademarks of
+their owner; Scavio is not affiliated with American Eagle or Aerie. See
+the [American Eagle & Aerie API
+page](https://scavio.dev/americaneagle-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/americaneagle-product?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+ae = client.americaneagle
+jean = ae.product("0117_6981_483")["data"]
+print(jean["name"], jean["brand"], jean["color"], jean["price"], jean["list_price"])
+print(jean["flags"], jean["promotions"], jean["size_count"], jean["available_sizes"])
+for size in jean["sizes"]:
+    print(size["size"], size["sku"], size["price"], size["stock_status"], size["online_only"])
+print([(c["id"], c["name"]) for c in jean["colors"]])
+clothing = ae.category("cat870009", sort="price_asc")["data"]
+print(clothing["name"], clothing["total"], clothing["count"], clothing["sorts"])
+for item in clothing["items"]:
+    print(item["id"], item["name"], item["brand"], item["price"], item["list_price"])
+print([(f["id"], f["name"], [o["value"] for o in f["options"]]) for f in clothing["facets"]])
+black = ae.category("cat870009", filters={"Color": "black"})["data"]
+print(black["total"], black["unmatched_filters"])
+menu = ae.categories(brand="aerie")["data"]
+print(menu["count"], [(c["name"], [k["id"] for k in c["children"]]) for c in menu["categories"]])
+canada = ae.product("0117_6981_483", country="ca", language="fr")["data"]
+```
+
+Captured on December 12, 2026 on the US store: product 0117_6981_483,
+the AE Slim Jean in Midnight Blue (brand AE, men's jeans), read $35.97
+against a list price of $59.95 USD with the label High Stretch and the
+offer text "Extra 10% off with Real Rewards credit card"; it had 40
+sizes, 39 not sold out (size 26 X 30 shown as Only a Few Left Online
+and online only, 30 X 34 Sold Out, the rest available, every size at
+$35.97) and 6 colors of the style. The Aerie listing cat870009,
+"Women's Clothing: Tops, Bottoms & Dresses", lowest price first, had a
+site total of 1,233 and gave its first 30 items, led by the OFFLINE By
+Aerie OG Cotton Legging at $11.98 against $29.95; the answer carried 5
+filters (brand, category, size, price, color), 5 sorts and 7
+sub-listings from Tops to Go-To Collection. The Aerie menu had 8
+sections, from Gifts to Clearance, with 121 listings to send to
+`category`. Failed calls and refused inputs are not charged; a
+not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -16394,6 +16495,7 @@ Scavio works with popular AI/LLM frameworks:
 | Overclockers UK (`overclockers`) | `search`, `category`, `product`, `suggestions`, `categories`; Overclockers UK (www.overclockers.co.uk: graphics cards, processors, motherboards, memory, storage, gaming PCs, laptops, monitors, peripherals, cooling and networking): UK only, GBP including VAT, no `country`; prices as shown by Overclockers UK with the struck-through price and the store's badges, savings never computed; `availability` = the store's stock line (no unit counts); `search` by words (required) and `category` by `path` or `url` (categories, deals, bundle deals, clearance, refurbished; optional `query`), both 40 a page (`page` up to 100) with the store's total, `filters` as a dict of `facets[].id` to a value or a list (up to 6 facets, 10 values each; `unmatched_filters` for values the store did not apply), `price_min` / `price_max` in GBP, `promotion`, eight sorts (`relevance`, `best_rated`, `name_asc`, `name_desc`, `price_asc`, `price_desc`, `newest`, `best_selling`), the price range and category links with counts; `product` by `id` (the store's product code) or `url` with where the store sells it, the delivery date it shows, standard delivery price and transit days, EAN, part number, breadcrumb, star average and review count, full spec table and the default part per section of a configurable bundle; `suggestions` = searches, products, categories and popular searches; `categories` = the store's menu with paths; unknown product, path or a menu landing page = charged 404; no review texts, bundle choices or other countries | 1 each |
 | Michael Kors (`michaelkors`) | `search`, `category`, `product`; Michael Kors' own shops (michaelkors.com and its country shops: handbags, wallets, watches, jewelry, shoes, clothing and the outlet section; not `michaels`, the Michaels craft stores): `country` `us` (the default, `language` `en` or `es`), `ca` (`en` or `fr`), `gb`, `de` or `fr`, each in its own language and currency; prices as shown by Michael Kors with the struck-through price, its discount text and offer callouts, savings never computed; `search` by words (required), `page_size` 1 to 48 (default 12), `page` up to 100, the site's total, `filters` as a dict of `facets[].id` to a value or a list (up to 6 facets, 10 values each; `unmatched_filters` for values the site did not apply), `price_min` / `price_max` in the shop's currency, the shop's own sorts (`relevance`, `best_matches`, `featured`, `new_arrivals`, `price_asc`, `price_desc`, `top_rated`; they differ by shop); `category` on `us` and `ca` only, by `id` (the site's category id) or `url` (a www.michaelkors.com link, us English), the same rows with the category's id and title; `product` by `id` (style and color, style or variant id) or `url`, with `color` and `size` to pick a variant: line, UPC once a variant is chosen, discount figure, availability flags, every color and size with selectable and in-stock flags, offer callouts, details, images and review rating; unknown product or category = charged 404; no store stock, stores, review text, suggestions or category tree | 1 each |
 | Jellycat (`jellycat`) | `search`, `category`, `categories`, `product`, `variant`, `reviews`; Jellycat's own stores (soft toys and plush: Bashful bunnies, Amuseables, baby, books and gifts; not `jcpenney`): `country` `us` (the default, USD, also serving Canada), `gb` (GBP), `eu` (EUR, English), `de` (EUR, German), `fr` (EUR, French) or `kr` (KRW, Korean), each with its own catalog and product ids (an id from one store is not valid in another); prices as shown by Jellycat with the store's struck-through and recommended prices when shown, savings never computed; `search` by words (required), 16 cards a page, `page` up to 100, the store's total; `category` by `path` (from `categories`) or `url`, 24 cards a page, no total; `sort` `default` (the store's own order; `relevance` and `featured` read as `default`), `price_asc`, `price_desc`, `name_asc`, `name_desc`; card `state` = the store's own button (`available`, `unavailable`, `retired`, the store's Retired label) with its label; `categories` = the store's menu with paths; `product` by `id` or `url`: price, SKU and GTIN of the size shown first, stock flags, offer status incl. Discontinued, every size with its code, `options`, the store's status, dimensions, sitting height and release date, product facts, categories, images, rating and the page's first 5 reviews; `variant` by `id` and one size's `options` (up to 5 pairs): that size's price, codes, `in_stock`, `purchasable` and message (nothing is added to a bag); `reviews` by `id` or `url`, 5 a page (`page` up to 500), newest first, stars, title, text and date, never reviewer names; unknown product, path or size choice = charged 404; no suggestions, store stock, stores, personalisation choices or Canada as its own store | 1 each |
+| American Eagle & Aerie (`americaneagle`) | `product`, `category`, `categories`; American Eagle and Aerie on their own site (ae.com: jeans, clothing, intimates, activewear and accessories): `country` `us` (the default, USD, English), `ca` (CAD, `language` `en` or `fr`) or `mx` (MXN, `language` `es` or `en`; its own catalog, an id from another market can be a charged 404); prices as shown by American Eagle, the price asked now and the list price during a sale, savings never computed; no keyword search and no suggestions; `product` by `id` (one color of a style, e.g. `0117_6981_483`) or `url`: every size with its SKU, own price and the site's own online stock level (`stock_status` `available`, `few_left`, `sold_out`; no unit counts), the style's other colors, labels, offer texts, details, materials, fit and images; `category` by `id` (from `categories`) or `url`: the listing's first 30 items and the site's total (no paging), `sort` `featured`, `price_asc`, `price_desc`, `newest`, `online_exclusives`, `filters` as a dict of `facets[].id` to a value or a list (up to 10 facets, 20 values each; `unmatched_filters` for values the site did not apply), facets with counts and sub-listings; `categories` = the main menu of `brand` `ae` (default) or `aerie` with the listing ids; unknown product or listing = charged 404; no store pickup, store stock, reviews or international store | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -16575,6 +16677,20 @@ for field-level details.
   and stock flag; `reviews` gives 5 a page without reviewer names.
   Prices as shown by Jellycat. The request timeout is raised to at
   least 60s on every `jellycat` endpoint.
+- **New namespace** (sync and async), 3 endpoints: `americaneagle`
+  (American Eagle & Aerie: product, category, categories; 1 credit
+  each). American Eagle and Aerie on ae.com: `country` `us` (the
+  default), `ca` (`language` `en` or `fr`) and `mx` (`es` or `en`; its
+  own catalog), each in its own currency. `product` by its id or a link
+  gives one color of a style with the price asked now and the list
+  price during a sale, every size with its own price and the site's own
+  online stock level (no unit counts), the other colors, details and
+  images; `category` by an id or link gives the listing's first 30
+  items with the site's total, its filters with counts, its five sorts
+  and its sub-listings (no paging); `categories` gives the menu of
+  `brand` `ae` or `aerie`. No keyword search. Prices as shown by
+  American Eagle. The request timeout is raised to at least 60s on
+  every `americaneagle` endpoint.
 - No other method changed.
 
 ### Changed in 0.123.0

@@ -297,6 +297,7 @@ __all__ = [
     "_OverclockersNamespace",
     "_MichaelkorsNamespace",
     "_JellycatNamespace",
+    "_AmericaneagleNamespace",
 ]
 
 class _GoogleNamespace:
@@ -53637,3 +53638,77 @@ class _JellycatNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("jellycat_reviews", {"id": id, "url": url, "country": country, "page": page}, extra)
+
+class _AmericaneagleNamespace:
+    """American Eagle & Aerie (ae.com: American Eagle and Aerie jeans, clothing, intimates and activewear): product, category and categories endpoints; one color of a style with the price asked now and the list price during a sale, every size with its own price and the site's own online stock level (available, only a few left online, sold out; no unit counts), the other colors, details and images; a listing's first 30 items with the site's total, its filters with counts, its five sorts and its sub-listings (no paging, no keyword search: narrow with filters or a sort); the menu of each brand (ae or aerie). Markets us (en), ca (en, fr) and mx (es, en), each in its own currency; prices as shown by American Eagle. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def product(
+        self,
+        id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us", "ca", "mx"]] = None,
+        language: Optional[Literal["en", "fr", "es"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product of American Eagle or Aerie (ae.com) by its id or link, one color of a style: name, brand, color, the price asked now and the list price during a sale, every size with its own price and the site's own online stock level for that size (available, only a few left online, sold out), the style's other colors, the site's labels and offer texts, details, materials, fit notes, breadcrumbs and images. Markets: us (en), ca (en or fr), mx (es or en), each in its own currency. Scavio fetches the public page on request. Returns store, country, language, currency, requested, id, style_id, color_id, name, brand, gender, color, url, price, list_price, price_range, clearance, sold_out, coming_soon, online_only, flags, promotions, description, details, materials, fit, category, breadcrumbs, colors [{id, name, url, image}], images, size_count, available_sizes, sizes [{sku, size, size_code, price, list_price, online_only, stock_level, stock_status}], notes. No unit counts are given. Prices are as shown by American Eagle in the market's currency: the price it asks now and the higher list price it shows next to a sale price. Savings are never computed. A product the store does not have is a charged 404. Usually 2 to 12 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: items[].id of category or colors[].id of product, the last part of a product link (one color of a style), e.g. '0117_6981_483'. Send id or url.
+            url: A product link, e.g. https://www.ae.com/us/en/p/men/jeans/slim-fit-jeans/ae-slim-jean/0117_6981_483; its market is read from it.
+            country: The store's market: us (default), ca or mx. Prices come in that market's currency (USD, CAD, MXN). Mexico has its own catalog: an id from another market can be a charged 404 there.
+            language: The store's language: us (en), ca (en or fr), mx (es or en); the first is the default.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("americaneagle_product", {"id": id, "url": url, "country": country, "language": language}, extra)
+
+    def category(
+        self,
+        id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us", "ca", "mx"]] = None,
+        language: Optional[Literal["en", "fr", "es"]] = None,
+        sort: Optional[Literal["featured", "price_asc", "price_desc", "newest", "online_exclusives"]] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One listing of American Eagle or Aerie by its id or link, such as women's jeans, Aerie bras, new arrivals or clearance: the listing's first 30 items in the site's order with the site's total, its filters with counts (category, size, color, price, brand, fit and more), its five sorts and its sub-listings. There is no page parameter: narrow the listing with filters or a sort to reach other items. Keyword search is not offered: browse with categories and category. Markets: us (en), ca (en or fr), mx (es or en), each in its own currency. Scavio fetches the public page on request. Returns store, country, language, currency, id, name, brand, sort, filters, unmatched_filters, total, count, items [{id, name, brand, url, price, list_price, clearance, sold_out, coming_soon, flags, promotions, image, colors}], facets [{id, name, options [{value, name, group, count, selected}]}], sorts, subcategories, breadcrumbs, notes. Prices are as shown by American Eagle in the market's currency: the price it asks now and the higher list price it shows next to a sale price. Savings are never computed. A listing the store does not have is a charged 404. Usually 2 to 12 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: A listing id as categories gives it (categories[].id, subcategories[].id), e.g. 'cat870009'. Send id or url.
+            url: A listing link, e.g. https://www.ae.com/us/en/c/aerie/clothing/cat870009; its market, filter and sort are read from it.
+            country: The store's market: us (default), ca or mx. Prices come in that market's currency (USD, CAD, MXN). Mexico has its own catalog: an id from another market can be a charged 404 there.
+            language: The store's language: us (en), ca (en or fr), mx (es or en); the first is the default.
+            sort: One of featured, price_asc, price_desc, newest, online_exclusives (default featured, the site's own order; online_exclusives puts online-only items first).
+            filters: The site's own filters: {facet id: value or [values]} from facets[].id and facets[].options[].value of an answer, e.g. {'Color': 'black'}; up to 10 facets and 20 values each. Several values of one facet match any of them.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("americaneagle_category", {"id": id, "url": url, "country": country, "language": language, "sort": sort, "filters": filters}, extra)
+
+    def categories(
+        self,
+        *,
+        brand: Optional[Literal["ae", "aerie"]] = None,
+        country: Optional[Literal["us", "ca", "mx"]] = None,
+        language: Optional[Literal["en", "fr", "es"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The main menu of American Eagle or Aerie: its sections and every listing link with the id to send to category. Pick brand ae (American Eagle, the default) or aerie (Aerie). Markets: us (en), ca (en or fr), mx (es or en), each in its own currency. Scavio fetches the public page on request. Returns store, country, language, currency, brand, count, categories [{name, url, id, listing, children [{name, url, id, listing, group}]}], notes. Usually 2 to 12 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            brand: ae (American Eagle, the default) or aerie (Aerie).
+            country: The store's market: us (default), ca or mx. Prices come in that market's currency (USD, CAD, MXN). Mexico has its own catalog: an id from another market can be a charged 404 there.
+            language: The store's language: us (en), ca (en or fr), mx (es or en); the first is the default.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("americaneagle_categories", {"brand": brand, "country": country, "language": language}, extra)

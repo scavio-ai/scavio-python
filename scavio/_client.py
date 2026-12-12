@@ -22,6 +22,7 @@ from ._namespaces_sync import (
     _AliExpressNamespace,
     _AllegroNamespace,
     _AmazonNamespace,
+    _AmericaneagleNamespace,
     _AnkorstoreNamespace,
     _ApartmentlistNamespace,
     _AppStoreNamespace,
@@ -645,6 +646,7 @@ class ScavioClient:
         self.overclockers = _OverclockersNamespace(self)
         self.michaelkors = _MichaelkorsNamespace(self)
         self.jellycat = _JellycatNamespace(self)
+        self.americaneagle = _AmericaneagleNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

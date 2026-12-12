@@ -78983,6 +78983,170 @@ _JC_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-12: American Eagle & Aerie (www.ae.com: us, ca en / fr, mx es / en) ======
+# From backend src/routes/americaneagle.ts (each OpenAPI description is the summary and each schema field description
+# the param doc; the credit sentence is the generated one), the backend American Eagle input module (input rules and
+# limits: AE_COUNTRIES us (en), ca (en, fr), mx (es, en), the first language the default; AE_BRANDS ae / aerie;
+# AE_PAGE_SIZE 30, no page parameter; AE_SORTS featured / price_asc / price_desc / newest / online_exclusives with
+# relevance and recommended read as featured, new_arrivals as newest and online_only as online_exclusives;
+# AE_MAX_FACETS 10, AE_MAX_VALUES 20) and src/lib/credit-costs.ts: 1 credit per call on every endpoint. No keyword
+# search and no suggestions. product takes id (positional) or url (one_of; with both they must name the same product);
+# category takes id (positional) or url (one_of; the server refuses both); categories takes brand. A link's market is
+# read from it; a country / language that disagrees is a 400. Mexico has its own catalog: an id from another market
+# can be a charged 404 there. TIME const "Usually 2 to 12 s; allow 60 s.": timeout floor 60 s everywhere. The module
+# prefix is _AE_ (no other namespace uses it).
+
+_AE_SITE = "Scavio fetches the public page on request."
+_AE_MARKETS = "Markets: us (en), ca (en or fr), mx (es or en), each in its own currency."
+_AE_CREDITS = "Failed calls and refused inputs are not charged; a not-found is charged."
+_AE_TIME = "Usually 2 to 12 s; allow 60 s."
+_AE_PRICES = (
+    "Prices are as shown by American Eagle in the market's currency: the price it asks now and "
+    "the higher list price it shows next to a sale price. Savings are never computed."
+)
+_AE_NO_SEARCH = "Keyword search is not offered: browse with categories and category."
+_AE_COUNTRY = _lit(
+    "country",
+    ("us", "ca", "mx"),
+    "The store's market: us (default), ca or mx. Prices come in that market's currency (USD, "
+    "CAD, MXN). Mexico has its own catalog: an id from another market can be a charged 404 "
+    "there.",
+)
+_AE_LANGUAGE = _lit(
+    "language",
+    ("en", "fr", "es"),
+    "The store's language: us (en), ca (en or fr), mx (es or en); the first is the default.",
+)
+
+_AE_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="americaneagle_product",
+        namespace="americaneagle",
+        method="product",
+        http="POST",
+        path="/api/v1/americaneagle/product",
+        summary=(
+            "One product of American Eagle or Aerie (ae.com) by its id or link, one color of a "
+            "style: name, brand, color, the price asked now and the list price during a sale, "
+            "every size with its own price and the site's own online stock level for that size "
+            "(available, only a few left online, sold out), the style's other colors, the site's "
+            "labels and offer texts, details, materials, fit notes, breadcrumbs and images. "
+            f"{_AE_MARKETS} {_AE_SITE} Returns store, country, language, currency, requested, id, "
+            "style_id, color_id, name, brand, gender, color, url, price, list_price, price_range, "
+            "clearance, sold_out, coming_soon, online_only, flags, promotions, description, "
+            "details, materials, fit, category, breadcrumbs, colors [{id, name, url, image}], "
+            "images, size_count, available_sizes, sizes [{sku, size, size_code, price, "
+            "list_price, online_only, stock_level, stock_status}], notes. No unit counts are "
+            f"given. {_AE_PRICES} A product the store does not have is a charged 404. "
+            f"{_AE_TIME} {_AE_CREDITS}"
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "items[].id of category or colors[].id of product, the last part of a "
+                    "product link (one color of a style), e.g. '0117_6981_483'. Send id or url."
+                ),
+            ),
+            _str(
+                "url",
+                "A product link, e.g. https://www.ae.com/us/en/p/men/jeans/slim-fit-jeans/"
+                "ae-slim-jean/0117_6981_483; its market is read from it.",
+            ),
+            _AE_COUNTRY,
+            _AE_LANGUAGE,
+        ),
+        one_of=(("id", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="americaneagle_category",
+        namespace="americaneagle",
+        method="category",
+        http="POST",
+        path="/api/v1/americaneagle/category",
+        summary=(
+            "One listing of American Eagle or Aerie by its id or link, such as women's jeans, "
+            "Aerie bras, new arrivals or clearance: the listing's first 30 items in the site's "
+            "order with the site's total, its filters with counts (category, size, color, price, "
+            "brand, fit and more), its five sorts and its sub-listings. There is no page "
+            "parameter: narrow the listing with filters or a sort to reach other items. "
+            f"{_AE_NO_SEARCH} {_AE_MARKETS} {_AE_SITE} Returns store, country, language, "
+            "currency, id, name, brand, sort, filters, unmatched_filters, total, count, items "
+            "[{id, name, brand, url, price, list_price, clearance, sold_out, coming_soon, flags, "
+            "promotions, image, colors}], facets [{id, name, options [{value, name, group, count, "
+            f"selected}}]}}], sorts, subcategories, breadcrumbs, notes. {_AE_PRICES} A listing the "
+            f"store does not have is a charged 404. {_AE_TIME} {_AE_CREDITS}"
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A listing id as categories gives it (categories[].id, "
+                    "subcategories[].id), e.g. 'cat870009'. Send id or url."
+                ),
+            ),
+            _str(
+                "url",
+                "A listing link, e.g. https://www.ae.com/us/en/c/aerie/clothing/cat870009; its "
+                "market, filter and sort are read from it.",
+            ),
+            _AE_COUNTRY,
+            _AE_LANGUAGE,
+            _lit(
+                "sort",
+                ("featured", "price_asc", "price_desc", "newest", "online_exclusives"),
+                "One of featured, price_asc, price_desc, newest, online_exclusives (default "
+                "featured, the site's own order; online_exclusives puts online-only items "
+                "first).",
+            ),
+            Param(
+                "filters",
+                "Optional[dict[str, Union[str, list[str]]]]",
+                doc=(
+                    "The site's own filters: {facet id: value or [values]} from facets[].id and "
+                    "facets[].options[].value of an answer, e.g. {'Color': 'black'}; up to 10 "
+                    "facets and 20 values each. Several values of one facet match any of them."
+                ),
+            ),
+        ),
+        one_of=(("id", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="americaneagle_categories",
+        namespace="americaneagle",
+        method="categories",
+        http="POST",
+        path="/api/v1/americaneagle/categories",
+        summary=(
+            "The main menu of American Eagle or Aerie: its sections and every listing link with "
+            "the id to send to category. Pick brand ae (American Eagle, the default) or aerie "
+            f"(Aerie). {_AE_MARKETS} {_AE_SITE} Returns store, country, language, currency, "
+            "brand, count, categories [{name, url, id, listing, children [{name, url, id, "
+            f"listing, group}}]}}], notes. {_AE_TIME} {_AE_CREDITS}"
+        ),
+        params=(
+            _lit(
+                "brand",
+                ("ae", "aerie"),
+                "ae (American Eagle, the default) or aerie (Aerie).",
+            ),
+            _AE_COUNTRY,
+            _AE_LANGUAGE,
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -96720,6 +96884,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_OC_ENDPOINTS,
     *_MK_ENDPOINTS,
     *_JC_ENDPOINTS,
+    *_AE_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -103822,6 +103987,7 @@ NAMESPACES: tuple[str, ...] = (
     "overclockers",
     "michaelkors",
     "jellycat",
+    "americaneagle",
 )
 
 
