@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 291 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 292 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, Pokémon Center, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 291 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 292 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -218,6 +218,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Supreme Catalog, Products and Shops (3 endpoints) | Yes | No | No | No |
 | Hershey's Store Search, Categories, Products, Reviews and Suggestions (5 endpoints) | Yes | No | No | No |
 | ASICS Search, Categories and Products, UK and EU (4 endpoints) | Yes | No | No | No |
+| Pokémon Center Search, Categories and Products (4 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -14740,6 +14741,81 @@ UK, with 3,107 units online over all sizes and 17 of its 18 sizes in
 stock, and 190 EUR in Germany, with 5,411 units. Failed calls and
 refused inputs are not charged; a not-found is charged.
 
+### 246. Pokémon merchandise -- Pokémon Center search, categories and products
+
+Pokémon Center's online stores: trading cards, plush, figures, pins,
+apparel and home goods. Scavio fetches the public page on request.
+`country` on every endpoint: `us` (the default, USD), `ca` (CAD), `gb`
+(GBP), `au` (AUD), `nz` (NZD) and `de` (EUR, in German, or in English
+with `language` `en`); each is that store's own products, prices and
+text. The Japanese store is a separate site and is not offered.
+`search` takes the words typed into the store's search box and
+`category` a `slug` from `categories` (such as `trading-card-game`,
+`plush`, `new-releases` or `back-in-stock`) or a category `url`, not
+both. Both give 32 items a page (`page` 1 to 100) in the store's own
+order with its total and how many it shows as in stock
+(`in_stock_total`), its sorts (`relevance`, `price_asc`, `price_desc`,
+`newest`, `best_selling`), its `facets` with counts and its
+`did_you_mean` as it gives it. `filters` takes one value each:
+`category`, `character`, `type`, `region`, `gender` and `size` take a
+facet value, and `in_stock`, `legendary`, `mythical`, `starter` and
+`fossil` take `True`; a price band goes in `min_price` / `max_price`.
+`categories` is the store's main menu, each category with the slug,
+filters and sort to send to `category`. `product` by `id` (such as
+72-10815-101) or `url` gives the current price and list price as shown
+by Pokémon Center, its availability word as the store gives it
+(`AVAILABLE`, `OUT_OF_STOCK`, `NOT_AVAILABLE`), the quantity limit as
+shown, release date and pre-order status, the store's own new, back in
+stock, limited edition and final sale flags, made on demand, and each
+size or color with its own price and availability.
+`requires_invitation` and `requires_recaptcha` are the site's own
+flags: the site marks this item as invitation-only / protected
+checkout; Scavio only reports them. Savings are never computed. The
+store gives no unit counts, and reviews, suggestions and stores are not
+offered (it sells online only). When the store holds visitors in a
+queue, the answer is an uncharged 503: try again later; the client
+raises it at once and does not repeat the call. Namespace
+`pokemoncenter`, 4 endpoints: `search`, `category`, `categories`,
+`product`. Credits: 1 per call; `category` on the `us` store 2. Calls
+usually take 5 to 20 s: the request timeout is raised to at least
+120s, and a longer one is never lowered. Pokémon and Pokémon Center
+are trademarks of Nintendo, Creatures, GAME FREAK and The Pokémon
+Company; Scavio is not affiliated with them. See the [Pokémon Center
+API
+page](https://scavio.dev/pokemoncenter-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/pokemoncenter-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+pkc = client.pokemoncenter
+found = pkc.search("pikachu", filters={"character": "Mr. Mime"}, sort="price_asc")["data"]
+print(found["total"], found["in_stock_total"])
+for item in found["items"]:
+    print(item["id"], item["name"], item["price"], item["available"])
+menu = pkc.categories()["data"]["categories"]
+print([section["name"] for section in menu])
+tcg = pkc.category("trading-card-game", sort="newest")["data"]
+print(tcg["total"], tcg["in_stock_total"], tcg["items"][0]["name"])
+for country in ("us", "de"):
+    item = pkc.product("72-10815-101", country=country)["data"]
+    print(item["name"], item["price"], item["currency"], item["availability"])
+    print(item["quantity_limit"], item["release_date"], item["preorder"])
+```
+
+Captured on December 12, 2026: "pikachu" with the Mr. Mime filter,
+sorted by price from low to high, held 4 items, 2 of them shown as in
+stock, led by a four-pack of pins at 24.99 USD. The menu had 10
+sections, from New Releases to LEGO Pokémon. The trading card game
+category, newest first, held 1,013 items, 163 of them shown as in
+stock. The Pikachu 30th Celebration Plush Key Chain (72-10815-101) read
+16.99 USD, AVAILABLE, with a purchase limit of 3, and 19.99 EUR on the
+German store. On the UK store, "eevee" with the in-stock filter held
+242 items in GBP. Failed calls and refused inputs are not charged; a
+not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -15072,6 +15148,7 @@ Scavio works with popular AI/LLM frameworks:
 | Supreme (`supreme`) | `catalog`, `product`, `stores`; Supreme's online stores and its own shops; no site search; `market` `us` (the default, USD), `eu` (EUR, as shown in Germany), `uk` (GBP) or `jp` (JPY); prices as shown by Supreme; `catalog` is a snapshot of one store's list, whole or by `category`, each color its own item with sizes and their availability, `keyword` a filter over that list, optional `limit`, no pages; `product` by `handle` (from the same market) or `url` with every size's availability, SKU and barcode; `stores` worldwide, by `city`; an uncharged 503 (store closed, in a queue or behind a waiting page) means try again later and is not retried; no unit counts, shop stock, reviews or price history | 1 each |
 | Hershey's Store (`hersheys`) | `search`, `category`, `product`, `reviews`, `suggestions`; shop.hersheys.com, US only, USD; prices and struck prices as shown by The Hershey's Store (Scavio computes no saving; an offer such as 5 for $25 is not part of `price`); `search` and `category` 36 a page, up to 60 pages, sorts `customer_favorites`, `best_selling`, `newest`, `price_asc` and `price_desc`, the store's facets (no counts), `filters` as a dict of `facets[].id` to a value or a list, up to 6, plus `min_price` / `max_price`; `opened_url` when a search opens a category page; `product` by `pid` (the UPC, as text) or `url` with the stock line and each size of clothing; `reviews` the totals, the first 8 reviews and the first 10 questions, no names; `suggestions` without prices; no unit counts, nutrition facts, images or store stock | 1 each |
 | ASICS (`asics`) | `search`, `category`, `categories`, `product`; ASICS' online stores in the UK and EU (the US storefront is not available): `country` `gb` (the default, GBP), `de`, `fr`, `it`, `es` or `nl` (EUR, each in its own language); prices as shown by ASICS; `search` and `category` (by `url`) 24 a page, up to 100 pages, one item per color, sorts `most_popular`, `newest`, `price_asc` and `price_desc`, facets with counts but no filtering; `category_url` when ASICS answers a keyword with a category; `categories` the site's menu; `product` by `product_id` or `url` with every size's EAN and in-stock flag and `online_units` of the color over all sizes; no ratings, reviews, suggestions, units per size, outlet or store stock | 2 each |
+| Pokémon Center (`pokemoncenter`) | `search`, `category`, `categories`, `product`; Pokémon Center's online stores: `country` `us` (the default, USD), `ca` (CAD), `gb` (GBP), `au` (AUD), `nz` (NZD) or `de` (EUR, German, or English with `language` `en`); prices and list prices as shown by Pokémon Center, savings never computed; `search` and `category` (by `slug` or `url`) 32 a page, up to 100 pages, with the store's total and `in_stock_total`, sorts `relevance`, `price_asc`, `price_desc`, `newest` and `best_selling`, `filters` one value each and `min_price` / `max_price`; `categories` the main menu; `product` by `id` or `url` with the store's availability word, quantity limit, release date, pre-order, its own flags and each size or color; an uncharged 503 (a queue) means try again later; no unit counts, reviews, suggestions or stores | 1 each; `category` on `us` 2 |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -15080,6 +15157,24 @@ Scavio works with popular AI/LLM frameworks:
 Every method's full parameter list is available inline in your editor (typed
 keyword arguments with docstrings). See the [API docs](https://scavio.dev/docs?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
 for field-level details.
+
+### Changed in 0.125.0
+
+- **New namespace** (sync and async), 4 endpoints: `pokemoncenter`
+  (Pokémon Center: search, category, categories, product; 1 credit
+  each, a `category` on the `us` store 2). Pokémon Center's online
+  stores in the US, Canada, the UK, Australia, New Zealand and Germany
+  (German or English). Prices as shown by Pokémon Center in each
+  store's currency; `search` and `category` give 32 items a page with
+  the store's total and in-stock count, take its sorts and its own
+  `filters` (one value each) and a price band; `categories` is the main
+  menu; `product` gives the availability word as the store gives it,
+  the quantity limit, release date, pre-order status, the store's own
+  flags and each size or color (no unit counts). The request timeout is
+  raised to at least 120s on every `pokemoncenter` endpoint, and an
+  uncharged 503 (the store is holding visitors in a queue: try again
+  later) is raised at once, never repeated.
+- No other method changed.
 
 ### Changed in 0.123.0
 

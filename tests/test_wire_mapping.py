@@ -775,6 +775,7 @@ BODY_PRICED_KEYS = {
     "coach_stores",
     "coach_reviews",
     "coach_suggestions",
+    "pokemoncenter_category",
 }
 
 
@@ -29162,3 +29163,192 @@ def test_asics_docstrings_state_the_credits(module):
     for method in ASICS:
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 2 credits. Returns" in doc, method
+
+
+# --- 2026-12-12: pokemoncenter (Pokemon Center: us, ca, gb, au, nz, de) ---
+
+PKC = ("search", "category", "categories", "product")
+
+
+def test_pokemoncenter_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit (US category 2), 120 s floor, 503 never retried, copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "pokemoncenter"}
+    assert sorted(eps) == sorted(PKC)
+    for method, ep in eps.items():
+        assert ep.key == f"pokemoncenter_{method}", ep.key
+        assert (ep.key in BODY_PRICED_KEYS) == (method == "category"), ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/pokemoncenter/{method}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == 120.0, ep.key
+        assert tuple(ep.no_retry) == (503,), ep.key
+        one_of = {"category": (("slug", "url"),), "product": (("id", "url"),)}.get(method, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|drops?|alerts?|track\w*|restock\w*|snip\w*|bots?|"
+            r"monitor\w*|resale|resell\w*|flip\w*|carts?|notif\w*|browser|official|affiliat\w*|"
+            r"cheap\w*|real[- ]time|live|upstream|mining|timeout|https)\b"
+        )
+        assert not re.search(banned, text), ep.key
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert "usually takes 5 to 20 s, up to about 120 s." in text, ep.key
+        assert "in a queue, the answer is an uncharged 503: try again later" in text, ep.key
+        assert "failed calls and refused inputs are not charged; a not-found is charged" in text
+        assert (
+            "us (default, USD), ca (CAD), gb (GBP), au (AUD), nz (NZD) and de (EUR, in German, "
+            "or in English with language en)"
+        ) in ep.summary, ep.key
+    assert eps["category"].credits_note.startswith("Costs 2 credits on the us store")
+    assert "1 on ca, gb, au, nz and de." in eps["category"].credits_note
+    for method in ("search", "category", "product"):
+        summary = eps[method].summary
+        assert "as shown by Pokémon Center" in summary, method
+        assert "Savings are never computed." in summary, method
+    grid = (
+        "items [{id, name, brand, url, price, list_price, price_range, available, release_date, "
+        "made_on_demand, image}], facets [{id, name, options [{value, name, count, parent}]}], "
+        "notes"
+    )
+    for method in ("search", "category"):
+        assert grid in eps[method].summary, method
+        assert "in_stock_total" in eps[method].summary, method
+    assert "categories [{name, url, slug, filters, sort, children}], notes" in (
+        eps["categories"].summary
+    )
+    product = eps["product"].summary
+    assert "variants [{sku, size, color, price, list_price, availability, available}]" in product
+    assert "the site marks this item as invitation-only / protected checkout" in product
+    assert "no unit counts and its pages carry no reviews" in product
+
+
+def test_pokemoncenter_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "pokemoncenter"}
+    market = {
+        "country": 'Optional[Literal["us", "ca", "gb", "au", "nz", "de"]]',
+        "language": 'Optional[Literal["de", "en"]]',
+    }
+    grid = {
+        "sort": (
+            'Optional[Literal["relevance", "price_asc", "price_desc", "newest", "best_selling"]]'
+        ),
+        "page": "Optional[int]",
+        "filters": "Optional[dict[str, Union[str, bool, float]]]",
+        "min_price": "Optional[float]",
+        "max_price": "Optional[float]",
+    }
+    want = {
+        "search": {"query": "str", **grid, **market},
+        "category": {"slug": "Optional[str]", "url": "Optional[str]", **grid, **market},
+        "categories": market,
+        "product": {"id": "Optional[str]", "url": "Optional[str]", **market},
+    }
+    positional = {"category": ["slug"], "product": ["id"]}
+    assert set(want) == set(PKC)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert all(p.wire_field == p.name for p in ep.params), method
+        assert [p.name for p in ep.required_params] == (["query"] if method == "search" else [])
+        assert [p.name for p in ep.positional_optional_params] == positional.get(method, [])
+
+
+PKC_ID = "72-10815-101"
+PKC_URL = "https://www.pokemoncenter.com/product/72-10815-101"
+PKC_CAT = "https://www.pokemoncenter.com/en-gb/category/plush"
+PKC_GRID = {
+    "sort": "price_asc",
+    "page": 2,
+    "filters": {"character": "Mr. Mime", "in_stock": True},
+    "min_price": 10.0,
+    "max_price": 50.0,
+}
+PKC_WIRE = [
+    ("search", ("pikachu",), {}, {"query": "pikachu"}),
+    ("search", ("pikachu",), PKC_GRID, {"query": "pikachu", **PKC_GRID}),
+    (
+        "search",
+        ("eevee",),
+        {"country": "gb", "filters": {"in_stock": True}},
+        {"query": "eevee", "country": "gb", "filters": {"in_stock": True}},
+    ),
+    ("category", ("trading-card-game",), {}, {"slug": "trading-card-game"}),
+    (
+        "category",
+        ("plush",),
+        {**PKC_GRID, "country": "de", "language": "en"},
+        {"slug": "plush", **PKC_GRID, "country": "de", "language": "en"},
+    ),
+    ("category", (), {"url": PKC_CAT}, {"url": PKC_CAT}),
+    ("categories", (), {}, {}),
+    ("categories", (), {"country": "au"}, {"country": "au"}),
+    ("product", (PKC_ID,), {}, {"id": PKC_ID}),
+    ("product", (PKC_ID,), {"country": "de"}, {"id": PKC_ID, "country": "de"}),
+    ("product", (), {"url": PKC_URL}, {"url": PKC_URL}),
+]
+
+
+def test_pokemoncenter_every_endpoint_has_a_wire_case():
+    assert {row[0] for row in PKC_WIRE} == set(PKC)
+
+
+@pytest.mark.parametrize(("own", "sent"), [(None, 120.0), (10.0, 120.0), (300.0, 300.0)])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), PKC_WIRE)
+def test_pokemoncenter_wire(method, args, kwargs, body, own, sent, monkeypatch):
+    """Body on the wire, sync and async; the 120 s floor never lowers a longer timeout."""
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    config = {} if own is None else {"timeout": own}
+    getattr(ScavioClient(api_key="sk_test", **config).pokemoncenter, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.pokemoncenter, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/pokemoncenter/{method}", body, sent)] * 2
+
+
+def test_pokemoncenter_signatures():
+    pkc = ScavioClient(api_key="sk_test").pokemoncenter
+    with pytest.raises(TypeError):
+        pkc.search()
+    with pytest.raises(TypeError):
+        pkc.search("pikachu", "price_asc")  # sort is keyword-only
+    with pytest.raises(TypeError):
+        pkc.categories("gb")  # country is keyword-only
+    with pytest.raises(ScavioError, match="slug or url"):
+        pkc.category()
+    with pytest.raises(ScavioError):
+        pkc.category("plush", url=PKC_CAT)
+    with pytest.raises(ScavioError, match="id or url"):
+        pkc.product()
+    with pytest.raises(ScavioError):
+        pkc.product(PKC_ID, url=PKC_URL)
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_pokemoncenter_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_PokemoncenterNamespace", None) or mod._AsyncPokemoncenterNamespace
+    for method in PKC:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        if method == "category":
+            assert "Costs 2 credits on the us store" in doc, method
+            assert "1 on ca, gb, au, nz and de." in doc, method
+            assert "Costs 1 credit. Returns" not in doc, method
+        else:
+            assert "Costs 1 credit. Returns" in doc, method

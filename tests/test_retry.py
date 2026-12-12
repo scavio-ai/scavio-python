@@ -192,16 +192,29 @@ async def test_async_timeout_wrapped(monkeypatch):
 # ------------------------- per-endpoint no_retry ----------------------------
 
 
-def test_only_supreme_opts_out_of_a_retry():
-    assert {ep.namespace for ep in ENDPOINTS.values() if ep.no_retry} == {"supreme"}
+def test_only_supreme_and_pokemoncenter_opt_out_of_a_retry():
+    assert {ep.namespace for ep in ENDPOINTS.values() if ep.no_retry} == {
+        "supreme",
+        "pokemoncenter",
+    }
 
 
-SUPREME_CALLS = [("catalog", {}), ("product", {"handle": "zwliej0szfmljotq"}), ("stores", {})]
+SUPREME_CALLS = [
+    ("supreme", "catalog", {}),
+    ("supreme", "product", {"handle": "zwliej0szfmljotq"}),
+    ("supreme", "stores", {}),
+    ("pokemoncenter", "search", {"query": "pikachu"}),
+    ("pokemoncenter", "category", {"slug": "plush"}),
+    ("pokemoncenter", "categories", {}),
+    ("pokemoncenter", "product", {"id": "72-10815-101"}),
+]
 
 
-@pytest.mark.parametrize(("method", "kwargs"), SUPREME_CALLS)
+@pytest.mark.parametrize(("namespace", "method", "kwargs"), SUPREME_CALLS)
 @pytest.mark.parametrize(("statuses", "calls"), [([503], 1), ([502, 503], 2)])
-async def test_supreme_503_is_raised_at_once(monkeypatch, method, kwargs, statuses, calls):
+async def test_try_later_503_is_raised_at_once(
+    monkeypatch, namespace, method, kwargs, statuses, calls
+):
     """"Try again later" is never repeated, not even after a retried 502; sync and async."""
     later = {"error": "Please try again later."}
 
@@ -223,14 +236,14 @@ async def test_supreme_503_is_raised_at_once(monkeypatch, method, kwargs, status
     monkeypatch.setattr(http.time, "sleep", lambda _s: None)
     monkeypatch.setattr(http.asyncio, "sleep", no_sleep)
     with pytest.raises(ScavioAPIError) as err:
-        getattr(ScavioClient(api_key="k", max_retries=5).supreme, method)(**kwargs)
+        getattr(getattr(ScavioClient(api_key="k", max_retries=5), namespace), method)(**kwargs)
     assert err.value.status_code == 503
     assert len(sent) == calls
 
     client = AsyncScavioClient(api_key="k", max_retries=5)
     monkeypatch.setattr(client, "_ensure_client", lambda: fake)
     with pytest.raises(ScavioAPIError) as err:
-        await getattr(client.supreme, method)(**kwargs)
+        await getattr(getattr(client, namespace), method)(**kwargs)
     assert err.value.status_code == 503
     assert fake.calls == calls
 

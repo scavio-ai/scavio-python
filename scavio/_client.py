@@ -193,6 +193,7 @@ from ._namespaces_sync import (
     _PetsmartNamespace,
     _PetzNamespace,
     _PichauNamespace,
+    _PokemoncenterNamespace,
     _PoshmarkNamespace,
     _PublicstorageNamespace,
     _PublixNamespace,
@@ -617,6 +618,7 @@ class ScavioClient:
         self.supreme = _SupremeNamespace(self)
         self.hersheys = _HersheysNamespace(self)
         self.asics = _AsicsNamespace(self)
+        self.pokemoncenter = _PokemoncenterNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

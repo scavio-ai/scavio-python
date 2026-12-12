@@ -76089,6 +76089,221 @@ _ASICS_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-12: Pokemon Center (pokemoncenter.com: us, ca, gb, au, nz, de) ======
+# From the API's own request schema and OpenAPI descriptions: 1 credit per call, a US category 2 (credits_note on
+# category). country us (default), ca, gb, au, nz or de on every endpoint, language de (default for de) or en for de
+# only. search takes query (required) and the grid fields: sort, page (1 to 100, 32 a page), filters (one value each)
+# and min_price / max_price. category takes slug (positional) or url (one_of; the server refuses both or neither);
+# product takes id (positional) or url (one_of). Timeout floor 120 s everywhere. A 503 means the store is holding
+# visitors in a queue ("try again later"): no_retry raises it at once.
+
+_PKC_SITE = "Scavio fetches the public page on request."
+_PKC_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_PKC_TIME = "Usually takes 5 to 20 s, up to about 120 s."
+_PKC_LATER = (
+    "When the store holds visitors in a queue, the answer is an uncharged 503: try again later. "
+    "The client raises it at once and does not repeat the call."
+)
+_PKC_MARKETS = (
+    "Stores: us (default, USD), ca (CAD), gb (GBP), au (AUD), nz (NZD) and de (EUR, in German, "
+    "or in English with language en); each is that store's own products, prices and text."
+)
+_PKC_PRICES = (
+    "Prices are in the store's own currency as shown by Pokémon Center: the price it asks now "
+    "and a higher list price where it shows one (list_price, null when none is shown); where an "
+    "item's sizes or versions differ in price, price is null and price_range gives the lowest "
+    "and highest. Savings are never computed."
+)
+_PKC_GRID_NOTES = (
+    "32 items per page in the store's own order, with the store's total and how many of them it "
+    "shows as in stock (in_stock_total); available is false where the store marks an item out "
+    "of stock. facets are the store's own filters for these results with its counts, and "
+    "did_you_mean is the store's own spelling suggestion as it gives it."
+)
+_PKC_GRID_RETURNS = (
+    "filters, min_price, max_price, sort, page, page_size, total, in_stock_total, start, "
+    "has_more, count, did_you_mean, items [{id, name, brand, url, price, list_price, "
+    "price_range, available, release_date, made_on_demand, image}], facets [{id, name, options "
+    "[{value, name, count, parent}]}], notes"
+)
+_PKC_COUNTRIES = ("us", "ca", "gb", "au", "nz", "de")
+_PKC_COUNTRY = _lit(
+    "country",
+    _PKC_COUNTRIES,
+    "The store: us (default), ca, gb, au, nz or de. Prices come in that store's own currency "
+    "(USD, CAD, GBP, AUD, NZD, EUR).",
+)
+_PKC_LINK_COUNTRY = _lit(
+    "country",
+    _PKC_COUNTRIES,
+    "The store: us (default), ca, gb, au, nz or de. Not needed with url: the link's store is "
+    "used; when sent, it must be the same.",
+)
+_PKC_LANGUAGE = _lit(
+    "language",
+    ("de", "en"),
+    "de (default) or en, for country de only; every other store is in English.",
+)
+_PKC_GRID: tuple[Param, ...] = (
+    _lit(
+        "sort",
+        ("relevance", "price_asc", "price_desc", "newest", "best_selling"),
+        "The store's sorts (default: its own order).",
+    ),
+    _int("page", "Page number, 32 items per page (default 1, up to 100)."),
+    Param(
+        "filters",
+        "Optional[dict[str, Union[str, bool, float]]]",
+        doc=(
+            "The store's own filters, one value each: category, character, type, region, gender "
+            "and size take a facets[].options[].value of an answer (e.g. {'character': 'Mr. "
+            "Mime'}); in_stock, legendary, mythical, starter and fossil take True. A price band "
+            "goes in min_price / max_price."
+        ),
+    ),
+    _float("min_price", "Lowest price, in the store's currency."),
+    _float("max_price", "Highest price, in the store's currency."),
+)
+_PKC_CATEGORY_NOTE = (
+    "Costs 2 credits on the us store (the default; a category link without a store prefix is "
+    "the us store), 1 on ca, gb, au, nz and de. credits_used in the response is what was "
+    "charged."
+)
+
+_POKEMONCENTER_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="pokemoncenter_search",
+        namespace="pokemoncenter",
+        method="search",
+        http="POST",
+        path="/api/v1/pokemoncenter/search",
+        summary=(
+            "What Pokémon Center (pokemoncenter.com) finds for the words typed: "
+            f"{_PKC_GRID_NOTES} Filters: category, Pokémon (character), type, region, gender, "
+            "size, legendary, mythical, starter, fossil, in stock and a price band; five sorts. "
+            f"{_PKC_MARKETS} {_PKC_SITE} Returns store, country, language, currency, query, "
+            f"{_PKC_GRID_RETURNS}. {_PKC_PRICES} {_PKC_LATER} {_PKC_TIME} {_PKC_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "str",
+                required=True,
+                doc="Words typed into the store's search box, e.g. pikachu.",
+            ),
+            *_PKC_GRID,
+            _PKC_COUNTRY,
+            _PKC_LANGUAGE,
+        ),
+        credits=1,
+        min_timeout=120.0,
+        no_retry=(503,),
+    ),
+    Endpoint(
+        key="pokemoncenter_category",
+        namespace="pokemoncenter",
+        method="category",
+        http="POST",
+        path="/api/v1/pokemoncenter/category",
+        summary=(
+            "One category of Pokémon Center by its slug or link, such as trading card game, "
+            f"plush, new releases or back in stock: {_PKC_GRID_NOTES} The same filters and sorts "
+            f"as search. {_PKC_MARKETS} {_PKC_SITE} Returns store, country, language, currency, "
+            f"slug, url, {_PKC_GRID_RETURNS}. {_PKC_PRICES} A category the store does not have "
+            f"is a charged 404. {_PKC_LATER} {_PKC_TIME} {_PKC_BILL}"
+        ),
+        params=(
+            Param(
+                "slug",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A category as categories lists it (categories[].slug), e.g. plush, "
+                    "trading-card-game, new-releases or back-in-stock. Send slug or url, not "
+                    "both."
+                ),
+            ),
+            _str(
+                "url",
+                "A category link of the store (categories[].url); its store, filters, sort and "
+                "page are read from it.",
+            ),
+            *_PKC_GRID,
+            _PKC_LINK_COUNTRY,
+            _PKC_LANGUAGE,
+        ),
+        one_of=(("slug", "url"),),
+        credits=1,
+        credits_note=_PKC_CATEGORY_NOTE,
+        min_timeout=120.0,
+        no_retry=(503,),
+    ),
+    Endpoint(
+        key="pokemoncenter_categories",
+        namespace="pokemoncenter",
+        method="categories",
+        http="POST",
+        path="/api/v1/pokemoncenter/categories",
+        summary=(
+            "The main menu of Pokémon Center: its sections and every category link with the slug, "
+            "filters and sort to send to category; other links (showrooms, single products, "
+            f"collection pages) carry their url only. {_PKC_MARKETS} {_PKC_SITE} Returns store, "
+            "country, language, currency, count, categories [{name, url, slug, filters, sort, "
+            f"children}}], notes. {_PKC_LATER} {_PKC_TIME} {_PKC_BILL}"
+        ),
+        params=(_PKC_COUNTRY, _PKC_LANGUAGE),
+        credits=1,
+        min_timeout=120.0,
+        no_retry=(503,),
+    ),
+    Endpoint(
+        key="pokemoncenter_product",
+        namespace="pokemoncenter",
+        method="product",
+        http="POST",
+        path="/api/v1/pokemoncenter/product",
+        summary=(
+            "One Pokémon Center product by its id or link: price, list price, the store's own "
+            "availability word (e.g. AVAILABLE, OUT_OF_STOCK, NOT_AVAILABLE; available is true "
+            "only for AVAILABLE), the quantity limit as shown, release date and pre-order, the "
+            "store's own flags (new, back in stock, limited edition, limited quantity, final "
+            "sale), made on demand, and each size or color with its own price and availability. "
+            "requires_invitation and requires_recaptcha are the site's own flags: the site marks "
+            "this item as invitation-only / protected checkout; Scavio only reports them. The "
+            f"store gives no unit counts and its pages carry no reviews. {_PKC_MARKETS} "
+            f"{_PKC_SITE} Returns store, country, language, currency, requested, id, sku, "
+            "item_number, name, brand, url, price, list_price, price_range, availability, "
+            "available, offer_type, made_on_demand, digital, preorder, released, release_date, "
+            "new, back_in_stock, limited_edition, limited_quantity, final_sale, "
+            "requires_invitation, requires_recaptcha, quantity_limit, quantity_limit_text, "
+            "variants [{sku, size, color, price, list_price, availability, available}], blanks, "
+            "categories, features, dimensions, weight, height, length, width, materials, "
+            "care_instructions, country_of_origin, recommended_age, images, notes. "
+            f"{_PKC_PRICES} A product the store does not have is a charged 404. {_PKC_LATER} "
+            f"{_PKC_TIME} {_PKC_BILL}"
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "items[].id of search or category, the code in a product link, e.g. "
+                    "72-10815-101. Send id or url, not both."
+                ),
+            ),
+            _str("url", "A product link of the store (items[].url); its store is read from it."),
+            _PKC_LINK_COUNTRY,
+            _PKC_LANGUAGE,
+        ),
+        one_of=(("id", "url"),),
+        credits=1,
+        min_timeout=120.0,
+        no_retry=(503,),
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -93812,6 +94027,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_SUPREME_ENDPOINTS,
     *_HERSHEYS_ENDPOINTS,
     *_ASICS_ENDPOINTS,
+    *_POKEMONCENTER_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -100900,6 +101116,7 @@ NAMESPACES: tuple[str, ...] = (
     "supreme",
     "hersheys",
     "asics",
+    "pokemoncenter",
 )
 
 

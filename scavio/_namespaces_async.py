@@ -283,6 +283,7 @@ __all__ = [
     "_AsyncSupremeNamespace",
     "_AsyncHersheysNamespace",
     "_AsyncAsicsNamespace",
+    "_AsyncPokemoncenterNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -52304,3 +52305,113 @@ class _AsyncAsicsNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("asics_product", {"product_id": product_id, "url": url, "country": country}, extra)
+
+class _AsyncPokemoncenterNamespace:
+    """Pokémon Center's online stores (us, ca, gb, au, nz, de): search, category, categories and product endpoints; prices and the store's own availability word as shown by Pokémon Center in each store's currency, its filters and sorts, the main menu, and one product with release date, pre-order, quantity limit, the store's own flags and each size or color. An uncharged 503 means try again later. 1 credit each; a US category 2."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: str,
+        *,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "newest", "best_selling"]] = None,
+        page: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, bool, float]]] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        country: Optional[Literal["us", "ca", "gb", "au", "nz", "de"]] = None,
+        language: Optional[Literal["de", "en"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """What Pokémon Center (pokemoncenter.com) finds for the words typed: 32 items per page in the store's own order, with the store's total and how many of them it shows as in stock (in_stock_total); available is false where the store marks an item out of stock. facets are the store's own filters for these results with its counts, and did_you_mean is the store's own spelling suggestion as it gives it. Filters: category, Pokémon (character), type, region, gender, size, legendary, mythical, starter, fossil, in stock and a price band; five sorts. Stores: us (default, USD), ca (CAD), gb (GBP), au (AUD), nz (NZD) and de (EUR, in German, or in English with language en); each is that store's own products, prices and text. Scavio fetches the public page on request. Returns store, country, language, currency, query, filters, min_price, max_price, sort, page, page_size, total, in_stock_total, start, has_more, count, did_you_mean, items [{id, name, brand, url, price, list_price, price_range, available, release_date, made_on_demand, image}], facets [{id, name, options [{value, name, count, parent}]}], notes. Prices are in the store's own currency as shown by Pokémon Center: the price it asks now and a higher list price where it shows one (list_price, null when none is shown); where an item's sizes or versions differ in price, price is null and price_range gives the lowest and highest. Savings are never computed. When the store holds visitors in a queue, the answer is an uncharged 503: try again later. The client raises it at once and does not repeat the call. Usually takes 5 to 20 s, up to about 120 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Words typed into the store's search box, e.g. pikachu.
+            sort: The store's sorts (default: its own order).
+            page: Page number, 32 items per page (default 1, up to 100).
+            filters: The store's own filters, one value each: category, character, type, region, gender and size take a facets[].options[].value of an answer (e.g. {'character': 'Mr. Mime'}); in_stock, legendary, mythical, starter and fossil take True. A price band goes in min_price / max_price.
+            min_price: Lowest price, in the store's currency.
+            max_price: Highest price, in the store's currency.
+            country: The store: us (default), ca, gb, au, nz or de. Prices come in that store's own currency (USD, CAD, GBP, AUD, NZD, EUR).
+            language: de (default) or en, for country de only; every other store is in English.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("pokemoncenter_search", {"query": query, "sort": sort, "page": page, "filters": filters, "min_price": min_price, "max_price": max_price, "country": country, "language": language}, extra)
+
+    async def category(
+        self,
+        slug: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "newest", "best_selling"]] = None,
+        page: Optional[int] = None,
+        filters: Optional[dict[str, Union[str, bool, float]]] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        country: Optional[Literal["us", "ca", "gb", "au", "nz", "de"]] = None,
+        language: Optional[Literal["de", "en"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One category of Pokémon Center by its slug or link, such as trading card game, plush, new releases or back in stock: 32 items per page in the store's own order, with the store's total and how many of them it shows as in stock (in_stock_total); available is false where the store marks an item out of stock. facets are the store's own filters for these results with its counts, and did_you_mean is the store's own spelling suggestion as it gives it. The same filters and sorts as search. Stores: us (default, USD), ca (CAD), gb (GBP), au (AUD), nz (NZD) and de (EUR, in German, or in English with language en); each is that store's own products, prices and text. Scavio fetches the public page on request. Returns store, country, language, currency, slug, url, filters, min_price, max_price, sort, page, page_size, total, in_stock_total, start, has_more, count, did_you_mean, items [{id, name, brand, url, price, list_price, price_range, available, release_date, made_on_demand, image}], facets [{id, name, options [{value, name, count, parent}]}], notes. Prices are in the store's own currency as shown by Pokémon Center: the price it asks now and a higher list price where it shows one (list_price, null when none is shown); where an item's sizes or versions differ in price, price is null and price_range gives the lowest and highest. Savings are never computed. A category the store does not have is a charged 404. When the store holds visitors in a queue, the answer is an uncharged 503: try again later. The client raises it at once and does not repeat the call. Usually takes 5 to 20 s, up to about 120 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits on the us store (the default; a category link without a store prefix is
+        the us store), 1 on ca, gb, au, nz and de. credits_used in the response is what was
+        charged. Returns the API response as a dict.
+
+        Args:
+            slug: A category as categories lists it (categories[].slug), e.g. plush, trading-card-game, new-releases or back-in-stock. Send slug or url, not both.
+            url: A category link of the store (categories[].url); its store, filters, sort and page are read from it.
+            sort: The store's sorts (default: its own order).
+            page: Page number, 32 items per page (default 1, up to 100).
+            filters: The store's own filters, one value each: category, character, type, region, gender and size take a facets[].options[].value of an answer (e.g. {'character': 'Mr. Mime'}); in_stock, legendary, mythical, starter and fossil take True. A price band goes in min_price / max_price.
+            min_price: Lowest price, in the store's currency.
+            max_price: Highest price, in the store's currency.
+            country: The store: us (default), ca, gb, au, nz or de. Not needed with url: the link's store is used; when sent, it must be the same.
+            language: de (default) or en, for country de only; every other store is in English.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("pokemoncenter_category", {"slug": slug, "url": url, "sort": sort, "page": page, "filters": filters, "min_price": min_price, "max_price": max_price, "country": country, "language": language}, extra)
+
+    async def categories(
+        self,
+        *,
+        country: Optional[Literal["us", "ca", "gb", "au", "nz", "de"]] = None,
+        language: Optional[Literal["de", "en"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The main menu of Pokémon Center: its sections and every category link with the slug, filters and sort to send to category; other links (showrooms, single products, collection pages) carry their url only. Stores: us (default, USD), ca (CAD), gb (GBP), au (AUD), nz (NZD) and de (EUR, in German, or in English with language en); each is that store's own products, prices and text. Scavio fetches the public page on request. Returns store, country, language, currency, count, categories [{name, url, slug, filters, sort, children}], notes. When the store holds visitors in a queue, the answer is an uncharged 503: try again later. The client raises it at once and does not repeat the call. Usually takes 5 to 20 s, up to about 120 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            country: The store: us (default), ca, gb, au, nz or de. Prices come in that store's own currency (USD, CAD, GBP, AUD, NZD, EUR).
+            language: de (default) or en, for country de only; every other store is in English.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("pokemoncenter_categories", {"country": country, "language": language}, extra)
+
+    async def product(
+        self,
+        id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us", "ca", "gb", "au", "nz", "de"]] = None,
+        language: Optional[Literal["de", "en"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Pokémon Center product by its id or link: price, list price, the store's own availability word (e.g. AVAILABLE, OUT_OF_STOCK, NOT_AVAILABLE; available is true only for AVAILABLE), the quantity limit as shown, release date and pre-order, the store's own flags (new, back in stock, limited edition, limited quantity, final sale), made on demand, and each size or color with its own price and availability. requires_invitation and requires_recaptcha are the site's own flags: the site marks this item as invitation-only / protected checkout; Scavio only reports them. The store gives no unit counts and its pages carry no reviews. Stores: us (default, USD), ca (CAD), gb (GBP), au (AUD), nz (NZD) and de (EUR, in German, or in English with language en); each is that store's own products, prices and text. Scavio fetches the public page on request. Returns store, country, language, currency, requested, id, sku, item_number, name, brand, url, price, list_price, price_range, availability, available, offer_type, made_on_demand, digital, preorder, released, release_date, new, back_in_stock, limited_edition, limited_quantity, final_sale, requires_invitation, requires_recaptcha, quantity_limit, quantity_limit_text, variants [{sku, size, color, price, list_price, availability, available}], blanks, categories, features, dimensions, weight, height, length, width, materials, care_instructions, country_of_origin, recommended_age, images, notes. Prices are in the store's own currency as shown by Pokémon Center: the price it asks now and a higher list price where it shows one (list_price, null when none is shown); where an item's sizes or versions differ in price, price is null and price_range gives the lowest and highest. Savings are never computed. A product the store does not have is a charged 404. When the store holds visitors in a queue, the answer is an uncharged 503: try again later. The client raises it at once and does not repeat the call. Usually takes 5 to 20 s, up to about 120 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: items[].id of search or category, the code in a product link, e.g. 72-10815-101. Send id or url, not both.
+            url: A product link of the store (items[].url); its store is read from it.
+            country: The store: us (default), ca, gb, au, nz or de. Not needed with url: the link's store is used; when sent, it must be the same.
+            language: de (default) or en, for country de only; every other store is in English.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("pokemoncenter_product", {"id": id, "url": url, "country": country, "language": language}, extra)
