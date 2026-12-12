@@ -299,6 +299,7 @@ __all__ = [
     "_JellycatNamespace",
     "_AmericaneagleNamespace",
     "_ScanNamespace",
+    "_LgNamespace",
 ]
 
 class _GoogleNamespace:
@@ -53814,3 +53815,58 @@ class _ScanNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("scan_suggestions", {"query": query}, extra)
+
+class _LgNamespace:
+    """LG (www.lg.com/us, LG's own US shop: TVs, monitors, laptops, home appliances, audio): product, category and categories endpoints; one product by its path or link with the price asked now, MSRP and discount as shown, LG's own stock code (shown without a ZIP code), whether LG sells it itself or another seller on its site does or points to retailers, the model's other sizes or colors with their prices, add-on services (extended protection, installation, haul-away, TV setup) with their prices, the outlet price when shown, package items, rating summary, key features, specs and images; a listing's first 48 items in LG's own order (no paging, sort or filter); LG's product menu with the path of every listing. No keyword search: browse with categories and category. US shop only, USD; prices as shown by LG. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def product(
+        self,
+        path: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product of LG's own US shop (www.lg.com/us: TVs, monitors, laptops, home appliances, audio) by its path or link: name, SKU, UPC, the price asked now, MSRP and discount as shown, LG's own stock code (shown without a ZIP code) with its backorder and in-transit flags, whether LG sells it itself or another seller on its site does, whether LG shows a price or points to retailers, the model's other sizes or colors with their prices, the add-on services LG offers with it (extended protection, installation, haul-away, TV setup) with their prices, the outlet price when shown, the products inside a package or set, rating summary, key features, specs and images. Market: the US shop (www.lg.com/us), prices in USD. Scavio fetches the public page on request. Returns store, country, currency, requested, sku, name, short_name, brand, sold_by, upc, url, path, category, breadcrumbs, price, price_text, msrp, discount, price_shown, buy_online, retailers_only, stock_status, stock_message, inventory_type, backorder, in_transit, store_pickup, model_status, member_pricing, member_pricing_note, rewards_note, promotions, rating, review_count, variant, options [{sku, label, name, url, path, price, price_text, msrp, discount, in_stock, selected}], services [{type, title, subtitle, options [{name, price, price_text, msrp, discount, term_months, available, parts}]}], open_box, package_items [{sku, name, url, path, price, price_text, msrp, discount, rating, review_count, promotions}], key_features, specs [{group, items [{name, value}]}], images, notes. Prices are as shown by LG in USD: the price it asks now, its MSRP figure and the discount it shows. Savings are never computed. A page LG does not have is a charged 404. Usually 2 to 11 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            path: A product's path as category gives it (items[].path, options[].path): the part of the link after /us/, in two parts, e.g. 'tvs/lg-oled48c6pua-oled-4k-tv'. A bare SKU is not a path. Send path or url.
+            url: A product link of LG's US shop, e.g. https://www.lg.com/us/monitors/lg-39gx950b-b-gaming-monitor.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("lg_product", {"path": path, "url": url}, extra)
+
+    def category(
+        self,
+        path: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product listing of LG's US shop by its path or link, such as monitors, laptops, OLED TVs, refrigerators or washers: the listing's first 48 items in LG's own order with name, SKU, brand, price as shown, availability and image, plus its sub-listings and breadcrumbs. LG's listings take no page, sort or filter here. Keyword search is not offered: browse with categories and category. Market: the US shop (www.lg.com/us), prices in USD. Scavio fetches the public page on request. Returns store, country, currency, requested, id, name, count, items [{position, sku, name, brand, url, path, price, availability, condition, image}], subcategories [{name, path, url}], breadcrumbs, notes. Prices are as shown by LG in USD. A listing's availability is its own summary and can differ from the product page: product has LG's own stock code. A path that is not a product listing is a charged 404. Usually 2 to 11 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            path: A listing's path as categories gives it (one part, e.g. monitors, laptops, refrigerators, washers, oled-tvs). Send path or url.
+            url: A listing link of LG's US shop, e.g. https://www.lg.com/us/refrigerators.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("lg_category", {"path": path, "url": url}, extra)
+
+    def categories(
+        self,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """LG's main product menu for its US shop: sections (Appliances, TV & Audio, Monitors & Laptops, Smart Home), their groups and every listing under them with the path to send to category. Market: the US shop (www.lg.com/us), prices in USD. Scavio fetches the public page on request. Returns store, country, currency, count, categories [{name, groups [{name, path, url, children [{name, path, url, group}]}]}], notes. Takes no parameters. Usually 2 to 11 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("lg_categories", {}, extra)

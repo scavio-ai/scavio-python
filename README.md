@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 307 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 308 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 307 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 308 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -234,6 +234,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Jellycat Search, Categories, Products, Sizes and Reviews, 6 Stores (6 endpoints) | Yes | No | No | No |
 | American Eagle & Aerie Products, Categories and Menus, 3 Markets (3 endpoints) | Yes | No | No | No |
 | Scan Search, Categories and Products, UK (4 endpoints) | Yes | No | No | No |
+| LG Products, Listings and Menu, US (3 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -16260,6 +16261,101 @@ return-to-base warranty and one item bought together (the AMD Ryzen 7
 26 products. Failed calls and refused inputs are not charged; a
 not-found is charged.
 
+### 262. Electronics and appliances -- LG products, listings and menu
+
+LG's own US shop (www.lg.com/us): TVs, monitors, laptops, home
+appliances (washers, dryers, refrigerators, cooking, dishwashers) and
+audio. Scavio fetches the public page on request. The US shop only,
+prices in USD as shown; there is no `country` parameter. There is no
+keyword search: browse with `categories` and `category`. `product`
+takes a product's `path`, the part of its link after /us/ in two parts
+(`items[].path` of `category` or `options[].path` of `product`, e.g.
+`tvs/lg-oled48c6pua-oled-4k-tv`), or a product link (`url`); a bare SKU
+is not a path. It gives the name and short name, SKU, UPC, brand,
+category and breadcrumbs, the price LG asks now (`price`,
+`price_text`), its MSRP figure (`msrp`) and the discount it shows
+(`discount`), whether LG shows a price at all (`price_shown`; `price`
+is `None` for a model LG points to retailers for, `retailers_only`),
+whether it can be bought online (`buy_online`), LG's own stock code
+(`stock_status`, e.g. `in_stock`, `out_of_stock`) with its stock
+message, inventory type and backorder and in-transit flags, shown
+without a ZIP code (LG says availability can differ by ZIP code),
+whether LG sells it itself or another seller on its site does
+(`sold_by` `LG` or `marketplace_seller`; no seller name is shown), the
+model's other sizes or colors (`options`, each with its own price and
+in-stock flag), the add-on services LG offers with it (`services` by
+`type`: extended protection, installation, haul-away, TV setup and
+more, each option with its price as shown and its term in months),
+LG's outlet price when the page shows one (`open_box`), the products
+inside a package or set (`package_items`), LG's member and rewards
+texts, offer labels, the rating and review count, key features, the
+spec table (`specs`: groups of name and value) and images. A page LG
+does not have is a charged 404. `category` takes a listing's `path`
+(one part, as `categories` gives it, e.g. `monitors`, `laptops`,
+`refrigerators`, `washers`, `oled-tvs`) or a listing link (`url`) and
+gives the listing's first 48 items in LG's own order (position, SKU,
+name, brand, link, path, price as shown, availability, condition and
+image) with its sub-listings and breadcrumbs. LG's listings take no
+page, sort or filter here and give no total; a listing carries no MSRP
+or discount, and its availability is the listing's own summary, which
+can differ from the product page: use `product` for those. A path that
+is not a product listing is a charged 404. `categories` gives LG's main
+product menu: sections (Appliances, TV & Audio, Monitors & Laptops,
+Smart Home), their groups and every listing under them with the path to
+send to `category`. Prices are as shown by LG; savings are never
+computed and member-only prices are never returned as a price. Not
+offered: keyword search, items past the first 48 of a listing, listing
+paging, sorts or filters, offer and collection pages, review texts (the
+rating summary only), store or ZIP code stock, and other countries.
+Namespace `lg`, 3 endpoints: `product`, `category`, `categories`.
+Credits: 1 per call. Calls usually take 2 to 11 s: the request timeout
+is raised to at least 60s, and a longer one is never lowered. LG is a
+trademark of its owner; Scavio is not affiliated with LG. See the [LG
+API
+page](https://scavio.dev/lg-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/lg-product?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+lg = client.lg
+tv = lg.product("tvs/lg-oled48c6pua-oled-4k-tv")["data"]
+print(tv["sku"], tv["name"], tv["upc"], tv["price"], tv["msrp"], tv["discount"])
+print(tv["sold_by"], tv["buy_online"], tv["retailers_only"], tv["stock_status"], tv["store_pickup"])
+print(tv["rating"], tv["review_count"], tv["promotions"])
+for option in tv["options"]:
+    print(option["label"], option["sku"], option["price"], option["in_stock"], option["selected"])
+for service in tv["services"]:
+    print(service["type"], [(o["name"], o["price_text"], o["term_months"]) for o in service["options"]])
+print([(g["group"], len(g["items"])) for g in tv["specs"]])
+monitors = lg.category("monitors")["data"]
+print(monitors["name"], monitors["count"], [s["path"] for s in monitors["subcategories"]])
+for item in monitors["items"]:
+    print(item["position"], item["sku"], item["name"], item["price"], item["availability"])
+fridges = lg.category(url="https://www.lg.com/us/refrigerators")["data"]
+menu = lg.categories()["data"]
+for section in menu["categories"]:
+    print(section["name"], [(g["name"], [c["path"] for c in g["children"]]) for g in section["groups"]])
+```
+
+Captured on December 12, 2026: product
+`tvs/lg-oled48c6pua-oled-4k-tv`, the 48 Inch Class LG OLED evo AI C6 4K
+Smart TV 2026 (SKU OLED48C6PUA, UPC 195174144428), read $1,199.99 with
+no MSRP or discount shown and the offer label "Black Friday Price",
+sold by LG, in stock (warehouse inventory, store pickup offered), 4.64
+stars from 765 reviews; it listed 6 sizes from 42" at $1,099.99 to 83"
+at $3,499.99 (the 83" not in stock), three extended protection plans
+at $99.99, $129.99 and $149.99 for 1, 2 and 3 years, wall mounting
+shown FREE against $99.99, 8 key features, 11 spec groups with 91 rows
+and 12 images. The `monitors` listing gave its first 48 items in LG's
+order, all in stock, from $94 to $2,499.98, led by the 39 Inch
+UltraGear evo GX9 OLED gaming monitor at $1,599.99, with 7
+sub-listings. The menu had 4 sections with 17 groups and 62 listings
+under them. Failed calls and refused inputs are not charged; a
+not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -16608,6 +16704,7 @@ Scavio works with popular AI/LLM frameworks:
 | Jellycat (`jellycat`) | `search`, `category`, `categories`, `product`, `variant`, `reviews`; Jellycat's own stores (soft toys and plush: Bashful bunnies, Amuseables, baby, books and gifts; not `jcpenney`): `country` `us` (the default, USD, also serving Canada), `gb` (GBP), `eu` (EUR, English), `de` (EUR, German), `fr` (EUR, French) or `kr` (KRW, Korean), each with its own catalog and product ids (an id from one store is not valid in another); prices as shown by Jellycat with the store's struck-through and recommended prices when shown, savings never computed; `search` by words (required), 16 cards a page, `page` up to 100, the store's total; `category` by `path` (from `categories`) or `url`, 24 cards a page, no total; `sort` `default` (the store's own order; `relevance` and `featured` read as `default`), `price_asc`, `price_desc`, `name_asc`, `name_desc`; card `state` = the store's own button (`available`, `unavailable`, `retired`, the store's Retired label) with its label; `categories` = the store's menu with paths; `product` by `id` or `url`: price, SKU and GTIN of the size shown first, stock flags, offer status incl. Discontinued, every size with its code, `options`, the store's status, dimensions, sitting height and release date, product facts, categories, images, rating and the page's first 5 reviews; `variant` by `id` and one size's `options` (up to 5 pairs): that size's price, codes, `in_stock`, `purchasable` and message (nothing is added to a bag); `reviews` by `id` or `url`, 5 a page (`page` up to 500), newest first, stars, title, text and date, never reviewer names; unknown product, path or size choice = charged 404; no suggestions, store stock, stores, personalisation choices or Canada as its own store | 1 each |
 | American Eagle & Aerie (`americaneagle`) | `product`, `category`, `categories`; American Eagle and Aerie on their own site (ae.com: jeans, clothing, intimates, activewear and accessories): `country` `us` (the default, USD, English), `ca` (CAD, `language` `en` or `fr`) or `mx` (MXN, `language` `es` or `en`; its own catalog, an id from another market can be a charged 404); prices as shown by American Eagle, the price asked now and the list price during a sale, savings never computed; no keyword search and no suggestions; `product` by `id` (one color of a style, e.g. `0117_6981_483`) or `url`: every size with its SKU, own price and the site's own online stock level (`stock_status` `available`, `few_left`, `sold_out`; no unit counts), the style's other colors, labels, offer texts, details, materials, fit and images; `category` by `id` (from `categories`) or `url`: the listing's first 30 items and the site's total (no paging), `sort` `featured`, `price_asc`, `price_desc`, `newest`, `online_exclusives`, `filters` as a dict of `facets[].id` to a value or a list (up to 10 facets, 20 values each; `unmatched_filters` for values the site did not apply), facets with counts and sub-listings; `categories` = the main menu of `brand` `ae` (default) or `aerie` with the listing ids; unknown product or listing = charged 404; no store pickup, store stock, reviews or international store | 1 each |
 | Scan (`scan`) | `search`, `category`, `product`, `suggestions`; Scan (www.scan.co.uk, the UK PC components and computer shop: graphics cards, processors, custom gaming PCs, laptops, monitors, peripherals and pro audio): UK only, GBP including VAT, no `country`; prices as shown by Scan with the struck-through Was or RRP price, savings never computed, every price `None` when Scan shows none; `availability` = Scan's stock line and `in_stock` its own flag (no unit counts); `search` by words, an LN code or a model number (required) and `category` by `path` or `url` (a listing, a section page ending in `/all` or `todayonly`, the offers page): Scan lists every match on one page and Scavio applies `sort` (the store's own sort menu: `featured` default, `price_asc`, `price_desc`, `name_asc`, `name_desc`, `brand`), `brand` (up to 10), `in_stock`, `price_min` / `price_max` in GBP, `page` (up to 100) and `page_size` (up to 100, default 50) over that full list, with the brands and counts; `product` by `id` (LN code) or `url` with condition, delivery day, cut-off line, delivery and pickup choices with prices, part and barcode numbers, breadcrumb, star average and review count, model variants, full spec table, warranty terms and items bought together; `suggestions` = the search box's categories and products; unknown product, path or a department page = charged 404; no review texts, Q&A, ex-VAT prices or brand shop pages | 1 each |
+| LG (`lg`) | `product`, `category`, `categories`; LG's own US shop (www.lg.com/us: TVs, monitors, laptops, home appliances, audio): US only, USD, no `country`; prices as shown by LG (the price asked now, MSRP and discount), savings never computed, `price` `None` where LG shows no price and points to retailers; no keyword search: browse with `categories` and `category`; `product` by `path` (two parts, e.g. `tvs/lg-oled48c6pua-oled-4k-tv`; not a bare SKU) or `url`: LG's own stock code shown without a ZIP code with backorder and in-transit flags, LG or a marketplace seller on its site, online or retailers only, other sizes or colors with their prices and stock, add-on services by type (extended protection, installation, haul-away, TV setup) with prices, outlet price when shown, package items, rating summary, key features, specs and images; `category` by `path` (one part, from `categories`) or `url`: the listing's first 48 items in LG's order (no total, paging, sort or filters; listing availability can differ from `product`) with sub-listings; `categories` = LG's product menu with the path of every listing; unknown page or a path that is not a listing = charged 404; no review texts, store or ZIP code stock, offer pages or other countries | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -16816,6 +16913,18 @@ for field-level details.
   `suggestions` gives the search box's categories and products. Prices
   as shown by Scan. The request timeout is raised to at least 60s on
   every `scan` endpoint.
+- **New namespace** (sync and async), 3 endpoints: `lg` (LG: product,
+  category, categories; 1 credit each). LG's own US shop
+  (www.lg.com/us), USD. `product` by path or link gives the price
+  asked now, MSRP and discount as shown, LG's own stock code (shown
+  without a ZIP code), LG or a marketplace seller, online or retailers
+  only, other sizes or colors with their prices, add-on services with
+  their prices, the outlet price, package items, rating summary, key
+  features and specs; `category` by path or link gives a listing's
+  first 48 items in LG's order (no paging, sort or filters);
+  `categories` gives LG's product menu. No keyword search. Prices as
+  shown by LG. The request timeout is raised to at least 60s on every
+  `lg` endpoint.
 - No other method changed.
 
 ### Changed in 0.123.0

@@ -32539,3 +32539,176 @@ def test_scan_docstrings_state_the_credits(module):
     for method in SCAN:
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
+
+
+# --- 2026-12-12: lg (LG, www.lg.com/us, US) ---
+
+LGE = ("product", "category", "categories")
+
+
+def test_lg_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 60 s floor, normal retries and descriptive copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "lg"}
+    assert sorted(eps) == sorted(LGE)
+    for method, ep in eps.items():
+        assert ep.key == f"lg_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/lg/{method}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == 60.0, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        one_of = {"product": (("path", "url"),), "category": (("path", "url"),)}.get(method, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        assert all(p.name != "country" for p in ep.params), ep.key  # US only, no country
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|track\w*|monitoring|resale|resell\w*|flip\w*|"
+            r"browser|official|affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|upstream|"
+            r"mining|timeout|largest|restock\w*|drops?|third-party|reviewer\w*|suggestions?|"
+            r"search box|asurion|angi)\b"
+        )
+        assert not re.search(banned, text), ep.key
+        assert "scavio fetches the public page on request." in text, ep.key
+        # the backend TIME const, verbatim
+        assert "usually 2 to 11 s; allow 60 s." in text, ep.key
+        assert "failed calls and refused inputs are not charged; a not-found is charged" in text
+        assert "Market: the US shop (www.lg.com/us), prices in USD." in ep.summary, method
+    product = eps["product"].summary
+    assert (
+        "Prices are as shown by LG in USD: the price it asks now, its MSRP figure and the "
+        "discount it shows. Savings are never computed." in product
+    )
+    assert "LG's own stock code (shown without a ZIP code)" in product
+    assert "(extended protection, installation, haul-away, TV setup)" in product
+    assert "options [{sku, label, name, url, path, price, price_text, msrp, discount, " in product
+    assert "term_months, available, parts}]}], open_box, package_items [{sku, " in product
+    assert "specs [{group, items [{name, value}]}], images, notes" in product
+    assert "A page LG does not have is a charged 404." in product
+    category = eps["category"].summary
+    # LG_PAGE_SIZE 48 from the backend; no paging, sort or filter
+    assert "the listing's first 48 items in LG's own order" in category
+    assert "LG's listings take no page, sort or filter here." in category
+    assert "Keyword search is not offered: browse with categories and category." in category
+    assert "items [{position, sku, name, brand, url, path, price, availability, condition, " in (
+        category
+    )
+    assert "subcategories [{name, path, url}], breadcrumbs, notes" in category
+    assert "A path that is not a product listing is a charged 404." in category
+    categories = eps["categories"].summary
+    assert "children [{name, path, url, group}]}]}], notes" in categories
+    assert eps["categories"].params == ()
+    assert not any(ep.method in ("search", "suggestions") for ep in eps.values())
+
+
+def test_lg_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "lg"}
+    want = {
+        "product": {"path": "Optional[str]", "url": "Optional[str]"},
+        "category": {"path": "Optional[str]", "url": "Optional[str]"},
+        "categories": {},
+    }
+    positional = {"product": ["path"], "category": ["path"]}
+    assert set(want) == set(LGE)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert all(p.wire_field == p.name for p in ep.params), method
+        assert [p.name for p in ep.required_params] == [], method
+        assert [p.name for p in ep.positional_optional_params] == positional.get(method, [])
+    docs = {(m, p.name): p.doc for m, ep in eps.items() for p in ep.params}
+    assert "'tvs/lg-oled48c6pua-oled-4k-tv'" in docs[("product", "path")]
+    assert "A bare SKU is not a path." in docs[("product", "path")]
+    assert "https://www.lg.com/us/" in docs[("product", "url")]
+    assert "one part, e.g. monitors" in docs[("category", "path")]
+    assert "https://www.lg.com/us/refrigerators" in docs[("category", "url")]
+
+
+def test_lg_has_its_own_namespace():
+    client = ScavioClient(api_key="sk_test")
+    assert type(client.lg).__name__ == "_LgNamespace"
+    assert type(AsyncScavioClient(api_key="sk_test").lg).__name__ == "_AsyncLgNamespace"
+    assert not hasattr(client.lg, "search")
+    assert not hasattr(client.lg, "suggestions")
+    # `lg` is a fresh attribute: no client method or other namespace uses the name
+    assert "lg" not in vars(ScavioClient) and "lg" not in vars(AsyncScavioClient)
+    assert sum(1 for ep in ENDPOINTS.values() if ep.key.startswith("lg_")) == len(LGE)
+    for ep in ENDPOINTS.values():
+        if ep.namespace != "lg":
+            assert not ep.path.startswith("/api/v1/lg/"), ep.key
+
+
+LG_PRODUCT = "https://www.lg.com/us/monitors/lg-39gx950b-b-gaming-monitor"
+LG_LISTING = "https://www.lg.com/us/refrigerators"
+LG_WIRE = [
+    (
+        "product",
+        ("tvs/lg-oled48c6pua-oled-4k-tv",),
+        {},
+        {"path": "tvs/lg-oled48c6pua-oled-4k-tv"},
+    ),
+    ("product", (), {"url": LG_PRODUCT}, {"url": LG_PRODUCT}),
+    ("category", ("monitors",), {}, {"path": "monitors"}),
+    ("category", (), {"url": LG_LISTING}, {"url": LG_LISTING}),
+    ("categories", (), {}, {}),
+]
+
+
+def test_lg_every_endpoint_has_a_wire_case():
+    assert {row[0] for row in LG_WIRE} == set(LGE)
+
+
+@pytest.mark.parametrize(("own", "sent"), [(None, 60.0), (10.0, 60.0), (300.0, 300.0)])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), LG_WIRE)
+def test_lg_wire(method, args, kwargs, body, own, sent, monkeypatch):
+    """Body on the wire, sync and async; the 60 s floor never lowers a longer timeout."""
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    config = {} if own is None else {"timeout": own}
+    getattr(ScavioClient(api_key="sk_test", **config).lg, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.lg, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/lg/{method}", body, sent)] * 2
+
+
+def test_lg_signatures():
+    lg = ScavioClient(api_key="sk_test").lg
+    with pytest.raises(TypeError):
+        lg.product("tvs/lg-oled48c6pua-oled-4k-tv", LG_PRODUCT)  # url is keyword-only
+    with pytest.raises(TypeError):
+        lg.category("monitors", LG_LISTING)  # url is keyword-only
+    with pytest.raises(TypeError):
+        lg.categories("monitors")  # takes no parameters
+    with pytest.raises(ScavioError, match="path or url"):
+        lg.product()
+    with pytest.raises(ScavioError, match="path or url"):
+        lg.category()
+    params = inspect.signature(lg.categories).parameters
+    assert [n for n in params if n != "extra"] == []
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_lg_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_LgNamespace", None) or mod._AsyncLgNamespace
+    for method in LGE:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method

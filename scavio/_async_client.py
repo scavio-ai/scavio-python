@@ -152,6 +152,7 @@ from ._namespaces_async import (
     _AsyncLennarNamespace,
     _AsyncLenovoNamespace,
     _AsyncLeroymerlinNamespace,
+    _AsyncLgNamespace,
     _AsyncLinkedInNamespace,
     _AsyncLiquidationNamespace,
     _AsyncLlbeanNamespace,
@@ -644,6 +645,7 @@ class AsyncScavioClient:
         self.jellycat = _AsyncJellycatNamespace(self)
         self.americaneagle = _AsyncAmericaneagleNamespace(self)
         self.scan = _AsyncScanNamespace(self)
+        self.lg = _AsyncLgNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

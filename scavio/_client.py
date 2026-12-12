@@ -150,6 +150,7 @@ from ._namespaces_sync import (
     _LennarNamespace,
     _LenovoNamespace,
     _LeroymerlinNamespace,
+    _LgNamespace,
     _LinkedInNamespace,
     _LiquidationNamespace,
     _LlbeanNamespace,
@@ -649,6 +650,7 @@ class ScavioClient:
         self.jellycat = _JellycatNamespace(self)
         self.americaneagle = _AmericaneagleNamespace(self)
         self.scan = _ScanNamespace(self)
+        self.lg = _LgNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

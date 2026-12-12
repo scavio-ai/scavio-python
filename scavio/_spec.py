@@ -79352,6 +79352,133 @@ _SCAN_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-12: LG (www.lg.com/us, US) ======
+# From backend src/routes/lg.ts (each OpenAPI description is the summary and each schema field description the param
+# doc; the credit sentence is the generated one), the backend LG input module (input rules and limits: LG_PAGE_SIZE 48,
+# the first 48 items of a listing with no page, sort or filter; a product path has two parts and a listing path one;
+# path max 300 characters, url max 1000; links must be https://www.lg.com/us/...) and src/lib/credit-costs.ts: 1 credit
+# per call on every endpoint. The US shop only (USD); the routes take no country. No keyword search and no
+# suggestions. product takes path (positional) or url (one_of; the server refuses both); category takes path
+# (positional) or url (one_of; the server refuses both); categories takes no parameters. TIME const "Usually 2 to 11 s;
+# allow 60 s.": timeout floor 60 s everywhere. The module prefix is _LGE_ (no other name in the spec starts with it).
+
+_LGE_SITE = "Scavio fetches the public page on request."
+_LGE_MARKET = "Market: the US shop (www.lg.com/us), prices in USD."
+_LGE_CREDITS = "Failed calls and refused inputs are not charged; a not-found is charged."
+_LGE_TIME = "Usually 2 to 11 s; allow 60 s."
+_LGE_PRICES = (
+    "Prices are as shown by LG in USD: the price it asks now, its MSRP figure and the discount "
+    "it shows. Savings are never computed."
+)
+_LGE_NO_SEARCH = "Keyword search is not offered: browse with categories and category."
+
+_LGE_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="lg_product",
+        namespace="lg",
+        method="product",
+        http="POST",
+        path="/api/v1/lg/product",
+        summary=(
+            "One product of LG's own US shop (www.lg.com/us: TVs, monitors, laptops, home "
+            "appliances, audio) by its path or link: name, SKU, UPC, the price asked now, MSRP "
+            "and discount as shown, LG's own stock code (shown without a ZIP code) with its "
+            "backorder and in-transit flags, whether LG sells it itself or another seller on its "
+            "site does, whether LG shows a price or points to retailers, the model's other sizes "
+            "or colors with their prices, the add-on services LG offers with it (extended "
+            "protection, installation, haul-away, TV setup) with their prices, the outlet price "
+            "when shown, the products inside a package or set, rating summary, key features, "
+            f"specs and images. {_LGE_MARKET} {_LGE_SITE} Returns store, country, currency, "
+            "requested, sku, name, short_name, brand, sold_by, upc, url, path, category, "
+            "breadcrumbs, price, price_text, msrp, discount, price_shown, buy_online, "
+            "retailers_only, stock_status, stock_message, inventory_type, backorder, in_transit, "
+            "store_pickup, model_status, member_pricing, member_pricing_note, rewards_note, "
+            "promotions, rating, review_count, variant, options [{sku, label, name, url, path, "
+            "price, price_text, msrp, discount, in_stock, selected}], services [{type, title, "
+            "subtitle, options [{name, price, price_text, msrp, discount, term_months, "
+            "available, parts}]}], open_box, package_items [{sku, name, url, path, price, "
+            "price_text, msrp, discount, rating, review_count, promotions}], key_features, specs "
+            f"[{{group, items [{{name, value}}]}}], images, notes. {_LGE_PRICES} A page LG does "
+            f"not have is a charged 404. {_LGE_TIME} {_LGE_CREDITS}"
+        ),
+        params=(
+            Param(
+                "path",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A product's path as category gives it (items[].path, options[].path): the "
+                    "part of the link after /us/, in two parts, e.g. "
+                    "'tvs/lg-oled48c6pua-oled-4k-tv'. A bare SKU is not a path. Send path or url."
+                ),
+            ),
+            _str(
+                "url",
+                "A product link of LG's US shop, e.g. "
+                "https://www.lg.com/us/monitors/lg-39gx950b-b-gaming-monitor.",
+            ),
+        ),
+        one_of=(("path", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="lg_category",
+        namespace="lg",
+        method="category",
+        http="POST",
+        path="/api/v1/lg/category",
+        summary=(
+            "One product listing of LG's US shop by its path or link, such as monitors, laptops, "
+            "OLED TVs, refrigerators or washers: the listing's first 48 items in LG's own order "
+            "with name, SKU, brand, price as shown, availability and image, plus its "
+            "sub-listings and breadcrumbs. LG's listings take no page, sort or filter here. "
+            f"{_LGE_NO_SEARCH} {_LGE_MARKET} {_LGE_SITE} Returns store, country, currency, "
+            "requested, id, name, count, items [{position, sku, name, brand, url, path, price, "
+            "availability, condition, image}], subcategories [{name, path, url}], breadcrumbs, "
+            "notes. Prices are as shown by LG in USD. A listing's availability is its own "
+            "summary and can differ from the product page: product has LG's own stock code. A "
+            f"path that is not a product listing is a charged 404. {_LGE_TIME} {_LGE_CREDITS}"
+        ),
+        params=(
+            Param(
+                "path",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A listing's path as categories gives it (one part, e.g. monitors, laptops, "
+                    "refrigerators, washers, oled-tvs). Send path or url."
+                ),
+            ),
+            _str(
+                "url",
+                "A listing link of LG's US shop, e.g. https://www.lg.com/us/refrigerators.",
+            ),
+        ),
+        one_of=(("path", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="lg_categories",
+        namespace="lg",
+        method="categories",
+        http="POST",
+        path="/api/v1/lg/categories",
+        summary=(
+            "LG's main product menu for its US shop: sections (Appliances, TV & Audio, Monitors "
+            "& Laptops, Smart Home), their groups and every listing under them with the path to "
+            f"send to category. {_LGE_MARKET} {_LGE_SITE} Returns store, country, currency, "
+            "count, categories [{name, groups [{name, path, url, children [{name, path, url, "
+            f"group}}]}}]}}], notes. Takes no parameters. {_LGE_TIME} {_LGE_CREDITS}"
+        ),
+        params=(),
+        credits=1,
+        min_timeout=60.0,
+    ),
+)
+
+
 
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
@@ -97092,6 +97219,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_JC_ENDPOINTS,
     *_AE_ENDPOINTS,
     *_SCAN_ENDPOINTS,
+    *_LGE_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -104196,6 +104324,7 @@ NAMESPACES: tuple[str, ...] = (
     "jellycat",
     "americaneagle",
     "scan",
+    "lg",
 )
 
 
