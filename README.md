@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 312 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 313 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 312 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 313 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -218,6 +218,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Supreme Catalog, Products and Shops (3 endpoints) | Yes | No | No | No |
 | Hershey's Store Search, Categories, Products, Reviews and Suggestions (5 endpoints) | Yes | No | No | No |
 | ASICS Search, Categories and Products, UK and EU (4 endpoints) | Yes | No | No | No |
+| ILVA Products with Delivery Box Sizes, Denmark and Sweden (1 endpoint) | Yes | No | No | No |
 | Pokémon Center Search, Categories and Products (4 endpoints) | Yes | No | No | No |
 | Subito.it Classifieds Search, Ads, Categories and Shops, Italy (4 endpoints) | Yes | No | No | No |
 | Wallapop Search, Items, Categories, Seller Listings and Reviews, Spain, Italy and Portugal (5 endpoints) | Yes | No | No | No |
@@ -14762,7 +14763,59 @@ UK, with 3,107 units online over all sizes and 17 of its 18 sizes in
 stock, and 190 EUR in Germany, with 5,411 units. Failed calls and
 refused inputs are not charged; a not-found is charged.
 
-### 246. Pokémon merchandise -- Pokémon Center search, categories and products
+### 246. Furniture -- ILVA products with delivery box sizes (Denmark and Sweden)
+
+ILVA, the Danish furniture and interior retailer: ilva.dk (Denmark, DKK)
+and ilva.se (Sweden, SEK). Scavio fetches the public page on request.
+`product` takes an ILVA product `url` (optionally with `?variant=` for
+one variant; its store picks the country) or an `article_number`
+(ILVA's Varenummer / Artikelnummer: the full number such as
+`1080583-5642948877` for that variant, or the base number `1080583` for
+the product's first variant), one of them, with `country` `dk` (the
+default) or `se`. It gives the price, `previous_price` (ILVA's own
+struck-through price, else null), online availability, every variant
+with its article number, images, the description, the assembled
+`dimensions` and the `packaging`: `number_of_packages` and one entry per
+delivery box with its label (A, B, C ...), `box_number`,
+`boxes_per_unit`, width, height and length in cm (length is ILVA's
+Dybde / Djup, the box's long side), weight in kg and quantity. That is
+what van, trailer and transport planning, freight quotes and assembly
+planning need. Variants can ship in other boxes, so ask for a variant's
+article number or link for its boxes. `packaging` is null when the page
+shows no package section. Data comes in the store's language. Search,
+store stock, delivery dates and ILVA Iceland are not offered. Namespace
+`ilva`, 1 endpoint: `product`. Credits: 1 per call; failed calls and
+refused inputs are not charged, a not-found is charged. Calls usually take 2 to 10 s,
+an article-number lookup up to about 18 s: the request timeout is raised
+to at least 180s, and a longer one is never lowered. See the [ILVA API
+page](https://scavio.dev/ilva-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/ilva-product?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+item = client.ilva.product(article_number="1080583-5642948877")["data"]
+print(item["name"], item["price"], item["currency"], item["variant_title"])
+packaging = item["packaging"]
+print(packaging["number_of_packages"], "boxes")
+for box in packaging["packages"]:
+    d = box["dimensions"]
+    print(box["label"], d["width"]["value"], d["height"]["value"], d["length"]["value"], box["weight"]["value"])
+print(sum(box["weight"]["value"] * box["quantity"] for box in packaging["packages"]), "kg in all")
+se = client.ilva.product("https://ilva.se/products/eiklund-vitrinskap-1")["data"]
+print(se["name"], se["price"], se["currency"], se["packaging"]["number_of_packages"])
+```
+
+Captured on December 12, 2026: the Eiklund Vitrineskab on ilva.dk
+(article number 1080583-5642948877, oak veneer, 2 variants) read 7,799
+DKK and ships in 3 boxes: A 47 x 8 x 179 cm at 17.4 kg, B 54 x 8.8 x
+178 cm at 24.5 kg and C 46.5 x 17 x 94.5 cm at 23.9 kg. On ilva.se the
+Eiklund Vitrinskap read 9,999 SEK and ships in 2 boxes, 29.7 kg and 23.1
+kg, as shown by ILVA.
+
+### 247. Pokémon merchandise -- Pokémon Center search, categories and products
 
 Pokémon Center's online stores: trading cards, plush, figures, pins,
 apparel and home goods. Scavio fetches the public page on request.
@@ -14837,7 +14890,7 @@ German store. On the UK store, "eevee" with the in-stock filter held
 242 items in GBP. Failed calls and refused inputs are not charged; a
 not-found is charged.
 
-### 247. Italian classifieds -- Subito.it search, ads, categories and shops
+### 248. Italian classifieds -- Subito.it search, ads, categories and shops
 
 Subito.it, Italy's largest classifieds site: goods, cars, real estate and
 jobs. Scavio fetches the public page on request. Italy only: prices in
@@ -14914,7 +14967,7 @@ the estate agency Radovix Immobiliare (shop 7429), whose shop listed 46
 ads in 3 categories. Failed calls and refused inputs are not charged; a
 not-found is charged.
 
-### 248. Second-hand marketplace -- Wallapop search, items, categories and sellers
+### 249. Second-hand marketplace -- Wallapop search, items, categories and sellers
 
 Wallapop, the second-hand marketplace of Spain, Italy and Portugal.
 Scavio fetches the public page on request. `country` picks the site:
@@ -14997,7 +15050,7 @@ Otros. A car seller's first page held 40 listings, led by an Audi A1 at
 10,900 EUR. Failed calls and refused inputs are not charged; a
 not-found is charged.
 
-### 249. Lingerie and apparel -- Victoria's Secret and PINK search, products, categories and stores
+### 250. Lingerie and apparel -- Victoria's Secret and PINK search, products, categories and stores
 
 Victoria's Secret and PINK, on one namespace: PINK is the same site
 (victoriassecret.com), chosen with `brand` `vs` (Victoria's Secret, the
@@ -15087,7 +15140,7 @@ reviews. Near ZIP 10001 the store finder listed 15 stores, the nearest
 bra fitting. Failed calls and refused inputs are not charged; a
 not-found is charged.
 
-### 250. Hardware -- Microsoft Store search, products and suggestions
+### 251. Hardware -- Microsoft Store search, products and suggestions
 
 The Microsoft Store's hardware on microsoft.com: Surface, Xbox consoles,
 controllers and accessories, Certified Refurbished devices and
@@ -15167,7 +15220,7 @@ Keyboard with Slim Pen (Devices), and 5 terms such as "surface
 keyboard". Failed calls and refused inputs are not charged; a not-found
 is charged.
 
-### 251. PlayStation hardware -- PlayStation Direct search and products
+### 252. PlayStation hardware -- PlayStation Direct search and products
 
 PlayStation Direct (direct.playstation.com), Sony's own US store: PS5
 consoles, controllers, headsets, accessories, games, Certified
@@ -15252,7 +15305,7 @@ wireless controller (1000035016) read $169.00 against a regular $199
 until December 14, in stock, with a per-order limit of 5. Failed calls
 and refused inputs are not charged; a not-found is charged.
 
-### 252. Cameras and pro gear -- B&H Photo search and products
+### 253. Cameras and pro gear -- B&H Photo search and products
 
 B&H Photo (bhphotovideo.com), the US store for cameras, lenses, audio,
 lighting, computers and pro video gear. Scavio fetches the public page
@@ -15336,7 +15389,7 @@ and 6 protection plans from $95.99 (2-Year Drops & Spills) to $211.99
 (4-Year Protect Plus). Failed calls and refused inputs are not charged;
 a not-found is charged.
 
-### 253. Photo, video and audio gear -- Adorama search, categories and products
+### 254. Photo, video and audio gear -- Adorama search, categories and products
 
 Adorama (adorama.com), the New York photo, video, audio and electronics
 store. Scavio fetches the public page on request. The US store only
@@ -15431,7 +15484,7 @@ $1,638, a 4.8 rating from 296 reviews (272 five-star), 9 questions with
 20 answers and the 30 newest review texts. Failed calls and refused
 inputs are not charged; a not-found is charged.
 
-### 254. Home appliances -- Dyson search and products
+### 255. Home appliances -- Dyson search and products
 
 Dyson's own shops (dyson.com and its country shops): vacuums, hair
 care, air purifiers, fans, heaters, lighting, refurbished machines,
@@ -15518,7 +15571,7 @@ charger), 4.5 stars from 29,688 ratings (21,542 five-star) and the
 warranty "Dyson 2 Year Limited Warranty". Failed calls and refused
 inputs are not charged; a not-found is charged.
 
-### 255. Computers -- Lenovo search, products and suggestions
+### 256. Computers -- Lenovo search, products and suggestions
 
 Lenovo's own shops (lenovo.com and its country shops): laptops,
 desktops, workstations, tablets, displays, accessories and software.
@@ -15616,7 +15669,7 @@ products, the first the ThinkPad X1 Carbon Gen 13 Aura Edition (14ʺ
 Intel) Laptop at a starting price of "$ 2,470.08". Failed calls and
 refused inputs are not charged; a not-found is charged.
 
-### 256. Computers -- MSI Store search, categories, products and reviews
+### 257. Computers -- MSI Store search, categories, products and reviews
 
 The MSI store (us-store.msi.com, MSI's own US store): laptops,
 desktops, monitors, graphics cards, motherboards, components and
@@ -15727,7 +15780,7 @@ first three certified refurbished laptops. The menu had 9 groups, from
 LAPTOPS to SALES. Failed calls and refused inputs are not charged; a
 not-found is charged.
 
-### 257. Computers -- Overclockers UK search, categories and products
+### 258. Computers -- Overclockers UK search, categories and products
 
 Overclockers UK (www.overclockers.co.uk): graphics cards, processors,
 motherboards, memory, storage, gaming PCs, laptops, monitors,
@@ -15838,7 +15891,7 @@ categories and 3 popular searches. The menu had 15 departments, from PC
 Systems to Clearance, and 1,134 entries in all. Failed calls and
 refused inputs are not charged; a not-found is charged.
 
-### 258. Fashion -- Michael Kors search, categories and products
+### 259. Fashion -- Michael Kors search, categories and products
 
 Michael Kors' own shops (michaelkors.com and its country shops):
 handbags, wallets, watches, jewelry, shoes, clothing and the outlet
@@ -15949,7 +16002,7 @@ color, 4 colors all selectable and in stock, 2 offer callouts, 10
 detail lines and 4.8 stars from 937 reviews. Failed calls and refused
 inputs are not charged; a not-found is charged.
 
-### 259. Toys -- Jellycat search, categories, products, sizes and reviews
+### 260. Toys -- Jellycat search, categories, products, sizes and reviews
 
 Jellycat's own stores: soft toys and plush (Bashful bunnies, bears,
 dragons), Amuseables, baby toys, bags, books and gifts. Scavio fetches
@@ -16055,7 +16108,7 @@ of product 1288, the Smudge Elephant, gave 5 reviews of 58 pages, 5
 stars from 286 reviews. Failed calls and refused inputs are not
 charged; a not-found is charged.
 
-### 260. Fashion -- American Eagle & Aerie products, categories and menus
+### 261. Fashion -- American Eagle & Aerie products, categories and menus
 
 American Eagle and Aerie on their own site (ae.com, one store for both
 brands): jeans, clothing, intimates, activewear and accessories. Scavio
@@ -16155,7 +16208,7 @@ sections, from Gifts to Clearance, with 121 listings to send to
 `category`. Failed calls and refused inputs are not charged; a
 not-found is charged.
 
-### 261. Computers -- Scan search, categories and products
+### 262. Computers -- Scan search, categories and products
 
 Scan (www.scan.co.uk), the UK PC components and computer shop:
 graphics cards, processors, motherboards, memory, storage, custom
@@ -16265,7 +16318,7 @@ return-to-base warranty and one item bought together (the AMD Ryzen 7
 26 products. Failed calls and refused inputs are not charged; a
 not-found is charged.
 
-### 262. Electronics and appliances -- LG products, listings and menu
+### 263. Electronics and appliances -- LG products, listings and menu
 
 LG's own US shop (www.lg.com/us): TVs, monitors, laptops, home
 appliances (washers, dryers, refrigerators, cooking, dishwashers) and
@@ -16360,7 +16413,7 @@ sub-listings. The menu had 4 sections with 17 groups and 62 listings
 under them. Failed calls and refused inputs are not charged; a
 not-found is charged.
 
-### 263. Fashion -- lululemon search, listings, products and menu
+### 264. Fashion -- lululemon search, listings, products and menu
 
 lululemon's own shop (shop.lululemon.com, and www.lululemon.com.au for
 Australia): yoga and running clothing, leggings, shoes and bags. Scavio
@@ -16475,7 +16528,7 @@ reviews, 4 of them with lululemon's reply. The menu had 7 sections,
 from New & Featured to Gifts, with 203 links. Failed calls and refused
 inputs are not charged; a not-found is charged.
 
-### 264. Deals -- Woot offers, sales, clearance and category listings
+### 265. Deals -- Woot offers, sales, clearance and category listings
 
 Woot (woot.com, the US daily deals shop): offers grouped into sales
 (events) across Home & Kitchen, Electronics, Computers, Tools & Garden,
@@ -16587,7 +16640,7 @@ subcategories, and its deal of the day read $69.99 against $79.99 with
 3.9 stars from 1,360 ratings. Failed calls and refused inputs are not
 charged; a not-found is charged.
 
-### 265. Fashion -- UGG search, listings and products
+### 266. Fashion -- UGG search, listings and products
 
 UGG's own US shop (www.ugg.com): boots, slippers, sandals and clothing
 for women, men and kids. Scavio fetches the public page on request. One
@@ -16670,7 +16723,7 @@ standard and wide widths, 9 were in stock, 3 on backorder with
 "Estimated Shipping: Dec 29 – Jan 13" and 8 out of stock. Failed calls
 and refused inputs are not charged; a not-found is charged.
 
-### 266. Fashion -- Revolve search, listings and products
+### 267. Fashion -- Revolve search, listings and products
 
 Revolve's own US online shop (www.revolve.com): women's and men's
 clothing, dresses, shoes, bags, designer brands and sale. Scavio
@@ -17086,6 +17139,7 @@ Scavio works with popular AI/LLM frameworks:
 | Supreme (`supreme`) | `catalog`, `product`, `stores`; Supreme's online stores and its own shops; no site search; `market` `us` (the default, USD), `eu` (EUR, as shown in Germany), `uk` (GBP) or `jp` (JPY); prices as shown by Supreme; `catalog` is a snapshot of one store's list, whole or by `category`, each color its own item with sizes and their availability, `keyword` a filter over that list, optional `limit`, no pages; `product` by `handle` (from the same market) or `url` with every size's availability, SKU and barcode; `stores` worldwide, by `city`; an uncharged 503 (store closed, in a queue or behind a waiting page) means try again later and is not retried; no unit counts, shop stock, reviews or price history | 1 each |
 | Hershey's Store (`hersheys`) | `search`, `category`, `product`, `reviews`, `suggestions`; shop.hersheys.com, US only, USD; prices and struck prices as shown by The Hershey's Store (Scavio computes no saving; an offer such as 5 for $25 is not part of `price`); `search` and `category` 36 a page, up to 60 pages, sorts `customer_favorites`, `best_selling`, `newest`, `price_asc` and `price_desc`, the store's facets (no counts), `filters` as a dict of `facets[].id` to a value or a list, up to 6, plus `min_price` / `max_price`; `opened_url` when a search opens a category page; `product` by `pid` (the UPC, as text) or `url` with the stock line and each size of clothing; `reviews` the totals, the first 8 reviews and the first 10 questions, no names; `suggestions` without prices; no unit counts, nutrition facts, images or store stock | 1 each |
 | ASICS (`asics`) | `search`, `category`, `categories`, `product`; ASICS' online stores in the UK and EU (the US storefront is not available): `country` `gb` (the default, GBP), `de`, `fr`, `it`, `es` or `nl` (EUR, each in its own language); prices as shown by ASICS; `search` and `category` (by `url`) 24 a page, up to 100 pages, one item per color, sorts `most_popular`, `newest`, `price_asc` and `price_desc`, facets with counts but no filtering; `category_url` when ASICS answers a keyword with a category; `categories` the site's menu; `product` by `product_id` or `url` with every size's EAN and in-stock flag and `online_units` of the color over all sizes; no ratings, reviews, suggestions, units per size, outlet or store stock | 2 each |
+| ILVA (`ilva`) | `product`; ILVA, the Danish furniture retailer: `country` `dk` (the default, ilva.dk, DKK) or `se` (ilva.se, SEK); by `url` (optionally `?variant=`) or `article_number` (full or base), one of them; price, `previous_price`, variants with their article numbers, assembled `dimensions` and `packaging` with one entry per delivery box (label, size in cm, weight in kg); no search, store stock or delivery dates | 1; a not-found is charged |
 | Pokémon Center (`pokemoncenter`) | `search`, `category`, `categories`, `product`; Pokémon Center's online stores: `country` `us` (the default, USD), `ca` (CAD), `gb` (GBP), `au` (AUD), `nz` (NZD) or `de` (EUR, German, or English with `language` `en`); prices and list prices as shown by Pokémon Center, savings never computed; `search` and `category` (by `slug` or `url`) 32 a page, up to 100 pages, with the store's total and `in_stock_total`, sorts `relevance`, `price_asc`, `price_desc`, `newest` and `best_selling`, `filters` one value each and `min_price` / `max_price`; `categories` the main menu; `product` by `id` or `url` with the store's availability word, quantity limit, release date, pre-order, its own flags and each size or color; an uncharged 503 (a queue) means try again later; no unit counts, reviews, suggestions or stores | 1 each; `category` on `us` 2 |
 | Subito.it (`subito`) | `search`, `ad`, `categories`, `shop`; Subito.it, Italy's classifieds site, Italy only, EUR, values in Italian; asking prices as shown by Subito, savings never computed; `search` by words (optional), `category`, `ad_type` (`for_sale`, `wanted`, `free`, `rent`, `holiday_rent`) and place (`region`, `province`, `town`), 30 a page, up to 500 pages, Subito's sorts (vehicle sorts on `auto` only), `shippable_only`, `urgent_only`, `title_only` and `min_price` / `max_price`; a category, ad type or place Subito does not have is a charged 404, a filter it does not apply an uncharged 502; `ad` by `id` or `url` with attributes, Subito's shipping options and costs as shown and `payment_on_subito`; `categories` Subito's menu; `shop` by `shop_id` or `url`, 30 a page, `newest` or `price_asc`, `category_id`, no words; private sellers as a user id only, businesses with business name and shop id; phones and emails in ad text replaced; no radius search, category-specific filters, seller ratings or profiles | 1 each |
 | Wallapop (`wallapop`) | `search`, `item`, `categories`, `seller_items`, `seller_reviews`; Wallapop, the second-hand marketplace of Spain, Italy and Portugal: `country` `es` (the default), `it` or `pt`, EUR, text in each site's language; asking prices as shown by Wallapop, savings never computed; `search` by words and / or `category_id` (`subcategory_id`), place by main `city` or `latitude` / `longitude` with `distance_km` (no place = the market's main city; without `distance_km` listings from other markets are mixed in), 40 a page, sorts `relevance`, `newest`, `closest`, `price_asc`, `price_desc`, `min_price` / `max_price`, `condition`, `shippable_only`, `posted_within`, no total count, `next_page` (with `country` only, lasts about a day); `item` by `slug`, `id` or `url` with attributes, flags, views and favourites as shown, delivery options and days, city and postal code; `categories` the tree; `seller_items` by `user_id` with `next_page`; `seller_reviews` by `user_id`, newest first, 40 a page, never the reviewer; sellers as a user id with the site's flags only (a professional's shop name kept); phones and emails in text replaced; no seller profiles, saved searches, chat or filters list | 1 each |
@@ -17116,7 +17170,7 @@ Every method's full parameter list is available inline in your editor (typed
 keyword arguments with docstrings). See the [API docs](https://scavio.dev/docs?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
 for field-level details.
 
-### Changed in 0.125.0
+### Changed in 0.126.0
 
 - **New namespace** (sync and async), 4 endpoints: `pokemoncenter`
   (Pokémon Center: search, category, categories, product; 1 credit
@@ -17376,6 +17430,19 @@ for field-level details.
   window shown, details, the size the model wears and product
   measurements. Prices as shown by Revolve. The request timeout is
   raised to at least 60s on every `revolve` endpoint.
+- No other method changed.
+
+### Changed in 0.125.0
+
+- **New namespace** (sync and async), 1 endpoint: `ilva` (ILVA:
+  product; 1 credit). ILVA, the Danish furniture retailer, on ilva.dk
+  (DKK) and ilva.se (SEK). `product` takes a product `url` or an
+  `article_number` (full or base) and gives the price, variants with
+  their article numbers, the assembled dimensions and the delivery boxes
+  of the chosen variant, each with its size in cm and weight in kg.
+  Failed calls and refused inputs are not charged; a not-found is
+  charged. The request timeout is raised to at least 180s on
+  `ilva.product`.
 - No other method changed.
 
 ### Changed in 0.123.0

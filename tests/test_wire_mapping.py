@@ -29165,6 +29165,114 @@ def test_asics_docstrings_state_the_credits(module):
         assert "Costs 2 credits. Returns" in doc, method
 
 
+# --- 2026-12-12: ilva (ilva.dk in DKK, ilva.se in SEK; product with delivery boxes) ---
+
+
+def test_ilva_path_credits_timeout():
+    """One endpoint: path, 1 credit, 180 s timeout floor, one_of, copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "ilva"}
+    assert sorted(eps) == ["product"]
+    ep = eps["product"]
+    assert ep.key == "ilva_product"
+    assert ep.key not in BODY_PRICED_KEYS
+    assert ep.http == "POST"
+    assert ep.path == "/api/v1/ilva/product"
+    assert ep.credits == 1
+    assert ep.credits_note is None
+    assert ep.slow_params == ()
+    assert ep.min_timeout == 180.0
+    assert tuple(tuple(g) for g in ep.one_of) == (("url", "article_number"),)
+    assert all(p.doc for p in ep.params)
+    text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+    assert not BATCH7_1127_BANNED.search(text)
+    banned = (
+        r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+        r"data sets?|machine learning|monitor\w*|track\w*|browser|official|affiliat\w*|"
+        r"cheap\w*|bargains?|real[- ]time|live|upstream|mining|timeout|resale|shopify)\b"
+    )
+    assert not re.search(banned, text)
+    assert "scavio fetches the public page on request." in text
+    assert "failed calls and refused inputs are not charged; a not-found is charged." in text
+    for field in (
+        "variants [{variant_id, article_number, title, price, previous_price, available, url}]",
+        "dimensions {width, depth, height, length, diameter, weight}",
+        "packaging {number_of_packages, packages [{label, box_number, boxes_per_unit, "
+        "dimensions {width, height, length, diameter}, weight, quantity}]}",
+        "warnings (only when something is missing), notes",
+    ):
+        assert field in ep.summary, field
+
+
+def test_ilva_params():
+    ep = next(ep for ep in ENDPOINTS.values() if ep.key == "ilva_product")
+    assert {p.name: p.annotation for p in ep.params} == {
+        "url": "Optional[str]",
+        "article_number": "Optional[Union[str, int]]",
+        "country": 'Optional[Literal["dk", "se"]]',
+    }
+    assert all(p.wire_field == p.name for p in ep.params)
+    assert [p.name for p in ep.required_params] == []
+    assert [p.name for p in ep.positional_optional_params] == ["url"]
+
+
+ILVA_URL = "https://ilva.dk/products/eiklund-vitrineskab-1?variant=54377531539795"
+ILVA_SE_URL = "https://ilva.se/products/eiklund-vitrinskap-1"
+ILVA_WIRE = [
+    ((ILVA_URL,), {}, {"url": ILVA_URL}),
+    ((), {"url": ILVA_SE_URL, "country": "se"}, {"url": ILVA_SE_URL, "country": "se"}),
+    ((), {"article_number": "1080583-5642948877"}, {"article_number": "1080583-5642948877"}),
+    (
+        (),
+        {"article_number": 1080587, "country": "se"},
+        {"article_number": 1080587, "country": "se"},
+    ),
+]
+
+
+@pytest.mark.parametrize(("own", "sent"), [(None, 180.0), (10.0, 180.0), (300.0, 300.0)])
+@pytest.mark.parametrize(("args", "kwargs", "body"), ILVA_WIRE)
+def test_ilva_wire(args, kwargs, body, own, sent, monkeypatch):
+    """Body on the wire, sync and async; the 180 s floor never lowers a longer timeout."""
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    config = {} if own is None else {"timeout": own}
+    ScavioClient(api_key="sk_test", **config).ilva.product(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(client.ilva.product(*args, **kwargs))
+    assert seen == [("/api/v1/ilva/product", body, sent)] * 2
+
+
+def test_ilva_signatures():
+    ilva = ScavioClient(api_key="sk_test").ilva
+    with pytest.raises(ScavioError, match="url or article_number"):
+        ilva.product()
+    with pytest.raises(ScavioError):
+        ilva.product(ILVA_URL, article_number="1080583")
+    with pytest.raises(TypeError):
+        ilva.product(ILVA_URL, "dk")  # country is keyword-only
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_ilva_docstring_states_the_credit(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_IlvaNamespace", None) or mod._AsyncIlvaNamespace
+    doc = " ".join(cls.product.__doc__.split())
+    assert "Costs 1 credit. Returns" in doc
+
+
 # --- 2026-12-12: pokemoncenter (Pokemon Center: us, ca, gb, au, nz, de) ---
 
 PKC = ("search", "category", "categories", "product")

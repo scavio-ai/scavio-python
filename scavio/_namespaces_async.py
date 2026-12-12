@@ -283,6 +283,7 @@ __all__ = [
     "_AsyncSupremeNamespace",
     "_AsyncHersheysNamespace",
     "_AsyncAsicsNamespace",
+    "_AsyncIlvaNamespace",
     "_AsyncPokemoncenterNamespace",
     "_AsyncSubitoNamespace",
     "_AsyncWallapopNamespace",
@@ -52325,6 +52326,32 @@ class _AsyncAsicsNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("asics_product", {"product_id": product_id, "url": url, "country": country}, extra)
+
+class _AsyncIlvaNamespace:
+    """ILVA, the Danish furniture retailer (ilva.dk in DKK, ilva.se in SEK): one product by link or article number with price, variants and their article numbers, the assembled dimensions and the delivery boxes of the chosen variant, each with its size in cm and weight in kg. 1 credit."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def product(
+        self,
+        url: Optional[str] = None,
+        *,
+        article_number: Optional[Union[str, int]] = None,
+        country: Optional[Literal["dk", "se"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product of ILVA, the Danish furniture and interior retailer (ilva.dk in Denmark, DKK; ilva.se in Sweden, SEK), by product link or article number, with the delivery boxes of the chosen variant: price, previous price, availability, every variant with its article number, images, description, the assembled dimensions and the packaging, one entry per delivery box with its size in cm and weight in kg, for van, trailer and transport planning, freight quotes and assembly planning. Scavio fetches the public page on request. Returns country, currency, handle, product_id, url, name, vendor, type, description, images, price, previous_price, available, article_number, variant_id, variant_title, variants [{variant_id, article_number, title, price, previous_price, available, url}], dimensions {width, depth, height, length, diameter, weight} (the assembled size, each {text, value} in cm or kg, or null), packaging {number_of_packages, packages [{label, box_number, boxes_per_unit, dimensions {width, height, length, diameter}, weight, quantity}]} (null when the page shows no package section), warnings (only when something is missing), notes. In each box length is ILVA's Dybde / Djup, the box's long side. The variant is the url's ?variant=, the article number's variant, else the first variant; variants can ship in other boxes. previous_price is ILVA's own struck-through price, else null; available is the online availability as shown, with no store stock or delivery dates. Data comes in the store's language. Usually takes 2 to 10 s, an article-number lookup up to about 18 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: An ILVA product link on ilva.dk or ilva.se, e.g. https://ilva.dk/products/eiklund-vitrineskab-1, optionally with ?variant=<id> for one variant. Its store picks the country. Send this or article_number, not both.
+            article_number: ILVA's article number (Varenummer on ilva.dk, Artikelnummer on ilva.se) as the product page shows it: 1080583-5642948877 for that variant, or the base number 1080583 for the product's first variant.
+            country: dk (ilva.dk, DKK; default) or se (ilva.se, SEK). With url it must match the link's store or be left out.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("ilva_product", {"url": url, "article_number": article_number, "country": country}, extra)
 
 class _AsyncPokemoncenterNamespace:
     """Pokémon Center's online stores (us, ca, gb, au, nz, de): search, category, categories and product endpoints; prices and the store's own availability word as shown by Pokémon Center in each store's currency, its filters and sorts, the main menu, and one product with release date, pre-order, quantity limit, the store's own flags and each size or color. An uncharged 503 means try again later. 1 credit each; a US category 2."""

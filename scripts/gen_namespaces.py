@@ -1763,6 +1763,13 @@ _NS_META = {
         "every size's EAN and in-stock flag and the color's online units over all sizes. Ratings "
         "and reviews are not available. 2 credits each."
     ),
+    "ilva": (
+        "Ilva",
+        "ILVA, the Danish furniture retailer (ilva.dk in DKK, ilva.se in SEK): one product by link "
+        "or article number with price, variants and their article numbers, the assembled "
+        "dimensions and the delivery boxes of the chosen variant, each with its size in cm and "
+        "weight in kg. 1 credit."
+    ),
     "pokemoncenter": (
         "Pokemoncenter",
         "Pokémon Center's online stores (us, ca, gb, au, nz, de): search, category, categories "
