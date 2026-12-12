@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 306 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 307 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 306 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 307 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -233,6 +233,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Michael Kors Search, Categories and Products, 5 Countries (3 endpoints) | Yes | No | No | No |
 | Jellycat Search, Categories, Products, Sizes and Reviews, 6 Stores (6 endpoints) | Yes | No | No | No |
 | American Eagle & Aerie Products, Categories and Menus, 3 Markets (3 endpoints) | Yes | No | No | No |
+| Scan Search, Categories and Products, UK (4 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -16149,6 +16150,116 @@ sections, from Gifts to Clearance, with 121 listings to send to
 `category`. Failed calls and refused inputs are not charged; a
 not-found is charged.
 
+### 261. Computers -- Scan search, categories and products
+
+Scan (www.scan.co.uk), the UK PC components and computer shop:
+graphics cards, processors, motherboards, memory, storage, custom
+gaming PCs, laptops, monitors, peripherals and pro audio. Scavio
+fetches the public page on request. The UK store only, prices in GBP
+including VAT as shown; there is no `country` parameter. `search`
+takes the words typed into the store's search box (a keyword, an LN
+code or a model number). Scan lists every match on one page, so one
+request covers them all (`total_results`): `sort` (the store's own sort
+menu: `featured`, the default and the store's own order, `price_asc`,
+`price_desc`, `name_asc`, `name_desc`, `brand`), `brand` (one name or a
+list of up to 10, as `brands[].name` shows them), `in_stock` and
+`price_min` / `price_max` in GBP narrow that full list, and `page` (up
+to 100) and `page_size` (up to 100, default 50) page through it; all of
+this is applied by Scavio over the store's results, and `total` counts
+what is left. Each row gives Scan's LN code (`id`), the short name and
+full product line (`description`), link, image, brand, the price as
+shown (`price`, `price_text`), the price Scan shows struck through next
+to it with its own label (`was_price`, `was_price_label` Was or RRP;
+`None` when it shows one price), Scan's stock line (`availability`: In
+stock, Low stock, Pre order, Due 20th Dec, ETA 1-2 days) and its longer
+wording (`availability_detail`), the store's in-stock flag
+(`in_stock`), `built_to_order` for systems Scan builds to order, the
+delivery day it shows (`delivery_estimate`) and its delivery line, the
+star average and review count, key specifications and the store's own
+tags (e.g. Christmas, Hot Seller, Refurbished). Every price field is
+`None` when Scan shows no price for an item; Scan shows no unit
+counts. The answer also carries the brands with their counts and, on
+`search`, the store's matching category links with their paths.
+`category` by `path` (the part of a listing link after /shop/, e.g.
+`gaming/gpu-nvidia-gaming/geforce-rtx-5070-graphics-cards`, a section
+page ending in `/all`, or `todayonly`, the store's offers page) or by a
+listing link (`url`) gives the same rows, sorts, narrowing and paging,
+each row with the block of the page it sits in (`section`, counted in
+`sections`). A path the store does not have, or a department page that
+lists no products itself (e.g. `gaming`), is a charged 404. `product`
+by `id` (an LN code, e.g. `LN156892`) or by a product link (`url`)
+gives the price, struck-through price, stock line and in-stock flag as
+shown, condition (new or refurbished), the delivery day, the order
+cut-off line (`delivery_message`) and the delivery and in-store pickup
+choices with their prices (`delivery_options`), manufacturer part
+number (`mpn`) and barcode number (`gtin`), the breadcrumb with each
+listing's path, star average and review count, tags, the model
+variants with their prices, the full specification table (`specs`:
+group, name, value), warranty terms, images and the items Scan shows as
+frequently bought together with their prices. An unknown product is a
+charged 404. `suggestions` gives what the store's search box shows as
+words are typed: categories with their paths and the section above
+each, and products with their LN codes, prices, struck-through prices,
+in-stock flags and tags. Prices are as shown by Scan; savings are never
+computed. Not offered: review texts, questions and answers, ex-VAT
+prices, sorting by popularity, stock or discount, and brand shop
+pages. Namespace `scan`, 4 endpoints: `search`, `category`, `product`,
+`suggestions`. Credits: 1 per call. Calls usually take 2 to 8 s: the
+request timeout is raised to at least 60s, and a longer one is never
+lowered. Scan is a trademark of its owner; Scavio is not affiliated
+with Scan. See the [Scan API
+page](https://scavio.dev/scan-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/scan-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+scan = client.scan
+found = scan.search("rtx 5070", sort="price_asc", page_size=20)["data"]
+print(found["total_results"], found["total"], found["total_pages"], found["has_more"])
+for item in found["items"]:
+    print(item["id"], item["name"], item["price"], item["was_price"], item["availability"])
+print([(b["name"], b["count"]) for b in found["brands"]])
+print([(c["name"], c["path"]) for c in found["categories"]])
+cards = scan.category(
+    "gaming/gpu-nvidia-gaming/geforce-rtx-5070-graphics-cards",
+    brand=["ASUS", "MSI"],
+    in_stock=True,
+)["data"]
+print(cards["page_title"], cards["total"], [(s["name"], s["count"]) for s in cards["sections"]])
+deals = scan.category("todayonly", sort="price_desc")["data"]
+card = scan.product("LN156892")["data"]["product"]
+print(card["name"], card["price"], card["availability"], card["delivery_estimate"])
+print(card["mpn"], card["gtin"], card["rating"], card["review_count"], card["warranty"])
+print([(o["name"], o["price"]) for o in card["delivery_options"]])
+print([(s["group"], s["name"], s["value"]) for s in card["specs"]])
+hints = scan.suggestions("rtx 5070")["data"]
+print([c["path"] for c in hints["categories"]], [p["id"] for p in hints["products"]])
+```
+
+Captured on December 12, 2026: "rtx 5070", lowest price first, 20 a
+page, had 110 results over 6 pages from 10 brands (ASUS 27, Scan 3XS
+Systems 23, MSI 15) and 40 category links, led by the CORSAIR Hydro X
+Series XG3 RGB Hybrid Graphics Card Water Block at £99.98 ("Due 4th
+Jan"); the first card was the ASUS DUAL NVIDIA GeForce RTX 5050 8GB OC
+at £389.99 against a Was price of £409.99, in stock. The listing
+`gaming/gpu-nvidia-gaming/geforce-rtx-5070-graphics-cards`, the
+store's own order, held 28 items over 2 pages of 20 from 7 brands, led
+by the ASUS DUAL NVIDIA GeForce RTX 5070 OC 12GB at £819.98 (In stock,
+delivery Tomorrow, 13 Dec, free delivery, 5 stars from 8 reviews,
+tags Hot Seller and Christmas); 11 of the first 20 showed no price and
+came back with no price and no stock line. Product LN156892, the ASUS
+PRIME NVIDIA GeForce RTX 5070 OC Edition 12GB, read £879.98, In stock,
+part number PRIME-RTX5070-O12G, barcode 4711387837825, 4.7 stars from
+27 reviews, delivery Tomorrow, 13 Dec, two free choices (DPD delivery
+and collection in store), 11 model variants, 33 spec rows, a 36-month
+return-to-base warranty and one item bought together (the AMD Ryzen 7
+9800X3D at £349.99). Suggestions for "rtx 5070" gave 24 categories and
+26 products. Failed calls and refused inputs are not charged; a
+not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -16496,6 +16607,7 @@ Scavio works with popular AI/LLM frameworks:
 | Michael Kors (`michaelkors`) | `search`, `category`, `product`; Michael Kors' own shops (michaelkors.com and its country shops: handbags, wallets, watches, jewelry, shoes, clothing and the outlet section; not `michaels`, the Michaels craft stores): `country` `us` (the default, `language` `en` or `es`), `ca` (`en` or `fr`), `gb`, `de` or `fr`, each in its own language and currency; prices as shown by Michael Kors with the struck-through price, its discount text and offer callouts, savings never computed; `search` by words (required), `page_size` 1 to 48 (default 12), `page` up to 100, the site's total, `filters` as a dict of `facets[].id` to a value or a list (up to 6 facets, 10 values each; `unmatched_filters` for values the site did not apply), `price_min` / `price_max` in the shop's currency, the shop's own sorts (`relevance`, `best_matches`, `featured`, `new_arrivals`, `price_asc`, `price_desc`, `top_rated`; they differ by shop); `category` on `us` and `ca` only, by `id` (the site's category id) or `url` (a www.michaelkors.com link, us English), the same rows with the category's id and title; `product` by `id` (style and color, style or variant id) or `url`, with `color` and `size` to pick a variant: line, UPC once a variant is chosen, discount figure, availability flags, every color and size with selectable and in-stock flags, offer callouts, details, images and review rating; unknown product or category = charged 404; no store stock, stores, review text, suggestions or category tree | 1 each |
 | Jellycat (`jellycat`) | `search`, `category`, `categories`, `product`, `variant`, `reviews`; Jellycat's own stores (soft toys and plush: Bashful bunnies, Amuseables, baby, books and gifts; not `jcpenney`): `country` `us` (the default, USD, also serving Canada), `gb` (GBP), `eu` (EUR, English), `de` (EUR, German), `fr` (EUR, French) or `kr` (KRW, Korean), each with its own catalog and product ids (an id from one store is not valid in another); prices as shown by Jellycat with the store's struck-through and recommended prices when shown, savings never computed; `search` by words (required), 16 cards a page, `page` up to 100, the store's total; `category` by `path` (from `categories`) or `url`, 24 cards a page, no total; `sort` `default` (the store's own order; `relevance` and `featured` read as `default`), `price_asc`, `price_desc`, `name_asc`, `name_desc`; card `state` = the store's own button (`available`, `unavailable`, `retired`, the store's Retired label) with its label; `categories` = the store's menu with paths; `product` by `id` or `url`: price, SKU and GTIN of the size shown first, stock flags, offer status incl. Discontinued, every size with its code, `options`, the store's status, dimensions, sitting height and release date, product facts, categories, images, rating and the page's first 5 reviews; `variant` by `id` and one size's `options` (up to 5 pairs): that size's price, codes, `in_stock`, `purchasable` and message (nothing is added to a bag); `reviews` by `id` or `url`, 5 a page (`page` up to 500), newest first, stars, title, text and date, never reviewer names; unknown product, path or size choice = charged 404; no suggestions, store stock, stores, personalisation choices or Canada as its own store | 1 each |
 | American Eagle & Aerie (`americaneagle`) | `product`, `category`, `categories`; American Eagle and Aerie on their own site (ae.com: jeans, clothing, intimates, activewear and accessories): `country` `us` (the default, USD, English), `ca` (CAD, `language` `en` or `fr`) or `mx` (MXN, `language` `es` or `en`; its own catalog, an id from another market can be a charged 404); prices as shown by American Eagle, the price asked now and the list price during a sale, savings never computed; no keyword search and no suggestions; `product` by `id` (one color of a style, e.g. `0117_6981_483`) or `url`: every size with its SKU, own price and the site's own online stock level (`stock_status` `available`, `few_left`, `sold_out`; no unit counts), the style's other colors, labels, offer texts, details, materials, fit and images; `category` by `id` (from `categories`) or `url`: the listing's first 30 items and the site's total (no paging), `sort` `featured`, `price_asc`, `price_desc`, `newest`, `online_exclusives`, `filters` as a dict of `facets[].id` to a value or a list (up to 10 facets, 20 values each; `unmatched_filters` for values the site did not apply), facets with counts and sub-listings; `categories` = the main menu of `brand` `ae` (default) or `aerie` with the listing ids; unknown product or listing = charged 404; no store pickup, store stock, reviews or international store | 1 each |
+| Scan (`scan`) | `search`, `category`, `product`, `suggestions`; Scan (www.scan.co.uk, the UK PC components and computer shop: graphics cards, processors, custom gaming PCs, laptops, monitors, peripherals and pro audio): UK only, GBP including VAT, no `country`; prices as shown by Scan with the struck-through Was or RRP price, savings never computed, every price `None` when Scan shows none; `availability` = Scan's stock line and `in_stock` its own flag (no unit counts); `search` by words, an LN code or a model number (required) and `category` by `path` or `url` (a listing, a section page ending in `/all` or `todayonly`, the offers page): Scan lists every match on one page and Scavio applies `sort` (the store's own sort menu: `featured` default, `price_asc`, `price_desc`, `name_asc`, `name_desc`, `brand`), `brand` (up to 10), `in_stock`, `price_min` / `price_max` in GBP, `page` (up to 100) and `page_size` (up to 100, default 50) over that full list, with the brands and counts; `product` by `id` (LN code) or `url` with condition, delivery day, cut-off line, delivery and pickup choices with prices, part and barcode numbers, breadcrumb, star average and review count, model variants, full spec table, warranty terms and items bought together; `suggestions` = the search box's categories and products; unknown product, path or a department page = charged 404; no review texts, Q&A, ex-VAT prices or brand shop pages | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -16691,6 +16803,19 @@ for field-level details.
   `brand` `ae` or `aerie`. No keyword search. Prices as shown by
   American Eagle. The request timeout is raised to at least 60s on
   every `americaneagle` endpoint.
+- **New namespace** (sync and async), 4 endpoints: `scan` (Scan:
+  search, category, product, suggestions; 1 credit each). The UK store
+  (www.scan.co.uk), GBP including VAT. `search` (words, an LN code or a
+  model number) and `category` (a listing, a section page or the
+  `todayonly` offers page, by path or link): Scan lists every match on
+  one page, and Scavio applies the store's own sorts, narrows by brand,
+  stock and price and pages the full list (`page_size` up to 100);
+  `product` by LN code or link gives the price, struck-through price,
+  stock line, delivery and pickup choices, part and barcode numbers,
+  model variants, the full spec table and warranty terms;
+  `suggestions` gives the search box's categories and products. Prices
+  as shown by Scan. The request timeout is raised to at least 60s on
+  every `scan` endpoint.
 - No other method changed.
 
 ### Changed in 0.123.0

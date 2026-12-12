@@ -79146,6 +79146,212 @@ _AE_ENDPOINTS: tuple[Endpoint, ...] = (
     ),
 )
 
+# ====== 2026-12-12: Scan (www.scan.co.uk, UK) ======
+# From backend src/routes/scan.ts (each OpenAPI description is the summary and each schema field description the param
+# doc; the credit sentence is the generated one), the backend Scan input module (input rules and limits: SCANUK_SORTS
+# featured / price_asc / price_desc / name_asc / name_desc / brand, default featured; SCANUK_PAGE_SIZE 50,
+# SCANUK_MAX_PAGE_SIZE 100, SCANUK_MAX_PAGE 100, SCANUK_MAX_BRANDS 10, SCANUK_MAX_PRICE 100,000) and
+# src/lib/credit-costs.ts: 1 credit per call on every endpoint. The UK store only (GBP including VAT); the route takes no
+# country. The store lists every result of a search or listing on one page: sort (the store's own sort menu), brand,
+# in_stock, price_min / price_max, page and page_size are applied by Scavio over that full list. search needs query (positional); category takes path
+# (positional) or url (one_of; the server refuses both); product takes id (an LN code, positional) or url (one_of; the
+# server refuses both); suggestions needs query. TIME const "Usually 2 to 8 s; allow 60 s.": timeout floor 60 s
+# everywhere. The module prefix is _SCAN_ (no other namespace uses it).
+
+_SCAN_SITE = "Scavio fetches the public page on request."
+_SCAN_STORE = (
+    "Scan is www.scan.co.uk (UK store: PC components, graphics cards, laptops, pro audio; GBP "
+    "including VAT)."
+)
+_SCAN_CREDITS = "Failed calls and refused inputs are not charged; a not-found is charged."
+_SCAN_TIME = "Usually 2 to 8 s; allow 60 s."
+_SCAN_PRICES = (
+    "Prices are as shown by Scan in GBP including VAT: the price it asks now and the price it "
+    "shows struck through next to it with its own Was or RRP label. Scavio never computes a "
+    "saving. Every price field is null when Scan shows no price for an item."
+)
+_SCAN_STOCK = (
+    "availability is Scan's own stock line (In stock, Low stock, Pre order, Due 20th Dec, ETA "
+    "1-2 days) and in_stock its own in-stock flag; Scan shows no unit counts."
+)
+_SCAN_FULL_LIST = (
+    "Scan lists every result on one page, so one request covers them all: sort (the store's "
+    "own sort menu), brand, in-stock and price narrowing, page and page_size are applied by "
+    "Scavio over that full list."
+)
+_SCAN_ROW = (
+    "items [{id, name, description, url, image, brand, section, price, price_text, was_price, "
+    "was_price_text, was_price_label, availability, availability_detail, in_stock, "
+    "built_to_order, configurable, delivery_estimate, delivery_note, rating, review_count, "
+    "tags, key_specs, position}]"
+)
+_SCAN_LISTING_OUT = (
+    "brand, in_stock, price_min, price_max, sort, page, page_size, total_results, total, "
+    f"total_pages, count, has_more, {_SCAN_ROW}, brands [{{name, count}}]"
+)
+_SCAN_LISTING_PARAMS = (
+    Param(
+        "brand",
+        "Optional[Union[str, list[str]]]",
+        doc="One brand or a list (up to 10), as brands[].name of an answer shows them.",
+    ),
+    _bool("in_stock", "Only items Scan marks in stock."),
+    _float("price_min", "Lowest price in GBP (incl. VAT)."),
+    _float("price_max", "Highest price in GBP (incl. VAT)."),
+    _lit(
+        "sort",
+        ("featured", "price_asc", "price_desc", "name_asc", "name_desc", "brand"),
+        "One of featured, price_asc, price_desc, name_asc, name_desc, brand (default featured, "
+        "the store's own order): the store's own sort menu, applied by Scavio over the full "
+        "list.",
+    ),
+    _int("page", "The page of rows (default 1, up to 100)."),
+    _int("page_size", "Rows a page, up to 100 (default 50)."),
+)
+
+_SCAN_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="scan_search",
+        namespace="scan",
+        method="search",
+        http="POST",
+        path="/api/v1/scan/search",
+        summary=(
+            "What the Scan search finds for the words typed (a keyword, an LN code or a model "
+            "number): graphics cards, processors, motherboards, memory, storage, gaming PCs, "
+            "laptops, monitors, peripherals and pro audio. Each row has the price as shown, the "
+            "struck-through Was or RRP price, the stock line and its wording, the in-stock flag, "
+            "the delivery day, the star average and review count, brand, key specifications and "
+            "the store's tags, plus the store's matching category links. "
+            f"{_SCAN_FULL_LIST} {_SCAN_STORE} {_SCAN_SITE} Returns store, country, currency, "
+            f"query, {_SCAN_LISTING_OUT}, categories [{{name, path, parent, parent_path}}], "
+            f"sorts, notes. {_SCAN_PRICES} {_SCAN_STOCK} {_SCAN_TIME} {_SCAN_CREDITS}"
+        ),
+        params=(
+            _req(
+                "query",
+                "Words typed into the Scan search box (a keyword, an LN code or a model "
+                "number), e.g. rtx 5070.",
+            ),
+            *_SCAN_LISTING_PARAMS,
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="scan_category",
+        namespace="scan",
+        method="category",
+        http="POST",
+        path="/api/v1/scan/category",
+        summary=(
+            "One Scan listing by its path or link: a listing (e.g. GeForce RTX 5070 graphics "
+            "cards), a section page ending in /all with every listing of that section, or the "
+            "store's offers page (todayonly). The same rows as search, each with the block of "
+            f"the page it sits in. {_SCAN_FULL_LIST} {_SCAN_STORE} {_SCAN_SITE} Returns store, "
+            f"country, currency, path, url, page_title, {_SCAN_LISTING_OUT}, sections [{{name, "
+            f"count}}], sorts, notes. {_SCAN_PRICES} {_SCAN_STOCK} A path the store does not "
+            "have, or a department page that lists no products itself (e.g. gaming), is a "
+            f"charged 404. {_SCAN_TIME} {_SCAN_CREDITS}"
+        ),
+        params=(
+            Param(
+                "path",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A Scan listing as the part of its link after /shop/ (categories[].path of "
+                    "search or suggestions, or a product's categories[].path), e.g. "
+                    "'gaming/gpu-nvidia-gaming/geforce-rtx-5070-graphics-cards' or "
+                    "'gaming/gpu-nvidia-gaming/all'; 'todayonly' is the store's offers page. "
+                    "Send path or url."
+                ),
+            ),
+            _str(
+                "url",
+                "A listing link on Scan, e.g. https://www.scan.co.uk/shop/gaming/"
+                "gpu-nvidia-gaming/geforce-rtx-5070-graphics-cards.",
+            ),
+            *_SCAN_LISTING_PARAMS,
+        ),
+        one_of=(("path", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="scan_product",
+        namespace="scan",
+        method="product",
+        http="POST",
+        path="/api/v1/scan/product",
+        summary=(
+            "One Scan product by its LN code or link: the price as shown, the struck-through Was "
+            "or RRP price, the stock line and its wording, the in-stock flag, condition (new or "
+            "refurbished), the delivery day, cut-off line and delivery and in-store pickup "
+            "choices with their prices, manufacturer part number and barcode number, brand, "
+            "breadcrumb, star average and review count, tags, model variants with their prices, "
+            "the full specification table, warranty terms, images and the items frequently "
+            f"bought together with their prices. {_SCAN_STORE} {_SCAN_SITE} Returns store, "
+            "country, currency, requested, product {id, name, description, url, brand, mpn, "
+            "gtin, condition, images, price, price_text, was_price, was_price_text, "
+            "was_price_label, availability, availability_detail, in_stock, built_to_order, tags, "
+            "rating, review_count, delivery_estimate, delivery_message, delivery_note, "
+            "delivery_options [{name, detail, price, price_text}], categories [{name, path}], "
+            "variants [{type, options [{label, url, price, price_text, availability, "
+            "selected}]}], specs [{group, name, value}], warranty [{name, value}], "
+            "bought_together [{id, name, url, price, price_text}]}, notes. "
+            f"{_SCAN_PRICES} {_SCAN_STOCK} Review texts are not returned. A product the store "
+            f"does not have is a charged 404. {_SCAN_TIME} {_SCAN_CREDITS}"
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "Scan's LN code: items[].id of search or category, or products[].id of "
+                    "suggestions, e.g. 'LN156892'. Send id or url."
+                ),
+            ),
+            _str(
+                "url",
+                "A product link on Scan, e.g. https://www.scan.co.uk/products/"
+                "asus-prime-nvidia-geforce-rtx-5070-oc-12gb-gddr7-ray-tracing-graphics-card-"
+                "dlss-4-6144-core-2587-mhz.",
+            ),
+        ),
+        one_of=(("id", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="scan_suggestions",
+        namespace="scan",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/scan/suggestions",
+        summary=(
+            "What the Scan search box shows as words are typed, in its own order: matching "
+            "categories with their paths and the section above each, and products with their LN "
+            "codes, links, images, prices as shown, struck-through prices, in-stock flags and the "
+            f"store's tags. {_SCAN_STORE} {_SCAN_SITE} Returns store, country, currency, query, "
+            "count, categories [{name, path, parent, parent_path}], products [{id, name, url, "
+            "image, price, was_price, in_stock, tags}], notes. Every price is null when Scan "
+            f"shows no price. {_SCAN_TIME} {_SCAN_CREDITS}"
+        ),
+        params=(
+            _req(
+                "query",
+                "The first letters or words of a search, as typed into the Scan search box, "
+                "e.g. rtx 5070.",
+            ),
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+)
+
+
 
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
@@ -96885,6 +97091,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_MK_ENDPOINTS,
     *_JC_ENDPOINTS,
     *_AE_ENDPOINTS,
+    *_SCAN_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -103988,6 +104195,7 @@ NAMESPACES: tuple[str, ...] = (
     "michaelkors",
     "jellycat",
     "americaneagle",
+    "scan",
 )
 
 

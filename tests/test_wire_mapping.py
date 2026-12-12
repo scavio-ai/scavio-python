@@ -32297,3 +32297,245 @@ def test_americaneagle_docstrings_state_the_credits(module):
     for method in AE:
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
+
+
+# --- 2026-12-12: scan (Scan, www.scan.co.uk, UK) ---
+
+SCAN = ("search", "category", "product", "suggestions")
+SCAN_SORT = (
+    'Optional[Literal["featured", "price_asc", "price_desc", "name_asc", "name_desc", "brand"]]'
+)
+
+
+def test_scan_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 60 s floor, normal retries and descriptive copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "scan"}
+    assert sorted(eps) == sorted(SCAN)
+    for method, ep in eps.items():
+        assert ep.key == f"scan_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/scan/{method}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == 60.0, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        one_of = {"category": (("path", "url"),), "product": (("id", "url"),)}.get(method, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        assert all(p.name != "country" for p in ep.params), ep.key  # UK only, no country
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|track\w*|monitoring|resale|resell\w*|flip\w*|"
+            r"browser|official|affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|upstream|"
+            r"mining|timeout|largest|restock\w*|drops?|third-party|reviewer\w*|popularity|"
+            r"ex[- ]vat|999999|99999\.99)\b"
+        )
+        assert not re.search(banned, text), ep.key
+        # never a claim that the store pages or filters server-side
+        assert "the store's own sort menu" not in text or "applied by scavio" in text, ep.key
+        assert "scavio fetches the public page on request." in text, ep.key
+        # the backend TIME const, verbatim
+        assert "usually 2 to 8 s; allow 60 s." in text, ep.key
+        assert "failed calls and refused inputs are not charged; a not-found is charged" in text
+        assert (
+            "Scan is www.scan.co.uk (UK store: PC components, graphics cards, laptops, pro audio; "
+            "GBP including VAT)." in ep.summary
+        )
+    for method in ("search", "category", "product"):
+        summary = eps[method].summary
+        assert "Prices are as shown by Scan in GBP including VAT" in summary, method
+        assert "Scavio never computes a saving." in summary, method
+        assert "Every price field is null when Scan shows no price for an item." in summary
+        assert "Scan shows no unit counts." in summary, method
+    for method in ("search", "category"):
+        summary = eps[method].summary
+        assert (
+            "sort (the store's own sort menu), brand, in-stock and price narrowing, page and "
+            "page_size are applied by Scavio over that full list." in summary
+        ), method
+        assert (
+            "tags, key_specs, position}], brands [{name, count}]" in summary
+        ), method
+    assert "categories [{name, path, parent, parent_path}], sorts, notes" in eps["search"].summary
+    assert "sections [{name, count}], sorts, notes" in eps["category"].summary
+    assert "is a charged 404" in eps["category"].summary
+    product = eps["product"].summary
+    assert "delivery_options [{name, detail, price, price_text}]" in product
+    assert "warranty [{name, value}], bought_together [{id, name, url, price, price_text}]}" in (
+        product
+    )
+    assert "Review texts are not returned." in product
+    assert "A product the store does not have is a charged 404." in product
+    assert "products [{id, name, url, image, price, was_price, in_stock, tags}], notes" in (
+        eps["suggestions"].summary
+    )
+
+
+def test_scan_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "scan"}
+    listing = {
+        "brand": "Optional[Union[str, list[str]]]",
+        "in_stock": "Optional[bool]",
+        "price_min": "Optional[float]",
+        "price_max": "Optional[float]",
+        "sort": SCAN_SORT,
+        "page": "Optional[int]",
+        "page_size": "Optional[int]",
+    }
+    want = {
+        "search": {"query": "str", **listing},
+        "category": {"path": "Optional[str]", "url": "Optional[str]", **listing},
+        "product": {"id": "Optional[str]", "url": "Optional[str]"},
+        "suggestions": {"query": "str"},
+    }
+    required = {"search": ["query"], "suggestions": ["query"]}
+    positional = {"category": ["path"], "product": ["id"]}
+    assert set(want) == set(SCAN)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert all(p.wire_field == p.name for p in ep.params), method
+        assert [p.name for p in ep.required_params] == required.get(method, []), method
+        assert [p.name for p in ep.positional_optional_params] == positional.get(method, [])
+    docs = {(m, p.name): p.doc for m, ep in eps.items() for p in ep.params}
+    # limits from the backend constants (max brands 10, page and page_size up to 100, 50 a page)
+    assert "(up to 10)" in docs[("search", "brand")]
+    assert "(default 1, up to 100)" in docs[("search", "page")]
+    assert "up to 100 (default 50)" in docs[("category", "page_size")]
+    assert "the store's own sort menu, applied by Scavio over the full list." in docs[
+        ("category", "sort")
+    ]
+    assert "todayonly" in docs[("category", "path")]
+    assert "LN156892" in docs[("product", "id")]
+
+
+def test_scan_has_its_own_namespace():
+    client = ScavioClient(api_key="sk_test")
+    assert type(client.scan).__name__ == "_ScanNamespace"
+    assert type(AsyncScavioClient(api_key="sk_test").scan).__name__ == "_AsyncScanNamespace"
+    assert not hasattr(client.scan, "categories")
+    for ep in ENDPOINTS.values():
+        if ep.namespace != "scan":
+            assert not ep.path.startswith("/api/v1/scan/"), ep.key
+
+
+SCAN_LISTING = (
+    "https://www.scan.co.uk/shop/gaming/gpu-nvidia-gaming/geforce-rtx-5070-graphics-cards"
+)
+SCAN_PRODUCT = (
+    "https://www.scan.co.uk/products/asus-prime-nvidia-geforce-rtx-5070-oc-12gb-gddr7-ray-"
+    "tracing-graphics-card-dlss-4-6144-core-2587-mhz"
+)
+SCAN_WIRE = [
+    (
+        "search",
+        ("rtx 5070",),
+        {"sort": "price_asc", "page_size": 20},
+        {"query": "rtx 5070", "sort": "price_asc", "page_size": 20},
+    ),
+    (
+        "search",
+        ("rtx 5070",),
+        {
+            "brand": ["ASUS", "MSI"],
+            "in_stock": True,
+            "price_min": 500,
+            "price_max": 999.99,
+            "page": 2,
+        },
+        {
+            "query": "rtx 5070",
+            "brand": ["ASUS", "MSI"],
+            "in_stock": True,
+            "price_min": 500,
+            "price_max": 999.99,
+            "page": 2,
+        },
+    ),
+    (
+        "category",
+        ("gaming/gpu-nvidia-gaming/geforce-rtx-5070-graphics-cards",),
+        {},
+        {"path": "gaming/gpu-nvidia-gaming/geforce-rtx-5070-graphics-cards"},
+    ),
+    (
+        "category",
+        ("todayonly",),
+        {"brand": "ASUS", "in_stock": False, "sort": "brand", "page": 3, "page_size": 100},
+        {
+            "path": "todayonly",
+            "brand": "ASUS",
+            "in_stock": False,
+            "sort": "brand",
+            "page": 3,
+            "page_size": 100,
+        },
+    ),
+    ("category", (), {"url": SCAN_LISTING}, {"url": SCAN_LISTING}),
+    ("product", ("LN156892",), {}, {"id": "LN156892"}),
+    ("product", (), {"url": SCAN_PRODUCT}, {"url": SCAN_PRODUCT}),
+    ("suggestions", ("rtx 5070",), {}, {"query": "rtx 5070"}),
+]
+
+
+def test_scan_every_endpoint_has_a_wire_case():
+    assert {row[0] for row in SCAN_WIRE} == set(SCAN)
+
+
+@pytest.mark.parametrize(("own", "sent"), [(None, 60.0), (10.0, 60.0), (300.0, 300.0)])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), SCAN_WIRE)
+def test_scan_wire(method, args, kwargs, body, own, sent, monkeypatch):
+    """Body on the wire, sync and async; the 60 s floor never lowers a longer timeout."""
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    config = {} if own is None else {"timeout": own}
+    getattr(ScavioClient(api_key="sk_test", **config).scan, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.scan, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/scan/{method}", body, sent)] * 2
+
+
+def test_scan_signatures():
+    scan = ScavioClient(api_key="sk_test").scan
+    with pytest.raises(TypeError):
+        scan.search("rtx 5070", "ASUS")  # brand is keyword-only
+    with pytest.raises(TypeError):
+        scan.search(sort="price_asc")  # query is required
+    with pytest.raises(TypeError):
+        scan.category("todayonly", SCAN_LISTING)  # url is keyword-only
+    with pytest.raises(TypeError):
+        scan.product("LN156892", SCAN_PRODUCT)  # url is keyword-only
+    with pytest.raises(TypeError):
+        scan.suggestions()  # query is required
+    with pytest.raises(ScavioError, match="path or url"):
+        scan.category()
+    with pytest.raises(ScavioError, match="path or url"):
+        scan.category(sort="price_asc", in_stock=True)
+    with pytest.raises(ScavioError, match="id or url"):
+        scan.product()
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_scan_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_ScanNamespace", None) or mod._AsyncScanNamespace
+    for method in SCAN:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
