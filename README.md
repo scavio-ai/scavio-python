@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 310 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 311 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 310 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 311 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -237,6 +237,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | LG Products, Listings and Menu, US (3 endpoints) | Yes | No | No | No |
 | lululemon Search, Listings, Products and Menu, 3 Markets (4 endpoints) | Yes | No | No | No |
 | Woot Offers, Sales, Clearance and Category Listings, US (5 endpoints) | Yes | No | No | No |
+| UGG Search, Listings and Products, US (3 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -16585,6 +16586,89 @@ subcategories, and its deal of the day read $69.99 against $79.99 with
 3.9 stars from 1,360 ratings. Failed calls and refused inputs are not
 charged; a not-found is charged.
 
+### 265. Fashion -- UGG search, listings and products
+
+UGG's own US shop (www.ugg.com): boots, slippers, sandals and clothing
+for women, men and kids. Scavio fetches the public page on request. One
+market: `country` is `us` (the default) and any other value is refused;
+prices are in USD. `search` takes the keywords a shopper types and
+`category` a listing `id` (the first part of a listing link, e.g.
+`women-slippers` for https://www.ugg.com/women-slippers/) or a listing
+link (`url`); both give 36 tiles a page (`page` 1 to 50), one tile per
+color of a style, in the site's order (`recommended`, the default) or
+sorted `price_asc`, `price_desc` or `top_rated`, with the site's total
+and page count; `category` adds the listing's id and name. A keyword
+that leads straight to one product comes back in `redirect` with no
+rows (ask `product` for it); a keyword that leads to a listing returns
+that listing's rows with `redirect` naming it. Each tile has the
+product id, name, group (Women's, Men's, Kids'), the price shown now
+(the lowest and highest in `price` and `price_max` when the tile shows
+a range), the higher price it shows struck through during a sale
+(`list_price`) with the site's own percent-off label
+(`discount_text`), the site's badge (e.g. bestseller, new markdown,
+sale exclusive), `member_exclusive` (flagged as a UGG Rewards member
+exclusive; the price shown is the one every visitor sees), the color
+code of the tile (`color`, to send to `product`), the other colors and
+the image. A listing the shop does not have is a charged 404. `product`
+takes a product `id` (`items[].id` of `search` or `category`, or the
+number before .html in a product link, e.g. `1101110`) or a product
+link (`url`; its color selection is kept), plus an optional `color`
+code, and answers one color: name, group, gender, department, price and
+struck-through price with the discount label, availability, badge,
+the colors with their availability, every size of that color with its
+status as shown (`in_stock`, `selling_fast`, `backorder` with the
+site's estimated shipping text in `message`, `out_of_stock`; no unit
+counts), the count of sizes that can be ordered, widths, description,
+features, details, fit note, item number and images. An old id the
+site answers with its replacement product says so in `notes`. A
+product the shop does not have is a charged 404. Prices are as shown
+by UGG; savings are never computed. Not offered: ratings and reviews,
+store locator, store stock, filters, other countries and ordering.
+Namespace `ugg`, 3 endpoints: `search`, `category`, `product`.
+Credits: 2 per call. Calls usually take 5 to 15 s; the request timeout
+is raised to at least 60s (a longer one is never lowered). UGG is a
+trademark of its owner; Scavio is not affiliated with UGG. See the [UGG
+API
+page](https://scavio.dev/ugg-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/ugg-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+ugg = client.ugg
+found = ugg.search("slippers")["data"]
+print(found["total"], found["pages"], found["count"], found["redirect"])
+for item in found["items"]:
+    print(item["id"], item["name"], item["group"], item["color"], item["price"])
+    print(item["list_price"], item["discount_text"], item["badge"], item["member_exclusive"])
+by_price = ugg.search("slippers", sort="price_asc", page=2)["data"]
+listing = ugg.category("women-slippers")["data"]
+print(listing["name"], listing["total"], listing["pages"])
+for item in listing["items"]:
+    print(item["id"], item["color"], item["price"], [c["code"] for c in item["colors"]])
+ascot = ugg.product("1101110")["data"]
+print(ascot["full_name"], ascot["price"], ascot["list_price"], ascot["badge"], ascot["color"])
+print([(c["code"], c["available"]) for c in ascot["colors"]], ascot["widths"], ascot["fit"])
+for size in ascot["sizes"]:
+    print(size["size"], size["status"], size["message"])
+black = ugg.product("1101110", color="BLK")["data"]
+```
+
+Captured on December 12, 2026: the search "slippers" had a site total
+of 134 over 4 pages; its first 36 tiles ran from $48 to $300, 12 of
+them with a struck-through price, led by the women's Elea Slip-On at
+$89.99 against $130 with the site's "31% off". The Women's Slippers
+listing (`women-slippers`) had 49 tiles over 2 pages; its first three
+were the Cozy in three colors at $130 each, and 2 of its first 36 tiles
+were flagged as a UGG Rewards member exclusive. Product `1101110`, the
+men's Ascot slipper, read $120 with the site's Bestseller badge in
+Chestnut (`CHE`), one of 3 colors, all available; of its 20 sizes in
+standard and wide widths, 9 were in stock, 3 on backorder with
+"Estimated Shipping: Dec 29 – Jan 13" and 8 out of stock. Failed calls
+and refused inputs are not charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -16936,6 +17020,7 @@ Scavio works with popular AI/LLM frameworks:
 | LG (`lg`) | `product`, `category`, `categories`; LG's own US shop (www.lg.com/us: TVs, monitors, laptops, home appliances, audio): US only, USD, no `country`; prices as shown by LG (the price asked now, MSRP and discount), savings never computed, `price` `None` where LG shows no price and points to retailers; no keyword search: browse with `categories` and `category`; `product` by `path` (two parts, e.g. `tvs/lg-oled48c6pua-oled-4k-tv`; not a bare SKU) or `url`: LG's own stock code shown without a ZIP code with backorder and in-transit flags, LG or a marketplace seller on its site, online or retailers only, other sizes or colors with their prices and stock, add-on services by type (extended protection, installation, haul-away, TV setup) with prices, outlet price when shown, package items, rating summary, key features, specs and images; `category` by `path` (one part, from `categories`) or `url`: the listing's first 48 items in LG's order (no total, paging, sort or filters; listing availability can differ from `product`) with sub-listings; `categories` = LG's product menu with the path of every listing; unknown page or a path that is not a listing = charged 404; no review texts, store or ZIP code stock, offer pages or other countries | 1 each |
 | lululemon (`lululemon`) | `search`, `category`, `product`, `categories`; lululemon's own shop (shop.lululemon.com and www.lululemon.com.au: yoga and running clothing, leggings, shoes and bags): `country` `us` (the default, USD, English), `ca` (CAD, `language` `en` or `fr`) or `au` (AUD, English); prices as shown by lululemon, the price asked now and the list price during a sale (e.g. We Made Too Much), savings never computed; `search` by words: 20 a page (`page` 1 to 50), the site's total and spelling correction on page 1, no search filters; `category` by `id` (e.g. `women-leggings/n1udsq`, from `categories`, `facets` or `breadcrumbs`) or `url`: 40 a page (`page` 1 to 50), the site's total, refinements with counts whose options are listing ids of their own, breadcrumbs; `sort` `featured`, `new_arrivals`, `top_rated`, `price_desc`, `price_asc` on both; `product` by `id` (e.g. `i4goprzy85`) or `url` (old `/_/prod<number>` links refused): every size x color with its own price, final-sale flag and the site's own online availability (`available`, `low_stock` with its message; no unit counts), members' early-access price as a flag only, colors with materials and care, fabric, features and fit, other lengths, the rating summary with its fit rating and the first reviews the page shows (no reviewer names; lululemon's replies kept); `categories` = the main menu with the listing ids; unknown product or listing = charged 404; no reviews paging, store list or store stock, back-in-stock, Like New, ordering or other countries | 1 each |
 | Woot (`woot`) | `offer`, `event`, `clearance`, `category`, `events`; Woot (woot.com, the US daily deals shop: offers grouped into sales across Home & Kitchen, Electronics, Computers, Tools & Garden, Sports & Outdoors and Grocery & Household, plus Clearance): US only, USD, no `country`; prices as shown by Woot, the price asked now and the price Woot labels "Reference Price" (which Woot says may not be the prevailing market price) with its own discount text, savings never computed; no keyword search: browse with `category`, `events` and `event`; `offer` by `slug` or `url` (shirt.woot.com included): every item with ASIN, SKU, price, quantity figure and Amazon rating summary, the per-customer limit, condition, sold-out state, time left, shipping with the estimated delivery, features, specs and images (`available_quantity` and `items[].quantity` are capped figures, not stock counts); `event` by `slug` or `url`: title, teaser, end text and every offer tile; `clearance` (no parameters): the first 24 clearance offers with the site's total (no paging) and the deal of the day; `category` by `category` (`home`, `electronics`, `computers`, `tools`, `sport`, `grocery`), optional `subcategory`, `sort` (`bestselling`, `discount`, `newest`, `price_asc`, `price_desc`) and `page` (1 to 500): 12 offers a page with the site's total; `events` by `category`: the sales running now, the deal of the day and subcategories; unknown offer, event or subcategory = charged 404; 60 s timeout floor on `offer`, `event`, `clearance` and 150 s on `category`, `events`; no clearance paging, Shirt shop listings, sales stats, forum or Q&A, or ordering | 1 each |
+| UGG (`ugg`) | `search`, `category`, `product`; UGG's own US shop (www.ugg.com: boots, slippers, sandals, clothing): `country` `us` only (any other value is refused), USD; prices as shown by UGG, the price shown now and the struck-through price during a sale with the site's own discount label, savings never computed; `search` by keywords and `category` by `id` (the first part of a listing link, e.g. `women-slippers`) or `url`: 36 tiles a page (`page` 1 to 50), one per color of a style, with the site's total, `sort` `recommended` (default), `price_asc`, `price_desc` or `top_rated`; a keyword that leads straight to one product comes back in `redirect` with no rows; each tile with group, price, struck-through price and discount label, the site's badge, `member_exclusive` (flagged as a UGG Rewards member exclusive), color code, colors and image; `product` by `id` or `url`, optional `color`: one color per answer, its colors with availability, every size with its status as shown (in stock, selling fast, backorder with the site's estimated shipping text, out of stock; no unit counts), widths, description, features, details, fit, item number and images; an old id answered by its replacement says so; unknown product or listing = charged 404; 60 s timeout floor; no ratings or reviews, store locator, store stock, filters, other countries or ordering | 2 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -17183,6 +17268,16 @@ for field-level details.
   subcategories. No keyword search. Prices as shown by Woot. The
   request timeout is raised to at least 60s on `offer`, `event` and
   `clearance` and to at least 150s on `category` and `events`.
+- **New namespace** (sync and async), 3 endpoints: `ugg` (UGG: search,
+  category, product; 2 credits each). UGG's US shop, USD, `country`
+  `us` only. `search` and `category` give 36 tiles a page (one per
+  color of a style) in the site's order or sorted by price or rating,
+  with the site's total; a keyword that leads straight to one product
+  comes back in `redirect`. `product` gives one color with the colors'
+  availability and every size's status as shown (no unit counts),
+  widths, description, features, details and fit. Prices as shown by
+  UGG. The request timeout is raised to at least 60s on every `ugg`
+  endpoint.
 - No other method changed.
 
 ### Changed in 0.123.0

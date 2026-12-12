@@ -79858,6 +79858,152 @@ _WOOT_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-12: UGG (www.ugg.com, the US shop) ======
+# From backend src/routes/ugg.ts (each OpenAPI description is the summary and each schema field description the param
+# doc; the credit sentence is the generated one), the backend UGG input module (input rules and limits: UGG_PAGE_SIZE 36,
+# UGG_MAX_PAGE 50; UGG_SORTS recommended / price_asc / price_desc / top_rated, recommended the default; query max 100
+# characters with a letter or a digit; a category id is the first part of a listing link, max 80 characters; a product
+# id is digits with an optional letter suffix, max 20 characters; color is a code of 2 to 8 letters or digits; links
+# must be on www.ugg.com; id and url together are refused; country accepts us only, anything else is a 400) and
+# src/lib/credit-costs.ts: 2 credits per call on every endpoint. search needs query (positional); category and product
+# take id (positional) or url (one_of); product takes color. TIME const "Usually 5 to 15 s; allow 60 s.": timeout floor
+# 60 s everywhere. The module prefix is _UGG_ (no other name in the spec starts with it).
+
+_UGG_SITE = "Scavio fetches the public page on request."
+_UGG_SHOP = "UGG's US shop (boots, slippers, sandals, clothing), prices in USD."
+_UGG_CREDITS = "Failed calls and refused inputs are not charged; a not-found is charged."
+_UGG_TIME = "Usually 5 to 15 s; allow 60 s."
+_UGG_PRICES = (
+    "Prices are as shown by UGG: the price it shows now and the higher price it shows struck "
+    "through during a sale, with its own discount label. Savings are never computed."
+)
+_UGG_LISTING_OUT = (
+    "sort, page, page_size, pages, total, count, redirect, items [{id, variant_id, name, group, "
+    "url, color, price, price_max, list_price, discount_text, currency, badge, "
+    "member_exclusive, color_count, colors [{code, name}], image}], sorts, notes"
+)
+_UGG_COUNTRY = _lit("country", ("us",), "us, the only shop served (default).")
+_UGG_LISTING_PARAMS = (
+    _lit(
+        "sort",
+        ("recommended", "price_asc", "price_desc", "top_rated"),
+        "One of recommended, price_asc, price_desc, top_rated (default recommended, the site's "
+        "own order).",
+    ),
+    _int("page", "Page number, 36 items a page, 1 to 50 (default 1)."),
+    _UGG_COUNTRY,
+)
+
+_UGG_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="ugg_search",
+        namespace="ugg",
+        method="search",
+        http="POST",
+        path="/api/v1/ugg/search",
+        summary=(
+            "Search UGG's shop by keyword: 36 items a page in the site's order or sorted by price "
+            "or rating, with the site's total. Each item has its name, group (Women's, Men's, "
+            "Kids'), price, the struck-through price and discount label during a sale, the "
+            "site's label (bestseller, new markdown, member exclusive), colors and image. "
+            f"{_UGG_SHOP} {_UGG_SITE} Returns store, country, currency, query, "
+            f"{_UGG_LISTING_OUT}. Some keywords lead straight to one product or a listing: "
+            "redirect says where (a product redirect comes with no rows). "
+            f"{_UGG_PRICES} {_UGG_TIME} {_UGG_CREDITS}"
+        ),
+        params=(
+            _req("query", "Keywords, as typed in the shop's search box, e.g. classic mini."),
+            *_UGG_LISTING_PARAMS,
+        ),
+        credits=2,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="ugg_category",
+        namespace="ugg",
+        method="category",
+        http="POST",
+        path="/api/v1/ugg/category",
+        summary=(
+            "One listing of UGG's shop by its id or link, such as women's slippers, men's sale "
+            "or kids' boots: 36 items a page (one per color of a style) in the site's order or "
+            "sorted by price or rating, with the site's total and the listing's name. "
+            f"{_UGG_SHOP} {_UGG_SITE} Returns id, requested, name, url and the fields of search "
+            f"(store, country, currency, {_UGG_LISTING_OUT}). {_UGG_PRICES} A listing the shop "
+            f"does not have is a charged 404. {_UGG_TIME} {_UGG_CREDITS}"
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A category id: the first part of a listing link, e.g. 'women-slippers' for "
+                    "https://www.ugg.com/women-slippers/. Send id or url."
+                ),
+            ),
+            _str(
+                "url",
+                "A listing link on www.ugg.com (the US shop), e.g. "
+                "https://www.ugg.com/men-markdowns/.",
+            ),
+            *_UGG_LISTING_PARAMS,
+        ),
+        one_of=(("id", "url"),),
+        credits=2,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="ugg_product",
+        namespace="ugg",
+        method="product",
+        http="POST",
+        path="/api/v1/ugg/product",
+        summary=(
+            "One UGG product by its id or link, in one color: name, group, price, the "
+            "struck-through price and discount label during a sale, availability, the site's "
+            "label, the colors with their availability, every size of the color with its status "
+            "as shown (in stock, selling fast, backorder with the estimated shipping text, out "
+            "of stock), widths, description, features, details, fit and images. "
+            f"{_UGG_SHOP} {_UGG_SITE} Returns store, country, currency, requested, "
+            "requested_color, id, name, full_name, gender, department, url, price, list_price, "
+            "discount_text, availability, badge, member_exclusive, color {code, name}, colors "
+            "[{code, name, available}], size_label, sizes [{size, status, message}], "
+            "available_sizes, width, widths, description, features, details, fit, item_no, "
+            f"images, notes. {_UGG_PRICES} No unit counts, ratings or reviews. An old id the "
+            "site answers with its replacement product says so in notes. A product the shop "
+            f"does not have is a charged 404. {_UGG_TIME} {_UGG_CREDITS}"
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "UGG's product id: items[].id of search or category, or the number before "
+                    ".html in a product link, e.g. '1101110'. Send id or url."
+                ),
+            ),
+            _str(
+                "url",
+                "A product link on www.ugg.com (the US shop), e.g. "
+                "https://www.ugg.com/women-slippers/elea-slip-on/1171390.html; its color "
+                "selection is kept.",
+            ),
+            _str(
+                "color",
+                "A color code: colors[].code of a product answer or items[].color of a listing, "
+                "e.g. 'BLK'. Default: the color the page shows first.",
+            ),
+            _UGG_COUNTRY,
+        ),
+        one_of=(("id", "url"),),
+        credits=2,
+        min_timeout=60.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -97600,6 +97746,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_LGE_ENDPOINTS,
     *_LULU_ENDPOINTS,
     *_WOOT_ENDPOINTS,
+    *_UGG_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -104707,6 +104854,7 @@ NAMESPACES: tuple[str, ...] = (
     "lg",
     "lululemon",
     "woot",
+    "ugg",
 )
 
 

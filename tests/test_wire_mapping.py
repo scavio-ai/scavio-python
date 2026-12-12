@@ -33244,3 +33244,280 @@ def test_woot_docstrings_state_the_credits(module):
     for method in WOOT:
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
+
+
+# --- 2026-12-12: ugg (UGG, www.ugg.com, the US shop) ---
+
+UGG = ("search", "category", "product")
+# The backend TIME const, verbatim; floor 60 s on every endpoint.
+UGG_TIME = "Usually 5 to 15 s; allow 60 s."
+
+
+def _ugg_block_network(monkeypatch):
+    """No UGG test may reach the network: any request that is not expected fails the test."""
+
+    def no_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    async def no_async_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    monkeypatch.setattr("scavio._client.sync_request", no_network)
+    monkeypatch.setattr("scavio._async_client.async_request", no_async_network)
+
+
+def _ugg_record(monkeypatch):
+    """Record (path, body, timeout) of every request, sync and async, without sending it."""
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    return seen
+
+
+def test_ugg_paths_credits_timeouts(monkeypatch):
+    """Every endpoint: path, 2 credits, a 60 s floor, normal retries, descriptive copy."""
+    _ugg_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "ugg"}
+    assert sorted(eps) == sorted(UGG)
+    for method, ep in eps.items():
+        assert ep.key == f"ugg_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/ugg/{method}", ep.key
+        assert ep.credits == 2, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == 60.0, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        one_of = {"category": (("id", "url"),), "product": (("id", "url"),)}.get(method, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|track\w*|monitoring|resale|resell\w*|flip\w*|"
+            r"browser|official|affiliat\w*|partner\w*|deckers|cheap\w*|real[- ]time|live|"
+            r"upstream|mining|timeout|largest|restock\w*|drops?|third-party|suggestions?|"
+            r"savings? of|you save|stock counts? of|units left)\b"
+        )
+        assert not re.search(banned, text), ep.key
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert "UGG's US shop (boots, slippers, sandals, clothing), prices in USD." in ep.summary
+        assert "failed calls and refused inputs are not charged; a not-found is charged" in text
+        assert ep.summary.count(UGG_TIME) == 1, method
+        assert (
+            "Prices are as shown by UGG: the price it shows now and the higher price it shows "
+            "struck through during a sale, with its own discount label. Savings are never "
+            "computed." in ep.summary
+        ), method
+        # country: us only (the backend refuses any other value with a 400)
+        country = {p.name: p for p in ep.params}["country"]
+        assert country.annotation == 'Optional[Literal["us"]]', method
+        assert country.doc == "us, the only shop served (default).", method
+    listing = (
+        "sort, page, page_size, pages, total, count, redirect, items [{id, variant_id, name, "
+        "group, url, color, price, price_max, list_price, discount_text, currency, badge, "
+        "member_exclusive, color_count, colors [{code, name}], image}], sorts, notes"
+    )
+    search = eps["search"].summary
+    # UGG_PAGE_SIZE 36 in the backend
+    assert "Search UGG's shop by keyword: 36 items a page" in search
+    assert f"Returns store, country, currency, query, {listing}." in search
+    assert "redirect says where (a product redirect comes with no rows)." in search
+    category = eps["category"].summary
+    assert "36 items a page (one per color of a style)" in category
+    assert "Returns id, requested, name, url and the fields of search (store, country, " in (
+        category
+    )
+    assert f"currency, {listing})." in category
+    assert "A listing the shop does not have is a charged 404." in category
+    product = eps["product"].summary
+    assert "One UGG product by its id or link, in one color" in product
+    assert "(in stock, selling fast, backorder with the estimated shipping text, out of stock)" in (
+        product
+    )
+    assert "colors [{code, name, available}], size_label, sizes [{size, status, message}], " in (
+        product
+    )
+    assert "available_sizes, width, widths, description, features, details, fit, item_no, " in (
+        product
+    )
+    assert "No unit counts, ratings or reviews." in product
+    assert "An old id the site answers with its replacement product says so in notes." in product
+    assert "A product the shop does not have is a charged 404." in product
+    assert not any(ep.method in ("reviews", "stores", "suggestions") for ep in eps.values())
+
+
+def test_ugg_params(monkeypatch):
+    _ugg_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "ugg"}
+    sorts = 'Optional[Literal["recommended", "price_asc", "price_desc", "top_rated"]]'
+    us = 'Optional[Literal["us"]]'
+    want = {
+        "search": {"query": "str", "sort": sorts, "page": "Optional[int]", "country": us},
+        "category": {
+            "id": "Optional[str]",
+            "url": "Optional[str]",
+            "sort": sorts,
+            "page": "Optional[int]",
+            "country": us,
+        },
+        "product": {
+            "id": "Optional[str]",
+            "url": "Optional[str]",
+            "color": "Optional[str]",
+            "country": us,
+        },
+    }
+    required = {"search": ["query"]}
+    positional = {"category": ["id"], "product": ["id"]}
+    assert set(want) == set(UGG)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert all(p.wire_field == p.name for p in ep.params), method
+        assert [p.name for p in ep.required_params] == required.get(method, []), method
+        assert [p.name for p in ep.positional_optional_params] == positional.get(method, [])
+    docs = {(m, p.name): p.doc for m, ep in eps.items() for p in ep.params}
+    # UGG_SORTS in the backend, recommended the default
+    for method in ("search", "category"):
+        assert docs[(method, "sort")] == (
+            "One of recommended, price_asc, price_desc, top_rated (default recommended, the "
+            "site's own order)."
+        )
+        # UGG_PAGE_SIZE 36 and UGG_MAX_PAGE 50 in the backend
+        assert docs[(method, "page")] == "Page number, 36 items a page, 1 to 50 (default 1)."
+    assert "e.g. classic mini" in docs[("search", "query")]
+    assert "'women-slippers' for https://www.ugg.com/women-slippers/" in docs[("category", "id")]
+    assert "https://www.ugg.com/men-markdowns/" in docs[("category", "url")]
+    assert "the number before .html in a product link, e.g. '1101110'" in docs[("product", "id")]
+    assert "https://www.ugg.com/women-slippers/elea-slip-on/1171390.html" in (
+        docs[("product", "url")]
+    )
+    assert "its color selection is kept" in docs[("product", "url")]
+    assert "colors[].code of a product answer or items[].color of a listing" in (
+        docs[("product", "color")]
+    )
+
+
+def test_ugg_has_its_own_namespace(monkeypatch):
+    _ugg_block_network(monkeypatch)
+    client = ScavioClient(api_key="sk_test")
+    aclient = AsyncScavioClient(api_key="sk_test")
+    assert type(client.ugg).__name__ == "_UggNamespace"
+    assert type(aclient.ugg).__name__ == "_AsyncUggNamespace"
+    assert not hasattr(client.ugg, "reviews")
+    assert not hasattr(client.ugg, "stores")
+    # `ugg` is a fresh attribute: no client method or other namespace uses the name
+    assert "ugg" not in vars(ScavioClient) and "ugg" not in vars(AsyncScavioClient)
+    for cls in (ScavioClient, AsyncScavioClient):
+        for base in cls.__mro__:
+            assert "ugg" not in vars(base), base
+    assert sum(1 for ep in ENDPOINTS.values() if ep.key.startswith("ugg_")) == len(UGG)
+    for ep in ENDPOINTS.values():
+        if ep.namespace != "ugg":
+            assert not ep.path.startswith("/api/v1/ugg/"), ep.key
+
+
+UGG_PRODUCT = "https://www.ugg.com/women-slippers/elea-slip-on/1171390.html"
+UGG_LISTING = "https://www.ugg.com/men-markdowns/"
+UGG_WIRE = [
+    ("search", ("slippers",), {}, {"query": "slippers"}),
+    (
+        "search",
+        ("classic mini",),
+        {"sort": "price_asc", "page": 2, "country": "us"},
+        {"query": "classic mini", "sort": "price_asc", "page": 2, "country": "us"},
+    ),
+    ("category", ("women-slippers",), {}, {"id": "women-slippers"}),
+    (
+        "category",
+        (),
+        {"url": UGG_LISTING, "sort": "top_rated", "page": 2},
+        {"url": UGG_LISTING, "sort": "top_rated", "page": 2},
+    ),
+    ("product", ("1101110",), {}, {"id": "1101110"}),
+    ("product", ("1101110",), {"color": "BLK"}, {"id": "1101110", "color": "BLK"}),
+    ("product", (), {"url": UGG_PRODUCT}, {"url": UGG_PRODUCT}),
+]
+
+
+def test_ugg_every_endpoint_has_a_wire_case(monkeypatch):
+    _ugg_block_network(monkeypatch)
+    assert {row[0] for row in UGG_WIRE} == set(UGG)
+
+
+@pytest.mark.parametrize("own", [None, 10.0, 100.0])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), UGG_WIRE)
+def test_ugg_wire(method, args, kwargs, body, own, monkeypatch):
+    """Body on the wire, sync and async; the 60 s floor raises a shorter timeout, never a longer."""
+    import asyncio
+
+    seen = _ugg_record(monkeypatch)
+    config = {} if own is None else {"timeout": own}
+    sent = max(60.0, own) if own is not None else 60.0
+    getattr(ScavioClient(api_key="sk_test", **config).ugg, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.ugg, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/ugg/{method}", body, sent)] * 2
+
+
+def test_ugg_unknown_keyword_is_sent_as_is(monkeypatch):
+    """An unknown keyword is a wire field: the transport is patched, nothing leaves the machine."""
+    seen = _ugg_record(monkeypatch)
+    ScavioClient(api_key="sk_test").ugg.product("1101110", size="9")
+    assert seen == [("/api/v1/ugg/product", {"id": "1101110", "size": "9"}, 60.0)]
+
+
+def test_ugg_signatures(monkeypatch):
+    import asyncio
+
+    _ugg_block_network(monkeypatch)
+    ugg = ScavioClient(api_key="sk_test").ugg
+    with pytest.raises(TypeError):
+        ugg.search()  # query is required
+    with pytest.raises(TypeError):
+        ugg.search("slippers", "price_asc")  # sort is keyword-only
+    with pytest.raises(TypeError):
+        ugg.category("women-slippers", UGG_LISTING)  # url is keyword-only
+    with pytest.raises(TypeError):
+        ugg.product("1101110", UGG_PRODUCT)  # url is keyword-only
+    with pytest.raises(TypeError):
+        ugg.product("1101110", None, "BLK")  # color is keyword-only
+    with pytest.raises(ScavioError, match="id or url"):
+        ugg.category()
+    with pytest.raises(ScavioError, match="id or url"):
+        ugg.product()
+    with pytest.raises(ScavioError, match="id or url"):
+        ugg.product(color="BLK")
+    augg = AsyncScavioClient(api_key="sk_test").ugg
+    with pytest.raises(ScavioError, match="id or url"):
+        asyncio.run(augg.category())
+    with pytest.raises(ScavioError, match="id or url"):
+        asyncio.run(augg.product())
+    names = lambda fn: [n for n in inspect.signature(fn).parameters if n != "extra"]  # noqa: E731
+    assert names(ugg.search) == ["query", "sort", "page", "country"]
+    assert names(ugg.category) == ["id", "url", "sort", "page", "country"]
+    assert names(ugg.product) == ["id", "url", "color", "country"]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_ugg_docstrings_state_the_credits(module, monkeypatch):
+    import importlib
+
+    _ugg_block_network(monkeypatch)
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_UggNamespace", None) or mod._AsyncUggNamespace
+    for method in UGG:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 2 credits. Returns" in doc, method
+        assert UGG_TIME in doc, method

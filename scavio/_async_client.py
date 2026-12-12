@@ -274,6 +274,7 @@ from ._namespaces_async import (
     _AsyncTruecarNamespace,
     _AsyncTruliaNamespace,
     _AsyncTrustpilotNamespace,
+    _AsyncUggNamespace,
     _AsyncUhaulNamespace,
     _AsyncUltaNamespace,
     _AsyncUnderarmourNamespace,
@@ -650,6 +651,7 @@ class AsyncScavioClient:
         self.lg = _AsyncLgNamespace(self)
         self.lululemon = _AsyncLululemonNamespace(self)
         self.woot = _AsyncWootNamespace(self)
+        self.ugg = _AsyncUggNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

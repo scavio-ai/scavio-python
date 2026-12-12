@@ -272,6 +272,7 @@ from ._namespaces_sync import (
     _TruecarNamespace,
     _TruliaNamespace,
     _TrustpilotNamespace,
+    _UggNamespace,
     _UhaulNamespace,
     _UltaNamespace,
     _UnderarmourNamespace,
@@ -655,6 +656,7 @@ class ScavioClient:
         self.lg = _LgNamespace(self)
         self.lululemon = _LululemonNamespace(self)
         self.woot = _WootNamespace(self)
+        self.ugg = _UggNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

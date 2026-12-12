@@ -302,6 +302,7 @@ __all__ = [
     "_LgNamespace",
     "_LululemonNamespace",
     "_WootNamespace",
+    "_UggNamespace",
 ]
 
 class _GoogleNamespace:
@@ -54060,3 +54061,77 @@ class _WootNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("woot_events", {"category": category}, extra)
+
+class _UggNamespace:
+    """UGG (www.ugg.com, the US shop: boots, slippers, sandals, clothing): search, category and product endpoints; keyword search and the shop's listings, 36 items a page (one per color of a style) in the site's order or sorted by price or rating with the site's total, each with its group, price, struck-through price and discount label as shown, the site's label, colors and image; one product in one color with its colors and every size's status as shown (in stock, selling fast, backorder with the estimated shipping text, out of stock; no unit counts), widths, description, features, details and fit. US only, USD; prices as shown by UGG. 2 credits each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        sort: Optional[Literal["recommended", "price_asc", "price_desc", "top_rated"]] = None,
+        page: Optional[int] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search UGG's shop by keyword: 36 items a page in the site's order or sorted by price or rating, with the site's total. Each item has its name, group (Women's, Men's, Kids'), price, the struck-through price and discount label during a sale, the site's label (bestseller, new markdown, member exclusive), colors and image. UGG's US shop (boots, slippers, sandals, clothing), prices in USD. Scavio fetches the public page on request. Returns store, country, currency, query, sort, page, page_size, pages, total, count, redirect, items [{id, variant_id, name, group, url, color, price, price_max, list_price, discount_text, currency, badge, member_exclusive, color_count, colors [{code, name}], image}], sorts, notes. Some keywords lead straight to one product or a listing: redirect says where (a product redirect comes with no rows). Prices are as shown by UGG: the price it shows now and the higher price it shows struck through during a sale, with its own discount label. Savings are never computed. Usually 5 to 15 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, as typed in the shop's search box, e.g. classic mini.
+            sort: One of recommended, price_asc, price_desc, top_rated (default recommended, the site's own order).
+            page: Page number, 36 items a page, 1 to 50 (default 1).
+            country: us, the only shop served (default).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("ugg_search", {"query": query, "sort": sort, "page": page, "country": country}, extra)
+
+    def category(
+        self,
+        id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        sort: Optional[Literal["recommended", "price_asc", "price_desc", "top_rated"]] = None,
+        page: Optional[int] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One listing of UGG's shop by its id or link, such as women's slippers, men's sale or kids' boots: 36 items a page (one per color of a style) in the site's order or sorted by price or rating, with the site's total and the listing's name. UGG's US shop (boots, slippers, sandals, clothing), prices in USD. Scavio fetches the public page on request. Returns id, requested, name, url and the fields of search (store, country, currency, sort, page, page_size, pages, total, count, redirect, items [{id, variant_id, name, group, url, color, price, price_max, list_price, discount_text, currency, badge, member_exclusive, color_count, colors [{code, name}], image}], sorts, notes). Prices are as shown by UGG: the price it shows now and the higher price it shows struck through during a sale, with its own discount label. Savings are never computed. A listing the shop does not have is a charged 404. Usually 5 to 15 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            id: A category id: the first part of a listing link, e.g. 'women-slippers' for https://www.ugg.com/women-slippers/. Send id or url.
+            url: A listing link on www.ugg.com (the US shop), e.g. https://www.ugg.com/men-markdowns/.
+            sort: One of recommended, price_asc, price_desc, top_rated (default recommended, the site's own order).
+            page: Page number, 36 items a page, 1 to 50 (default 1).
+            country: us, the only shop served (default).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("ugg_category", {"id": id, "url": url, "sort": sort, "page": page, "country": country}, extra)
+
+    def product(
+        self,
+        id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        color: Optional[str] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One UGG product by its id or link, in one color: name, group, price, the struck-through price and discount label during a sale, availability, the site's label, the colors with their availability, every size of the color with its status as shown (in stock, selling fast, backorder with the estimated shipping text, out of stock), widths, description, features, details, fit and images. UGG's US shop (boots, slippers, sandals, clothing), prices in USD. Scavio fetches the public page on request. Returns store, country, currency, requested, requested_color, id, name, full_name, gender, department, url, price, list_price, discount_text, availability, badge, member_exclusive, color {code, name}, colors [{code, name, available}], size_label, sizes [{size, status, message}], available_sizes, width, widths, description, features, details, fit, item_no, images, notes. Prices are as shown by UGG: the price it shows now and the higher price it shows struck through during a sale, with its own discount label. Savings are never computed. No unit counts, ratings or reviews. An old id the site answers with its replacement product says so in notes. A product the shop does not have is a charged 404. Usually 5 to 15 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            id: UGG's product id: items[].id of search or category, or the number before .html in a product link, e.g. '1101110'. Send id or url.
+            url: A product link on www.ugg.com (the US shop), e.g. https://www.ugg.com/women-slippers/elea-slip-on/1171390.html; its color selection is kept.
+            color: A color code: colors[].code of a product answer or items[].color of a listing, e.g. 'BLK'. Default: the color the page shows first.
+            country: us, the only shop served (default).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("ugg_product", {"id": id, "url": url, "color": color, "country": country}, extra)
