@@ -132,6 +132,7 @@ from ._namespaces_async import (
     _AsyncHottopicNamespace,
     _AsyncIherbNamespace,
     _AsyncIkeaNamespace,
+    _AsyncIlvaNamespace,
     _AsyncIndeedNamespace,
     _AsyncInstacartNamespace,
     _AsyncInstagramNamespace,
@@ -612,6 +613,7 @@ class AsyncScavioClient:
         self.supreme = _AsyncSupremeNamespace(self)
         self.hersheys = _AsyncHersheysNamespace(self)
         self.asics = _AsyncAsicsNamespace(self)
+        self.ilva = _AsyncIlvaNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

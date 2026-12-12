@@ -76089,6 +76089,73 @@ _ASICS_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-12: ILVA (Danish furniture retailer: ilva.dk in DKK, ilva.se in SEK) ======
+# From the API's own request schema and OpenAPI description: one endpoint, product, 1 credit. url (an ilva.dk / ilva.se
+# product link, optionally with ?variant=) or article_number (full or base, string or integer), one of them (one_of; the
+# server refuses both or neither). country dk (default) or se; with url it must match the link's store. Not-founds,
+# failed calls and refused inputs are not charged. Article-number lookups measured up to 18 s: timeout floor 180 s.
+
+_ILVA_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="ilva_product",
+        namespace="ilva",
+        method="product",
+        http="POST",
+        path="/api/v1/ilva/product",
+        summary=(
+            "One product of ILVA, the Danish furniture and interior retailer (ilva.dk in Denmark, "
+            "DKK; ilva.se in Sweden, SEK), by product link or article number, with the delivery "
+            "boxes of the chosen variant: price, previous price, availability, every variant with "
+            "its article number, images, description, the assembled dimensions and the packaging, "
+            "one entry per delivery box with its size in cm and weight in kg, for van, trailer and "
+            "transport planning, freight quotes and assembly planning. Scavio fetches the public "
+            "page on request. Returns country, currency, handle, product_id, url, name, vendor, "
+            "type, description, images, price, previous_price, available, article_number, "
+            "variant_id, variant_title, variants [{variant_id, article_number, title, price, "
+            "previous_price, available, url}], dimensions {width, depth, height, length, diameter, "
+            "weight} (the assembled size, each {text, value} in cm or kg, or null), packaging "
+            "{number_of_packages, packages [{label, box_number, boxes_per_unit, dimensions {width, "
+            "height, length, diameter}, weight, quantity}]} (null when the page shows no package "
+            "section), warnings (only when something is missing), notes. In each box length is "
+            "ILVA's Dybde / Djup, the box's long side. The variant is the url's ?variant=, the "
+            "article number's variant, else the first variant; variants can ship in other boxes. "
+            "previous_price is ILVA's own struck-through price, else null; available is the online "
+            "availability as shown, with no store stock or delivery dates. Data comes in the "
+            "store's language. Usually takes 2 to 10 s, an article-number lookup up to about 18 s. "
+            "Not-founds, failed calls and refused inputs are not charged."
+        ),
+        params=(
+            Param(
+                "url",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "An ILVA product link on ilva.dk or ilva.se, e.g. "
+                    "https://ilva.dk/products/eiklund-vitrineskab-1, optionally with ?variant=<id> "
+                    "for one variant. Its store picks the country. Send this or article_number, "
+                    "not both."
+                ),
+            ),
+            _str_or_int(
+                "article_number",
+                "ILVA's article number (Varenummer on ilva.dk, Artikelnummer on ilva.se) as the "
+                "product page shows it: 1080583-5642948877 for that variant, or the base number "
+                "1080583 for the product's first variant.",
+            ),
+            _lit(
+                "country",
+                ("dk", "se"),
+                "dk (ilva.dk, DKK; default) or se (ilva.se, SEK). With url it must match the link's "
+                "store or be left out.",
+            ),
+        ),
+        one_of=(("url", "article_number"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -93812,6 +93879,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_SUPREME_ENDPOINTS,
     *_HERSHEYS_ENDPOINTS,
     *_ASICS_ENDPOINTS,
+    *_ILVA_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -100900,6 +100968,7 @@ NAMESPACES: tuple[str, ...] = (
     "supreme",
     "hersheys",
     "asics",
+    "ilva",
 )
 
 
