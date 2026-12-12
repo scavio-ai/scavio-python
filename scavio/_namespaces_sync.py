@@ -286,6 +286,7 @@ __all__ = [
     "_PokemoncenterNamespace",
     "_SubitoNamespace",
     "_WallapopNamespace",
+    "_VictoriassecretNamespace",
 ]
 
 class _GoogleNamespace:
@@ -52646,3 +52647,121 @@ class _WallapopNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("wallapop_seller_reviews", {"user_id": user_id, "country": country, "page": page}, extra)
+
+class _VictoriassecretNamespace:
+    """Victoria's Secret and PINK (victoriassecret.com): search, product, category, categories and stores endpoints; search 100 a page with the site's total, rating, review count, filters and sorts, one product with every style, color and size, a listing's sections, the US main menu, and the stores near a US place. brand vs or pink; markets us, ca and de in their own currency; prices as shown by Victoria's Secret. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        brand: Optional[Literal["vs", "pink"]] = None,
+        country: Optional[Literal["us", "ca", "de"]] = None,
+        sort: Optional[Literal["relevance", "price_desc", "price_asc", "rating", "newest"]] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        page_token: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """What Victoria's Secret (victoriassecret.com) finds for the words typed, for Victoria's Secret or PINK: up to 100 items a page with the site's total, rating and review count, its filters with counts (category, size, style, price, sub-brand, collection, lining, color, rating) and its five sorts. Pick brand vs (Victoria's Secret, the default) or pink (PINK). Markets: us (default), ca and de, each in its own currency. Scavio fetches the public page on request. Returns store, brand, country, currency, query, sort, filters, unmatched_filters, total, count, next_page_token, has_more, items [{id, generic_id, choice, name, collection, label, url, price, original_price, price_text, original_price_text, multi_buy, clearance, rating, review_count, colors, image, badges}], facets [{id, name, options [{value, name, count, selected}]}], sorts, notes. Prices are as shown by Victoria's Secret in the market's currency: the price it asks now and the original price it shows next to a sale price. Savings are never computed. In ca and de a price sort follows the site's US prices (the answer says so). Usually takes 2 to 10 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Words typed into the site's search box, e.g. push up bra.
+            brand: vs (Victoria's Secret, the default) or pink (PINK).
+            country: The store's market: us (default, USD), ca (CAD) or de (EUR). Prices come in that market's currency.
+            sort: One of relevance, price_desc, price_asc, rating, newest (default: the site's own relevance).
+            filters: The site's own filters: {facet id: value or [values]} from facets[].id and facets[].options[].value of an answer, e.g. {'sizes': '34D'}. Several values of one facet match any of them.
+            page_token: next_page_token of the previous answer, for the next page (same query, brand, country, sort and filters).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("victoriassecret_search", {"query": query, "brand": brand, "country": country, "sort": sort, "filters": filters, "page_token": page_token}, extra)
+
+    def product(
+        self,
+        id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us", "ca", "de"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product of Victoria's Secret or PINK by its id or link: every style, color and size with the price asked now, the original price during a sale, the site's status and availability per size, the size's online stock figure as the site's data carries it, the site's own callouts (e.g. bought in the last day, only a few left), band and cup sizes, description, fabric and images. Rating and reviews are not on the product (rating and review_count come with search and category). Markets: us (default), ca and de, each in its own currency. Scavio fetches the public page on request. Returns store, country, currency, requested, id, brand, collection, name, category, class, url, new, out_of_stock, gift_card, callouts, size_labels, featured, price_range, styles [{generic_id, name, label, description, fabric, colors [{choice, name, color, title, images, badges, ingredients, sizes [{size, size1, size2, variant_id, price, original_price, price_text, original_price_text, price_type, clearance, status, available, online_units, callouts}]}]}], notes. Prices are as shown by Victoria's Secret in the market's currency: the price it asks now and the original price it shows next to a sale price. Savings are never computed. A product the site does not have is a charged 404. Usually takes 2 to 10 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: items[].id of search or category, the number in a product link, e.g. '5000000002'. Send id or url.
+            url: A product link of victoriassecret.com (items[].url of search or category); its market is read from it.
+            country: The store's market: us (default, USD), ca (CAD) or de (EUR). Prices come in that market's currency.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("victoriassecret_product", {"id": id, "url": url, "country": country}, extra)
+
+    def category(
+        self,
+        id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        brand: Optional[Literal["vs", "pink"]] = None,
+        country: Optional[Literal["us", "ca", "de"]] = None,
+        sort: Optional[Literal["recommended", "top_rated", "best_sellers", "price_desc", "price_asc", "newest", "sale"]] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        section_id: Optional[str] = None,
+        offset: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One listing of Victoria's Secret or PINK by its id or link, such as push-up bras, new arrivals or sale: its sections with their totals and up to 100 items each, the site's filters and its seven sorts; more of one section with section_id and offset. Pick brand vs (Victoria's Secret, the default) or pink (PINK). Markets: us (default), ca and de, each in its own currency. Scavio fetches the public page on request. Returns store, brand, country, currency, id, sort, filters, unmatched_filters, total, sections [{id, name, total, offset, count, next_offset, items}], facets [{id, name, options [{value, name, available, selected}]}], sorts, notes; items as in search plus color, new and callouts. Prices are as shown by Victoria's Secret in the market's currency: the price it asks now and the original price it shows next to a sale price. Savings are never computed. A listing the site does not have is a charged 404. Usually takes 2 to 10 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: A listing id as categories gives it (categories[].id), e.g. 'c7a41272-69c9-4233-88f1-b76770be9149'. Send id or url.
+            url: A listing link of victoriassecret.com (categories[].url), e.g. a push-up bras page; its market and brand are read from it.
+            brand: vs (Victoria's Secret, the default) or pink (PINK).
+            country: The store's market: us (default, USD), ca (CAD) or de (EUR). Prices come in that market's currency.
+            sort: One of recommended, top_rated, best_sellers, price_desc, price_asc, newest, sale (default recommended).
+            filters: The site's own filters: {facet id: value or [values]} from facets[].id and facets[].options[].value of an answer, e.g. {'sizes': '34D'}. Several values of one facet match any of them.
+            section_id: sections[].id of an earlier answer: more items of that section, with offset.
+            offset: With section_id: the position to start at (next_offset of that section), 0 to 5000.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("victoriassecret_category", {"id": id, "url": url, "brand": brand, "country": country, "sort": sort, "filters": filters, "section_id": section_id, "offset": offset}, extra)
+
+    def categories(
+        self,
+        *,
+        brand: Optional[Literal["vs", "pink"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The main menu of Victoria's Secret or PINK on the US store: its sections and every listing link with the id to send to category (the ids work in ca and de too, where the site carries that listing). Pick brand vs (Victoria's Secret, the default) or pink (PINK). Scavio fetches the public page on request. Returns store, brand, country, count, categories [{name, url, id, listing, children [{name, url, id, listing, group}]}], notes. Usually takes 2 to 10 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            brand: vs (Victoria's Secret, the default) or pink (PINK).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("victoriassecret_categories", {"brand": brand}, extra)
+
+    def stores(
+        self,
+        query: Optional[str] = None,
+        *,
+        latitude: Optional[float] = None,
+        longitude: Optional[float] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The Victoria's Secret and PINK stores near a US ZIP code, a place or a point, nearest first (up to 15): name, banner, address, published phone, distance in miles, map point, weekly hours, what the store carries and its services. Scavio fetches the public page on request. Returns store, country, query, latitude, longitude, origin, count, stores [{id, name, banner, address, phone, distance_miles, latitude, longitude, hours, includes, services, available, url}], notes. Usually takes 2 to 10 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: A US ZIP code or a place such as 'Chicago, IL'. Send query or latitude and longitude.
+            latitude: With longitude, instead of query, e.g. 34.0522.
+            longitude: With latitude, instead of query, e.g. -118.2437.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("victoriassecret_stores", {"query": query, "latitude": latitude, "longitude": longitude}, extra)

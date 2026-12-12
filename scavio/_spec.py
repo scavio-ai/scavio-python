@@ -76793,6 +76793,246 @@ _WALLAPOP_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-12: Victoria's Secret + PINK (victoriassecret.com: us, ca, de) ======
+# From backend src/routes/victoriassecret.ts (each OpenAPI description is the summary and each schema field
+# description the param doc; the credit sentence is the generated one) and src/lib/credit-costs.ts: 1 credit per call
+# on every endpoint. PINK is the same site: brand vs (default) or pink on search, category and categories. Markets us
+# (default, USD), ca (CAD) and de (EUR) on search, product and category; categories is the US main menu (brand only);
+# stores is US only (query, or latitude and longitude). product takes id (positional) or url (one_of; the server
+# accepts both only when they name the same product); category takes id (positional) or url (one_of; the server
+# refuses both). Usually 2 to 10 s; allow 60 s: timeout floor 60 s everywhere. The module prefix is _VS_.
+
+_VS_SITE = "Scavio fetches the public page on request."
+_VS_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_VS_TIME = "Usually takes 2 to 10 s; allow 60 s."
+_VS_MARKETS = "Markets: us (default), ca and de, each in its own currency."
+_VS_PRICES = (
+    "Prices are as shown by Victoria's Secret in the market's currency: the price it asks now "
+    "and the original price it shows next to a sale price. Savings are never computed."
+)
+_VS_TILE = (
+    "items [{id, generic_id, choice, name, collection, label, url, price, original_price, "
+    "price_text, original_price_text, multi_buy, clearance, rating, review_count, colors, image, "
+    "badges}]"
+)
+_VS_BRAND = _lit(
+    "brand",
+    ("vs", "pink"),
+    "vs (Victoria's Secret, the default) or pink (PINK).",
+)
+_VS_COUNTRY = _lit(
+    "country",
+    ("us", "ca", "de"),
+    "The store's market: us (default, USD), ca (CAD) or de (EUR). Prices come in that market's "
+    "currency.",
+)
+_VS_FILTERS = Param(
+    "filters",
+    "Optional[dict[str, Union[str, list[str]]]]",
+    doc=(
+        "The site's own filters: {facet id: value or [values]} from facets[].id and "
+        "facets[].options[].value of an answer, e.g. {'sizes': '34D'}. Several values of one "
+        "facet match any of them."
+    ),
+)
+
+_VICTORIASSECRET_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="victoriassecret_search",
+        namespace="victoriassecret",
+        method="search",
+        http="POST",
+        path="/api/v1/victoriassecret/search",
+        summary=(
+            "What Victoria's Secret (victoriassecret.com) finds for the words typed, for "
+            "Victoria's Secret or PINK: up to 100 items a page with the site's total, rating and "
+            "review count, its filters with counts (category, size, style, price, sub-brand, "
+            "collection, lining, color, rating) and its five sorts. Pick brand vs (Victoria's "
+            f"Secret, the default) or pink (PINK). {_VS_MARKETS} {_VS_SITE} Returns store, brand, "
+            "country, currency, query, sort, filters, unmatched_filters, total, count, "
+            f"next_page_token, has_more, {_VS_TILE}, facets [{{id, name, options [{{value, name, "
+            f"count, selected}}]}}], sorts, notes. {_VS_PRICES} In ca and de a price sort follows "
+            f"the site's US prices (the answer says so). {_VS_TIME} {_VS_BILL}"
+        ),
+        params=(
+            _req("query", "Words typed into the site's search box, e.g. push up bra."),
+            _VS_BRAND,
+            _VS_COUNTRY,
+            _lit(
+                "sort",
+                ("relevance", "price_desc", "price_asc", "rating", "newest"),
+                "One of relevance, price_desc, price_asc, rating, newest (default: the site's own "
+                "relevance).",
+            ),
+            _VS_FILTERS,
+            _str(
+                "page_token",
+                "next_page_token of the previous answer, for the next page (same query, brand, "
+                "country, sort and filters).",
+            ),
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="victoriassecret_product",
+        namespace="victoriassecret",
+        method="product",
+        http="POST",
+        path="/api/v1/victoriassecret/product",
+        summary=(
+            "One product of Victoria's Secret or PINK by its id or link: every style, color and "
+            "size with the price asked now, the original price during a sale, the site's status "
+            "and availability per size, the size's online stock figure as the site's data carries "
+            "it, the site's own callouts (e.g. bought in the last day, only a few left), band and "
+            "cup sizes, description, fabric and images. Rating and reviews are not on the product "
+            "(rating and review_count come with search and category). "
+            f"{_VS_MARKETS} {_VS_SITE} Returns store, country, currency, requested, id, brand, "
+            "collection, name, category, class, url, new, out_of_stock, gift_card, callouts, "
+            "size_labels, featured, price_range, styles [{generic_id, name, label, description, "
+            "fabric, colors [{choice, name, color, title, images, badges, ingredients, sizes "
+            "[{size, size1, size2, variant_id, price, original_price, price_text, "
+            "original_price_text, price_type, clearance, status, available, online_units, "
+            f"callouts}}]}}]}}], notes. {_VS_PRICES} A product the site does not have is a charged "
+            f"404. {_VS_TIME} {_VS_BILL}"
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc=(
+                    "items[].id of search or category, the number in a product link, e.g. "
+                    "'5000000002'. Send id or url."
+                ),
+            ),
+            _str(
+                "url",
+                "A product link of victoriassecret.com (items[].url of search or category); its "
+                "market is read from it.",
+            ),
+            _VS_COUNTRY,
+        ),
+        one_of=(("id", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="victoriassecret_category",
+        namespace="victoriassecret",
+        method="category",
+        http="POST",
+        path="/api/v1/victoriassecret/category",
+        summary=(
+            "One listing of Victoria's Secret or PINK by its id or link, such as push-up bras, "
+            "new arrivals or sale: its sections with their totals and up to 100 items each, the "
+            "site's filters and its seven sorts; more of one section with section_id and offset. "
+            "Pick brand vs (Victoria's Secret, the default) or pink (PINK). "
+            f"{_VS_MARKETS} {_VS_SITE} Returns store, brand, country, currency, id, sort, "
+            "filters, unmatched_filters, total, sections [{id, name, total, offset, count, "
+            "next_offset, items}], facets [{id, name, options [{value, name, available, "
+            "selected}]}], sorts, notes; items as in search plus color, new and callouts. "
+            f"{_VS_PRICES} A listing the site does not have is a charged 404. {_VS_TIME} "
+            f"{_VS_BILL}"
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A listing id as categories gives it (categories[].id), e.g. "
+                    "'c7a41272-69c9-4233-88f1-b76770be9149'. Send id or url."
+                ),
+            ),
+            _str(
+                "url",
+                "A listing link of victoriassecret.com (categories[].url), e.g. a push-up bras "
+                "page; its market and brand are read from it.",
+            ),
+            _VS_BRAND,
+            _VS_COUNTRY,
+            _lit(
+                "sort",
+                (
+                    "recommended",
+                    "top_rated",
+                    "best_sellers",
+                    "price_desc",
+                    "price_asc",
+                    "newest",
+                    "sale",
+                ),
+                "One of recommended, top_rated, best_sellers, price_desc, price_asc, newest, sale "
+                "(default recommended).",
+            ),
+            _VS_FILTERS,
+            _str(
+                "section_id",
+                "sections[].id of an earlier answer: more items of that section, with offset.",
+            ),
+            _int(
+                "offset",
+                "With section_id: the position to start at (next_offset of that section), 0 to "
+                "5000.",
+            ),
+        ),
+        one_of=(("id", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="victoriassecret_categories",
+        namespace="victoriassecret",
+        method="categories",
+        http="POST",
+        path="/api/v1/victoriassecret/categories",
+        summary=(
+            "The main menu of Victoria's Secret or PINK on the US store: its sections and every "
+            "listing link with the id to send to category (the ids work in ca and de too, where "
+            "the site carries that listing). Pick brand vs (Victoria's Secret, the default) or "
+            f"pink (PINK). {_VS_SITE} Returns store, brand, country, count, categories [{{name, "
+            "url, id, listing, children [{name, url, id, listing, group}]}], notes. "
+            f"{_VS_TIME} {_VS_BILL}"
+        ),
+        params=(_VS_BRAND,),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="victoriassecret_stores",
+        namespace="victoriassecret",
+        method="stores",
+        http="POST",
+        path="/api/v1/victoriassecret/stores",
+        summary=(
+            "The Victoria's Secret and PINK stores near a US ZIP code, a place or a point, "
+            "nearest first (up to 15): name, banner, address, published phone, distance in miles, "
+            "map point, weekly hours, what the store carries and its services. "
+            f"{_VS_SITE} Returns store, country, query, latitude, longitude, origin, count, "
+            "stores [{id, name, banner, address, phone, distance_miles, latitude, longitude, "
+            f"hours, includes, services, available, url}}], notes. {_VS_TIME} {_VS_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A US ZIP code or a place such as 'Chicago, IL'. Send query or latitude and "
+                    "longitude."
+                ),
+            ),
+            _float("latitude", "With longitude, instead of query, e.g. 34.0522."),
+            _float("longitude", "With latitude, instead of query, e.g. -118.2437."),
+        ),
+        one_of=(("query", "latitude"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -94519,6 +94759,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_POKEMONCENTER_ENDPOINTS,
     *_SUBITO_ENDPOINTS,
     *_WALLAPOP_ENDPOINTS,
+    *_VICTORIASSECRET_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -101610,6 +101851,7 @@ NAMESPACES: tuple[str, ...] = (
     "pokemoncenter",
     "subito",
     "wallapop",
+    "victoriassecret",
 )
 
 

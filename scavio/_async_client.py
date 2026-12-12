@@ -267,6 +267,7 @@ from ._namespaces_async import (
     _AsyncVeepeeNamespace,
     _AsyncVestiaireNamespace,
     _AsyncVevorNamespace,
+    _AsyncVictoriassecretNamespace,
     _AsyncVintedNamespace,
     _AsyncVrboNamespace,
     _AsyncWalgreensNamespace,
@@ -618,6 +619,7 @@ class AsyncScavioClient:
         self.pokemoncenter = _AsyncPokemoncenterNamespace(self)
         self.subito = _AsyncSubitoNamespace(self)
         self.wallapop = _AsyncWallapopNamespace(self)
+        self.victoriassecret = _AsyncVictoriassecretNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

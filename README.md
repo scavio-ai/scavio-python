@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 294 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, Pokémon Center, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 295 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, Pokémon Center, Victoria's Secret, PINK, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 294 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 295 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -221,6 +221,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Pokémon Center Search, Categories and Products (4 endpoints) | Yes | No | No | No |
 | Subito.it Classifieds Search, Ads, Categories and Shops, Italy (4 endpoints) | Yes | No | No | No |
 | Wallapop Search, Items, Categories, Seller Listings and Reviews, Spain, Italy and Portugal (5 endpoints) | Yes | No | No | No |
+| Victoria's Secret and PINK Search, Products, Categories and Stores, US, Canada and Germany (5 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -14978,6 +14979,96 @@ Otros. A car seller's first page held 40 listings, led by an Audi A1 at
 10,900 EUR. Failed calls and refused inputs are not charged; a
 not-found is charged.
 
+### 249. Lingerie and apparel -- Victoria's Secret and PINK search, products, categories and stores
+
+Victoria's Secret and PINK, on one namespace: PINK is the same site
+(victoriassecret.com), chosen with `brand` `vs` (Victoria's Secret, the
+default) or `pink` on `search`, `category` and `categories`. Scavio
+fetches the public page on request. `country` picks the market on
+`search`, `product` and `category`: `us` (the default, USD), `ca`
+(CAD) or `de` (EUR); the UK store is run separately and is not
+offered. `search` takes the words typed into the site's search box and
+gives up to 100 items a page with the site's total, each item's rating
+and review count, the site's filters with their counts in `facets`
+(category, size, style, price, sub-brand, collection, lining, color,
+rating) and its five sorts (`relevance`, the default, `price_desc`,
+`price_asc`, `rating`, `newest`); in `ca` and `de` a price sort follows
+the site's US prices, and the answer says so. Send `filters` as a dict
+of `facets[].id` to one `facets[].options[].value` or a list of them,
+exactly as returned (for example `{"sizes": "34D"}`); several values of
+one facet match any of them, and a value the site did not apply comes
+back in `unmatched_filters`. For the next page send `next_page_token`
+back as `page_token` with the same query, brand, country, sort and
+filters. `product` by `id` (the number in a product link) or link gives
+every style, color and size with the price asked now and the original
+price shown next to a sale price, the site's status and availability
+per size, the size's online stock figure as the site's data carries it
+(`online_units`), the site's own callouts as its text, the band and cup
+size labels, description, fabric and images; rating and review count
+come with `search` and `category`, not with the product. `category` by
+`id` (from `categories`) or a listing link gives the listing's sections
+with their totals and up to 100 items each, the site's filters and its
+seven sorts (`recommended`, the default, `top_rated`, `best_sellers`,
+`price_desc`, `price_asc`, `newest`, `sale`); more of one section with
+`section_id` and `offset` (that section's `next_offset`). `categories`
+gives the main menu of the US store with the listing ids, which work
+in `ca` and `de` too where the site carries the listing. `stores` gives
+the 15 nearest stores to a US ZIP code, a place such as "Chicago, IL"
+or `latitude` / `longitude`, with banner, address, weekly hours, what
+the store carries, its services, the published store phone and the
+distance in miles. Prices are as shown by Victoria's Secret in the
+market's currency; savings are never computed. Privacy: the names and
+measurements of the models shown with a product are never returned.
+Not offered: review text, the UK store, store stock, delivery dates
+and the menus of `ca` and `de`. Namespace `victoriassecret`, 5
+endpoints: `search`, `product`, `category`, `categories`, `stores`.
+Credits: 1 per call. Calls usually take 2 to 10 s: the request timeout
+is raised to at least 60s, and a longer one is never lowered. See the
+[Victoria's Secret API
+page](https://scavio.dev/victoriassecret-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/victoriassecret-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+vs = client.victoriassecret
+found = vs.search("hoodie", brand="pink", sort="price_asc")["data"]
+print(found["total"], found["count"], [f["id"] for f in found["facets"]])
+for item in found["items"][:3]:
+    print(item["id"], item["name"], item["price"], item["original_price"], item["rating"], item["review_count"], item["badges"])
+more = vs.search("hoodie", brand="pink", sort="price_asc", page_token=found["next_page_token"])["data"]
+bra = vs.product("5000000002")["data"]
+print(bra["name"], bra["collection"], bra["price_range"], bra["callouts"], bra["size_labels"])
+for style in bra["styles"][:2]:
+    for color in style["colors"][:2]:
+        print(style["name"], color["name"], [(s["size"], s["price"], s["status"], s["online_units"]) for s in color["sizes"][:3]])
+menu = vs.categories(brand="pink")["data"]
+print(menu["count"], [(c["name"], c["id"]) for c in menu["categories"]])
+push_up = vs.category("c7a41272-69c9-4233-88f1-b76770be9149", filters={"subbrand": "Body by Victoria"})["data"]
+print(push_up["total"], [(s["id"], s["name"], s["total"], s["next_offset"]) for s in push_up["sections"]])
+near = vs.stores("10001")["data"]
+print(near["count"], [(s["name"], s["banner"], s["distance_miles"], s["services"]) for s in near["stores"][:3]])
+```
+
+Captured on December 12, 2026 on the US store: PINK "hoodie" by price,
+low to high, held 168 items, 100 on the first page with a next page to
+follow and 8 filters, from the PINK Hoodie Keychain Charm at $11.97
+(original price $19.95) to the Relay Full-Zip Hoodie at $39.99. Product
+5000000002, the High-Shine Lightly Lined Full-Coverage Bra (Body by
+Victoria), listed 9 styles, 43 colors and 1,094 sizes from $24.99 to
+$43.99, with the site's callout "4k+ bought in the last day"; size 32B
+of one color read $32.97 (original price $54.95), available, with an
+online stock figure of 114. The PINK menu held 11 sections and 203
+entries, from "40% OFF EVERYTHING" to "SALE". The push-up bras listing
+filtered to Body by Victoria held 34 items in 3 sections, led by the
+Perfect Shape High-Shine Push-Up Bra at $32.97, rated 4.71 from 2,296
+reviews. Near ZIP 10001 the store finder listed 15 stores, the nearest
+"34th St & 7th Ave" (Victoria's Secret & PINK) at 0.5 miles, offering
+bra fitting. Failed calls and refused inputs are not charged; a
+not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -15313,6 +15404,7 @@ Scavio works with popular AI/LLM frameworks:
 | Pokémon Center (`pokemoncenter`) | `search`, `category`, `categories`, `product`; Pokémon Center's online stores: `country` `us` (the default, USD), `ca` (CAD), `gb` (GBP), `au` (AUD), `nz` (NZD) or `de` (EUR, German, or English with `language` `en`); prices and list prices as shown by Pokémon Center, savings never computed; `search` and `category` (by `slug` or `url`) 32 a page, up to 100 pages, with the store's total and `in_stock_total`, sorts `relevance`, `price_asc`, `price_desc`, `newest` and `best_selling`, `filters` one value each and `min_price` / `max_price`; `categories` the main menu; `product` by `id` or `url` with the store's availability word, quantity limit, release date, pre-order, its own flags and each size or color; an uncharged 503 (a queue) means try again later; no unit counts, reviews, suggestions or stores | 1 each; `category` on `us` 2 |
 | Subito.it (`subito`) | `search`, `ad`, `categories`, `shop`; Subito.it, Italy's classifieds site, Italy only, EUR, values in Italian; asking prices as shown by Subito, savings never computed; `search` by words (optional), `category`, `ad_type` (`for_sale`, `wanted`, `free`, `rent`, `holiday_rent`) and place (`region`, `province`, `town`), 30 a page, up to 500 pages, Subito's sorts (vehicle sorts on `auto` only), `shippable_only`, `urgent_only`, `title_only` and `min_price` / `max_price`; a category, ad type or place Subito does not have is a charged 404, a filter it does not apply an uncharged 502; `ad` by `id` or `url` with attributes, Subito's shipping options and costs as shown and `payment_on_subito`; `categories` Subito's menu; `shop` by `shop_id` or `url`, 30 a page, `newest` or `price_asc`, `category_id`, no words; private sellers as a user id only, businesses with business name and shop id; phones and emails in ad text replaced; no radius search, category-specific filters, seller ratings or profiles | 1 each |
 | Wallapop (`wallapop`) | `search`, `item`, `categories`, `seller_items`, `seller_reviews`; Wallapop, the second-hand marketplace of Spain, Italy and Portugal: `country` `es` (the default), `it` or `pt`, EUR, text in each site's language; asking prices as shown by Wallapop, savings never computed; `search` by words and / or `category_id` (`subcategory_id`), place by main `city` or `latitude` / `longitude` with `distance_km` (no place = the market's main city; without `distance_km` listings from other markets are mixed in), 40 a page, sorts `relevance`, `newest`, `closest`, `price_asc`, `price_desc`, `min_price` / `max_price`, `condition`, `shippable_only`, `posted_within`, no total count, `next_page` (with `country` only, lasts about a day); `item` by `slug`, `id` or `url` with attributes, flags, views and favourites as shown, delivery options and days, city and postal code; `categories` the tree; `seller_items` by `user_id` with `next_page`; `seller_reviews` by `user_id`, newest first, 40 a page, never the reviewer; sellers as a user id with the site's flags only (a professional's shop name kept); phones and emails in text replaced; no seller profiles, saved searches, chat or filters list | 1 each |
+| Victoria's Secret (`victoriassecret`) | `search`, `product`, `category`, `categories`, `stores`; victoriassecret.com, Victoria's Secret and PINK on one site: `brand` `vs` (the default) or `pink` on `search`, `category` and `categories`; `country` `us` (the default, USD), `ca` (CAD) or `de` (EUR) on `search`, `product` and `category`; prices as shown by Victoria's Secret, savings never computed; `search` 100 a page with the site's total, rating and review count, `facets` with counts, `filters` as a dict of `facets[].id` to a value or a list (`unmatched_filters` for values the site did not apply), sorts `relevance`, `price_desc`, `price_asc`, `rating`, `newest` (in `ca` and `de` a price sort follows the US prices), `page_token` from `next_page_token`; `product` by `id` or `url` with every style, color and size, price and original price, status, availability and the site's online stock figure per size, callouts, band and cup sizes, description and fabric (no rating); `category` by `id` or `url`, sections with totals and up to 100 items each, `section_id` + `offset` for more, seven sorts; `categories` the US main menu with listing ids (they work in `ca` and `de`); `stores` the 15 nearest to a US ZIP, place or `latitude` / `longitude`; models' names and measurements never returned; no review text, UK store, store stock or delivery dates | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -15361,6 +15453,18 @@ for field-level details.
   id with the site's own flags only; phone numbers and emails in text
   are replaced. The request timeout is raised to at least 60s on every
   `wallapop` endpoint.
+- **New namespace** (sync and async), 5 endpoints: `victoriassecret`
+  (Victoria's Secret and PINK: search, product, category, categories,
+  stores; 1 credit each). PINK is the same site, picked with `brand`
+  `pink` (`vs`, the default, is Victoria's Secret). Markets `us` (USD),
+  `ca` (CAD) and `de` (EUR). `search` gives 100 items a page with the
+  site's total, ratings, filters and sorts; `product` by id or link
+  gives every style, color and size with its price, original price,
+  status and the site's online stock figure; `category` gives a
+  listing's sections, up to 100 items each; `categories` is the US main
+  menu; `stores` gives the 15 nearest stores to a US place. Prices as
+  shown by Victoria's Secret. The request timeout is raised to at
+  least 60s on every `victoriassecret` endpoint.
 - No other method changed.
 
 ### Changed in 0.123.0

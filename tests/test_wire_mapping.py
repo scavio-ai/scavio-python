@@ -29793,3 +29793,233 @@ def test_wallapop_docstrings_state_the_credits(module):
     for method in WAL:
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
+
+
+# --- 2026-12-12: victoriassecret (Victoria's Secret + PINK, us / ca / de) ---
+
+VS = ("search", "product", "category", "categories", "stores")
+
+
+def test_victoriassecret_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 60 s floor, normal retries and descriptive copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "victoriassecret"}
+    assert sorted(eps) == sorted(VS)
+    for method, ep in eps.items():
+        assert ep.key == f"victoriassecret_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/victoriassecret/{method}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == 60.0, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        one_of = {
+            "product": (("id", "url"),),
+            "category": (("id", "url"),),
+            "stores": (("query", "latitude"),),
+        }.get(method, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|track\w*|monitor\w*|resale|resell\w*|flip\w*|"
+            r"notif\w*|browser|official|affiliat\w*|cheap\w*|real[- ]time|live|upstream|mining|"
+            r"timeout|https?|largest|models?|measurements?|restock\w*|drops?)\b"
+        )
+        assert not re.search(banned, text), ep.key
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert "usually takes 2 to 10 s; allow 60 s." in text, ep.key
+        assert "failed calls and refused inputs are not charged; a not-found is charged" in text
+    for method in ("search", "product", "category"):
+        summary = eps[method].summary
+        assert "Markets: us (default), ca and de, each in its own currency." in summary, method
+        assert "Prices are as shown by Victoria's Secret in the market's currency" in summary
+        assert "Savings are never computed." in summary, method
+    for method in ("search", "category", "categories"):
+        summary = eps[method].summary
+        assert "Pick brand vs (Victoria's Secret, the default) or pink (PINK)." in summary
+    assert "a price sort follows the site's US prices" in eps["search"].summary
+    assert "badges}], facets [{id, name, options [{value, name, count, selected}]}]" in (
+        eps["search"].summary
+    )
+    assert "online_units, callouts}]}]}], notes" in eps["product"].summary
+    assert "Rating and reviews are not on the product" in eps["product"].summary
+    assert "A product the site does not have is a charged 404." in eps["product"].summary
+    assert "A listing the site does not have is a charged 404." in eps["category"].summary
+    assert "children [{name, url, id, listing, group}]}], notes" in eps["categories"].summary
+    assert "on the US store" in eps["categories"].summary
+    assert "available, url}], notes" in eps["stores"].summary
+    assert "nearest first (up to 15)" in eps["stores"].summary
+
+
+def test_victoriassecret_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "victoriassecret"}
+    brand = 'Optional[Literal["vs", "pink"]]'
+    country = 'Optional[Literal["us", "ca", "de"]]'
+    filters = "Optional[dict[str, Union[str, list[str]]]]"
+    want = {
+        "search": {
+            "query": "str",
+            "brand": brand,
+            "country": country,
+            "sort": (
+                'Optional[Literal["relevance", "price_desc", "price_asc", "rating", "newest"]]'
+            ),
+            "filters": filters,
+            "page_token": "Optional[str]",
+        },
+        "product": {"id": "Optional[Union[str, int]]", "url": "Optional[str]", "country": country},
+        "category": {
+            "id": "Optional[str]",
+            "url": "Optional[str]",
+            "brand": brand,
+            "country": country,
+            "sort": (
+                'Optional[Literal["recommended", "top_rated", "best_sellers", "price_desc", '
+                '"price_asc", "newest", "sale"]]'
+            ),
+            "filters": filters,
+            "section_id": "Optional[str]",
+            "offset": "Optional[int]",
+        },
+        "categories": {"brand": brand},
+        "stores": {
+            "query": "Optional[str]",
+            "latitude": "Optional[float]",
+            "longitude": "Optional[float]",
+        },
+    }
+    positional = {"product": ["id"], "category": ["id"], "stores": ["query"]}
+    required = {"search": ["query"]}
+    assert set(want) == set(VS)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert all(p.wire_field == p.name for p in ep.params), method
+        assert [p.name for p in ep.required_params] == required.get(method, []), method
+        assert [p.name for p in ep.positional_optional_params] == positional.get(method, [])
+
+
+VS_PRODUCT = "https://www.victoriassecret.com/us/vs/bras-catalog/5000000002"
+VS_LISTING = "https://www.victoriassecret.com/us/vs/bras/push-up"
+VS_PUSH_UP = "c7a41272-69c9-4233-88f1-b76770be9149"
+VS_SECTION = "e5f542bf-1d9c-432b-a261-dc392439cc2a"
+VS_TOKEN = "QCj7uobKwm73vuD8q7_f_AxH_jDOQ7AjZjEIcqR7bCyL5vqzAyz2b9G8MsSjZBEP6mi3g41Pq2HI7gBC" * 4
+VS_WIRE = [
+    (
+        "search",
+        ("hoodie",),
+        {"brand": "pink", "sort": "price_asc"},
+        {"query": "hoodie", "brand": "pink", "sort": "price_asc"},
+    ),
+    (
+        "search",
+        ("push up bra",),
+        {"country": "ca", "filters": {"sizes": "34D", "brand": ["Body by Victoria", "Adore Me"]}},
+        {
+            "query": "push up bra",
+            "country": "ca",
+            "filters": {"sizes": "34D", "brand": ["Body by Victoria", "Adore Me"]},
+        },
+    ),
+    (
+        "search",
+        ("hoodie",),
+        {"brand": "pink", "sort": "price_asc", "page_token": VS_TOKEN},
+        {"query": "hoodie", "brand": "pink", "sort": "price_asc", "page_token": VS_TOKEN},
+    ),
+    ("product", ("5000000002",), {}, {"id": "5000000002"}),
+    ("product", (5000000002,), {"country": "de"}, {"id": 5000000002, "country": "de"}),
+    ("product", (), {"url": VS_PRODUCT}, {"url": VS_PRODUCT}),
+    ("category", (VS_PUSH_UP,), {}, {"id": VS_PUSH_UP}),
+    (
+        "category",
+        (VS_PUSH_UP,),
+        {"sort": "top_rated", "filters": {"subbrand": "Body by Victoria"}, "country": "de"},
+        {
+            "id": VS_PUSH_UP,
+            "sort": "top_rated",
+            "filters": {"subbrand": "Body by Victoria"},
+            "country": "de",
+        },
+    ),
+    (
+        "category",
+        (VS_PUSH_UP,),
+        {"section_id": VS_SECTION, "offset": 100},
+        {"id": VS_PUSH_UP, "section_id": VS_SECTION, "offset": 100},
+    ),
+    ("category", (), {"url": VS_LISTING, "brand": "vs"}, {"url": VS_LISTING, "brand": "vs"}),
+    ("categories", (), {}, {}),
+    ("categories", (), {"brand": "pink"}, {"brand": "pink"}),
+    ("stores", ("10001",), {}, {"query": "10001"}),
+    ("stores", ("Chicago, IL",), {}, {"query": "Chicago, IL"}),
+    (
+        "stores",
+        (),
+        {"latitude": 34.0522, "longitude": -118.2437},
+        {"latitude": 34.0522, "longitude": -118.2437},
+    ),
+]
+
+
+def test_victoriassecret_every_endpoint_has_a_wire_case():
+    assert {row[0] for row in VS_WIRE} == set(VS)
+
+
+@pytest.mark.parametrize(("own", "sent"), [(None, 60.0), (10.0, 60.0), (300.0, 300.0)])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), VS_WIRE)
+def test_victoriassecret_wire(method, args, kwargs, body, own, sent, monkeypatch):
+    """Body on the wire, sync and async; the 60 s floor never lowers a longer timeout."""
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    config = {} if own is None else {"timeout": own}
+    getattr(ScavioClient(api_key="sk_test", **config).victoriassecret, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.victoriassecret, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/victoriassecret/{method}", body, sent)] * 2
+
+
+def test_victoriassecret_signatures():
+    vs = ScavioClient(api_key="sk_test").victoriassecret
+    with pytest.raises(TypeError):
+        vs.search()  # query is required
+    with pytest.raises(TypeError):
+        vs.search("bra", "pink")  # brand is keyword-only
+    with pytest.raises(TypeError):
+        vs.product("5000000002", "de")  # country is keyword-only
+    with pytest.raises(TypeError):
+        vs.categories("pink")  # brand is keyword-only
+    with pytest.raises(TypeError):
+        vs.stores("10001", 34.0)  # latitude is keyword-only
+    with pytest.raises(ScavioError, match="id or url"):
+        vs.product()
+    with pytest.raises(ScavioError, match="id or url"):
+        vs.category(brand="pink")
+    with pytest.raises(ScavioError, match="query or latitude"):
+        vs.stores()
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_victoriassecret_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_VictoriassecretNamespace", None) or mod._AsyncVictoriassecretNamespace
+    for method in VS:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
