@@ -78299,7 +78299,7 @@ _MSI_ENDPOINTS: tuple[Endpoint, ...] = (
 
 # ====== 2026-12-12: Overclockers UK (www.overclockers.co.uk, UK) ======
 # From backend src/routes/overclockers.ts (each OpenAPI description is the summary and each schema field description
-# the param doc; the credit sentence is the generated one), src/lib/search-providers/scrapedo-overclockers.ts (input
+# the param doc; the credit sentence is the generated one), the backend Overclockers input module (input
 # rules) and src/lib/credit-costs.ts: 1 credit per call on every endpoint. The UK store only (GBP including VAT); the
 # route takes no country. search needs query (positional); search and category take filters (an object of facet id to
 # a value or a list: up to 6 facets, 10 values each), price_min / price_max in GBP, promotion, eight sorts and page (up
@@ -78530,7 +78530,7 @@ _OC_ENDPOINTS: tuple[Endpoint, ...] = (
 
 # ====== 2026-12-12: Michael Kors (michaelkors.com and its country shops: us, ca, gb, de, fr) ======
 # From backend src/routes/michaelkors.ts (each OpenAPI description is the summary and each schema field description
-# the param doc; the credit sentence is the generated one), src/lib/search-providers/scrapedo-michaelkors.ts (input
+# the param doc; the credit sentence is the generated one), the backend Michael Kors input module (input
 # rules) and src/lib/credit-costs.ts: 1 credit per call on every endpoint. Shops via country + language: us (en, es),
 # ca (en, fr), gb, de, fr; default us in English, each in its own language and currency. search needs query
 # (positional); search and category take filters (facet id to a value or a list: up to 6 facets, 10 values each),
