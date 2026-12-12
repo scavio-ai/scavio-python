@@ -31616,3 +31616,249 @@ def test_overclockers_docstrings_state_the_credits(module):
     for method in OC:
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
+
+
+# --- 2026-12-12: michaelkors (Michael Kors, michaelkors.com: us, ca, gb, de, fr) ---
+
+MK = ("search", "category", "product")
+MK_SORTS = (
+    "relevance",
+    "best_matches",
+    "featured",
+    "new_arrivals",
+    "price_asc",
+    "price_desc",
+    "top_rated",
+)
+MK_SORT = "Optional[Literal[" + ", ".join(f'"{s}"' for s in MK_SORTS) + "]]"
+MK_FILTERS = "Optional[dict[str, Union[str, list[str]]]]"
+MK_COUNTRY = 'Optional[Literal["us", "ca", "gb", "de", "fr"]]'
+MK_LANGUAGE = 'Optional[Literal["en", "es", "fr", "de"]]'
+
+
+def test_michaelkors_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 60 s floor, normal retries and descriptive copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "michaelkors"}
+    assert sorted(eps) == sorted(MK)
+    for method, ep in eps.items():
+        assert ep.key == f"michaelkors_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/michaelkors/{method}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == 60.0, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        one_of = {"category": (("id", "url"),), "product": (("id", "url"),)}.get(method, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|track\w*|monitoring|resale|resell\w*|flip\w*|"
+            r"browser|official|affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|upstream|"
+            r"mining|timeout|largest|restock\w*|drops?|third-party|reviewer\w*|michaels)\b"
+        )
+        assert not re.search(banned, text), ep.key
+        assert "scavio fetches the public page on request." in text, ep.key
+        # the backend TIME const, verbatim
+        assert "usually 2 to 10 s (the gb, de and fr shops up to 20 s); allow 60 s." in text
+        assert "failed calls and refused inputs are not charged; a not-found is charged" in text
+        assert "Prices are as shown by Michael Kors in the shop's currency" in ep.summary
+        assert "Scavio never computes a saving." in ep.summary
+    shops = "Shops: us (en, es), ca (en, fr), gb, de, fr; default us"
+    assert shops in eps["search"].summary
+    assert shops in eps["product"].summary
+    assert shops not in eps["category"].summary
+    assert "For gb, de and fr use search." in eps["category"].summary
+    row = (
+        "items [{id, style_id, name, brand_line, url, image, price, price_max, price_text, "
+        "was_price, was_price_text, discount_text, promotions, colors [{id, name}]}]"
+    )
+    assert row in eps["search"].summary
+    assert row in eps["category"].summary
+    tail = "facets [{id, name, options [{value, name, group, count, selected}]}], sorts, notes"
+    assert tail in eps["search"].summary
+    assert tail in eps["category"].summary
+    assert "requested, category_id, title," in eps["category"].summary
+    assert "A category the shop does not have is a charged 404." in eps["category"].summary
+    assert "requested, unmatched, product {id, style_id, type," in eps["product"].summary
+    assert "rating {average, count}}, notes" in eps["product"].summary
+    assert "A product the shop does not have is a charged 404." in eps["product"].summary
+
+
+def test_michaelkors_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "michaelkors"}
+    listing = {
+        "sort": MK_SORT,
+        "filters": MK_FILTERS,
+        "price_min": "Optional[float]",
+        "price_max": "Optional[float]",
+        "page": "Optional[int]",
+        "page_size": "Optional[int]",
+    }
+    want = {
+        "search": {"query": "str", "country": MK_COUNTRY, "language": MK_LANGUAGE, **listing},
+        "category": {
+            "id": "Optional[str]",
+            "url": "Optional[str]",
+            "country": 'Optional[Literal["us", "ca"]]',
+            "language": 'Optional[Literal["en", "es", "fr"]]',
+            **listing,
+        },
+        "product": {
+            "id": "Optional[str]",
+            "url": "Optional[str]",
+            "color": "Optional[str]",
+            "size": "Optional[str]",
+            "country": MK_COUNTRY,
+            "language": MK_LANGUAGE,
+        },
+    }
+    required = {"search": ["query"]}
+    positional = {"category": ["id"], "product": ["id"]}
+    assert set(want) == set(MK)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert all(p.wire_field == p.name for p in ep.params), method
+        assert [p.name for p in ep.required_params] == required.get(method, []), method
+        assert [p.name for p in ep.positional_optional_params] == positional.get(method, [])
+
+
+def test_michaelkors_is_not_michaels():
+    """Michael Kors and Michaels (the craft stores) stay two namespaces with their own paths."""
+    from scavio._spec import NAMESPACES
+
+    assert "michaelkors" in NAMESPACES and "michaels" in NAMESPACES
+    client = ScavioClient(api_key="sk_test")
+    assert type(client.michaelkors).__name__ == "_MichaelkorsNamespace"
+    assert type(client.michaels).__name__ == "_MichaelsNamespace"
+    for ep in ENDPOINTS.values():
+        if ep.namespace == "michaels":
+            assert not ep.path.startswith("/api/v1/michaelkors/"), ep.key
+
+
+MK_CATEGORY = "https://www.michaelkors.com/women/handbags/crossbody-bags/"
+MK_PRODUCT = (
+    "https://www.michaelkors.com/voyager-large-color-block-signature-logo-tote-bag/35S5SV6T7B.html"
+)
+MK_WIRE = [
+    (
+        "search",
+        ("crossbody",),
+        {"sort": "price_asc"},
+        {"query": "crossbody", "sort": "price_asc"},
+    ),
+    (
+        "search",
+        ("tote",),
+        {
+            "country": "ca",
+            "language": "fr",
+            "filters": {"color_family_label": ["Black", "Brown"], "gender": "female"},
+            "price_min": 100,
+            "price_max": 299.5,
+            "page": 2,
+            "page_size": 48,
+        },
+        {
+            "query": "tote",
+            "country": "ca",
+            "language": "fr",
+            "filters": {"color_family_label": ["Black", "Brown"], "gender": "female"},
+            "price_min": 100,
+            "price_max": 299.5,
+            "page": 2,
+            "page_size": 48,
+        },
+    ),
+    ("search", ("handtasche",), {"country": "de"}, {"query": "handtasche", "country": "de"}),
+    (
+        "category",
+        (),
+        {"url": MK_CATEGORY, "filters": {"color_family_label": "Black"}},
+        {"url": MK_CATEGORY, "filters": {"color_family_label": "Black"}},
+    ),
+    (
+        "category",
+        ("womens-crossbody-bags",),
+        {"country": "us", "language": "es", "sort": "new_arrivals", "page": 3},
+        {
+            "id": "womens-crossbody-bags",
+            "country": "us",
+            "language": "es",
+            "sort": "new_arrivals",
+            "page": 3,
+        },
+    ),
+    ("product", ("35S5SV6T7B_1596",), {}, {"id": "35S5SV6T7B_1596"}),
+    (
+        "product",
+        ("35S5SV6T7B",),
+        {"color": "2615", "size": "7_dot_5", "country": "gb"},
+        {"id": "35S5SV6T7B", "color": "2615", "size": "7_dot_5", "country": "gb"},
+    ),
+    ("product", (), {"url": MK_PRODUCT}, {"url": MK_PRODUCT}),
+]
+
+
+def test_michaelkors_every_endpoint_has_a_wire_case():
+    assert {row[0] for row in MK_WIRE} == set(MK)
+
+
+@pytest.mark.parametrize(("own", "sent"), [(None, 60.0), (10.0, 60.0), (300.0, 300.0)])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), MK_WIRE)
+def test_michaelkors_wire(method, args, kwargs, body, own, sent, monkeypatch):
+    """Body on the wire, sync and async; the 60 s floor never lowers a longer timeout."""
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    config = {} if own is None else {"timeout": own}
+    getattr(ScavioClient(api_key="sk_test", **config).michaelkors, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.michaelkors, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/michaelkors/{method}", body, sent)] * 2
+
+
+def test_michaelkors_signatures():
+    mk = ScavioClient(api_key="sk_test").michaelkors
+    with pytest.raises(TypeError):
+        mk.search("crossbody", "us")  # country is keyword-only
+    with pytest.raises(TypeError):
+        mk.search(sort="price_asc")  # query is required
+    with pytest.raises(TypeError):
+        mk.category("womens-crossbody-bags", MK_CATEGORY)  # url is keyword-only
+    with pytest.raises(TypeError):
+        mk.product("35S5SV6T7B", "2615")  # color is keyword-only
+    with pytest.raises(ScavioError, match="id or url"):
+        mk.category()
+    with pytest.raises(ScavioError, match="id or url"):
+        mk.category(country="ca", language="fr")
+    with pytest.raises(ScavioError, match="id or url"):
+        mk.product()
+    with pytest.raises(ScavioError, match="id or url"):
+        mk.product(color="2615")
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_michaelkors_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_MichaelkorsNamespace", None) or mod._AsyncMichaelkorsNamespace
+    for method in MK:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method

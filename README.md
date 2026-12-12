@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 303 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 304 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 303 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 304 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -230,6 +230,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Lenovo Search, Products and Suggestions, 34 Countries (3 endpoints) | Yes | No | No | No |
 | MSI Store Search, Categories, Products and Reviews, US (6 endpoints) | Yes | No | No | No |
 | Overclockers UK Search, Categories and Products, UK (5 endpoints) | Yes | No | No | No |
+| Michael Kors Search, Categories and Products, 5 Countries (3 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -15829,6 +15830,117 @@ categories and 3 popular searches. The menu had 15 departments, from PC
 Systems to Clearance, and 1,134 entries in all. Failed calls and
 refused inputs are not charged; a not-found is charged.
 
+### 258. Fashion -- Michael Kors search, categories and products
+
+Michael Kors' own shops (michaelkors.com and its country shops):
+handbags, wallets, watches, jewelry, shoes, clothing and the outlet
+section. Scavio fetches the public page on request. `country` and
+`language` pick the shop: `us` (the default, USD; `language` `en`, the
+default, or `es`), `ca` (CAD; `language` `en`, the default, or `fr`),
+`gb` (GBP, English), `de` (EUR, German) or `fr` (EUR, French), each in
+its own language and currency. `search` takes the words typed into the
+site's search box and gives 12 rows a page by default (`page_size` 1 to
+48, `page` up to 100) with the site's total and page count: the style
+and color id (`id`), the style id, name, the line Michael Kors names on
+the item (`brand_line`: Michael Kors Collection, MICHAEL Michael Kors,
+Michael Kors Outlet, Michael Kors), link, image, the price as shown
+(`price`, the lowest when the site shows a range across colors or
+sizes, `price_max` the highest, `price_text` the site's own text), the
+price it shows struck through (`was_price`, `was_price_text`), its own
+discount text (`discount_text`), its offer callouts (`promotions`,
+returned as shown; an extra reduction they name is not applied to
+`price`) and the other colors of the style. The answer carries the
+site's filters with counts (`facets`: color, category, size, gender,
+bag group and more) and the sorts the shop offers (`sorts`). Send
+`filters` as a dict of `facets[].id` to one value or a list of
+`facets[].options[].value`, exactly as returned (e.g.
+`{"color_family_label": "Black"}`; up to 6 facets and 10 values each;
+several values of one facet match any of them); a value the site did
+not apply comes back in `unmatched_filters`. `price_min` / `price_max`
+bound the price in the shop's currency. The sorts differ by shop:
+`relevance` (the default, the site's own order) everywhere, `featured`,
+`new_arrivals`, `price_asc`, `price_desc` and `top_rated` on `us` and
+`ca`, `best_matches`, `featured`, `new_arrivals`, `price_asc` and
+`price_desc` on `de` and `fr`, `best_matches`, `featured`, `price_asc`
+and `price_desc` on `gb`. `category` is served on the `us` and `ca`
+shops only (for `gb`, `de` and `fr` use `search`): by a category link
+on www.michaelkors.com (`url`, read on the `us` shop in English, e.g.
+https://www.michaelkors.com/sale/) or by a category id (`id`,
+`category_id` of an earlier answer, e.g. `womens-crossbody-bags`; the
+same ids serve both shops in every language, so send `id` with
+`country` and `language` for `us` in Spanish and for `ca`), it gives
+the same rows, filters and sorts with the category's id and title; a
+category the shop does not have is a charged 404. `product` by `id`
+(`items[].id` of `search` or `category`, e.g. `35S5SV6T7B_1596`, a
+style id or a variant id) or by a product link (`url`; its country,
+language and selected color are read from it) gives the name, line,
+the price as shown, the struck-through price and the site's discount
+figure (`discount_percent`), the site's availability flags and
+messages, every color and size with the site's `selectable` and
+`in_stock` flags, the UPC once a variant is chosen (send `color` and
+`size`, ids from `colors[].id` and `sizes[].id`; a shoe size such as
+7.5 is accepted too; a choice the site did not select comes back in
+`unmatched`), the offer callouts, the item's details (materials,
+measurements), images and the review rating with its count; a product
+the shop does not have is a charged 404. `store_pickup_offered` is the
+site's own flag that it offers store pickup for the item; no store
+stock is returned. Prices are as shown by Michael Kors in the shop's
+currency; savings are never computed. Not offered: store stock, store
+locations, review text, search suggestions, the category tree,
+categories on `gb`, `de` and `fr`, and other countries. Namespace
+`michaelkors` (not `michaels`, the Michaels craft stores), 3
+endpoints: `search`, `category`, `product`. Credits: 1 per call. Calls
+usually take 2 to 10 s (the `gb`, `de` and `fr` shops up to 20 s): the
+request timeout is raised to at least 60s, and a longer one is never
+lowered. Michael Kors is a trademark of its owner; Scavio is not
+affiliated with Michael Kors. See the [Michael Kors API
+page](https://scavio.dev/michaelkors-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/michaelkors-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+mk = client.michaelkors
+found = mk.search("crossbody", sort="price_asc")["data"]
+print(found["total"], found["total_pages"], found["has_more"], found["sorts"])
+for item in found["items"]:
+    print(item["id"], item["name"], item["brand_line"], item["price"], item["price_max"])
+    print(item["was_price"], item["discount_text"], item["promotions"], item["colors"])
+print([(f["id"], f["name"], [o["value"] for o in f["options"]]) for f in found["facets"]])
+bags = mk.category(
+    url="https://www.michaelkors.com/women/handbags/crossbody-bags/",
+    filters={"color_family_label": "Black"},
+)["data"]
+print(bags["category_id"], bags["title"], bags["total"], bags["unmatched_filters"])
+ca_fr = mk.category("womens-crossbody-bags", country="ca", language="fr")["data"]
+uk = mk.search("tote", country="gb")["data"]
+tote = mk.product("35S5SV6T7B_1596")["data"]["product"]
+print(tote["name"], tote["brand_line"], tote["upc"], tote["price"], tote["was_price"])
+print(tote["discount_percent"], tote["available"], tote["store_pickup_offered"], tote["rating"])
+print([(c["id"], c["name"], c["selectable"], c["in_stock"]) for c in tote["colors"]])
+print(tote["promotions"], tote["details"])
+```
+
+Captured on December 12, 2026 on the US shop: "crossbody", lowest
+price first, had a site total of 255 over 22 pages and 12 rows on the
+first page, led by the Jet Set Small Signature Logo Camera Crossbody
+Bag (MICHAEL Michael Kors) at $47.40 against a struck-through $159.50,
+the site's discount text "70% OFF" and the callout "EXTRA 40% OFF
+PRICE AS MARKED"; the answer listed 4 filters (color with 13 options,
+category, size, gender) and 6 sorts. The women's crossbody bags link
+with the color filter Black answered category id
+`womens-crossbody-bags`, the title "Women's Black Crossbody Bags" and
+35 items over 3 pages, the first the Nolita Large Suede Bucket Bag at
+$101.40 to $359.50 ("Up to 71% OFF"). Product 35S5SV6T7B_1596, the
+Voyager Large Color-Block Signature Logo Tote Bag (Michael Kors
+Outlet), read $95.20 against $398.00 with the site's discount figure
+76, available, store pickup offered, UPC 197853432161 for the selected
+color, 4 colors all selectable and in stock, 2 offer callouts, 10
+detail lines and 4.8 stars from 937 reviews. Failed calls and refused
+inputs are not charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -16173,6 +16285,7 @@ Scavio works with popular AI/LLM frameworks:
 | Lenovo (`lenovo`) | `search`, `product`, `suggestions`; Lenovo's own shops (lenovo.com and its country shops: laptops, desktops, workstations, tablets, displays, accessories and software): `country` `us` (the default), `ca` (`language` `en` or `fr`), `gb`, `ie`, `de`, `at`, `ch` (`de`, `fr` or `en`), `fr`, `be` (`fr` or `nl`), `nl`, `it`, `es`, `pt`, `fi`, `dk`, `se`, `no`, `au`, `nz`, `in`, `sg`, `my`, `ph`, `th` (`th` or `en`), `hk` (`zh` or `en`), `tw`, `jp`, `kr`, `br`, `mx`, `ar`, `cl`, `co` or `pe`, each in its own language and currency (not China); `shop` `outlet` = Lenovo's US outlet (`search`, `product`; one row per unit with its condition and serial number); prices as shown by Lenovo with the list price, Lenovo's own savings and the eCoupon it names, savings never computed, no member or sign-in prices; `search` by words or a product code, `page_size` 1 to 60 (default 20), `page` up to 100, the site's total, `filters` as a dict of `facets[].id` to a value or a list (ids differ by shop; `unmatched_filters` for values the site did not apply), five sorts (`recommended`, `price_asc`, `price_desc`, `best_selling`, `newest`), status with the site's stock code, delivery text, key specs, flags and star rating with its review count; `product` by `id` (Lenovo's product code) or `url` with the same fields plus spec tables, breadcrumbs, series name and the page's own offer; configurable models Lenovo's search does not list answer by link only (by id a charged 404); unknown product = charged 404; `suggestions` = the search box's completions and suggested products (main shop only); no model or configuration lists, configurator prices, review text or delivery by ZIP | 1 each |
 | MSI Store (`msi`) | `search`, `category`, `product`, `reviews`, `suggestions`, `categories`; the MSI store (us-store.msi.com, MSI's own US store: laptops, desktops, monitors, graphics cards, motherboards, components and gaming gear): US only, USD, no `country`; prices as shown by the MSI store with the struck-through price, offer text and the store's own discount figure, savings never computed; `available` = the store shows its buy button (false when it shows notify-me); `search` by words (required), `page_size` 1 to 100 (default 12), `page` up to 200, the store's total, nine sorts (`relevance`, `name_asc`, `name_desc`, `price_asc`, `price_desc`, `rating_desc`, `rating_asc`, `model_asc`, `model_desc`); `category` by `path` or `url` (product lines, deals, last chance clearance, certified refurbished), `page_size` 1 to 60, the store's filters as `facets` with ids, `filters` a list of option ids (up to 20; `unmatched_filters` for ids the store did not apply); `product` by `id` (the `SKU_` form too) or `url` with stock line, model, condition, warranty, key points, options with add-on prices, full spec table and images; `reviews` by `id`, 3 a page, star average, per-star counts, aspect averages, each review's stars, title, text, date and answers, never reviewer names (an unknown id gives the same empty panel); `suggestions` up to 5 products (`id` `None` for a listing link); `categories` = the store's menu with paths; unknown product, path or a menu landing page = charged 404; no other countries, option price totals, comparison, reviews by star or PC builder | 1 each |
 | Overclockers UK (`overclockers`) | `search`, `category`, `product`, `suggestions`, `categories`; Overclockers UK (www.overclockers.co.uk: graphics cards, processors, motherboards, memory, storage, gaming PCs, laptops, monitors, peripherals, cooling and networking): UK only, GBP including VAT, no `country`; prices as shown by Overclockers UK with the struck-through price and the store's badges, savings never computed; `availability` = the store's stock line (no unit counts); `search` by words (required) and `category` by `path` or `url` (categories, deals, bundle deals, clearance, refurbished; optional `query`), both 40 a page (`page` up to 100) with the store's total, `filters` as a dict of `facets[].id` to a value or a list (up to 6 facets, 10 values each; `unmatched_filters` for values the store did not apply), `price_min` / `price_max` in GBP, `promotion`, eight sorts (`relevance`, `best_rated`, `name_asc`, `name_desc`, `price_asc`, `price_desc`, `newest`, `best_selling`), the price range and category links with counts; `product` by `id` (the store's product code) or `url` with where the store sells it, the delivery date it shows, standard delivery price and transit days, EAN, part number, breadcrumb, star average and review count, full spec table and the default part per section of a configurable bundle; `suggestions` = searches, products, categories and popular searches; `categories` = the store's menu with paths; unknown product, path or a menu landing page = charged 404; no review texts, bundle choices or other countries | 1 each |
+| Michael Kors (`michaelkors`) | `search`, `category`, `product`; Michael Kors' own shops (michaelkors.com and its country shops: handbags, wallets, watches, jewelry, shoes, clothing and the outlet section; not `michaels`, the Michaels craft stores): `country` `us` (the default, `language` `en` or `es`), `ca` (`en` or `fr`), `gb`, `de` or `fr`, each in its own language and currency; prices as shown by Michael Kors with the struck-through price, its discount text and offer callouts, savings never computed; `search` by words (required), `page_size` 1 to 48 (default 12), `page` up to 100, the site's total, `filters` as a dict of `facets[].id` to a value or a list (up to 6 facets, 10 values each; `unmatched_filters` for values the site did not apply), `price_min` / `price_max` in the shop's currency, the shop's own sorts (`relevance`, `best_matches`, `featured`, `new_arrivals`, `price_asc`, `price_desc`, `top_rated`; they differ by shop); `category` on `us` and `ca` only, by `id` (the site's category id) or `url` (a www.michaelkors.com link, us English), the same rows with the category's id and title; `product` by `id` (style and color, style or variant id) or `url`, with `color` and `size` to pick a variant: line, UPC once a variant is chosen, discount figure, availability flags, every color and size with selectable and in-stock flags, offer callouts, details, images and review rating; unknown product or category = charged 404; no store stock, stores, review text, suggestions or category tree | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -16327,6 +16440,19 @@ for field-level details.
   `suggestions` and `categories` give the search box's suggestions and
   the store's menu. Prices as shown by Overclockers UK. The request
   timeout is raised to at least 60s on every `overclockers` endpoint.
+- **New namespace** (sync and async), 3 endpoints: `michaelkors`
+  (Michael Kors: search, category, product; 1 credit each). Michael
+  Kors' own shops: `country` `us` (the default, `language` `en` or
+  `es`), `ca` (`en` or `fr`), `gb`, `de` and `fr`, each in its own
+  language and currency. `search` gives up to 48 rows a page with the
+  site's total, its filters with counts and the shop's own sorts;
+  `category` (the `us` and `ca` shops) by a category id or a us link
+  gives the same rows; `product` by its id or a link gives the price,
+  struck-through price, discount figure, availability flags, every
+  color and size with selectable and in-stock flags, the UPC once a
+  variant is picked, offer callouts, details and the review rating.
+  Prices as shown by Michael Kors. The request timeout is raised to at
+  least 60s on every `michaelkors` endpoint.
 - No other method changed.
 
 ### Changed in 0.123.0

@@ -78528,6 +78528,217 @@ _OC_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-12: Michael Kors (michaelkors.com and its country shops: us, ca, gb, de, fr) ======
+# From backend src/routes/michaelkors.ts (each OpenAPI description is the summary and each schema field description
+# the param doc; the credit sentence is the generated one), src/lib/search-providers/scrapedo-michaelkors.ts (input
+# rules) and src/lib/credit-costs.ts: 1 credit per call on every endpoint. Shops via country + language: us (en, es),
+# ca (en, fr), gb, de, fr; default us in English, each in its own language and currency. search needs query
+# (positional); search and category take filters (facet id to a value or a list: up to 6 facets, 10 values each),
+# price_min / price_max in the shop's currency, the shop's own sorts (they differ by shop), page (up to 100) and
+# page_size (1 to 48, default 12). category takes id (positional) or url (one_of; the server refuses both) and is served
+# on the us and ca shops only (gb, de and fr answer a 400 pointing to search); a link is read on the us shop in English
+# only, the other shops go by id. product takes id (positional) or url (one_of) plus color and size ids. TIME const
+# "Usually 2 to 10 s (the gb, de and fr shops up to 20 s); allow 60 s.": timeout floor 60 s everywhere. The module
+# prefix is _MK_ (distinct from michaels, the Michaels craft stores, and from _MS_ / _MSI_).
+
+_MK_SITE = "Scavio fetches the public page on request."
+_MK_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_MK_TIME = "Usually 2 to 10 s (the gb, de and fr shops up to 20 s); allow 60 s."
+_MK_MARKETS = (
+    "Shops: us (en, es), ca (en, fr), gb, de, fr; default us, each in its own language and "
+    "currency."
+)
+_MK_PRICES = (
+    "Prices are as shown by Michael Kors in the shop's currency: the price it shows now (a "
+    "range when colors or sizes differ), the price it shows struck through, its own discount "
+    "text and its offer callouts. Scavio never computes a saving."
+)
+_MK_LISTING_OUT = (
+    "sort, filters, price_min, price_max, unmatched_filters, page, page_size, total, "
+    "total_pages, count, has_more, items [{id, style_id, name, brand_line, url, image, price, "
+    "price_max, price_text, was_price, was_price_text, discount_text, promotions, colors [{id, "
+    "name}]}], facets [{id, name, options [{value, name, group, count, selected}]}], sorts, notes"
+)
+_MK_COUNTRY = _lit(
+    "country",
+    ("us", "ca", "gb", "de", "fr"),
+    "The shop's country: us (en, es), ca (en, fr), gb, de, fr (default us). Prices come in that "
+    "shop's currency (USD, CAD, GBP, EUR).",
+)
+_MK_LANGUAGE = _lit(
+    "language",
+    ("en", "es", "fr", "de"),
+    "The shop's language where it has several: us en (default) or es; ca en (default) or fr. "
+    "gb is en, de is de, fr is fr.",
+)
+_MK_LISTING_PARAMS = (
+    _lit(
+        "sort",
+        (
+            "relevance",
+            "best_matches",
+            "featured",
+            "new_arrivals",
+            "price_asc",
+            "price_desc",
+            "top_rated",
+        ),
+        "One of relevance, best_matches, featured, new_arrivals, price_asc, price_desc, "
+        "top_rated where the shop offers it (default relevance, the site's own order): us and "
+        "ca offer featured, new_arrivals, price_asc, price_desc, top_rated; de and fr "
+        "best_matches, featured, new_arrivals, price_asc, price_desc; gb best_matches, "
+        "featured, price_asc, price_desc. sorts in an answer lists them.",
+    ),
+    Param(
+        "filters",
+        "Optional[dict[str, Union[str, list[str]]]]",
+        doc=(
+            "The site's own filters: {facet id: value or [values]} from facets[].id and "
+            "facets[].options[].value of an answer (e.g. color_family_label, gender, "
+            "refinement_gift_category, refinementSize, refinement_bag_group), e.g. "
+            "{'color_family_label': 'Black'}; up to 6 facets and 10 values each. Several "
+            "values of one facet match any of them; a value the site did not apply comes back "
+            "in unmatched_filters."
+        ),
+    ),
+    _float("price_min", "Lowest price, in the shop's currency."),
+    _float("price_max", "Highest price, in the shop's currency."),
+    _int("page", "The page of results (default 1, up to 100)."),
+    _int("page_size", "Results per page, 1 to 48 (default 12, as on the site's own page)."),
+)
+
+_MK_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="michaelkors_search",
+        namespace="michaelkors",
+        method="search",
+        http="POST",
+        path="/api/v1/michaelkors/search",
+        summary=(
+            "What Michael Kors' own shop finds for the words typed: handbags, wallets, watches, "
+            "jewelry, shoes, clothing and outlet items. Up to 48 rows a page with the site's "
+            "total, the price as shown, the struck-through price, the site's discount text and "
+            "offer callouts, the line it names (Collection, MICHAEL Michael Kors, Outlet) and "
+            "the other colors of each style; the site's filters with counts (color, category, "
+            f"size, gender, bag group and more) and its sorts. {_MK_MARKETS} {_MK_SITE} Returns "
+            f"store, country, language, currency, query, {_MK_LISTING_OUT}. {_MK_PRICES} "
+            f"{_MK_TIME} {_MK_BILL}"
+        ),
+        params=(
+            _req("query", "Words typed into the site's search box, e.g. crossbody."),
+            _MK_COUNTRY,
+            _MK_LANGUAGE,
+            *_MK_LISTING_PARAMS,
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="michaelkors_category",
+        namespace="michaelkors",
+        method="category",
+        http="POST",
+        path="/api/v1/michaelkors/category",
+        summary=(
+            "One category of a Michael Kors shop by its link or id (e.g. women's crossbody bags, "
+            "outlet totes, sale, men's watches): the same rows, filters and sorts as search, "
+            "with the category's id and title. Shops: us (en, es) and ca (en, fr), default us in "
+            "English; a link is read on the us shop in English and an id on any of these. For "
+            f"gb, de and fr use search. {_MK_SITE} Returns store, country, language, currency, "
+            f"requested, category_id, title, {_MK_LISTING_OUT}. {_MK_PRICES} A category the "
+            f"shop does not have is a charged 404. {_MK_TIME} {_MK_BILL}"
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A category id as the site names it: category_id of an earlier category "
+                    "answer, e.g. 'womens-crossbody-bags' (the same ids serve the us and ca "
+                    "shops in every language). Use id for us es, ca en and ca fr. Send id or "
+                    "url."
+                ),
+            ),
+            _str(
+                "url",
+                "A category link on www.michaelkors.com (the us shop in English), e.g. "
+                "https://www.michaelkors.com/outlet/handbags/totes/ or "
+                "https://www.michaelkors.com/sale/.",
+            ),
+            _lit(
+                "country",
+                ("us", "ca"),
+                "The shop's country: us (default) or ca; category is served on these two shops "
+                "only (for gb, de and fr use search). Prices come in that shop's currency (USD, "
+                "CAD).",
+            ),
+            _lit(
+                "language",
+                ("en", "es", "fr"),
+                "The shop's language: us en (default) or es; ca en (default) or fr.",
+            ),
+            *_MK_LISTING_PARAMS,
+        ),
+        one_of=(("id", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="michaelkors_product",
+        namespace="michaelkors",
+        method="product",
+        http="POST",
+        path="/api/v1/michaelkors/product",
+        summary=(
+            "One Michael Kors product by its id or link: name, the line it belongs to, UPC (once "
+            "a variant is picked), the price as shown, the struck-through price and the site's "
+            "discount figure, availability flags and messages, every color and size with the "
+            "site's selectable and in-stock flags, the offer callouts, the item's details "
+            "(materials, measurements), pictures and the review rating with its count. Send "
+            f"color and size to pick one variant. {_MK_MARKETS} {_MK_SITE} Returns store, "
+            "country, language, currency, requested, unmatched, product {id, style_id, type, "
+            "name, brand_line, upc, url, currency, price, price_max, price_text, was_price, "
+            "was_price_text, discount_percent, available, ready_to_order, "
+            "availability_messages, in_stock_date, preorder, coming_soon, final_sale, "
+            "store_pickup_offered, color, size, colors [{id, name, selected, selectable, "
+            "in_stock}], sizes [{id, name, selected, selectable, in_stock}], promotions, "
+            f"details, images, rating {{average, count}}}}, notes. {_MK_PRICES} A product the "
+            f"shop does not have is a charged 404. {_MK_TIME} {_MK_BILL}"
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "Michael Kors' product id: items[].id of search or category (style and "
+                    "color, e.g. '35S5SV6T7B_1596'), a style id ('35S5SV6T7B') or a variant id. "
+                    "Send id or url."
+                ),
+            ),
+            _str(
+                "url",
+                "A product link on a Michael Kors shop served here, e.g. "
+                "https://www.michaelkors.com/voyager-large-color-block-signature-logo-tote-bag/"
+                "35S5SV6T7B.html; its country, language and selected color are read from it.",
+            ),
+            _str("color", "A color id from colors[].id of an answer, e.g. '2615'."),
+            _str(
+                "size",
+                "A size id from sizes[].id of an answer, e.g. '7_dot_5' (a shoe size such as "
+                "7.5 is accepted too).",
+            ),
+            _MK_COUNTRY,
+            _MK_LANGUAGE,
+        ),
+        one_of=(("id", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -96263,6 +96474,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_LENOVO_ENDPOINTS,
     *_MSI_ENDPOINTS,
     *_OC_ENDPOINTS,
+    *_MK_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -103363,6 +103575,7 @@ NAMESPACES: tuple[str, ...] = (
     "lenovo",
     "msi",
     "overclockers",
+    "michaelkors",
 )
 
 

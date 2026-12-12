@@ -295,6 +295,7 @@ __all__ = [
     "_LenovoNamespace",
     "_MsiNamespace",
     "_OverclockersNamespace",
+    "_MichaelkorsNamespace",
 ]
 
 class _GoogleNamespace:
@@ -53407,3 +53408,101 @@ class _OverclockersNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("overclockers_categories", {}, extra)
+
+class _MichaelkorsNamespace:
+    """Michael Kors (michaelkors.com and its country shops: handbags, wallets, watches, jewelry, shoes, clothing and outlet items): search, category and product endpoints; listings up to 48 rows a page with the site's total, its filters with counts and its sorts, categories on the us and ca shops by id or link, one product with its price, struck-through price and discount figure, every color and size with the site's selectable and in-stock flags, UPC once a variant is picked, offer callouts, details and the review rating. Shops us (en, es), ca (en, fr), gb, de and fr, each in its own language and currency; prices as shown by Michael Kors. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        country: Optional[Literal["us", "ca", "gb", "de", "fr"]] = None,
+        language: Optional[Literal["en", "es", "fr", "de"]] = None,
+        sort: Optional[Literal["relevance", "best_matches", "featured", "new_arrivals", "price_asc", "price_desc", "top_rated"]] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        page: Optional[int] = None,
+        page_size: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """What Michael Kors' own shop finds for the words typed: handbags, wallets, watches, jewelry, shoes, clothing and outlet items. Up to 48 rows a page with the site's total, the price as shown, the struck-through price, the site's discount text and offer callouts, the line it names (Collection, MICHAEL Michael Kors, Outlet) and the other colors of each style; the site's filters with counts (color, category, size, gender, bag group and more) and its sorts. Shops: us (en, es), ca (en, fr), gb, de, fr; default us, each in its own language and currency. Scavio fetches the public page on request. Returns store, country, language, currency, query, sort, filters, price_min, price_max, unmatched_filters, page, page_size, total, total_pages, count, has_more, items [{id, style_id, name, brand_line, url, image, price, price_max, price_text, was_price, was_price_text, discount_text, promotions, colors [{id, name}]}], facets [{id, name, options [{value, name, group, count, selected}]}], sorts, notes. Prices are as shown by Michael Kors in the shop's currency: the price it shows now (a range when colors or sizes differ), the price it shows struck through, its own discount text and its offer callouts. Scavio never computes a saving. Usually 2 to 10 s (the gb, de and fr shops up to 20 s); allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Words typed into the site's search box, e.g. crossbody.
+            country: The shop's country: us (en, es), ca (en, fr), gb, de, fr (default us). Prices come in that shop's currency (USD, CAD, GBP, EUR).
+            language: The shop's language where it has several: us en (default) or es; ca en (default) or fr. gb is en, de is de, fr is fr.
+            sort: One of relevance, best_matches, featured, new_arrivals, price_asc, price_desc, top_rated where the shop offers it (default relevance, the site's own order): us and ca offer featured, new_arrivals, price_asc, price_desc, top_rated; de and fr best_matches, featured, new_arrivals, price_asc, price_desc; gb best_matches, featured, price_asc, price_desc. sorts in an answer lists them.
+            filters: The site's own filters: {facet id: value or [values]} from facets[].id and facets[].options[].value of an answer (e.g. color_family_label, gender, refinement_gift_category, refinementSize, refinement_bag_group), e.g. {'color_family_label': 'Black'}; up to 6 facets and 10 values each. Several values of one facet match any of them; a value the site did not apply comes back in unmatched_filters.
+            price_min: Lowest price, in the shop's currency.
+            price_max: Highest price, in the shop's currency.
+            page: The page of results (default 1, up to 100).
+            page_size: Results per page, 1 to 48 (default 12, as on the site's own page).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("michaelkors_search", {"query": query, "country": country, "language": language, "sort": sort, "filters": filters, "price_min": price_min, "price_max": price_max, "page": page, "page_size": page_size}, extra)
+
+    def category(
+        self,
+        id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us", "ca"]] = None,
+        language: Optional[Literal["en", "es", "fr"]] = None,
+        sort: Optional[Literal["relevance", "best_matches", "featured", "new_arrivals", "price_asc", "price_desc", "top_rated"]] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        page: Optional[int] = None,
+        page_size: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One category of a Michael Kors shop by its link or id (e.g. women's crossbody bags, outlet totes, sale, men's watches): the same rows, filters and sorts as search, with the category's id and title. Shops: us (en, es) and ca (en, fr), default us in English; a link is read on the us shop in English and an id on any of these. For gb, de and fr use search. Scavio fetches the public page on request. Returns store, country, language, currency, requested, category_id, title, sort, filters, price_min, price_max, unmatched_filters, page, page_size, total, total_pages, count, has_more, items [{id, style_id, name, brand_line, url, image, price, price_max, price_text, was_price, was_price_text, discount_text, promotions, colors [{id, name}]}], facets [{id, name, options [{value, name, group, count, selected}]}], sorts, notes. Prices are as shown by Michael Kors in the shop's currency: the price it shows now (a range when colors or sizes differ), the price it shows struck through, its own discount text and its offer callouts. Scavio never computes a saving. A category the shop does not have is a charged 404. Usually 2 to 10 s (the gb, de and fr shops up to 20 s); allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: A category id as the site names it: category_id of an earlier category answer, e.g. 'womens-crossbody-bags' (the same ids serve the us and ca shops in every language). Use id for us es, ca en and ca fr. Send id or url.
+            url: A category link on www.michaelkors.com (the us shop in English), e.g. https://www.michaelkors.com/outlet/handbags/totes/ or https://www.michaelkors.com/sale/.
+            country: The shop's country: us (default) or ca; category is served on these two shops only (for gb, de and fr use search). Prices come in that shop's currency (USD, CAD).
+            language: The shop's language: us en (default) or es; ca en (default) or fr.
+            sort: One of relevance, best_matches, featured, new_arrivals, price_asc, price_desc, top_rated where the shop offers it (default relevance, the site's own order): us and ca offer featured, new_arrivals, price_asc, price_desc, top_rated; de and fr best_matches, featured, new_arrivals, price_asc, price_desc; gb best_matches, featured, price_asc, price_desc. sorts in an answer lists them.
+            filters: The site's own filters: {facet id: value or [values]} from facets[].id and facets[].options[].value of an answer (e.g. color_family_label, gender, refinement_gift_category, refinementSize, refinement_bag_group), e.g. {'color_family_label': 'Black'}; up to 6 facets and 10 values each. Several values of one facet match any of them; a value the site did not apply comes back in unmatched_filters.
+            price_min: Lowest price, in the shop's currency.
+            price_max: Highest price, in the shop's currency.
+            page: The page of results (default 1, up to 100).
+            page_size: Results per page, 1 to 48 (default 12, as on the site's own page).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("michaelkors_category", {"id": id, "url": url, "country": country, "language": language, "sort": sort, "filters": filters, "price_min": price_min, "price_max": price_max, "page": page, "page_size": page_size}, extra)
+
+    def product(
+        self,
+        id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        color: Optional[str] = None,
+        size: Optional[str] = None,
+        country: Optional[Literal["us", "ca", "gb", "de", "fr"]] = None,
+        language: Optional[Literal["en", "es", "fr", "de"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Michael Kors product by its id or link: name, the line it belongs to, UPC (once a variant is picked), the price as shown, the struck-through price and the site's discount figure, availability flags and messages, every color and size with the site's selectable and in-stock flags, the offer callouts, the item's details (materials, measurements), pictures and the review rating with its count. Send color and size to pick one variant. Shops: us (en, es), ca (en, fr), gb, de, fr; default us, each in its own language and currency. Scavio fetches the public page on request. Returns store, country, language, currency, requested, unmatched, product {id, style_id, type, name, brand_line, upc, url, currency, price, price_max, price_text, was_price, was_price_text, discount_percent, available, ready_to_order, availability_messages, in_stock_date, preorder, coming_soon, final_sale, store_pickup_offered, color, size, colors [{id, name, selected, selectable, in_stock}], sizes [{id, name, selected, selectable, in_stock}], promotions, details, images, rating {average, count}}, notes. Prices are as shown by Michael Kors in the shop's currency: the price it shows now (a range when colors or sizes differ), the price it shows struck through, its own discount text and its offer callouts. Scavio never computes a saving. A product the shop does not have is a charged 404. Usually 2 to 10 s (the gb, de and fr shops up to 20 s); allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: Michael Kors' product id: items[].id of search or category (style and color, e.g. '35S5SV6T7B_1596'), a style id ('35S5SV6T7B') or a variant id. Send id or url.
+            url: A product link on a Michael Kors shop served here, e.g. https://www.michaelkors.com/voyager-large-color-block-signature-logo-tote-bag/35S5SV6T7B.html; its country, language and selected color are read from it.
+            color: A color id from colors[].id of an answer, e.g. '2615'.
+            size: A size id from sizes[].id of an answer, e.g. '7_dot_5' (a shoe size such as 7.5 is accepted too).
+            country: The shop's country: us (en, es), ca (en, fr), gb, de, fr (default us). Prices come in that shop's currency (USD, CAD, GBP, EUR).
+            language: The shop's language where it has several: us en (default) or es; ca en (default) or fr. gb is en, de is de, fr is fr.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("michaelkors_product", {"id": id, "url": url, "color": color, "size": size, "country": country, "language": language}, extra)

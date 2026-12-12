@@ -169,6 +169,7 @@ from ._namespaces_sync import (
     _MercatoNamespace,
     _MetaAdsNamespace,
     _MetroNamespace,
+    _MichaelkorsNamespace,
     _MichaelsNamespace,
     _MicroCenterNamespace,
     _MicrosoftstoreNamespace,
@@ -641,6 +642,7 @@ class ScavioClient:
         self.lenovo = _LenovoNamespace(self)
         self.msi = _MsiNamespace(self)
         self.overclockers = _OverclockersNamespace(self)
+        self.michaelkors = _MichaelkorsNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

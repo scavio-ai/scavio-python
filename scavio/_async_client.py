@@ -171,6 +171,7 @@ from ._namespaces_async import (
     _AsyncMercatoNamespace,
     _AsyncMetaAdsNamespace,
     _AsyncMetroNamespace,
+    _AsyncMichaelkorsNamespace,
     _AsyncMichaelsNamespace,
     _AsyncMicroCenterNamespace,
     _AsyncMicrosoftstoreNamespace,
@@ -636,6 +637,7 @@ class AsyncScavioClient:
         self.lenovo = _AsyncLenovoNamespace(self)
         self.msi = _AsyncMsiNamespace(self)
         self.overclockers = _AsyncOverclockersNamespace(self)
+        self.michaelkors = _AsyncMichaelkorsNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------
