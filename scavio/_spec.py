@@ -81812,7 +81812,9 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
             "and estimated_delivery_date for zip, including items search does not return. That is "
             "distribution-center stock: a limited drop can read in_stock while its page is closed. "
             "With include_storefront_status, each item adds storefront_status: open, waiting_room, "
-            "event_ended, page_unavailable or unknown, read from the product page itself."
+            "event_ended, page_unavailable or unknown, read from the product page itself. With "
+            "include_purchasable (us only), each item adds purchasable: true or false from Costco's "
+            "own add-to-cart stock check, answered in about a second."
         ),
         params=(
             # item_id stays positional (with a None default) so the common
@@ -81846,13 +81848,18 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
                 "storefront_status (us and ca only). For restock alerts, require online_stock "
                 "in_stock and storefront_status open.",
             ),
+            _bool(
+                "include_purchasable",
+                "Add purchasable: whether Costco's add-to-cart stock check says each item can be "
+                "bought online right now (True/False, None when unknown). About 1 second; us only.",
+            ),
         ),
         one_of=(("item_id", "item_ids"),),
         credits=1,
         credits_note=(
             "1 credit per call. With include_online_stock, 1 credit per 5 lookups counting the "
-            "product call: 1-4 ids = 1, 9 = 2, 20 = 5. include_storefront_status adds 2 credits "
-            "per id."
+            "product call: 1-4 ids = 1, 9 = 2, 20 = 5; include_purchasable counts the same way "
+            "(1 lookup per id). include_storefront_status adds 2 credits per id."
         ),
     ),
     Endpoint(

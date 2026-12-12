@@ -12709,6 +12709,12 @@ def test_costco_product_carries_the_storefront_status_param():
     assert "2 credits" in ENDPOINTS["costco_product"].credits_note
 
 
+def test_costco_product_carries_the_purchasable_param():
+    params = {p.name for p in ENDPOINTS["costco_product"].params}
+    assert "include_purchasable" in params
+    assert "purchasable" in ENDPOINTS["costco_product"].credits_note
+
+
 # --- batch 10 2026-11-30: METRO / Makro, Ankorstore, Veepee ---
 
 BATCH10_1130 = {

@@ -5686,13 +5686,15 @@ class _CostcoNamespace:
         include_online_stock: Optional[bool] = None,
         zip: Optional[str] = None,
         include_storefront_status: Optional[bool] = None,
+        include_purchasable: Optional[bool] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Full details for up to 20 Costco items: description, features, specifications, variants, member-only and purchase limits, delivery fee, and promotions with start and end dates. Pass item_id for one item or item_ids for several. With include_online_stock, each item adds online_stock: the live ship-to-home status (in_stock, low_stock, out_of_stock, back_order, presell, ship_restricted, or no_record) and estimated_delivery_date for zip, including items search does not return. That is distribution-center stock: a limited drop can read in_stock while its page is closed. With include_storefront_status, each item adds storefront_status: open, waiting_room, event_ended, page_unavailable or unknown, read from the product page itself.
+        """Full details for up to 20 Costco items: description, features, specifications, variants, member-only and purchase limits, delivery fee, and promotions with start and end dates. Pass item_id for one item or item_ids for several. With include_online_stock, each item adds online_stock: the live ship-to-home status (in_stock, low_stock, out_of_stock, back_order, presell, ship_restricted, or no_record) and estimated_delivery_date for zip, including items search does not return. That is distribution-center stock: a limited drop can read in_stock while its page is closed. With include_storefront_status, each item adds storefront_status: open, waiting_room, event_ended, page_unavailable or unknown, read from the product page itself. With include_purchasable (us only), each item adds purchasable: true or false from Costco's own add-to-cart stock check, answered in about a second.
 
         1 credit per call. With include_online_stock, 1 credit per 5 lookups counting the
-        product call: 1-4 ids = 1, 9 = 2, 20 = 5. include_storefront_status adds 2 credits per
-        id. Returns the API response as a dict.
+        product call: 1-4 ids = 1, 9 = 2, 20 = 5; include_purchasable counts the same way (1
+        lookup per id). include_storefront_status adds 2 credits per id. Returns the API
+        response as a dict.
 
         Args:
             item_id: Costco item number or product id, or a costco.com product URL.
@@ -5701,9 +5703,10 @@ class _CostcoNamespace:
             include_online_stock: Add each item's live ship-to-home stock and estimated delivery date as online_stock (us and ca only). buyable is a catalog flag, not stock.
             zip: Delivery destination for include_online_stock: a 5-digit US ZIP, or a Canadian postal code with country 'ca'. Defaults to 98101 (us) / M5V 2T6 (ca). Only with include_online_stock.
             include_storefront_status: Add whether each item's costco.com / costco.ca page can be shopped right now as storefront_status (us and ca only). For restock alerts, require online_stock in_stock and storefront_status open.
+            include_purchasable: Add purchasable: whether Costco's add-to-cart stock check says each item can be bought online right now (True/False, None when unknown). About 1 second; us only.
             extra: Additional wire parameters passed through verbatim.
         """
-        return self._client._call("costco_product", {"item_id": item_id, "item_ids": item_ids, "country": country, "include_online_stock": include_online_stock, "zip": zip, "include_storefront_status": include_storefront_status}, extra)
+        return self._client._call("costco_product", {"item_id": item_id, "item_ids": item_ids, "country": country, "include_online_stock": include_online_stock, "zip": zip, "include_storefront_status": include_storefront_status, "include_purchasable": include_purchasable}, extra)
 
     def prices(
         self,
