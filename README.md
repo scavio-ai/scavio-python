@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 302 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 303 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 302 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 303 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -229,6 +229,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Dyson Search and Products, 17 Countries (2 endpoints) | Yes | No | No | No |
 | Lenovo Search, Products and Suggestions, 34 Countries (3 endpoints) | Yes | No | No | No |
 | MSI Store Search, Categories, Products and Reviews, US (6 endpoints) | Yes | No | No | No |
+| Overclockers UK Search, Categories and Products, UK (5 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -15717,6 +15718,117 @@ first three certified refurbished laptops. The menu had 9 groups, from
 LAPTOPS to SALES. Failed calls and refused inputs are not charged; a
 not-found is charged.
 
+### 257. Computers -- Overclockers UK search, categories and products
+
+Overclockers UK (www.overclockers.co.uk): graphics cards, processors,
+motherboards, memory, storage, gaming PCs, laptops, monitors,
+peripherals, cooling and networking. Scavio fetches the public page on
+request. The UK store only, prices in GBP including VAT as shown
+(it also sells to Ireland, in GBP); there is no `country` parameter.
+`search` takes the words typed into the store's search box and gives
+40 rows a page (`page` up to 100) with the store's total and page
+count: the product code (`id`), name, link, image, brand, category
+path, key specification line (`summary`), the price as shown (`price`,
+`price_text`), the price the store shows struck through next to it
+(`was_price`, `None` when it shows one price), the store's stock line
+(`availability`: In Stock, Pre Order, Built To Order, Out of Stock;
+`availability_status` its status id; no unit counts), the star average
+and review count, the store's badges (e.g. "Save 2%", "Offer", "B
+Grade") and its popularity label (`views_label`). Eight sorts:
+`relevance` (the default), `best_rated`, `name_asc`, `name_desc`,
+`price_asc`, `price_desc`, `newest`, `best_selling`. The answer carries
+the store's refinements (`facets`: availability, brand, rating, product
+labels, promotions and specifications, each value with whether it is
+applied), the price range and the store's category links with their
+counts (`subcategories`). Send refinements in `filters` as a dict of
+facet id to one value or a list (e.g. `{"brand": ["ASUS", "Western
+Digital"], "availabilityStatus": "in-stock"}`, up to 6 facets and 10
+values each; several values of one facet widen it, several facets
+narrow it, as on the store); a value the store did not apply comes back
+in `unmatched_filters`. `price_min` / `price_max` narrow by price in
+GBP and `promotion` takes a value of the promotion facet. `category` by
+`path` (`categories[].path` of `categories` or `subcategories[].path`
+of an answer, e.g. `pc-components/graphics-cards`) or by a listing link
+(`url`) gives the same rows, refinements and sorts, with optional words
+in `query`; deals (`deals/flash-deals`, `deals/bundle-deals`, deals per
+category), clearance and refurbished sections are listings too. A path
+the store does not have, or a menu entry that is a landing page rather
+than a product listing, is a charged 404. `product` by `id` (the
+store's product code, e.g. `GRA-MSI-04633`) or by a product link
+(`url`) gives the price, struck-through price, badges and stock line as
+shown, the store's line on where it sells the item (`sold_to`), the
+delivery date it shows (`delivery_estimate`), the standard delivery
+price and transit days (`standard_delivery`), EAN (`gtin`),
+manufacturer part number (`mpn`), the breadcrumb with each listing's
+path, the star average and review count, the full specification table
+(`specs`: group, name, value) and images; for a configurable bundle,
+the part the store selects by default in each section
+(`configuration`). An unknown product is a charged 404. `suggestions`
+gives what the store's search box suggests: searches, products with
+their codes and links, categories with their paths, and the store's
+popular searches. `categories` gives the store's menu: departments,
+categories and sub-categories, each with the path to send to
+`category`. Prices are as shown by Overclockers UK; savings are never
+computed. Not offered: review texts, the other choices and prices of a
+configurable bundle, other countries. Namespace `overclockers`, 5
+endpoints: `search`, `category`, `product`, `suggestions`,
+`categories`. Credits: 1 per call. Calls usually take 2 to 8 s: the
+request timeout is raised to at least 60s, and a longer one is never
+lowered. Overclockers UK is a trademark of its owner; Scavio is not
+affiliated with Overclockers UK. See the [Overclockers UK API
+page](https://scavio.dev/overclockers-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/overclockers-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+oc = client.overclockers
+found = oc.search("rtx 5070", sort="price_asc")["data"]
+print(found["total"], found["total_pages"], found["has_more"], found["price_range"])
+for item in found["items"]:
+    print(item["id"], item["name"], item["price"], item["was_price"], item["availability"])
+print([(f["id"], f["name"], [v["value"] for v in f["values"]]) for f in found["facets"]])
+menu = oc.categories()["data"]["categories"]
+print([(group["name"], [c["path"] for c in group["children"]]) for group in menu])
+gpus = oc.category(
+    "pc-components/graphics-cards",
+    filters={"brand": ["ASUS"], "availabilityStatus": "in-stock"},
+    sort="best_selling",
+)["data"]
+print(gpus["total"], gpus["filters"], gpus["unmatched_filters"])
+print([(s["name"], s["path"], s["count"]) for s in gpus["subcategories"]])
+card = oc.product("GRA-MSI-04633")["data"]["product"]
+print(card["name"], card["price"], card["availability"], card["sold_to"], card["delivery_estimate"])
+print(card["standard_delivery"], card["gtin"], card["mpn"], card["rating"], card["review_count"])
+print([(s["group"], s["name"], s["value"]) for s in card["specs"]])
+hints = oc.suggestions("rtx")["data"]
+print(hints["searches"], [p["id"] for p in hints["products"]], hints["popular_searches"])
+```
+
+Captured on December 12, 2026: "rtx 5070", lowest price first, had a
+store total of 147 over 4 pages and 40 rows on the first page (15 "In
+Stock"), led by the Corsair Hydro X Series XG3 RGB 5080/5070 Ti/5070
+Hybrid Graphics Card Water Block at £99.95 ("Pre Order"); the first
+card was the Inno3D GeForce RTX 5070 Twin X2 OC 12GB GDDR7 at £749.99
+("Out of Stock", 5 stars from 1 review). The answer listed 36
+refinements and a price range of £99 to £7,001. The graphics cards
+listing (`pc-components/graphics-cards`) held 506 items over 13 pages
+with 38 refinements and 17 category links; 16 of the first 40 rows
+showed a struck-through price, among them the Zotac GeForce RTX 5090
+Solid OC 32GB GDDR7 at £6,799.99 against £6,989.99 with the badges
+"Save 2%" and "Top Seller", 3.7 stars from 3 reviews and "20+ Viewed in
+24H". Product GRA-MSI-04633, the MSI GeForce RTX 5070 Ventus 2X OC
+12GB GDDR7 PCI-Express Graphics Card, read £859.99, "In Stock", the
+badge "Offer", "Only available to United Kingdom and Ireland", a
+delivery date of "Tuesday, 15th of December", standard delivery at
+£3.99 in 5 to 8 days, EAN 4711377308229, 5 stars from 5 reviews and 34
+spec rows. Suggestions for "rtx" gave 2 searches, 3 products, 3
+categories and 3 popular searches. The menu had 15 departments, from PC
+Systems to Clearance, and 1,134 entries in all. Failed calls and
+refused inputs are not charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -16060,6 +16172,7 @@ Scavio works with popular AI/LLM frameworks:
 | Dyson (`dyson`) | `search`, `product`; Dyson's own shops (dyson.com and its country shops: vacuums, hair care, air purifiers, fans, heaters, lighting, refurbished machines, accessories and spare parts): `country` `us` (the default), `gb`, `ca` (`language` `en` or `fr`), `ie`, `de`, `fr`, `it`, `es`, `nl`, `be` (`fr` or `nl`), `ch` (`de`, `fr` or `it`), `at`, `dk`, `se`, `no`, `fi` or `pt`, each in its own language and currency; prices as shown by Dyson with the struck-through price and its savings text, savings never computed (null when Dyson hides its was / now pricing); `search` by words or a product code, or by `filters` alone (a whole category), `page_size` 1 to 48 (default 20), `page` up to 100, the site's total, `filters` as a dict of `facets[].id` (`type`, `category`, `color`, `compatibility`) to a value or a list (`unmatched_filters` for values the site did not apply), eight sorts (`relevance`, `discount`, `name_asc`, `name_desc`, `machines_first`, `accessories_first`, `spare_parts_first`, `content_first`), stock status with the site's stock band code, new / discontinued / notify-me flags, highlights, warranty, offer text and star rating with its 1 to 5 split; `product` by `id` (Dyson's product code) or `url` with the same fields plus the main claim, what is in the box, other versions and the accessories and spare parts Dyson lists (id and name only); unknown product = charged 404; no search suggestions, review text, store stock or linked items' prices | 1 each |
 | Lenovo (`lenovo`) | `search`, `product`, `suggestions`; Lenovo's own shops (lenovo.com and its country shops: laptops, desktops, workstations, tablets, displays, accessories and software): `country` `us` (the default), `ca` (`language` `en` or `fr`), `gb`, `ie`, `de`, `at`, `ch` (`de`, `fr` or `en`), `fr`, `be` (`fr` or `nl`), `nl`, `it`, `es`, `pt`, `fi`, `dk`, `se`, `no`, `au`, `nz`, `in`, `sg`, `my`, `ph`, `th` (`th` or `en`), `hk` (`zh` or `en`), `tw`, `jp`, `kr`, `br`, `mx`, `ar`, `cl`, `co` or `pe`, each in its own language and currency (not China); `shop` `outlet` = Lenovo's US outlet (`search`, `product`; one row per unit with its condition and serial number); prices as shown by Lenovo with the list price, Lenovo's own savings and the eCoupon it names, savings never computed, no member or sign-in prices; `search` by words or a product code, `page_size` 1 to 60 (default 20), `page` up to 100, the site's total, `filters` as a dict of `facets[].id` to a value or a list (ids differ by shop; `unmatched_filters` for values the site did not apply), five sorts (`recommended`, `price_asc`, `price_desc`, `best_selling`, `newest`), status with the site's stock code, delivery text, key specs, flags and star rating with its review count; `product` by `id` (Lenovo's product code) or `url` with the same fields plus spec tables, breadcrumbs, series name and the page's own offer; configurable models Lenovo's search does not list answer by link only (by id a charged 404); unknown product = charged 404; `suggestions` = the search box's completions and suggested products (main shop only); no model or configuration lists, configurator prices, review text or delivery by ZIP | 1 each |
 | MSI Store (`msi`) | `search`, `category`, `product`, `reviews`, `suggestions`, `categories`; the MSI store (us-store.msi.com, MSI's own US store: laptops, desktops, monitors, graphics cards, motherboards, components and gaming gear): US only, USD, no `country`; prices as shown by the MSI store with the struck-through price, offer text and the store's own discount figure, savings never computed; `available` = the store shows its buy button (false when it shows notify-me); `search` by words (required), `page_size` 1 to 100 (default 12), `page` up to 200, the store's total, nine sorts (`relevance`, `name_asc`, `name_desc`, `price_asc`, `price_desc`, `rating_desc`, `rating_asc`, `model_asc`, `model_desc`); `category` by `path` or `url` (product lines, deals, last chance clearance, certified refurbished), `page_size` 1 to 60, the store's filters as `facets` with ids, `filters` a list of option ids (up to 20; `unmatched_filters` for ids the store did not apply); `product` by `id` (the `SKU_` form too) or `url` with stock line, model, condition, warranty, key points, options with add-on prices, full spec table and images; `reviews` by `id`, 3 a page, star average, per-star counts, aspect averages, each review's stars, title, text, date and answers, never reviewer names (an unknown id gives the same empty panel); `suggestions` up to 5 products (`id` `None` for a listing link); `categories` = the store's menu with paths; unknown product, path or a menu landing page = charged 404; no other countries, option price totals, comparison, reviews by star or PC builder | 1 each |
+| Overclockers UK (`overclockers`) | `search`, `category`, `product`, `suggestions`, `categories`; Overclockers UK (www.overclockers.co.uk: graphics cards, processors, motherboards, memory, storage, gaming PCs, laptops, monitors, peripherals, cooling and networking): UK only, GBP including VAT, no `country`; prices as shown by Overclockers UK with the struck-through price and the store's badges, savings never computed; `availability` = the store's stock line (no unit counts); `search` by words (required) and `category` by `path` or `url` (categories, deals, bundle deals, clearance, refurbished; optional `query`), both 40 a page (`page` up to 100) with the store's total, `filters` as a dict of `facets[].id` to a value or a list (up to 6 facets, 10 values each; `unmatched_filters` for values the store did not apply), `price_min` / `price_max` in GBP, `promotion`, eight sorts (`relevance`, `best_rated`, `name_asc`, `name_desc`, `price_asc`, `price_desc`, `newest`, `best_selling`), the price range and category links with counts; `product` by `id` (the store's product code) or `url` with where the store sells it, the delivery date it shows, standard delivery price and transit days, EAN, part number, breadcrumb, star average and review count, full spec table and the default part per section of a configurable bundle; `suggestions` = searches, products, categories and popular searches; `categories` = the store's menu with paths; unknown product, path or a menu landing page = charged 404; no review texts, bundle choices or other countries | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -16202,6 +16315,18 @@ for field-level details.
   suggestions and the store's menu. Prices as shown by the MSI store.
   The request timeout is raised to at least 60s on every `msi`
   endpoint.
+- **New namespace** (sync and async), 5 endpoints: `overclockers`
+  (Overclockers UK: search, category, product, suggestions,
+  categories; 1 credit each). The UK store (www.overclockers.co.uk),
+  GBP including VAT. `search` and `category` (a category, deals,
+  clearance or refurbished listing by path or link) give 40 rows a page
+  with the store's total, its refinements, a price range, promotions
+  and eight sorts; `product` by the store's product code or a link
+  gives the price, struck-through price, stock line, delivery date,
+  standard delivery price, EAN, part number and the full spec table;
+  `suggestions` and `categories` give the search box's suggestions and
+  the store's menu. Prices as shown by Overclockers UK. The request
+  timeout is raised to at least 60s on every `overclockers` endpoint.
 - No other method changed.
 
 ### Changed in 0.123.0

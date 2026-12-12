@@ -191,6 +191,7 @@ from ._namespaces_sync import (
     _OnrunningNamespace,
     _OreillyNamespace,
     _OttoNamespace,
+    _OverclockersNamespace,
     _PacsunNamespace,
     _PartycityNamespace,
     _PcComponentesNamespace,
@@ -639,6 +640,7 @@ class ScavioClient:
         self.dyson = _DysonNamespace(self)
         self.lenovo = _LenovoNamespace(self)
         self.msi = _MsiNamespace(self)
+        self.overclockers = _OverclockersNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

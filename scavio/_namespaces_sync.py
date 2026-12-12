@@ -294,6 +294,7 @@ __all__ = [
     "_DysonNamespace",
     "_LenovoNamespace",
     "_MsiNamespace",
+    "_OverclockersNamespace",
 ]
 
 class _GoogleNamespace:
@@ -53294,3 +53295,115 @@ class _MsiNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("msi_categories", {}, extra)
+
+class _OverclockersNamespace:
+    """Overclockers UK (www.overclockers.co.uk: graphics cards, processors, motherboards, memory, storage, gaming PCs, laptops, monitors, peripherals, cooling and networking): search, category, product, suggestions and categories endpoints; listings 40 rows a page with the store's total, its refinements, a price range and eight sorts, deals, clearance and refurbished sections, one product with its price, struck-through price, stock line, delivery date and standard delivery price, EAN, part number and full specification table, the search box's suggestions and the store's menu. UK only; prices as shown by Overclockers UK in GBP including VAT. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        filters: Optional[dict[str, Union[str, float, bool, list[Union[str, float, bool]]]]] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        promotion: Optional[str] = None,
+        sort: Optional[Literal["relevance", "best_rated", "name_asc", "name_desc", "price_asc", "price_desc", "newest", "best_selling"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """What the Overclockers UK search finds for the words typed: graphics cards, processors, motherboards, memory, storage, gaming PCs, laptops, monitors, peripherals, cooling and networking. 40 rows a page with the store's total, the price as shown, the struck-through price, the stock line, the star average and review count, brand, category path and badges; the store's refinements (brand, availability, rating, labels, specifications) with a value containing spaces sent as typed, a price range, promotions and the store's sorts (relevance, rating, name, price, newest, best selling). Store: Overclockers UK, www.overclockers.co.uk (United Kingdom, GBP including VAT). Scavio fetches the public page on request. Returns store, country, currency, query, filters, unmatched_filters, price_min, price_max, promotion, sort, page, page_size, total, total_pages, count, has_more, items [{id, name, url, image, brand, categories, summary, price, price_text, was_price, was_price_text, availability, availability_status, rating, review_count, badges, views_label, position}], facets [{id, name, values [{value, label, selected}]}], price_range {min, max}, subcategories [{name, path, count, selected}], sorts, notes. Prices are as shown by Overclockers UK in GBP including VAT: the price it asks now and the price it shows struck through next to it, with its own badges (e.g. Save 2%, Offer, B Grade). Scavio never computes a saving. availability is the store's own stock line (In Stock, Pre Order, Built To Order, Out of Stock); the store shows no unit counts. Usually takes 2 to 8 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Words typed into the Overclockers UK search box, e.g. rtx 5070.
+            filters: The store's refinements: facet id to one value or a list (facets[].id and facets[].values[].value of an answer), e.g. {'brand': ['ASUS', 'Western Digital'], 'availabilityStatus': 'in-stock'}; up to 6 facets and 10 values each. Several values of one facet widen it, several facets narrow it, as on the store; a value the store did not apply comes back in unmatched_filters.
+            price_min: Lowest price in GBP (incl. VAT).
+            price_max: Highest price in GBP (incl. VAT).
+            promotion: A promotion id: a value of the promotion facet of an answer, e.g. '0077'.
+            sort: One of relevance, best_rated, name_asc, name_desc, price_asc, price_desc, newest, best_selling (default relevance): the store's own sorts.
+            page: The page of results, 40 a page (default 1, up to 100).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("overclockers_search", {"query": query, "filters": filters, "price_min": price_min, "price_max": price_max, "promotion": promotion, "sort": sort, "page": page}, extra)
+
+    def category(
+        self,
+        path: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        query: Optional[str] = None,
+        filters: Optional[dict[str, Union[str, float, bool, list[Union[str, float, bool]]]]] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        promotion: Optional[str] = None,
+        sort: Optional[Literal["relevance", "best_rated", "name_asc", "name_desc", "price_asc", "price_desc", "newest", "best_selling"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One listing of Overclockers UK by its path or link: a category (e.g. graphics cards, gaming PCs, gaming monitors), a deals listing (flash deals, bundle deals, per-category deals), clearance or a refurbished section. The same rows as search, the refinements for the listing with the ones applied, a price range, promotions, its sub-categories with their counts, its sorts and paging. Store: Overclockers UK, www.overclockers.co.uk (United Kingdom, GBP including VAT). Scavio fetches the public page on request. Returns store, country, currency, path, url, page_title, query, filters, unmatched_filters, price_min, price_max, promotion, sort, page, page_size, total, total_pages, count, has_more, items [{id, name, url, image, brand, categories, summary, price, price_text, was_price, was_price_text, availability, availability_status, rating, review_count, badges, views_label, position}], facets [{id, name, values [{value, label, selected}]}], price_range {min, max}, subcategories [{name, path, count, selected}], sorts, notes. Prices are as shown by Overclockers UK in GBP including VAT: the price it asks now and the price it shows struck through next to it, with its own badges (e.g. Save 2%, Offer, B Grade). Scavio never computes a saving. availability is the store's own stock line (In Stock, Pre Order, Built To Order, Out of Stock); the store shows no unit counts. A path the store does not have, or a menu entry that is a landing page rather than a product listing, is a charged 404. Usually takes 2 to 8 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            path: A listing on Overclockers UK as a path: categories[].path of the categories endpoint or subcategories[].path of an answer, e.g. 'pc-components/graphics-cards', 'deals/flash-deals' or 'monitors/refurbished-monitors'. Send path or url.
+            url: A listing link on Overclockers UK, e.g. https://www.overclockers.co.uk/deals/bundle-deals.
+            query: Words to narrow the listing with, as the store's search category links do, e.g. rtx 5070.
+            filters: The store's refinements: facet id to one value or a list (facets[].id and facets[].values[].value of an answer), e.g. {'brand': ['ASUS', 'Western Digital'], 'availabilityStatus': 'in-stock'}; up to 6 facets and 10 values each. Several values of one facet widen it, several facets narrow it, as on the store; a value the store did not apply comes back in unmatched_filters.
+            price_min: Lowest price in GBP (incl. VAT).
+            price_max: Highest price in GBP (incl. VAT).
+            promotion: A promotion id: a value of the promotion facet of an answer, e.g. '0077'.
+            sort: One of relevance, best_rated, name_asc, name_desc, price_asc, price_desc, newest, best_selling (default relevance): the store's own sorts.
+            page: The page of results, 40 a page (default 1, up to 100).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("overclockers_category", {"path": path, "url": url, "query": query, "filters": filters, "price_min": price_min, "price_max": price_max, "promotion": promotion, "sort": sort, "page": page}, extra)
+
+    def product(
+        self,
+        id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Overclockers UK product by its code or link: the price as shown, the struck-through price, badges, the stock line, where the store sells it, the delivery date it shows and its standard delivery price and transit days, EAN and manufacturer part number, brand, category path, star average and review count, its full specification table, images and, for a configurable bundle, the part selected by default in each section. Store: Overclockers UK, www.overclockers.co.uk (United Kingdom, GBP including VAT). Scavio fetches the public page on request. Returns store, country, currency, requested, product {id, name, url, brand, gtin, mpn, images, price, price_text, was_price, was_price_text, availability, availability_status, sold_to, delivery_estimate, standard_delivery {price, transit_days_min, transit_days_max}, summary, categories [{name, path}], rating, review_count, badges, views_label, configuration [{section, selected_id, selected_name}], specs [{group, name, value}]}, notes. Prices are as shown by Overclockers UK in GBP including VAT: the price it asks now and the price it shows struck through next to it, with its own badges (e.g. Save 2%, Offer, B Grade). Scavio never computes a saving. availability is the store's own stock line (In Stock, Pre Order, Built To Order, Out of Stock); the store shows no unit counts. Review texts are not returned. A product the store does not have is a charged 404. Usually takes 2 to 8 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: The store's product code: items[].id of search or category, or products[].id of suggestions, e.g. 'GRA-MSI-04633'. Send id or url.
+            url: A product link on Overclockers UK, e.g. https://www.overclockers.co.uk/msi-geforce-rtx-5070-ventus-2x-oc-12gb-gddr7-pci-express-graphics-card/GRA-MSI-04633.html.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("overclockers_product", {"id": id, "url": url}, extra)
+
+    def suggestions(
+        self,
+        query: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """What the Overclockers UK search box suggests as words are typed, in its own order: suggested searches, products with their codes and links, categories with their paths, and the store's popular searches. Store: Overclockers UK, www.overclockers.co.uk (United Kingdom, GBP including VAT). Scavio fetches the public page on request. Returns store, country, currency, query, count, searches, products [{id, name, url, image}], categories [{name, path, parent}], popular_searches, notes. Usually takes 2 to 8 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: The first letters or words of a search, as typed into the store's search box, e.g. rtx.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("overclockers_suggestions", {"query": query}, extra)
+
+    def categories(
+        self,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The Overclockers UK menu: departments (PC systems, laptops, PC components, peripherals, monitors, cooling, networking, deals, clearance and more), their categories and sub-categories, each with the path to send to category. Deals, clearance and refurbished sections are listings too; a few menu entries are landing pages rather than product listings and category answers those with a not-found. Store: Overclockers UK, www.overclockers.co.uk (United Kingdom, GBP including VAT). Scavio fetches the public page on request. Returns store, country, currency, count, categories [{name, path, url, children [{name, path, url, children}]}], notes. Usually takes 2 to 8 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("overclockers_categories", {}, extra)

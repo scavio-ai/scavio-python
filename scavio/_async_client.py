@@ -193,6 +193,7 @@ from ._namespaces_async import (
     _AsyncOnrunningNamespace,
     _AsyncOreillyNamespace,
     _AsyncOttoNamespace,
+    _AsyncOverclockersNamespace,
     _AsyncPacsunNamespace,
     _AsyncPartycityNamespace,
     _AsyncPcComponentesNamespace,
@@ -634,6 +635,7 @@ class AsyncScavioClient:
         self.dyson = _AsyncDysonNamespace(self)
         self.lenovo = _AsyncLenovoNamespace(self)
         self.msi = _AsyncMsiNamespace(self)
+        self.overclockers = _AsyncOverclockersNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

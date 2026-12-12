@@ -31384,3 +31384,235 @@ def test_msi_docstrings_state_the_credits(module):
     for method in MSI:
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
+
+
+# --- 2026-12-12: overclockers (Overclockers UK, www.overclockers.co.uk, UK) ---
+
+OC = ("search", "category", "product", "suggestions", "categories")
+OC_SORTS = (
+    "relevance",
+    "best_rated",
+    "name_asc",
+    "name_desc",
+    "price_asc",
+    "price_desc",
+    "newest",
+    "best_selling",
+)
+OC_SORT = "Optional[Literal[" + ", ".join(f'"{s}"' for s in OC_SORTS) + "]]"
+OC_FILTERS = "Optional[dict[str, Union[str, float, bool, list[Union[str, float, bool]]]]]"
+
+
+def test_overclockers_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 60 s floor, normal retries and descriptive copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "overclockers"}
+    assert sorted(eps) == sorted(OC)
+    for method, ep in eps.items():
+        assert ep.key == f"overclockers_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/overclockers/{method}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == 60.0, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        one_of = {"category": (("path", "url"),), "product": (("id", "url"),)}.get(method, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        assert all(p.name != "country" for p in ep.params), ep.key  # UK only, no country
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|track\w*|monitoring|resale|resell\w*|flip\w*|"
+            r"browser|official|affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|upstream|"
+            r"mining|timeout|largest|restock\w*|drops?|configurator|third-party|reviewer\w*)\b"
+        )
+        assert not re.search(banned, text), ep.key
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert "usually takes 2 to 8 s; allow 60 s." in text
+        assert "failed calls and refused inputs are not charged; a not-found is charged" in text
+        assert (
+            "Store: Overclockers UK, www.overclockers.co.uk (United Kingdom, GBP including VAT)."
+            in ep.summary
+        )
+    for method in ("search", "category", "product"):
+        summary = eps[method].summary
+        assert "Prices are as shown by Overclockers UK in GBP including VAT" in summary, method
+        assert "Scavio never computes a saving." in summary, method
+        assert "the store shows no unit counts." in summary, method
+    row = (
+        "items [{id, name, url, image, brand, categories, summary, price, price_text, was_price, "
+        "was_price_text, availability, availability_status, rating, review_count, badges, "
+        "views_label, position}]"
+    )
+    assert row in eps["search"].summary
+    assert row in eps["category"].summary
+    tail = (
+        "facets [{id, name, values [{value, label, selected}]}], price_range {min, max}, "
+        "subcategories [{name, path, count, selected}], sorts, notes"
+    )
+    assert tail in eps["search"].summary
+    assert tail in eps["category"].summary
+    assert "is a charged 404" in eps["category"].summary
+    assert "standard_delivery {price, transit_days_min, transit_days_max}" in eps["product"].summary
+    assert "specs [{group, name, value}]}, notes" in eps["product"].summary
+    assert "Review texts are not returned." in eps["product"].summary
+    assert "A product the store does not have is a charged 404." in eps["product"].summary
+    assert (
+        "products [{id, name, url, image}], categories [{name, path, parent}], popular_searches"
+        in eps["suggestions"].summary
+    )
+    assert "categories [{name, path, url, children [{name, path, url, children}]}], notes" in (
+        eps["categories"].summary
+    )
+
+
+def test_overclockers_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "overclockers"}
+    listing = {
+        "filters": OC_FILTERS,
+        "price_min": "Optional[float]",
+        "price_max": "Optional[float]",
+        "promotion": "Optional[str]",
+        "sort": OC_SORT,
+        "page": "Optional[int]",
+    }
+    want = {
+        "search": {"query": "str", **listing},
+        "category": {
+            "path": "Optional[str]",
+            "url": "Optional[str]",
+            "query": "Optional[str]",
+            **listing,
+        },
+        "product": {"id": "Optional[str]", "url": "Optional[str]"},
+        "suggestions": {"query": "str"},
+        "categories": {},
+    }
+    required = {"search": ["query"], "suggestions": ["query"]}
+    positional = {"category": ["path"], "product": ["id"]}
+    assert set(want) == set(OC)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert all(p.wire_field == p.name for p in ep.params), method
+        assert [p.name for p in ep.required_params] == required.get(method, []), method
+        assert [p.name for p in ep.positional_optional_params] == positional.get(method, [])
+
+
+OC_LISTING = "https://www.overclockers.co.uk/deals/bundle-deals"
+OC_PRODUCT = (
+    "https://www.overclockers.co.uk/msi-geforce-rtx-5070-ventus-2x-oc-12gb-gddr7-pci-express-"
+    "graphics-card/GRA-MSI-04633.html"
+)
+OC_WIRE = [
+    (
+        "search",
+        ("rtx 5070",),
+        {"sort": "price_asc"},
+        {"query": "rtx 5070", "sort": "price_asc"},
+    ),
+    (
+        "search",
+        ("rtx 5070",),
+        {
+            "filters": {"brand": ["ASUS", "Western Digital"], "availabilityStatus": "in-stock"},
+            "price_min": 500,
+            "price_max": 999.99,
+            "promotion": "0077",
+            "page": 2,
+        },
+        {
+            "query": "rtx 5070",
+            "filters": {"brand": ["ASUS", "Western Digital"], "availabilityStatus": "in-stock"},
+            "price_min": 500,
+            "price_max": 999.99,
+            "promotion": "0077",
+            "page": 2,
+        },
+    ),
+    (
+        "category",
+        ("pc-components/graphics-cards",),
+        {},
+        {"path": "pc-components/graphics-cards"},
+    ),
+    (
+        "category",
+        ("pc-components/graphics-cards",),
+        {"query": "rtx 5070", "filters": {"brand": "MSI"}, "sort": "best_selling", "page": 3},
+        {
+            "path": "pc-components/graphics-cards",
+            "query": "rtx 5070",
+            "filters": {"brand": "MSI"},
+            "sort": "best_selling",
+            "page": 3,
+        },
+    ),
+    ("category", (), {"url": OC_LISTING}, {"url": OC_LISTING}),
+    ("product", ("GRA-MSI-04633",), {}, {"id": "GRA-MSI-04633"}),
+    ("product", (), {"url": OC_PRODUCT}, {"url": OC_PRODUCT}),
+    ("suggestions", ("rtx",), {}, {"query": "rtx"}),
+    ("categories", (), {}, {}),
+]
+
+
+def test_overclockers_every_endpoint_has_a_wire_case():
+    assert {row[0] for row in OC_WIRE} == set(OC)
+
+
+@pytest.mark.parametrize(("own", "sent"), [(None, 60.0), (10.0, 60.0), (300.0, 300.0)])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), OC_WIRE)
+def test_overclockers_wire(method, args, kwargs, body, own, sent, monkeypatch):
+    """Body on the wire, sync and async; the 60 s floor never lowers a longer timeout."""
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    config = {} if own is None else {"timeout": own}
+    getattr(ScavioClient(api_key="sk_test", **config).overclockers, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.overclockers, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/overclockers/{method}", body, sent)] * 2
+
+
+def test_overclockers_signatures():
+    oc = ScavioClient(api_key="sk_test").overclockers
+    with pytest.raises(TypeError):
+        oc.search("rtx 5070", {"brand": "MSI"})  # filters is keyword-only
+    with pytest.raises(TypeError):
+        oc.search(sort="price_asc")  # query is required
+    with pytest.raises(TypeError):
+        oc.category("pc-components/graphics-cards", "rtx 5070")  # query is keyword-only
+    with pytest.raises(TypeError):
+        oc.suggestions()  # query is required
+    with pytest.raises(TypeError):
+        oc.categories("pc-components")  # takes no positional args
+    with pytest.raises(ScavioError, match="path or url"):
+        oc.category()
+    with pytest.raises(ScavioError, match="path or url"):
+        oc.category(query="rtx 5070")
+    with pytest.raises(ScavioError, match="id or url"):
+        oc.product()
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_overclockers_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_OverclockersNamespace", None) or mod._AsyncOverclockersNamespace
+    for method in OC:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method

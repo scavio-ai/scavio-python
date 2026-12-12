@@ -78297,6 +78297,237 @@ _MSI_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-12: Overclockers UK (www.overclockers.co.uk, UK) ======
+# From backend src/routes/overclockers.ts (each OpenAPI description is the summary and each schema field description
+# the param doc; the credit sentence is the generated one), src/lib/search-providers/scrapedo-overclockers.ts (input
+# rules) and src/lib/credit-costs.ts: 1 credit per call on every endpoint. The UK store only (GBP including VAT); the
+# route takes no country. search needs query (positional); search and category take filters (an object of facet id to
+# a value or a list: up to 6 facets, 10 values each), price_min / price_max in GBP, promotion, eight sorts and page (up
+# to 100, 40 rows a page). category takes path (positional) or url (one_of; the server refuses both) and an optional
+# query. product takes id (positional) or url (one_of). suggestions needs query. categories takes no params. TIME const
+# "Usually 2 to 8 s; allow 60 s.": timeout floor 60 s everywhere. The module prefix is _OC_.
+
+_OC_SITE = "Scavio fetches the public page on request."
+_OC_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_OC_TIME = "Usually takes 2 to 8 s; allow 60 s."
+_OC_STORE = "Store: Overclockers UK, www.overclockers.co.uk (United Kingdom, GBP including VAT)."
+_OC_PRICES = (
+    "Prices are as shown by Overclockers UK in GBP including VAT: the price it asks now and the "
+    "price it shows struck through next to it, with its own badges (e.g. Save 2%, Offer, B "
+    "Grade). Scavio never computes a saving."
+)
+_OC_STOCK = (
+    "availability is the store's own stock line (In Stock, Pre Order, Built To Order, Out of "
+    "Stock); the store shows no unit counts."
+)
+_OC_ROW = (
+    "items [{id, name, url, image, brand, categories, summary, price, price_text, was_price, "
+    "was_price_text, availability, availability_status, rating, review_count, badges, "
+    "views_label, position}]"
+)
+_OC_LISTING_OUT = (
+    "filters, unmatched_filters, price_min, price_max, promotion, sort, page, page_size, total, "
+    f"total_pages, count, has_more, {_OC_ROW}, facets [{{id, name, values [{{value, label, "
+    "selected}]}], price_range {min, max}, subcategories [{name, path, count, selected}], "
+    "sorts, notes"
+)
+_OC_SORT = _lit(
+    "sort",
+    (
+        "relevance",
+        "best_rated",
+        "name_asc",
+        "name_desc",
+        "price_asc",
+        "price_desc",
+        "newest",
+        "best_selling",
+    ),
+    "One of relevance, best_rated, name_asc, name_desc, price_asc, price_desc, newest, "
+    "best_selling (default relevance): the store's own sorts.",
+)
+_OC_PAGE = _int("page", "The page of results, 40 a page (default 1, up to 100).")
+_OC_LISTING_PARAMS = (
+    Param(
+        "filters",
+        "Optional[dict[str, Union[str, float, bool, list[Union[str, float, bool]]]]]",
+        doc=(
+            "The store's refinements: facet id to one value or a list (facets[].id and "
+            "facets[].values[].value of an answer), e.g. {'brand': ['ASUS', 'Western "
+            "Digital'], 'availabilityStatus': 'in-stock'}; up to 6 facets and 10 values each. "
+            "Several values of one facet widen it, several facets narrow it, as on the store; "
+            "a value the store did not apply comes back in unmatched_filters."
+        ),
+    ),
+    _float("price_min", "Lowest price in GBP (incl. VAT)."),
+    _float("price_max", "Highest price in GBP (incl. VAT)."),
+    _str(
+        "promotion",
+        "A promotion id: a value of the promotion facet of an answer, e.g. '0077'.",
+    ),
+    _OC_SORT,
+    _OC_PAGE,
+)
+
+_OC_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="overclockers_search",
+        namespace="overclockers",
+        method="search",
+        http="POST",
+        path="/api/v1/overclockers/search",
+        summary=(
+            "What the Overclockers UK search finds for the words typed: graphics cards, "
+            "processors, motherboards, memory, storage, gaming PCs, laptops, monitors, "
+            "peripherals, cooling and networking. 40 rows a page with the store's total, the "
+            "price as shown, the struck-through price, the stock line, the star average and "
+            "review count, brand, category path and badges; the store's refinements (brand, "
+            "availability, rating, labels, specifications) with a value containing spaces sent "
+            "as typed, a price range, promotions and the store's sorts (relevance, rating, name, "
+            f"price, newest, best selling). {_OC_STORE} {_OC_SITE} Returns store, country, "
+            f"currency, query, {_OC_LISTING_OUT}. {_OC_PRICES} {_OC_STOCK} {_OC_TIME} {_OC_BILL}"
+        ),
+        params=(
+            _req("query", "Words typed into the Overclockers UK search box, e.g. rtx 5070."),
+            *_OC_LISTING_PARAMS,
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="overclockers_category",
+        namespace="overclockers",
+        method="category",
+        http="POST",
+        path="/api/v1/overclockers/category",
+        summary=(
+            "One listing of Overclockers UK by its path or link: a category (e.g. graphics "
+            "cards, gaming PCs, gaming monitors), a deals listing (flash deals, bundle deals, "
+            "per-category deals), clearance or a refurbished section. The same rows as search, "
+            "the refinements for the listing with the ones applied, a price range, promotions, "
+            "its sub-categories with their counts, its sorts and paging. "
+            f"{_OC_STORE} {_OC_SITE} Returns store, country, currency, path, url, page_title, "
+            f"query, {_OC_LISTING_OUT}. {_OC_PRICES} {_OC_STOCK} A path the store does not "
+            "have, or a menu entry that is a landing page rather than a product listing, is a "
+            f"charged 404. {_OC_TIME} {_OC_BILL}"
+        ),
+        params=(
+            Param(
+                "path",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A listing on Overclockers UK as a path: categories[].path of the "
+                    "categories endpoint or subcategories[].path of an answer, e.g. "
+                    "'pc-components/graphics-cards', 'deals/flash-deals' or "
+                    "'monitors/refurbished-monitors'. Send path or url."
+                ),
+            ),
+            _str(
+                "url",
+                "A listing link on Overclockers UK, e.g. "
+                "https://www.overclockers.co.uk/deals/bundle-deals.",
+            ),
+            _str(
+                "query",
+                "Words to narrow the listing with, as the store's search category links do, "
+                "e.g. rtx 5070.",
+            ),
+            *_OC_LISTING_PARAMS,
+        ),
+        one_of=(("path", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="overclockers_product",
+        namespace="overclockers",
+        method="product",
+        http="POST",
+        path="/api/v1/overclockers/product",
+        summary=(
+            "One Overclockers UK product by its code or link: the price as shown, the "
+            "struck-through price, badges, the stock line, where the store sells it, the "
+            "delivery date it shows and its standard delivery price and transit days, EAN and "
+            "manufacturer part number, brand, category path, star average and review count, its "
+            "full specification table, images and, for a configurable bundle, the part selected "
+            f"by default in each section. {_OC_STORE} {_OC_SITE} Returns store, country, "
+            "currency, requested, product {id, name, url, brand, gtin, mpn, images, price, "
+            "price_text, was_price, was_price_text, availability, availability_status, sold_to, "
+            "delivery_estimate, standard_delivery {price, transit_days_min, transit_days_max}, "
+            "summary, categories [{name, path}], rating, review_count, badges, views_label, "
+            "configuration [{section, selected_id, selected_name}], specs [{group, name, "
+            f"value}}]}}, notes. {_OC_PRICES} {_OC_STOCK} Review texts are not returned. A "
+            f"product the store does not have is a charged 404. {_OC_TIME} {_OC_BILL}"
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "The store's product code: items[].id of search or category, or "
+                    "products[].id of suggestions, e.g. 'GRA-MSI-04633'. Send id or url."
+                ),
+            ),
+            _str(
+                "url",
+                "A product link on Overclockers UK, e.g. https://www.overclockers.co.uk/"
+                "msi-geforce-rtx-5070-ventus-2x-oc-12gb-gddr7-pci-express-graphics-card/"
+                "GRA-MSI-04633.html.",
+            ),
+        ),
+        one_of=(("id", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="overclockers_suggestions",
+        namespace="overclockers",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/overclockers/suggestions",
+        summary=(
+            "What the Overclockers UK search box suggests as words are typed, in its own order: "
+            "suggested searches, products with their codes and links, categories with their "
+            f"paths, and the store's popular searches. {_OC_STORE} {_OC_SITE} Returns store, "
+            "country, currency, query, count, searches, products [{id, name, url, image}], "
+            "categories [{name, path, parent}], popular_searches, notes. "
+            f"{_OC_TIME} {_OC_BILL}"
+        ),
+        params=(
+            _req(
+                "query",
+                "The first letters or words of a search, as typed into the store's search "
+                "box, e.g. rtx.",
+            ),
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="overclockers_categories",
+        namespace="overclockers",
+        method="categories",
+        http="POST",
+        path="/api/v1/overclockers/categories",
+        summary=(
+            "The Overclockers UK menu: departments (PC systems, laptops, PC components, "
+            "peripherals, monitors, cooling, networking, deals, clearance and more), their "
+            "categories and sub-categories, each with the path to send to category. Deals, "
+            "clearance and refurbished sections are listings too; a few menu entries are "
+            "landing pages rather than product listings and category answers those with a "
+            f"not-found. {_OC_STORE} {_OC_SITE} Returns store, country, currency, count, "
+            "categories [{name, path, url, children [{name, path, url, children}]}], notes. "
+            f"{_OC_TIME} {_OC_BILL}"
+        ),
+        params=(),
+        credits=1,
+        min_timeout=60.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -96031,6 +96262,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_DYSON_ENDPOINTS,
     *_LENOVO_ENDPOINTS,
     *_MSI_ENDPOINTS,
+    *_OC_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -103130,6 +103362,7 @@ NAMESPACES: tuple[str, ...] = (
     "dyson",
     "lenovo",
     "msi",
+    "overclockers",
 )
 
 
