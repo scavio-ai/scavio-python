@@ -31862,3 +31862,229 @@ def test_michaelkors_docstrings_state_the_credits(module):
     for method in MK:
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
+
+
+# --- 2026-12-12: jellycat (Jellycat: us, gb, eu, de, fr, kr stores) ---
+
+JC = ("search", "category", "categories", "product", "variant", "reviews")
+JC_COUNTRY = 'Optional[Literal["us", "gb", "eu", "de", "fr", "kr"]]'
+JC_SORT = 'Optional[Literal["default", "price_asc", "price_desc", "name_asc", "name_desc"]]'
+
+
+def test_jellycat_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 60 s floor, normal retries and descriptive copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "jellycat"}
+    assert sorted(eps) == sorted(JC)
+    for method, ep in eps.items():
+        assert ep.key == f"jellycat_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/jellycat/{method}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == 60.0, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        one_of = {
+            "category": (("path", "url"),),
+            "product": (("id", "url"),),
+            "reviews": (("id", "url"),),
+        }.get(method, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|track\w*|monitoring|resale|resell\w*|flip\w*|"
+            r"browser|official|affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|upstream|"
+            r"mining|timeout|largest|restock\w*|drops?|third-party|collectors?|collectibles?|hunt\w*|follow\w*|"
+            r"bots?|canada store|bag (it|them)|add to (the )?bag)\b"
+        )
+        assert not re.search(banned, text), ep.key
+        assert "scavio fetches the public page on request." in text, ep.key
+        # the backend TIME const, verbatim
+        assert "usually 2 to 8 s; allow 60 s." in text, ep.key
+        assert "failed calls and refused inputs are not charged; a not-found is charged" in text
+        assert "product ids differ between the stores." in ep.summary, ep.key
+        assert "us (US and Canada, USD), gb (GBP), eu (EUR, English), de, fr (EUR)" in ep.summary
+    for method in ("search", "category"):
+        summary = eps[method].summary
+        assert "Prices are as shown by Jellycat in the store's currency" in summary
+        assert "Scavio never computes a saving." in summary
+        assert "rrp_price, rrp_price_text, state, state_text, position}]" in summary
+        assert "the button the store labels Retired" in summary
+    assert "16 cards a page with the store's result count" in eps["search"].summary
+    assert "total, total_pages, count, has_more" in eps["search"].summary
+    assert "24 cards a page" in eps["category"].summary
+    assert "total" not in eps["category"].summary.split("Returns", 1)[1].split("items", 1)[0]
+    assert "A path the store does not have is a charged 404." in eps["category"].summary
+    assert "children [{id, name, path, url}]}], notes" in eps["categories"].summary
+    assert "A product the store does not have is a charged 404." in eps["product"].summary
+    assert "first 5 reviews (no reviewer names)" in eps["product"].summary
+    assert "release_date}], rating {average, count}, reviews," in eps["product"].summary
+    assert "in_stock, purchasable, message}, notes" in eps["variant"].summary
+    assert "is a charged 404." in eps["variant"].summary
+    assert "5 a page, newest first" in eps["reviews"].summary
+    assert "Reviewer names are not returned." in eps["reviews"].summary
+    assert "reviews [{rating, title, text, date, date_text}], notes" in eps["reviews"].summary
+
+
+def test_jellycat_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "jellycat"}
+    jid = "Optional[Union[str, int]]"
+    want = {
+        "search": {
+            "query": "str",
+            "country": JC_COUNTRY,
+            "sort": JC_SORT,
+            "page": "Optional[int]",
+        },
+        "category": {
+            "path": "Optional[str]",
+            "url": "Optional[str]",
+            "country": JC_COUNTRY,
+            "sort": JC_SORT,
+            "page": "Optional[int]",
+        },
+        "categories": {"country": JC_COUNTRY},
+        "product": {"id": jid, "url": "Optional[str]", "country": JC_COUNTRY},
+        "variant": {
+            "id": "Union[str, int]",
+            "options": "dict[str, Union[str, int]]",
+            "country": JC_COUNTRY,
+        },
+        "reviews": {
+            "id": jid,
+            "url": "Optional[str]",
+            "country": JC_COUNTRY,
+            "page": "Optional[int]",
+        },
+    }
+    required = {"search": ["query"], "variant": ["id", "options"]}
+    positional = {"category": ["path"], "product": ["id"], "reviews": ["id"]}
+    assert set(want) == set(JC)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert all(p.wire_field == p.name for p in ep.params), method
+        assert [p.name for p in ep.required_params] == required.get(method, []), method
+        assert [p.name for p in ep.positional_optional_params] == positional.get(method, [])
+    docs = {(m, p.name): p.doc for m, ep in eps.items() for p in ep.params}
+    assert "(default 1, up to 100)" in docs[("search", "page")]
+    assert "(default 1, up to 100)" in docs[("category", "page")]
+    assert "5 a page (default 1, up to 500)" in docs[("reviews", "page")]
+    assert "(up to 5 pairs)" in docs[("variant", "options")]
+    assert "ids differ between the stores" in docs[("product", "id")]
+
+
+def test_jellycat_is_not_jcpenney():
+    client = ScavioClient(api_key="sk_test")
+    assert type(client.jellycat).__name__ == "_JellycatNamespace"
+    assert type(client.jcpenney).__name__ == "_JcpenneyNamespace"
+    for ep in ENDPOINTS.values():
+        if ep.namespace != "jellycat":
+            assert not ep.path.startswith("/api/v1/jellycat/"), ep.key
+
+
+JC_PRODUCT = "https://us.jellycat.com/bashful-silver-bunny/"
+JC_LISTING = "https://jellycat.com/animals/bears"
+JC_WIRE = [
+    ("search", ("bunny",), {}, {"query": "bunny"}),
+    (
+        "search",
+        ("hase",),
+        {"country": "de", "sort": "price_desc", "page": 2},
+        {"query": "hase", "country": "de", "sort": "price_desc", "page": 2},
+    ),
+    (
+        "category",
+        ("animals/bears",),
+        {"sort": "price_asc"},
+        {"path": "animals/bears", "sort": "price_asc"},
+    ),
+    ("category", (), {"url": JC_LISTING, "page": 3}, {"url": JC_LISTING, "page": 3}),
+    ("categories", (), {}, {}),
+    ("categories", (), {"country": "kr"}, {"country": "kr"}),
+    ("product", ("303",), {}, {"id": "303"}),
+    ("product", (303,), {"country": "gb"}, {"id": 303, "country": "gb"}),
+    ("product", (), {"url": JC_PRODUCT}, {"url": JC_PRODUCT}),
+    ("variant", ("303", {"140": "324"}), {}, {"id": "303", "options": {"140": "324"}}),
+    (
+        "variant",
+        (303,),
+        {"options": {"140": 324}, "country": "eu"},
+        {"id": 303, "options": {"140": 324}, "country": "eu"},
+    ),
+    ("reviews", ("1288",), {"page": 2}, {"id": "1288", "page": 2}),
+    ("reviews", (), {"url": JC_PRODUCT, "country": "us"}, {"url": JC_PRODUCT, "country": "us"}),
+]
+
+
+def test_jellycat_every_endpoint_has_a_wire_case():
+    assert {row[0] for row in JC_WIRE} == set(JC)
+
+
+@pytest.mark.parametrize(("own", "sent"), [(None, 60.0), (10.0, 60.0), (300.0, 300.0)])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), JC_WIRE)
+def test_jellycat_wire(method, args, kwargs, body, own, sent, monkeypatch):
+    """Body on the wire, sync and async; the 60 s floor never lowers a longer timeout."""
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    config = {} if own is None else {"timeout": own}
+    getattr(ScavioClient(api_key="sk_test", **config).jellycat, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.jellycat, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/jellycat/{method}", body, sent)] * 2
+
+
+def test_jellycat_signatures():
+    jc = ScavioClient(api_key="sk_test").jellycat
+    with pytest.raises(TypeError):
+        jc.search("bunny", "us")  # country is keyword-only
+    with pytest.raises(TypeError):
+        jc.search(sort="price_asc")  # query is required
+    with pytest.raises(TypeError):
+        jc.category("animals/bears", JC_LISTING)  # url is keyword-only
+    with pytest.raises(TypeError):
+        jc.categories("us")  # country is keyword-only
+    with pytest.raises(TypeError):
+        jc.product("303", JC_PRODUCT)  # url is keyword-only
+    with pytest.raises(TypeError):
+        jc.variant("303")  # options is required
+    with pytest.raises(TypeError):
+        jc.variant("303", {"140": "324"}, "us")  # country is keyword-only
+    with pytest.raises(TypeError):
+        jc.reviews("1288", 2)  # page is keyword-only
+    with pytest.raises(ScavioError, match="path or url"):
+        jc.category()
+    with pytest.raises(ScavioError, match="path or url"):
+        jc.category(country="gb", sort="name_asc")
+    with pytest.raises(ScavioError, match="id or url"):
+        jc.product()
+    with pytest.raises(ScavioError, match="id or url"):
+        jc.product(country="kr")
+    with pytest.raises(ScavioError, match="id or url"):
+        jc.reviews(page=2)
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_jellycat_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_JellycatNamespace", None) or mod._AsyncJellycatNamespace
+    for method in JC:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method

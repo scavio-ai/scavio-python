@@ -78739,6 +78739,250 @@ _MK_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-12: Jellycat (soft toys and plush: us, gb, eu, de, fr and kr stores) ======
+# From backend src/routes/jellycat.ts (each OpenAPI description is the summary and each schema field description the
+# param doc; the credit sentence is the generated one), the backend's Jellycat input module (input rules and
+# limits: JC_SEARCH_PAGE_SIZE 16, JC_CATEGORY_PAGE_SIZE 24, JC_REVIEWS_PAGE_SIZE 5, JC_MAX_PAGE 100,
+# JC_REVIEWS_MAX_PAGE 500, JC_MAX_OPTIONS 5, JC_SORTS default / price_asc / price_desc / name_asc / name_desc with
+# relevance and featured read as default) and src/lib/credit-costs.ts: 1 credit per call on every endpoint. Six stores
+# via country: us (us.jellycat.com, also serving Canada, USD), gb (GBP), eu (EUR, English), de, fr (EUR) and kr (KRW),
+# each with its own catalog and product ids. search needs query (positional). category takes path (positional) or url
+# (one_of; the server refuses both). product and reviews take id (positional) or url (one_of); variant takes id and
+# options (both required). A link's store is read from it; a country that disagrees is a 400. TIME const "Usually 2 to
+# 8 s; allow 60 s.": timeout floor 60 s everywhere. The module prefix is _JC_ (distinct from _JCPENNEY_).
+
+_JC_SITE = "Scavio fetches the public page on request."
+_JC_STORES = (
+    "Six Jellycat stores are served: us (US and Canada, USD), gb (GBP), eu (EUR, English), de, "
+    "fr (EUR) and kr (KRW), each in its own language; product ids differ between the stores."
+)
+_JC_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_JC_TIME = "Usually 2 to 8 s; allow 60 s."
+_JC_PRICES = (
+    "Prices are as shown by Jellycat in the store's currency: the price or the price range "
+    "across sizes, and the store's own struck-through and recommended prices when it shows "
+    "them. Scavio never computes a saving."
+)
+_JC_PRICES_SHORT = "Prices are as shown by Jellycat in the store's currency."
+_JC_ROW = (
+    "items [{id, name, url, image, price, price_max, price_text, was_price, was_price_text, "
+    "rrp_price, rrp_price_text, state, state_text, position}]"
+)
+_JC_STATE = (
+    "state is the card's own button: available, unavailable or retired (the button the store "
+    "labels Retired), with its label as shown."
+)
+_JC_COUNTRY = _lit(
+    "country",
+    ("us", "gb", "eu", "de", "fr", "kr"),
+    "The Jellycat store: us, gb, eu, de, fr, kr (default us). us is us.jellycat.com (US and "
+    "Canada, USD), gb jellycat.com (GBP), eu eu.jellycat.com (EUR, English), de and fr their "
+    "own stores (EUR, German / French), kr kr.jellycat.com (KRW, Korean).",
+)
+_JC_SORT = _lit(
+    "sort",
+    ("default", "price_asc", "price_desc", "name_asc", "name_desc"),
+    "One of default, price_asc, price_desc, name_asc, name_desc (default: the store's own "
+    "order; relevance and featured are read as default).",
+)
+_JC_PAGE = _int("page", "The page of results (default 1, up to 100).")
+_JC_ID_DOC = (
+    "The store's product id: items[].id of search or category on the same store (e.g. '303'); "
+    "ids differ between the stores."
+)
+_JC_PRODUCT_URL = _str(
+    "url",
+    "A product link on a Jellycat store, e.g. https://us.jellycat.com/bashful-silver-bunny/; the "
+    "store is read from it.",
+)
+
+_JC_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="jellycat_search",
+        namespace="jellycat",
+        method="search",
+        http="POST",
+        path="/api/v1/jellycat/search",
+        summary=(
+            "What a Jellycat store's own search finds for the words typed: soft toys and plush "
+            "(Bashful bunnies, bears, dragons), Amuseables, baby toys, bags and books. 16 cards a "
+            "page with the store's result count, each with its id, name, link, image, the price or "
+            "price range across sizes and the state of its button; the store's sorts by price and "
+            f"name. {_JC_STORES} {_JC_SITE} Returns store, country, currency, language, query, "
+            f"sort, page, page_size, total, total_pages, count, has_more, {_JC_ROW}, sorts, notes. "
+            f"{_JC_PRICES} {_JC_STATE} {_JC_TIME} {_JC_BILL}"
+        ),
+        params=(
+            _req(
+                "query",
+                "Words typed into the store's search box (in the store's language works best, "
+                "e.g. hase on de).",
+            ),
+            _JC_COUNTRY,
+            _JC_SORT,
+            _JC_PAGE,
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="jellycat_category",
+        namespace="jellycat",
+        method="category",
+        http="POST",
+        path="/api/v1/jellycat/category",
+        summary=(
+            "One listing of a Jellycat store by its path or link: an animal group (bears, bunnies, "
+            "dragons and dinosaurs), Amuseables, baby, books, gift ideas or a collection (best "
+            "sellers, new, Christmas). 24 cards a page, the same as search, with the listing's "
+            f"title, its sorts and paging. {_JC_STORES} {_JC_SITE} Returns store, country, "
+            f"currency, language, path, url, title, sort, page, page_size, count, has_more, "
+            f"{_JC_ROW}, sorts, notes. {_JC_PRICES} {_JC_STATE} A path the store does not have is "
+            f"a charged 404. {_JC_TIME} {_JC_BILL}"
+        ),
+        params=(
+            Param(
+                "path",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A listing on the store as a path: categories[].path or children[].path of "
+                    "the categories endpoint, e.g. animals/bunnies, amuseables, "
+                    "collections/best-sellers. Send path or url."
+                ),
+            ),
+            _str(
+                "url",
+                "A listing link on a Jellycat store, e.g. https://jellycat.com/animals/bears; the "
+                "store is read from it.",
+            ),
+            _JC_COUNTRY,
+            _JC_SORT,
+            _JC_PAGE,
+        ),
+        one_of=(("path", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="jellycat_categories",
+        namespace="jellycat",
+        method="categories",
+        http="POST",
+        path="/api/v1/jellycat/categories",
+        summary=(
+            "A Jellycat store's own menu, in its language: groups (animals, Amuseables, "
+            "accessories, baby, books, personalised, gifts, collections) and their listings, each "
+            f"with the path to send to category. {_JC_STORES} {_JC_SITE} Returns store, country, "
+            "currency, language, count, categories [{id, name, path, url, children [{id, name, "
+            f"path, url}}]}}], notes. {_JC_TIME} {_JC_BILL}"
+        ),
+        params=(_JC_COUNTRY,),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="jellycat_product",
+        namespace="jellycat",
+        method="product",
+        http="POST",
+        path="/api/v1/jellycat/product",
+        summary=(
+            "One Jellycat product by its id or link: the price and codes (SKU, GTIN) of the size "
+            "the page shows first, its stock flags and the page's button (available, out of stock "
+            "or retired, with its label), every size it offers with its code, the store's status "
+            "for it, dimensions, sitting height and release date, the product facts the store "
+            "lists (materials, filling, age, care, safety, book facts), categories, images, the "
+            "rating with the page's first 5 reviews (no reviewer names). "
+            f"{_JC_STORES} {_JC_SITE} Returns store, country, currency, language, requested, "
+            "product {id, name, url, sku, gtin, price, price_text, price_includes_tax, in_stock, "
+            "purchasable, message, state, state_text, retired, availability, selected_size, sizes "
+            "[{variant_id, sku, name, options, selected, status, retired, dimensions, "
+            "sitting_height, release_date}], rating {average, count}, reviews, categories, "
+            f"breadcrumbs, images, details}}, notes. {_JC_PRICES_SHORT} A product the store does "
+            f"not have is a charged 404. {_JC_TIME} {_JC_BILL}"
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc=f"{_JC_ID_DOC} Send id or url.",
+            ),
+            _JC_PRODUCT_URL,
+            _JC_COUNTRY,
+        ),
+        one_of=(("id", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="jellycat_variant",
+        namespace="jellycat",
+        method="variant",
+        http="POST",
+        path="/api/v1/jellycat/variant",
+        summary=(
+            "The price, codes and stock flag a Jellycat store shows for one size of a product "
+            f"(send the size's options from the product answer). {_JC_STORES} {_JC_SITE} Returns "
+            "store, country, currency, language, product_id, options, variant {variant_id, sku, "
+            "gtin, upc, mpn, price, price_text, currency, price_includes_tax, in_stock, "
+            f"purchasable, message}}, notes. {_JC_PRICES_SHORT} A size choice the store does not "
+            f"offer for the product is a charged 404. {_JC_TIME} {_JC_BILL}"
+        ),
+        params=(
+            Param(
+                "id",
+                "Union[str, int]",
+                required=True,
+                doc="The store's product id (product.id of the product answer).",
+            ),
+            Param(
+                "options",
+                "dict[str, Union[str, int]]",
+                required=True,
+                doc=(
+                    "The size choice: sizes[].options of the product answer, as {option id: "
+                    "value id}, e.g. {'140': '324'} (up to 5 pairs)."
+                ),
+            ),
+            _JC_COUNTRY,
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="jellycat_reviews",
+        namespace="jellycat",
+        method="reviews",
+        http="POST",
+        path="/api/v1/jellycat/reviews",
+        summary=(
+            "The reviews a Jellycat product page shows, 5 a page, newest first: the store's "
+            "average and review count, and each review's stars, title, text and date. Reviewer "
+            f"names are not returned. {_JC_STORES} {_JC_SITE} Returns store, country, currency, "
+            "language, product_id, name, page, page_size, total_pages, has_more, rating {average, "
+            "count}, count, reviews [{rating, title, text, date, date_text}], notes. A product the "
+            f"store does not have is a charged 404. {_JC_TIME} {_JC_BILL}"
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc=f"{_JC_ID_DOC} Send id or url.",
+            ),
+            _JC_PRODUCT_URL,
+            _JC_COUNTRY,
+            _int("page", "The page of reviews, 5 a page (default 1, up to 500)."),
+        ),
+        one_of=(("id", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -96475,6 +96719,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_MSI_ENDPOINTS,
     *_OC_ENDPOINTS,
     *_MK_ENDPOINTS,
+    *_JC_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -103576,6 +103821,7 @@ NAMESPACES: tuple[str, ...] = (
     "msi",
     "overclockers",
     "michaelkors",
+    "jellycat",
 )
 
 

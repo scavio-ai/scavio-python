@@ -140,6 +140,7 @@ from ._namespaces_async import (
     _AsyncInstagramNamespace,
     _AsyncJbHifiNamespace,
     _AsyncJcpenneyNamespace,
+    _AsyncJellycatNamespace,
     _AsyncJourneysNamespace,
     _AsyncJumboNamespace,
     _AsyncKabumNamespace,
@@ -638,6 +639,7 @@ class AsyncScavioClient:
         self.msi = _AsyncMsiNamespace(self)
         self.overclockers = _AsyncOverclockersNamespace(self)
         self.michaelkors = _AsyncMichaelkorsNamespace(self)
+        self.jellycat = _AsyncJellycatNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

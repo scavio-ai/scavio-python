@@ -296,6 +296,7 @@ __all__ = [
     "_MsiNamespace",
     "_OverclockersNamespace",
     "_MichaelkorsNamespace",
+    "_JellycatNamespace",
 ]
 
 class _GoogleNamespace:
@@ -53506,3 +53507,133 @@ class _MichaelkorsNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("michaelkors_product", {"id": id, "url": url, "color": color, "size": size, "country": country, "language": language}, extra)
+
+class _JellycatNamespace:
+    """Jellycat (soft toys and plush: Bashful bunnies, Amuseables, baby, books and gifts): search, category, categories, product, variant and reviews endpoints; search 16 cards a page with the store's result count and its sorts by price and name, listings 24 a page by path or link, the store's menu, one product with the price and codes of the size the page shows first, every size with its code, status, dimensions and release date, the product facts and the rating, one size's price, codes and stock flag, and reviews 5 a page without reviewer names. Stores us (US and Canada), gb, eu, de, fr and kr, each with its own catalog, product ids, language and currency; prices as shown by Jellycat. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        country: Optional[Literal["us", "gb", "eu", "de", "fr", "kr"]] = None,
+        sort: Optional[Literal["default", "price_asc", "price_desc", "name_asc", "name_desc"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """What a Jellycat store's own search finds for the words typed: soft toys and plush (Bashful bunnies, bears, dragons), Amuseables, baby toys, bags and books. 16 cards a page with the store's result count, each with its id, name, link, image, the price or price range across sizes and the state of its button; the store's sorts by price and name. Six Jellycat stores are served: us (US and Canada, USD), gb (GBP), eu (EUR, English), de, fr (EUR) and kr (KRW), each in its own language; product ids differ between the stores. Scavio fetches the public page on request. Returns store, country, currency, language, query, sort, page, page_size, total, total_pages, count, has_more, items [{id, name, url, image, price, price_max, price_text, was_price, was_price_text, rrp_price, rrp_price_text, state, state_text, position}], sorts, notes. Prices are as shown by Jellycat in the store's currency: the price or the price range across sizes, and the store's own struck-through and recommended prices when it shows them. Scavio never computes a saving. state is the card's own button: available, unavailable or retired (the button the store labels Retired), with its label as shown. Usually 2 to 8 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Words typed into the store's search box (in the store's language works best, e.g. hase on de).
+            country: The Jellycat store: us, gb, eu, de, fr, kr (default us). us is us.jellycat.com (US and Canada, USD), gb jellycat.com (GBP), eu eu.jellycat.com (EUR, English), de and fr their own stores (EUR, German / French), kr kr.jellycat.com (KRW, Korean).
+            sort: One of default, price_asc, price_desc, name_asc, name_desc (default: the store's own order; relevance and featured are read as default).
+            page: The page of results (default 1, up to 100).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("jellycat_search", {"query": query, "country": country, "sort": sort, "page": page}, extra)
+
+    def category(
+        self,
+        path: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us", "gb", "eu", "de", "fr", "kr"]] = None,
+        sort: Optional[Literal["default", "price_asc", "price_desc", "name_asc", "name_desc"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One listing of a Jellycat store by its path or link: an animal group (bears, bunnies, dragons and dinosaurs), Amuseables, baby, books, gift ideas or a collection (best sellers, new, Christmas). 24 cards a page, the same as search, with the listing's title, its sorts and paging. Six Jellycat stores are served: us (US and Canada, USD), gb (GBP), eu (EUR, English), de, fr (EUR) and kr (KRW), each in its own language; product ids differ between the stores. Scavio fetches the public page on request. Returns store, country, currency, language, path, url, title, sort, page, page_size, count, has_more, items [{id, name, url, image, price, price_max, price_text, was_price, was_price_text, rrp_price, rrp_price_text, state, state_text, position}], sorts, notes. Prices are as shown by Jellycat in the store's currency: the price or the price range across sizes, and the store's own struck-through and recommended prices when it shows them. Scavio never computes a saving. state is the card's own button: available, unavailable or retired (the button the store labels Retired), with its label as shown. A path the store does not have is a charged 404. Usually 2 to 8 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            path: A listing on the store as a path: categories[].path or children[].path of the categories endpoint, e.g. animals/bunnies, amuseables, collections/best-sellers. Send path or url.
+            url: A listing link on a Jellycat store, e.g. https://jellycat.com/animals/bears; the store is read from it.
+            country: The Jellycat store: us, gb, eu, de, fr, kr (default us). us is us.jellycat.com (US and Canada, USD), gb jellycat.com (GBP), eu eu.jellycat.com (EUR, English), de and fr their own stores (EUR, German / French), kr kr.jellycat.com (KRW, Korean).
+            sort: One of default, price_asc, price_desc, name_asc, name_desc (default: the store's own order; relevance and featured are read as default).
+            page: The page of results (default 1, up to 100).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("jellycat_category", {"path": path, "url": url, "country": country, "sort": sort, "page": page}, extra)
+
+    def categories(
+        self,
+        *,
+        country: Optional[Literal["us", "gb", "eu", "de", "fr", "kr"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A Jellycat store's own menu, in its language: groups (animals, Amuseables, accessories, baby, books, personalised, gifts, collections) and their listings, each with the path to send to category. Six Jellycat stores are served: us (US and Canada, USD), gb (GBP), eu (EUR, English), de, fr (EUR) and kr (KRW), each in its own language; product ids differ between the stores. Scavio fetches the public page on request. Returns store, country, currency, language, count, categories [{id, name, path, url, children [{id, name, path, url}]}], notes. Usually 2 to 8 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            country: The Jellycat store: us, gb, eu, de, fr, kr (default us). us is us.jellycat.com (US and Canada, USD), gb jellycat.com (GBP), eu eu.jellycat.com (EUR, English), de and fr their own stores (EUR, German / French), kr kr.jellycat.com (KRW, Korean).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("jellycat_categories", {"country": country}, extra)
+
+    def product(
+        self,
+        id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us", "gb", "eu", "de", "fr", "kr"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Jellycat product by its id or link: the price and codes (SKU, GTIN) of the size the page shows first, its stock flags and the page's button (available, out of stock or retired, with its label), every size it offers with its code, the store's status for it, dimensions, sitting height and release date, the product facts the store lists (materials, filling, age, care, safety, book facts), categories, images, the rating with the page's first 5 reviews (no reviewer names). Six Jellycat stores are served: us (US and Canada, USD), gb (GBP), eu (EUR, English), de, fr (EUR) and kr (KRW), each in its own language; product ids differ between the stores. Scavio fetches the public page on request. Returns store, country, currency, language, requested, product {id, name, url, sku, gtin, price, price_text, price_includes_tax, in_stock, purchasable, message, state, state_text, retired, availability, selected_size, sizes [{variant_id, sku, name, options, selected, status, retired, dimensions, sitting_height, release_date}], rating {average, count}, reviews, categories, breadcrumbs, images, details}, notes. Prices are as shown by Jellycat in the store's currency. A product the store does not have is a charged 404. Usually 2 to 8 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: The store's product id: items[].id of search or category on the same store (e.g. '303'); ids differ between the stores. Send id or url.
+            url: A product link on a Jellycat store, e.g. https://us.jellycat.com/bashful-silver-bunny/; the store is read from it.
+            country: The Jellycat store: us, gb, eu, de, fr, kr (default us). us is us.jellycat.com (US and Canada, USD), gb jellycat.com (GBP), eu eu.jellycat.com (EUR, English), de and fr their own stores (EUR, German / French), kr kr.jellycat.com (KRW, Korean).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("jellycat_product", {"id": id, "url": url, "country": country}, extra)
+
+    def variant(
+        self,
+        id: Union[str, int],
+        options: dict[str, Union[str, int]],
+        *,
+        country: Optional[Literal["us", "gb", "eu", "de", "fr", "kr"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The price, codes and stock flag a Jellycat store shows for one size of a product (send the size's options from the product answer). Six Jellycat stores are served: us (US and Canada, USD), gb (GBP), eu (EUR, English), de, fr (EUR) and kr (KRW), each in its own language; product ids differ between the stores. Scavio fetches the public page on request. Returns store, country, currency, language, product_id, options, variant {variant_id, sku, gtin, upc, mpn, price, price_text, currency, price_includes_tax, in_stock, purchasable, message}, notes. Prices are as shown by Jellycat in the store's currency. A size choice the store does not offer for the product is a charged 404. Usually 2 to 8 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: The store's product id (product.id of the product answer).
+            options: The size choice: sizes[].options of the product answer, as {option id: value id}, e.g. {'140': '324'} (up to 5 pairs).
+            country: The Jellycat store: us, gb, eu, de, fr, kr (default us). us is us.jellycat.com (US and Canada, USD), gb jellycat.com (GBP), eu eu.jellycat.com (EUR, English), de and fr their own stores (EUR, German / French), kr kr.jellycat.com (KRW, Korean).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("jellycat_variant", {"id": id, "options": options, "country": country}, extra)
+
+    def reviews(
+        self,
+        id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us", "gb", "eu", "de", "fr", "kr"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The reviews a Jellycat product page shows, 5 a page, newest first: the store's average and review count, and each review's stars, title, text and date. Reviewer names are not returned. Six Jellycat stores are served: us (US and Canada, USD), gb (GBP), eu (EUR, English), de, fr (EUR) and kr (KRW), each in its own language; product ids differ between the stores. Scavio fetches the public page on request. Returns store, country, currency, language, product_id, name, page, page_size, total_pages, has_more, rating {average, count}, count, reviews [{rating, title, text, date, date_text}], notes. A product the store does not have is a charged 404. Usually 2 to 8 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: The store's product id: items[].id of search or category on the same store (e.g. '303'); ids differ between the stores. Send id or url.
+            url: A product link on a Jellycat store, e.g. https://us.jellycat.com/bashful-silver-bunny/; the store is read from it.
+            country: The Jellycat store: us, gb, eu, de, fr, kr (default us). us is us.jellycat.com (US and Canada, USD), gb jellycat.com (GBP), eu eu.jellycat.com (EUR, English), de and fr their own stores (EUR, German / French), kr kr.jellycat.com (KRW, Korean).
+            page: The page of reviews, 5 a page (default 1, up to 500).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("jellycat_reviews", {"id": id, "url": url, "country": country, "page": page}, extra)

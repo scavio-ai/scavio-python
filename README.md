@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 304 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 305 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Jellycat, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 304 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 305 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -231,6 +231,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | MSI Store Search, Categories, Products and Reviews, US (6 endpoints) | Yes | No | No | No |
 | Overclockers UK Search, Categories and Products, UK (5 endpoints) | Yes | No | No | No |
 | Michael Kors Search, Categories and Products, 5 Countries (3 endpoints) | Yes | No | No | No |
+| Jellycat Search, Categories, Products, Sizes and Reviews, 6 Stores (6 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -15941,6 +15942,112 @@ color, 4 colors all selectable and in stock, 2 offer callouts, 10
 detail lines and 4.8 stars from 937 reviews. Failed calls and refused
 inputs are not charged; a not-found is charged.
 
+### 259. Toys -- Jellycat search, categories, products, sizes and reviews
+
+Jellycat's own stores: soft toys and plush (Bashful bunnies, bears,
+dragons), Amuseables, baby toys, bags, books and gifts. Scavio fetches
+the public page on request. `country` picks the store: `us` (the
+default, us.jellycat.com, USD; it also serves Canada), `gb`
+(jellycat.com, GBP), `eu` (eu.jellycat.com, EUR, English), `de` (EUR,
+German), `fr` (EUR, French) or `kr` (KRW, Korean). Each store has its
+own catalog and its own product ids: an id from one store is not valid
+in another, so send it with the same `country`. A link's store is read
+from it (a `country` that disagrees is refused). `search` takes the
+words typed into the store's search box (in the store's language works
+best, e.g. `hase` on `de`) and gives 16 cards a page (`page` up to 100)
+with the store's result count (`total`, `total_pages`): the store's
+product id (`id`), name, link, image, the price as shown (`price`, the
+lowest when the card shows a range across sizes, `price_max` the
+highest, `price_text` the store's own text), the store's struck-through
+and recommended prices when it shows them (`was_price`, `rrp_price`),
+and the card's button as `state` (`available`, `unavailable` or
+`retired`, the button the store itself labels Retired) with its label
+as shown (`state_text`). `sort` is `default` (the store's own order;
+`relevance` and `featured` are read as `default`), `price_asc`,
+`price_desc`, `name_asc` or `name_desc`. `category` by a path
+(`categories[].path` or `children[].path` of `categories`, e.g.
+`animals/bears`, `amuseables`, `collections/best-sellers`) or a listing
+link (`url`) gives the same cards, 24 a page, with the listing's title
+and `has_more` (the store shows no total on its listings); a path the
+store does not have is a charged 404. `categories` gives the store's
+own menu in its language: groups and their listings, each with the
+path to send to `category`. `product` by `id` or `url` gives the name,
+the price, SKU and GTIN of the size the page shows first
+(`selected_size`), its `in_stock` and `purchasable` flags, the page's
+button (`state`, `state_text`, `retired`) and offer status
+(`availability`: InStock, OutOfStock or Discontinued), every size with
+its code, its `options`, the store's own status for it (e.g. Live or
+Retired), dimensions, sitting height and release date, the product
+facts the store lists (`details`: materials, filling, age, care,
+safety, book facts), categories, breadcrumbs, images, the rating with
+its count and the page's first 5 reviews; a product the store does not
+have is a charged 404. `variant` takes the product `id` and one size's
+`options` (`sizes[].options` of the product answer, e.g.
+`{"140": "324"}`, up to 5 pairs) and gives that size's price, SKU,
+GTIN, `in_stock` and `purchasable` flags and the store's message; it
+never adds anything to a bag, and a size choice the store does not
+offer is a charged 404. `reviews` by `id` or `url` gives the reviews
+the product page shows, 5 a page (`page` up to 500), newest first, with
+the store's average and review count and each review's stars, title,
+text and date; reviewer names are not returned. Prices are as shown by
+Jellycat in the store's currency (US prices before sales tax, the other
+stores with VAT included as they show them); savings are never
+computed. Not offered: search suggestions, store stock and store
+locations, personalisation choices, other sorts, and Canada as its own
+store. Namespace `jellycat` (not `jcpenney`), 6 endpoints: `search`,
+`category`, `categories`, `product`, `variant`, `reviews`. Credits: 1
+per call. Calls usually take 2 to 8 s: the request timeout is raised
+to at least 60s, and a longer one is never lowered. Jellycat is a
+trademark of its owner; Scavio is not affiliated with Jellycat. See the
+[Jellycat API
+page](https://scavio.dev/jellycat-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/jellycat-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+jc = client.jellycat
+found = jc.search("bunny")["data"]
+print(found["total"], found["total_pages"], found["has_more"], found["sorts"])
+for item in found["items"]:
+    print(item["id"], item["name"], item["price"], item["price_max"], item["state"])
+bears = jc.category("animals/bears", sort="price_asc")["data"]
+print(bears["title"], bears["count"], bears["has_more"])
+menu = jc.categories()["data"]
+print([(c["name"], [k["path"] for k in c["children"]]) for c in menu["categories"]])
+bunny = jc.product("303")["data"]["product"]
+print(bunny["name"], bunny["sku"], bunny["gtin"], bunny["price"], bunny["selected_size"])
+print(bunny["in_stock"], bunny["state"], bunny["availability"], bunny["rating"])
+for size in bunny["sizes"]:
+    print(size["name"], size["sku"], size["options"], size["status"], size["sitting_height"])
+large = jc.variant("303", {"140": "324"})["data"]["variant"]
+print(large["sku"], large["gtin"], large["price"], large["in_stock"], large["message"])
+page = jc.reviews("1288", page=2)["data"]
+print(page["name"], page["rating"], page["total_pages"])
+print([(r["rating"], r["title"], r["date"]) for r in page["reviews"]])
+uk = jc.search("bear", country="gb")["data"]
+```
+
+Captured on December 12, 2026 on the US store: "bunny" had a store
+total of 498 over 32 pages and 16 cards on the first page, led by the
+Bashful Lemon Bunny at $18.00 to $28.00 USD with the button the store
+labels Retired; the answer listed 5 sorts. The bears listing, lowest
+price first, gave 24 cards with more to come, the first the Perry Polar
+Bear at $13.00 to $48.50 USD and the second the Bartholomew Bear at
+$23.00 to $150.00 USD (Add to Bag). The menu had 10 groups, from New to
+Collections. Product 303, the Bashful Silver Bunny, showed the Medium
+size first at $33.00 (SKU BAS3BS, GTIN 670983073997), in stock, with 6
+sizes (Medium and Really Big Live, the other 4 Retired as the store
+lists them), 5 stars from 80 reviews and the page's first 5 reviews.
+Its Large size (options `{"140": "324"}`) read $43.00, SKU BAL2BS, GTIN
+670983073980, not in stock, with the store's message "The selected
+product combination is currently unavailable." Page 2 of the reviews
+of product 1288, the Smudge Elephant, gave 5 reviews of 58 pages, 5
+stars from 286 reviews. Failed calls and refused inputs are not
+charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -16286,6 +16393,7 @@ Scavio works with popular AI/LLM frameworks:
 | MSI Store (`msi`) | `search`, `category`, `product`, `reviews`, `suggestions`, `categories`; the MSI store (us-store.msi.com, MSI's own US store: laptops, desktops, monitors, graphics cards, motherboards, components and gaming gear): US only, USD, no `country`; prices as shown by the MSI store with the struck-through price, offer text and the store's own discount figure, savings never computed; `available` = the store shows its buy button (false when it shows notify-me); `search` by words (required), `page_size` 1 to 100 (default 12), `page` up to 200, the store's total, nine sorts (`relevance`, `name_asc`, `name_desc`, `price_asc`, `price_desc`, `rating_desc`, `rating_asc`, `model_asc`, `model_desc`); `category` by `path` or `url` (product lines, deals, last chance clearance, certified refurbished), `page_size` 1 to 60, the store's filters as `facets` with ids, `filters` a list of option ids (up to 20; `unmatched_filters` for ids the store did not apply); `product` by `id` (the `SKU_` form too) or `url` with stock line, model, condition, warranty, key points, options with add-on prices, full spec table and images; `reviews` by `id`, 3 a page, star average, per-star counts, aspect averages, each review's stars, title, text, date and answers, never reviewer names (an unknown id gives the same empty panel); `suggestions` up to 5 products (`id` `None` for a listing link); `categories` = the store's menu with paths; unknown product, path or a menu landing page = charged 404; no other countries, option price totals, comparison, reviews by star or PC builder | 1 each |
 | Overclockers UK (`overclockers`) | `search`, `category`, `product`, `suggestions`, `categories`; Overclockers UK (www.overclockers.co.uk: graphics cards, processors, motherboards, memory, storage, gaming PCs, laptops, monitors, peripherals, cooling and networking): UK only, GBP including VAT, no `country`; prices as shown by Overclockers UK with the struck-through price and the store's badges, savings never computed; `availability` = the store's stock line (no unit counts); `search` by words (required) and `category` by `path` or `url` (categories, deals, bundle deals, clearance, refurbished; optional `query`), both 40 a page (`page` up to 100) with the store's total, `filters` as a dict of `facets[].id` to a value or a list (up to 6 facets, 10 values each; `unmatched_filters` for values the store did not apply), `price_min` / `price_max` in GBP, `promotion`, eight sorts (`relevance`, `best_rated`, `name_asc`, `name_desc`, `price_asc`, `price_desc`, `newest`, `best_selling`), the price range and category links with counts; `product` by `id` (the store's product code) or `url` with where the store sells it, the delivery date it shows, standard delivery price and transit days, EAN, part number, breadcrumb, star average and review count, full spec table and the default part per section of a configurable bundle; `suggestions` = searches, products, categories and popular searches; `categories` = the store's menu with paths; unknown product, path or a menu landing page = charged 404; no review texts, bundle choices or other countries | 1 each |
 | Michael Kors (`michaelkors`) | `search`, `category`, `product`; Michael Kors' own shops (michaelkors.com and its country shops: handbags, wallets, watches, jewelry, shoes, clothing and the outlet section; not `michaels`, the Michaels craft stores): `country` `us` (the default, `language` `en` or `es`), `ca` (`en` or `fr`), `gb`, `de` or `fr`, each in its own language and currency; prices as shown by Michael Kors with the struck-through price, its discount text and offer callouts, savings never computed; `search` by words (required), `page_size` 1 to 48 (default 12), `page` up to 100, the site's total, `filters` as a dict of `facets[].id` to a value or a list (up to 6 facets, 10 values each; `unmatched_filters` for values the site did not apply), `price_min` / `price_max` in the shop's currency, the shop's own sorts (`relevance`, `best_matches`, `featured`, `new_arrivals`, `price_asc`, `price_desc`, `top_rated`; they differ by shop); `category` on `us` and `ca` only, by `id` (the site's category id) or `url` (a www.michaelkors.com link, us English), the same rows with the category's id and title; `product` by `id` (style and color, style or variant id) or `url`, with `color` and `size` to pick a variant: line, UPC once a variant is chosen, discount figure, availability flags, every color and size with selectable and in-stock flags, offer callouts, details, images and review rating; unknown product or category = charged 404; no store stock, stores, review text, suggestions or category tree | 1 each |
+| Jellycat (`jellycat`) | `search`, `category`, `categories`, `product`, `variant`, `reviews`; Jellycat's own stores (soft toys and plush: Bashful bunnies, Amuseables, baby, books and gifts; not `jcpenney`): `country` `us` (the default, USD, also serving Canada), `gb` (GBP), `eu` (EUR, English), `de` (EUR, German), `fr` (EUR, French) or `kr` (KRW, Korean), each with its own catalog and product ids (an id from one store is not valid in another); prices as shown by Jellycat with the store's struck-through and recommended prices when shown, savings never computed; `search` by words (required), 16 cards a page, `page` up to 100, the store's total; `category` by `path` (from `categories`) or `url`, 24 cards a page, no total; `sort` `default` (the store's own order; `relevance` and `featured` read as `default`), `price_asc`, `price_desc`, `name_asc`, `name_desc`; card `state` = the store's own button (`available`, `unavailable`, `retired`, the store's Retired label) with its label; `categories` = the store's menu with paths; `product` by `id` or `url`: price, SKU and GTIN of the size shown first, stock flags, offer status incl. Discontinued, every size with its code, `options`, the store's status, dimensions, sitting height and release date, product facts, categories, images, rating and the page's first 5 reviews; `variant` by `id` and one size's `options` (up to 5 pairs): that size's price, codes, `in_stock`, `purchasable` and message (nothing is added to a bag); `reviews` by `id` or `url`, 5 a page (`page` up to 500), newest first, stars, title, text and date, never reviewer names; unknown product, path or size choice = charged 404; no suggestions, store stock, stores, personalisation choices or Canada as its own store | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -16453,6 +16561,20 @@ for field-level details.
   variant is picked, offer callouts, details and the review rating.
   Prices as shown by Michael Kors. The request timeout is raised to at
   least 60s on every `michaelkors` endpoint.
+- **New namespace** (sync and async), 6 endpoints: `jellycat`
+  (Jellycat: search, category, categories, product, variant, reviews;
+  1 credit each). Jellycat's own stores: `country` `us` (the default,
+  also serving Canada), `gb`, `eu`, `de`, `fr` and `kr`, each with its
+  own catalog, product ids, language and currency. `search` gives 16
+  cards a page with the store's total and its sorts by price and name;
+  `category` by a path or link gives 24 cards a page; `categories` gives
+  the store's menu; `product` by its id or a link gives the price and
+  codes of the size shown first, every size with its code, status,
+  dimensions and release date, the product facts and the rating with
+  the page's first 5 reviews; `variant` gives one size's price, codes
+  and stock flag; `reviews` gives 5 a page without reviewer names.
+  Prices as shown by Jellycat. The request timeout is raised to at
+  least 60s on every `jellycat` endpoint.
 - No other method changed.
 
 ### Changed in 0.123.0
