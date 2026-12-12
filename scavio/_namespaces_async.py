@@ -293,6 +293,7 @@ __all__ = [
     "_AsyncAdoramaNamespace",
     "_AsyncDysonNamespace",
     "_AsyncLenovoNamespace",
+    "_AsyncMsiNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -53175,3 +53176,121 @@ class _AsyncLenovoNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("lenovo_suggestions", {"query": query, "country": country, "language": language}, extra)
+
+class _AsyncMsiNamespace:
+    """The MSI store (us-store.msi.com: laptops, desktops, monitors, graphics cards, motherboards, components and gaming gear): search, category, product, reviews, suggestions and categories endpoints; listings up to 100 rows a page with the store's total, its filters and nine sorts, one product with its price, struck-through price, offer text, the store's discount figure, options and full specification table, the store's own reviews 3 a page with per-star and per-aspect averages, its search suggestions and menu. US only; prices as shown by the MSI store. 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: str,
+        *,
+        sort: Optional[Literal["relevance", "name_asc", "name_desc", "price_asc", "price_desc", "rating_desc", "rating_asc", "model_asc", "model_desc"]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """What the MSI store's own search finds for the words typed: laptops, desktops, monitors, graphics cards, motherboards, components, gaming gear and their accessories. Up to 100 rows a page with the store's total, the price as shown, the struck-through price and offer text, the store's discount figure, whether the store offers the item for purchase now, its category path and key points; the store's nine sorts (name, price, rating, model). The store's search matches words in product names, so accessories often come first: category lists a product line with the store's filters. Store: the MSI store, us-store.msi.com (United States, USD). Scavio fetches the public page on request. Returns store, country, currency, query, sort, page, page_size, total, total_pages, count, has_more, items [{id, name, url, image, price, price_text, was_price, was_price_text, offer_label, discount, available, categories, highlights, position}], sorts, notes. Prices are as shown by the MSI store in USD: the price it asks now, the price it shows struck through next to it, its offer text and its own discount figure. Scavio never computes a saving. available is true when the store shows its buy button for the item and false when it shows its notify-me button in its place. Usually takes 1 to 5 s (up to about 15 s for 100 rows a page); allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Words typed into the MSI store's search box (a model name works best, e.g. MAG 271QPX).
+            sort: One of relevance, name_asc, name_desc, price_asc, price_desc, rating_desc, rating_asc, model_asc, model_desc (default relevance): the store's own sorts.
+            page: The page of results (default 1, up to 200).
+            page_size: Results per page, 1 to 100 (default 12, as on the store's own page).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("msi_search", {"query": query, "sort": sort, "page": page, "page_size": page_size}, extra)
+
+    async def category(
+        self,
+        path: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        filters: Optional[list[Union[str, int]]] = None,
+        sort: Optional[Literal["relevance", "name_asc", "name_desc", "price_asc", "price_desc", "rating_desc", "rating_asc", "model_asc", "model_desc"]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One listing of the MSI store by its path or link: a product line or series (e.g. Stealth GS gaming laptops, MAG gaming monitors, AMD B850 motherboards), or a deals listing (promotions, last chance clearance, certified refurbished). The same rows as search, the store's filters for the listing (processor, graphics, memory, storage, screen size and more) with the ones applied, its sorts and paging. Store: the MSI store, us-store.msi.com (United States, USD). Scavio fetches the public page on request. Returns store, country, currency, path, url, page_title, filters, unmatched_filters, sort, page, page_size, total, total_pages, count, has_more, items [{id, name, url, image, price, price_text, was_price, was_price_text, offer_label, discount, available, categories, highlights, position}], facets [{name, options [{id, name, selected}]}], sorts, notes. Prices are as shown by the MSI store in USD: the price it asks now, the price it shows struck through next to it, its offer text and its own discount figure. Scavio never computes a saving. available is true when the store shows its buy button for the item and false when it shows its notify-me button in its place. A path the store does not have, or a menu landing page that is not a listing, is a charged 404. Usually takes 1 to 5 s (up to about 15 s for 100 rows a page); allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            path: A listing on the MSI store as a path: categories[].path of the categories endpoint, e.g. 'Laptops/Gaming-Series/Stealth-GS-Series', 'Monitors/Gaming-Monitors/MAG-Series-Monitor' or 'Sale/Refurbished/Certified-NB'. Send path or url.
+            url: A listing link on the MSI store, e.g. https://us-store.msi.com/Sale/LAST-CHANCE-CLEARANCE/Laptop-Deals.
+            filters: The store's filter ids from facets[].options[].id of a category answer, e.g. ['158'] (up to 20); several ids narrow the listing as the store does. An id the store did not apply comes back in unmatched_filters.
+            sort: One of relevance, name_asc, name_desc, price_asc, price_desc, rating_desc, rating_asc, model_asc, model_desc (default relevance): the store's own sorts.
+            page: The page of results (default 1, up to 200).
+            page_size: Results per page, 1 to 60 (default 12, as on the store's own page).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("msi_category", {"path": path, "url": url, "filters": filters, "sort": sort, "page": page, "page_size": page_size}, extra)
+
+    async def product(
+        self,
+        id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One MSI store product by its id or link: the price as shown, the struck-through price and offer text, the store's discount figure, whether the store offers it for purchase now and its stock line, category path, model number and condition (new or certified refurbished), warranty, key points, the options the store offers with it (bundles with the add-on price of each choice, included offers), its full specification table and images. Store: the MSI store, us-store.msi.com (United States, USD). Scavio fetches the public page on request. Returns store, country, currency, requested, product {id, name, url, images, price, price_text, was_price, was_price_text, offer_label, discount, available, availability, categories, model, condition, warranty, highlights, options [{id, name, required, values [{id, name, price_add, price_add_text}]}], specs [{name, value}]}, notes. Prices are as shown by the MSI store in USD: the price it asks now, the price it shows struck through next to it, its offer text and its own discount figure. Scavio never computes a saving. available is true when the store shows its buy button for the item and false when it shows its notify-me button in its place. A product the store does not have is a charged 404. Usually takes 1 to 5 s (up to about 15 s for 100 rows a page); allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: The store's product id: items[].id of search or category, or suggestions[].id, e.g. '2134' (the SKU_2134 form is read too). Send id or url.
+            url: A product link on the MSI store, e.g. https://us-store.msi.com/MAG-271QPX-QD-OLED.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("msi_product", {"id": id, "url": url}, extra)
+
+    async def reviews(
+        self,
+        id: Union[str, int],
+        *,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The reviews the MSI store shows for one product, 3 a page, newest first: its overall star average and review count, the count per star, the average per aspect (performance, feature, value, reliability), and each review's stars, title, text, date, use answers and aspect stars. Reviewer names are not returned. The store answers a product id it does not have with the same empty panel as a product without reviews: check the id with product when it matters. Store: the MSI store, us-store.msi.com (United States, USD). Scavio fetches the public page on request. Returns store, country, currency, product_id, page, total_pages, has_more, rating {average, count, distribution, aspects}, count, reviews [{rating, title, text, date, answers [{question, answer}], aspects}], notes. Usually takes 1 to 5 s (up to about 15 s for 100 rows a page); allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: The store's product id (items[].id of search or category, product.id of product), e.g. '2134'.
+            page: The page of reviews, 3 a page (default 1, up to 200).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("msi_reviews", {"id": id, "page": page}, extra)
+
+    async def suggestions(
+        self,
+        query: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The products the MSI store suggests as words are typed into its search box (up to 5), in its own order, each with its id, name and link; id is null for a suggestion that links to a listing rather than a product. Store: the MSI store, us-store.msi.com (United States, USD). Scavio fetches the public page on request. Returns store, country, currency, query, count, suggestions [{id, name, url}], notes. Usually takes 1 to 5 s (up to about 15 s for 100 rows a page); allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: The first letters or words of a product name, as typed into the store's search box, e.g. stealth.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("msi_suggestions", {"query": query}, extra)
+
+    async def categories(
+        self,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The MSI store's own menu: groups (laptops, desktops, monitors, graphics cards, motherboards, components, gaming gear, EV solutions, sales), their product lines and series, each with the path to send to category (null for a group the store does not link). The sales group holds the store's promotions, last chance clearance and certified refurbished listings; a few entries are landing pages rather than listings and category answers those with a not-found. Store: the MSI store, us-store.msi.com (United States, USD). Scavio fetches the public page on request. Returns store, country, currency, count, categories [{name, path, url, children [{name, path, url, children}]}], notes. Usually takes 1 to 5 s (up to about 15 s for 100 rows a page); allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("msi_categories", {}, extra)

@@ -31172,3 +31172,215 @@ def test_lenovo_docstrings_state_the_credits(module):
     for method in LN:
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
+
+
+# --- 2026-12-12: msi (the MSI store, us-store.msi.com, US) ---
+
+MSI = ("search", "category", "product", "reviews", "suggestions", "categories")
+MSI_SORTS = (
+    "relevance",
+    "name_asc",
+    "name_desc",
+    "price_asc",
+    "price_desc",
+    "rating_desc",
+    "rating_asc",
+    "model_asc",
+    "model_desc",
+)
+MSI_SORT = "Optional[Literal[" + ", ".join(f'"{s}"' for s in MSI_SORTS) + "]]"
+
+
+def test_msi_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 60 s floor, normal retries and descriptive copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "msi"}
+    assert sorted(eps) == sorted(MSI)
+    for method, ep in eps.items():
+        assert ep.key == f"msi_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/msi/{method}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == 60.0, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        one_of = {"category": (("path", "url"),), "product": (("id", "url"),)}.get(method, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        assert all(p.name != "country" for p in ep.params), ep.key  # US only, no country
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|track\w*|monitoring|resale|resell\w*|flip\w*|"
+            r"browser|official|affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|upstream|"
+            r"mining|timeout|largest|restock\w*|drops?|rebates?|configurator|reviewer's name)\b"
+        )
+        assert not re.search(banned, text), ep.key
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert "usually takes 1 to 5 s (up to about 15 s for 100 rows a page); allow 60 s." in text
+        assert "failed calls and refused inputs are not charged; a not-found is charged" in text
+        assert "Store: the MSI store, us-store.msi.com (United States, USD)." in ep.summary
+    for method in ("search", "category", "product"):
+        summary = eps[method].summary
+        assert "Prices are as shown by the MSI store in USD" in summary, method
+        assert "Scavio never computes a saving." in summary, method
+        assert "available is true when the store shows its buy button" in summary, method
+    row = (
+        "items [{id, name, url, image, price, price_text, was_price, was_price_text, "
+        "offer_label, discount, available, categories, highlights, position}]"
+    )
+    assert row in eps["search"].summary
+    assert row in eps["category"].summary
+    assert "facets [{name, options [{id, name, selected}]}], sorts, notes" in (
+        eps["category"].summary
+    )
+    assert "is a charged 404" in eps["category"].summary
+    assert "specs [{name, value}]}, notes" in eps["product"].summary
+    assert "A product the store does not have is a charged 404." in eps["product"].summary
+    assert "Reviewer names are not returned." in eps["reviews"].summary
+    assert "same empty panel" in eps["reviews"].summary
+    assert "suggestions [{id, name, url}], notes" in eps["suggestions"].summary
+    assert "categories [{name, path, url, children [{name, path, url, children}]}], notes" in (
+        eps["categories"].summary
+    )
+
+
+def test_msi_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "msi"}
+    want = {
+        "search": {
+            "query": "str",
+            "sort": MSI_SORT,
+            "page": "Optional[int]",
+            "page_size": "Optional[int]",
+        },
+        "category": {
+            "path": "Optional[str]",
+            "url": "Optional[str]",
+            "filters": "Optional[list[Union[str, int]]]",
+            "sort": MSI_SORT,
+            "page": "Optional[int]",
+            "page_size": "Optional[int]",
+        },
+        "product": {"id": "Optional[Union[str, int]]", "url": "Optional[str]"},
+        "reviews": {"id": "Union[str, int]", "page": "Optional[int]"},
+        "suggestions": {"query": "str"},
+        "categories": {},
+    }
+    required = {"search": ["query"], "reviews": ["id"], "suggestions": ["query"]}
+    positional = {"category": ["path"], "product": ["id"]}
+    assert set(want) == set(MSI)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert all(p.wire_field == p.name for p in ep.params), method
+        assert [p.name for p in ep.required_params] == required.get(method, []), method
+        assert [p.name for p in ep.positional_optional_params] == positional.get(method, [])
+
+
+MSI_LISTING = "https://us-store.msi.com/Sale/LAST-CHANCE-CLEARANCE/Laptop-Deals"
+MSI_PRODUCT = "https://us-store.msi.com/MAG-271QPX-QD-OLED"
+MSI_WIRE = [
+    (
+        "search",
+        ("rtx 5070",),
+        {"sort": "price_desc"},
+        {"query": "rtx 5070", "sort": "price_desc"},
+    ),
+    (
+        "search",
+        ("MAG 271QPX",),
+        {"page": 2, "page_size": 100},
+        {"query": "MAG 271QPX", "page": 2, "page_size": 100},
+    ),
+    (
+        "category",
+        ("Laptops/Gaming-Series/Stealth-GS-Series",),
+        {},
+        {"path": "Laptops/Gaming-Series/Stealth-GS-Series"},
+    ),
+    (
+        "category",
+        ("Laptops/Gaming-Series/Stealth-GS-Series",),
+        {"filters": ["158", 21], "sort": "price_asc", "page": 2, "page_size": 60},
+        {
+            "path": "Laptops/Gaming-Series/Stealth-GS-Series",
+            "filters": ["158", 21],
+            "sort": "price_asc",
+            "page": 2,
+            "page_size": 60,
+        },
+    ),
+    ("category", (), {"url": MSI_LISTING}, {"url": MSI_LISTING}),
+    ("product", ("2134",), {}, {"id": "2134"}),
+    ("product", (2134,), {}, {"id": 2134}),
+    ("product", ("SKU_2134",), {}, {"id": "SKU_2134"}),
+    ("product", (), {"url": MSI_PRODUCT}, {"url": MSI_PRODUCT}),
+    ("reviews", ("2134",), {}, {"id": "2134"}),
+    ("reviews", (2134,), {"page": 2}, {"id": 2134, "page": 2}),
+    ("suggestions", ("stealth",), {}, {"query": "stealth"}),
+    ("categories", (), {}, {}),
+]
+
+
+def test_msi_every_endpoint_has_a_wire_case():
+    assert {row[0] for row in MSI_WIRE} == set(MSI)
+
+
+@pytest.mark.parametrize(("own", "sent"), [(None, 60.0), (10.0, 60.0), (300.0, 300.0)])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), MSI_WIRE)
+def test_msi_wire(method, args, kwargs, body, own, sent, monkeypatch):
+    """Body on the wire, sync and async; the 60 s floor never lowers a longer timeout."""
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    config = {} if own is None else {"timeout": own}
+    getattr(ScavioClient(api_key="sk_test", **config).msi, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.msi, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/msi/{method}", body, sent)] * 2
+
+
+def test_msi_signatures():
+    ms = ScavioClient(api_key="sk_test").msi
+    with pytest.raises(TypeError):
+        ms.search("rtx 5070", "price_asc")  # sort is keyword-only
+    with pytest.raises(TypeError):
+        ms.search(sort="price_asc")  # query is required
+    with pytest.raises(TypeError):
+        ms.category("Laptops/Gaming-Series", ["158"])  # filters is keyword-only
+    with pytest.raises(TypeError):
+        ms.reviews(page=2)  # id is required
+    with pytest.raises(TypeError):
+        ms.suggestions()  # query is required
+    with pytest.raises(TypeError):
+        ms.categories("Laptops")  # takes no positional args
+    with pytest.raises(ScavioError, match="path or url"):
+        ms.category()
+    with pytest.raises(ScavioError, match="path or url"):
+        ms.category(filters=["158"])
+    with pytest.raises(ScavioError, match="id or url"):
+        ms.product()
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_msi_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_MsiNamespace", None) or mod._AsyncMsiNamespace
+    for method in MSI:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method

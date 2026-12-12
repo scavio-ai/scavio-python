@@ -175,6 +175,7 @@ from ._namespaces_sync import (
     _MouserNamespace,
     _MovotoNamespace,
     _MscNamespace,
+    _MsiNamespace,
     _NaturaNamespace,
     _NellisNamespace,
     _NetshoesNamespace,
@@ -637,6 +638,7 @@ class ScavioClient:
         self.adorama = _AdoramaNamespace(self)
         self.dyson = _DysonNamespace(self)
         self.lenovo = _LenovoNamespace(self)
+        self.msi = _MsiNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

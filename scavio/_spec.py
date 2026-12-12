@@ -78043,6 +78043,260 @@ _LENOVO_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-12: MSI Store (us-store.msi.com, US) ======
+# From backend src/routes/msi.ts (each OpenAPI description is the summary and each schema field description the
+# param doc; the credit sentence is the generated one) and src/lib/credit-costs.ts: 1 credit per call on every
+# endpoint. The US store only (USD); the route takes no country. search needs query (positional), page up to 200,
+# page_size 1 to 100, nine sorts. category takes path (positional) or url (one_of; the server refuses both), the
+# store's filter ids (up to 20), page_size 1 to 60. product takes id (positional; the SKU_ form is read too) or url
+# (one_of). reviews needs id (positional), 3 a page, page up to 200. suggestions needs query. categories takes no
+# params. TIME const "Usually 1 to 5 s (up to about 15 s for 100 rows a page); allow 60 s.": timeout floor 60 s
+# everywhere. The module prefix is _MSI_.
+
+_MSI_SITE = "Scavio fetches the public page on request."
+_MSI_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_MSI_TIME = "Usually takes 1 to 5 s (up to about 15 s for 100 rows a page); allow 60 s."
+_MSI_STORE = "Store: the MSI store, us-store.msi.com (United States, USD)."
+_MSI_PRICES = (
+    "Prices are as shown by the MSI store in USD: the price it asks now, the price it shows "
+    "struck through next to it, its offer text and its own discount figure. Scavio never "
+    "computes a saving."
+)
+_MSI_AVAILABLE = (
+    "available is true when the store shows its buy button for the item and false when it "
+    "shows its notify-me button in its place."
+)
+_MSI_ROW = (
+    "items [{id, name, url, image, price, price_text, was_price, was_price_text, offer_label, "
+    "discount, available, categories, highlights, position}]"
+)
+_MSI_SORT = _lit(
+    "sort",
+    (
+        "relevance",
+        "name_asc",
+        "name_desc",
+        "price_asc",
+        "price_desc",
+        "rating_desc",
+        "rating_asc",
+        "model_asc",
+        "model_desc",
+    ),
+    "One of relevance, name_asc, name_desc, price_asc, price_desc, rating_desc, rating_asc, "
+    "model_asc, model_desc (default relevance): the store's own sorts.",
+)
+_MSI_PAGE = _int("page", "The page of results (default 1, up to 200).")
+
+_MSI_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="msi_search",
+        namespace="msi",
+        method="search",
+        http="POST",
+        path="/api/v1/msi/search",
+        summary=(
+            "What the MSI store's own search finds for the words typed: laptops, desktops, "
+            "monitors, graphics cards, motherboards, components, gaming gear and their "
+            "accessories. Up to 100 rows a page with the store's total, the price as shown, the "
+            "struck-through price and offer text, the store's discount figure, whether the store "
+            "offers the item for purchase now, its category path and key points; the store's "
+            "nine sorts (name, price, rating, model). The store's search matches words in product "
+            "names, so accessories often come first: category lists a product line with the "
+            f"store's filters. {_MSI_STORE} {_MSI_SITE} Returns store, country, currency, query, "
+            "sort, page, page_size, total, total_pages, count, has_more, "
+            f"{_MSI_ROW}, sorts, notes. {_MSI_PRICES} {_MSI_AVAILABLE} {_MSI_TIME} {_MSI_BILL}"
+        ),
+        params=(
+            _req(
+                "query",
+                "Words typed into the MSI store's search box (a model name works best, e.g. "
+                "MAG 271QPX).",
+            ),
+            _MSI_SORT,
+            _MSI_PAGE,
+            _int(
+                "page_size",
+                "Results per page, 1 to 100 (default 12, as on the store's own page).",
+            ),
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="msi_category",
+        namespace="msi",
+        method="category",
+        http="POST",
+        path="/api/v1/msi/category",
+        summary=(
+            "One listing of the MSI store by its path or link: a product line or series (e.g. "
+            "Stealth GS gaming laptops, MAG gaming monitors, AMD B850 motherboards), or a deals "
+            "listing (promotions, last chance clearance, certified refurbished). The same rows as "
+            "search, the store's filters for the listing (processor, graphics, memory, storage, "
+            "screen size and more) with the ones applied, its sorts and paging. "
+            f"{_MSI_STORE} {_MSI_SITE} Returns store, country, currency, path, url, page_title, "
+            "filters, unmatched_filters, sort, page, page_size, total, total_pages, count, "
+            f"has_more, {_MSI_ROW}, facets [{{name, options [{{id, name, selected}}]}}], sorts, "
+            f"notes. {_MSI_PRICES} {_MSI_AVAILABLE} A path the store does not have, or a menu "
+            f"landing page that is not a listing, is a charged 404. {_MSI_TIME} {_MSI_BILL}"
+        ),
+        params=(
+            Param(
+                "path",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A listing on the MSI store as a path: categories[].path of the categories "
+                    "endpoint, e.g. 'Laptops/Gaming-Series/Stealth-GS-Series', "
+                    "'Monitors/Gaming-Monitors/MAG-Series-Monitor' or "
+                    "'Sale/Refurbished/Certified-NB'. Send path or url."
+                ),
+            ),
+            _str(
+                "url",
+                "A listing link on the MSI store, e.g. "
+                "https://us-store.msi.com/Sale/LAST-CHANCE-CLEARANCE/Laptop-Deals.",
+            ),
+            Param(
+                "filters",
+                "Optional[list[Union[str, int]]]",
+                doc=(
+                    "The store's filter ids from facets[].options[].id of a category answer, "
+                    "e.g. ['158'] (up to 20); several ids narrow the listing as the store does. "
+                    "An id the store did not apply comes back in unmatched_filters."
+                ),
+            ),
+            _MSI_SORT,
+            _MSI_PAGE,
+            _int(
+                "page_size",
+                "Results per page, 1 to 60 (default 12, as on the store's own page).",
+            ),
+        ),
+        one_of=(("path", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="msi_product",
+        namespace="msi",
+        method="product",
+        http="POST",
+        path="/api/v1/msi/product",
+        summary=(
+            "One MSI store product by its id or link: the price as shown, the struck-through "
+            "price and offer text, the store's discount figure, whether the store offers it for "
+            "purchase now and its stock line, category path, model number and condition (new or "
+            "certified refurbished), warranty, key points, the options the store offers with it "
+            "(bundles with the add-on price of each choice, included offers), its full "
+            f"specification table and images. {_MSI_STORE} {_MSI_SITE} Returns store, country, "
+            "currency, requested, product {id, name, url, images, price, price_text, was_price, "
+            "was_price_text, offer_label, discount, available, availability, categories, model, "
+            "condition, warranty, highlights, options [{id, name, required, values [{id, name, "
+            f"price_add, price_add_text}}]}}], specs [{{name, value}}]}}, notes. {_MSI_PRICES} "
+            f"{_MSI_AVAILABLE} A product the store does not have is a charged 404. {_MSI_TIME} "
+            f"{_MSI_BILL}"
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc=(
+                    "The store's product id: items[].id of search or category, or "
+                    "suggestions[].id, e.g. '2134' (the SKU_2134 form is read too). Send id or "
+                    "url."
+                ),
+            ),
+            _str(
+                "url",
+                "A product link on the MSI store, e.g. https://us-store.msi.com/MAG-271QPX-QD-OLED.",
+            ),
+        ),
+        one_of=(("id", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="msi_reviews",
+        namespace="msi",
+        method="reviews",
+        http="POST",
+        path="/api/v1/msi/reviews",
+        summary=(
+            "The reviews the MSI store shows for one product, 3 a page, newest first: its overall "
+            "star average and review count, the count per star, the average per aspect "
+            "(performance, feature, value, reliability), and each review's stars, title, text, "
+            "date, use answers and aspect stars. Reviewer names are not returned. The store "
+            "answers a product id it does not have with the same empty panel as a product "
+            f"without reviews: check the id with product when it matters. {_MSI_STORE} "
+            f"{_MSI_SITE} Returns store, country, currency, product_id, page, total_pages, "
+            "has_more, rating {average, count, distribution, aspects}, count, reviews [{rating, "
+            f"title, text, date, answers [{{question, answer}}], aspects}}], notes. {_MSI_TIME} "
+            f"{_MSI_BILL}"
+        ),
+        params=(
+            Param(
+                "id",
+                "Union[str, int]",
+                required=True,
+                doc=(
+                    "The store's product id (items[].id of search or category, product.id of "
+                    "product), e.g. '2134'."
+                ),
+            ),
+            _int("page", "The page of reviews, 3 a page (default 1, up to 200)."),
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="msi_suggestions",
+        namespace="msi",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/msi/suggestions",
+        summary=(
+            "The products the MSI store suggests as words are typed into its search box (up to "
+            "5), in its own order, each with its id, name and link; id is null for a suggestion "
+            f"that links to a listing rather than a product. {_MSI_STORE} {_MSI_SITE} Returns "
+            "store, country, currency, query, count, suggestions [{id, name, url}], notes. "
+            f"{_MSI_TIME} {_MSI_BILL}"
+        ),
+        params=(
+            _req(
+                "query",
+                "The first letters or words of a product name, as typed into the store's "
+                "search box, e.g. stealth.",
+            ),
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="msi_categories",
+        namespace="msi",
+        method="categories",
+        http="POST",
+        path="/api/v1/msi/categories",
+        summary=(
+            "The MSI store's own menu: groups (laptops, desktops, monitors, graphics cards, "
+            "motherboards, components, gaming gear, EV solutions, sales), their product lines "
+            "and series, each with the path to send to category (null for a group the store "
+            "does not link). The sales group holds the store's promotions, last chance clearance "
+            "and certified refurbished listings; a few entries are landing pages rather than "
+            f"listings and category answers those with a not-found. {_MSI_STORE} {_MSI_SITE} "
+            "Returns store, country, currency, count, categories [{name, path, url, children "
+            f"[{{name, path, url, children}}]}}], notes. {_MSI_TIME} {_MSI_BILL}"
+        ),
+        params=(),
+        credits=1,
+        min_timeout=60.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -95776,6 +96030,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_ADORAMA_ENDPOINTS,
     *_DYSON_ENDPOINTS,
     *_LENOVO_ENDPOINTS,
+    *_MSI_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -102874,6 +103129,7 @@ NAMESPACES: tuple[str, ...] = (
     "adorama",
     "dyson",
     "lenovo",
+    "msi",
 )
 
 

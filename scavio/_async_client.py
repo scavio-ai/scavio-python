@@ -177,6 +177,7 @@ from ._namespaces_async import (
     _AsyncMouserNamespace,
     _AsyncMovotoNamespace,
     _AsyncMscNamespace,
+    _AsyncMsiNamespace,
     _AsyncNaturaNamespace,
     _AsyncNellisNamespace,
     _AsyncNetshoesNamespace,
@@ -632,6 +633,7 @@ class AsyncScavioClient:
         self.adorama = _AsyncAdoramaNamespace(self)
         self.dyson = _AsyncDysonNamespace(self)
         self.lenovo = _AsyncLenovoNamespace(self)
+        self.msi = _AsyncMsiNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------
