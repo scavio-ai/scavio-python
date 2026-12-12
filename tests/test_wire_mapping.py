@@ -33936,3 +33936,306 @@ def test_revolve_docstrings_state_the_credits(module, monkeypatch):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 2 credits. Returns" in doc, method
         assert REVOLVE_TIME in doc, method
+
+
+# --- 2026-12-12: asus (ASUS, ASUS's own online store; us, ca, gb, au, de) ---
+
+ASUS = ("category", "product")
+# The two backend time consts: TIME on product, TIME_LISTING on category.
+ASUS_TIME = "Usually 3 to 12 s; allow 60 s."
+ASUS_TIME_LISTING = "Usually 12 to 40 s; allow 180 s."
+ASUS_FLOOR = {"category": 180.0, "product": 60.0}
+
+
+def _asus_block_network(monkeypatch):
+    """No ASUS test may reach the network: any request that is not expected fails the test."""
+
+    def no_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    async def no_async_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    monkeypatch.setattr("scavio._client.sync_request", no_network)
+    monkeypatch.setattr("scavio._async_client.async_request", no_async_network)
+
+
+def _asus_record(monkeypatch):
+    """Record (path, body, timeout) of every request, sync and async, without sending it."""
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    return seen
+
+
+def test_asus_paths_credits_timeouts(monkeypatch):
+    """Every endpoint: path, 1 credit, its own timeout floor, normal retries, descriptive copy."""
+    _asus_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "asus"}
+    assert sorted(eps) == sorted(ASUS)
+    for method, ep in eps.items():
+        assert ep.key == f"asus_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/asus/{method}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == ASUS_FLOOR[method], ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        one_of = {"product": (("url", "slug"),)}.get(method, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        assert all(p.name not in ("query", "keyword", "q") for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|track\w*|monitoring|resale|resell\w*|flip\w*|"
+            r"browser|official|affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|upstream|"
+            r"mining|timeout|largest|restock\w*|drops?|third-party|suggestions?|breach\w*|"
+            r"lawsuits?|protection|blocked|press\w*|show more|clicks?|savings? of|you save|"
+            r"rog|units left)\b"
+        )
+        assert not re.search(banned, text), ep.key
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert (
+            "Markets: us (USD), ca (CAD), gb (GBP), au (AUD) and de (EUR, German store), each in "
+            "its own currency." in ep.summary
+        ), method
+        assert "failed calls and refused inputs are not charged; a not-found is charged" in text
+        # the backend TIME / TIME_LISTING consts, verbatim, one per endpoint
+        want, other = (
+            (ASUS_TIME_LISTING, ASUS_TIME)
+            if method == "category"
+            else (ASUS_TIME, ASUS_TIME_LISTING)
+        )
+        assert ep.summary.count(want) == 1 and other not in ep.summary, method
+        assert (
+            "Prices are as shown by ASUS: the price asked now and, when ASUS shows one, the higher "
+            "regular price with the site's own discount wording. Savings are never computed."
+            in ep.summary
+        ), method
+        # country: the five ASUS_COUNTRIES, uk accepted for gb
+        country = {p.name: p for p in ep.params}["country"]
+        assert country.annotation == 'Optional[Literal["us", "ca", "gb", "uk", "au", "de"]]'
+        assert country.doc == "One of us, ca, gb, au, de (default us). uk is accepted for gb."
+    category = eps["category"].summary
+    # ASUS_PAGE_SIZE 12 in the backend
+    assert "or one of its subcategories (12 items) in the store's default order or by price" in (
+        category
+    )
+    assert "Keyword search is not offered: browse with category." in category
+    assert (
+        "Returns store, country, currency, category, category_name, subcategory, "
+        "subcategory_name, sort, sorts, page, page_size, pages, total, count, items [{id, "
+        "part_number, name, url, buy_url, price, regular_price, discount_text, starting_at, "
+        "availability, button_text, new, deal, size, colors, specs, image}], subcategories "
+        "[{slug, name, count}], categories [{slug, name}], notes." in category
+    )
+    assert "an item without buy_url has no single store page." in category
+    assert "once per configuration (part_number differs)." in category
+    assert "A category or subcategory the store does not list is a charged 404." in category
+    product = eps["product"].summary
+    assert "One product page of the ASUS store by its link (items[].buy_url of category)" in (
+        product
+    )
+    assert (
+        "Returns store, country, currency, url, requested_sku, id, sku, name, brand, price, "
+        "regular_price, starting_at, availability, configurable, options [{code, name, values}], "
+        "variants [{id, sku, options, price, regular_price, available}], images, "
+        "selected_variant, notes." in product
+    )
+    assert "echoes its SKU as requested_sku and its row as selected_variant." in product
+    assert "A page the store does not have is a charged 404." in product
+    assert not any(ep.method in ("search", "reviews", "suggestions") for ep in eps.values())
+
+
+def test_asus_params(monkeypatch):
+    _asus_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "asus"}
+    country = 'Optional[Literal["us", "ca", "gb", "uk", "au", "de"]]'
+    want = {
+        "category": {
+            "category": "str",
+            "subcategory": "Optional[str]",
+            "sort": 'Optional[Literal["newest", "in_stock", "price_asc", "price_desc"]]',
+            "page": "Optional[int]",
+            "country": country,
+        },
+        "product": {"url": "Optional[str]", "slug": "Optional[str]", "country": country},
+    }
+    required = {"category": ["category"]}
+    positional = {"product": ["url"]}
+    assert set(want) == set(ASUS)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert all(p.wire_field == p.name for p in ep.params), method
+        assert [p.name for p in ep.required_params] == required.get(method, []), method
+        assert [p.name for p in ep.positional_optional_params] == positional.get(method, [])
+    docs = {(m, p.name): p.doc for m, ep in eps.items() for p in ep.params}
+    # ASUS_SORTS and ASUS_MARKET_SORTS in the backend: newest default in us / ca / au, in_stock in
+    # gb / de, no price sorts in gb
+    assert docs[("category", "sort")] == (
+        "One of newest, in_stock, price_asc, price_desc: the store's own default (newest in us, "
+        "ca and au; in_stock, the store's In Stock order, in gb and de) or a price sort "
+        "(price_asc, price_desc; not in gb, where only the store's default is offered). The "
+        "store orders by its own price key, which can differ from the price shown."
+    )
+    # ASUS_PAGE_SIZE 12 and ASUS_MAX_PAGE 5 in the backend
+    assert docs[("category", "page")] == "Page of 12 items, 1 to 5 (default 1)."
+    assert "laptops, displays-desktops, mobile-handhelds" in docs[("category", "category")]
+    assert "all (the default) is the whole category" in docs[("category", "subcategory")]
+    assert "items[].buy_url of category" in docs[("product", "url")]
+    assert "The market is read from the link. Send url or slug." in docs[("product", "url")]
+    assert "without .html, with country" in docs[("product", "slug")]
+
+
+def test_asus_has_its_own_namespace(monkeypatch):
+    _asus_block_network(monkeypatch)
+    client = ScavioClient(api_key="sk_test")
+    aclient = AsyncScavioClient(api_key="sk_test")
+    assert type(client.asus).__name__ == "_AsusNamespace"
+    assert type(aclient.asus).__name__ == "_AsyncAsusNamespace"
+    assert not hasattr(client.asus, "search")
+    assert not hasattr(client.asus, "reviews")
+    # `asus` is a fresh attribute: no client method or other namespace uses the name
+    for cls in (ScavioClient, AsyncScavioClient):
+        for base in cls.__mro__:
+            assert "asus" not in vars(base), base
+    assert sum(1 for ep in ENDPOINTS.values() if ep.key.startswith("asus_")) == len(ASUS)
+    for ep in ENDPOINTS.values():
+        if ep.namespace != "asus":
+            assert not ep.path.startswith("/api/v1/asus/"), ep.key
+    # the asos namespace (a neighbour by name) is untouched
+    assert type(client.asos).__name__ == "_AsosNamespace"
+
+
+ASUS_PRODUCT = "https://eshop.asus.com/us/90nr0k11-m000y0-asus-tuf-gaming-f16-2026.html"
+ASUS_CONFIG = (
+    "https://eshop.asus.com/us/rog-strix-scar-18-2026-gaming-laptop.html?config=90NR0LI1-M00D70"
+)
+ASUS_WIRE = [
+    ("category", ("laptops",), {}, {"category": "laptops"}),
+    (
+        "category",
+        ("laptops",),
+        {"subcategory": "for-gaming", "sort": "price_asc", "page": 2, "country": "us"},
+        {
+            "category": "laptops",
+            "subcategory": "for-gaming",
+            "sort": "price_asc",
+            "page": 2,
+            "country": "us",
+        },
+    ),
+    (
+        "category",
+        ("laptops",),
+        {"country": "gb", "sort": "in_stock"},
+        {"category": "laptops", "country": "gb", "sort": "in_stock"},
+    ),
+    ("product", (ASUS_PRODUCT,), {}, {"url": ASUS_PRODUCT}),
+    ("product", (ASUS_CONFIG,), {}, {"url": ASUS_CONFIG}),
+    (
+        "product",
+        (),
+        {"slug": "90nr0k11-m000y0-asus-tuf-gaming-f16-2026", "country": "us"},
+        {"slug": "90nr0k11-m000y0-asus-tuf-gaming-f16-2026", "country": "us"},
+    ),
+]
+
+
+def test_asus_every_endpoint_has_a_wire_case(monkeypatch):
+    _asus_block_network(monkeypatch)
+    assert {row[0] for row in ASUS_WIRE} == set(ASUS)
+
+
+@pytest.mark.parametrize("own", [None, 10.0, 100.0, 300.0])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), ASUS_WIRE)
+def test_asus_wire(method, args, kwargs, body, own, monkeypatch):
+    """Body on the wire, sync and async; a floor raises a shorter timeout, never lowers one."""
+    import asyncio
+
+    seen = _asus_record(monkeypatch)
+    config = {} if own is None else {"timeout": own}
+    floor = ASUS_FLOOR[method]
+    sent = max(floor, own) if own is not None else floor
+    getattr(ScavioClient(api_key="sk_test", **config).asus, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.asus, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/asus/{method}", body, sent)] * 2
+
+
+def test_asus_category_floor_is_180_and_product_floor_60(monkeypatch):
+    """A 100 s client timeout: kept on product, raised to 180 s on category."""
+    import asyncio
+
+    seen = _asus_record(monkeypatch)
+    asus = ScavioClient(api_key="sk_test", timeout=100.0).asus
+    asus.category("laptops")
+    asus.product(ASUS_PRODUCT)
+    assert [(path, timeout) for path, _, timeout in seen] == [
+        ("/api/v1/asus/category", 180.0),
+        ("/api/v1/asus/product", 100.0),
+    ]
+    seen.clear()
+    aasus = AsyncScavioClient(api_key="sk_test").asus
+    asyncio.run(aasus.category("laptops"))
+    asyncio.run(aasus.product(ASUS_PRODUCT))
+    assert [(path, timeout) for path, _, timeout in seen] == [
+        ("/api/v1/asus/category", 180.0),
+        ("/api/v1/asus/product", 60.0),
+    ]
+
+
+def test_asus_unknown_keyword_is_sent_as_is(monkeypatch):
+    """An unknown keyword is a wire field: the transport is patched, nothing leaves the machine."""
+    seen = _asus_record(monkeypatch)
+    ScavioClient(api_key="sk_test").asus.product(ASUS_PRODUCT, variant="x")
+    assert seen == [("/api/v1/asus/product", {"url": ASUS_PRODUCT, "variant": "x"}, 60.0)]
+
+
+def test_asus_signatures(monkeypatch):
+    import asyncio
+
+    _asus_block_network(monkeypatch)
+    asus = ScavioClient(api_key="sk_test").asus
+    with pytest.raises(TypeError):
+        asus.category()  # category is required
+    with pytest.raises(TypeError):
+        asus.category("laptops", "for-gaming")  # subcategory is keyword-only
+    with pytest.raises(TypeError):
+        asus.product(ASUS_PRODUCT, "90nr0k11-m000y0-asus-tuf-gaming-f16-2026")  # slug: keyword
+    with pytest.raises(ScavioError, match="url or slug"):
+        asus.product()
+    with pytest.raises(ScavioError, match="url or slug"):
+        asus.product(country="de")
+    aasus = AsyncScavioClient(api_key="sk_test").asus
+    with pytest.raises(ScavioError, match="url or slug"):
+        asyncio.run(aasus.product())
+    names = lambda fn: [n for n in inspect.signature(fn).parameters if n != "extra"]  # noqa: E731
+    assert names(asus.category) == ["category", "subcategory", "sort", "page", "country"]
+    assert names(asus.product) == ["url", "slug", "country"]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_asus_docstrings_state_the_credits(module, monkeypatch):
+    import importlib
+
+    _asus_block_network(monkeypatch)
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_AsusNamespace", None) or mod._AsyncAsusNamespace
+    for method in ASUS:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert (ASUS_TIME_LISTING if method == "category" else ASUS_TIME) in doc, method

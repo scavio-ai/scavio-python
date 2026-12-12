@@ -80240,6 +80240,133 @@ _REVOLVE_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-12: ASUS (ASUS's own online store; us, ca, gb, au, de) ======
+# From backend src/routes/asus.ts (each OpenAPI description is the summary and each schema field description the
+# param doc; the credit sentence is the generated one), the backend ASUS input module (input rules and limits:
+# ASUS_COUNTRIES us / ca / gb / au / de, us the default, uk accepted for gb; ASUS_SORTS newest / in_stock / price_asc /
+# price_desc with the per-market menu ASUS_MARKET_SORTS: us, ca, au newest (default) + price_asc + price_desc, gb
+# in_stock only, de in_stock (default) + price_asc + price_desc; ASUS_PAGE_SIZE 12, ASUS_MAX_PAGE 5; category and
+# subcategory are slugs, max 80 characters, subcategory all = the whole category; a product url must be a store product
+# page (www.asus.com model pages are refused), its market is read from the link and a ?config= SKU is echoed as
+# requested_sku; url and slug together are refused; slug needs country) and src/lib/credit-costs.ts: 1 credit per call on
+# every endpoint. category needs category (positional); product takes url (positional) or slug (one_of). Two backend
+# time consts: TIME "Usually 3 to 12 s; allow 60 s." (product: floor 60 s) and TIME_LISTING "Usually 12 to 40 s; allow
+# 180 s." (category: floor 180 s). The module prefix is _ASUS_ (no other name in the spec starts with it).
+
+_ASUS_SITE = "Scavio fetches the public page on request."
+_ASUS_MARKETS = (
+    "Markets: us (USD), ca (CAD), gb (GBP), au (AUD) and de (EUR, German store), each in its "
+    "own currency."
+)
+_ASUS_CREDITS = "Failed calls and refused inputs are not charged; a not-found is charged."
+_ASUS_TIME = "Usually 3 to 12 s; allow 60 s."
+_ASUS_TIME_LISTING = "Usually 12 to 40 s; allow 180 s."
+_ASUS_PRICES = (
+    "Prices are as shown by ASUS: the price asked now and, when ASUS shows one, the higher "
+    "regular price with the site's own discount wording. Savings are never computed."
+)
+_ASUS_NO_SEARCH = "Keyword search is not offered: browse with category."
+_ASUS_COUNTRY = _lit(
+    "country",
+    ("us", "ca", "gb", "uk", "au", "de"),
+    "One of us, ca, gb, au, de (default us). uk is accepted for gb.",
+)
+
+_ASUS_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="asus_category",
+        namespace="asus",
+        method="category",
+        http="POST",
+        path="/api/v1/asus/category",
+        summary=(
+            "One page of an ASUS store category (ASUS's own eShop: laptops, displays and "
+            "desktops, handhelds, motherboards and components, networking, accessories) or one "
+            "of its subcategories (12 items) in the store's default order or by price, with the "
+            "store's total: each item's name, model link, store link, price, regular price, stock "
+            "state, colors, spec bullets and New / Deal flags, plus the category's subcategories "
+            f"with counts and the store's categories. {_ASUS_NO_SEARCH} {_ASUS_MARKETS} "
+            f"{_ASUS_SITE} Returns store, country, currency, category, category_name, "
+            "subcategory, subcategory_name, sort, sorts, page, page_size, pages, total, count, "
+            "items [{id, part_number, name, url, buy_url, price, regular_price, discount_text, "
+            "starting_at, availability, button_text, new, deal, size, colors, specs, image}], "
+            "subcategories [{slug, name, count}], categories [{slug, name}], notes. "
+            f"{_ASUS_PRICES} Send an item's buy_url to product; an item without buy_url has no "
+            "single store page. Some items appear twice in a listing, once per configuration "
+            "(part_number differs). A category or subcategory the store does not list is a "
+            f"charged 404. {_ASUS_TIME_LISTING} {_ASUS_CREDITS}"
+        ),
+        params=(
+            _req(
+                "category",
+                "A store category slug as categories[].slug lists it: laptops, "
+                "displays-desktops, mobile-handhelds, motherboards-components, "
+                "networking-iot-servers or accessories in the US store.",
+            ),
+            _str(
+                "subcategory",
+                "A subcategory slug as subcategories[].slug lists it (e.g. for-gaming under "
+                "laptops); all (the default) is the whole category.",
+            ),
+            _lit(
+                "sort",
+                ("newest", "in_stock", "price_asc", "price_desc"),
+                "One of newest, in_stock, price_asc, price_desc: the store's own default (newest "
+                "in us, ca and au; in_stock, the store's In Stock order, in gb and de) or a price "
+                "sort (price_asc, price_desc; not in gb, where only the store's default is "
+                "offered). The store orders by its own price key, which can differ from the price "
+                "shown.",
+            ),
+            _int("page", "Page of 12 items, 1 to 5 (default 1)."),
+            _ASUS_COUNTRY,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="asus_product",
+        namespace="asus",
+        method="product",
+        http="POST",
+        path="/api/v1/asus/product",
+        summary=(
+            "One product page of the ASUS store by its link (items[].buy_url of category): name, "
+            "brand, SKU, price, regular price, stock state and, for configurable products, every "
+            "configuration with its SKU, options (such as processor, memory, storage and color), "
+            "price, regular price and whether the store offers it now. "
+            f"{_ASUS_MARKETS} {_ASUS_SITE} Returns store, country, currency, url, "
+            "requested_sku, id, sku, name, brand, price, regular_price, starting_at, "
+            "availability, configurable, options [{code, name, values}], variants [{id, sku, "
+            "options, price, regular_price, available}], images, selected_variant, notes. "
+            f"{_ASUS_PRICES} A link that names one configuration (?config=) echoes its SKU as "
+            "requested_sku and its row as selected_variant. A page the store does not have is a "
+            f"charged 404. {_ASUS_TIME} {_ASUS_CREDITS}"
+        ),
+        params=(
+            Param(
+                "url",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A product page of the ASUS store: items[].buy_url of category, e.g. "
+                    "https://eshop.asus.com/us/90nr0k11-m000y0-asus-tuf-gaming-f16-2026.html. "
+                    "The market is read from the link. Send url or slug."
+                ),
+            ),
+            _str(
+                "slug",
+                "The page name of a store product link without .html, with country, e.g. "
+                "90nr0k11-m000y0-asus-tuf-gaming-f16-2026.",
+            ),
+            _ASUS_COUNTRY,
+        ),
+        one_of=(("url", "slug"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -97985,6 +98112,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_WOOT_ENDPOINTS,
     *_UGG_ENDPOINTS,
     *_REVOLVE_ENDPOINTS,
+    *_ASUS_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -105095,6 +105223,7 @@ NAMESPACES: tuple[str, ...] = (
     "woot",
     "ugg",
     "revolve",
+    "asus",
 )
 
 

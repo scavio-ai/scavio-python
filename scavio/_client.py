@@ -31,6 +31,7 @@ from ._namespaces_sync import (
     _AshleyNamespace,
     _AsicsNamespace,
     _AsosNamespace,
+    _AsusNamespace,
     _AtacadaoNamespace,
     _AutotraderNamespace,
     _AutozoneNamespace,
@@ -661,6 +662,7 @@ class ScavioClient:
         self.woot = _WootNamespace(self)
         self.ugg = _UggNamespace(self)
         self.revolve = _RevolveNamespace(self)
+        self.asus = _AsusNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

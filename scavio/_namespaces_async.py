@@ -305,6 +305,7 @@ __all__ = [
     "_AsyncWootNamespace",
     "_AsyncUggNamespace",
     "_AsyncRevolveNamespace",
+    "_AsyncAsusNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -54235,3 +54236,53 @@ class _AsyncRevolveNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("revolve_product", {"id": id, "url": url, "country": country}, extra)
+
+class _AsyncAsusNamespace:
+    """ASUS (ASUS's own online store: laptops, displays and desktops, handhelds, motherboards and components, networking, accessories): category and product endpoints; a store category or subcategory, 12 items a page (pages 1 to 5) in the store's default order or by price with the store's total, each with its part number, price and regular price as shown, stock state, colors, spec bullets and New / Deal flags; one store product with its SKU, price, stock state and every configuration with its SKU, options, price and whether the store offers it now. No keyword search. Markets us, ca, gb, au and de, each in its own currency; prices as shown by ASUS. 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def category(
+        self,
+        category: str,
+        *,
+        subcategory: Optional[str] = None,
+        sort: Optional[Literal["newest", "in_stock", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        country: Optional[Literal["us", "ca", "gb", "uk", "au", "de"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One page of an ASUS store category (ASUS's own eShop: laptops, displays and desktops, handhelds, motherboards and components, networking, accessories) or one of its subcategories (12 items) in the store's default order or by price, with the store's total: each item's name, model link, store link, price, regular price, stock state, colors, spec bullets and New / Deal flags, plus the category's subcategories with counts and the store's categories. Keyword search is not offered: browse with category. Markets: us (USD), ca (CAD), gb (GBP), au (AUD) and de (EUR, German store), each in its own currency. Scavio fetches the public page on request. Returns store, country, currency, category, category_name, subcategory, subcategory_name, sort, sorts, page, page_size, pages, total, count, items [{id, part_number, name, url, buy_url, price, regular_price, discount_text, starting_at, availability, button_text, new, deal, size, colors, specs, image}], subcategories [{slug, name, count}], categories [{slug, name}], notes. Prices are as shown by ASUS: the price asked now and, when ASUS shows one, the higher regular price with the site's own discount wording. Savings are never computed. Send an item's buy_url to product; an item without buy_url has no single store page. Some items appear twice in a listing, once per configuration (part_number differs). A category or subcategory the store does not list is a charged 404. Usually 12 to 40 s; allow 180 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A store category slug as categories[].slug lists it: laptops, displays-desktops, mobile-handhelds, motherboards-components, networking-iot-servers or accessories in the US store.
+            subcategory: A subcategory slug as subcategories[].slug lists it (e.g. for-gaming under laptops); all (the default) is the whole category.
+            sort: One of newest, in_stock, price_asc, price_desc: the store's own default (newest in us, ca and au; in_stock, the store's In Stock order, in gb and de) or a price sort (price_asc, price_desc; not in gb, where only the store's default is offered). The store orders by its own price key, which can differ from the price shown.
+            page: Page of 12 items, 1 to 5 (default 1).
+            country: One of us, ca, gb, au, de (default us). uk is accepted for gb.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("asus_category", {"category": category, "subcategory": subcategory, "sort": sort, "page": page, "country": country}, extra)
+
+    async def product(
+        self,
+        url: Optional[str] = None,
+        *,
+        slug: Optional[str] = None,
+        country: Optional[Literal["us", "ca", "gb", "uk", "au", "de"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product page of the ASUS store by its link (items[].buy_url of category): name, brand, SKU, price, regular price, stock state and, for configurable products, every configuration with its SKU, options (such as processor, memory, storage and color), price, regular price and whether the store offers it now. Markets: us (USD), ca (CAD), gb (GBP), au (AUD) and de (EUR, German store), each in its own currency. Scavio fetches the public page on request. Returns store, country, currency, url, requested_sku, id, sku, name, brand, price, regular_price, starting_at, availability, configurable, options [{code, name, values}], variants [{id, sku, options, price, regular_price, available}], images, selected_variant, notes. Prices are as shown by ASUS: the price asked now and, when ASUS shows one, the higher regular price with the site's own discount wording. Savings are never computed. A link that names one configuration (?config=) echoes its SKU as requested_sku and its row as selected_variant. A page the store does not have is a charged 404. Usually 3 to 12 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A product page of the ASUS store: items[].buy_url of category, e.g. https://eshop.asus.com/us/90nr0k11-m000y0-asus-tuf-gaming-f16-2026.html. The market is read from the link. Send url or slug.
+            slug: The page name of a store product link without .html, with country, e.g. 90nr0k11-m000y0-asus-tuf-gaming-f16-2026.
+            country: One of us, ca, gb, au, de (default us). uk is accepted for gb.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("asus_product", {"url": url, "slug": slug, "country": country}, extra)
