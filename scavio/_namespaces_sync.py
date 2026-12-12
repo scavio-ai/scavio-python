@@ -288,6 +288,7 @@ __all__ = [
     "_WallapopNamespace",
     "_VictoriassecretNamespace",
     "_MicrosoftstoreNamespace",
+    "_PlaystationdirectNamespace",
 ]
 
 class _GoogleNamespace:
@@ -52840,3 +52841,57 @@ class _MicrosoftstoreNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("microsoftstore_suggestions", {"query": query, "country": country, "language": language}, extra)
+
+class _PlaystationdirectNamespace:
+    """PlayStation Direct (direct.playstation.com, Sony's own US store): search and product endpoints; search with or without words, up to 100 a page with the store's total, filters, badges and five sorts, and up to 100 products by code in one call with price, promotion dates, stock status and the per-order limit. US store only, USD; prices as shown by PlayStation Direct; an uncharged 503 while the store's waiting room is on is raised at once. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: Optional[str] = None,
+        *,
+        country: Optional[Literal["us"]] = None,
+        sort: Optional[Literal["newest", "name_asc", "name_desc", "price_asc", "price_desc"]] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """What PlayStation Direct (direct.playstation.com, Sony's own US store) finds for the words typed, or the whole store when no words are sent: PS5 consoles, controllers, headsets, accessories, games, Certified Refurbished hardware and merchandise. Up to 100 items a page with the store's total, price and promotional price with the promotion's dates, stock status, pre-order, sign-in-to-buy and PlayStation Plus flags and the store's badge; the store's filters with counts (playable device, featured games, genre, age rating), category and badge filters (badge DEAL lists the items the store marks as deals), and its five sorts. Store: United States (USD). Scavio fetches the public page on request. Returns store, country, currency, query, sort, filters, unmatched_filters, page, page_size, total, pages, count, has_more, items [{id, name, url, image, price, list_price, price_text, list_price_text, promotion_start, promotion_end, stock_status, low_stock, pre_order, release_date, sign_in_required, ps_plus_required, badge, base_product}], facets [{id, name, multi_select, options [{value, name, count, selected}]}], sorts, keyword_page, notes. Prices are in USD as shown by PlayStation Direct: the price it asks now and, during a promotion, the regular price beside it with the promotion's start and end dates. Savings are never computed. Stock status is the store's own (in stock, out of stock, coming soon) with its low-stock flag; the store shows no unit counts. badge is the store's own badge (DEAL, EXCLUSIVE, COMING_SOON); the store can show DEAL on an item without a promotional price. When the store holds visitors in its waiting room (its queue on busy release days), the answer is an uncharged 503: try again later. The client raises it at once and does not repeat the call. Usually takes 2 to 15 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Words typed into the store's search box, e.g. dualsense. Leave it out to list the whole store.
+            country: us (the only store served; default). Prices are in USD.
+            sort: One of newest, name_asc, name_desc, price_asc, price_desc (default newest, the store's own Most Recent order).
+            filters: The store's own filters, one value or a list per facet: {facet id: value}. Facet ids: playable_device, featured_games, genre, age_rating, category, badge. Values are facets[].options[].value of an answer, e.g. {'genre': ['Action', 'Adventure']}; category takes a category code (category_path[].code of a product, e.g. SIECategory112) and badge the store's badge (DEAL, EXCLUSIVE, COMING_SOON). A value the store did not apply comes back in unmatched_filters.
+            page: The page of results (default 1, up to 50).
+            page_size: Items per page, 1 to 100 (default 24).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("playstationdirect_search", {"query": query, "country": country, "sort": sort, "filters": filters, "page": page, "page_size": page_size}, extra)
+
+    def product(
+        self,
+        id: Optional[Union[str, int]] = None,
+        *,
+        ids: Optional[Union[str, list[str]]] = None,
+        url: Optional[str] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One or up to 100 PlayStation Direct products by code, or one by its page link: price and promotional price with the promotion's dates, stock status and low-stock flag, purchasable, pre-order, release date, the per-order limit (max_order_quantity, null when the store sets no number), sign-in-to-buy and PlayStation Plus flags, the store's badge, category path and compatibility notices. Up to 100 codes cost 1 credit in one call. Store: United States (USD). Scavio fetches the public page on request. Returns store, country, currency, requested, url, count, products [{id, name, overline, base_product, price, list_price, price_text, list_price_text, promotion_start, promotion_end, stock_status, low_stock, purchasable, pre_order, release_date, release_date_text, max_order_quantity, sign_in_required, ps_plus_required, badge, primary_category, category_path [{code, name}], compatibility_notices [{text, bold}]}], not_found, notes. Prices are in USD as shown by PlayStation Direct: the price it asks now and, during a promotion, the regular price beside it with the promotion's start and end dates. Savings are never computed. Stock status is the store's own (in stock, out of stock, coming soon) with its low-stock flag; the store shows no unit counts. badge is the store's own badge (DEAL, EXCLUSIVE, COMING_SOON); the store can show DEAL on an item without a promotional price. Codes the store does not know are listed in not_found; when none is known the answer is a charged 404. When the store holds visitors in its waiting room (its queue on busy release days), the answer is an uncharged 503: try again later. The client raises it at once and does not repeat the call. Usually takes 2 to 15 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: The store's product code: items[].id of search, e.g. '1000039935'. Send id, ids or url.
+            ids: Up to 100 product codes in one request (a list, or one string with commas), e.g. ['1000039935', '1000035016'].
+            url: A product page link, e.g. https://direct.playstation.com/en-us/buy-accessories/dualsense-wireless-controller.
+            country: us (the only store served; default). Prices are in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("playstationdirect_product", {"id": id, "ids": ids, "url": url, "country": country}, extra)

@@ -192,10 +192,11 @@ async def test_async_timeout_wrapped(monkeypatch):
 # ------------------------- per-endpoint no_retry ----------------------------
 
 
-def test_only_supreme_and_pokemoncenter_opt_out_of_a_retry():
+def test_only_the_try_later_stores_opt_out_of_a_retry():
     assert {ep.namespace for ep in ENDPOINTS.values() if ep.no_retry} == {
         "supreme",
         "pokemoncenter",
+        "playstationdirect",
     }
 
 
@@ -207,6 +208,9 @@ SUPREME_CALLS = [
     ("pokemoncenter", "category", {"slug": "plush"}),
     ("pokemoncenter", "categories", {}),
     ("pokemoncenter", "product", {"id": "72-10815-101"}),
+    ("playstationdirect", "search", {"query": "dualsense"}),
+    ("playstationdirect", "search", {}),
+    ("playstationdirect", "product", {"ids": ["1000039935", "1000035016"]}),
 ]
 
 

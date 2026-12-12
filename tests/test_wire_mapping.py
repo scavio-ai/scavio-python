@@ -30211,3 +30211,177 @@ def test_microsoftstore_docstrings_state_the_credits(module):
     for method in MS:
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
+
+
+# --- 2026-12-12: playstationdirect (PlayStation Direct, Sony's own US store) ---
+
+PSD = ("search", "product")
+PSD_COUNTRY = 'Optional[Literal["us"]]'
+
+
+def test_playstationdirect_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 60 s floor, a waiting-room 503 raised at once, copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "playstationdirect"}
+    assert sorted(eps) == sorted(PSD)
+    for method, ep in eps.items():
+        assert ep.key == f"playstationdirect_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/playstationdirect/{method}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == 60.0, ep.key
+        assert tuple(ep.no_retry) == (503,), ep.key
+        one_of = {"product": (("id", "ids", "url"),)}.get(method, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|track\w*|monitor\w*|resale|resell\w*|flip\w*|"
+            r"notif\w*|browser|official|affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|"
+            r"upstream|mining|timeout|largest|restock\w*|drops?|snip\w*|carts?|checkout|"
+            r"beat|bypass\w*|skip\w*|reviews?|suggestions?)\b"
+        )
+        assert not re.search(banned, text), ep.key
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert "usually takes 2 to 15 s; allow 60 s." in text, ep.key
+        assert "failed calls and refused inputs are not charged; a not-found is charged" in text
+        assert "store: united states (usd)." in text, ep.key
+        assert (
+            "When the store holds visitors in its waiting room (its queue on busy release days), "
+            "the answer is an uncharged 503: try again later." in ep.summary
+        ), method
+        assert "Prices are in USD as shown by PlayStation Direct" in ep.summary, method
+        assert "Savings are never computed." in ep.summary, method
+        assert "the store can show DEAL on an item without a promotional price." in ep.summary
+        assert "the store shows no unit counts." in ep.summary, method
+    assert "or the whole store when no words are sent" in eps["search"].summary
+    assert "sign_in_required, ps_plus_required, badge, base_product}], facets [{id, name, " in (
+        eps["search"].summary
+    )
+    assert "multi_select, options [{value, name, count, selected}]}], sorts, keyword_page, " in (
+        eps["search"].summary
+    )
+    assert "category_path [{code, name}], compatibility_notices [{text, bold}]}], not_found, " in (
+        eps["product"].summary
+    )
+    assert "Up to 100 codes cost 1 credit in one call." in eps["product"].summary
+    assert "when none is known the answer is a charged 404." in eps["product"].summary
+
+
+def test_playstationdirect_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "playstationdirect"}
+    want = {
+        "search": {
+            "query": "Optional[str]",
+            "country": PSD_COUNTRY,
+            "sort": (
+                'Optional[Literal["newest", "name_asc", "name_desc", "price_asc", "price_desc"]]'
+            ),
+            "filters": "Optional[dict[str, Union[str, list[str]]]]",
+            "page": "Optional[int]",
+            "page_size": "Optional[int]",
+        },
+        "product": {
+            "id": "Optional[Union[str, int]]",
+            "ids": "Optional[Union[str, list[str]]]",
+            "url": "Optional[str]",
+            "country": PSD_COUNTRY,
+        },
+    }
+    positional = {"search": ["query"], "product": ["id"]}
+    assert set(want) == set(PSD)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert all(p.wire_field == p.name for p in ep.params), method
+        assert [p.name for p in ep.required_params] == [], method
+        assert [p.name for p in ep.positional_optional_params] == positional[method], method
+
+
+PSD_PAGE = "https://direct.playstation.com/en-us/buy-accessories/dualsense-wireless-controller"
+PSD_WIRE = [
+    (
+        "search",
+        ("controller",),
+        {"sort": "price_asc", "filters": {"badge": "DEAL"}},
+        {"query": "controller", "sort": "price_asc", "filters": {"badge": "DEAL"}},
+    ),
+    ("search", (), {}, {}),
+    (
+        "search",
+        (),
+        {"filters": {"genre": ["Action", "Adventure"], "category": "SIECategory112"}, "page": 2},
+        {"filters": {"genre": ["Action", "Adventure"], "category": "SIECategory112"}, "page": 2},
+    ),
+    (
+        "search",
+        ("dualsense",),
+        {"country": "us", "sort": "newest", "page_size": 100},
+        {"query": "dualsense", "country": "us", "sort": "newest", "page_size": 100},
+    ),
+    ("product", ("1000039935",), {}, {"id": "1000039935"}),
+    ("product", (1000039935,), {"country": "us"}, {"id": 1000039935, "country": "us"}),
+    (
+        "product",
+        (),
+        {"ids": ["1000039935", "1000035016"]},
+        {"ids": ["1000039935", "1000035016"]},
+    ),
+    ("product", (), {"ids": "1000039935,1000035016"}, {"ids": "1000039935,1000035016"}),
+    ("product", (), {"url": PSD_PAGE}, {"url": PSD_PAGE}),
+]
+
+
+def test_playstationdirect_every_endpoint_has_a_wire_case():
+    assert {row[0] for row in PSD_WIRE} == set(PSD)
+
+
+@pytest.mark.parametrize(("own", "sent"), [(None, 60.0), (10.0, 60.0), (300.0, 300.0)])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), PSD_WIRE)
+def test_playstationdirect_wire(method, args, kwargs, body, own, sent, monkeypatch):
+    """Body on the wire, sync and async; the 60 s floor never lowers a longer timeout."""
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    config = {} if own is None else {"timeout": own}
+    getattr(ScavioClient(api_key="sk_test", **config).playstationdirect, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.playstationdirect, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/playstationdirect/{method}", body, sent)] * 2
+
+
+def test_playstationdirect_signatures():
+    psd = ScavioClient(api_key="sk_test").playstationdirect
+    with pytest.raises(TypeError):
+        psd.search("dualsense", "us")  # country is keyword-only
+    with pytest.raises(TypeError):
+        psd.product("1000039935", ["1000035016"])  # ids is keyword-only
+    with pytest.raises(ScavioError, match="id or ids or url"):
+        psd.product()
+    with pytest.raises(ScavioError, match="id or ids or url"):
+        psd.product(country="us")
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_playstationdirect_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_PlaystationdirectNamespace", None) or mod._AsyncPlaystationdirectNamespace
+    for method in PSD:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method

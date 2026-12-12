@@ -1804,6 +1804,14 @@ _NS_META = {
         "suggests. Surface, Xbox consoles, controllers and accessories only; 13 storefronts in "
         "12 countries, each in its own currency; prices as shown by the Microsoft Store. 1 "
         "credit each."
+    ),    "playstationdirect": (
+        "Playstationdirect",
+        "PlayStation Direct (direct.playstation.com, Sony's own US store): search and product "
+        "endpoints; search with or without words, up to 100 a page with the store's total, "
+        "filters, badges and five sorts, and up to 100 products by code in one call with price, "
+        "promotion dates, stock status and the per-order limit. US store only, USD; prices as "
+        "shown by PlayStation Direct; an uncharged 503 while the store's waiting room is on is "
+        "raised at once. 1 credit each."
     ),
 }
 

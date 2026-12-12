@@ -194,6 +194,7 @@ from ._namespaces_sync import (
     _PetsmartNamespace,
     _PetzNamespace,
     _PichauNamespace,
+    _PlaystationdirectNamespace,
     _PokemoncenterNamespace,
     _PoshmarkNamespace,
     _PublicstorageNamespace,
@@ -627,6 +628,7 @@ class ScavioClient:
         self.wallapop = _WallapopNamespace(self)
         self.victoriassecret = _VictoriassecretNamespace(self)
         self.microsoftstore = _MicrosoftstoreNamespace(self)
+        self.playstationdirect = _PlaystationdirectNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

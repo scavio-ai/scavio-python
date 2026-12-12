@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 296 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 297 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 296 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 297 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -223,6 +223,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Wallapop Search, Items, Categories, Seller Listings and Reviews, Spain, Italy and Portugal (5 endpoints) | Yes | No | No | No |
 | Victoria's Secret and PINK Search, Products, Categories and Stores, US, Canada and Germany (5 endpoints) | Yes | No | No | No |
 | Microsoft Store Hardware Search, Products and Suggestions, 13 Storefronts (3 endpoints) | Yes | No | No | No |
+| PlayStation Direct Search and Products, US (2 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -342,7 +343,8 @@ client.google.search("openai", **{"some_new_param": "value"})
 The client automatically retries transient failures (HTTP 429 and 5xx, plus
 network/timeout errors) with exponential backoff, jitter, and `Retry-After`
 support. Configure or disable it with `max_retries`. One exception: a 503 from
-`supreme` means try again later and is raised at once.
+`supreme`, `pokemoncenter` or `playstationdirect` means try again later
+and is raised at once.
 
 
 
@@ -15150,6 +15152,91 @@ Keyboard with Slim Pen (Devices), and 5 terms such as "surface
 keyboard". Failed calls and refused inputs are not charged; a not-found
 is charged.
 
+### 251. PlayStation hardware -- PlayStation Direct search and products
+
+PlayStation Direct (direct.playstation.com), Sony's own US store: PS5
+consoles, controllers, headsets, accessories, games, Certified
+Refurbished hardware and merchandise. Scavio fetches the public page on
+request. The US store only (`country` `us`, the default, USD).
+`search` takes the words typed into the store's search box, or no words
+at all to list the whole store, and gives up to 100 items a page
+(`page_size`, default 24; `page` up to 50) with the store's total and
+page count: the price it asks now, during a promotion the regular price
+beside it (`list_price`) with the promotion's start and end dates, the
+store's stock status (`inStock`, `outOfStock`, `comingSoon`) with its
+low-stock flag, pre-order, release date, sign-in-to-buy and PlayStation
+Plus flags and the store's badge (`DEAL`, `EXCLUSIVE`, `COMING_SOON`).
+It takes the store's five sorts (`newest`, the default, `name_asc`,
+`name_desc`, `price_asc`, `price_desc`) and its own `filters`, one
+value or a list per facet: `playable_device`, `featured_games`,
+`genre` and `age_rating` take a `facets[].options[].value` of an
+answer, `category` a category code (`category_path[].code` of a
+product, e.g. `SIECategory112` for PS5 Accessories) and `badge` the
+store's badge; `badge` `DEAL` lists the items the store marks as deals,
+but the store can show `DEAL` on an item without a promotional price. A
+value the store did not apply comes back in `unmatched_filters`.
+`product` takes one product code (`id`, `items[].id` of `search`), up
+to 100 codes in one call (`ids`, still 1 credit) or one product page
+link (`url`): price and promotional price with the promotion's dates,
+stock status and low-stock flag, `purchasable`, pre-order, release
+date, the per-order limit (`max_order_quantity`, `None` when the store
+sets no number), sign-in-to-buy and PlayStation Plus flags, the badge,
+the category path and the compatibility notices. Codes the store does
+not know come back in `not_found`; when none is known the answer is a
+charged 404. Prices are in USD as shown by PlayStation Direct; savings
+are never computed, and the store shows no unit counts. On busy release
+days the store can hold visitors in its waiting room: the answer is
+then an uncharged 503 (with `Retry-After` 300 seconds), which means try
+again later; the client raises it at once and does not repeat the call.
+Not offered: reviews, search suggestions, stores (the store is online
+only), other countries and colour variants. Namespace
+`playstationdirect`, 2 endpoints: `search`, `product`. Credits: 1 per
+call. Calls usually take 2 to 15 s: the request timeout is raised to at
+least 60s, and a longer one is never lowered. PlayStation, PS5 and
+DualSense are trademarks of Sony Interactive Entertainment; Scavio is
+not affiliated with Sony. See the [PlayStation Direct API
+page](https://scavio.dev/playstationdirect-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/playstationdirect-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient, ScavioAPIError
+
+client = ScavioClient()
+psd = client.playstationdirect
+found = psd.search("controller", sort="price_asc", filters={"badge": "DEAL"})["data"]
+print(found["total"], found["pages"], found["count"], found["unmatched_filters"])
+for item in found["items"]:
+    print(item["id"], item["name"], item["price_text"], item["list_price_text"], item["promotion_end"], item["stock_status"])
+print([(f["id"], [o["value"] for o in f["options"]]) for f in found["facets"]])
+whole_store = psd.search(page_size=100)["data"]
+try:
+    got = psd.product(ids=["1000039935", "1000035016"])["data"]
+except ScavioAPIError as err:
+    if err.status_code != 503:
+        raise
+    got = None  # the store's waiting room is on: try again later
+if got:
+    for p in got["products"]:
+        print(p["id"], p["name"], p["price"], p["list_price"], p["stock_status"], p["max_order_quantity"])
+        print([c["code"] for c in p["category_path"]], [n["text"] for n in p["compatibility_notices"]])
+    print(got["not_found"])
+```
+
+Captured on December 12, 2026: "controller" with the `DEAL` badge
+filter, by price from low to high, had a store total of 38 over 2
+pages, 24 items on the first, every one shown with a regular price
+beside its price, from the PlayStation VR2 Sense Controller Charging
+Station at $19.99 (regular $49.99, promotion from November 16, 2026 to
+January 5, 2027) upward; 21 were in stock and 3 out of stock, with 4
+facets (playable device, featured games, genre, age rating). Two codes
+in one `product` call: the DualSense Wireless Controller (1000039935,
+category path PS5 Accessories, Accessories) was marked out of stock by
+the store that day with no per-order limit set, and the DualSense Edge
+wireless controller (1000035016) read $169.00 against a regular $199
+until December 14, in stock, with a per-order limit of 5. Failed calls
+and refused inputs are not charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -15487,6 +15574,7 @@ Scavio works with popular AI/LLM frameworks:
 | Wallapop (`wallapop`) | `search`, `item`, `categories`, `seller_items`, `seller_reviews`; Wallapop, the second-hand marketplace of Spain, Italy and Portugal: `country` `es` (the default), `it` or `pt`, EUR, text in each site's language; asking prices as shown by Wallapop, savings never computed; `search` by words and / or `category_id` (`subcategory_id`), place by main `city` or `latitude` / `longitude` with `distance_km` (no place = the market's main city; without `distance_km` listings from other markets are mixed in), 40 a page, sorts `relevance`, `newest`, `closest`, `price_asc`, `price_desc`, `min_price` / `max_price`, `condition`, `shippable_only`, `posted_within`, no total count, `next_page` (with `country` only, lasts about a day); `item` by `slug`, `id` or `url` with attributes, flags, views and favourites as shown, delivery options and days, city and postal code; `categories` the tree; `seller_items` by `user_id` with `next_page`; `seller_reviews` by `user_id`, newest first, 40 a page, never the reviewer; sellers as a user id with the site's flags only (a professional's shop name kept); phones and emails in text replaced; no seller profiles, saved searches, chat or filters list | 1 each |
 | Victoria's Secret (`victoriassecret`) | `search`, `product`, `category`, `categories`, `stores`; victoriassecret.com, Victoria's Secret and PINK on one site: `brand` `vs` (the default) or `pink` on `search`, `category` and `categories`; `country` `us` (the default, USD), `ca` (CAD) or `de` (EUR) on `search`, `product` and `category`; prices as shown by Victoria's Secret, savings never computed; `search` 100 a page with the site's total, rating and review count, `facets` with counts, `filters` as a dict of `facets[].id` to a value or a list (`unmatched_filters` for values the site did not apply), sorts `relevance`, `price_desc`, `price_asc`, `rating`, `newest` (in `ca` and `de` a price sort follows the US prices), `page_token` from `next_page_token`; `product` by `id` or `url` with every style, color and size, price and original price, status, availability and the site's online stock figure per size, callouts, band and cup sizes, description and fabric (no rating); `category` by `id` or `url`, sections with totals and up to 100 items each, `section_id` + `offset` for more, seven sorts; `categories` the US main menu with listing ids (they work in `ca` and `de`); `stores` the 15 nearest to a US ZIP, place or `latitude` / `longitude`; models' names and measurements never returned; no review text, UK store, store stock or delivery dates | 1 each |
 | Microsoft Store (`microsoftstore`) | `search`, `product`, `suggestions`; the Microsoft Store's hardware on microsoft.com (Surface, Xbox consoles, controllers, accessories, Certified Refurbished devices and replacement parts): `country` `us` (the default, USD), `ca` (CAD, `language` `en` or `fr`), `gb`, `au`, `nz`, `ie`, `de`, `fr`, `it`, `es`, `nl` or `jp`, each in its own language and currency; prices and tax wording as shown by the Microsoft Store, savings never computed; `search` by words (required), about 90 a page with the site's total, `facets` with counts, `filters` as a dict of `facets[].id` to one value (`unmatched_filters` for values the site did not apply), sorts `relevance`, `newest`, `price_asc`, `price_desc`, `page` up to 30 (pages can repeat a few items: keep the first of each id); `product` by `id` or `url` with every version's price, original price, savings badge and availability, plus choices, stock and pre-order flags, release date and stock code for Surface and Xbox consoles; an app, game or subscription is a charged not-found; `suggestions` up to 5 products and 5 terms; no sale, category or refurbished listing pages, trade-in values, delivery dates or reviews | 1 each |
+| PlayStation Direct (`playstationdirect`) | `search`, `product`; PlayStation Direct (direct.playstation.com), Sony's own US store (PS5 consoles, controllers, headsets, accessories, games, Certified Refurbished hardware and merchandise): `country` `us` only, USD; prices as shown by PlayStation Direct, with the regular price and the promotion's start and end dates during a promotion, savings never computed; `search` with or without words, up to 100 a page (`page_size`, default 24; `page` up to 50), the store's total, five sorts (`newest`, `name_asc`, `name_desc`, `price_asc`, `price_desc`), `filters` (one value or a list per facet: `playable_device`, `featured_games`, `genre`, `age_rating`, `category` code, `badge` `DEAL` / `EXCLUSIVE` / `COMING_SOON`; `unmatched_filters` for values the store did not apply; a `DEAL` badge does not always come with a promotional price); `product` by `id`, up to 100 `ids` in one call or a page `url`, with stock status, low-stock flag, pre-order, release date, per-order limit, category path and compatibility notices, unknown codes in `not_found` (none known = charged 404); an uncharged 503 while the store's waiting room is on is raised at once (try again later); no reviews, suggestions, stores or other countries | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -15559,6 +15647,18 @@ for field-level details.
   search box suggests. Prices as shown by the Microsoft Store. The
   request timeout is raised to at least 60s on every `microsoftstore`
   endpoint.
+- **New namespace** (sync and async), 2 endpoints: `playstationdirect`
+  (PlayStation Direct: search, product; 1 credit each). Sony's own US
+  store (`country` `us`, USD): PS5 consoles, controllers, accessories
+  and games. `search` with or without words gives up to 100 items a
+  page with the store's total, its filters, badges and five sorts;
+  `product` takes one code, up to 100 codes in one call or a page link,
+  with price, the regular price and promotion dates as shown, the
+  store's stock status and its per-order limit. Prices as shown by
+  PlayStation Direct. The request timeout is raised to at least 60s on
+  every `playstationdirect` endpoint, and an uncharged 503 (the store
+  is holding visitors in its waiting room: try again later) is raised
+  at once, never repeated.
 - No other method changed.
 
 ### Changed in 0.123.0

@@ -77180,6 +77180,153 @@ _MICROSOFTSTORE_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-12: PlayStation Direct (direct.playstation.com, Sony's own US store) ======
+# From backend src/routes/playstationdirect.ts (each OpenAPI description is the summary and each schema field
+# description the param doc) and src/lib/credit-costs.ts: 1 credit per call on both endpoints. The US store only
+# (country us, USD). search takes everything optional (no words lists the whole store), up to 100 a page (default 24),
+# page 1 to 50. product takes id (positional), ids (up to 100 codes in one call, still 1 credit) or url (one_of; the
+# server refuses more than one); codes the store does not know come back in not_found, none known = a charged 404.
+# Usually 2 to 15 s; allow 60 s: timeout floor 60 s everywhere. A 503 while the store holds visitors in its waiting
+# room (busy release days, Retry-After 300) means "try again later": no_retry raises it at once. Prefix _PSD_.
+
+_PSD_SITE = "Scavio fetches the public page on request."
+_PSD_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_PSD_TIME = "Usually takes 2 to 15 s; allow 60 s."
+_PSD_MARKET = "Store: United States (USD)."
+_PSD_LATER = (
+    "When the store holds visitors in its waiting room (its queue on busy release days), the "
+    "answer is an uncharged 503: try again later. The client raises it at once and does not "
+    "repeat the call."
+)
+_PSD_PRICES = (
+    "Prices are in USD as shown by PlayStation Direct: the price it asks now and, during a "
+    "promotion, the regular price beside it with the promotion's start and end dates. Savings "
+    "are never computed."
+)
+_PSD_STOCK = (
+    "Stock status is the store's own (in stock, out of stock, coming soon) with its low-stock "
+    "flag; the store shows no unit counts. badge is the store's own badge (DEAL, EXCLUSIVE, "
+    "COMING_SOON); the store can show DEAL on an item without a promotional price."
+)
+_PSD_COUNTRY = _lit(
+    "country",
+    ("us",),
+    "us (the only store served; default). Prices are in USD.",
+)
+
+_PLAYSTATIONDIRECT_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="playstationdirect_search",
+        namespace="playstationdirect",
+        method="search",
+        http="POST",
+        path="/api/v1/playstationdirect/search",
+        summary=(
+            "What PlayStation Direct (direct.playstation.com, Sony's own US store) finds for the "
+            "words typed, or the whole store when no words are sent: PS5 consoles, controllers, "
+            "headsets, accessories, games, Certified Refurbished hardware and merchandise. Up to "
+            "100 items a page with the store's total, price and promotional price with the "
+            "promotion's dates, stock status, pre-order, sign-in-to-buy and PlayStation Plus flags "
+            "and the store's badge; the store's filters with counts (playable device, featured "
+            "games, genre, age rating), category and badge filters (badge DEAL lists the items "
+            f"the store marks as deals), and its five sorts. {_PSD_MARKET} {_PSD_SITE} Returns "
+            "store, country, currency, query, sort, filters, unmatched_filters, page, page_size, "
+            "total, pages, count, has_more, items [{id, name, url, image, price, list_price, "
+            "price_text, list_price_text, promotion_start, promotion_end, stock_status, "
+            "low_stock, pre_order, release_date, sign_in_required, ps_plus_required, badge, "
+            "base_product}], facets [{id, name, multi_select, options [{value, name, count, "
+            f"selected}}]}}], sorts, keyword_page, notes. {_PSD_PRICES} {_PSD_STOCK} "
+            f"{_PSD_LATER} {_PSD_TIME} {_PSD_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "Words typed into the store's search box, e.g. dualsense. Leave it out to "
+                    "list the whole store."
+                ),
+            ),
+            _PSD_COUNTRY,
+            _lit(
+                "sort",
+                ("newest", "name_asc", "name_desc", "price_asc", "price_desc"),
+                "One of newest, name_asc, name_desc, price_asc, price_desc (default newest, the "
+                "store's own Most Recent order).",
+            ),
+            Param(
+                "filters",
+                "Optional[dict[str, Union[str, list[str]]]]",
+                doc=(
+                    "The store's own filters, one value or a list per facet: {facet id: value}. "
+                    "Facet ids: playable_device, featured_games, genre, age_rating, category, "
+                    "badge. Values are facets[].options[].value of an answer, e.g. {'genre': "
+                    "['Action', 'Adventure']}; category takes a category code "
+                    "(category_path[].code of a product, e.g. SIECategory112) and badge the "
+                    "store's badge (DEAL, EXCLUSIVE, COMING_SOON). A value the store did not "
+                    "apply comes back in unmatched_filters."
+                ),
+            ),
+            _int("page", "The page of results (default 1, up to 50)."),
+            _int("page_size", "Items per page, 1 to 100 (default 24)."),
+        ),
+        credits=1,
+        min_timeout=60.0,
+        no_retry=(503,),
+    ),
+    Endpoint(
+        key="playstationdirect_product",
+        namespace="playstationdirect",
+        method="product",
+        http="POST",
+        path="/api/v1/playstationdirect/product",
+        summary=(
+            "One or up to 100 PlayStation Direct products by code, or one by its page link: price "
+            "and promotional price with the promotion's dates, stock status and low-stock flag, "
+            "purchasable, pre-order, release date, the per-order limit (max_order_quantity, null "
+            "when the store sets no number), sign-in-to-buy and PlayStation Plus flags, the "
+            "store's badge, category path and compatibility notices. Up to 100 codes cost 1 "
+            f"credit in one call. {_PSD_MARKET} {_PSD_SITE} Returns store, country, currency, "
+            "requested, url, count, products [{id, name, overline, base_product, price, "
+            "list_price, price_text, list_price_text, promotion_start, promotion_end, "
+            "stock_status, low_stock, purchasable, pre_order, release_date, release_date_text, "
+            "max_order_quantity, sign_in_required, ps_plus_required, badge, primary_category, "
+            "category_path [{code, name}], compatibility_notices [{text, bold}]}], not_found, "
+            f"notes. {_PSD_PRICES} {_PSD_STOCK} Codes the store does not know are listed in "
+            "not_found; when none is known the answer is a charged 404. "
+            f"{_PSD_LATER} {_PSD_TIME} {_PSD_BILL}"
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc=(
+                    "The store's product code: items[].id of search, e.g. '1000039935'. Send id, "
+                    "ids or url."
+                ),
+            ),
+            _str_or_list(
+                "ids",
+                "Up to 100 product codes in one request (a list, or one string with commas), "
+                "e.g. ['1000039935', '1000035016'].",
+            ),
+            _str(
+                "url",
+                "A product page link, e.g. https://direct.playstation.com/en-us/buy-accessories/"
+                "dualsense-wireless-controller.",
+            ),
+            _PSD_COUNTRY,
+        ),
+        one_of=(("id", "ids", "url"),),
+        credits=1,
+        min_timeout=60.0,
+        no_retry=(503,),
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -94908,6 +95055,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_WALLAPOP_ENDPOINTS,
     *_VICTORIASSECRET_ENDPOINTS,
     *_MICROSOFTSTORE_ENDPOINTS,
+    *_PLAYSTATIONDIRECT_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -102001,6 +102149,7 @@ NAMESPACES: tuple[str, ...] = (
     "wallapop",
     "victoriassecret",
     "microsoftstore",
+    "playstationdirect",
 )
 
 
