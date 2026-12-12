@@ -76092,8 +76092,8 @@ _ASICS_ENDPOINTS: tuple[Endpoint, ...] = (
 # ====== 2026-12-12: ILVA (Danish furniture retailer: ilva.dk in DKK, ilva.se in SEK) ======
 # From the API's own request schema and OpenAPI description: one endpoint, product, 1 credit. url (an ilva.dk / ilva.se
 # product link, optionally with ?variant=) or article_number (full or base, string or integer), one of them (one_of; the
-# server refuses both or neither). country dk (default) or se; with url it must match the link's store. Not-founds,
-# failed calls and refused inputs are not charged. Article-number lookups measured up to 18 s: timeout floor 180 s.
+# server refuses both or neither). country dk (default) or se; with url it must match the link's store. Failed calls
+# and refused inputs are not charged; a not-found is charged. Article-number lookups measured up to 18 s: timeout floor 180 s.
 
 _ILVA_ENDPOINTS: tuple[Endpoint, ...] = (
     Endpoint(
@@ -76122,7 +76122,7 @@ _ILVA_ENDPOINTS: tuple[Endpoint, ...] = (
             "previous_price is ILVA's own struck-through price, else null; available is the online "
             "availability as shown, with no store stock or delivery dates. Data comes in the "
             "store's language. Usually takes 2 to 10 s, an article-number lookup up to about 18 s. "
-            "Not-founds, failed calls and refused inputs are not charged."
+            "Failed calls and refused inputs are not charged; a not-found is charged."
         ),
         params=(
             Param(

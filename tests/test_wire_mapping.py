@@ -29191,7 +29191,7 @@ def test_ilva_path_credits_timeout():
     )
     assert not re.search(banned, text)
     assert "scavio fetches the public page on request." in text
-    assert "not-founds, failed calls and refused inputs are not charged." in text
+    assert "failed calls and refused inputs are not charged; a not-found is charged." in text
     for field in (
         "variants [{variant_id, article_number, title, price, previous_price, available, url}]",
         "dimensions {width, depth, height, length, diameter, weight}",

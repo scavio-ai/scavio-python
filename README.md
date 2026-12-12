@@ -14762,8 +14762,8 @@ planning need. Variants can ship in other boxes, so ask for a variant's
 article number or link for its boxes. `packaging` is null when the page
 shows no package section. Data comes in the store's language. Search,
 store stock, delivery dates and ILVA Iceland are not offered. Namespace
-`ilva`, 1 endpoint: `product`. Credits: 1 per call; not-founds, failed
-calls and refused inputs are not charged. Calls usually take 2 to 10 s,
+`ilva`, 1 endpoint: `product`. Credits: 1 per call; failed calls and
+refused inputs are not charged, a not-found is charged. Calls usually take 2 to 10 s,
 an article-number lookup up to about 18 s: the request timeout is raised
 to at least 180s, and a longer one is never lowered. See the [ILVA API
 page](https://scavio.dev/ilva-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
@@ -15125,7 +15125,7 @@ Scavio works with popular AI/LLM frameworks:
 | Supreme (`supreme`) | `catalog`, `product`, `stores`; Supreme's online stores and its own shops; no site search; `market` `us` (the default, USD), `eu` (EUR, as shown in Germany), `uk` (GBP) or `jp` (JPY); prices as shown by Supreme; `catalog` is a snapshot of one store's list, whole or by `category`, each color its own item with sizes and their availability, `keyword` a filter over that list, optional `limit`, no pages; `product` by `handle` (from the same market) or `url` with every size's availability, SKU and barcode; `stores` worldwide, by `city`; an uncharged 503 (store closed, in a queue or behind a waiting page) means try again later and is not retried; no unit counts, shop stock, reviews or price history | 1 each |
 | Hershey's Store (`hersheys`) | `search`, `category`, `product`, `reviews`, `suggestions`; shop.hersheys.com, US only, USD; prices and struck prices as shown by The Hershey's Store (Scavio computes no saving; an offer such as 5 for $25 is not part of `price`); `search` and `category` 36 a page, up to 60 pages, sorts `customer_favorites`, `best_selling`, `newest`, `price_asc` and `price_desc`, the store's facets (no counts), `filters` as a dict of `facets[].id` to a value or a list, up to 6, plus `min_price` / `max_price`; `opened_url` when a search opens a category page; `product` by `pid` (the UPC, as text) or `url` with the stock line and each size of clothing; `reviews` the totals, the first 8 reviews and the first 10 questions, no names; `suggestions` without prices; no unit counts, nutrition facts, images or store stock | 1 each |
 | ASICS (`asics`) | `search`, `category`, `categories`, `product`; ASICS' online stores in the UK and EU (the US storefront is not available): `country` `gb` (the default, GBP), `de`, `fr`, `it`, `es` or `nl` (EUR, each in its own language); prices as shown by ASICS; `search` and `category` (by `url`) 24 a page, up to 100 pages, one item per color, sorts `most_popular`, `newest`, `price_asc` and `price_desc`, facets with counts but no filtering; `category_url` when ASICS answers a keyword with a category; `categories` the site's menu; `product` by `product_id` or `url` with every size's EAN and in-stock flag and `online_units` of the color over all sizes; no ratings, reviews, suggestions, units per size, outlet or store stock | 2 each |
-| ILVA (`ilva`) | `product`; ILVA, the Danish furniture retailer: `country` `dk` (the default, ilva.dk, DKK) or `se` (ilva.se, SEK); by `url` (optionally `?variant=`) or `article_number` (full or base), one of them; price, `previous_price`, variants with their article numbers, assembled `dimensions` and `packaging` with one entry per delivery box (label, size in cm, weight in kg); no search, store stock or delivery dates | 1; not-founds not charged |
+| ILVA (`ilva`) | `product`; ILVA, the Danish furniture retailer: `country` `dk` (the default, ilva.dk, DKK) or `se` (ilva.se, SEK); by `url` (optionally `?variant=`) or `article_number` (full or base), one of them; price, `previous_price`, variants with their article numbers, assembled `dimensions` and `packaging` with one entry per delivery box (label, size in cm, weight in kg); no search, store stock or delivery dates | 1; a not-found is charged |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -15143,8 +15143,9 @@ for field-level details.
   `article_number` (full or base) and gives the price, variants with
   their article numbers, the assembled dimensions and the delivery boxes
   of the chosen variant, each with its size in cm and weight in kg.
-  Not-founds, failed calls and refused inputs are not charged. The
-  request timeout is raised to at least 180s on `ilva.product`.
+  Failed calls and refused inputs are not charged; a not-found is
+  charged. The request timeout is raised to at least 180s on
+  `ilva.product`.
 - No other method changed.
 
 ### Changed in 0.123.0
