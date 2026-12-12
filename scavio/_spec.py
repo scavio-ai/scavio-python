@@ -77671,6 +77671,173 @@ _ADORAMA_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-12: Dyson (dyson.com and its country shops: 17 countries, 21 shops) ======
+# From backend src/routes/dyson.ts (each OpenAPI description is the summary and each schema field description the
+# param doc; the credit sentence is the generated one) and src/lib/credit-costs.ts: 1 credit per call on both
+# endpoints (a product by link costs 2 upstream but is still 1 credit). Shops via country: us (default), gb, ca (en or
+# fr), ie, de, fr, it, es, nl, be (fr or nl), ch (de, fr or it), at, dk, se, no, fi, pt, each in its own language and
+# currency; language only picks one where a shop has several. search takes words or filters (one_of; with filters and
+# no words it lists a whole category), page up to 100, page_size up to 48. product takes id (positional) or url
+# (one_of). TIME const "Usually 2 to 8 s; allow 60 s.": timeout floor 60 s everywhere. The module prefix is _DY_.
+
+_DY_SITE = "Scavio fetches the public page on request."
+_DY_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_DY_TIME = "Usually takes 2 to 8 s; allow 60 s."
+_DY_MARKETS = (
+    "Shops: us, gb, ca (en, fr), ie, de, fr, it, es, nl, be (fr, nl), ch (de, fr, it), at, dk, se, "
+    "no, fi, pt; default us, each in its own language and currency."
+)
+_DY_PRICES = (
+    "Prices are as shown by Dyson in the shop's currency: the price it asks now, the price it "
+    "shows struck through next to it and its own savings text. Scavio never computes a saving."
+)
+_DY_ITEM = (
+    "id, type, name, url, image, price, price_text, was_price, was_price_text, savings_text, "
+    "in_stock, stock_status, stock_band, new, discontinued, notify_me, category, categories, "
+    "highlights, rating, warranty, promotion"
+)
+_DY_COUNTRY = _lit(
+    "country",
+    (
+        "us",
+        "gb",
+        "ca",
+        "ie",
+        "de",
+        "fr",
+        "it",
+        "es",
+        "nl",
+        "be",
+        "ch",
+        "at",
+        "dk",
+        "se",
+        "no",
+        "fi",
+        "pt",
+    ),
+    "The shop's country: us (default), gb, ca, ie, de, fr, it, es, nl, be, ch, at, dk, se, no, "
+    "fi or pt. Prices come in that shop's currency (USD, GBP, CAD, EUR, CHF, DKK, SEK, NOK).",
+)
+_DY_LANGUAGE = _lit(
+    "language",
+    ("en", "fr", "nl", "de", "it"),
+    "The shop's language where it has several: ca en (default) or fr; be fr (default) or nl; ch "
+    "de (default), fr or it. Every other country has one.",
+)
+
+_DYSON_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="dyson_search",
+        namespace="dyson",
+        method="search",
+        http="POST",
+        path="/api/v1/dyson/search",
+        summary=(
+            "What Dyson's own shop finds for the words typed: vacuums, hair care, air purifiers, "
+            "fans, heaters, lighting, refurbished machines, accessories and spare parts. Up to 48 "
+            "rows a page with the site's total, the price as shown, the struck-through price and "
+            "savings text, stock status, new and discontinued flags, the notify-me flag, "
+            "category, highlights, warranty, the site's offer text and the star rating with its "
+            "counts; the site's filters with counts (type, category, color, compatibility) and "
+            "its sorts (relevance, biggest discount, name, machines / accessories / spare parts "
+            "first). With filters and no words it lists a whole category. "
+            f"{_DY_MARKETS} {_DY_SITE} Returns store, country, language, currency, query, sort, "
+            "filters, unmatched_filters, page, page_size, total, total_pages, count, has_more, "
+            f"items [{{{_DY_ITEM}}}], facets [{{id, name, options [{{value, name, count, "
+            f"selected}}]}}], sorts, notes. {_DY_PRICES} {_DY_TIME} {_DY_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "Words typed into Dyson's search box, or a product code, e.g. cordless "
+                    "vacuum. May be left out when filters are sent (a category listing)."
+                ),
+            ),
+            _DY_COUNTRY,
+            _DY_LANGUAGE,
+            _lit(
+                "sort",
+                (
+                    "relevance",
+                    "discount",
+                    "name_asc",
+                    "name_desc",
+                    "machines_first",
+                    "accessories_first",
+                    "spare_parts_first",
+                    "content_first",
+                ),
+                "One of relevance, discount, name_asc, name_desc, machines_first, "
+                "accessories_first, spare_parts_first, content_first (default relevance): the "
+                "site's own sorts.",
+            ),
+            Param(
+                "filters",
+                "Optional[dict[str, Union[str, list[str]]]]",
+                doc=(
+                    "The site's own filters: {facet id: value or [values]} from facets[].id and "
+                    "facets[].options[].value of an answer, e.g. {'type': 'machines', "
+                    "'category': 'Cordless vacuums'}; several values of one facet match any of "
+                    "them (up to 10). Facet ids: type, category, color, compatibility; type is "
+                    "machines, accessories, spare_parts, content."
+                ),
+            ),
+            _int("page", "The page of results (default 1, up to 100)."),
+            _int("page_size", "Results per page, 1 to 48 (default 20, as on Dyson's own page)."),
+        ),
+        one_of=(("query", "filters"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="dyson_product",
+        namespace="dyson",
+        method="product",
+        http="POST",
+        path="/api/v1/dyson/product",
+        summary=(
+            "One Dyson product by its code or link (a machine, an accessory or a spare part): the "
+            "price as shown, the struck-through price and savings text, stock status, new and "
+            "discontinued flags, the notify-me flag, category, highlights, the main claim, "
+            "warranty, the site's offer text, the star rating with its counts, what is in the "
+            "box, the other versions Dyson links to it and the accessories and spare parts it "
+            f"lists for it. {_DY_MARKETS} {_DY_SITE} Returns store, country, language, currency, "
+            f"requested, product {{{_DY_ITEM}, short_name, main_claim, included_text, "
+            "included_items [{id, name}], other_versions [{id, name}], compatible_accessories "
+            f"[{{id, name}}], compatible_spare_parts [{{id, name}}]}}, notes. {_DY_PRICES} A "
+            f"product the shop does not have is a charged 404. {_DY_TIME} {_DY_BILL}"
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "Dyson's product code: items[].id of search (machines, accessories and spare "
+                    "parts alike), e.g. '626417-01'. Send id or url."
+                ),
+            ),
+            _str(
+                "url",
+                "A product link on a Dyson shop served here, e.g. https://www.dyson.com/"
+                "vacuum-cleaners/cordless/v15/detect-yellow; its country and language are read "
+                "from it.",
+            ),
+            _DY_COUNTRY,
+            _DY_LANGUAGE,
+        ),
+        one_of=(("id", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -95402,6 +95569,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_PLAYSTATIONDIRECT_ENDPOINTS,
     *_BHPHOTO_ENDPOINTS,
     *_ADORAMA_ENDPOINTS,
+    *_DYSON_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -102498,6 +102666,7 @@ NAMESPACES: tuple[str, ...] = (
     "playstationdirect",
     "bhphoto",
     "adorama",
+    "dyson",
 )
 
 

@@ -91,6 +91,7 @@ from ._namespaces_sync import (
     _DollarGeneralNamespace,
     _DollarTreeNamespace,
     _DouglasNamespace,
+    _DysonNamespace,
     _EbayNamespace,
     _EbidNamespace,
     _EdmundsNamespace,
@@ -633,6 +634,7 @@ class ScavioClient:
         self.playstationdirect = _PlaystationdirectNamespace(self)
         self.bhphoto = _BhphotoNamespace(self)
         self.adorama = _AdoramaNamespace(self)
+        self.dyson = _DysonNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

@@ -30772,3 +30772,196 @@ def test_adorama_docstrings_state_the_credits(module):
     for method in ADO:
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
+
+
+# --- 2026-12-12: dyson (Dyson's own shops, 17 countries) ---
+
+DY = ("search", "product")
+DY_COUNTRY = (
+    'Optional[Literal["us", "gb", "ca", "ie", "de", "fr", "it", "es", "nl", "be", "ch", "at", '
+    '"dk", "se", "no", "fi", "pt"]]'
+)
+DY_LANGUAGE = 'Optional[Literal["en", "fr", "nl", "de", "it"]]'
+
+
+def test_dyson_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 60 s floor, normal retries and descriptive copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "dyson"}
+    assert sorted(eps) == sorted(DY)
+    for method, ep in eps.items():
+        assert ep.key == f"dyson_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/dyson/{method}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == 60.0, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        one_of = {"search": (("query", "filters"),), "product": (("id", "url"),)}[method]
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|track\w*|monitor\w*|resale|resell\w*|flip\w*|"
+            r"browser|official|affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|upstream|"
+            r"mining|timeout|largest|restock\w*|drops?|japan|reviews? text|suggestions?)\b"
+        )
+        assert not re.search(banned, text), ep.key
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert "usually takes 2 to 8 s; allow 60 s." in text, ep.key
+        assert "failed calls and refused inputs are not charged; a not-found is charged" in text
+        assert (
+            "Shops: us, gb, ca (en, fr), ie, de, fr, it, es, nl, be (fr, nl), ch (de, fr, it), "
+            "at, dk, se, no, fi, pt; default us, each in its own language and currency."
+            in ep.summary
+        ), method
+        assert "Prices are as shown by Dyson in the shop's currency" in ep.summary, method
+        assert "Scavio never computes a saving." in ep.summary, method
+    assert "With filters and no words it lists a whole category." in eps["search"].summary
+    assert "has_more, items [{id, type, name, url, image, price, price_text, was_price, " in (
+        eps["search"].summary
+    )
+    assert "facets [{id, name, options [{value, name, count, selected}]}], sorts, notes" in (
+        eps["search"].summary
+    )
+    assert "compatible_spare_parts [{id, name}]}, notes" in eps["product"].summary
+    assert "A product the shop does not have is a charged 404." in eps["product"].summary
+
+
+def test_dyson_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "dyson"}
+    sorts = (
+        "relevance",
+        "discount",
+        "name_asc",
+        "name_desc",
+        "machines_first",
+        "accessories_first",
+        "spare_parts_first",
+        "content_first",
+    )
+    want = {
+        "search": {
+            "query": "Optional[str]",
+            "country": DY_COUNTRY,
+            "language": DY_LANGUAGE,
+            "sort": "Optional[Literal[" + ", ".join(f'"{s}"' for s in sorts) + "]]",
+            "filters": "Optional[dict[str, Union[str, list[str]]]]",
+            "page": "Optional[int]",
+            "page_size": "Optional[int]",
+        },
+        "product": {
+            "id": "Optional[str]",
+            "url": "Optional[str]",
+            "country": DY_COUNTRY,
+            "language": DY_LANGUAGE,
+        },
+    }
+    positional = {"search": ["query"], "product": ["id"]}
+    assert set(want) == set(DY)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert all(p.wire_field == p.name for p in ep.params), method
+        assert [p.name for p in ep.required_params] == [], method
+        assert [p.name for p in ep.positional_optional_params] == positional[method]
+
+
+DY_PRODUCT = "https://www.dyson.com/vacuum-cleaners/cordless/v15/detect-yellow"
+DY_OUTLET = (
+    "https://www.dyson.com/outlet/refurbished-vacuum-cleaners/cordless/v15s-detect-submarine"
+)
+DY_WIRE = [
+    (
+        "search",
+        ("cordless vacuum",),
+        {"sort": "discount", "filters": {"type": "machines"}},
+        {"query": "cordless vacuum", "sort": "discount", "filters": {"type": "machines"}},
+    ),
+    (
+        "search",
+        (),
+        {"filters": {"type": "machines", "category": "Cordless vacuums"}, "page_size": 48},
+        {"filters": {"type": "machines", "category": "Cordless vacuums"}, "page_size": 48},
+    ),
+    (
+        "search",
+        ("airwrap",),
+        {"country": "ch", "language": "fr", "filters": {"color": ["Copper", "Blue"]}, "page": 2},
+        {
+            "query": "airwrap",
+            "country": "ch",
+            "language": "fr",
+            "filters": {"color": ["Copper", "Blue"]},
+            "page": 2,
+        },
+    ),
+    ("product", ("626417-01",), {}, {"id": "626417-01"}),
+    ("product", ("626417-01",), {"country": "gb"}, {"id": "626417-01", "country": "gb"}),
+    (
+        "product",
+        ("626417-01",),
+        {"country": "be", "language": "nl"},
+        {"id": "626417-01", "country": "be", "language": "nl"},
+    ),
+    ("product", (), {"url": DY_PRODUCT}, {"url": DY_PRODUCT}),
+    ("product", (), {"url": DY_OUTLET}, {"url": DY_OUTLET}),
+]
+
+
+def test_dyson_every_endpoint_has_a_wire_case():
+    assert {row[0] for row in DY_WIRE} == set(DY)
+
+
+@pytest.mark.parametrize(("own", "sent"), [(None, 60.0), (10.0, 60.0), (300.0, 300.0)])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), DY_WIRE)
+def test_dyson_wire(method, args, kwargs, body, own, sent, monkeypatch):
+    """Body on the wire, sync and async; the 60 s floor never lowers a longer timeout."""
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    config = {} if own is None else {"timeout": own}
+    getattr(ScavioClient(api_key="sk_test", **config).dyson, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.dyson, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/dyson/{method}", body, sent)] * 2
+
+
+def test_dyson_signatures():
+    dy = ScavioClient(api_key="sk_test").dyson
+    with pytest.raises(TypeError):
+        dy.search("vacuum", "gb")  # country is keyword-only
+    with pytest.raises(TypeError):
+        dy.product("626417-01", "gb")  # country is keyword-only
+    with pytest.raises(ScavioError, match="query or filters"):
+        dy.search()
+    with pytest.raises(ScavioError, match="query or filters"):
+        dy.search(country="de", sort="discount")
+    with pytest.raises(ScavioError, match="id or url"):
+        dy.product()
+    with pytest.raises(ScavioError, match="id or url"):
+        dy.product(country="gb")
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_dyson_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_DysonNamespace", None) or mod._AsyncDysonNamespace
+    for method in DY:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method

@@ -93,6 +93,7 @@ from ._namespaces_async import (
     _AsyncDollarGeneralNamespace,
     _AsyncDollarTreeNamespace,
     _AsyncDouglasNamespace,
+    _AsyncDysonNamespace,
     _AsyncEbayNamespace,
     _AsyncEbidNamespace,
     _AsyncEdmundsNamespace,
@@ -628,6 +629,7 @@ class AsyncScavioClient:
         self.playstationdirect = _AsyncPlaystationdirectNamespace(self)
         self.bhphoto = _AsyncBhphotoNamespace(self)
         self.adorama = _AsyncAdoramaNamespace(self)
+        self.dyson = _AsyncDysonNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

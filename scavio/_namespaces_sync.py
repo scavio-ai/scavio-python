@@ -291,6 +291,7 @@ __all__ = [
     "_PlaystationdirectNamespace",
     "_BhphotoNamespace",
     "_AdoramaNamespace",
+    "_DysonNamespace",
 ]
 
 class _GoogleNamespace:
@@ -53037,3 +53038,59 @@ class _AdoramaNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("adorama_product", {"sku": sku, "url": url, "country": country}, extra)
+
+class _DysonNamespace:
+    """Dyson's own shops (dyson.com and its country shops): search and product endpoints; search up to 48 a page with the site's total, its filters with counts and eight sorts, and one product with its price, stock status, rating, what is in the box and the accessories and spare parts Dyson lists for it. 17 countries, each in its own language and currency; prices as shown by Dyson. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: Optional[str] = None,
+        *,
+        country: Optional[Literal["us", "gb", "ca", "ie", "de", "fr", "it", "es", "nl", "be", "ch", "at", "dk", "se", "no", "fi", "pt"]] = None,
+        language: Optional[Literal["en", "fr", "nl", "de", "it"]] = None,
+        sort: Optional[Literal["relevance", "discount", "name_asc", "name_desc", "machines_first", "accessories_first", "spare_parts_first", "content_first"]] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """What Dyson's own shop finds for the words typed: vacuums, hair care, air purifiers, fans, heaters, lighting, refurbished machines, accessories and spare parts. Up to 48 rows a page with the site's total, the price as shown, the struck-through price and savings text, stock status, new and discontinued flags, the notify-me flag, category, highlights, warranty, the site's offer text and the star rating with its counts; the site's filters with counts (type, category, color, compatibility) and its sorts (relevance, biggest discount, name, machines / accessories / spare parts first). With filters and no words it lists a whole category. Shops: us, gb, ca (en, fr), ie, de, fr, it, es, nl, be (fr, nl), ch (de, fr, it), at, dk, se, no, fi, pt; default us, each in its own language and currency. Scavio fetches the public page on request. Returns store, country, language, currency, query, sort, filters, unmatched_filters, page, page_size, total, total_pages, count, has_more, items [{id, type, name, url, image, price, price_text, was_price, was_price_text, savings_text, in_stock, stock_status, stock_band, new, discontinued, notify_me, category, categories, highlights, rating, warranty, promotion}], facets [{id, name, options [{value, name, count, selected}]}], sorts, notes. Prices are as shown by Dyson in the shop's currency: the price it asks now, the price it shows struck through next to it and its own savings text. Scavio never computes a saving. Usually takes 2 to 8 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Words typed into Dyson's search box, or a product code, e.g. cordless vacuum. May be left out when filters are sent (a category listing).
+            country: The shop's country: us (default), gb, ca, ie, de, fr, it, es, nl, be, ch, at, dk, se, no, fi or pt. Prices come in that shop's currency (USD, GBP, CAD, EUR, CHF, DKK, SEK, NOK).
+            language: The shop's language where it has several: ca en (default) or fr; be fr (default) or nl; ch de (default), fr or it. Every other country has one.
+            sort: One of relevance, discount, name_asc, name_desc, machines_first, accessories_first, spare_parts_first, content_first (default relevance): the site's own sorts.
+            filters: The site's own filters: {facet id: value or [values]} from facets[].id and facets[].options[].value of an answer, e.g. {'type': 'machines', 'category': 'Cordless vacuums'}; several values of one facet match any of them (up to 10). Facet ids: type, category, color, compatibility; type is machines, accessories, spare_parts, content.
+            page: The page of results (default 1, up to 100).
+            page_size: Results per page, 1 to 48 (default 20, as on Dyson's own page).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("dyson_search", {"query": query, "country": country, "language": language, "sort": sort, "filters": filters, "page": page, "page_size": page_size}, extra)
+
+    def product(
+        self,
+        id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us", "gb", "ca", "ie", "de", "fr", "it", "es", "nl", "be", "ch", "at", "dk", "se", "no", "fi", "pt"]] = None,
+        language: Optional[Literal["en", "fr", "nl", "de", "it"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Dyson product by its code or link (a machine, an accessory or a spare part): the price as shown, the struck-through price and savings text, stock status, new and discontinued flags, the notify-me flag, category, highlights, the main claim, warranty, the site's offer text, the star rating with its counts, what is in the box, the other versions Dyson links to it and the accessories and spare parts it lists for it. Shops: us, gb, ca (en, fr), ie, de, fr, it, es, nl, be (fr, nl), ch (de, fr, it), at, dk, se, no, fi, pt; default us, each in its own language and currency. Scavio fetches the public page on request. Returns store, country, language, currency, requested, product {id, type, name, url, image, price, price_text, was_price, was_price_text, savings_text, in_stock, stock_status, stock_band, new, discontinued, notify_me, category, categories, highlights, rating, warranty, promotion, short_name, main_claim, included_text, included_items [{id, name}], other_versions [{id, name}], compatible_accessories [{id, name}], compatible_spare_parts [{id, name}]}, notes. Prices are as shown by Dyson in the shop's currency: the price it asks now, the price it shows struck through next to it and its own savings text. Scavio never computes a saving. A product the shop does not have is a charged 404. Usually takes 2 to 8 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: Dyson's product code: items[].id of search (machines, accessories and spare parts alike), e.g. '626417-01'. Send id or url.
+            url: A product link on a Dyson shop served here, e.g. https://www.dyson.com/vacuum-cleaners/cordless/v15/detect-yellow; its country and language are read from it.
+            country: The shop's country: us (default), gb, ca, ie, de, fr, it, es, nl, be, ch, at, dk, se, no, fi or pt. Prices come in that shop's currency (USD, GBP, CAD, EUR, CHF, DKK, SEK, NOK).
+            language: The shop's language where it has several: ca en (default) or fr; be fr (default) or nl; ch de (default), fr or it. Every other country has one.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("dyson_product", {"id": id, "url": url, "country": country, "language": language}, extra)
