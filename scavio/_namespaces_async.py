@@ -284,6 +284,7 @@ __all__ = [
     "_AsyncHersheysNamespace",
     "_AsyncAsicsNamespace",
     "_AsyncPokemoncenterNamespace",
+    "_AsyncSubitoNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -52415,3 +52416,104 @@ class _AsyncPokemoncenterNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("pokemoncenter_product", {"id": id, "url": url, "country": country, "language": language}, extra)
+
+class _AsyncSubitoNamespace:
+    """Subito.it, Italy's classifieds site: search, ad, categories and shop endpoints; ads by words, category, ad type and place with Subito's sorts and filters, one ad with its attributes and Subito's shipping options, the category menu, and a business's shop. Italy only, EUR, values in Italian; asking prices as shown by Subito. Private sellers come as a user id only. 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: Optional[str] = None,
+        *,
+        category: Optional[str] = None,
+        ad_type: Optional[Literal["for_sale", "wanted", "free", "rent", "holiday_rent"]] = None,
+        region: Optional[Literal["italia", "abruzzo", "basilicata", "calabria", "campania", "emilia-romagna", "friuli-venezia-giulia", "lazio", "liguria", "lombardia", "marche", "molise", "piemonte", "puglia", "sardegna", "sicilia", "toscana", "trentino-alto-adige", "umbria", "valle-d-aosta", "veneto"]] = None,
+        province: Optional[str] = None,
+        town: Optional[str] = None,
+        sort: Optional[Literal["newest", "relevance", "price_asc", "price_desc", "year_asc", "year_desc", "mileage_asc", "mileage_desc", "power_asc", "power_desc", "length_asc", "length_desc"]] = None,
+        shippable_only: Optional[bool] = None,
+        urgent_only: Optional[bool] = None,
+        title_only: Optional[bool] = None,
+        min_price: Optional[int] = None,
+        max_price: Optional[int] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Ads on Subito.it, Italy's classifieds site, for the words typed and the category, ad type (for sale, wanted, free, rent, holiday rent) and place chosen (all of Italy, a region, a province, a town): 30 ads per page in Subito's own order with its total and page count, its sorts, and its shippable-only, urgent-only, title-only and price filters. Cars, homes and jobs come with their own attributes as Subito lists them. Italy only: prices in EUR, values in Italian as Subito gives them. Scavio fetches the public page on request. Returns site, country, language, currency, query, category, category_name, ad_type, region, region_name, province, province_name, town, town_name, sort, title_only, shippable_only, urgent_only, min_price, max_price, page, page_size, total, total_pages, has_more, count, items [{id, url, title, price, price_text, currency, ad_type {key, name}, category {id, name, slug, parent_id}, condition, date, urgent, location {region, province, province_code, town}, images, attributes [{key, name, value, parts}], shipping {shippable, tuttosubito, method, cost, cost_text, package_size, carriers}, advertiser {user_id, is_business, business_name, shop_id}, snippet}], notes. Prices are the asking prices as shown by Subito (price_text is the site's own wording; on job ads the price is the pay the ad states). Savings are never computed. A private seller is returned as a Subito user id and is_business false only, never a name, phone, email or profile; a business adds its business name and shop id only. Phone numbers and email addresses written into ads are replaced with [phone removed] / [email removed]. A category, ad type or place Subito does not have is a charged 404; a filter Subito does not apply is never passed off as applied (an uncharged 502). Ads Subito promotes in a separate showcase block are not mixed in. No radius search and no category-specific filters (car make and model, rooms). Usually takes 2 to 8 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Words typed into Subito's search box, e.g. iphone 13. Leave out to list a category or place.
+            category: A category as categories lists it (slug), e.g. auto, appartamenti, telefonia, offerte-lavoro, or a group such as motori. Default: all categories.
+            ad_type: for_sale (default), wanted, free, rent or holiday_rent (rent is the default for camere-posti-letto, holiday_rent for case-vacanza).
+            region: A region as Subito writes it in its links (default italia, the whole country).
+            province: A province of the region as Subito writes it in its links, e.g. milano or roma. Needs region.
+            town: A town of the province as Subito writes it in its links, e.g. milano. Needs province.
+            sort: Subito's sorts (default: its own order). The year, mileage, power and length sorts are offered on the auto category only.
+            shippable_only: True: only ads that can be shipped.
+            urgent_only: True: only ads marked urgent. Inside a category only.
+            title_only: True: match the words in ad titles only.
+            min_price: Lowest price in whole euros. Inside a category only.
+            max_price: Highest price in whole euros. Inside a category only.
+            page: Page number, 30 ads per page (default 1, up to 500).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("subito_search", {"query": query, "category": category, "ad_type": ad_type, "region": region, "province": province, "town": town, "sort": sort, "shippable_only": shippable_only, "urgent_only": urgent_only, "title_only": title_only, "min_price": min_price, "max_price": max_price, "page": page}, extra)
+
+    async def ad(
+        self,
+        id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One ad on Subito.it by its id or link: title, description, price, condition, category, place (region, province, town), date, photos, every attribute Subito lists (cars, homes, jobs included), the shipping the ad offers with Subito's own delivery options and costs as shown, whether the page offers payment on Subito, and the advertiser. Italy only: prices in EUR, values in Italian as Subito gives them. Scavio fetches the public page on request. Returns site, country, language, currency, requested, id, url, title, price, price_text, currency, ad_type {key, name}, category {id, name, slug, parent_id}, condition, date, urgent, location {region, province, province_code, town}, images, attributes [{key, name, value, parts}], shipping {shippable, tuttosubito, method, cost, cost_text, package_size, carriers}, advertiser {user_id, is_business, business_name, shop_id}, description, availability, shop_url, payment_on_subito, shipping_options {to_door, to_pickup_point, couriers}, notes. Prices are the asking prices as shown by Subito (price_text is the site's own wording; on job ads the price is the pay the ad states). Savings are never computed. A private seller is returned as a Subito user id and is_business false only, never a name, phone, email or profile; a business adds its business name and shop id only. Phone numbers and email addresses written into ads are replaced with [phone removed] / [email removed]. An ad that was removed, sold or expired is a charged 404. Usually takes 2 to 8 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: items[].id of search: the number at the end of an ad link, e.g. '671625482'. Send id or url.
+            url: An ad link of www.subito.it (items[].url of search).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("subito_ad", {"id": id, "url": url}, extra)
+
+    async def categories(
+        self,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Subito.it's own category menu: its groups (motori, immobili, lavoro e servizi, elettronica and more) and every category with the slug to send to search and the ad type Subito lists it under. Italy only: prices in EUR, values in Italian as Subito gives them. Scavio fetches the public page on request. Returns site, country, language, currency, count, categories [{name, slug, ad_type, url, children}], notes. Usually takes 2 to 8 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("subito_categories", {}, extra)
+
+    async def shop(
+        self,
+        shop_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        category_id: Optional[Union[str, int]] = None,
+        sort: Optional[Literal["newest", "price_asc"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A business's storefront on Subito.it (Negozi e Aziende) by its shop id or link: its business name, opening hours, ad count and its ads, 30 per page, newest first or by price, with the shop's own category filter. Words are not offered inside a shop (use search). Italy only: prices in EUR, values in Italian as Subito gives them. Scavio fetches the public page on request. Returns site, country, language, currency, shop_id, name, url, opening_hours, category_id, sort, page, page_size, total, has_more, count, categories [{id, name}], items [{id, url, title, price, price_text, currency, category_id, specs, date, town, province_code, image, photo_count}], notes. Prices are the asking prices as shown by Subito (price_text is the site's own wording; on job ads the price is the pay the ad states). Savings are never computed. Contact names and contact details are never returned. A shop Subito does not have is a charged 404. Usually takes 2 to 8 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            shop_id: items[].advertiser.shop_id of search or ad, e.g. '7429'. Send shop_id or url.
+            url: A shop link of impresapiu.subito.it (shop_url of ad).
+            category_id: categories[].id of a shop answer, e.g. '29'.
+            sort: newest (default) or price_asc.
+            page: Page number, 30 ads per page (default 1, up to 200).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("subito_shop", {"shop_id": shop_id, "url": url, "category_id": category_id, "sort": sort, "page": page}, extra)

@@ -29352,3 +29352,204 @@ def test_pokemoncenter_docstrings_state_the_credits(module):
             assert "Costs 1 credit. Returns" not in doc, method
         else:
             assert "Costs 1 credit. Returns" in doc, method
+
+
+# --- 2026-12-12: subito (Subito.it, Italy) ---
+
+SUB = ("search", "ad", "categories", "shop")
+
+
+def test_subito_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 60 s floor, normal retries, privacy and descriptive copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "subito"}
+    assert sorted(eps) == sorted(SUB)
+    for method, ep in eps.items():
+        assert ep.key == f"subito_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/subito/{method}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == 60.0, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        one_of = {"ad": (("id", "url"),), "shop": (("shop_id", "url"),)}.get(method, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|track\w*|monitor\w*|resale|resell\w*|flip\w*|"
+            r"notif\w*|browser|official|affiliat\w*|cheap\w*|real[- ]time|live|upstream|mining|"
+            r"timeout|https|largest)\b"
+        )
+        assert not re.search(banned, text), ep.key
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert "usually takes 2 to 8 s; allow 60 s." in text, ep.key
+        assert "italy only: prices in eur, values in italian as subito gives them." in text
+        assert "failed calls and refused inputs are not charged; a not-found is charged" in text
+    for method in ("search", "ad", "shop"):
+        summary = eps[method].summary
+        assert "asking prices as shown by Subito" in summary, method
+        assert "Savings are never computed." in summary, method
+    for method in ("search", "ad"):
+        summary = eps[method].summary
+        assert "advertiser {user_id, is_business, business_name, shop_id}" in summary, method
+        assert "is_business false only, never a name, phone, email or profile" in summary
+        assert "business name and shop id only" in summary, method
+        assert "[phone removed] / [email removed]" in summary, method
+    assert "snippet}], notes" in eps["search"].summary
+    assert "charged 404; a filter Subito does not apply" in eps["search"].summary
+    assert "an uncharged 502" in eps["search"].summary
+    assert "payment_on_subito, shipping_options {to_door, to_pickup_point, couriers}" in (
+        eps["ad"].summary
+    )
+    assert "removed, sold or expired is a charged 404" in eps["ad"].summary
+    assert "categories [{name, slug, ad_type, url, children}], notes" in (
+        eps["categories"].summary
+    )
+    assert "Contact names and contact details are never returned." in eps["shop"].summary
+    assert "photo_count}], notes" in eps["shop"].summary
+
+
+def test_subito_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "subito"}
+    want = {
+        "search": {
+            "query": "Optional[str]",
+            "category": "Optional[str]",
+            "ad_type": 'Optional[Literal["for_sale", "wanted", "free", "rent", "holiday_rent"]]',
+            "region": eps["search"].params[3].annotation,
+            "province": "Optional[str]",
+            "town": "Optional[str]",
+            "sort": eps["search"].params[6].annotation,
+            "shippable_only": "Optional[bool]",
+            "urgent_only": "Optional[bool]",
+            "title_only": "Optional[bool]",
+            "min_price": "Optional[int]",
+            "max_price": "Optional[int]",
+            "page": "Optional[int]",
+        },
+        "ad": {"id": "Optional[Union[str, int]]", "url": "Optional[str]"},
+        "categories": {},
+        "shop": {
+            "shop_id": "Optional[Union[str, int]]",
+            "url": "Optional[str]",
+            "category_id": "Optional[Union[str, int]]",
+            "sort": 'Optional[Literal["newest", "price_asc"]]',
+            "page": "Optional[int]",
+        },
+    }
+    positional = {"search": ["query"], "ad": ["id"], "shop": ["shop_id"]}
+    assert set(want) == set(SUB)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert all(p.wire_field == p.name for p in ep.params), method
+        assert ep.required_params == [], method
+        assert [p.name for p in ep.positional_optional_params] == positional.get(method, [])
+    region = eps["search"].params[3].annotation
+    assert region.startswith('Optional[Literal["italia", "abruzzo",') and '"veneto"]]' in region
+    assert region.count('"') == 2 * 21
+    sort = eps["search"].params[6].annotation
+    for name in ("newest", "relevance", "price_asc", "price_desc", "year_asc", "mileage_desc"):
+        assert f'"{name}"' in sort, name
+    assert sort.count('"') == 2 * 12
+
+
+SUB_AD = "https://www.subito.it/appartamenti/trilocale-a-milano-milano-665447464.htm"
+SUB_SHOP = "https://impresapiu.subito.it/shops/7429-radovix-immobiliare"
+SUB_SEARCH = {
+    "category": "auto",
+    "region": "lombardia",
+    "province": "milano",
+    "sort": "price_asc",
+}
+SUB_WIRE = [
+    ("search", (), {}, {}),
+    ("search", ("golf",), SUB_SEARCH, {"query": "golf", **SUB_SEARCH}),
+    (
+        "search",
+        ("iphone 13",),
+        {"category": "telefonia", "shippable_only": True, "min_price": 100, "max_price": 400},
+        {
+            "query": "iphone 13",
+            "category": "telefonia",
+            "shippable_only": True,
+            "min_price": 100,
+            "max_price": 400,
+        },
+    ),
+    (
+        "search",
+        (),
+        {"category": "camere-posti-letto", "ad_type": "rent", "page": 2, "title_only": True},
+        {"category": "camere-posti-letto", "ad_type": "rent", "page": 2, "title_only": True},
+    ),
+    ("ad", ("665447464",), {}, {"id": "665447464"}),
+    ("ad", (665447464,), {}, {"id": 665447464}),
+    ("ad", (), {"url": SUB_AD}, {"url": SUB_AD}),
+    ("categories", (), {}, {}),
+    ("shop", ("7429",), {}, {"shop_id": "7429"}),
+    (
+        "shop",
+        (7429,),
+        {"category_id": "29", "sort": "price_asc", "page": 2},
+        {"shop_id": 7429, "category_id": "29", "sort": "price_asc", "page": 2},
+    ),
+    ("shop", (), {"url": SUB_SHOP}, {"url": SUB_SHOP}),
+]
+
+
+def test_subito_every_endpoint_has_a_wire_case():
+    assert {row[0] for row in SUB_WIRE} == set(SUB)
+
+
+@pytest.mark.parametrize(("own", "sent"), [(None, 60.0), (10.0, 60.0), (300.0, 300.0)])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), SUB_WIRE)
+def test_subito_wire(method, args, kwargs, body, own, sent, monkeypatch):
+    """Body on the wire, sync and async; the 60 s floor never lowers a longer timeout."""
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    config = {} if own is None else {"timeout": own}
+    getattr(ScavioClient(api_key="sk_test", **config).subito, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.subito, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/subito/{method}", body, sent)] * 2
+
+
+def test_subito_signatures():
+    sub = ScavioClient(api_key="sk_test").subito
+    with pytest.raises(TypeError):
+        sub.search("golf", "auto")  # category is keyword-only
+    with pytest.raises(TypeError):
+        sub.categories("auto")  # categories takes no arguments
+    with pytest.raises(TypeError):
+        sub.shop("7429", "29")  # category_id is keyword-only
+    with pytest.raises(ScavioError, match="id or url"):
+        sub.ad()
+    with pytest.raises(ScavioError, match="shop_id or url"):
+        sub.shop()
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_subito_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_SubitoNamespace", None) or mod._AsyncSubitoNamespace
+    for method in SUB:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method

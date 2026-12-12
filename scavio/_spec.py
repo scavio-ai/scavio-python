@@ -76304,6 +76304,236 @@ _POKEMONCENTER_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-12: Subito.it (www.subito.it, Italy's classifieds site) ======
+# From the API's own request schema and OpenAPI descriptions: 1 credit per call on every endpoint. Italy only, EUR,
+# values in Italian. search takes everything optional (no words lists a category or place); ad takes id (positional)
+# or url, shop takes shop_id (positional) or url (one_of: the server refuses neither, and both only when they name
+# different ads / shops). Usually 2 to 8 s; allow 60 s: timeout floor 60 s everywhere.
+
+_SUB_SITE = "Scavio fetches the public page on request."
+_SUB_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_SUB_TIME = "Usually takes 2 to 8 s; allow 60 s."
+_SUB_MARKET = "Italy only: prices in EUR, values in Italian as Subito gives them."
+_SUB_PRICES = (
+    "Prices are the asking prices as shown by Subito (price_text is the site's own wording; on "
+    "job ads the price is the pay the ad states). Savings are never computed."
+)
+_SUB_SELLERS = (
+    "A private seller is returned as a Subito user id and is_business false only, never a name, "
+    "phone, email or profile; a business adds its business name and shop id only. Phone "
+    "numbers and email addresses written into ads are replaced with [phone removed] / [email "
+    "removed]."
+)
+_SUB_ITEM = (
+    "id, url, title, price, price_text, currency, ad_type {key, name}, category {id, name, "
+    "slug, parent_id}, condition, date, urgent, location {region, province, province_code, "
+    "town}, images, attributes [{key, name, value, parts}], shipping {shippable, tuttosubito, "
+    "method, cost, cost_text, package_size, carriers}, advertiser {user_id, is_business, "
+    "business_name, shop_id}"
+)
+_SUB_AD_TYPES = ("for_sale", "wanted", "free", "rent", "holiday_rent")
+_SUB_REGIONS = (
+    "italia",
+    "abruzzo",
+    "basilicata",
+    "calabria",
+    "campania",
+    "emilia-romagna",
+    "friuli-venezia-giulia",
+    "lazio",
+    "liguria",
+    "lombardia",
+    "marche",
+    "molise",
+    "piemonte",
+    "puglia",
+    "sardegna",
+    "sicilia",
+    "toscana",
+    "trentino-alto-adige",
+    "umbria",
+    "valle-d-aosta",
+    "veneto",
+)
+_SUB_SORTS = (
+    "newest",
+    "relevance",
+    "price_asc",
+    "price_desc",
+    "year_asc",
+    "year_desc",
+    "mileage_asc",
+    "mileage_desc",
+    "power_asc",
+    "power_desc",
+    "length_asc",
+    "length_desc",
+)
+
+_SUBITO_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="subito_search",
+        namespace="subito",
+        method="search",
+        http="POST",
+        path="/api/v1/subito/search",
+        summary=(
+            "Ads on Subito.it, Italy's classifieds site, for the words typed and the category, "
+            "ad type (for sale, wanted, free, rent, holiday rent) and place chosen (all of Italy, "
+            "a region, a province, a town): 30 ads per page in Subito's own order with its total "
+            "and page count, its sorts, and its shippable-only, urgent-only, title-only and price "
+            "filters. Cars, homes and jobs come with their own attributes as Subito lists them. "
+            f"{_SUB_MARKET} {_SUB_SITE} Returns site, country, language, currency, query, "
+            "category, category_name, ad_type, region, region_name, province, province_name, "
+            "town, town_name, sort, title_only, shippable_only, urgent_only, min_price, "
+            "max_price, page, page_size, total, total_pages, has_more, count, items "
+            f"[{{{_SUB_ITEM}, snippet}}], notes. {_SUB_PRICES} {_SUB_SELLERS} A category, ad "
+            "type or place Subito does not have is a charged 404; a filter Subito does not "
+            "apply is never passed off as applied (an uncharged 502). Ads Subito promotes in a "
+            "separate showcase block are not mixed in. No radius search and no category-specific "
+            f"filters (car make and model, rooms). {_SUB_TIME} {_SUB_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "Words typed into Subito's search box, e.g. iphone 13. Leave out to list a "
+                    "category or place."
+                ),
+            ),
+            _str(
+                "category",
+                "A category as categories lists it (slug), e.g. auto, appartamenti, telefonia, "
+                "offerte-lavoro, or a group such as motori. Default: all categories.",
+            ),
+            _lit(
+                "ad_type",
+                _SUB_AD_TYPES,
+                "for_sale (default), wanted, free, rent or holiday_rent (rent is the default for "
+                "camere-posti-letto, holiday_rent for case-vacanza).",
+            ),
+            _lit(
+                "region",
+                _SUB_REGIONS,
+                "A region as Subito writes it in its links (default italia, the whole country).",
+            ),
+            _str(
+                "province",
+                "A province of the region as Subito writes it in its links, e.g. milano or "
+                "roma. Needs region.",
+            ),
+            _str(
+                "town",
+                "A town of the province as Subito writes it in its links, e.g. milano. Needs "
+                "province.",
+            ),
+            _lit(
+                "sort",
+                _SUB_SORTS,
+                "Subito's sorts (default: its own order). The year, mileage, power and length "
+                "sorts are offered on the auto category only.",
+            ),
+            _bool("shippable_only", "True: only ads that can be shipped."),
+            _bool("urgent_only", "True: only ads marked urgent. Inside a category only."),
+            _bool("title_only", "True: match the words in ad titles only."),
+            _int("min_price", "Lowest price in whole euros. Inside a category only."),
+            _int("max_price", "Highest price in whole euros. Inside a category only."),
+            _int("page", "Page number, 30 ads per page (default 1, up to 500)."),
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="subito_ad",
+        namespace="subito",
+        method="ad",
+        http="POST",
+        path="/api/v1/subito/ad",
+        summary=(
+            "One ad on Subito.it by its id or link: title, description, price, condition, "
+            "category, place (region, province, town), date, photos, every attribute Subito "
+            "lists (cars, homes, jobs included), the shipping the ad offers with Subito's own "
+            "delivery options and costs as shown, whether the page offers payment on Subito, "
+            f"and the advertiser. {_SUB_MARKET} {_SUB_SITE} Returns site, country, language, "
+            f"currency, requested, {_SUB_ITEM}, description, availability, shop_url, "
+            "payment_on_subito, shipping_options {to_door, to_pickup_point, couriers}, notes. "
+            f"{_SUB_PRICES} {_SUB_SELLERS} An ad that was removed, sold or expired is a charged "
+            f"404. {_SUB_TIME} {_SUB_BILL}"
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc=(
+                    "items[].id of search: the number at the end of an ad link, e.g. "
+                    "'671625482'. Send id or url."
+                ),
+            ),
+            _str("url", "An ad link of www.subito.it (items[].url of search)."),
+        ),
+        one_of=(("id", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="subito_categories",
+        namespace="subito",
+        method="categories",
+        http="POST",
+        path="/api/v1/subito/categories",
+        summary=(
+            "Subito.it's own category menu: its groups (motori, immobili, lavoro e servizi, "
+            "elettronica and more) and every category with the slug to send to search and the "
+            f"ad type Subito lists it under. {_SUB_MARKET} {_SUB_SITE} Returns site, country, "
+            "language, currency, count, categories [{name, slug, ad_type, url, children}], "
+            f"notes. {_SUB_TIME} {_SUB_BILL}"
+        ),
+        params=(),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="subito_shop",
+        namespace="subito",
+        method="shop",
+        http="POST",
+        path="/api/v1/subito/shop",
+        summary=(
+            "A business's storefront on Subito.it (Negozi e Aziende) by its shop id or link: its "
+            "business name, opening hours, ad count and its ads, 30 per page, newest first or by "
+            "price, with the shop's own category filter. Words are not offered inside a shop "
+            f"(use search). {_SUB_MARKET} {_SUB_SITE} Returns site, country, language, "
+            "currency, shop_id, name, url, opening_hours, category_id, sort, page, page_size, "
+            "total, has_more, count, categories [{id, name}], items [{id, url, title, price, "
+            "price_text, currency, category_id, specs, date, town, province_code, image, "
+            f"photo_count}}], notes. {_SUB_PRICES} Contact names and contact details are never "
+            f"returned. A shop Subito does not have is a charged 404. {_SUB_TIME} {_SUB_BILL}"
+        ),
+        params=(
+            Param(
+                "shop_id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc=(
+                    "items[].advertiser.shop_id of search or ad, e.g. '7429'. Send shop_id or "
+                    "url."
+                ),
+            ),
+            _str("url", "A shop link of impresapiu.subito.it (shop_url of ad)."),
+            _str_or_int("category_id", "categories[].id of a shop answer, e.g. '29'."),
+            _lit("sort", ("newest", "price_asc"), "newest (default) or price_asc."),
+            _int("page", "Page number, 30 ads per page (default 1, up to 200)."),
+        ),
+        one_of=(("shop_id", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -94028,6 +94258,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_HERSHEYS_ENDPOINTS,
     *_ASICS_ENDPOINTS,
     *_POKEMONCENTER_ENDPOINTS,
+    *_SUBITO_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -101117,6 +101348,7 @@ NAMESPACES: tuple[str, ...] = (
     "hersheys",
     "asics",
     "pokemoncenter",
+    "subito",
 )
 
 

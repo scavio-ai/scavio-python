@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 292 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, Pokémon Center, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 293 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, Pokémon Center, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 292 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 293 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -219,6 +219,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Hershey's Store Search, Categories, Products, Reviews and Suggestions (5 endpoints) | Yes | No | No | No |
 | ASICS Search, Categories and Products, UK and EU (4 endpoints) | Yes | No | No | No |
 | Pokémon Center Search, Categories and Products (4 endpoints) | Yes | No | No | No |
+| Subito.it Classifieds Search, Ads, Categories and Shops, Italy (4 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -14816,6 +14817,83 @@ German store. On the UK store, "eevee" with the in-stock filter held
 242 items in GBP. Failed calls and refused inputs are not charged; a
 not-found is charged.
 
+### 247. Italian classifieds -- Subito.it search, ads, categories and shops
+
+Subito.it, Italy's largest classifieds site: goods, cars, real estate and
+jobs. Scavio fetches the public page on request. Italy only: prices in
+EUR, and values (titles, categories, conditions, attributes, places) in
+Italian as Subito gives them. `search` takes the words typed into
+Subito's search box (or none, to list a category or place), a
+`category` slug from `categories` (or a group such as `motori`), an
+`ad_type` (`for_sale`, the default, `wanted`, `free`, `rent`,
+`holiday_rent`) and a place: `region` (`italia`, the default, or one of
+the 20 regions as Subito writes them, such as `lombardia`), `province`
+and `town`. It gives 30 ads a page (`page` 1 to 500) in Subito's own
+order with its total and page count, Subito's sorts (`newest`,
+`relevance`, `price_asc`, `price_desc`; `year_*`, `mileage_*`, `power_*`
+and `length_*` on the `auto` category only) and its `shippable_only`,
+`urgent_only`, `title_only` and `min_price` / `max_price` filters
+(urgent and price inside a category only). A category, ad type or place
+Subito does not have is a charged 404; a filter Subito does not apply
+is never passed off as applied (an uncharged 502). `ad` by `id` or
+`url` gives the title, description, price as shown (on job ads the pay
+the ad states), category, ad type, condition, place to town level,
+date, photos, every attribute Subito lists, the shipping the ad offers
+with Subito's own delivery options and costs as shown, and whether the
+page offers payment on Subito; an ad that was removed, sold or expired
+is a charged 404. `categories` is Subito's own menu, each category with
+the slug to send to `search`. `shop` by `shop_id` (from an ad's
+advertiser) or `url` gives a business's storefront: its name, opening
+hours, ad count and ads, 30 a page, `newest` or `price_asc`, with its
+own `category_id` filter; words are not offered inside a shop. Prices
+are the asking prices as shown by Subito; savings are never computed.
+Privacy: a private seller comes back as a Subito user id with
+`is_business` false only, never a name, phone, email or profile; a
+business keeps its business name and shop id only; phone numbers and
+email addresses typed into ad text are replaced with `[phone removed]`
+/ `[email removed]`. Not offered: radius search, category-specific
+filters (car make and model, rooms), seller ratings, user profiles,
+promoted showcase ads and other countries. Namespace `subito`, 4
+endpoints: `search`, `ad`, `categories`, `shop`. Credits: 1 per call.
+Calls usually take 2 to 8 s: the request timeout is raised to at least
+60s, and a longer one is never lowered. See the [Subito API
+page](https://scavio.dev/subito-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/subito-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+sub = client.subito
+found = sub.search(
+    "golf", category="auto", region="lombardia", province="milano", sort="price_asc"
+)["data"]
+print(found["total"], found["total_pages"])
+for item in found["items"]:
+    print(item["id"], item["title"], item["price"], item["location"]["town"])
+    print(item["advertiser"]["is_business"], item["advertiser"]["shop_id"])
+menu = sub.categories()["data"]["categories"]
+print([group["slug"] for group in menu])
+ad = sub.ad("665447464")["data"]
+print(ad["title"], ad["price"], ad["ad_type"]["name"], ad["category"]["name"])
+print([(a["name"], a["value"]) for a in ad["attributes"]])
+shop = sub.shop(ad["advertiser"]["shop_id"])["data"]
+print(shop["name"], shop["total"], [c["name"] for c in shop["categories"]])
+```
+
+Captured on December 12, 2026: "golf" in the auto category around Milan
+(region lombardia, province milano), cheapest first, held 470 ads over
+16 pages, led by a Volkswagen Golf at 900 EUR from a dealer; 27 of the
+30 ads on the first page came from private sellers, returned as a user
+id only. The menu had 6 groups and 37 categories (43 entries), from
+motori to sports e hobby. Ad 665447464, a three-room flat in Milan,
+read 1,950 EUR, "In affitto" (for rent) in Appartamenti, with 30
+photos and 12 attributes such as Locali 3 and Superficie 140 mq, from
+the estate agency Radovix Immobiliare (shop 7429), whose shop listed 46
+ads in 3 categories. Failed calls and refused inputs are not charged; a
+not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -15149,6 +15227,7 @@ Scavio works with popular AI/LLM frameworks:
 | Hershey's Store (`hersheys`) | `search`, `category`, `product`, `reviews`, `suggestions`; shop.hersheys.com, US only, USD; prices and struck prices as shown by The Hershey's Store (Scavio computes no saving; an offer such as 5 for $25 is not part of `price`); `search` and `category` 36 a page, up to 60 pages, sorts `customer_favorites`, `best_selling`, `newest`, `price_asc` and `price_desc`, the store's facets (no counts), `filters` as a dict of `facets[].id` to a value or a list, up to 6, plus `min_price` / `max_price`; `opened_url` when a search opens a category page; `product` by `pid` (the UPC, as text) or `url` with the stock line and each size of clothing; `reviews` the totals, the first 8 reviews and the first 10 questions, no names; `suggestions` without prices; no unit counts, nutrition facts, images or store stock | 1 each |
 | ASICS (`asics`) | `search`, `category`, `categories`, `product`; ASICS' online stores in the UK and EU (the US storefront is not available): `country` `gb` (the default, GBP), `de`, `fr`, `it`, `es` or `nl` (EUR, each in its own language); prices as shown by ASICS; `search` and `category` (by `url`) 24 a page, up to 100 pages, one item per color, sorts `most_popular`, `newest`, `price_asc` and `price_desc`, facets with counts but no filtering; `category_url` when ASICS answers a keyword with a category; `categories` the site's menu; `product` by `product_id` or `url` with every size's EAN and in-stock flag and `online_units` of the color over all sizes; no ratings, reviews, suggestions, units per size, outlet or store stock | 2 each |
 | Pokémon Center (`pokemoncenter`) | `search`, `category`, `categories`, `product`; Pokémon Center's online stores: `country` `us` (the default, USD), `ca` (CAD), `gb` (GBP), `au` (AUD), `nz` (NZD) or `de` (EUR, German, or English with `language` `en`); prices and list prices as shown by Pokémon Center, savings never computed; `search` and `category` (by `slug` or `url`) 32 a page, up to 100 pages, with the store's total and `in_stock_total`, sorts `relevance`, `price_asc`, `price_desc`, `newest` and `best_selling`, `filters` one value each and `min_price` / `max_price`; `categories` the main menu; `product` by `id` or `url` with the store's availability word, quantity limit, release date, pre-order, its own flags and each size or color; an uncharged 503 (a queue) means try again later; no unit counts, reviews, suggestions or stores | 1 each; `category` on `us` 2 |
+| Subito.it (`subito`) | `search`, `ad`, `categories`, `shop`; Subito.it, Italy's classifieds site, Italy only, EUR, values in Italian; asking prices as shown by Subito, savings never computed; `search` by words (optional), `category`, `ad_type` (`for_sale`, `wanted`, `free`, `rent`, `holiday_rent`) and place (`region`, `province`, `town`), 30 a page, up to 500 pages, Subito's sorts (vehicle sorts on `auto` only), `shippable_only`, `urgent_only`, `title_only` and `min_price` / `max_price`; a category, ad type or place Subito does not have is a charged 404, a filter it does not apply an uncharged 502; `ad` by `id` or `url` with attributes, Subito's shipping options and costs as shown and `payment_on_subito`; `categories` Subito's menu; `shop` by `shop_id` or `url`, 30 a page, `newest` or `price_asc`, `category_id`, no words; private sellers as a user id only, businesses with business name and shop id; phones and emails in ad text replaced; no radius search, category-specific filters, seller ratings or profiles | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -15174,6 +15253,16 @@ for field-level details.
   raised to at least 120s on every `pokemoncenter` endpoint, and an
   uncharged 503 (the store is holding visitors in a queue: try again
   later) is raised at once, never repeated.
+- **New namespace** (sync and async), 4 endpoints: `subito`
+  (Subito.it: search, ad, categories, shop; 1 credit each). Italy's
+  classifieds site, Italy only, EUR, values in Italian. `search` by
+  words, category, ad type and place (region, province, town) with
+  Subito's sorts and filters, 30 ads a page; `ad` by id or link with
+  its attributes and Subito's shipping options as shown; `categories`
+  is Subito's menu; `shop` is a business's storefront by shop id or
+  link. Private sellers come back as a user id only; phone numbers and
+  emails in ad text are replaced. The request timeout is raised to at
+  least 60s on every `subito` endpoint.
 - No other method changed.
 
 ### Changed in 0.123.0
