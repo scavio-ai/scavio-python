@@ -290,6 +290,7 @@ __all__ = [
     "_MicrosoftstoreNamespace",
     "_PlaystationdirectNamespace",
     "_BhphotoNamespace",
+    "_AdoramaNamespace",
 ]
 
 class _GoogleNamespace:
@@ -52946,3 +52947,93 @@ class _BhphotoNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("bhphoto_product", {"id": id, "url": url, "country": country}, extra)
+
+class _AdoramaNamespace:
+    """Adorama (adorama.com, US): search, category and product endpoints; search and category 24 a page with Adorama's total and new / used split, its own filters with counts, a price range and six sorts, and one product with its variants or used units, stock status, NYC store pickup flags, review summary and the newest review texts. US store only, USD; prices as shown by Adorama. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        category: Optional[str] = None,
+        condition: Optional[Literal["all", "new", "used"]] = None,
+        country: Optional[Literal["us"]] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "savings", "newest", "rating"]] = None,
+        filters: Optional[dict[str, Union[str, float, list[Union[str, float]]]]] = None,
+        price_min: Optional[int] = None,
+        price_max: Optional[int] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """What Adorama (adorama.com, the New York photo, video, audio and electronics store) finds for the words typed: 24 items a page with Adorama's total and its new / used split, price and list price, used items with their grade range and unit count, stock status, pre-order and refurbished flags, rating and review count, rebate total and badge. Narrow by condition (new or used), by category and by Adorama's own filters with counts (brand, price range, rating, discount, NYC store pickup and the category's own specs such as lens mount or resolution); six sorts. Words that are exactly an Adorama SKU open that product: the answer then holds that one item. Store: United States (USD). Scavio fetches the public page on request. Returns store, country, currency, query, category, condition, sort, filters, price_range, searched_for, corrected_from, unmatched_filters, page, page_size, total, new_count, used_count, pages, count, has_more, items [{sku, name, brand, url, image, maker_part, category, price, list_price, new_item_price, lowest_used_price, rebate_savings, badge, condition, refurbished, used_grades, variant_count, in_stock, stock_status, stock_note, pre_order, available_to_buy, no_returns, store_pickup, in_store, rating, rating_count}], facets [{id, name, options [{value, name, count, selected}]}], categories [{name, path, count, subcategories}], parent_category, category_path [{name, path}], opened_product, notes. Prices are in USD as shown by Adorama: the price it shows now and, when it shows one, the higher list price beside it, its sale end date and its mail-in rebate total. Savings are never computed. Stock is Adorama's own status and wording (In Stock, Backordered with its ships-in text, Pre Order Now with its date) with its flags for pickup at its New York City store; Adorama shows no unit counts. A filter value Adorama did not apply comes back in unmatched_filters. When Adorama refuses a request, the answer is an uncharged 502: try again in a little while. Usually takes 3 to 20 s, at times about a minute; allow 180 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Words typed into Adorama's search box, e.g. sony a7 iv.
+            category: Search inside one category: a categories[].path of an answer (e.g. Photography/Cameras), or an Adorama /l/ link.
+            condition: all (default), new or used (Adorama's used and open-box items).
+            country: us (the only store served; default). Prices are in USD.
+            sort: One of relevance, price_asc, price_desc, savings, newest, rating (default relevance, Adorama's own Relevancy order).
+            filters: Adorama's own filters, one value or a list per facet: {facet: value}. Facets and values are facets[].id and facets[].options[].value of an answer (they differ by category: Brand, Price Range, Ratings & Reviews, Filter By, In Store Pick Up, Discount, Lens Mount and more), e.g. {'Brand': 'Sony', 'Lens Mount': 'Sony E'} or {'Brand': ['Sony', 'Sigma']}. Up to 10 values a facet and 20 in all; values are matched without regard to case. A value Adorama did not apply comes back in unmatched_filters.
+            price_min: Lowest price in whole USD (Adorama's own price range).
+            price_max: Highest price in whole USD.
+            page: The page of results, 24 items a page (default 1, up to 100).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("adorama_search", {"query": query, "category": category, "condition": condition, "country": country, "sort": sort, "filters": filters, "price_min": price_min, "price_max": price_max, "page": page}, extra)
+
+    def category(
+        self,
+        path: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        condition: Optional[Literal["new", "used"]] = None,
+        country: Optional[Literal["us"]] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "savings", "newest", "rating"]] = None,
+        filters: Optional[dict[str, Union[str, float, list[Union[str, float]]]]] = None,
+        price_min: Optional[int] = None,
+        price_max: Optional[int] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Adorama category by its path or link (for example Photography/Cameras/Mirrorless-Cameras or Audio/Microphones): 24 items a page with the same fields, filters, sorts and price range as search, new items by default (Adorama's own category view) or used items, and the category's subcategories and parent for browsing. Store: United States (USD). Scavio fetches the public page on request. Returns store, country, currency, query, category, condition, sort, filters, price_range, searched_for, corrected_from, unmatched_filters, page, page_size, total, new_count, used_count, pages, count, has_more, items [{sku, name, brand, url, image, maker_part, category, price, list_price, new_item_price, lowest_used_price, rebate_savings, badge, condition, refurbished, used_grades, variant_count, in_stock, stock_status, stock_note, pre_order, available_to_buy, no_returns, store_pickup, in_store, rating, rating_count}], facets [{id, name, options [{value, name, count, selected}]}], categories [{name, path, count, subcategories}], parent_category, category_path [{name, path}], opened_product, notes. Prices are in USD as shown by Adorama: the price it shows now and, when it shows one, the higher list price beside it, its sale end date and its mail-in rebate total. Savings are never computed. Stock is Adorama's own status and wording (In Stock, Backordered with its ships-in text, Pre Order Now with its date) with its flags for pickup at its New York City store; Adorama shows no unit counts. A filter value Adorama did not apply comes back in unmatched_filters. A path Adorama does not know is a charged 404. When Adorama refuses a request, the answer is an uncharged 502: try again in a little while. Usually takes 2 to 10 s, at times about 25 s; allow 120 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            path: A category path as Adorama writes it: categories[].path or category_path[].path of an answer, e.g. 'Photography/Cameras/Mirrorless-Cameras'. Send path or url.
+            url: An Adorama category link, e.g. https://www.adorama.com/l/Audio/Microphones.
+            condition: new (default, Adorama's own category view) or used.
+            country: us (the only store served; default). Prices are in USD.
+            sort: One of relevance, price_asc, price_desc, savings, newest, rating (default relevance, Adorama's own Relevancy order).
+            filters: Adorama's own filters, one value or a list per facet: {facet: value}. Facets and values are facets[].id and facets[].options[].value of an answer (they differ by category: Brand, Price Range, Ratings & Reviews, Filter By, In Store Pick Up, Discount, Lens Mount and more), e.g. {'Brand': 'Sony', 'Lens Mount': 'Sony E'} or {'Brand': ['Sony', 'Sigma']}. Up to 10 values a facet and 20 in all; values are matched without regard to case. A value Adorama did not apply comes back in unmatched_filters.
+            price_min: Lowest price in whole USD (Adorama's own price range).
+            price_max: Highest price in whole USD.
+            page: The page of results, 24 items a page (default 1, up to 100).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("adorama_category", {"path": path, "url": url, "condition": condition, "country": country, "sort": sort, "filters": filters, "price_min": price_min, "price_max": price_max, "page": page}, extra)
+
+    def product(
+        self,
+        sku: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Adorama product by SKU or page link: price, list price, sale end date, mail-in rebate total, stock status and expected date, UPC and maker part number, gray-market, refurbished, discontinued and no-returns flags, what is in the box, highlights, category path, every variant (colors and kits each with its own price and stock, or every used unit with its grade, price and what is included), NYC store pickup flags, Adorama's review summary with its star breakdown, its Q&A counts and up to the 30 newest review texts (title, text, date; never a reviewer's name). Store: United States (USD). Scavio fetches the public page on request. Returns store, country, currency, requested, sku, selected_variant, name, brand, model, url, image, upc, maker_part, condition, refurbished, gray_market, discontinued, pre_order, no_returns, available_to_buy, price, list_price, new_item_price, on_sale, sale_ends, rebate_savings, badge, in_stock, stock_status, stock_note, expected, store_pickup, in_store, category_path, in_the_box, highlights, used_options_text, new_item, variants [{sku, name, url, condition {code, name}, options, colors, upc, maker_part, price, list_price, new_item_price, on_sale, sale_ends, badge, in_stock, stock_status, stock_note, expected, pre_order, available_to_buy, store_pickup, in_store, includes}], rating, rating_count, review_count, star_breakdown, questions, answers, reviews [{title, text, date}], notes. Prices are in USD as shown by Adorama: the price it shows now and, when it shows one, the higher list price beside it, its sale end date and its mail-in rebate total. Savings are never computed. Stock is Adorama's own status and wording (In Stock, Backordered with its ships-in text, Pre Order Now with its date) with its flags for pickup at its New York City store; Adorama shows no unit counts. A SKU Adorama does not know is a charged 404. When Adorama refuses a request, the answer is an uncharged 502: try again in a little while. Usually takes 2 to 10 s, at times about 25 s; allow 120 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            sku: The item's Adorama SKU: items[].sku of search, or a variants[].sku (a used unit's SKU opens its group), e.g. 'ISOA7M4'. Send sku or url.
+            url: An Adorama product page link, e.g. https://www.adorama.com/sony-alpha-a7-iv-mirrorless-camera-body-34mp-full-frame-4k/p/isoa7m4.
+            country: us (the only store served; default). Prices are in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("adorama_product", {"sku": sku, "url": url, "country": country}, extra)

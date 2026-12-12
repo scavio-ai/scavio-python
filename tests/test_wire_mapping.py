@@ -30559,3 +30559,216 @@ def test_bhphoto_docstrings_state_the_credits(module):
     for method in BH:
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 2 credits. Returns" in doc, method
+
+
+# --- 2026-12-12: adorama (Adorama, adorama.com, US) ---
+
+ADO = ("search", "category", "product")
+ADO_COUNTRY = 'Optional[Literal["us"]]'
+ADO_SORT = (
+    'Optional[Literal["relevance", "price_asc", "price_desc", "savings", "newest", "rating"]]'
+)
+ADO_FILTERS = "Optional[dict[str, Union[str, float, list[Union[str, float]]]]]"
+ADO_FLOOR = {"search": 180.0, "category": 120.0, "product": 120.0}
+
+
+def test_adorama_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, its own floor (search 180 s, others 120 s), copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "adorama"}
+    assert sorted(eps) == sorted(ADO)
+    for method, ep in eps.items():
+        assert ep.key == f"adorama_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/adorama/{method}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == ADO_FLOOR[method], ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        one_of = {"category": (("path", "url"),), "product": (("sku", "url"),)}.get(method, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|track\w*|monitor\w*|resale|resell\w*|flip\w*|"
+            r"notif\w*|browser|official|affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|"
+            r"upstream|mining|timeout|largest|restock\w*|drops?|snip\w*|carts?|checkout|"
+            r"beat|bypass\w*|skip\w*|suggestions?|visitor check)\b"
+        )
+        assert not re.search(banned, text), ep.key
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert "failed calls and refused inputs are not charged; a not-found is charged" in text
+        assert "store: united states (usd)." in text, ep.key
+        assert (
+            "When Adorama refuses a request, the answer is an uncharged 502: try again in a "
+            "little while." in ep.summary
+        ), method
+        assert "Prices are in USD as shown by Adorama" in ep.summary, method
+        assert "Savings are never computed." in ep.summary, method
+        assert "Adorama shows no unit counts." in ep.summary, method
+    assert "usually takes 3 to 20 s, at times about a minute; allow 180 s." in (
+        eps["search"].summary.lower()
+    )
+    for method in ("category", "product"):
+        assert "Usually takes 2 to 10 s, at times about 25 s; allow 120 s." in eps[method].summary
+        assert "allow 180 s" not in eps[method].summary, method
+    for method in ("search", "category"):
+        summary = eps[method].summary
+        assert "24 items a page" in summary, method
+        assert "A filter value Adorama did not apply comes back in unmatched_filters." in summary
+        assert "parent_category, category_path [{name, path}], opened_product, notes." in summary
+    assert "Words that are exactly an Adorama SKU open that product" in eps["search"].summary
+    assert "A path Adorama does not know is a charged 404." in eps["category"].summary
+    assert "A SKU Adorama does not know is a charged 404." in eps["product"].summary
+    assert "(title, text, date; never a reviewer's name)" in eps["product"].summary
+    assert "reviews [{title, text, date}], notes." in eps["product"].summary
+
+
+def test_adorama_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "adorama"}
+    listing = {
+        "country": ADO_COUNTRY,
+        "sort": ADO_SORT,
+        "filters": ADO_FILTERS,
+        "price_min": "Optional[int]",
+        "price_max": "Optional[int]",
+        "page": "Optional[int]",
+    }
+    want = {
+        "search": {
+            "query": "str",
+            "category": "Optional[str]",
+            "condition": 'Optional[Literal["all", "new", "used"]]',
+            **listing,
+        },
+        "category": {
+            "path": "Optional[str]",
+            "url": "Optional[str]",
+            "condition": 'Optional[Literal["new", "used"]]',
+            **listing,
+        },
+        "product": {"sku": "Optional[str]", "url": "Optional[str]", "country": ADO_COUNTRY},
+    }
+    required = {"search": ["query"], "category": [], "product": []}
+    positional = {"search": [], "category": ["path"], "product": ["sku"]}
+    assert set(want) == set(ADO)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert all(p.wire_field == p.name for p in ep.params), method
+        assert [p.name for p in ep.required_params] == required[method], method
+        assert [p.name for p in ep.positional_optional_params] == positional[method], method
+
+
+ADO_PAGE = (
+    "https://www.adorama.com/sony-alpha-a7-iv-mirrorless-camera-body-34mp-full-frame-4k/p/isoa7m4"
+)
+ADO_WIRE = [
+    (
+        "search",
+        ("sony a7 iv",),
+        {"sort": "price_asc", "filters": {"Lens Mount": "Sony E"}},
+        {"query": "sony a7 iv", "sort": "price_asc", "filters": {"Lens Mount": "Sony E"}},
+    ),
+    (
+        "search",
+        ("sony a7 iv",),
+        {
+            "category": "Photography/Cameras",
+            "condition": "used",
+            "country": "us",
+            "filters": {"Brand": ["Sony", "Sigma"]},
+            "price_min": 1000,
+            "price_max": 2000,
+            "page": 2,
+        },
+        {
+            "query": "sony a7 iv",
+            "category": "Photography/Cameras",
+            "condition": "used",
+            "country": "us",
+            "filters": {"Brand": ["Sony", "Sigma"]},
+            "price_min": 1000,
+            "price_max": 2000,
+            "page": 2,
+        },
+    ),
+    (
+        "category",
+        ("Audio/Microphones",),
+        {"sort": "rating"},
+        {"path": "Audio/Microphones", "sort": "rating"},
+    ),
+    (
+        "category",
+        (),
+        {"url": "https://www.adorama.com/l/Audio/Microphones", "condition": "used", "page": 3},
+        {"url": "https://www.adorama.com/l/Audio/Microphones", "condition": "used", "page": 3},
+    ),
+    ("product", ("ISOA7M4",), {}, {"sku": "ISOA7M4"}),
+    ("product", ("ISOA7M4",), {"country": "us"}, {"sku": "ISOA7M4", "country": "us"}),
+    ("product", (), {"url": ADO_PAGE}, {"url": ADO_PAGE}),
+]
+
+
+def test_adorama_every_endpoint_has_a_wire_case():
+    assert {row[0] for row in ADO_WIRE} == set(ADO)
+
+
+@pytest.mark.parametrize("own", [None, 10.0, 300.0])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), ADO_WIRE)
+def test_adorama_wire(method, args, kwargs, body, own, monkeypatch):
+    """Body on the wire, sync and async; each floor never lowers a longer timeout."""
+    import asyncio
+
+    sent = 300.0 if own == 300.0 else ADO_FLOOR[method]
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    config = {} if own is None else {"timeout": own}
+    getattr(ScavioClient(api_key="sk_test", **config).adorama, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.adorama, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/adorama/{method}", body, sent)] * 2
+
+
+def test_adorama_signatures():
+    ado = ScavioClient(api_key="sk_test").adorama
+    with pytest.raises(TypeError):
+        ado.search()  # query is required
+    with pytest.raises(TypeError):
+        ado.search("sony a7 iv", "Photography/Cameras")  # category is keyword-only
+    with pytest.raises(TypeError):
+        ado.category("Audio/Microphones", "https://www.adorama.com/l/Audio")  # url is keyword-only
+    with pytest.raises(TypeError):
+        ado.product("ISOA7M4", ADO_PAGE)  # url is keyword-only
+    with pytest.raises(ScavioError, match="path or url"):
+        ado.category()
+    with pytest.raises(ScavioError, match="path or url"):
+        ado.category(sort="rating")
+    with pytest.raises(ScavioError, match="sku or url"):
+        ado.product()
+    with pytest.raises(ScavioError, match="sku or url"):
+        ado.product(country="us")
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_adorama_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_AdoramaNamespace", None) or mod._AsyncAdoramaNamespace
+    for method in ADO:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method

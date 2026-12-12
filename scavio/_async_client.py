@@ -13,6 +13,7 @@ from ._namespaces_async import (
     _AsyncAcehardwareNamespace,
     _AsyncActionNamespace,
     _AsyncAdidasNamespace,
+    _AsyncAdoramaNamespace,
     _AsyncAffordablehousingNamespace,
     _AsyncAirbnbNamespace,
     _AsyncAlbertHeijnNamespace,
@@ -626,6 +627,7 @@ class AsyncScavioClient:
         self.microsoftstore = _AsyncMicrosoftstoreNamespace(self)
         self.playstationdirect = _AsyncPlaystationdirectNamespace(self)
         self.bhphoto = _AsyncBhphotoNamespace(self)
+        self.adorama = _AsyncAdoramaNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

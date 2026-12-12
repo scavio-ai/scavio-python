@@ -77468,6 +77468,209 @@ _BHPHOTO_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-12: Adorama (adorama.com, US) ======
+# From backend src/routes/adorama.ts (each OpenAPI description is the summary and each schema field description the
+# param doc; the credit sentence is the generated one) and src/lib/credit-costs.ts: 1 credit per call on every
+# endpoint. The US store only (country us, USD). search needs query (positional), category takes path (positional)
+# or url and product takes sku (positional) or url (one_of; the server refuses both). 24 a page, page 1 to 100, six
+# sorts, Adorama's own filters (one value or a list per facet). Times differ per endpoint (backend TIME_SEARCH and
+# TIME): search usually 3 to 20 s, at times about a minute, allow 180 s (timeout floor 180 s); category and product
+# usually 2 to 10 s, at times about 25 s, allow 120 s (timeout floor 120 s). A visitor check or a failed fetch is an
+# uncharged 502, a full queue an uncharged 503 with Retry-After 5; the default retry applies. Prefix _ADO_.
+
+_ADO_SITE = "Scavio fetches the public page on request."
+_ADO_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_ADO_TIME_SEARCH = "Usually takes 3 to 20 s, at times about a minute; allow 180 s."
+_ADO_TIME = "Usually takes 2 to 10 s, at times about 25 s; allow 120 s."
+_ADO_MARKET = "Store: United States (USD)."
+_ADO_REFUSED = (
+    "When Adorama refuses a request, the answer is an uncharged 502: try again in a little while."
+)
+_ADO_PRICES = (
+    "Prices are in USD as shown by Adorama: the price it shows now and, when it shows one, the "
+    "higher list price beside it, its sale end date and its mail-in rebate total. Savings are "
+    "never computed."
+)
+_ADO_STOCK = (
+    "Stock is Adorama's own status and wording (In Stock, Backordered with its ships-in text, "
+    "Pre Order Now with its date) with its flags for pickup at its New York City store; Adorama "
+    "shows no unit counts."
+)
+_ADO_ITEM = (
+    "{sku, name, brand, url, image, maker_part, category, price, list_price, new_item_price, "
+    "lowest_used_price, rebate_savings, badge, condition, refurbished, used_grades, "
+    "variant_count, in_stock, stock_status, stock_note, pre_order, available_to_buy, "
+    "no_returns, store_pickup, in_store, rating, rating_count}"
+)
+_ADO_LIST = (
+    "Returns store, country, currency, query, category, condition, sort, filters, price_range, "
+    "searched_for, corrected_from, unmatched_filters, page, page_size, total, new_count, "
+    f"used_count, pages, count, has_more, items [{_ADO_ITEM}], facets [{{id, name, options "
+    "[{value, name, count, selected}]}], categories [{name, path, count, subcategories}], "
+    "parent_category, category_path [{name, path}], opened_product, notes."
+)
+_ADO_VARIANT = (
+    "{sku, name, url, condition {code, name}, options, colors, upc, maker_part, price, "
+    "list_price, new_item_price, on_sale, sale_ends, badge, in_stock, stock_status, stock_note, "
+    "expected, pre_order, available_to_buy, store_pickup, in_store, includes}"
+)
+_ADO_UNMATCHED = "A filter value Adorama did not apply comes back in unmatched_filters."
+_ADO_COUNTRY = _lit(
+    "country",
+    ("us",),
+    "us (the only store served; default). Prices are in USD.",
+)
+_ADO_LISTING: tuple[Param, ...] = (
+    _ADO_COUNTRY,
+    _lit(
+        "sort",
+        ("relevance", "price_asc", "price_desc", "savings", "newest", "rating"),
+        "One of relevance, price_asc, price_desc, savings, newest, rating (default relevance, "
+        "Adorama's own Relevancy order).",
+    ),
+    Param(
+        "filters",
+        "Optional[dict[str, Union[str, float, list[Union[str, float]]]]]",
+        doc=(
+            "Adorama's own filters, one value or a list per facet: {facet: value}. Facets and "
+            "values are facets[].id and facets[].options[].value of an answer (they differ by "
+            "category: Brand, Price Range, Ratings & Reviews, Filter By, In Store Pick Up, "
+            "Discount, Lens Mount and more), e.g. {'Brand': 'Sony', 'Lens Mount': 'Sony E'} or "
+            "{'Brand': ['Sony', 'Sigma']}. Up to 10 values a facet and 20 in all; values are "
+            "matched without regard to case. A value Adorama did not apply comes back in "
+            "unmatched_filters."
+        ),
+    ),
+    _int("price_min", "Lowest price in whole USD (Adorama's own price range)."),
+    _int("price_max", "Highest price in whole USD."),
+    _int("page", "The page of results, 24 items a page (default 1, up to 100)."),
+)
+
+_ADORAMA_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="adorama_search",
+        namespace="adorama",
+        method="search",
+        http="POST",
+        path="/api/v1/adorama/search",
+        summary=(
+            "What Adorama (adorama.com, the New York photo, video, audio and electronics store) "
+            "finds for the words typed: 24 items a page with Adorama's total and its new / used "
+            "split, price and list price, used items with their grade range and unit count, "
+            "stock status, pre-order and refurbished flags, rating and review count, rebate total "
+            "and badge. Narrow by condition (new or used), by category and by Adorama's own "
+            "filters with counts (brand, price range, rating, discount, NYC store pickup and the "
+            "category's own specs such as lens mount or resolution); six sorts. Words that are "
+            "exactly an Adorama SKU open that product: the answer then holds that one item. "
+            f"{_ADO_MARKET} {_ADO_SITE} {_ADO_LIST} {_ADO_PRICES} {_ADO_STOCK} {_ADO_UNMATCHED} "
+            f"{_ADO_REFUSED} {_ADO_TIME_SEARCH} {_ADO_BILL}"
+        ),
+        params=(
+            _req("query", "Words typed into Adorama's search box, e.g. sony a7 iv."),
+            _str(
+                "category",
+                "Search inside one category: a categories[].path of an answer (e.g. "
+                "Photography/Cameras), or an Adorama /l/ link.",
+            ),
+            _lit(
+                "condition",
+                ("all", "new", "used"),
+                "all (default), new or used (Adorama's used and open-box items).",
+            ),
+            *_ADO_LISTING,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="adorama_category",
+        namespace="adorama",
+        method="category",
+        http="POST",
+        path="/api/v1/adorama/category",
+        summary=(
+            "One Adorama category by its path or link (for example "
+            "Photography/Cameras/Mirrorless-Cameras or Audio/Microphones): 24 items a page with "
+            "the same fields, filters, sorts and price range as search, new items by default "
+            "(Adorama's own category view) or used items, and the category's subcategories and "
+            f"parent for browsing. {_ADO_MARKET} {_ADO_SITE} {_ADO_LIST} {_ADO_PRICES} "
+            f"{_ADO_STOCK} {_ADO_UNMATCHED} A path Adorama does not know is a charged 404. "
+            f"{_ADO_REFUSED} {_ADO_TIME} {_ADO_BILL}"
+        ),
+        params=(
+            Param(
+                "path",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A category path as Adorama writes it: categories[].path or "
+                    "category_path[].path of an answer, e.g. "
+                    "'Photography/Cameras/Mirrorless-Cameras'. Send path or url."
+                ),
+            ),
+            _str(
+                "url",
+                "An Adorama category link, e.g. https://www.adorama.com/l/Audio/Microphones.",
+            ),
+            _lit(
+                "condition",
+                ("new", "used"),
+                "new (default, Adorama's own category view) or used.",
+            ),
+            *_ADO_LISTING,
+        ),
+        one_of=(("path", "url"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+    Endpoint(
+        key="adorama_product",
+        namespace="adorama",
+        method="product",
+        http="POST",
+        path="/api/v1/adorama/product",
+        summary=(
+            "One Adorama product by SKU or page link: price, list price, sale end date, mail-in "
+            "rebate total, stock status and expected date, UPC and maker part number, "
+            "gray-market, refurbished, discontinued and no-returns flags, what is in the box, "
+            "highlights, category path, every variant (colors and kits each with its own price "
+            "and stock, or every used unit with its grade, price and what is included), NYC "
+            "store pickup flags, Adorama's review summary with its star breakdown, its Q&A "
+            "counts and up to the 30 newest review texts (title, text, date; never a reviewer's "
+            f"name). {_ADO_MARKET} {_ADO_SITE} Returns store, country, currency, requested, sku, "
+            "selected_variant, name, brand, model, url, image, upc, maker_part, condition, "
+            "refurbished, gray_market, discontinued, pre_order, no_returns, available_to_buy, "
+            "price, list_price, new_item_price, on_sale, sale_ends, rebate_savings, badge, "
+            "in_stock, stock_status, stock_note, expected, store_pickup, in_store, "
+            "category_path, in_the_box, highlights, used_options_text, new_item, variants "
+            f"[{_ADO_VARIANT}], rating, rating_count, review_count, star_breakdown, questions, "
+            f"answers, reviews [{{title, text, date}}], notes. {_ADO_PRICES} {_ADO_STOCK} A SKU "
+            f"Adorama does not know is a charged 404. {_ADO_REFUSED} {_ADO_TIME} {_ADO_BILL}"
+        ),
+        params=(
+            Param(
+                "sku",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "The item's Adorama SKU: items[].sku of search, or a variants[].sku (a used "
+                    "unit's SKU opens its group), e.g. 'ISOA7M4'. Send sku or url."
+                ),
+            ),
+            _str(
+                "url",
+                "An Adorama product page link, e.g. https://www.adorama.com/"
+                "sony-alpha-a7-iv-mirrorless-camera-body-34mp-full-frame-4k/p/isoa7m4.",
+            ),
+            _ADO_COUNTRY,
+        ),
+        one_of=(("sku", "url"),),
+        credits=1,
+        min_timeout=120.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -95198,6 +95401,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_MICROSOFTSTORE_ENDPOINTS,
     *_PLAYSTATIONDIRECT_ENDPOINTS,
     *_BHPHOTO_ENDPOINTS,
+    *_ADORAMA_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -102293,6 +102497,7 @@ NAMESPACES: tuple[str, ...] = (
     "microsoftstore",
     "playstationdirect",
     "bhphoto",
+    "adorama",
 )
 
 

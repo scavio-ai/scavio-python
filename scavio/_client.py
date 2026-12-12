@@ -11,6 +11,7 @@ from ._namespaces_sync import (
     _AcehardwareNamespace,
     _ActionNamespace,
     _AdidasNamespace,
+    _AdoramaNamespace,
     _AffordablehousingNamespace,
     _AirbnbNamespace,
     _AlbertHeijnNamespace,
@@ -631,6 +632,7 @@ class ScavioClient:
         self.microsoftstore = _MicrosoftstoreNamespace(self)
         self.playstationdirect = _PlaystationdirectNamespace(self)
         self.bhphoto = _BhphotoNamespace(self)
+        self.adorama = _AdoramaNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------
