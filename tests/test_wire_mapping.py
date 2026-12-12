@@ -30023,3 +30023,191 @@ def test_victoriassecret_docstrings_state_the_credits(module):
     for method in VS:
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
+
+
+# --- 2026-12-12: microsoftstore (Microsoft Store hardware, 13 storefronts) ---
+
+MS = ("search", "product", "suggestions")
+MS_COUNTRY = (
+    'Optional[Literal["us", "ca", "gb", "au", "nz", "ie", "de", "fr", "it", "es", "nl", "jp"]]'
+)
+
+
+def test_microsoftstore_paths_credits_timeouts():
+    """Every endpoint: path, 1 credit, 60 s floor, normal retries and descriptive copy."""
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "microsoftstore"}
+    assert sorted(eps) == sorted(MS)
+    for method, ep in eps.items():
+        assert ep.key == f"microsoftstore_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/microsoftstore/{method}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == 60.0, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        one_of = {"product": (("id", "url"),)}.get(method, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|track\w*|monitor\w*|resale|resell\w*|flip\w*|"
+            r"notif\w*|browser|official|affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|"
+            r"upstream|mining|timeout|largest|restock\w*|drops?|trade[- ]in|reviews? text)\b"
+        )
+        assert not re.search(banned, text), ep.key
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert "usually takes 2 to 10 s; allow 60 s." in text, ep.key
+        assert "failed calls and refused inputs are not charged; a not-found is charged" in text
+        assert (
+            "Storefronts: us, ca (en or fr), gb, au, nz, ie, de, fr, it, es, nl, jp; default us, "
+            "each in its own language and currency." in ep.summary
+        ), method
+    for method in ("search", "product"):
+        summary = eps[method].summary
+        assert "Prices are as shown by the Microsoft Store in the storefront's currency" in summary
+        assert "Scavio never computes a saving." in summary, method
+    assert "keep the first of each id" in eps["search"].summary
+    assert "in_stock, pre_order, badge}], facets [{id, name, options [{value, name, count, " in (
+        eps["search"].summary
+    )
+    assert "children}]}], sorts, related_searches, notes" in eps["search"].summary
+    assert "inventory_sku, image}], sku_count, in_stock, price_range, notes" in (
+        eps["product"].summary
+    )
+    assert "(or an app, game or subscription) is a charged 404." in eps["product"].summary
+    assert "No reviews are shown on the Microsoft Store product pages." in eps["product"].summary
+    assert "products [{id, name, url, product_type, image}], terms, notes" in (
+        eps["suggestions"].summary
+    )
+
+
+def test_microsoftstore_params():
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "microsoftstore"}
+    language = 'Optional[Literal["en", "fr"]]'
+    want = {
+        "search": {
+            "query": "str",
+            "country": MS_COUNTRY,
+            "language": language,
+            "sort": 'Optional[Literal["relevance", "newest", "price_asc", "price_desc"]]',
+            "filters": "Optional[dict[str, str]]",
+            "page": "Optional[int]",
+        },
+        "product": {
+            "id": "Optional[str]",
+            "url": "Optional[str]",
+            "country": MS_COUNTRY,
+            "language": language,
+        },
+        "suggestions": {"query": "str", "country": MS_COUNTRY, "language": language},
+    }
+    positional = {"product": ["id"]}
+    required = {"search": ["query"], "suggestions": ["query"]}
+    assert set(want) == set(MS)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert all(p.wire_field == p.name for p in ep.params), method
+        assert [p.name for p in ep.required_params] == required.get(method, []), method
+        assert [p.name for p in ep.positional_optional_params] == positional.get(method, [])
+
+
+MS_PRODUCT = "https://www.microsoft.com/en-us/d/xbox-series-x/8wj714n3rbtl"
+MS_FRCA = "https://www.microsoft.com/fr-ca/d/xbox-wireless-controller/8xn59crbsqgz"
+MS_WIRE = [
+    (
+        "search",
+        ("xbox controller",),
+        {"sort": "price_asc"},
+        {"query": "xbox controller", "sort": "price_asc"},
+    ),
+    (
+        "search",
+        ("surface",),
+        {"country": "ca", "language": "fr", "filters": {"category": "Microsoft Surface"}},
+        {
+            "query": "surface",
+            "country": "ca",
+            "language": "fr",
+            "filters": {"category": "Microsoft Surface"},
+        },
+    ),
+    (
+        "search",
+        ("xbox",),
+        {"country": "jp", "filters": {"price": "100To"}, "page": 2},
+        {"query": "xbox", "country": "jp", "filters": {"price": "100To"}, "page": 2},
+    ),
+    ("product", ("8wj714n3rbtl",), {}, {"id": "8wj714n3rbtl"}),
+    ("product", ("8xn59crbsqgz",), {"country": "de"}, {"id": "8xn59crbsqgz", "country": "de"}),
+    ("product", (), {"url": MS_PRODUCT}, {"url": MS_PRODUCT}),
+    ("product", (), {"url": MS_FRCA}, {"url": MS_FRCA}),
+    ("suggestions", ("surface key",), {}, {"query": "surface key"}),
+    (
+        "suggestions",
+        ("xbox",),
+        {"country": "gb"},
+        {"query": "xbox", "country": "gb"},
+    ),
+]
+
+
+def test_microsoftstore_every_endpoint_has_a_wire_case():
+    assert {row[0] for row in MS_WIRE} == set(MS)
+
+
+@pytest.mark.parametrize(("own", "sent"), [(None, 60.0), (10.0, 60.0), (300.0, 300.0)])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), MS_WIRE)
+def test_microsoftstore_wire(method, args, kwargs, body, own, sent, monkeypatch):
+    """Body on the wire, sync and async; the 60 s floor never lowers a longer timeout."""
+    import asyncio
+
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    config = {} if own is None else {"timeout": own}
+    getattr(ScavioClient(api_key="sk_test", **config).microsoftstore, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.microsoftstore, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/microsoftstore/{method}", body, sent)] * 2
+
+
+def test_microsoftstore_signatures():
+    ms = ScavioClient(api_key="sk_test").microsoftstore
+    with pytest.raises(TypeError):
+        ms.search()  # query is required
+    with pytest.raises(TypeError):
+        ms.search("xbox", "ca")  # country is keyword-only
+    with pytest.raises(TypeError):
+        ms.product("8wj714n3rbtl", "de")  # country is keyword-only
+    with pytest.raises(TypeError):
+        ms.suggestions()  # query is required
+    with pytest.raises(TypeError):
+        ms.suggestions("xbox", "gb")  # country is keyword-only
+    with pytest.raises(ScavioError, match="id or url"):
+        ms.product()
+    with pytest.raises(ScavioError, match="id or url"):
+        ms.product(country="de")
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_microsoftstore_docstrings_state_the_credits(module):
+    import importlib
+
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_MicrosoftstoreNamespace", None) or mod._AsyncMicrosoftstoreNamespace
+    for method in MS:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method

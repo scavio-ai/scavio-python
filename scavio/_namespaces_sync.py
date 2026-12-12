@@ -287,6 +287,7 @@ __all__ = [
     "_SubitoNamespace",
     "_WallapopNamespace",
     "_VictoriassecretNamespace",
+    "_MicrosoftstoreNamespace",
 ]
 
 class _GoogleNamespace:
@@ -52765,3 +52766,77 @@ class _VictoriassecretNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("victoriassecret_stores", {"query": query, "latitude": latitude, "longitude": longitude}, extra)
+
+class _MicrosoftstoreNamespace:
+    """Microsoft Store hardware (microsoft.com): search, product and suggestions endpoints; search about 90 a page with the site's total, filters and four sorts, one product with every version and its price, stock and pre-order flags, and what the search box suggests. Surface, Xbox consoles, controllers and accessories only; 13 storefronts in 12 countries, each in its own currency; prices as shown by the Microsoft Store. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        country: Optional[Literal["us", "ca", "gb", "au", "nz", "ie", "de", "fr", "it", "es", "nl", "jp"]] = None,
+        language: Optional[Literal["en", "fr"]] = None,
+        sort: Optional[Literal["relevance", "newest", "price_asc", "price_desc"]] = None,
+        filters: Optional[dict[str, str]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """What the Microsoft Store (microsoft.com) finds in Hardware and Accessories for the words typed: Surface, Xbox consoles, controllers, accessories, Certified Refurbished devices and replacement parts. About 90 items a page with the site's total, the price as shown, the struck-through original price, the savings badge, in-stock and pre-order flags, the site's filters with counts (category, price, manufacturer, hard drive size, processor, features, accessory type, color) and its four sorts. The site's pages can repeat a few items of the page before: keep the first of each id. Storefronts: us, ca (en or fr), gb, au, nz, ie, de, fr, it, es, nl, jp; default us, each in its own language and currency. Scavio fetches the public page on request. Returns store, country, language, currency, query, sort, filters, unmatched_filters, page, total, count, has_more, items [{id, sku_id, name, url, image, price, original_price, price_text, original_price_text, starting_from, in_stock, pre_order, badge}], facets [{id, name, options [{value, name, count, children}]}], sorts, related_searches, notes. Prices are as shown by the Microsoft Store in the storefront's currency: the price it asks now and the original price it shows struck through next to it. Savings badges are the site's own text; Scavio never computes a saving. Usually takes 2 to 10 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Words typed into the store's search box, e.g. xbox controller.
+            country: The storefront's country: us (default), ca, gb, au, nz, ie, de, fr, it, es, nl or jp. Prices come in that storefront's currency (USD, CAD, GBP, AUD, NZD, EUR, JPY).
+            language: The storefront's language: en (default) or fr in ca; every other country has one language (its default).
+            sort: One of relevance, newest, price_asc, price_desc (default: the site's own relevance).
+            filters: The site's own filters, one value per facet: {facet id: value} from facets[].id and facets[].options[].value of an answer, e.g. {'category': 'Microsoft Surface'} or {'price': '100To'}. Facet ids: category, price, manufacturer, harddrivesizeingb, processor, features, producttype, color.
+            page: The page of results (default 1, up to 30).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("microsoftstore_search", {"query": query, "country": country, "language": language, "sort": sort, "filters": filters, "page": page}, extra)
+
+    def product(
+        self,
+        id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us", "ca", "gb", "au", "nz", "ie", "de", "fr", "it", "es", "nl", "jp"]] = None,
+        language: Optional[Literal["en", "fr"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Microsoft Store hardware product by its id or link (a Surface, an Xbox console, a controller, an accessory): every version the site sells with its price, the struck-through original price, the savings badge and the site's availability; for Surface and Xbox consoles also each version's choices (processor, color, memory, storage), stock flag, pre-order flag with release date and the site's stock code. Storefronts: us, ca (en or fr), gb, au, nz, ie, de, fr, it, es, nl, jp; default us, each in its own language and currency. Scavio fetches the public page on request. Returns store, country, language, currency, requested, id, name, page, category, url, brand, image, badge, options [{id, name, values [{value, name}]}], skus [{sku_id, name, options, price, original_price, price_text, original_price_text, starting_from, badge, in_stock, availability_text, pre_order, release_date, pre_order_text, inventory_sku, image}], sku_count, in_stock, price_range, notes. Prices are as shown by the Microsoft Store in the storefront's currency: the price it asks now and the original price it shows struck through next to it. Savings badges are the site's own text; Scavio never computes a saving. Hardware only: a product the site does not have (or an app, game or subscription) is a charged 404. No reviews are shown on the Microsoft Store product pages. Usually takes 2 to 10 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: The store's 12-character product id: items[].id of search, the last part of a product link, e.g. '8xn59crbsqgz'. Send id or url.
+            url: A product link, e.g. https://www.microsoft.com/en-us/d/xbox-wireless-controller/8xn59crbsqgz; its storefront is read from it.
+            country: The storefront's country: us (default), ca, gb, au, nz, ie, de, fr, it, es, nl or jp. Prices come in that storefront's currency (USD, CAD, GBP, AUD, NZD, EUR, JPY).
+            language: The storefront's language: en (default) or fr in ca; every other country has one language (its default).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("microsoftstore_product", {"id": id, "url": url, "country": country, "language": language}, extra)
+
+    def suggestions(
+        self,
+        query: str,
+        *,
+        country: Optional[Literal["us", "ca", "gb", "au", "nz", "ie", "de", "fr", "it", "es", "nl", "jp"]] = None,
+        language: Optional[Literal["en", "fr"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """What the Microsoft Store search box suggests for the words typed so far: up to 5 products with their id, link and product type, and up to 5 search terms. Send a products[].id with product_type Devices (hardware) to product, or a term to search. Storefronts: us, ca (en or fr), gb, au, nz, ie, de, fr, it, es, nl, jp; default us, each in its own language and currency. Scavio fetches the public page on request. Returns store, country, language, currency, query, count, products [{id, name, url, product_type, image}], terms, notes. Usually takes 2 to 10 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: The words typed so far, e.g. surface key.
+            country: The storefront's country: us (default), ca, gb, au, nz, ie, de, fr, it, es, nl or jp. Prices come in that storefront's currency (USD, CAD, GBP, AUD, NZD, EUR, JPY).
+            language: The storefront's language: en (default) or fr in ca; every other country has one language (its default).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("microsoftstore_suggestions", {"query": query, "country": country, "language": language}, extra)

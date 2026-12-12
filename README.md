@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 295 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, Pokémon Center, Victoria's Secret, PINK, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 296 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 295 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 296 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -222,6 +222,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Subito.it Classifieds Search, Ads, Categories and Shops, Italy (4 endpoints) | Yes | No | No | No |
 | Wallapop Search, Items, Categories, Seller Listings and Reviews, Spain, Italy and Portugal (5 endpoints) | Yes | No | No | No |
 | Victoria's Secret and PINK Search, Products, Categories and Stores, US, Canada and Germany (5 endpoints) | Yes | No | No | No |
+| Microsoft Store Hardware Search, Products and Suggestions, 13 Storefronts (3 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -15069,6 +15070,86 @@ reviews. Near ZIP 10001 the store finder listed 15 stores, the nearest
 bra fitting. Failed calls and refused inputs are not charged; a
 not-found is charged.
 
+### 250. Hardware -- Microsoft Store search, products and suggestions
+
+The Microsoft Store's hardware on microsoft.com: Surface, Xbox consoles,
+controllers and accessories, Certified Refurbished devices and
+replacement parts. Scavio fetches the public page on request. `country`
+picks the storefront on every endpoint: `us` (the default, USD), `ca`
+(CAD; `language` `en`, the default, or `fr`), `gb` (GBP), `au` (AUD),
+`nz` (NZD), `ie`, `de`, `fr`, `it`, `es`, `nl` (EUR) or `jp` (JPY),
+each in its own language. `search` takes the words typed into the
+store's search box (a keyword is required) and gives about 90 items a
+page with the site's total, the price as shown, the struck-through
+original price, the "From" flag (`starting_from`), the site's savings
+badge, in-stock and pre-order flags, the site's filters with their
+counts in `facets` (category, price, manufacturer, hard drive size,
+processor, features, accessory type, color) and its four sorts
+(`relevance`, the default, `newest`, `price_asc`, `price_desc`). Send
+`filters` as a dict of `facets[].id` to one `facets[].options[].value`,
+exactly as returned (for example `{"category": "Microsoft Surface"}`
+or `{"price": "100To"}`); a value the site did not apply comes back in
+`unmatched_filters`. Send `page` 2, 3 ... (up to 30) for the next
+pages: the site's pages can repeat a few items of the page before, so
+keep the first of each id. `product` by `id` (the store's 12-character
+product id, the last part of a product link) or link gives every
+version the site sells with its price, original price, savings badge
+and the site's availability; for Surface and Xbox consoles also each
+version's choices (processor, color, memory, storage), stock flag,
+pre-order flag with release date and the site's stock code
+(`inventory_sku`). Hardware only: an app, game or subscription id is a
+not-found. `suggestions` gives what the store's search box suggests
+for the words typed so far: up to 5 products with their id, link and
+product type (`Devices` is hardware) and up to 5 search terms. Prices
+and tax wording (e.g. "incl. VAT") are as shown by the Microsoft Store
+in the storefront's currency; savings are never computed. Not offered:
+sale, category and refurbished listing pages (refurbished items come
+through `search`), trade-in values, delivery dates, reviews (the store
+shows none) and the other Microsoft storefronts. Namespace
+`microsoftstore`, 3 endpoints: `search`, `product`, `suggestions`.
+Credits: 1 per call. Calls usually take 2 to 10 s: the request timeout
+is raised to at least 60s, and a longer one is never lowered.
+Microsoft, Surface and Xbox are trademarks of Microsoft Corporation;
+Scavio is not affiliated with Microsoft. See the [Microsoft Store API
+page](https://scavio.dev/microsoftstore-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/microsoftstore-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+ms = client.microsoftstore
+found = ms.search("xbox controller", sort="price_asc")["data"]
+print(found["total"], found["count"], found["has_more"], [f["id"] for f in found["facets"]])
+seen = set()
+for item in found["items"]:
+    if item["id"] in seen:
+        continue
+    seen.add(item["id"])
+    print(item["id"], item["name"], item["price_text"], item["original_price_text"], item["in_stock"], item["badge"])
+surface = ms.search("surface", country="ca", language="fr", filters={"category": "Microsoft Surface"})["data"]
+console = ms.product("8wj714n3rbtl")["data"]
+print(console["name"], console["page"], console["price_range"], [o["id"] for o in console["options"]])
+for sku in console["skus"]:
+    print(sku["name"], sku["price_text"], sku["in_stock"], sku["availability_text"], sku["inventory_sku"])
+typed = ms.suggestions("surface key")["data"]
+print([(p["id"], p["name"], p["product_type"]) for p in typed["products"]], typed["terms"])
+```
+
+Captured on December 12, 2026 on the US storefront: "xbox controller"
+by price, low to high, had a site total of 37 and 36 items on one page,
+from Microsoft Complete for XBOX Wireless Controller - 3 years at $9.99
+to the XBOX Series X25 Limited Edition at $899.99, with 3 filters
+(category, price, color). Product 8wj714n3rbtl, the XBOX Series X, came
+from its configurator page with 2 choices (storage, color) and 3
+versions from $749.99 to $799.99, each marked "Out of stock" by the
+site that day, with its stock code (e.g. EP2-00692). "surface key" in
+the search box suggested 5 products, led by the Surface Pro 12-inch
+Keyboard with Slim Pen (Devices), and 5 terms such as "surface
+keyboard". Failed calls and refused inputs are not charged; a not-found
+is charged.
+
 ## Error Handling
 
 ```python
@@ -15405,6 +15486,7 @@ Scavio works with popular AI/LLM frameworks:
 | Subito.it (`subito`) | `search`, `ad`, `categories`, `shop`; Subito.it, Italy's classifieds site, Italy only, EUR, values in Italian; asking prices as shown by Subito, savings never computed; `search` by words (optional), `category`, `ad_type` (`for_sale`, `wanted`, `free`, `rent`, `holiday_rent`) and place (`region`, `province`, `town`), 30 a page, up to 500 pages, Subito's sorts (vehicle sorts on `auto` only), `shippable_only`, `urgent_only`, `title_only` and `min_price` / `max_price`; a category, ad type or place Subito does not have is a charged 404, a filter it does not apply an uncharged 502; `ad` by `id` or `url` with attributes, Subito's shipping options and costs as shown and `payment_on_subito`; `categories` Subito's menu; `shop` by `shop_id` or `url`, 30 a page, `newest` or `price_asc`, `category_id`, no words; private sellers as a user id only, businesses with business name and shop id; phones and emails in ad text replaced; no radius search, category-specific filters, seller ratings or profiles | 1 each |
 | Wallapop (`wallapop`) | `search`, `item`, `categories`, `seller_items`, `seller_reviews`; Wallapop, the second-hand marketplace of Spain, Italy and Portugal: `country` `es` (the default), `it` or `pt`, EUR, text in each site's language; asking prices as shown by Wallapop, savings never computed; `search` by words and / or `category_id` (`subcategory_id`), place by main `city` or `latitude` / `longitude` with `distance_km` (no place = the market's main city; without `distance_km` listings from other markets are mixed in), 40 a page, sorts `relevance`, `newest`, `closest`, `price_asc`, `price_desc`, `min_price` / `max_price`, `condition`, `shippable_only`, `posted_within`, no total count, `next_page` (with `country` only, lasts about a day); `item` by `slug`, `id` or `url` with attributes, flags, views and favourites as shown, delivery options and days, city and postal code; `categories` the tree; `seller_items` by `user_id` with `next_page`; `seller_reviews` by `user_id`, newest first, 40 a page, never the reviewer; sellers as a user id with the site's flags only (a professional's shop name kept); phones and emails in text replaced; no seller profiles, saved searches, chat or filters list | 1 each |
 | Victoria's Secret (`victoriassecret`) | `search`, `product`, `category`, `categories`, `stores`; victoriassecret.com, Victoria's Secret and PINK on one site: `brand` `vs` (the default) or `pink` on `search`, `category` and `categories`; `country` `us` (the default, USD), `ca` (CAD) or `de` (EUR) on `search`, `product` and `category`; prices as shown by Victoria's Secret, savings never computed; `search` 100 a page with the site's total, rating and review count, `facets` with counts, `filters` as a dict of `facets[].id` to a value or a list (`unmatched_filters` for values the site did not apply), sorts `relevance`, `price_desc`, `price_asc`, `rating`, `newest` (in `ca` and `de` a price sort follows the US prices), `page_token` from `next_page_token`; `product` by `id` or `url` with every style, color and size, price and original price, status, availability and the site's online stock figure per size, callouts, band and cup sizes, description and fabric (no rating); `category` by `id` or `url`, sections with totals and up to 100 items each, `section_id` + `offset` for more, seven sorts; `categories` the US main menu with listing ids (they work in `ca` and `de`); `stores` the 15 nearest to a US ZIP, place or `latitude` / `longitude`; models' names and measurements never returned; no review text, UK store, store stock or delivery dates | 1 each |
+| Microsoft Store (`microsoftstore`) | `search`, `product`, `suggestions`; the Microsoft Store's hardware on microsoft.com (Surface, Xbox consoles, controllers, accessories, Certified Refurbished devices and replacement parts): `country` `us` (the default, USD), `ca` (CAD, `language` `en` or `fr`), `gb`, `au`, `nz`, `ie`, `de`, `fr`, `it`, `es`, `nl` or `jp`, each in its own language and currency; prices and tax wording as shown by the Microsoft Store, savings never computed; `search` by words (required), about 90 a page with the site's total, `facets` with counts, `filters` as a dict of `facets[].id` to one value (`unmatched_filters` for values the site did not apply), sorts `relevance`, `newest`, `price_asc`, `price_desc`, `page` up to 30 (pages can repeat a few items: keep the first of each id); `product` by `id` or `url` with every version's price, original price, savings badge and availability, plus choices, stock and pre-order flags, release date and stock code for Surface and Xbox consoles; an app, game or subscription is a charged not-found; `suggestions` up to 5 products and 5 terms; no sale, category or refurbished listing pages, trade-in values, delivery dates or reviews | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -15465,6 +15547,18 @@ for field-level details.
   menu; `stores` gives the 15 nearest stores to a US place. Prices as
   shown by Victoria's Secret. The request timeout is raised to at
   least 60s on every `victoriassecret` endpoint.
+- **New namespace** (sync and async), 3 endpoints: `microsoftstore`
+  (Microsoft Store hardware: search, product, suggestions; 1 credit
+  each). Surface, Xbox consoles, controllers and accessories on 13
+  storefronts: `country` `us` (the default), `ca` (`language` `en` or
+  `fr`), `gb`, `au`, `nz`, `ie`, `de`, `fr`, `it`, `es`, `nl` and `jp`,
+  each in its own currency. `search` gives about 90 items a page with
+  the site's total, filters and four sorts; `product` by id or link
+  gives every version with its price, original price and the site's
+  stock and pre-order flags; `suggestions` gives what the store's
+  search box suggests. Prices as shown by the Microsoft Store. The
+  request timeout is raised to at least 60s on every `microsoftstore`
+  endpoint.
 - No other method changed.
 
 ### Changed in 0.123.0

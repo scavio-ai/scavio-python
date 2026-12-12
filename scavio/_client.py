@@ -167,6 +167,7 @@ from ._namespaces_sync import (
     _MetroNamespace,
     _MichaelsNamespace,
     _MicroCenterNamespace,
+    _MicrosoftstoreNamespace,
     _MouserNamespace,
     _MovotoNamespace,
     _MscNamespace,
@@ -625,6 +626,7 @@ class ScavioClient:
         self.subito = _SubitoNamespace(self)
         self.wallapop = _WallapopNamespace(self)
         self.victoriassecret = _VictoriassecretNamespace(self)
+        self.microsoftstore = _MicrosoftstoreNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

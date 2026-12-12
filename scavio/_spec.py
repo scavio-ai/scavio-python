@@ -77033,6 +77033,153 @@ _VICTORIASSECRET_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-12: Microsoft Store hardware (microsoft.com: 13 storefronts in 12 countries) ======
+# From backend src/routes/microsoftstore.ts (each OpenAPI description is the summary and each schema field description
+# the param doc; the credit sentence is the generated one) and src/lib/credit-costs.ts: 1 credit per call on every
+# endpoint. Storefronts via country: us (default), ca (en or fr), gb, au, nz, ie, de, fr, it, es, nl, jp, each in its
+# own language and currency; language only picks en or fr in ca. product takes id (positional) or url (one_of; the
+# server accepts both only when they name the same product). Hardware only: an app, game or subscription id is a charged
+# not-found. Usually 2 to 10 s; allow 60 s: timeout floor 60 s everywhere. The module prefix is _MS_.
+
+_MS_SITE = "Scavio fetches the public page on request."
+_MS_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_MS_TIME = "Usually takes 2 to 10 s; allow 60 s."
+_MS_MARKETS = (
+    "Storefronts: us, ca (en or fr), gb, au, nz, ie, de, fr, it, es, nl, jp; default us, each in "
+    "its own language and currency."
+)
+_MS_PRICES = (
+    "Prices are as shown by the Microsoft Store in the storefront's currency: the price it asks "
+    "now and the original price it shows struck through next to it. Savings badges are the "
+    "site's own text; Scavio never computes a saving."
+)
+_MS_COUNTRY = _lit(
+    "country",
+    ("us", "ca", "gb", "au", "nz", "ie", "de", "fr", "it", "es", "nl", "jp"),
+    "The storefront's country: us (default), ca, gb, au, nz, ie, de, fr, it, es, nl or jp. Prices "
+    "come in that storefront's currency (USD, CAD, GBP, AUD, NZD, EUR, JPY).",
+)
+_MS_LANGUAGE = _lit(
+    "language",
+    ("en", "fr"),
+    "The storefront's language: en (default) or fr in ca; every other country has one language "
+    "(its default).",
+)
+
+_MICROSOFTSTORE_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="microsoftstore_search",
+        namespace="microsoftstore",
+        method="search",
+        http="POST",
+        path="/api/v1/microsoftstore/search",
+        summary=(
+            "What the Microsoft Store (microsoft.com) finds in Hardware and Accessories for the "
+            "words typed: Surface, Xbox consoles, controllers, accessories, Certified Refurbished "
+            "devices and replacement parts. About 90 items a page with the site's total, the "
+            "price as shown, the struck-through original price, the savings badge, in-stock and "
+            "pre-order flags, the site's filters with counts (category, price, manufacturer, hard "
+            "drive size, processor, features, accessory type, color) and its four sorts. The "
+            "site's pages can repeat a few items of the page before: keep the first of each id. "
+            f"{_MS_MARKETS} {_MS_SITE} Returns store, country, language, currency, query, sort, "
+            "filters, unmatched_filters, page, total, count, has_more, items [{id, sku_id, name, "
+            "url, image, price, original_price, price_text, original_price_text, starting_from, "
+            "in_stock, pre_order, badge}], facets [{id, name, options [{value, name, count, "
+            f"children}}]}}], sorts, related_searches, notes. {_MS_PRICES} {_MS_TIME} {_MS_BILL}"
+        ),
+        params=(
+            _req("query", "Words typed into the store's search box, e.g. xbox controller."),
+            _MS_COUNTRY,
+            _MS_LANGUAGE,
+            _lit(
+                "sort",
+                ("relevance", "newest", "price_asc", "price_desc"),
+                "One of relevance, newest, price_asc, price_desc (default: the site's own "
+                "relevance).",
+            ),
+            Param(
+                "filters",
+                "Optional[dict[str, str]]",
+                doc=(
+                    "The site's own filters, one value per facet: {facet id: value} from "
+                    "facets[].id and facets[].options[].value of an answer, e.g. {'category': "
+                    "'Microsoft Surface'} or {'price': '100To'}. Facet ids: category, price, "
+                    "manufacturer, harddrivesizeingb, processor, features, producttype, color."
+                ),
+            ),
+            _int("page", "The page of results (default 1, up to 30)."),
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="microsoftstore_product",
+        namespace="microsoftstore",
+        method="product",
+        http="POST",
+        path="/api/v1/microsoftstore/product",
+        summary=(
+            "One Microsoft Store hardware product by its id or link (a Surface, an Xbox console, "
+            "a controller, an accessory): every version the site sells with its price, the "
+            "struck-through original price, the savings badge and the site's availability; for "
+            "Surface and Xbox consoles also each version's choices (processor, color, memory, "
+            "storage), stock flag, pre-order flag with release date and the site's stock code. "
+            f"{_MS_MARKETS} {_MS_SITE} Returns store, country, language, currency, requested, id, "
+            "name, page, category, url, brand, image, badge, options [{id, name, values [{value, "
+            "name}]}], skus [{sku_id, name, options, price, original_price, price_text, "
+            "original_price_text, starting_from, badge, in_stock, availability_text, pre_order, "
+            "release_date, pre_order_text, inventory_sku, image}], sku_count, in_stock, "
+            f"price_range, notes. {_MS_PRICES} Hardware only: a product the site does not have "
+            "(or an app, game or subscription) is a charged 404. No reviews are shown on the "
+            f"Microsoft Store product pages. {_MS_TIME} {_MS_BILL}"
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "The store's 12-character product id: items[].id of search, the last part of "
+                    "a product link, e.g. '8xn59crbsqgz'. Send id or url."
+                ),
+            ),
+            _str(
+                "url",
+                "A product link, e.g. https://www.microsoft.com/en-us/d/xbox-wireless-controller/"
+                "8xn59crbsqgz; its storefront is read from it.",
+            ),
+            _MS_COUNTRY,
+            _MS_LANGUAGE,
+        ),
+        one_of=(("id", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="microsoftstore_suggestions",
+        namespace="microsoftstore",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/microsoftstore/suggestions",
+        summary=(
+            "What the Microsoft Store search box suggests for the words typed so far: up to 5 "
+            "products with their id, link and product type, and up to 5 search terms. Send a "
+            "products[].id with product_type Devices (hardware) to product, or a term to search. "
+            f"{_MS_MARKETS} {_MS_SITE} Returns store, country, language, currency, query, count, "
+            f"products [{{id, name, url, product_type, image}}], terms, notes. {_MS_TIME} "
+            f"{_MS_BILL}"
+        ),
+        params=(
+            _req("query", "The words typed so far, e.g. surface key."),
+            _MS_COUNTRY,
+            _MS_LANGUAGE,
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -94760,6 +94907,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_SUBITO_ENDPOINTS,
     *_WALLAPOP_ENDPOINTS,
     *_VICTORIASSECRET_ENDPOINTS,
+    *_MICROSOFTSTORE_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -101852,6 +102000,7 @@ NAMESPACES: tuple[str, ...] = (
     "subito",
     "wallapop",
     "victoriassecret",
+    "microsoftstore",
 )
 
 
