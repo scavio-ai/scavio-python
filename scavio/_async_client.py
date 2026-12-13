@@ -139,6 +139,7 @@ from ._namespaces_async import (
     _AsyncHemaNamespace,
     _AsyncHersheysNamespace,
     _AsyncHmNamespace,
+    _AsyncHmvNamespace,
     _AsyncHomeDepotNamespace,
     _AsyncHotpadsNamespace,
     _AsyncHottopicNamespace,
@@ -694,6 +695,7 @@ class AsyncScavioClient:
         self.waterstones = _AsyncWaterstonesNamespace(self)
         self.theworks = _AsyncTheworksNamespace(self)
         self.vidaxl = _AsyncVidaxlNamespace(self)
+        self.hmv = _AsyncHmvNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

@@ -137,6 +137,7 @@ from ._namespaces_sync import (
     _HemaNamespace,
     _HersheysNamespace,
     _HmNamespace,
+    _HmvNamespace,
     _HomeDepotNamespace,
     _HotpadsNamespace,
     _HottopicNamespace,
@@ -699,6 +700,7 @@ class ScavioClient:
         self.waterstones = _WaterstonesNamespace(self)
         self.theworks = _TheworksNamespace(self)
         self.vidaxl = _VidaxlNamespace(self)
+        self.hmv = _HmvNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

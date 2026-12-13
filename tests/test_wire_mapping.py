@@ -40474,3 +40474,321 @@ def test_vidaxl_docstrings_state_the_credits(module, monkeypatch):
     meta = " ".join(cls.__doc__.split())
     assert "home, garden and furniture store" in meta
     assert "Savings are never computed." in meta
+
+
+# --- 2026-12-13: hmv (HMV, the UK music, film and pop-culture retailer; one market, gb, GBP) ---
+
+HMV = ("search", "category", "product")
+# The backend TIME const, one for every endpoint.
+HMV_TIME = "Usually 3 to 9 s; allow 45 s."
+HMV_FLOOR = 45.0
+
+
+def _hmv_block_network(monkeypatch):
+    """No HMV test may reach the network: any request that is not expected fails."""
+
+    def no_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    async def no_async_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    monkeypatch.setattr("scavio._client.sync_request", no_network)
+    monkeypatch.setattr("scavio._async_client.async_request", no_async_network)
+
+
+def _hmv_record(monkeypatch):
+    """Record (path, body, timeout) of every request, sync and async, without sending it."""
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    return seen
+
+
+def test_hmv_paths_credits_timeouts(monkeypatch):
+    """Every endpoint: path, 1 credit, the 45 s timeout floor, normal retries, descriptive copy."""
+    _hmv_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "hmv"}
+    assert sorted(eps) == sorted(HMV)
+    for method, ep in eps.items():
+        assert ep.key == f"hmv_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/hmv/{method}", ep.key
+        # HMV_CREDIT_COST = 1 on every endpoint in the backend
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == HMV_FLOOR, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        # descriptive copy (the site's terms were not read): the site's own prices, badges and
+        # figures; no computed savings, no use cases, no fetching method, no partnership.
+        # ("track" is allowed: the track listing is catalogue data.)
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|watch|watching|watcher\w*|notif\w*|"
+            r"monitor\w*|resale|resell\w*|flip\w*|browser|render\w*|prox(y|ies)|official|"
+            r"affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|upstream|mining|timeout|largest|"
+            r"restock\w*|drops?|lawsuits?|class action|blocked|robots?|bots?|crawl\w*|scrap\w*|"
+            r"extract\w*|savings? of|hidden|junk|unfair|benchmark\w*|comparisons?|compar\w*|"
+            r"hunt\w*|vendor|xhr|script|markup|conver\w*|exchange rate|automated|true price|"
+            r"real price|deep links?|us store|united states|discount\w*|filters?|facets?)\b"
+        )
+        assert not re.search(banned, text), (ep.key, re.search(banned, text))
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert (
+            "Failed calls and refused inputs are not charged; a not-found is charged."
+            in ep.summary
+        ), ep.key
+        # the generated credit sentence replaces the route's "Credits: 1 per request."
+        assert "Credits:" not in ep.summary, ep.key
+        # the backend TIME const, verbatim, once per endpoint
+        assert ep.summary.count(HMV_TIME) == 1, method
+        # the route's STORE and PRICES consts, verbatim
+        assert (
+            "HMV (hmv.com, the UK music, film and pop-culture retailer), prices in GBP."
+            in ep.summary
+        ), method
+        assert (
+            "Prices are as shown on hmv.com: the price, the offer badge the site prints and the "
+            '"Was" price where the badge shows one. Savings are never computed.' in ep.summary
+        ), method
+        assert "One market: the United Kingdom, prices in GBP." in ep.summary, method
+        params = {p.name: p for p in ep.params}
+        # one market (gb): no country; no filters, language, store, postcode, per_page or reviews
+        for missing in (
+            "country",
+            "language",
+            "filters",
+            "min_price",
+            "max_price",
+            "store_id",
+            "postcode",
+            "per_page",
+            "reviews",
+        ):
+            assert missing not in params, (method, missing)
+        # parameter names are the wire keys
+        assert all(p.wire_field == p.name for p in ep.params), method
+    item = (
+        "items [{product_id, sku_number, name, artist, url, department, format, release_date, "
+        "release_date_label, image, price, availability, stock_label, ships_to, promotion {label, "
+        "url}, was_price}]"
+    )
+    listing = (
+        "page_type, name, category, url, page, per_page, sort, total, pages, count, "
+        f"has_next_page, {item}, notes."
+    )
+    search = eps["search"].summary
+    assert search.startswith(
+        "Search HMV by keywords (a title, an artist, a film or a kind of item): every item the "
+        "results page lists (24 a page) "
+    )
+    assert f"Returns store, country, currency, site, query, {listing}" in search
+    assert "the answer is that page's list, with page_type artist." in search
+    assert (
+        "A search that matches nothing is an empty answer (charged); a page past the last is a "
+        "charged 404." in search
+    )
+    category = eps["category"].summary
+    assert category.startswith("One HMV listing page by its path or link (an artist page such ")
+    assert f"Returns store, country, currency, site, {listing}" in category
+    assert "A path without a product list, or a page past the last, is a charged 404." in category
+    product = eps["product"].summary
+    assert product.startswith("One HMV item by link or path: ")
+    assert (
+        "Returns store, country, currency, site, product_id, sku_number, name, artist, url, "
+        "department, format, price, availability, release_date, release_date_label, ships_to, "
+        "promotion, was_price, barcode, details [{name, value}], alternative_formats [{format, "
+        "price, url}], track_listing [{disc, tracks [{number, title, artist}]}], images, notes."
+        in product
+    )
+    assert "Review texts are not returned. An unknown item is a charged 404." in product
+    assert tuple(eps["search"].one_of) == ()
+    assert [tuple(g) for g in eps["category"].one_of] == [("category", "url")]
+    assert [tuple(g) for g in eps["product"].one_of] == [("url", "path")]
+
+
+def test_hmv_params(monkeypatch):
+    _hmv_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "hmv"}
+    sorts = (
+        'Optional[Literal["relevance", "price_asc", "price_desc", "release_date", '
+        '"best_sellers"]]'
+    )
+    listing = {"page": "Optional[int]", "sort": sorts}
+    want = {
+        "search": {"query": "str", **listing},
+        "category": {"category": "Optional[str]", "url": "Optional[str]", **listing},
+        "product": {"url": "Optional[str]", "path": "Optional[str]"},
+    }
+    required = {"search": ["query"]}
+    positional = {"category": ["category"], "product": ["url"]}
+    assert set(want) == set(HMV)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert [p.name for p in ep.params] == list(params), method
+        assert [p.name for p in ep.required_params] == required.get(method, []), method
+        assert [p.name for p in ep.positional_optional_params] == positional.get(method, [])
+    docs = {(m, p.name): p.doc for m, ep in eps.items() for p in ep.params}
+    # HMV_MAX_PAGE 500, HMV_PER_PAGE 24, HMV_SORTS (default relevance)
+    for method in ("search", "category"):
+        assert docs[(method, "page")] == "1 (the default) to 500; 24 items a page."
+        assert docs[(method, "sort")] == (
+            "One of relevance, price_asc, price_desc, release_date, best_sellers (default "
+            "relevance, the site's own order)."
+        )
+    assert "up to 150 characters" in docs[("search", "query")]
+    for name in ("category", "url"):
+        assert docs[("category", name)].endswith("Send category or url."), name
+    assert "artists/taylor-swift, music/all-music-pre-orders, promotions/colouredvinyl" in docs[
+        ("category", "category")
+    ]
+    assert "https://hmv.com/store/artists/oasis" in docs[("category", "url")]
+    for name in ("url", "path"):
+        assert docs[("product", name)].endswith("Send url or path."), name
+    assert "items[].url" in docs[("product", "url")]
+    assert "music/vinyl/knebworth-1996" in docs[("product", "path")]
+
+
+def test_hmv_has_its_own_namespace(monkeypatch):
+    _hmv_block_network(monkeypatch)
+    client = ScavioClient(api_key="sk_test")
+    aclient = AsyncScavioClient(api_key="sk_test")
+    assert type(client.hmv).__name__ == "_HmvNamespace"
+    assert type(aclient.hmv).__name__ == "_AsyncHmvNamespace"
+    for missing in ("reviews", "stores", "store_stock", "stock", "suggestions", "deals", "filters"):
+        assert not hasattr(client.hmv, missing), missing
+        assert not hasattr(aclient.hmv, missing), missing
+    # `hmv` is a fresh attribute: no client method or other namespace uses the name (hm is H&M)
+    for cls in (ScavioClient, AsyncScavioClient):
+        for base in cls.__mro__:
+            assert "hmv" not in vars(base), base
+    assert type(client.hm).__name__ != type(client.hmv).__name__
+    keys = [ep.key for ep in ENDPOINTS.values() if ep.key.startswith("hmv_")]
+    assert len(keys) == len(HMV)
+    for ep in ENDPOINTS.values():
+        if ep.namespace != "hmv":
+            assert not ep.path.startswith("/api/v1/hmv/"), ep.key
+
+
+HMV_PRODUCT = "https://hmv.com/store/music/vinyl/knebworth-1996"
+HMV_CATEGORY = "https://hmv.com/store/artists/oasis"
+HMV_WIRE = [
+    ("search", ("star wars",), {}, {"query": "star wars"}),
+    (
+        "search",
+        ("star wars",),
+        {"page": 2, "sort": "price_asc"},
+        {"query": "star wars", "page": 2, "sort": "price_asc"},
+    ),
+    ("search", ("oasis",), {"sort": "best_sellers"}, {"query": "oasis", "sort": "best_sellers"}),
+    ("category", ("music/all-music-pre-orders",), {}, {"category": "music/all-music-pre-orders"}),
+    (
+        "category",
+        ("promotions/colouredvinyl",),
+        {"sort": "release_date", "page": 3},
+        {"category": "promotions/colouredvinyl", "sort": "release_date", "page": 3},
+    ),
+    (
+        "category",
+        (),
+        {"url": HMV_CATEGORY, "sort": "price_desc"},
+        {"url": HMV_CATEGORY, "sort": "price_desc"},
+    ),
+    (
+        "category",
+        (),
+        {"category": "artists/taylor-swift", "sort": "relevance"},
+        {"category": "artists/taylor-swift", "sort": "relevance"},
+    ),
+    ("product", (HMV_PRODUCT,), {}, {"url": HMV_PRODUCT}),
+    ("product", (), {"url": HMV_PRODUCT}, {"url": HMV_PRODUCT}),
+    ("product", (), {"path": "music/vinyl/knebworth-1996"}, {"path": "music/vinyl/knebworth-1996"}),
+]
+
+
+def test_hmv_every_endpoint_has_a_wire_case(monkeypatch):
+    _hmv_block_network(monkeypatch)
+    assert {row[0] for row in HMV_WIRE} == set(HMV)
+
+
+@pytest.mark.parametrize("own", [None, 10.0, 45.0, 300.0])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), HMV_WIRE)
+def test_hmv_wire(method, args, kwargs, body, own, monkeypatch):
+    """Body on the wire, sync and async; the floor raises a shorter timeout, never lowers one."""
+    import asyncio
+
+    seen = _hmv_record(monkeypatch)
+    config = {} if own is None else {"timeout": own}
+    sent = max(HMV_FLOOR, own) if own is not None else HMV_FLOOR
+    getattr(ScavioClient(api_key="sk_test", **config).hmv, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.hmv, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/hmv/{method}", body, sent)] * 2
+
+
+def test_hmv_unknown_keyword_is_sent_as_is(monkeypatch):
+    """An unknown keyword is a wire field: the transport is patched, nothing leaves the machine."""
+    seen = _hmv_record(monkeypatch)
+    ScavioClient(api_key="sk_test").hmv.product(HMV_PRODUCT, country="gb")
+    assert seen == [("/api/v1/hmv/product", {"url": HMV_PRODUCT, "country": "gb"}, HMV_FLOOR)]
+
+
+def test_hmv_signatures(monkeypatch):
+    import asyncio
+
+    _hmv_block_network(monkeypatch)
+    hmv = ScavioClient(api_key="sk_test").hmv
+    with pytest.raises(TypeError):
+        hmv.search()  # query is required
+    with pytest.raises(TypeError):
+        hmv.search("star wars", 2)  # page is keyword-only
+    with pytest.raises(TypeError):
+        hmv.category("artists/oasis", HMV_CATEGORY)  # url is keyword-only
+    with pytest.raises(TypeError):
+        hmv.product(HMV_PRODUCT, "music/vinyl/knebworth-1996")  # path is keyword-only
+    with pytest.raises(ScavioError, match="category or url"):
+        hmv.category()
+    with pytest.raises(ScavioError, match="category or url"):
+        hmv.category(sort="price_asc", page=2)
+    with pytest.raises(ScavioError, match="url or path"):
+        hmv.product()
+    ahmv = AsyncScavioClient(api_key="sk_test").hmv
+    with pytest.raises(ScavioError, match="url or path"):
+        asyncio.run(ahmv.product())
+    with pytest.raises(ScavioError, match="category or url"):
+        asyncio.run(ahmv.category())
+    names = lambda fn: [n for n in inspect.signature(fn).parameters if n != "extra"]  # noqa: E731
+    assert names(hmv.search) == ["query", "page", "sort"]
+    assert names(hmv.category) == ["category", "url", "page", "sort"]
+    assert names(hmv.product) == ["url", "path"]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_hmv_docstrings_state_the_credits(module, monkeypatch):
+    import importlib
+
+    _hmv_block_network(monkeypatch)
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_HmvNamespace", None) or mod._AsyncHmvNamespace
+    for method in HMV:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert HMV_TIME in doc, method
+    meta = " ".join(cls.__doc__.split())
+    assert "UK music, film and pop-culture retailer" in meta
+    assert "Savings are never computed." in meta
+    assert "One market: the United Kingdom, prices in GBP." in meta

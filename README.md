@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 332 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, SparkFun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 333 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, SparkFun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 332 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 333 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -259,6 +259,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Waterstones Books Search, Categories, Products and Bookshops, UK (5 endpoints) | Yes | No | No | No |
 | The Works Search, Categories, Products and Stores, UK (4 endpoints) | Yes | No | No | No |
 | vidaXL Home, Garden and Furniture Search, Categories and Products, UK, Ireland, Australia and UAE (3 endpoints) | Yes | No | No | No |
+| HMV Music, Film and Pop Culture Search, Listings and Products, UK (3 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -18689,6 +18690,96 @@ colour variants (Light grey, Dark grey and Black), each with its own
 EAN and in stock. Failed calls and refused inputs are not charged; a
 not-found is charged.
 
+### 287. Music, film and pop culture -- HMV search, listings and products
+
+HMV (hmv.com), the UK music, film and pop-culture retailer: vinyl, CDs,
+4K Ultra HD and Blu-ray, DVDs and merchandise. One market, the United
+Kingdom, prices in GBP, so there is no `country` option. Scavio fetches
+the public page on request. `search` takes `query` (keywords as typed
+in the site's search box: a title, an artist, a film or a kind of item,
+e.g. `star wars`; up to 150 characters) and `category` takes exactly
+one of a `category` (a listing path as the site's links name it after
+`/store/`, e.g. `artists/taylor-swift`, `music/all-music-pre-orders`,
+`promotions/colouredvinyl`) or a listing `url` (e.g.
+`https://hmv.com/store/artists/oasis`). Both give one page of 24 items
+(`page` 1 to 500) and `sort` `relevance` (the site's own order, the
+default), `price_asc`, `price_desc`, `release_date` or `best_sellers`;
+there are no filters. The answer has `page_type`, the listing's name,
+path and link, the sort, `total` (the site's own count), `pages`,
+`count` and `has_next_page`, and each item's product id, SKU number,
+name, artist, link, department, format, release date (ISO and as
+shown) where the card shows one, image, price, `availability`
+(`InStock`, `OutOfStock`, `PreOrder`, `BackOrder`), the line the card
+shows (`stock_label`, e.g. Sold out), the countries it ships to
+(`ships_to`, ISO codes as shown), the offer badge with its promotion
+page (`promotion`) and `was_price` only where the badge prints a "Was"
+price. Where the site opens an artist page for a keyword, the answer is
+that page's list (`page_type` `artist`); a search that matches nothing
+is an empty answer (charged); a path without a product list, or a page
+past the last, is a charged 404. `product` takes a `url` (as
+`items[].url` gives it, e.g.
+`https://hmv.com/store/music/vinyl/knebworth-1996`) or its `path` after
+`/store/` (department, format, name, e.g. `music/vinyl/knebworth-1996`)
+and gives the name, artist, department, format, price, availability,
+release date (pre-orders included), `ships_to`, the offer badge and
+`was_price` as shown, the barcode, the page's Details list (`details`:
+released, category, studio or label, certification, region, duration,
+extras), the other formats the page links with their prices
+(`alternative_formats`), the track listing by disc (`track_listing`)
+and images. An unknown item is a charged 404. Prices are as shown on
+hmv.com; savings are never computed. Not offered: filters, a store
+finder, review texts and prices per destination. Namespace `hmv`, 3
+endpoints: `search`, `category`, `product`. Credits: 1 per call. Calls
+usually take 3 to 9 s (the request timeout is raised to at least 45s on
+every `hmv` endpoint); a longer timeout is never lowered. HMV is a
+trademark of its owner; Scavio is not affiliated with HMV. See the [HMV
+API
+page](https://scavio.dev/hmv-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/hmv-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+hmv = client.hmv
+found = hmv.search("star wars")["data"]
+print(found["page_type"], found["total"], found["pages"], found["count"], found["has_next_page"])
+for item in found["items"]:
+    print(item["name"], item["artist"], item["department"], item["format"], item["price"])
+    print(item["availability"], item["stock_label"], item["ships_to"], item["promotion"], item["was_price"])
+cheapest_first = hmv.search("star wars", sort="price_asc", page=2)["data"]
+print([i["price"] for i in cheapest_first["items"]])
+pre_orders = hmv.category("music/all-music-pre-orders", sort="release_date")["data"]
+print(pre_orders["name"], pre_orders["total"], pre_orders["pages"])
+for item in pre_orders["items"]:
+    print(item["name"], item["artist"], item["format"], item["release_date"], item["price"])
+artist = hmv.category(url="https://hmv.com/store/artists/oasis")["data"]
+print(artist["name"], artist["count"])
+item = hmv.product("https://hmv.com/store/music/vinyl/knebworth-1996")["data"]
+print(item["name"], item["artist"], item["format"], item["price"], item["availability"])
+print(item["release_date"], item["release_date_label"], item["ships_to"], item["barcode"])
+print(item["details"], item["alternative_formats"])
+for disc in item["track_listing"]:
+    print(disc["disc"], [(t["number"], t["title"]) for t in disc["tracks"]])
+```
+
+Captured on December 13, 2026: the search `star wars` answered 24 of
+460 items (20 pages), from £7.99 to £224.99, 15 from Film & TV and 9
+from pop culture (11 in 4K Ultra HD Blu-ray), 19 in stock, 3 sold out
+and 2 on back order, 13 with an offer badge (e.g. 3 For £50 4K Ultra
+HD, 20% Off - Code: FILM20, and "Was £14.99 Now £7.99" on a wall art
+print, given as `price` 7.99 and `was_price` 14.99). The listing
+`music/all-music-pre-orders` answered 24 of 1,857 pre-orders (78
+pages), from £12.99 to £189.99, 13 of them 12" vinyl albums and 8 CD
+albums, each with its release date, with badges such as Coloured Vinyl
+and hmv Exclusive. The product page of Knebworth 1996 by Oasis (Vinyl
+12" Album) showed £34.99, in stock, released 19th November 2021,
+shipping to 6 countries (GBR, FRA, BEL, DEU, NLD, IRL), its barcode,
+the CD Album at £11.99 as the other format, and 20 tracks on 3 discs.
+Failed calls and refused inputs are not charged; a not-found is
+charged.
+
 ## Error Handling
 
 ```python
@@ -19387,6 +19478,22 @@ for field-level details.
   and reviews are not returned. Prices as shown on vidaXL; savings are
   never computed. The request timeout is raised to at least 60s on
   every `vidaxl` endpoint.
+- **New namespace** (sync and async), 3 endpoints: `hmv` (HMV: search,
+  category, product; 1 credit each). HMV, the UK music, film and
+  pop-culture retailer; one market, the United Kingdom, prices in GBP,
+  so no `country` option. `search` by keywords (a title, an artist, a
+  film or a kind of item) and `category` by a listing path or link (an
+  artist page, the pre-orders list, a promotion list) each give one
+  page of 24 items (pages 1 to 500) in the site's own order or sorted
+  by price, release date or best sellers (no filters), with the site's
+  total and each item's name, artist, format, price, availability,
+  release date, the countries it ships to and the offer badge as shown.
+  `product` by link or path adds the barcode, the Details list, the
+  alternative formats with their prices, the track listing by disc and
+  images. Review texts are not returned. Prices as shown on hmv.com;
+  the "Was" price only where the badge prints one; savings are never
+  computed. The request timeout is raised to at least 45s on every
+  `hmv` endpoint.
 - No other method changed.
 
 ### Changed in 0.126.0

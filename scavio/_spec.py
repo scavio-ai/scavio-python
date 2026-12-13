@@ -83515,6 +83515,155 @@ _VIDAXL_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-13: HMV (the UK music, film and pop-culture retailer) ======
+# From backend src/routes/hmv.ts (each OpenAPI description is the summary and each schema field description the
+# param doc; the credit sentence is the generated one), the backend HMV input module (one market: the United Kingdom
+# in GBP, country gb only, so it is left out here; search takes query (up to 150 characters, a word or a number);
+# category takes exactly one of category (a listing path after /store/, 1 to 4 segments) or url (an hmv.com /store/
+# link); page 1 to 500 (HMV_MAX_PAGE) at 24 a page (HMV_PER_PAGE); sorts HMV_SORTS (default relevance = the site's
+# own order); no filters; product takes exactly one of url (an hmv.com /store/ product link) or path (department,
+# format, name: 3 segments)), the service notes (prices as shown, the offer badge and the "Was" price only where the
+# badge prints one, savings never computed; review texts are not returned) and src/lib/credit-costs.ts: 1 credit per
+# call on every endpoint. search needs query (positional); category takes category (positional) or url; product
+# takes url (positional) or path. One backend time const: TIME "Usually 3 to 9 s; allow 45 s." (every endpoint:
+# floor 45 s). The module prefix is _HMV_ (no other name in the spec starts with it).
+
+_HMV_SITE = "Scavio fetches the public page on request."
+_HMV_STORE = "HMV (hmv.com, the UK music, film and pop-culture retailer), prices in GBP."
+_HMV_CREDITS = "Failed calls and refused inputs are not charged; a not-found is charged."
+_HMV_TIME = "Usually 3 to 9 s; allow 45 s."
+_HMV_PRICES = (
+    "Prices are as shown on hmv.com: the price, the offer badge the site prints and the "
+    '"Was" price where the badge shows one. Savings are never computed.'
+)
+_HMV_MARKET = "One market: the United Kingdom, prices in GBP."
+_HMV_ITEM_FIELDS = (
+    "items [{product_id, sku_number, name, artist, url, department, format, release_date, "
+    "release_date_label, image, price, availability, stock_label, ships_to, promotion {label, "
+    "url}, was_price}]"
+)
+_HMV_LISTING_FIELDS = (
+    "page_type, name, category, url, page, per_page, sort, total, pages, count, has_next_page, "
+    f"{_HMV_ITEM_FIELDS}, notes"
+)
+_HMV_SORTS = ("relevance", "price_asc", "price_desc", "release_date", "best_sellers")
+_HMV_LISTING: tuple[Param, ...] = (
+    _int("page", "1 (the default) to 500; 24 items a page."),
+    _lit(
+        "sort",
+        _HMV_SORTS,
+        "One of relevance, price_asc, price_desc, release_date, best_sellers (default relevance, "
+        "the site's own order).",
+    ),
+)
+
+_HMV_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="hmv_search",
+        namespace="hmv",
+        method="search",
+        http="POST",
+        path="/api/v1/hmv/search",
+        summary=(
+            "Search HMV by keywords (a title, an artist, a film or a kind of item): every item the "
+            "results page lists (24 a page) with its name, artist, format (vinyl, CD, 4K Ultra HD "
+            "Blu-ray, merchandise), price, availability, release date where the card shows one, "
+            "the countries it ships to and the offer badge as shown, sorted by relevance, price, "
+            f"release date or best sellers. {_HMV_STORE} {_HMV_SITE} Returns store, country, "
+            f"currency, site, query, {_HMV_LISTING_FIELDS}. {_HMV_PRICES} Where the site opens an "
+            "artist page for a keyword, the answer is that page's list, with page_type artist. A "
+            "search that matches nothing is an empty answer (charged); a page past the last is a "
+            f"charged 404. {_HMV_MARKET} {_HMV_TIME} {_HMV_CREDITS}"
+        ),
+        params=(
+            _req(
+                "query",
+                "Keywords, as typed in the site's search box: a title, an artist, a film or a kind "
+                "of item (e.g. star wars; up to 150 characters).",
+            ),
+            *_HMV_LISTING,
+        ),
+        credits=1,
+        min_timeout=45.0,
+    ),
+    Endpoint(
+        key="hmv_category",
+        namespace="hmv",
+        method="category",
+        http="POST",
+        path="/api/v1/hmv/category",
+        summary=(
+            "One HMV listing page by its path or link (an artist page such as artists/oasis, the "
+            "music pre-orders list, a promotion list): the items it lists with the same fields as "
+            "search, sorted by relevance, price, release date or best sellers. "
+            f"{_HMV_STORE} {_HMV_SITE} Returns store, country, currency, site, "
+            f"{_HMV_LISTING_FIELDS}. {_HMV_PRICES} A path without a product list, or a page past "
+            f"the last, is a charged 404. {_HMV_MARKET} {_HMV_TIME} {_HMV_CREDITS}"
+        ),
+        params=(
+            Param(
+                "category",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A listing path as the site's links name it after /store/ (e.g. "
+                    "artists/taylor-swift, music/all-music-pre-orders, promotions/colouredvinyl). "
+                    "Send category or url."
+                ),
+            ),
+            _str(
+                "url",
+                "An HMV listing link (an artist page, a pre-orders or promotion list), e.g. "
+                "https://hmv.com/store/artists/oasis. Send category or url.",
+            ),
+            *_HMV_LISTING,
+        ),
+        one_of=(("category", "url"),),
+        credits=1,
+        min_timeout=45.0,
+    ),
+    Endpoint(
+        key="hmv_product",
+        namespace="hmv",
+        method="product",
+        http="POST",
+        path="/api/v1/hmv/product",
+        summary=(
+            "One HMV item by link or path: name, artist, format, the price and offer badge as "
+            "shown, availability and release date (pre-orders included), the countries it ships "
+            "to, barcode, the Details list (category, studio or label, certification, region, "
+            "duration, extras), the alternative formats with their prices, the track listing by "
+            f"disc, and images. {_HMV_STORE} {_HMV_SITE} Returns store, country, currency, site, "
+            "product_id, sku_number, name, artist, url, department, format, price, availability, "
+            "release_date, release_date_label, ships_to, promotion, was_price, barcode, details "
+            "[{name, value}], alternative_formats [{format, price, url}], track_listing [{disc, "
+            f"tracks [{{number, title, artist}}]}}], images, notes. {_HMV_PRICES} Review texts "
+            f"are not returned. An unknown item is a charged 404. {_HMV_MARKET} {_HMV_TIME} "
+            f"{_HMV_CREDITS}"
+        ),
+        params=(
+            Param(
+                "url",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "An HMV product link as items[].url gives it, e.g. "
+                    "https://hmv.com/store/music/vinyl/knebworth-1996. Send url or path."
+                ),
+            ),
+            _str(
+                "path",
+                "The product link's path after /store/ (department, format, name), e.g. "
+                "music/vinyl/knebworth-1996. Send url or path.",
+            ),
+        ),
+        one_of=(("url", "path"),),
+        credits=1,
+        min_timeout=45.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -101279,6 +101428,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_WATERSTONES_ENDPOINTS,
     *_THEWORKS_ENDPOINTS,
     *_VIDAXL_ENDPOINTS,
+    *_HMV_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -108408,6 +108558,7 @@ NAMESPACES: tuple[str, ...] = (
     "waterstones",
     "theworks",
     "vidaxl",
+    "hmv",
 )
 
 

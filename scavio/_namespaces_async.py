@@ -324,6 +324,7 @@ __all__ = [
     "_AsyncWaterstonesNamespace",
     "_AsyncTheworksNamespace",
     "_AsyncVidaxlNamespace",
+    "_AsyncHmvNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -55577,3 +55578,69 @@ class _AsyncVidaxlNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("vidaxl_product", {"ean": ean, "url": url, "country": country}, extra)
+
+class _AsyncHmvNamespace:
+    """HMV (hmv.com, the UK music, film and pop-culture retailer): search, category and product endpoints; one page of 24 items (up to 500 pages) for keywords (a title, an artist, a film or a kind of item) or a listing by path or link (an artist page, the pre-orders list, a promotion list), sorted by relevance, price, release date or best sellers, with each item's name, artist, format, price, availability, release date, the countries it ships to and the offer badge as shown; one item by link or path with the price and offer badge as shown, availability and release date (pre-orders included), barcode, the Details list, the alternative formats with their prices, the track listing by disc and images. Review texts are not returned. One market: the United Kingdom, prices in GBP. Savings are never computed. 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: str,
+        *,
+        page: Optional[int] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "release_date", "best_sellers"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search HMV by keywords (a title, an artist, a film or a kind of item): every item the results page lists (24 a page) with its name, artist, format (vinyl, CD, 4K Ultra HD Blu-ray, merchandise), price, availability, release date where the card shows one, the countries it ships to and the offer badge as shown, sorted by relevance, price, release date or best sellers. HMV (hmv.com, the UK music, film and pop-culture retailer), prices in GBP. Scavio fetches the public page on request. Returns store, country, currency, site, query, page_type, name, category, url, page, per_page, sort, total, pages, count, has_next_page, items [{product_id, sku_number, name, artist, url, department, format, release_date, release_date_label, image, price, availability, stock_label, ships_to, promotion {label, url}, was_price}], notes. Prices are as shown on hmv.com: the price, the offer badge the site prints and the "Was" price where the badge shows one. Savings are never computed. Where the site opens an artist page for a keyword, the answer is that page's list, with page_type artist. A search that matches nothing is an empty answer (charged); a page past the last is a charged 404. One market: the United Kingdom, prices in GBP. Usually 3 to 9 s; allow 45 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, as typed in the site's search box: a title, an artist, a film or a kind of item (e.g. star wars; up to 150 characters).
+            page: 1 (the default) to 500; 24 items a page.
+            sort: One of relevance, price_asc, price_desc, release_date, best_sellers (default relevance, the site's own order).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("hmv_search", {"query": query, "page": page, "sort": sort}, extra)
+
+    async def category(
+        self,
+        category: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        page: Optional[int] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "release_date", "best_sellers"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One HMV listing page by its path or link (an artist page such as artists/oasis, the music pre-orders list, a promotion list): the items it lists with the same fields as search, sorted by relevance, price, release date or best sellers. HMV (hmv.com, the UK music, film and pop-culture retailer), prices in GBP. Scavio fetches the public page on request. Returns store, country, currency, site, page_type, name, category, url, page, per_page, sort, total, pages, count, has_next_page, items [{product_id, sku_number, name, artist, url, department, format, release_date, release_date_label, image, price, availability, stock_label, ships_to, promotion {label, url}, was_price}], notes. Prices are as shown on hmv.com: the price, the offer badge the site prints and the "Was" price where the badge shows one. Savings are never computed. A path without a product list, or a page past the last, is a charged 404. One market: the United Kingdom, prices in GBP. Usually 3 to 9 s; allow 45 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A listing path as the site's links name it after /store/ (e.g. artists/taylor-swift, music/all-music-pre-orders, promotions/colouredvinyl). Send category or url.
+            url: An HMV listing link (an artist page, a pre-orders or promotion list), e.g. https://hmv.com/store/artists/oasis. Send category or url.
+            page: 1 (the default) to 500; 24 items a page.
+            sort: One of relevance, price_asc, price_desc, release_date, best_sellers (default relevance, the site's own order).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("hmv_category", {"category": category, "url": url, "page": page, "sort": sort}, extra)
+
+    async def product(
+        self,
+        url: Optional[str] = None,
+        *,
+        path: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One HMV item by link or path: name, artist, format, the price and offer badge as shown, availability and release date (pre-orders included), the countries it ships to, barcode, the Details list (category, studio or label, certification, region, duration, extras), the alternative formats with their prices, the track listing by disc, and images. HMV (hmv.com, the UK music, film and pop-culture retailer), prices in GBP. Scavio fetches the public page on request. Returns store, country, currency, site, product_id, sku_number, name, artist, url, department, format, price, availability, release_date, release_date_label, ships_to, promotion, was_price, barcode, details [{name, value}], alternative_formats [{format, price, url}], track_listing [{disc, tracks [{number, title, artist}]}], images, notes. Prices are as shown on hmv.com: the price, the offer badge the site prints and the "Was" price where the badge shows one. Savings are never computed. Review texts are not returned. An unknown item is a charged 404. One market: the United Kingdom, prices in GBP. Usually 3 to 9 s; allow 45 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: An HMV product link as items[].url gives it, e.g. https://hmv.com/store/music/vinyl/knebworth-1996. Send url or path.
+            path: The product link's path after /store/ (department, format, name), e.g. music/vinyl/knebworth-1996. Send url or path.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("hmv_product", {"url": url, "path": path}, extra)
