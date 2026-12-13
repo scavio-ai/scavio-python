@@ -311,6 +311,7 @@ __all__ = [
     "_AsyncCanadacomputersNamespace",
     "_AsyncUbiquitiNamespace",
     "_AsyncSparkfunNamespace",
+    "_AsyncPishopNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -54670,3 +54671,77 @@ class _AsyncSparkfunNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("sparkfun_product", {"slug": slug, "url": url, "country": country}, extra)
+
+class _AsyncPishopNamespace:
+    """PiShop (PiShop's own online stores for Raspberry Pi boards, kits and accessories): search, category and product endpoints; one page of the store's own search or of a category by path or link, 20 items a page in its own sorts, narrowed to items in stock, one brand or (search) one category, with PiShop's total and page count for a search and the category path for a category; one product page by slug or link with its ids, the exact units shown as available, stock flags, Essential extras add-ons, spec lists and the reviews the page shows. Two stores: us (USD, default) and ca (CAD); prices and stock as shown by PiShop. 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: str,
+        *,
+        page: Optional[int] = None,
+        sort: Optional[Literal["relevance", "featured", "newest", "bestselling", "name_asc", "name_desc", "rating", "price_asc", "price_desc"]] = None,
+        filters: Optional[Union[str, list[str]]] = None,
+        country: Optional[Literal["us", "ca"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One page of PiShop's own store search for some words (Raspberry Pi boards, Pico, Compute Modules, HATs, kits, displays, cases, power supplies and other maker parts), in its relevance order or by name, price, newest, best selling or review rating, narrowed to items in stock, one brand or one category, with PiShop's total and page count. Two PiShop stores: us (www.pishop.us, USD, default) and ca (www.pishop.ca, CAD), each with its own products, ids, categories, prices and stock. Scavio fetches the public page on request. Returns store, country, currency, site, query, no_match, sort, filters, page, pages, per_page, total, count, has_next_page, items [{id, name, slug, url, price, regular_price, summary, availability, has_add_ons}], facets [{id, name, more, values [{id, name, selected}]}], sorts, notes. Prices are as shown by PiShop, before tax: the price and the struck price it shows next to a sale price. Savings are never computed. availability is in_stock or out_of_stock as each listing shows it; has_add_ons marks an item listed with options to choose. total is PiShop's own count and can include products it does not list. Words PiShop matches nothing for answer no_match true with no items. Usually 2 to 15 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search words, as typed in PiShop's own store search (e.g. raspberry pi 5, pico 2 w, compute module 5, nvme hat, SC1432).
+            page: Page number (default 1, up to 100); 20 items a page.
+            sort: One of relevance, featured, newest, bestselling, name_asc, name_desc, rating, price_asc, price_desc (default relevance): the sorts of PiShop's own sort menu.
+            filters: Up to 3 filter ids as facets[].values[].id gives them (a list or comma-separated): in_stock=1 (items PiShop lists as in stock), one brand (e.g. brand=38) and one category (e.g. category=24).
+            country: The PiShop store to read: us (www.pishop.us, prices in USD, default) or ca (www.pishop.ca, prices in CAD). A store link sent as url or category sets it.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("pishop_search", {"query": query, "page": page, "sort": sort, "filters": filters, "country": country}, extra)
+
+    async def category(
+        self,
+        category: str,
+        *,
+        page: Optional[int] = None,
+        sort: Optional[Literal["featured", "newest", "bestselling", "name_asc", "name_desc", "rating", "price_asc", "price_desc"]] = None,
+        filters: Optional[Union[str, list[str]]] = None,
+        country: Optional[Literal["us", "ca"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One page of a PiShop store category (e.g. raspberry-pi/pi-boards, power, power/power-supplies) by its path or link, in the category's own order or the same sorts as search, narrowed to items in stock or one brand, with the category name, its path and whether a further page exists. Two PiShop stores: us (www.pishop.us, USD, default) and ca (www.pishop.ca, CAD), each with its own products, ids, categories, prices and stock. Scavio fetches the public page on request. Returns store, country, currency, site, category, name, url, sort, filters, page, pages, per_page, total, count, has_next_page, items [{id, name, slug, url, price, regular_price, summary, availability, has_add_ons}], facets [{id, name, more, values [{id, name, selected}]}], sorts, breadcrumb [{name, path}], notes. Prices are as shown by PiShop, before tax: the price and the struck price it shows next to a sale price. Savings are never computed. availability is in_stock or out_of_stock as each listing shows it; has_add_ons marks an item listed with options to choose. PiShop shows no total for a category (total and pages are null; has_next_page says whether a further page exists). An unknown category is a charged 404. Usually 2 to 15 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A category path as breadcrumb[].path gives it (e.g. power, raspberry-pi/pi-boards, power/power-supplies) or a PiShop category link such as https://www.pishop.us/product-category/power/. Each store has its own category paths.
+            page: Page number (default 1, up to 100); 20 items a page.
+            sort: One of featured, newest, bestselling, name_asc, name_desc, rating, price_asc, price_desc; leave it out for the category's own default order.
+            filters: Up to 2 filter ids as facets[].values[].id gives them (a list or comma-separated): in_stock=1 (items PiShop lists as in stock) and one brand (e.g. brand=38).
+            country: The PiShop store to read: us (www.pishop.us, prices in USD, default) or ca (www.pishop.ca, prices in CAD). A store link sent as url or category sets it.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("pishop_category", {"category": category, "page": page, "sort": sort, "filters": filters, "country": country}, extra)
+
+    async def product(
+        self,
+        slug: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us", "ca"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One PiShop product page by its link or slug: name, product id, SKU, MPN, UPC and GTIN where given, brand, condition, model, price, the struck price next to a sale price, the exact units shown as available to sell and on hand, the in-stock and purchasable flags, the stock wording and backorder figures, the Essential extras add-ons with their ids, SKUs and in-stock flags, the description's opening paragraph and spec lists, the category path, and the star rating, review count and reviews the page shows. Two PiShop stores: us (www.pishop.us, USD, default) and ca (www.pishop.ca, CAD), each with its own products, ids, categories, prices and stock. Scavio fetches the public page on request. Returns store, country, currency, site, id, sku, mpn, upc, gtin, name, slug, url, brand, condition, details [{name, value}], summary, features, price, regular_price, retail_price, stock, on_hand, in_stock, stock_label, purchasable, backorder_units, unlimited_backorder, add_ons [{name, product_id, sku, in_stock}], breadcrumb [{name, path}], rating_stars, review_count, reviews [{rating, title, date, text}], notes. Prices are as shown by PiShop on the product page, before tax. Savings are never computed. Reviewer names are never returned. Images are not returned. An unknown product is a charged 404. Usually 2 to 15 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            slug: A PiShop product page name as items[].slug gives it (the part of the link after /product/, e.g. raspberry-pi-5-8gb). Send slug or url.
+            url: A PiShop product link as items[].url gives it, e.g. https://www.pishop.us/product/raspberry-pi-5-8gb/. Send slug or url.
+            country: The PiShop store to read: us (www.pishop.us, prices in USD, default) or ca (www.pishop.ca, prices in CAD). A store link sent as url or category sets it.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("pishop_product", {"slug": slug, "url": url, "country": country}, extra)

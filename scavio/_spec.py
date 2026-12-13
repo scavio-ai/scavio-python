@@ -81249,6 +81249,190 @@ _SPARKFUN_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-13: PiShop (PiShop's own online stores for Raspberry Pi boards, kits and accessories; us USD, ca CAD) ======
+# From backend src/routes/pishop.ts (each OpenAPI description is the summary and each schema field description the
+# param doc; the credit sentence is the generated one), the backend PiShop input module (input rules and limits: two
+# stores, country us (default, www.pishop.us, USD) or ca (www.pishop.ca, CAD), a store link sent as url or category
+# sets the store (PS_MARKETS); page 1 to 100 (PS_MAX_PAGE), 20 items a page (PS_PAGE_SIZE); search sorts relevance
+# (default), featured, newest, bestselling, name_asc, name_desc, rating, price_asc, price_desc (PS_SEARCH_SORTS);
+# category sorts the same without relevance, left out = the category's own default order (PS_CATEGORY_SORTS); up to 3
+# filter ids (PS_MAX_FILTERS): one category (search only), one brand, in_stock=1, a list or comma-separated; category
+# takes a path or a category link; product takes url or slug), the service notes (prices as shown before tax, savings
+# never computed; listing availability in_stock / out_of_stock as each listing shows it; a category shows no total;
+# exact units shown as available on the product page; reviewer names and images never returned) and
+# src/lib/credit-costs.ts: 1 credit per call on every endpoint. search needs query and category needs category (both
+# positional); product takes slug (positional) or url. One backend time const: TIME "Usually 2 to 15 s; allow 60 s."
+# (every endpoint: floor 60 s). The module prefix is _PISHOP_ (no other name in the spec starts with it).
+
+_PISHOP_SITE = "Scavio fetches the public page on request."
+_PISHOP_MARKET = (
+    "Two PiShop stores: us (www.pishop.us, USD, default) and ca (www.pishop.ca, CAD), each with "
+    "its own products, ids, categories, prices and stock."
+)
+_PISHOP_CREDITS = "Failed calls and refused inputs are not charged; a not-found is charged."
+_PISHOP_TIME = "Usually 2 to 15 s; allow 60 s."
+_PISHOP_PRICES = (
+    "Prices are as shown by PiShop, before tax: the price and the struck price it shows next to a "
+    "sale price. Savings are never computed."
+)
+_PISHOP_LISTING_FIELDS = (
+    "sort, filters, page, pages, per_page, total, count, has_next_page, items [{id, name, slug, "
+    "url, price, regular_price, summary, availability, has_add_ons}], facets [{id, name, more, "
+    "values [{id, name, selected}]}], sorts"
+)
+_PISHOP_AVAILABILITY = (
+    "availability is in_stock or out_of_stock as each listing shows it; has_add_ons marks an item "
+    "listed with options to choose."
+)
+_PISHOP_SORT_ORDERS = (
+    "featured",
+    "newest",
+    "bestselling",
+    "name_asc",
+    "name_desc",
+    "rating",
+    "price_asc",
+    "price_desc",
+)
+_PISHOP_COUNTRY = _lit(
+    "country",
+    ("us", "ca"),
+    "The PiShop store to read: us (www.pishop.us, prices in USD, default) or ca (www.pishop.ca, "
+    "prices in CAD). A store link sent as url or category sets it.",
+)
+
+
+def _pishop_listing_params(
+    sorts: Sequence[str], sort_doc: str, filters_doc: str
+) -> tuple[Param, ...]:
+    return (
+        _int("page", "Page number (default 1, up to 100); 20 items a page."),
+        _lit("sort", sorts, sort_doc),
+        _str_or_list("filters", filters_doc),
+        _PISHOP_COUNTRY,
+    )
+
+
+_PISHOP_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="pishop_search",
+        namespace="pishop",
+        method="search",
+        http="POST",
+        path="/api/v1/pishop/search",
+        summary=(
+            "One page of PiShop's own store search for some words (Raspberry Pi boards, Pico, "
+            "Compute Modules, HATs, kits, displays, cases, power supplies and other maker parts), "
+            "in its relevance order or by name, price, newest, best selling or review rating, "
+            "narrowed to items in stock, one brand or one category, with PiShop's total and page "
+            f"count. {_PISHOP_MARKET} {_PISHOP_SITE} Returns store, country, currency, site, query, "
+            f"no_match, {_PISHOP_LISTING_FIELDS}, notes. {_PISHOP_PRICES} {_PISHOP_AVAILABILITY} "
+            "total is PiShop's own count and can include products it does not list. Words PiShop "
+            f"matches nothing for answer no_match true with no items. {_PISHOP_TIME} "
+            f"{_PISHOP_CREDITS}"
+        ),
+        params=(
+            _req(
+                "query",
+                "Search words, as typed in PiShop's own store search (e.g. raspberry pi 5, pico 2 "
+                "w, compute module 5, nvme hat, SC1432).",
+            ),
+            *_pishop_listing_params(
+                ("relevance", *_PISHOP_SORT_ORDERS),
+                "One of relevance, featured, newest, bestselling, name_asc, name_desc, rating, "
+                "price_asc, price_desc (default relevance): the sorts of PiShop's own sort menu.",
+                "Up to 3 filter ids as facets[].values[].id gives them (a list or "
+                "comma-separated): in_stock=1 (items PiShop lists as in stock), one brand (e.g. "
+                "brand=38) and one category (e.g. category=24).",
+            ),
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="pishop_category",
+        namespace="pishop",
+        method="category",
+        http="POST",
+        path="/api/v1/pishop/category",
+        summary=(
+            "One page of a PiShop store category (e.g. raspberry-pi/pi-boards, power, "
+            "power/power-supplies) by its path or link, in the category's own order or the same "
+            "sorts as search, narrowed to items in stock or one brand, with the category name, "
+            f"its path and whether a further page exists. {_PISHOP_MARKET} {_PISHOP_SITE} Returns "
+            f"store, country, currency, site, category, name, url, {_PISHOP_LISTING_FIELDS}, "
+            f"breadcrumb [{{name, path}}], notes. {_PISHOP_PRICES} {_PISHOP_AVAILABILITY} PiShop "
+            "shows no total for a category (total and pages are null; has_next_page says whether "
+            f"a further page exists). An unknown category is a charged 404. {_PISHOP_TIME} "
+            f"{_PISHOP_CREDITS}"
+        ),
+        params=(
+            _req(
+                "category",
+                "A category path as breadcrumb[].path gives it (e.g. power, "
+                "raspberry-pi/pi-boards, power/power-supplies) or a PiShop category link such as "
+                "https://www.pishop.us/product-category/power/. Each store has its own category "
+                "paths.",
+            ),
+            *_pishop_listing_params(
+                _PISHOP_SORT_ORDERS,
+                "One of featured, newest, bestselling, name_asc, name_desc, rating, price_asc, "
+                "price_desc; leave it out for the category's own default order.",
+                "Up to 2 filter ids as facets[].values[].id gives them (a list or "
+                "comma-separated): in_stock=1 (items PiShop lists as in stock) and one brand (e.g. "
+                "brand=38).",
+            ),
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="pishop_product",
+        namespace="pishop",
+        method="product",
+        http="POST",
+        path="/api/v1/pishop/product",
+        summary=(
+            "One PiShop product page by its link or slug: name, product id, SKU, MPN, UPC and "
+            "GTIN where given, brand, condition, model, price, the struck price next to a sale "
+            "price, the exact units shown as available to sell and on hand, the in-stock and "
+            "purchasable flags, the stock wording and backorder figures, the Essential extras "
+            "add-ons with their ids, SKUs and in-stock flags, the description's opening paragraph "
+            "and spec lists, the category path, and the star rating, review count and reviews the "
+            f"page shows. {_PISHOP_MARKET} {_PISHOP_SITE} Returns store, country, currency, site, "
+            "id, sku, mpn, upc, gtin, name, slug, url, brand, condition, details [{name, value}], "
+            "summary, features, price, regular_price, retail_price, stock, on_hand, in_stock, "
+            "stock_label, purchasable, backorder_units, unlimited_backorder, add_ons [{name, "
+            "product_id, sku, in_stock}], breadcrumb [{name, path}], rating_stars, review_count, "
+            "reviews [{rating, title, date, text}], notes. Prices are as shown by PiShop on the "
+            "product page, before tax. Savings are never computed. Reviewer names are never "
+            f"returned. Images are not returned. An unknown product is a charged 404. "
+            f"{_PISHOP_TIME} {_PISHOP_CREDITS}"
+        ),
+        params=(
+            Param(
+                "slug",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A PiShop product page name as items[].slug gives it (the part of the link "
+                    "after /product/, e.g. raspberry-pi-5-8gb). Send slug or url."
+                ),
+            ),
+            _str(
+                "url",
+                "A PiShop product link as items[].url gives it, e.g. "
+                "https://www.pishop.us/product/raspberry-pi-5-8gb/. Send slug or url.",
+            ),
+            _PISHOP_COUNTRY,
+        ),
+        one_of=(("slug", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -99000,6 +99184,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_CANADACOMPUTERS_ENDPOINTS,
     *_UBIQUITI_ENDPOINTS,
     *_SPARKFUN_ENDPOINTS,
+    *_PISHOP_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -106116,6 +106301,7 @@ NAMESPACES: tuple[str, ...] = (
     "canadacomputers",
     "ubiquiti",
     "sparkfun",
+    "pishop",
 )
 
 

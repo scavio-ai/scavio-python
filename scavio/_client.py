@@ -210,6 +210,7 @@ from ._namespaces_sync import (
     _PetsmartNamespace,
     _PetzNamespace,
     _PichauNamespace,
+    _PishopNamespace,
     _PlaystationdirectNamespace,
     _PokemoncenterNamespace,
     _PoshmarkNamespace,
@@ -673,6 +674,7 @@ class ScavioClient:
         self.canadacomputers = _CanadacomputersNamespace(self)
         self.ubiquiti = _UbiquitiNamespace(self)
         self.sparkfun = _SparkfunNamespace(self)
+        self.pishop = _PishopNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

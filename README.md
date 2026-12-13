@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 319 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, SparkFun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 320 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, SparkFun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 319 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 320 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -246,6 +246,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Canada Computers Store Search, Categories and Products, Canada (3 endpoints) | Yes | No | No | No |
 | Ubiquiti Store Search, Categories and Products, 10 Regional Stores (3 endpoints) | Yes | No | No | No |
 | SparkFun Store Search, Categories and Products, US (3 endpoints) | Yes | No | No | No |
+| PiShop Store Search, Categories and Products, US and Canada (3 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -17400,6 +17401,97 @@ $11.95, In stock, ordered one at a time, with 8 features and specs, a
 datasheet and 3 images. Failed calls and refused inputs are not
 charged; a not-found is charged.
 
+### 274. Electronics -- PiShop store search, categories and products
+
+PiShop's own online stores for Raspberry Pi boards, kits and
+accessories. Scavio fetches the public page on request. Two stores:
+`country` `us` (www.pishop.us, USD, the default) or `ca` (www.pishop.ca,
+CAD), each with its own products, ids, category paths, prices and
+stock; a store link sent as `url` or `category` sets the store (there
+is no `language`). `search` takes words as typed in PiShop's own store
+search (`query`, e.g. `raspberry pi 5`, `pico 2 w`, `nvme hat` or a part
+number such as `SC1432`); `category` takes a category path as
+`breadcrumb[].path` gives it (e.g. `raspberry-pi/pi-boards`, `power`,
+`power/power-supplies`) or a category link. Both give one page of up to
+20 items (`page` 1 to 100) in PiShop's own sorts (`relevance` for
+`search`, the default; `featured`, `newest`, `bestselling`, `name_asc`,
+`name_desc`, `rating`, `price_asc` or `price_desc`; leave `sort` out on
+`category` for the category's own default order), narrowed by filter
+ids from `facets[].values[].id` (`filters`, a list or comma-separated:
+`in_stock=1`, one brand such as `brand=38` and, in `search` only, one
+category such as `category=24`). `search` answers PiShop's total and
+page count (the total is PiShop's own count and can include products it
+does not list) and `no_match` true with no items when nothing matches
+(charged); `category` answers the category name, its breadcrumb and
+`has_next_page` (PiShop shows no total for a category, so `total` and
+`pages` are null), and an unknown category is a charged 404. Each item
+has its product id, name, slug, link, the price, the struck price next
+to a sale price, a short description, `availability` (`in_stock` or
+`out_of_stock` as the listing shows it) and `has_add_ons` (listed with
+options to choose). `product` takes a slug (`items[].slug`, e.g.
+`raspberry-pi-5-8gb`) or a link (`url`, `items[].url`) and gives the
+product id, SKU, MPN, UPC / GTIN where given, brand, condition, details
+(e.g. Model), the opening paragraph and spec lists of the description,
+the price, the struck regular price and a retail price where shown, the
+units shown as available to sell (`stock`) and on hand (`on_hand`), the
+in-stock and purchasable flags, the stock wording shown
+(`stock_label`), backorder figures, the Essential extras add-ons with
+their own product id, SKU and in-stock flag, the category path, and the
+star rating, review count and reviews the page shows (rating, title,
+date, text; reviewer names are never returned); an unknown product is a
+charged 404. Prices are as shown by PiShop, before tax; savings are
+never computed. Not offered: images, reviews beyond the product page,
+multi-brand or spec filters, brand pages, other countries and ordering.
+Namespace `pishop`, 3 endpoints: `search`, `category`, `product`.
+Credits: 1 per call. Calls usually take 2 to 15 s (the request timeout
+is raised to at least 60s on every `pishop` endpoint); a longer timeout
+is never lowered. PiShop and Raspberry Pi are trademarks of their
+owners; Scavio is not affiliated with PiShop or Raspberry Pi. See the
+[PiShop API
+page](https://scavio.dev/pishop-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/pishop-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+ps = client.pishop
+boards = ps.search("raspberry pi 5")["data"]
+print(boards["total"], boards["pages"], boards["count"], boards["no_match"])
+for item in boards["items"]:
+    print(item["id"], item["name"], item["price"], item["regular_price"], item["availability"])
+for facet in boards["facets"]:
+    print(facet["id"], facet["more"], [(v["id"], v["name"]) for v in facet["values"]])
+in_stock = ps.search("raspberry pi 5", filters=["in_stock=1"], sort="price_asc")["data"]
+print(in_stock["filters"], in_stock["total"], [i["name"] for i in in_stock["items"]])
+pi_boards = ps.category("raspberry-pi/pi-boards")["data"]
+print(pi_boards["name"], pi_boards["sort"], pi_boards["count"], pi_boards["has_next_page"])
+print([(b["name"], b["path"]) for b in pi_boards["breadcrumb"]])
+canada = ps.category("raspberry-pi/pi-boards", country="ca", sort="newest", page=2)["data"]
+print(canada["currency"], canada["page"], canada["has_next_page"])
+pi5 = ps.product("raspberry-pi-5-8gb")["data"]
+print(pi5["sku"], pi5["mpn"], pi5["brand"], pi5["price"], pi5["regular_price"])
+print(pi5["stock"], pi5["on_hand"], pi5["in_stock"], pi5["stock_label"], pi5["purchasable"])
+print([(a["name"], a["sku"], a["in_stock"]) for a in pi5["add_ons"]])
+print(pi5["rating_stars"], pi5["review_count"], len(pi5["reviews"]), len(pi5["features"]))
+```
+
+Captured on December 13, 2026 (US store, USD): the search `raspberry pi
+5` had PiShop's total of 419 over 21 pages and answered 20 items from
+$10.95 to $385 (10 in stock, 10 out of stock; 3 with options to
+choose), the Raspberry Pi 5/4GB first at $110, out of stock, then the
+Raspberry Pi 5/8GB at $175, in stock, with 3 filters (Category,
+Brand, Availability). The category `raspberry-pi/pi-boards` (Raspberry
+Pi Boards, under Raspberry Pi) answered 20 items from $5.95 to $195 in
+its own `featured` order (19 in stock, 1 out of stock), no total and
+`has_next_page` true, with a brand filter of 9 brands and the in-stock
+filter. The product `raspberry-pi-5-8gb` (SKU 8GB-9028, MPN SC1432,
+brand Raspberry Pi, condition New) read $175 with 1,173 units shown as
+available and 1,173 on hand, IN STOCK, with 31 spec lines, 6
+Essential extras (5 in stock), a 5-star rating and 2 reviews. Failed
+calls and refused inputs are not charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -17760,6 +17852,7 @@ Scavio works with popular AI/LLM frameworks:
 | Canada Computers (`canadacomputers`) | `search`, `category`, `product`; Canada Computers & Electronics' own online store (PC components, graphics cards, laptops, monitors, networking): Canada only, CAD, `language` `en` (default) or `fr`, `country` optional (`ca` only); prices as shown by Canada Computers to a visitor who is not signed in, the price, the struck regular price and the saving it shows, savings never computed, member deal prices flagged, never returned; `search` by `query` (optional `category` path from `categories[].value`) and `category` by id (`categories[].id`, e.g. `914`, `1291`) or category link: 12 items a page (`page` 1 to 500) with the total and page count, `sort` `best_match` (default), `best_selling`, `best_rating`, `price_asc`, `price_desc` or `most_reviews`, up to 8 `filters` from `facets[].values[].id` (several values of one filter match any of them; in stock at a store is a filter), `price_min` / `price_max` in CAD, every facet with its counts and price-band counts, `no_match` true when nothing matches; each item with id, item code, name, link, price, regular price, saving and percentage, in-store reduction, clearance, open box, member deal flag, promotion, coupon, free shipping, rating and count and the online / in-store availability messages as shown; `product` by `url` (`items[].url`; language read from the link) or `id`: price with saving and sale end, open box or new listing of the same item, protection plans, specs, warranty, rating with star distribution and the units shown online and at each store (code, province, address, today's and tomorrow's hours; `units_shown` exactly as shown, e.g. `10+`); unknown category or id = charged 404; 180 s timeout floor; no review texts, member prices, delivery estimates, other countries or ordering | 1 each |
 | Ubiquiti Store (`ubiquiti`) | `search`, `category`, `product`; Ubiquiti's own online store (UniFi Wi-Fi, switching, cloud gateways, cameras, door access, accessories): `country` `us` (the default, USD), `ca` (CAD), `uk` (GBP), `eu` (EUR), `jp` (JPY), `br` (BRL), `mx` (MXN), `sg` (SGD), `tw` (TWD) or `me` (AED), each its own store and prices; `language` `en` everywhere, also `ja` (`jp`), `pt` (`br`), `es` (`mx`) and `zh` (`tw`), the default in those four; prices as shown on the Ubiquiti Store to a visitor who is not signed in: the price, the price with the store's surcharges included and the surcharge types it names (e.g. Memory, Tariff), the struck regular price where shown, the store's tax flags; savings and surcharge amounts never computed; `search` by `query` (a model, SKU or product words; exact model or SKU first) over every product of the seven top-level categories or, with `category` (slug or category link), of that category or section: up to `limit` items (default 50, at most 100), `total`, `products_searched`, matches per category, `no_match` true when nothing matches; `category` by slug (`all-wifi`, `all-switching`, `all-cloud-gateways`, ..., or a section such as `wifi-flagship`) or category link: every product in the store's order with its sections and their counts; each item with slug, title, SKU, collection, section, status (`available`, `sold_out`, `coming_soon`), prices, surcharge types, feature tags, headline specs and every variant with its prices, status, sold-out time and back-in-stock date as shown and quantity offers; coming-soon items have null prices; `product` by `slug` or `url` (store and language read from the link): options, variants, full spec sheet, documents, datasheet, UI Care add-on prices, accessories, linked products, the other regional stores that list it and images; an old slug answers the current slug with a note; unknown category or slug = charged 404; 60 s timeout floor; no reviews, units in stock or store stock, required products, bundle discounts or ordering | `search` 2 (whole store), 1 with `category`; `category` 1; `product` 1 |
 | SparkFun (`sparkfun`) | `search`, `category`, `product`; SparkFun Electronics' own online store (development boards, sensors, GNSS / RTK, kits, parts): one US store, USD, `country` optional (`us` only), no `language`; prices as shown by SparkFun, the price, the struck regular price next to a special price and the lowest quantity price shown ("As low as"), savings never computed; `search` by `query` and `category` by path (`subcategories[].path`, e.g. `gnss`, `sensors/environmental-sensors/temperature`) or category link: one page of 24 items (`per_page` 12, 24, 36 or 48; `page` 1 to 200) with the exact total and page count, `sort` `relevance` (search default) or `position` (category default), `name_asc`, `name_desc`, `price_asc`, `price_desc`, `newest` or `oldest`, up to 8 `filters` from `facets[].values[].id` (several values of one filter match any of them), every facet with its counts, `no_match` true when nothing matches (charged); `category` adds the breadcrumb and subcategories with counts; each item with product id, SKU, name, slug, link, image, price, regular price, as-low-as quantity price and the stock label as shown (`In stock`, `Backorder`, `Discontinued`); `product` by `slug` (`items[].slug`) or `url`: summary, quantity price breaks (e.g. 10+, 25+, 100+ as shown), order step, stock label, retired flag and store notices (retired: every price null), category path, Features & Specs list, documents, images and videos; unknown category or product = charged 404; 60 s timeout floor; no stock counts, reviews, recommended products, search suggestions, other countries or ordering | 1 each |
+| PiShop (`pishop`) | `search`, `category`, `product`; PiShop's own online stores (Raspberry Pi boards, kits and accessories): `country` `us` (www.pishop.us, USD, the default) or `ca` (www.pishop.ca, CAD), each with its own products, ids, category paths, prices and stock, a store link sets the store, no `language`; prices as shown by PiShop, before tax: the price and the struck price next to a sale price (product: also a retail price where shown), savings never computed; `search` by `query` and `category` by path (`breadcrumb[].path`, e.g. `raspberry-pi/pi-boards`, `power/power-supplies`) or category link: one page of up to 20 items (`page` 1 to 100), `sort` `relevance` (search default), `featured`, `newest`, `bestselling`, `name_asc`, `name_desc`, `rating`, `price_asc` or `price_desc` (category: left out = the category's own order), `filters` from `facets[].values[].id` (`in_stock=1`, one brand, one category in search only); `search` answers PiShop's total (its own count, can include products it does not list) and page count, `no_match` true when nothing matches (charged); `category` answers the name, breadcrumb and `has_next_page` (no total); each item with product id, name, slug, link, price, struck price, short description, `availability` (`in_stock` / `out_of_stock` as listed) and `has_add_ons`; `product` by `slug` (`items[].slug`) or `url`: SKU, MPN, UPC / GTIN, brand, condition, details, summary, spec lists, the units shown as available (`stock`) and on hand, in-stock and purchasable flags, stock wording, backorder figures, Essential extras add-ons (id, SKU, in-stock flag), category path, star rating, review count and the reviews the page shows (no reviewer names); unknown category or product = charged 404; 60 s timeout floor; no images, reviews beyond the page, multi-brand or spec filters, brand pages, other countries or ordering | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -17853,6 +17946,21 @@ for field-level details.
   documents, images and videos. Prices and stock labels as shown by
   SparkFun; no stock counts. The request timeout is raised to at least
   60s on every `sparkfun` endpoint.
+- **New namespace** (sync and async), 3 endpoints: `pishop`
+  (PiShop: search, category, product; 1 credit each). PiShop's own
+  online stores for Raspberry Pi boards, kits and accessories: `country`
+  `us` (USD, the default) or `ca` (CAD), each its own products, ids,
+  categories, prices and stock. `search` by words and `category` by
+  path or link give one page of up to 20 items (`page` up to 100) in
+  PiShop's own sorts, narrowed to items in stock, one brand or (search)
+  one category from `facets`; `search` answers PiShop's total and page
+  count, `category` its breadcrumb and `has_next_page`. `product` by
+  slug or link adds SKU, MPN, UPC / GTIN, brand, the units shown as
+  available and on hand, stock flags and wording, backorder figures,
+  Essential extras add-ons, spec lists and the rating, review count and
+  reviews the page shows (no reviewer names). Prices and stock as shown
+  by PiShop, before tax; no images. The request timeout is raised to at
+  least 60s on every `pishop` endpoint.
 - No other method changed.
 
 ### Changed in 0.126.0

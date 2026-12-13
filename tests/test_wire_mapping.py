@@ -35968,3 +35968,345 @@ def test_sparkfun_docstrings_state_the_credits(module, monkeypatch):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
         assert SPARKFUN_TIME in doc, method
+
+
+# --- 2026-12-13: pishop (PiShop's own online stores; us USD, ca CAD) ---
+
+PISHOP = ("search", "category", "product")
+# The backend TIME const, one for every endpoint.
+PISHOP_TIME = "Usually 2 to 15 s; allow 60 s."
+PISHOP_FLOOR = 60.0
+PISHOP_COUNTRY = 'Optional[Literal["us", "ca"]]'
+PISHOP_SEARCH_SORTS = (
+    'Optional[Literal["relevance", "featured", "newest", "bestselling", "name_asc", '
+    '"name_desc", "rating", "price_asc", "price_desc"]]'
+)
+PISHOP_CATEGORY_SORTS = (
+    'Optional[Literal["featured", "newest", "bestselling", "name_asc", "name_desc", "rating", '
+    '"price_asc", "price_desc"]]'
+)
+
+
+def _pishop_block_network(monkeypatch):
+    """No PiShop test may reach the network: any request that is not expected fails."""
+
+    def no_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    async def no_async_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    monkeypatch.setattr("scavio._client.sync_request", no_network)
+    monkeypatch.setattr("scavio._async_client.async_request", no_async_network)
+
+
+def _pishop_record(monkeypatch):
+    """Record (path, body, timeout) of every request, sync and async, without sending it."""
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    return seen
+
+
+def test_pishop_paths_credits_timeouts(monkeypatch):
+    """Every endpoint: path, 1 credit, the 60 s timeout floor, normal retries, descriptive copy."""
+    _pishop_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "pishop"}
+    assert sorted(eps) == sorted(PISHOP)
+    for method, ep in eps.items():
+        assert ep.key == f"pishop_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/pishop/{method}", ep.key
+        # PISHOP_CREDIT_COST = 1 on every endpoint in the backend
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == PISHOP_FLOOR, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        # descriptive copy: units are the units shown as available, never availability trackers,
+        # restock alerts or watching; no use cases, no fetching method, no partnership
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|track\w*|watch\w*|notif\w*|monitoring|resale|"
+            r"resell\w*|flip\w*|browser|render\w*|prox(y|ies)|official|affiliat\w*|partner\w*|"
+            r"cheap\w*|real[- ]time|live|upstream|mining|timeout|largest|restock\w*|drops?|"
+            r"third-party|breach\w*|lawsuits?|class action|blocked|robots?|bots?|crawl\w*|"
+            r"scrap\w*|extract\w*|clicks?|savings? of|you save|hidden|junk|unfair|"
+            r"benchmark\w*|comparisons?|compare prices|hunt\w*|vendor|xhr|script|bigcommerce|"
+            r"stencil|json-ld|reviewer names? (is|are) returned)\b"
+        )
+        assert not re.search(banned, text), ep.key
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert (
+            "Failed calls and refused inputs are not charged; a not-found is charged."
+            in ep.summary
+        ), ep.key
+        # the backend TIME const, verbatim, once per endpoint
+        assert ep.summary.count(PISHOP_TIME) == 1, method
+        assert (
+            "Two PiShop stores: us (www.pishop.us, USD, default) and ca (www.pishop.ca, CAD), "
+            "each with its own products, ids, categories, prices and stock." in ep.summary
+        ), method
+        params = {p.name: p for p in ep.params}
+        assert params["country"].annotation == PISHOP_COUNTRY
+        assert params["country"].doc == (
+            "The PiShop store to read: us (www.pishop.us, prices in USD, default) or ca "
+            "(www.pishop.ca, prices in CAD). A store link sent as url or category sets it."
+        )
+        assert "language" not in params, method
+        assert "per_page" not in params, method
+    prices = (
+        "Prices are as shown by PiShop, before tax: the price and the struck price it shows next "
+        "to a sale price. Savings are never computed."
+    )
+    listing = (
+        "sort, filters, page, pages, per_page, total, count, has_next_page, items [{id, name, "
+        "slug, url, price, regular_price, summary, availability, has_add_ons}], facets [{id, "
+        "name, more, values [{id, name, selected}]}], sorts"
+    )
+    availability = "availability is in_stock or out_of_stock as each listing shows it;"
+    search = eps["search"].summary
+    assert search.startswith(
+        "One page of PiShop's own store search for some words (Raspberry Pi boards, Pico, "
+        "Compute Modules, HATs, kits, displays, cases, power supplies and other maker parts), "
+    )
+    assert f"Returns store, country, currency, site, query, no_match, {listing}, notes." in search
+    assert prices in search
+    assert availability in search
+    assert "total is PiShop's own count and can include products it does not list." in search
+    assert "Words PiShop matches nothing for answer no_match true with no items." in search
+    category = eps["category"].summary
+    assert category.startswith("One page of a PiShop store category (e.g. raspberry-pi/pi-boards, ")
+    assert (
+        f"Returns store, country, currency, site, category, name, url, {listing}, breadcrumb "
+        "[{name, path}], notes." in category
+    )
+    assert prices in category
+    assert availability in category
+    assert "PiShop shows no total for a category" in category
+    assert "An unknown category is a charged 404." in category
+    product = eps["product"].summary
+    assert product.startswith("One PiShop product page by its link or slug: ")
+    assert (
+        "Returns store, country, currency, site, id, sku, mpn, upc, gtin, name, slug, url, "
+        "brand, condition, details [{name, value}], summary, features, price, regular_price, "
+        "retail_price, stock, on_hand, in_stock, stock_label, purchasable, backorder_units, "
+        "unlimited_backorder, add_ons [{name, product_id, sku, in_stock}], breadcrumb [{name, "
+        "path}], rating_stars, review_count, reviews [{rating, title, date, text}], notes."
+        in product
+    )
+    assert "the exact units shown as available to sell and on hand" in product
+    assert "Reviewer names are never returned. Images are not returned." in product
+    assert "An unknown product is a charged 404." in product
+    assert tuple(eps["search"].one_of) == ()
+    assert tuple(eps["category"].one_of) == ()
+    assert [tuple(g) for g in eps["product"].one_of] == [("slug", "url")]
+
+
+def test_pishop_params(monkeypatch):
+    _pishop_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "pishop"}
+
+    def listing(sorts):
+        return {
+            "page": "Optional[int]",
+            "sort": sorts,
+            "filters": "Optional[Union[str, list[str]]]",
+            "country": PISHOP_COUNTRY,
+        }
+
+    want = {
+        "search": {"query": "str", **listing(PISHOP_SEARCH_SORTS)},
+        "category": {"category": "str", **listing(PISHOP_CATEGORY_SORTS)},
+        "product": {"slug": "Optional[str]", "url": "Optional[str]", "country": PISHOP_COUNTRY},
+    }
+    required = {"search": ["query"], "category": ["category"]}
+    positional = {"product": ["slug"]}
+    assert set(want) == set(PISHOP)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert [p.name for p in ep.params] == list(params), method
+        assert all(p.wire_field == p.name for p in ep.params), method
+        assert [p.name for p in ep.required_params] == required.get(method, []), method
+        assert [p.name for p in ep.positional_optional_params] == positional.get(method, [])
+    docs = {(m, p.name): p.doc for m, ep in eps.items() for p in ep.params}
+    for method in ("search", "category"):
+        # PS_MAX_PAGE 100, PS_PAGE_SIZE 20
+        assert docs[(method, "page")] == "Page number (default 1, up to 100); 20 items a page."
+        assert "in_stock=1 (items PiShop lists as in stock)" in docs[(method, "filters")]
+        assert "one brand (e.g. brand=38)" in docs[(method, "filters")]
+    # PS_MAX_FILTERS 3: one category (search only), one brand, in stock
+    assert docs[("search", "filters")].startswith("Up to 3 filter ids as facets[].values[].id")
+    assert "one category (e.g. category=24)" in docs[("search", "filters")]
+    assert docs[("category", "filters")].startswith("Up to 2 filter ids as facets[].values[].id")
+    assert "category=" not in docs[("category", "filters")]
+    assert docs[("search", "sort")] == (
+        "One of relevance, featured, newest, bestselling, name_asc, name_desc, rating, "
+        "price_asc, price_desc (default relevance): the sorts of PiShop's own sort menu."
+    )
+    assert docs[("category", "sort")] == (
+        "One of featured, newest, bestselling, name_asc, name_desc, rating, price_asc, "
+        "price_desc; leave it out for the category's own default order."
+    )
+    assert docs[("search", "query")].startswith("Search words, as typed in PiShop's own")
+    assert docs[("category", "category")].startswith("A category path as breadcrumb[].path")
+    assert "https://www.pishop.us/product-category/power/" in docs[("category", "category")]
+    assert "items[].slug" in docs[("product", "slug")]
+    assert docs[("product", "slug")].endswith("Send slug or url.")
+    assert "items[].url" in docs[("product", "url")]
+
+
+def test_pishop_has_its_own_namespace(monkeypatch):
+    _pishop_block_network(monkeypatch)
+    client = ScavioClient(api_key="sk_test")
+    aclient = AsyncScavioClient(api_key="sk_test")
+    assert type(client.pishop).__name__ == "_PishopNamespace"
+    assert type(aclient.pishop).__name__ == "_AsyncPishopNamespace"
+    for missing in ("reviews", "suggestions", "stores", "store_stock", "brand", "images"):
+        assert not hasattr(client.pishop, missing), missing
+    # `pishop` is a fresh attribute: no client method or other namespace uses the name
+    for cls in (ScavioClient, AsyncScavioClient):
+        for base in cls.__mro__:
+            assert "pishop" not in vars(base), base
+    keys = [ep.key for ep in ENDPOINTS.values() if ep.key.startswith("pishop_")]
+    assert len(keys) == len(PISHOP)
+    for ep in ENDPOINTS.values():
+        if ep.namespace != "pishop":
+            assert not ep.path.startswith("/api/v1/pishop/"), ep.key
+
+
+PISHOP_PRODUCT = "https://www.pishop.us/product/raspberry-pi-5-8gb/"
+PISHOP_CA_CATEGORY = "https://www.pishop.ca/product-category/raspberry-pi/pi-boards/"
+PISHOP_WIRE = [
+    ("search", ("raspberry pi 5",), {}, {"query": "raspberry pi 5"}),
+    (
+        "search",
+        ("raspberry pi 5",),
+        {"page": 2, "sort": "price_asc"},
+        {"query": "raspberry pi 5", "page": 2, "sort": "price_asc"},
+    ),
+    (
+        "search",
+        ("nvme hat",),
+        {"filters": ["in_stock=1", "brand=38", "category=24"], "country": "ca"},
+        {
+            "query": "nvme hat",
+            "filters": ["in_stock=1", "brand=38", "category=24"],
+            "country": "ca",
+        },
+    ),
+    (
+        "search",
+        ("pico 2 w",),
+        {"filters": "in_stock=1", "sort": "bestselling"},
+        {"query": "pico 2 w", "filters": "in_stock=1", "sort": "bestselling"},
+    ),
+    ("category", ("raspberry-pi/pi-boards",), {}, {"category": "raspberry-pi/pi-boards"}),
+    (
+        "category",
+        ("power/power-supplies",),
+        {"sort": "newest", "page": 3, "filters": ["in_stock=1", "brand=38"]},
+        {
+            "category": "power/power-supplies",
+            "sort": "newest",
+            "page": 3,
+            "filters": ["in_stock=1", "brand=38"],
+        },
+    ),
+    (
+        "category",
+        (PISHOP_CA_CATEGORY,),
+        {"sort": "price_desc"},
+        {"category": PISHOP_CA_CATEGORY, "sort": "price_desc"},
+    ),
+    ("product", ("raspberry-pi-5-8gb",), {}, {"slug": "raspberry-pi-5-8gb"}),
+    ("product", (), {"url": PISHOP_PRODUCT}, {"url": PISHOP_PRODUCT}),
+    (
+        "product",
+        ("raspberry-pi-5-8gb",),
+        {"country": "ca"},
+        {"slug": "raspberry-pi-5-8gb", "country": "ca"},
+    ),
+]
+
+
+def test_pishop_every_endpoint_has_a_wire_case(monkeypatch):
+    _pishop_block_network(monkeypatch)
+    assert {row[0] for row in PISHOP_WIRE} == set(PISHOP)
+
+
+@pytest.mark.parametrize("own", [None, 10.0, 60.0, 300.0])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), PISHOP_WIRE)
+def test_pishop_wire(method, args, kwargs, body, own, monkeypatch):
+    """Body on the wire, sync and async; the floor raises a shorter timeout, never lowers one."""
+    import asyncio
+
+    seen = _pishop_record(monkeypatch)
+    config = {} if own is None else {"timeout": own}
+    sent = max(PISHOP_FLOOR, own) if own is not None else PISHOP_FLOOR
+    getattr(ScavioClient(api_key="sk_test", **config).pishop, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.pishop, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/pishop/{method}", body, sent)] * 2
+
+
+def test_pishop_unknown_keyword_is_sent_as_is(monkeypatch):
+    """An unknown keyword is a wire field: the transport is patched, nothing leaves the machine."""
+    seen = _pishop_record(monkeypatch)
+    ScavioClient(api_key="sk_test").pishop.product("raspberry-pi-5-8gb", variant="x")
+    assert seen == [
+        ("/api/v1/pishop/product", {"slug": "raspberry-pi-5-8gb", "variant": "x"}, PISHOP_FLOOR)
+    ]
+
+
+def test_pishop_signatures(monkeypatch):
+    import asyncio
+
+    _pishop_block_network(monkeypatch)
+    ps = ScavioClient(api_key="sk_test").pishop
+    with pytest.raises(TypeError):
+        ps.search()  # query is required
+    with pytest.raises(TypeError):
+        ps.search("raspberry pi 5", 2)  # page is keyword-only
+    with pytest.raises(TypeError):
+        ps.category()  # category is required
+    with pytest.raises(TypeError):
+        ps.category("power", "newest")  # page / sort are keyword-only
+    with pytest.raises(TypeError):
+        ps.product("raspberry-pi-5-8gb", PISHOP_PRODUCT)  # url is keyword-only
+    with pytest.raises(ScavioError, match="slug or url"):
+        ps.product()
+    with pytest.raises(ScavioError, match="slug or url"):
+        ps.product(country="ca")
+    aps = AsyncScavioClient(api_key="sk_test").pishop
+    with pytest.raises(ScavioError, match="slug or url"):
+        asyncio.run(aps.product())
+    names = lambda fn: [n for n in inspect.signature(fn).parameters if n != "extra"]  # noqa: E731
+    assert names(ps.search) == ["query", "page", "sort", "filters", "country"]
+    assert names(ps.category) == ["category", "page", "sort", "filters", "country"]
+    assert names(ps.product) == ["slug", "url", "country"]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_pishop_docstrings_state_the_credits(module, monkeypatch):
+    import importlib
+
+    _pishop_block_network(monkeypatch)
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_PishopNamespace", None) or mod._AsyncPishopNamespace
+    for method in PISHOP:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
