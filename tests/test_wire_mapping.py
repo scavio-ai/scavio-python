@@ -37285,3 +37285,331 @@ def test_canon_docstrings_state_the_credits(module, monkeypatch):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
         assert CANON_TIME in doc, method
+
+
+# --- 2026-12-13: brother (Brother USA Store, Brother International's own US online store; USD) ---
+
+BROTHER = ("category", "product")
+# The backend TIME const, one for every endpoint.
+BROTHER_TIME = "Usually 2 to 15 s; allow 60 s."
+BROTHER_FLOOR = 60.0
+
+
+def _brother_block_network(monkeypatch):
+    """No Brother test may reach the network: any request that is not expected fails."""
+
+    def no_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    async def no_async_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    monkeypatch.setattr("scavio._client.sync_request", no_network)
+    monkeypatch.setattr("scavio._async_client.async_request", no_async_network)
+
+
+def _brother_record(monkeypatch):
+    """Record (path, body, timeout) of every request, sync and async, without sending it."""
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    return seen
+
+
+def test_brother_paths_credits_timeouts(monkeypatch):
+    """Every endpoint: path, 1 credit, the 60 s timeout floor, normal retries, descriptive copy."""
+    _brother_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "brother"}
+    assert sorted(eps) == sorted(BROTHER)
+    for method, ep in eps.items():
+        assert ep.key == f"brother_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/brother/{method}", ep.key
+        # BROTHER_CREDIT_COST = 1 on every endpoint in the backend
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == BROTHER_FLOOR, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        # descriptive copy: the store's own prices, flags, stock figures and promotion lines; no
+        # computed savings, no use cases, no fetching method, no partnership, no reason for the
+        # missing search, no reason why some filter values cannot be applied
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|track\w*|watch|watching|watcher\w*|notif\w*|"
+            r"monitor\w*|resale|resell\w*|flip\w*|browser|render\w*|prox(y|ies)|official|"
+            r"affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|upstream|mining|timeout|largest|"
+            r"restock\w*|drops?|lawsuits?|class action|blocked|robots?|bots?|crawl\w*|scrap\w*|"
+            r"extract\w*|savings? of|you save|hidden|junk|unfair|benchmark\w*|comparisons?|"
+            r"compar\w*|hunt\w*|vendor|xhr|script|json-ld|salesforce|graphql|automated|"
+            r"true price|real price|reviewer names?|member prices?|holding a space)\b"
+        )
+        assert not re.search(banned, text), (ep.key, re.search(banned, text))
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert (
+            "Failed calls and refused inputs are not charged; a not-found is charged."
+            in ep.summary
+        ), ep.key
+        # the generated credit sentence replaces the route's "Credits: 1 per request."
+        assert "Credits:" not in ep.summary, ep.key
+        # the backend TIME const, verbatim, once per endpoint
+        assert ep.summary.count(BROTHER_TIME) == 1, method
+        # the route's MARKET const, verbatim
+        assert (
+            "The Brother USA Store (www.brother-usa.com, Brother International's own US online "
+            "store), prices in USD." in ep.summary
+        ), method
+        # the route's PRICES const, verbatim
+        assert (
+            "Prices are as shown on the Brother USA store, before tax and shipping: the "
+            "promotional price where the store shows one, with the list price it replaces as "
+            "regular_price, else the list price. Items listed without an online price have no "
+            "price and sellable false. Savings are never computed." in ep.summary
+        ), method
+        params = {p.name: p for p in ep.params}
+        # one US store: country optional and us only; no language, no search, no page size
+        assert params["country"].annotation == 'Optional[Literal["us"]]', method
+        assert params["country"].doc == (
+            "us (the default and the one market: the Brother USA Store, prices in USD)."
+        ), method
+        for missing in ("language", "query", "per_page", "brand", "store_id", "zip", "slug"):
+            assert missing not in params, (method, missing)
+    category = eps["category"].summary
+    assert category.startswith("One page of a Brother USA Store category (printers, ink and ")
+    assert (
+        "Returns store, country, currency, site, category, category_id, name, url, page, pages, "
+        "per_page, total, count, has_next_page, sort, applied_filters, items [{product_id, name, "
+        "url, condition, price, regular_price, sellable, orderable, tier_prices [{min_quantity, "
+        "price}], offers, variants [{product_id, name, options, price, regular_price, sellable, "
+        "orderable}]}], facets [{id, name, values [{id, name, value, count, selected}]}], "
+        "subcategories [{name, category, url}], breadcrumb [{name, category, url}], notes."
+        in category
+    )
+    assert (
+        "A category with no products (or none for the filters) answers total 0 with no items."
+        in category
+    )
+    assert "An unknown category or a page past the last is a charged 404." in category
+    assert "Keyword search is not available: use a category path." in category
+    product = eps["product"].summary
+    assert product.startswith("One Brother USA Store product by its link or product id: ")
+    assert (
+        "Returns store, country, currency, site, product_id, name, brand, url, "
+        "primary_category_id, condition, price, regular_price, sellable, orderable, "
+        "backorderable, preorderable, stock_level, available_to_sell, min_order_quantity, "
+        "step_quantity, tier_prices [{min_quantity, price}], offers, option_attributes [{id, "
+        "name, values [{value, name, orderable}]}], variants [{product_id, name, options, "
+        "list_price, sellable, orderable}], highlights, specs [{group, name, value}], in_the_box "
+        "[{name, value}], launch_date, notes." in product
+    )
+    assert "Ratings and review texts are not returned." in product
+    assert "An unknown product is a charged 404." in product
+    assert tuple(eps["category"].one_of) == ()
+    assert [tuple(g) for g in eps["product"].one_of] == [("product_id", "url")]
+
+
+def test_brother_params(monkeypatch):
+    _brother_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "brother"}
+    country = 'Optional[Literal["us"]]'
+    want = {
+        "category": {
+            "category": "str",
+            "page": "Optional[int]",
+            "sort": 'Optional[Literal["recommended", "price_asc", "price_desc"]]',
+            "filters": "Optional[Union[str, list[str]]]",
+            "country": country,
+        },
+        "product": {
+            "product_id": "Optional[str]",
+            "url": "Optional[str]",
+            "country": country,
+        },
+    }
+    required = {"category": ["category"]}
+    positional = {"product": ["product_id"]}
+    assert set(want) == set(BROTHER)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert [p.name for p in ep.params] == list(params), method
+        # parameter names are the wire keys
+        assert all(p.wire_field == p.name for p in ep.params), method
+        assert [p.name for p in ep.required_params] == required.get(method, []), method
+        assert [p.name for p in ep.positional_optional_params] == positional.get(method, [])
+    docs = {(m, p.name): p.doc for m, ep in eps.items() for p in ep.params}
+    # BR_MAX_PAGE 300, BR_PAGE_SIZE 15 (fixed)
+    assert docs[("category", "page")] == "Page number (default 1, up to 300); 15 products a page."
+    # BR_SORTS
+    assert docs[("category", "sort")] == (
+        "One of recommended, price_asc, price_desc (default recommended, the store's own order)."
+    )
+    # BR_MAX_FILTERS 8 (every value counts); values with a null id are listed for information
+    filters = docs[("category", "filters")]
+    assert filters.startswith(
+        "Filter ids as facets[].values[].id gives them (e.g. c_productCondition=Refurbished"
+    )
+    assert "c_productSeries=Laser|Workgroup" in filters
+    assert "as a list or one comma-separated string; up to 8 values." in filters
+    assert filters.endswith(
+        "Values whose id is null are listed for information only and cannot be used as filters."
+    )
+    category = docs[("category", "category")]
+    assert category.startswith("A category path as the store's links name it after /c/ (e.g. ")
+    assert "shop/printers/laser-printers" in category
+    assert "https://www.brother-usa.com/c/shop/printers/laser-printers" in category
+    assert "(its page, sort and filters are read from the link)." in category
+    assert category.endswith("subcategories[].category gives the paths below a category.")
+    for name, needle in (("url", "items[].url"), ("product_id", "items[].product_id")):
+        assert needle in docs[("product", name)], name
+        assert docs[("product", name)].endswith("Send url or product_id."), name
+    assert "HL-L2405W is HLL2405W" in docs[("product", "product_id")]
+    assert "https://www.brother-usa.com/p/laser-printers/HLL2405W" in docs[("product", "url")]
+
+
+def test_brother_has_its_own_namespace(monkeypatch):
+    _brother_block_network(monkeypatch)
+    client = ScavioClient(api_key="sk_test")
+    aclient = AsyncScavioClient(api_key="sk_test")
+    assert type(client.brother).__name__ == "_BrotherNamespace"
+    assert type(aclient.brother).__name__ == "_AsyncBrotherNamespace"
+    for missing in ("search", "reviews", "stores", "store_stock", "deals", "suggestions", "images"):
+        assert not hasattr(client.brother, missing), missing
+        assert not hasattr(aclient.brother, missing), missing
+    # `brother` is a fresh attribute: no client method or other namespace uses the name
+    for cls in (ScavioClient, AsyncScavioClient):
+        for base in cls.__mro__:
+            assert "brother" not in vars(base), base
+    keys = [ep.key for ep in ENDPOINTS.values() if ep.key.startswith("brother_")]
+    assert len(keys) == len(BROTHER)
+    for ep in ENDPOINTS.values():
+        if ep.namespace != "brother":
+            assert not ep.path.startswith("/api/v1/brother/"), ep.key
+
+
+BROTHER_PRODUCT = "https://www.brother-usa.com/p/laser-printers/HLL2405W"
+BROTHER_CATEGORY_LINK = (
+    "https://www.brother-usa.com/c/shop/printers/laser-printers"
+    "?prefn1=c_productCondition&prefv1=Refurbished"
+)
+BROTHER_WIRE = [
+    (
+        "category",
+        ("shop/printers/laser-printers",),
+        {},
+        {"category": "shop/printers/laser-printers"},
+    ),
+    (
+        "category",
+        ("shop/printers/laser-printers",),
+        {
+            "page": 2,
+            "sort": "price_asc",
+            "filters": ["c_productCondition=Refurbished", "c_productSeries=Laser|Workgroup"],
+            "country": "us",
+        },
+        {
+            "category": "shop/printers/laser-printers",
+            "page": 2,
+            "sort": "price_asc",
+            "filters": ["c_productCondition=Refurbished", "c_productSeries=Laser|Workgroup"],
+            "country": "us",
+        },
+    ),
+    (
+        "category",
+        ("shop/ink-toner/toner",),
+        {"filters": "c_productCondition=New", "sort": "price_desc"},
+        {
+            "category": "shop/ink-toner/toner",
+            "filters": "c_productCondition=New",
+            "sort": "price_desc",
+        },
+    ),
+    ("category", ("outlet",), {"page": 300}, {"category": "outlet", "page": 300}),
+    ("category", (BROTHER_CATEGORY_LINK,), {}, {"category": BROTHER_CATEGORY_LINK}),
+    ("product", ("HLL2405W",), {}, {"product_id": "HLL2405W"}),
+    ("product", (), {"product_id": "RMFCL2807DW"}, {"product_id": "RMFCL2807DW"}),
+    ("product", (), {"url": BROTHER_PRODUCT}, {"url": BROTHER_PRODUCT}),
+    (
+        "product",
+        ("TN229BK",),
+        {"country": "us"},
+        {"product_id": "TN229BK", "country": "us"},
+    ),
+]
+
+
+def test_brother_every_endpoint_has_a_wire_case(monkeypatch):
+    _brother_block_network(monkeypatch)
+    assert {row[0] for row in BROTHER_WIRE} == set(BROTHER)
+
+
+@pytest.mark.parametrize("own", [None, 10.0, 60.0, 300.0])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), BROTHER_WIRE)
+def test_brother_wire(method, args, kwargs, body, own, monkeypatch):
+    """Body on the wire, sync and async; the floor raises a shorter timeout, never lowers one."""
+    import asyncio
+
+    seen = _brother_record(monkeypatch)
+    config = {} if own is None else {"timeout": own}
+    sent = max(BROTHER_FLOOR, own) if own is not None else BROTHER_FLOOR
+    getattr(ScavioClient(api_key="sk_test", **config).brother, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.brother, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/brother/{method}", body, sent)] * 2
+
+
+def test_brother_unknown_keyword_is_sent_as_is(monkeypatch):
+    """An unknown keyword is a wire field: the transport is patched, nothing leaves the machine."""
+    seen = _brother_record(monkeypatch)
+    ScavioClient(api_key="sk_test").brother.product("HLL2405W", color="x")
+    assert seen == [
+        ("/api/v1/brother/product", {"product_id": "HLL2405W", "color": "x"}, BROTHER_FLOOR)
+    ]
+
+
+def test_brother_signatures(monkeypatch):
+    import asyncio
+
+    _brother_block_network(monkeypatch)
+    br = ScavioClient(api_key="sk_test").brother
+    with pytest.raises(TypeError):
+        br.category()  # category is required
+    with pytest.raises(TypeError):
+        br.category("shop/printers/laser-printers", 2)  # page is keyword-only
+    with pytest.raises(TypeError):
+        br.product("HLL2405W", BROTHER_PRODUCT)  # url is keyword-only
+    with pytest.raises(ScavioError, match="product_id or url"):
+        br.product()
+    abr = AsyncScavioClient(api_key="sk_test").brother
+    with pytest.raises(ScavioError, match="product_id or url"):
+        asyncio.run(abr.product())
+    names = lambda fn: [n for n in inspect.signature(fn).parameters if n != "extra"]  # noqa: E731
+    assert names(br.category) == ["category", "page", "sort", "filters", "country"]
+    assert names(br.product) == ["product_id", "url", "country"]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_brother_docstrings_state_the_credits(module, monkeypatch):
+    import importlib
+
+    _brother_block_network(monkeypatch)
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_BrotherNamespace", None) or mod._AsyncBrotherNamespace
+    for method in BROTHER:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert BROTHER_TIME in doc, method

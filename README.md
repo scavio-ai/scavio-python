@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 323 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, SparkFun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 324 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, SparkFun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 323 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 324 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -250,6 +250,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | HP Store Categories and Products, US (2 endpoints) | Yes | No | No | No |
 | Verizon Device Shop Categories and Products, US (2 endpoints) | Yes | No | No | No |
 | Canon USA Store Categories and Products, US (2 endpoints) | Yes | No | No | No |
+| Brother USA Store Categories and Products, US (2 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -17796,6 +17797,109 @@ per-order limit of 5), 9 overview lines, 138 spec lines in 25 groups,
 7 box items and a 2-level category path. Failed calls and refused
 inputs are not charged; a not-found is charged.
 
+### 278. Printers and sewing machines -- Brother USA Store categories and products
+
+Brother International's own US online store, the Brother USA Store:
+printers, ink and toner, label makers, sewing and crafting machines and
+refurbished items. Scavio fetches the public page on request. One
+store, www.brother-usa.com, prices in USD (`country` optional, `us`
+only; no `language`). Keyword search is not offered: browse with
+`category`. `category` takes a category path as the store's links name
+it after `/c/` (`shop/printers/laser-printers`,
+`shop/printers/inkjet-printers`, `shop/ink-toner/toner`,
+`shop/ink-toner/ink`,
+`shop/label-makers-printers/office-home-label-makers`,
+`shop/sewing-embroidery/sewing`, `shop/cutting-crafting/cutting-machines`,
+`shop/deals/weekly-deals`, `shop/deals/refurbished` or `outlet`) or a
+Brother USA Store category link (its page, sort and filters are read
+from the link). It gives one page of 15 products (fixed; `page` 1 to
+300) with the store's total, page count and `has_next_page`, in the
+store's recommended order or by `sort` `price_asc` or `price_desc`; up
+to 8 `filters` values from `facets[].values[].id` (e.g.
+`c_productCondition=Refurbished` or `c_productSeries=Workgroup`;
+several values of one filter joined as
+`c_productSeries=Laser|Workgroup`). Every facet comes with its values
+and counts (values whose id is null are listed for information only
+and cannot be used as filters), plus the subcategories with their
+paths and the category path. A category with no products (or none for
+the filters) answers `total` 0 with no items; an unknown category or a
+page past the last is a charged 404. Each item has its product id,
+name, link, condition (New or Refurbished), the price as shown, the
+list price it replaces as `regular_price` where a promotional price
+shows, `sellable` (false for items the store lists without an online
+price: no price is returned for them), the store's `orderable` flag,
+tier prices, the store's promotion lines as written and its options
+(`variants`, e.g. New and Refurbished, each with its product id, price
+and flags). `product` takes a `product_id` (`items[].product_id`, e.g.
+`HLL2405W`; printer ids leave out the dash of the model name) or a
+`url` (`items[].url`) and gives the brand, condition, the same price
+fields, `orderable`, `backorderable` and `preorderable`, `stock_level`
+and `available_to_sell` (the store's own stock figures for the item,
+exact units as its data holds them; 1000 is the highest figure seen),
+minimum and step order quantity, tier prices, promotion lines, the
+option attributes and every option (`variants`: product id, options,
+list price, `sellable` and `orderable`; ask for an option's product id
+for its own price and units), bullet features (`highlights`), the spec
+table by group, box contents and launch date. An unknown product is a
+charged 404. Prices are as shown on the Brother USA store, before tax
+and shipping; savings are never computed. Not offered: keyword search,
+ratings and reviews, images, store stock, page size choice, other
+countries and ordering. Namespace `brother`, 2 endpoints: `category`, `product`.
+Credits: 1 per call. Calls usually take 2 to 15 s (the request timeout
+is raised to at least 60s on every `brother` endpoint); a longer
+timeout is never lowered. Brother is a trademark of its owner; Scavio
+is not affiliated with Brother. See the
+[Brother USA Store API
+page](https://scavio.dev/brother-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/brother-category?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+brother = client.brother
+lasers = brother.category("shop/printers/laser-printers")["data"]
+print(lasers["name"], lasers["total"], lasers["pages"], lasers["per_page"], lasers["has_next_page"])
+print([(f["id"], [(v["id"], v["count"]) for v in f["values"]]) for f in lasers["facets"]])
+for item in lasers["items"]:
+    print(item["product_id"], item["name"], item["condition"], item["price"], item["regular_price"])
+    print(item["sellable"], item["orderable"], item["tier_prices"], item["offers"])
+    print([(v["product_id"], v["options"], v["price"]) for v in item["variants"]])
+refurb = brother.category(
+    "shop/printers/laser-printers",
+    sort="price_asc",
+    filters=["c_productCondition=Refurbished"],
+    page=2,
+)["data"]
+print(refurb["sort"], refurb["applied_filters"], refurb["total"], [i["product_id"] for i in refurb["items"]])
+body = brother.product("RMFCL2807DW")["data"]
+print(body["name"], body["condition"], body["price"], body["regular_price"], body["sellable"])
+print(body["orderable"], body["backorderable"], body["stock_level"], body["available_to_sell"])
+print(body["min_order_quantity"], body["step_quantity"], body["tier_prices"], body["offers"])
+for v in body["variants"]:
+    print(v["product_id"], v["options"], v["list_price"], v["sellable"], v["orderable"])
+print(body["highlights"], len(body["specs"]), body["in_the_box"], body["launch_date"])
+by_url = brother.product(url="https://www.brother-usa.com/p/laser-printers/HLL2405W")["data"]
+print(by_url["product_id"], by_url["price"])
+```
+
+Captured on December 13, 2026: the category
+`shop/printers/laser-printers` (Laser Printers) had the store's total
+of 302 over 21 pages at 15 a page and answered 15 printers from $139.99
+to $869.99, all sellable and orderable; one was a refurbished printer
+at $139.99 with its $219.99 list price as `regular_price`, 12 listed a
+New and a Refurbished option with their own prices, and every item
+carried the store's 2 store-wide promotion lines. `facets` listed 9
+filters (Condition: New 242, Refurbished 60) and the category path had
+3 levels. The product page of the refurbished MFC-L2807DW
+(`RMFCL2807DW`) showed $139.99 with a list price of $219.99, orderable,
+not backorderable, `stock_level` and `available_to_sell` 193, a
+minimum and step quantity of 1, 2 options (New without an online price
+and not orderable, Refurbished orderable), 3 highlights, 76 spec lines
+in 11 groups and 2 box rows (contents and warranty). Failed calls and
+refused inputs are not charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -18160,6 +18264,7 @@ Scavio works with popular AI/LLM frameworks:
 | HP Store (`hpstore`) | `category`, `product`; HP's own US online store (laptops, desktops, printers, ink and toner, monitors, accessories): one store, www.hp.com/us-en/shop, USD, no `country` or `language`; no keyword search: browse with `category`; prices as shown on the HP Store, before tax: the public price shown to any visitor, the struck price shown next to it and the store's own instant-savings line, savings never computed, member, employee and rewards prices never returned; `category` by name (e.g. `laptops`, `printers`, `ink`, `accessories`, `17-inch-laptops`; `monitors` = accessories with `subcat=Monitors`) or category link (its filters, sort and page read from the link): 48 products a page (`page` 1 to 100) with the store's total, page count and `has_next_page`, `sort` `recommended`, `best_selling`, `price_asc`, `price_desc`, `newest`, `rating`, `best_deals` or `name` (left out = the category's own order), up to 8 `filters` from `facets[].values[].id` (a list or joined with `&`; a comma joins several values of one filter, e.g. `segm=Home,Business`), every facet with its counts; each item with SKU, item id, name, slug, link, price, struck price, instant-savings line, the store's stock line (`stock_message`, low stock, coming soon, back order and its date, `units_left` where the store gives a figure), product type, badges, rating and review count, UPC / GTIN, series, key points, offer titles, ship date and delivery estimate; `product` by `slug` (`items[].slug`) or `url`: the same price and stock fields plus model, offers with title and text, ship message, warranty, country of origin and category path; unknown category, page past the last or product = charged 404; 180 s timeout floor; no keyword search, full tech spec sheets, review texts, images, other countries or ordering | 1 each |
 | Verizon (`verizon`) | `category`, `product`; Verizon's own US online device shop (phones, smartwatches, tablets, hotspots, accessories): one shop, www.verizon.com, USD, no `country` or `language`; no keyword search or sorting: browse with `category` and `brand`; prices as shown by Verizon, before tax: the full retail price (original and, where shown, discounted), the monthly device-payment price with its term and down payment, and Verizon's own promotion lines as written with the buying paths they apply to (`new_customer`, `add_a_line`, `upgrade`) and their line and plan conditions; savings never computed, a plan price never part of a device price; `category` by name (`smartphones`, `basic-phones`, `connected-smartwatches`, `tablets`, `internet-devices`, `certified-pre-owned`, `accessories` or an accessory category such as `phone-cases`) or category link (its brand and page read from the link): 24 products a page (`page` 1 to 100) in the shop's featured order with Verizon's total, page count and `has_next_page`, optional `brand` from `facets.brands[].value`, every brand with its count; each item with product id, name, brand, slug, link, default SKU and model, storage, colors with out-of-stock flags, certified pre-owned flag, rating, review count, full retail price, monthly device-payment price (accessories show none), promotion lines and release date; `product` by `slug` (`items[].slug`, e.g. `smartphones/apple-iphone-18-pro`) or `url`: operating system, flags, rating, review count, release date, conditions, promotions with type, buying paths and line and plan requirement, and every SKU (color, capacity, condition) with UPC, full retail price, device-payment terms (monthly price per term, down payment, offer monthly price with its offer and buying paths, Verizon's own payment disclosure as written), in-stock flag, units available (only where the SKU shows in stock), back-order, pre-order, ship date and store-pickup flags; box contents, specs and category path; unknown category, brand, page past the last or product = charged 404; 90 s timeout floor; no keyword search, sorting, review texts, images, store stock, prepaid prices, business shop, other countries or ordering | 1 each |
 | Canon USA Store (`canon`) | `category`, `product`; Canon U.S.A.'s own online store (cameras, lenses, printers, ink and paper, scanners, refurbished items): one store, www.usa.canon.com, USD, `country` optional (`us` only), no `language`; no keyword search: browse with `category`; prices as shown on the Canon USA store, before tax and shipping: the price with its own label (`Special Price`, or `As low as` for items with options) and the struck regular price where shown, the store's own offer lines as written, savings never computed; `category` by path (e.g. `digital-cameras/mirrorless-cameras`, `printers/megatank-printers`, `office/scanners`, `digital-cameras/refurbished-cameras`) or category link (its page, page size, sort and filters read from the link): 24 products a page (`per_page` 12, 24 or 36; `page` 1 to 100) with the store's total, page count and `has_next_page`, `sort` `recommended` (default), `price_asc`, `price_desc` or `rating`, up to 8 `filters` from `facets[].values[].id` (several ids of one filter match any of them; one price range; at most 2 different filters of one `facet_printer`, `facet_lens` or `facet_cameras` family), `in_stock_only`, every facet with its counts, the in-stock count and category path; each item with product id, item code, name, slug, link, price, price label, struck regular price, `sellable` (false: listed without an online price, no price returned), in-stock flag, stock label and offer lines; `product` by `slug` (`items[].slug`), `url` or `product_id`: SKU, the same price and stock fields, rating and review count, offer blocks with their terms, and every option (new or refurbished, color) with item code, UPC, price, struck regular price, tier prices, stock flag and label, the store's stock quantity (only where the option shows in stock), discontinued and free-shipping flags and per-order limit; overview, spec table, box contents and category path; unknown category, page past the last or product = charged 404; 180 s timeout floor; no keyword search, review texts, images, store stock, other countries or ordering | 1 each |
+| Brother USA Store (`brother`) | `category`, `product`; Brother International's own US online store (printers, ink and toner, label makers, sewing and crafting machines, refurbished items): one store, www.brother-usa.com, USD, `country` optional (`us` only), no `language`; no keyword search: browse with `category`; prices as shown on the Brother USA store, before tax and shipping: the promotional price where the store shows one, with the list price it replaces as `regular_price`, else the list price, the store's own promotion lines as written, savings never computed; `category` by path (e.g. `shop/printers/laser-printers`, `shop/ink-toner/toner`, `shop/sewing-embroidery/sewing`, `shop/deals/refurbished`, `outlet`) or category link (its page, sort and filters read from the link): 15 products a page (fixed; `page` 1 to 300) with the store's total, page count and `has_next_page`, `sort` `recommended` (default), `price_asc` or `price_desc`, up to 8 `filters` values from `facets[].values[].id` (several values of one filter joined with `|`; values whose id is null are listed for information only), every facet with its counts, subcategories and category path; each item with product id, name, link, condition, price, `regular_price`, `sellable` (false: listed without an online price, no price returned), `orderable`, tier prices, promotion lines and its options (New or Refurbished) with their prices; `product` by `product_id` (`items[].product_id`, e.g. `HLL2405W`) or `url`: brand, condition, the same price fields, `orderable`, `backorderable`, `preorderable`, `stock_level` and `available_to_sell` (the store's own stock figures, exact units as its data holds them), minimum and step order quantity, option attributes and every option with its product id, list price and flags, highlights, spec table, box contents and launch date; unknown category, page past the last or product = charged 404; 60 s timeout floor; no keyword search, ratings and reviews, images, store stock, page size choice, other countries or ordering | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -18314,6 +18419,23 @@ for field-level details.
   the Canon USA store, before tax and shipping; savings are never
   computed. The request timeout is raised to at least 180s on every
   `canon` endpoint.
+- **New namespace** (sync and async), 2 endpoints: `brother` (Brother
+  USA Store: category, product; 1 credit each). Brother International's
+  own US online store (printers, ink and toner, label makers, sewing and
+  crafting machines, refurbished items), prices in USD. No keyword
+  search: `category` by path or link gives one page of 15 products
+  (`page` up to 300) in the store's recommended order or sorted by
+  price, narrowed by up to 8 filter values from `facets`; each product
+  with its price, the list price a promotional price replaces,
+  `sellable`, `orderable`, tier prices, the store's promotion lines and
+  its options (New or Refurbished) with their prices. `product` by
+  product id or link adds the brand, the store's stock level and
+  available-to-sell units, backorder and preorder flags, order quantity
+  rules and every option with its product id, list price and flags,
+  plus highlights, specs, box contents and launch date. Prices as shown
+  on the Brother USA store, before tax and shipping; savings are never
+  computed. The request timeout is raised to at least 60s on every
+  `brother` endpoint.
 - No other method changed.
 
 ### Changed in 0.126.0

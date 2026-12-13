@@ -81872,6 +81872,149 @@ _CANON_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-13: Brother USA Store (Brother International's own US online store: printers, ink and toner, label makers, sewing and crafting machines, refurbished) ======
+# From backend src/routes/brother.ts (each OpenAPI description is the summary and each schema field description the
+# param doc; the credit sentence is the generated one), the backend Brother input module (input rules and limits: one
+# US store in USD, country us or left out, no language; page 1 to 300 (BR_MAX_PAGE), 15 products a page, fixed
+# (BR_PAGE_SIZE); sorts recommended (default), price_asc, price_desc (BR_SORTS); up to 8 filter values
+# (BR_MAX_FILTERS, every value counts), a list or comma-separated; category takes a path or a category link whose
+# page, sort and filters are read from it (the same field both in the link and as a parameter is refused); product
+# takes url or product_id, both together is refused), the service notes (prices as shown before tax and shipping,
+# savings never computed; items without an online price have no price and sellable false; stock_level and
+# available_to_sell are the store's own figures; ratings and review texts never returned) and
+# src/lib/credit-costs.ts: 1 credit per call on every endpoint. There is no keyword search. category needs category
+# (positional); product takes product_id (positional) or url. One backend time const: TIME "Usually 2 to 15 s; allow
+# 60 s." (every endpoint: floor 60 s). The module prefix is _BROTHER_ (no other name in the spec starts with it).
+
+_BROTHER_SITE = "Scavio fetches the public page on request."
+_BROTHER_MARKET = (
+    "The Brother USA Store (www.brother-usa.com, Brother International's own US online store), "
+    "prices in USD."
+)
+_BROTHER_CREDITS = "Failed calls and refused inputs are not charged; a not-found is charged."
+_BROTHER_TIME = "Usually 2 to 15 s; allow 60 s."
+_BROTHER_PRICES = (
+    "Prices are as shown on the Brother USA store, before tax and shipping: the promotional price "
+    "where the store shows one, with the list price it replaces as regular_price, else the list "
+    "price. Items listed without an online price have no price and sellable false. Savings are "
+    "never computed."
+)
+_BROTHER_ITEM_FIELDS = (
+    "items [{product_id, name, url, condition, price, regular_price, sellable, orderable, "
+    "tier_prices [{min_quantity, price}], offers, variants [{product_id, name, options, price, "
+    "regular_price, sellable, orderable}]}]"
+)
+_BROTHER_COUNTRY = _lit(
+    "country",
+    ("us",),
+    "us (the default and the one market: the Brother USA Store, prices in USD).",
+)
+
+_BROTHER_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="brother_category",
+        namespace="brother",
+        method="category",
+        http="POST",
+        path="/api/v1/brother/category",
+        summary=(
+            "One page of a Brother USA Store category (printers, ink and toner, label makers and "
+            "label printers, scanners, sewing and embroidery machines, cutting and crafting, "
+            "supplies, deals, certified refurbished, outlet) by its path or link, in the store's "
+            "recommended order or sorted by price, optionally narrowed by the store's own filters "
+            "(condition, series, features and more), with the store's total and each product's "
+            "price as shown, list price where a promotional price replaces it, orderable flag, "
+            "promotion lines and options such as New or Refurbished with their prices. "
+            f"{_BROTHER_MARKET} {_BROTHER_SITE} Returns store, country, currency, site, category, "
+            "category_id, name, url, page, pages, per_page, total, count, has_next_page, sort, "
+            f"applied_filters, {_BROTHER_ITEM_FIELDS}, facets [{{id, name, values [{{id, name, "
+            "value, count, selected}]}], subcategories [{name, category, url}], breadcrumb "
+            f"[{{name, category, url}}], notes. {_BROTHER_PRICES} A category with no products (or "
+            "none for the filters) answers total 0 with no items. An unknown category or a page "
+            "past the last is a charged 404. Keyword search is not available: use a category "
+            f"path. {_BROTHER_TIME} {_BROTHER_CREDITS}"
+        ),
+        params=(
+            _req(
+                "category",
+                "A category path as the store's links name it after /c/ (e.g. "
+                "shop/printers/laser-printers, shop/printers/inkjet-printers, "
+                "shop/ink-toner/toner, shop/ink-toner/ink, "
+                "shop/label-makers-printers/office-home-label-makers, "
+                "shop/sewing-embroidery/sewing, shop/cutting-crafting/cutting-machines, "
+                "shop/deals/weekly-deals, shop/deals/refurbished or outlet) or a Brother USA Store "
+                "category link such as https://www.brother-usa.com/c/shop/printers/laser-printers "
+                "(its page, sort and filters are read from the link). subcategories[].category "
+                "gives the paths below a category.",
+            ),
+            _int("page", "Page number (default 1, up to 300); 15 products a page."),
+            _lit(
+                "sort",
+                ("recommended", "price_asc", "price_desc"),
+                "One of recommended, price_asc, price_desc (default recommended, the store's own "
+                "order).",
+            ),
+            _str_or_list(
+                "filters",
+                "Filter ids as facets[].values[].id gives them (e.g. "
+                "c_productCondition=Refurbished or c_productSeries=Workgroup; several values of "
+                "one filter as c_productSeries=Laser|Workgroup), as a list or one comma-separated "
+                "string; up to 8 values. Values whose id is null are listed for information only "
+                "and cannot be used as filters.",
+            ),
+            _BROTHER_COUNTRY,
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="brother_product",
+        namespace="brother",
+        method="product",
+        http="POST",
+        path="/api/v1/brother/product",
+        summary=(
+            "One Brother USA Store product by its link or product id: the price as shown, list "
+            "price where a promotional price replaces it, tier prices, the store's stock level "
+            "and available-to-sell units, orderable, backorderable and preorderable flags, order "
+            "quantity rules, promotion lines, every option of the item (condition, or color and "
+            "yield for supplies) with its id, list price and orderable flag, bullet features, the "
+            f"spec table by group, box contents and launch date. {_BROTHER_MARKET} "
+            f"{_BROTHER_SITE} Returns store, country, currency, site, product_id, name, brand, "
+            "url, primary_category_id, condition, price, regular_price, sellable, orderable, "
+            "backorderable, preorderable, stock_level, available_to_sell, min_order_quantity, "
+            "step_quantity, tier_prices [{min_quantity, price}], offers, option_attributes [{id, "
+            "name, values [{value, name, orderable}]}], variants [{product_id, name, options, "
+            "list_price, sellable, orderable}], highlights, specs [{group, name, value}], "
+            f"in_the_box [{{name, value}}], launch_date, notes. {_BROTHER_PRICES} Ratings and "
+            "review texts are not returned. An unknown product is a charged 404. "
+            f"{_BROTHER_TIME} {_BROTHER_CREDITS}"
+        ),
+        params=(
+            Param(
+                "product_id",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "The store's product id as items[].product_id gives it (e.g. HLL2405W, "
+                    "TN229BK, RHLL2405W for the refurbished option; printer ids leave out the "
+                    "dash of the model name: HL-L2405W is HLL2405W). Send url or product_id."
+                ),
+            ),
+            _str(
+                "url",
+                "A Brother USA Store product link as items[].url gives it, e.g. "
+                "https://www.brother-usa.com/p/laser-printers/HLL2405W. Send url or product_id.",
+            ),
+            _BROTHER_COUNTRY,
+        ),
+        one_of=(("product_id", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -99627,6 +99770,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_HPSTORE_ENDPOINTS,
     *_VERIZON_ENDPOINTS,
     *_CANON_ENDPOINTS,
+    *_BROTHER_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -106747,6 +106891,7 @@ NAMESPACES: tuple[str, ...] = (
     "hpstore",
     "verizon",
     "canon",
+    "brother",
 )
 
 
