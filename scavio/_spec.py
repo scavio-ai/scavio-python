@@ -82288,6 +82288,85 @@ _CANAKIT_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-13: Samsung US Store (Samsung's own US online store: phones, tablets, watches, TVs, monitors, appliances) ======
+# From backend src/routes/samsung.ts (the OpenAPI description is the summary and each schema field description the
+# param doc; the credit sentence is the generated one), the backend Samsung input module (input rules: url is a
+# samsung.com/us consumer product link, a buy page or a model page, or its path after /us/; a query or anchor on a link
+# is dropped; business-store links are refused; model_code is one of the models the page lists, else a charged 404;
+# country us or left out, every other market refused), the service notes (prices as shown before tax, trade-in and any
+# targeted or member offer, savings never computed; banners are the store's own offer text, never the device price;
+# stock units and review texts not returned) and src/lib/credit-costs.ts: 1 credit per call. ONE endpoint: there is no
+# keyword search or category listing. product needs url (positional). One backend time const: TIME "Usually 2 to 10 s;
+# allow 45 s." (floor 45 s). The module prefix is _SAMSUNG_ (no other name in the spec starts with it).
+
+_SAMSUNG_SITE = "Scavio fetches the public page on request."
+_SAMSUNG_STORE = (
+    "Samsung US Store (www.samsung.com/us, Samsung's own US online store: phones, tablets, "
+    "watches, TVs, monitors, appliances)."
+)
+_SAMSUNG_CREDITS = "Failed calls and refused inputs are not charged; a not-found is charged."
+_SAMSUNG_TIME = "Usually 2 to 10 s; allow 45 s."
+_SAMSUNG_PRICES = (
+    "Prices are as shown on samsung.com/us, before tax and trade-in. Savings are never computed."
+)
+
+_SAMSUNG_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="samsung_product",
+        namespace="samsung",
+        method="product",
+        http="POST",
+        path="/api/v1/samsung/product",
+        summary=(
+            "One product on the Samsung US Store by its link: the model's code, name, current "
+            "price and MSRP as listed, the store's stock flag, availability and price-valid-until "
+            "date, delivery estimate text, the store's badge, key features, rating value and "
+            "review count, the store's public sales banners shown today (offer text as shown, "
+            "with dates), breadcrumb, and every model the page lists (colour, storage, carrier, "
+            "size and other options) with its own code, link, price, MSRP, stock flag and "
+            f"delivery text. Prices in USD. {_SAMSUNG_STORE} {_SAMSUNG_SITE} Returns store, "
+            "country, currency, site, requested_url, url, page_url, redirected, model_code, name, "
+            "family, price, msrp, in_stock, availability, price_valid_until, badge {text, starts, "
+            "ends}, delivery_estimate, selected_options, image, key_features, rating {value, "
+            "count}, banners [{text, starts, ends}], breadcrumb [{name, url}], options [{name, "
+            "values}], variant_count, variants [{model_code, name, url, options, price, msrp, "
+            f"in_stock, badge, delivery_estimate}}], notes. {_SAMSUNG_PRICES} Trade-in and "
+            "financing appear as the store's own banner text, never as the device price. Stock "
+            "units and review texts are not returned. A link Samsung now sends to a newer model "
+            "answers that model with redirected true. An unknown product, or a model_code the "
+            "page does not list, is a charged 404. Keyword search and category listings are not "
+            f"available: use a product link. {_SAMSUNG_TIME} {_SAMSUNG_CREDITS}"
+        ),
+        params=(
+            _req(
+                "url",
+                "A Samsung US product link: a buy page (e.g. "
+                "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/ or "
+                "https://www.samsung.com/us/watches/galaxy-watch8/buy/"
+                "galaxy-watch8-44mm-graphite-lte-sku-sm-l335udaaxaa/) or a model page (e.g. "
+                "https://www.samsung.com/us/tvs/qled-tv/"
+                "65-inch-neo-qled-4k-qn90h-sku-qn65qn90hafxza/), "
+                "or its path after /us/ (e.g. smartphones/galaxy-s26-ultra/buy). variants[].url "
+                "gives each model's own link.",
+            ),
+            _str(
+                "model_code",
+                "Optional: one of the models the page lists, as variants[].model_code gives it "
+                "(e.g. another colour, storage or size). Without it the answer is the model the "
+                "link names.",
+            ),
+            _lit(
+                "country",
+                ("us",),
+                "us (the default; no other market is offered): prices are in USD.",
+            ),
+        ),
+        credits=1,
+        min_timeout=45.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -100046,6 +100125,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_BROTHER_ENDPOINTS,
     *_ANTONLINE_ENDPOINTS,
     *_CANAKIT_ENDPOINTS,
+    *_SAMSUNG_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -107169,6 +107249,7 @@ NAMESPACES: tuple[str, ...] = (
     "brother",
     "antonline",
     "canakit",
+    "samsung",
 )
 
 

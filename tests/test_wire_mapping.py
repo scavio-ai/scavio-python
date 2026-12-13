@@ -38260,3 +38260,264 @@ def test_canakit_docstrings_state_the_credits(module, monkeypatch):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
         assert CANAKIT_TIME in doc, method
+
+
+# --- 2026-12-13: samsung (Samsung US Store; one endpoint, product, US only, USD) ---
+
+SAMSUNG = ("product",)
+# The backend TIME const.
+SAMSUNG_TIME = "Usually 2 to 10 s; allow 45 s."
+SAMSUNG_FLOOR = 45.0
+
+
+def _samsung_block_network(monkeypatch):
+    """No Samsung test may reach the network: any request that is not expected fails."""
+
+    def no_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    async def no_async_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    monkeypatch.setattr("scavio._client.sync_request", no_network)
+    monkeypatch.setattr("scavio._async_client.async_request", no_async_network)
+
+
+def _samsung_record(monkeypatch):
+    """Record (path, body, timeout) of every request, sync and async, without sending it."""
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    return seen
+
+
+def test_samsung_path_credits_timeout(monkeypatch):
+    """The one endpoint: path, 1 credit, the 45 s floor, normal retries, descriptive copy."""
+    _samsung_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "samsung"}
+    assert sorted(eps) == sorted(SAMSUNG)
+    ep = eps["product"]
+    assert ep.key == "samsung_product"
+    assert ep.http == "POST"
+    assert ep.path == "/api/v1/samsung/product"
+    # SAMSUNG_CREDIT_COST = 1 in the backend
+    assert ep.credits == 1
+    assert ep.credits_note is None
+    assert ep.key not in BODY_PRICED_KEYS
+    assert ep.slow_params == ()
+    assert ep.min_timeout == SAMSUNG_FLOOR
+    assert tuple(ep.no_retry) == ()
+    assert tuple(ep.one_of) == ()
+    assert all(p.doc for p in ep.params)
+    text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+    assert not BATCH7_1127_BANNED.search(text)
+    # descriptive copy: the store's own prices, labels, flags and banner text; no computed savings,
+    # no use cases, no fetching method, no partnership, no reason for the missing search, no award
+    banned = (
+        r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+        r"data sets?|machine learning|alerts?|track\w*|watch|watching|watcher\w*|notif\w*|"
+        r"monitoring|resale|resell\w*|flip\w*|browser|render\w*|prox(y|ies)|official|"
+        r"affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|upstream|mining|timeout|largest|"
+        r"restock\w*|drops?|lawsuits?|class action|blocked|robots?|bots?|crawl\w*|scrap\w*|"
+        r"extract\w*|savings? of|you save|hidden|junk|unfair|benchmark\w*|comparisons?|"
+        r"compar\w*|hunt\w*|vendor|xhr|script|markup|cid|conver\w*|exchange rate|"
+        r"automated|true price|real price|reviewer names?|awards?|top-rated|consumer reports?)\b"
+    )
+    assert not re.search(banned, text), re.search(banned, text)
+    assert "scavio fetches the public page on request." in text
+    assert (
+        "Failed calls and refused inputs are not charged; a not-found is charged." in ep.summary
+    )
+    # the generated credit sentence replaces the route's "Credits: 1 per request."
+    assert "Credits:" not in ep.summary
+    # the backend TIME const, verbatim, once
+    assert ep.summary.count(SAMSUNG_TIME) == 1
+    # the route's STORE const, verbatim
+    assert (
+        "Samsung US Store (www.samsung.com/us, Samsung's own US online store: phones, tablets, "
+        "watches, TVs, monitors, appliances)." in ep.summary
+    )
+    # the route's PRICES const, verbatim
+    assert (
+        "Prices are as shown on samsung.com/us, before tax and trade-in. Savings are never "
+        "computed." in ep.summary
+    )
+    summary = ep.summary
+    assert summary.startswith("One product on the Samsung US Store by its link: ")
+    assert (
+        "Returns store, country, currency, site, requested_url, url, page_url, redirected, "
+        "model_code, name, family, price, msrp, in_stock, availability, price_valid_until, badge "
+        "{text, starts, ends}, delivery_estimate, selected_options, image, key_features, rating "
+        "{value, count}, banners [{text, starts, ends}], breadcrumb [{name, url}], options "
+        "[{name, values}], variant_count, variants [{model_code, name, url, options, price, msrp, "
+        "in_stock, badge, delivery_estimate}], notes." in summary
+    )
+    assert "Prices in USD." in summary
+    assert (
+        "Trade-in and financing appear as the store's own banner text, never as the device price."
+        in summary
+    )
+    assert "Stock units and review texts are not returned." in summary
+    assert (
+        "A link Samsung now sends to a newer model answers that model with redirected true."
+        in summary
+    )
+    assert (
+        "An unknown product, or a model_code the page does not list, is a charged 404." in summary
+    )
+    assert "Keyword search and category listings are not available: use a product link." in summary
+    params = {p.name: p for p in ep.params}
+    # no language, search, paging, sort, filters, zip or store
+    for missing in (
+        "language", "query", "page", "per_page", "sort", "filters", "brand", "store_id", "zip",
+        "slug", "category",
+    ):
+        assert missing not in params, missing
+
+
+def test_samsung_params(monkeypatch):
+    _samsung_block_network(monkeypatch)
+    ep = next(ep for ep in ENDPOINTS.values() if ep.key == "samsung_product")
+    want = {
+        "url": "str",
+        "model_code": "Optional[str]",
+        "country": 'Optional[Literal["us"]]',
+    }
+    assert {p.name: p.annotation for p in ep.params} == want
+    assert [p.name for p in ep.params] == list(want)
+    # parameter names are the wire keys
+    assert all(p.wire_field == p.name for p in ep.params)
+    assert [p.name for p in ep.required_params] == ["url"]
+    assert [p.name for p in ep.positional_optional_params] == []
+    docs = {p.name: p.doc for p in ep.params}
+    assert docs["country"] == "us (the default; no other market is offered): prices are in USD."
+    url = docs["url"]
+    assert url.startswith("A Samsung US product link: a buy page (e.g. ")
+    assert "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/" in url
+    assert (
+        "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-qn90h-sku-qn65qn90hafxza/"
+        in url
+    )
+    assert "or its path after /us/ (e.g. smartphones/galaxy-s26-ultra/buy)." in url
+    assert url.endswith("variants[].url gives each model's own link.")
+    assert docs["model_code"] == (
+        "Optional: one of the models the page lists, as variants[].model_code gives it (e.g. "
+        "another colour, storage or size). Without it the answer is the model the link names."
+    )
+
+
+def test_samsung_has_its_own_namespace(monkeypatch):
+    _samsung_block_network(monkeypatch)
+    client = ScavioClient(api_key="sk_test")
+    aclient = AsyncScavioClient(api_key="sk_test")
+    assert type(client.samsung).__name__ == "_SamsungNamespace"
+    assert type(aclient.samsung).__name__ == "_AsyncSamsungNamespace"
+    for missing in (
+        "search", "category", "categories", "reviews", "stores", "deals", "suggestions", "variant"
+    ):
+        assert not hasattr(client.samsung, missing), missing
+        assert not hasattr(aclient.samsung, missing), missing
+    # `samsung` is a fresh attribute: no client method or other namespace uses the name
+    for cls in (ScavioClient, AsyncScavioClient):
+        for base in cls.__mro__:
+            assert "samsung" not in vars(base), base
+    keys = [ep.key for ep in ENDPOINTS.values() if ep.key.startswith("samsung_")]
+    assert keys == ["samsung_product"]
+    for ep in ENDPOINTS.values():
+        if ep.namespace != "samsung":
+            assert not ep.path.startswith("/api/v1/samsung/"), ep.key
+
+
+SAMSUNG_BUY = "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/"
+SAMSUNG_MODEL = (
+    "https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-qn90h-sku-qn65qn90hafxza/"
+)
+SAMSUNG_WIRE = [
+    ("product", (SAMSUNG_BUY,), {}, {"url": SAMSUNG_BUY}),
+    (
+        "product",
+        (SAMSUNG_BUY,),
+        {"model_code": "SM-S948UZKFXAA"},
+        {"url": SAMSUNG_BUY, "model_code": "SM-S948UZKFXAA"},
+    ),
+    ("product", (SAMSUNG_MODEL,), {"country": "us"}, {"url": SAMSUNG_MODEL, "country": "us"}),
+    (
+        "product",
+        ("smartphones/galaxy-s26-ultra/buy",),
+        {},
+        {"url": "smartphones/galaxy-s26-ultra/buy"},
+    ),
+    (
+        "product",
+        (),
+        {"url": SAMSUNG_BUY, "model_code": "SM-S948UZVEXAA", "country": "us"},
+        {"url": SAMSUNG_BUY, "model_code": "SM-S948UZVEXAA", "country": "us"},
+    ),
+]
+
+
+def test_samsung_every_endpoint_has_a_wire_case(monkeypatch):
+    _samsung_block_network(monkeypatch)
+    assert {row[0] for row in SAMSUNG_WIRE} == set(SAMSUNG)
+
+
+@pytest.mark.parametrize("own", [None, 10.0, 30.0, 45.0, 300.0])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), SAMSUNG_WIRE)
+def test_samsung_wire(method, args, kwargs, body, own, monkeypatch):
+    """Body on the wire, sync and async; the floor raises a shorter timeout, never lowers one."""
+    import asyncio
+
+    seen = _samsung_record(monkeypatch)
+    config = {} if own is None else {"timeout": own}
+    sent = max(SAMSUNG_FLOOR, own) if own is not None else SAMSUNG_FLOOR
+    getattr(ScavioClient(api_key="sk_test", **config).samsung, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.samsung, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/samsung/{method}", body, sent)] * 2
+
+
+def test_samsung_unknown_keyword_is_sent_as_is(monkeypatch):
+    """An unknown keyword is a wire field: the transport is patched, nothing leaves the machine."""
+    seen = _samsung_record(monkeypatch)
+    ScavioClient(api_key="sk_test").samsung.product(SAMSUNG_BUY, color="x")
+    assert seen == [
+        ("/api/v1/samsung/product", {"url": SAMSUNG_BUY, "color": "x"}, SAMSUNG_FLOOR)
+    ]
+
+
+def test_samsung_signatures(monkeypatch):
+    import asyncio
+
+    _samsung_block_network(monkeypatch)
+    ss = ScavioClient(api_key="sk_test").samsung
+    with pytest.raises(TypeError):
+        ss.product()  # url is required
+    with pytest.raises(TypeError):
+        ss.product(SAMSUNG_BUY, "SM-S948UZKFXAA")  # model_code is keyword-only
+    ass = AsyncScavioClient(api_key="sk_test").samsung
+    with pytest.raises(TypeError):
+        asyncio.run(ass.product())
+    names = lambda fn: [n for n in inspect.signature(fn).parameters if n != "extra"]  # noqa: E731
+    assert names(ss.product) == ["url", "model_code", "country"]
+    assert names(ass.product) == ["url", "model_code", "country"]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_samsung_docstrings_state_the_credits(module, monkeypatch):
+    import importlib
+
+    _samsung_block_network(monkeypatch)
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_SamsungNamespace", None) or mod._AsyncSamsungNamespace
+    doc = " ".join(cls.product.__doc__.split())
+    assert "Costs 1 credit. Returns" in doc
+    assert SAMSUNG_TIME in doc
+    assert "Consumer Report" not in doc

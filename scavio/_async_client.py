@@ -247,6 +247,7 @@ from ._namespaces_async import (
     _AsyncSaksNamespace,
     _AsyncSallybeautyNamespace,
     _AsyncSamsClubNamespace,
+    _AsyncSamsungNamespace,
     _AsyncScanNamespace,
     _AsyncScheelsNamespace,
     _AsyncSECNamespace,
@@ -682,6 +683,7 @@ class AsyncScavioClient:
         self.brother = _AsyncBrotherNamespace(self)
         self.antonline = _AsyncAntonlineNamespace(self)
         self.canakit = _AsyncCanakitNamespace(self)
+        self.samsung = _AsyncSamsungNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

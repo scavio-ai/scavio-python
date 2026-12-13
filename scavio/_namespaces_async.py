@@ -318,6 +318,7 @@ __all__ = [
     "_AsyncBrotherNamespace",
     "_AsyncAntonlineNamespace",
     "_AsyncCanakitNamespace",
+    "_AsyncSamsungNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -55051,3 +55052,29 @@ class _AsyncCanakitNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("canakit_product", {"slug": slug, "url": url, "country": country}, extra)
+
+class _AsyncSamsungNamespace:
+    """Samsung US Store (Samsung's own US online store: phones, tablets, watches, TVs, monitors, appliances): one product endpoint; a product by its link or its path after /us/, optionally another model the page lists by model_code, with the model's code, name, price and MSRP as listed, the store's stock flag, availability, delivery estimate text, badge, key features, rating value and review count, the store's public sales banners as shown with their dates, breadcrumb, options and every model the page lists with its own code, link, price, MSRP and stock flag. No keyword search or category listings: look up a product by its link. One US store, prices in USD. 1 credit."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def product(
+        self,
+        url: str,
+        *,
+        model_code: Optional[str] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product on the Samsung US Store by its link: the model's code, name, current price and MSRP as listed, the store's stock flag, availability and price-valid-until date, delivery estimate text, the store's badge, key features, rating value and review count, the store's public sales banners shown today (offer text as shown, with dates), breadcrumb, and every model the page lists (colour, storage, carrier, size and other options) with its own code, link, price, MSRP, stock flag and delivery text. Prices in USD. Samsung US Store (www.samsung.com/us, Samsung's own US online store: phones, tablets, watches, TVs, monitors, appliances). Scavio fetches the public page on request. Returns store, country, currency, site, requested_url, url, page_url, redirected, model_code, name, family, price, msrp, in_stock, availability, price_valid_until, badge {text, starts, ends}, delivery_estimate, selected_options, image, key_features, rating {value, count}, banners [{text, starts, ends}], breadcrumb [{name, url}], options [{name, values}], variant_count, variants [{model_code, name, url, options, price, msrp, in_stock, badge, delivery_estimate}], notes. Prices are as shown on samsung.com/us, before tax and trade-in. Savings are never computed. Trade-in and financing appear as the store's own banner text, never as the device price. Stock units and review texts are not returned. A link Samsung now sends to a newer model answers that model with redirected true. An unknown product, or a model_code the page does not list, is a charged 404. Keyword search and category listings are not available: use a product link. Usually 2 to 10 s; allow 45 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A Samsung US product link: a buy page (e.g. https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/ or https://www.samsung.com/us/watches/galaxy-watch8/buy/galaxy-watch8-44mm-graphite-lte-sku-sm-l335udaaxaa/) or a model page (e.g. https://www.samsung.com/us/tvs/qled-tv/65-inch-neo-qled-4k-qn90h-sku-qn65qn90hafxza/), or its path after /us/ (e.g. smartphones/galaxy-s26-ultra/buy). variants[].url gives each model's own link.
+            model_code: Optional: one of the models the page lists, as variants[].model_code gives it (e.g. another colour, storage or size). Without it the answer is the model the link names.
+            country: us (the default; no other market is offered): prices are in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("samsung_product", {"url": url, "model_code": model_code, "country": country}, extra)

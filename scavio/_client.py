@@ -245,6 +245,7 @@ from ._namespaces_sync import (
     _SaksNamespace,
     _SallybeautyNamespace,
     _SamsClubNamespace,
+    _SamsungNamespace,
     _ScanNamespace,
     _ScheelsNamespace,
     _SECNamespace,
@@ -687,6 +688,7 @@ class ScavioClient:
         self.brother = _BrotherNamespace(self)
         self.antonline = _AntonlineNamespace(self)
         self.canakit = _CanakitNamespace(self)
+        self.samsung = _SamsungNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 326 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, SparkFun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 327 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, SparkFun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 326 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 327 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -253,6 +253,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Brother USA Store Categories and Products, US (2 endpoints) | Yes | No | No | No |
 | ANTOnline Search and Products, US (2 endpoints) | Yes | No | No | No |
 | CanaKit Categories and Products, US and Canada (2 endpoints) | Yes | No | No | No |
+| Samsung US Store Products, US (1 endpoint) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -18074,6 +18075,76 @@ SKU and orderable, 8 bullet features, a 2-level category path and 8
 related items. Failed calls and refused inputs are not charged; a
 not-found is charged.
 
+### 281. Phones and TVs -- Samsung US Store products
+
+The Samsung US Store, Samsung's own US online store: phones, tablets,
+watches, TVs, monitors, appliances, storage. Scavio fetches the public
+page on request. One store, www.samsung.com/us, prices in USD; no
+`language`. Keyword search and category listings are not offered: look
+up a product by its link. `product` takes a `url`, a samsung.com/us
+product link (a buy page such as
+`https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/` or a
+model page whose link ends in `-sku-<model code>/`) or its path after
+`/us/` (`smartphones/galaxy-s26-ultra/buy`), an optional `model_code`
+to pick another model the page lists (`variants[].model_code`, e.g.
+another colour, storage or size) and `country` optional (`us` only). It
+gives `requested_url`, the model's own `url`, the `page_url` it was
+read from and `redirected` (an older model's link that Samsung now
+sends to the current model answers that model, with `redirected`
+true), the `model_code`, name, family, `price`, `msrp` as listed,
+`in_stock` (the store's own stock flag), availability,
+`price_valid_until`, the store's `badge` while it shows one, the
+`delivery_estimate` text (e.g. "Get it by Dec. 16"), the
+`selected_options`, image, key features, `rating` (value and review
+count), `banners` (the store's public sales banners shown that day,
+text as shown with their dates: the store's own offer text, never the
+device price), the breadcrumb, `options` (e.g. Color, Carrier,
+Storage, each with its values) and `variants`: every model the page
+lists with its own code, link, options, price, MSRP, stock flag, badge
+and delivery text (`variant_count` gives how many). An unknown
+product, or a `model_code` the page does not list, is a charged 404.
+Prices are as shown on samsung.com/us, before tax and trade-in;
+savings are never computed. Not offered: keyword search, category
+listings, review texts, stock units, trade-in values, financing
+figures, other countries and the business store. Namespace `samsung`,
+1 endpoint: `product`. Credits: 1 per call. Calls usually take 2 to
+10 s (the request timeout is raised to at least 45s on `product`); a
+longer timeout is never lowered. Samsung and Galaxy are trademarks of
+Samsung Electronics; Scavio is not affiliated with Samsung. See the
+[Samsung US Store API
+page](https://scavio.dev/samsung-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/samsung-product?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+samsung = client.samsung
+link = "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/"
+body = samsung.product(link)["data"]
+print(body["model_code"], body["name"], body["price"], body["msrp"], body["in_stock"])
+print(body["delivery_estimate"], body["selected_options"], body["rating"], body["redirected"])
+for b in body["banners"]:
+    print(b["text"], b["starts"], b["ends"])
+print(body["options"], body["variant_count"])
+for v in body["variants"]:
+    print(v["model_code"], v["name"], v["price"], v["msrp"], v["in_stock"])
+other = samsung.product(link, model_code="SM-S948UZKFXAA")["data"]
+print(other["name"], other["price"], other["url"])
+```
+
+Captured on December 13, 2026: the Galaxy S26 Ultra buy page
+(`smartphones/galaxy-s26-ultra/buy/`) answered the Galaxy S26 Ultra
+512GB (Unlocked), model SM-S948UZVEXAA in Cobalt Violet, at $1,299.99
+with an MSRP of $1,599.99, in stock, "Get it by Dec. 16", rated 4.8
+from 20,034 reviews, 3 key features, 3 sales banners with their dates
+(among them the store's offer "Up to $300 off without trade-in"), a
+5-level breadcrumb, 3 options (Color with 6 values, Carrier with 4,
+Storage with 3) and 45 models from $1,199.99 to $1,699.99, 44 of them
+in stock. Failed calls and refused inputs are not charged; a not-found
+is charged.
+
 ## Error Handling
 
 ```python
@@ -18441,6 +18512,7 @@ Scavio works with popular AI/LLM frameworks:
 | Brother USA Store (`brother`) | `category`, `product`; Brother International's own US online store (printers, ink and toner, label makers, sewing and crafting machines, refurbished items): one store, www.brother-usa.com, USD, `country` optional (`us` only), no `language`; no keyword search: browse with `category`; prices as shown on the Brother USA store, before tax and shipping: the promotional price where the store shows one, with the list price it replaces as `regular_price`, else the list price, the store's own promotion lines as written, savings never computed; `category` by path (e.g. `shop/printers/laser-printers`, `shop/ink-toner/toner`, `shop/sewing-embroidery/sewing`, `shop/deals/refurbished`, `outlet`) or category link (its page, sort and filters read from the link): 15 products a page (fixed; `page` 1 to 300) with the store's total, page count and `has_next_page`, `sort` `recommended` (default), `price_asc` or `price_desc`, up to 8 `filters` values from `facets[].values[].id` (several values of one filter joined with `|`; values whose id is null are listed for information only), every facet with its counts, subcategories and category path; each item with product id, name, link, condition, price, `regular_price`, `sellable` (false: listed without an online price, no price returned), `orderable`, tier prices, promotion lines and its options (New or Refurbished) with their prices; `product` by `product_id` (`items[].product_id`, e.g. `HLL2405W`) or `url`: brand, condition, the same price fields, `orderable`, `backorderable`, `preorderable`, `stock_level` and `available_to_sell` (the store's own stock figures, exact units as its data holds them), minimum and step order quantity, option attributes and every option with its product id, list price and flags, highlights, spec table, box contents and launch date; unknown category, page past the last or product = charged 404; 60 s timeout floor; no keyword search, ratings and reviews, images, store stock, page size choice, other countries or ordering | 1 each |
 | ANTOnline (`antonline`) | `search`, `product`; ANTOnline, a US online electronics store (graphics cards, consoles, computers, monitors, networking): one store, www.antonline.com, USD, `country` optional (`us` only), no `language`; prices as shown on ANTOnline, before tax and shipping: the price, the struck MSRP and the "Save" amount where the store prints them, savings never computed; `search` by exactly one of `query` (up to 8 words), `category` path (e.g. `Computers/Computer_Displays/Monitors`) or listing `url`, optional `brand` and up to 6 `filters` values from `facets[].values[].value` as a list (several narrow the list together): 20, 40, 60 or 80 products a page (`page` 1 to 100) with the store's total, page count and `has_next_page`, `sort` `relevance` (default), `price_asc` or `price_desc`, the filter panel, subcategories and breadcrumb; `page_type` (`results`; `landing_page`, a curated page with its products but no total, sort or further pages; `product`; `no_results`) with `name`, `url` and `redirected` saying where the listing landed; each item with product id, name, brand, link, image, price, MSRP, "Save" amount, availability, highlights and badges; `product` by `url`, or `product_id` with `brand`: MPN, GTIN, UPC, condition, availability, the same price fields, price date, stock and shipping labels, the most one order can hold and the store's limit line, badges, highlights, spec table by group, images and category path; an item shown as not available has no price fields; unknown category, link, page past the last or product = charged 404; timeout raised to at least 180s on `search` and 60s on `product`; no search suggestions, ratings and reviews, bundles, shipping estimates, other countries or ordering | 1 each |
 | CanaKit (`canakit`) | `category`, `product`; CanaKit's own online store (Raspberry Pi kits and boards, Arduino, electronic kits and parts): one store, www.canakit.com, no `language`; no keyword search: browse with `category`; prices as shown on canakit.com, before tax and shipping, savings never computed; `category` by path (e.g. `raspberry-pi-5`, `raspberry-pi/pi-pico`, `arduino/boards`, `accessories/cables`) or category link without a query, `country` optional (`us` only, USD): the whole category in one answer (no pages, sorting, filters or stock) with its name, `count` and category path; each item with page name (`slug`), name, link, price as shown, `price_is_from` (a "From" price), `price` null where the tile shows none, and the store's badge; a parent category (`raspberry-pi`, `arduino`, `electronic-kits`, `accessories`, `categories`) lists `subcategories` instead of products; `product` by `slug` (`items[].slug`) or `url`, `country` `us` (default, USD) or `ca` (CAD, the store's own Canadian prices): brand, SKU, price, the store's stock label where shown, `orderable`, option selector linking sibling pages, every option with name, SKU, own page where linked, price, `orderable` and the store's label (e.g. Sold Out), bullet features, category path and related items; unknown category or product = charged 404; 30 s timeout floor; no keyword search, stock units, was or sale prices, ratings and reviews, descriptions, images, Canadian prices on `category`, other countries or ordering | 1 each |
+| Samsung US Store (`samsung`) | `product`; the Samsung US Store, Samsung's own US online store (phones, tablets, watches, TVs, monitors, appliances, storage): one store, www.samsung.com/us, USD, `country` optional (`us` only), no `language`; no keyword search or category listings: look up a product by its link; prices as shown on samsung.com/us, before tax and trade-in, savings never computed; `product` by `url` (a samsung.com/us buy page or model page, or its path after `/us/`) with an optional `model_code` (`variants[].model_code`) to pick another model the page lists: `requested_url`, model `url`, `page_url`, `redirected` (an older model's link Samsung now sends to the current model answers that model), model code, name, family, `price`, `msrp`, `in_stock` (the store's flag), availability, `price_valid_until`, `badge` while shown, `delivery_estimate` text, selected options, image, key features, `rating` (value and review count), `banners` (the store's public sales banners with their dates, its own offer text, never the device price), breadcrumb, `options` and every model the page lists (`variants`, `variant_count`) with its code, link, options, price, MSRP, stock flag, badge and delivery text; unknown product or unlisted `model_code` = charged 404; 45 s timeout floor; no keyword search, category listings, review texts, stock units, trade-in values, financing figures, other countries or the business store | 1 |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -18643,6 +18715,21 @@ for field-level details.
   related items. Prices as shown on canakit.com, before tax and
   shipping; savings are never computed. The request timeout is raised
   to at least 30s on every `canakit` endpoint.
+- **New namespace** (sync and async), 1 endpoint: `samsung` (Samsung
+  US Store: product; 1 credit). Samsung's own US online store (phones,
+  tablets, watches, TVs, monitors, appliances, storage), prices in USD.
+  No keyword search or category listings: `product` takes a product
+  link or its path after `/us/`, and an optional `model_code` to pick
+  another model the page lists, and gives the model's code, name,
+  price and MSRP as listed, the store's stock flag, availability,
+  delivery estimate text, badge, key features, rating and review count,
+  the store's public sales banners as shown with their dates (its own
+  offer text, never the device price), breadcrumb, options and every
+  model the page lists with its own code, link, price, MSRP and stock
+  flag. An older model's link that Samsung now sends to the current
+  model answers that model, with `redirected` true. Prices as shown on
+  samsung.com/us, before tax and trade-in; savings are never computed.
+  The request timeout is raised to at least 45s on `product`.
 - No other method changed.
 
 ### Changed in 0.126.0
