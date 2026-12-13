@@ -312,6 +312,7 @@ __all__ = [
     "_UbiquitiNamespace",
     "_SparkfunNamespace",
     "_PishopNamespace",
+    "_HpstoreNamespace",
 ]
 
 class _GoogleNamespace:
@@ -54745,3 +54746,49 @@ class _PishopNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("pishop_product", {"slug": slug, "url": url, "country": country}, extra)
+
+class _HpstoreNamespace:
+    """HP Store (HP's own US online store: laptops, desktops, printers, ink and toner, monitors and accessories): category and product endpoints; one page of a category by name or link, 48 products a page in the store's own sorts, narrowed by its own filters, with the store's total and every filter with its counts, each product with its price, struck price and instant-savings line as shown, stock line, rating, review count, UPC and key points; one product page by slug or link adding GTIN, model, offers, ship date, delivery estimate, warranty and country of origin. No keyword search. One US store, prices in USD as shown to any visitor (no member prices). 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def category(
+        self,
+        category: str,
+        *,
+        page: Optional[int] = None,
+        sort: Optional[Literal["recommended", "best_selling", "price_asc", "price_desc", "newest", "rating", "best_deals", "name"]] = None,
+        filters: Optional[Union[str, list[str]]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One page of an HP Store category (laptops, desktops, printers, ink and toner, accessories including monitors, business and gaming, or a narrower category such as 17-inch-laptops) by its name or link, in the category's own order or by best selling, price, newest, rating, best deals or name, narrowed by the store's own filters (use, processor, memory, screen size, sale, availability and more), with the store's total, 48 products a page and each product's price, struck price, instant-savings line, stock line, rating, review count, UPC and key points. Keyword search is not offered: browse with category. The HP Store in the United States (www.hp.com/us-en/shop), prices in USD. Scavio fetches the public page on request. Returns store, country, currency, site, category, name, url, sort, filters, page, pages, per_page, total, count, has_next_page, items [{sku, name, item_id, slug, url, brand, price, regular_price, promo_message, in_stock, stock_message, low_stock, units_left, coming_soon, backorder, available_date, product_type, badges, rating, review_count, upc, gtin, category, series, form_factor, operating_system, highlights, offers, ship_date, delivery_estimate, is_new}], facets [{id, name, values [{id, name, count, selected}]}], sorts, notes. Prices are as shown on the HP Store, before tax: the price shown, the struck price shown next to it and the store's own instant-savings line. Savings are never computed. Member, employee and rewards prices are never returned: the price is the public price shown to any visitor. in_stock, stock_message, low_stock, coming_soon, backorder, available_date and units_left are the store's own stock line, flags and dates (units_left where the store gives a figure, else null). product_type is ready_to_ship, customizable (built to order), bundle or third_party (another brand sold by the HP Store). A category with no products for these filters answers total 0 with no items. An unknown category, or a page past the last, is a charged 404. Usually 5 to 45 s; allow 180 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A category as the store's category links name it (laptops, desktops, printers, monitors, accessories, ink, business-solutions, gaming, or a narrower one such as 17-inch-laptops or printers-on-sale) or an HP Store category link such as https://www.hp.com/us-en/shop/vwa/laptops/segm=Home (its filters, sort and page are read from the link). monitors is the accessories category with the filter subcat=Monitors.
+            page: Page number (default 1, up to 100); 48 products a page.
+            sort: One of recommended, best_selling, price_asc, price_desc, newest, rating, best_deals, name: the sorts of the store's own sort menu (each category shows some of them; sorts in the answer lists them). Leave it out for the category's own default order.
+            filters: Up to 8 filter ids as facets[].values[].id gives them (a list, or joined with &): e.g. segm=Home, proc=Intel-Core-i7, scrs=17-, Deal=Sale, availability=In-Stock or subcat=Monitors (in accessories). One item can join several values of one filter with a comma (e.g. segm=Home,Business). Several values of one filter match any of them; different filters must all match.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("hpstore_category", {"category": category, "page": page, "sort": sort, "filters": filters}, extra)
+
+    def product(
+        self,
+        slug: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One HP Store product page by its link or slug: SKU, item id, name, brand, price, the struck price, the store's instant-savings line, the out-of-stock flag and the store's stock line (with units left where the store gives a figure), ready-to-ship or customizable, badges, rating and review count, UPC, GTIN, category, series, model, key points, the store's offers (title and text), ship date, delivery estimate, warranty, country of origin and the category path. The HP Store in the United States (www.hp.com/us-en/shop), prices in USD. Scavio fetches the public page on request. Returns store, country, currency, site, sku, name, item_id, slug, url, brand, price, regular_price, promo_message, in_stock, stock_message, low_stock, units_left, coming_soon, backorder, available_date, product_type, badges, rating, review_count, upc, gtin, category, series, model, form_factor, operating_system, highlights, offers [{title, text}], ship_date, ship_message, delivery_estimate, warranty, country_of_origin, is_new, breadcrumb [{name, url}], notes. Prices are as shown on the HP Store, before tax: the price shown, the struck price shown next to it and the store's own instant-savings line. Savings are never computed. Member, employee and rewards prices are never returned: the price is the public price shown to any visitor. in_stock, stock_message, low_stock, coming_soon, backorder, available_date and units_left are the store's own stock line, flags and dates (units_left where the store gives a figure, else null). Full tech specs, reviews and images are not returned. An unknown product is a charged 404. Usually 5 to 45 s; allow 180 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            slug: An HP Store product page name as items[].slug gives it (the part of the link after /pdp/, e.g. hp-officejet-pro-8125-all-in-one-printer). Send slug or url.
+            url: An HP Store product link as items[].url gives it, e.g. https://www.hp.com/us-en/shop/pdp/hp-officejet-pro-8125-all-in-one-printer. Send slug or url.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("hpstore_product", {"slug": slug, "url": url}, extra)

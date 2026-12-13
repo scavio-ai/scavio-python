@@ -136,6 +136,7 @@ from ._namespaces_sync import (
     _HomeDepotNamespace,
     _HotpadsNamespace,
     _HottopicNamespace,
+    _HpstoreNamespace,
     _IherbNamespace,
     _IkeaNamespace,
     _IlvaNamespace,
@@ -675,6 +676,7 @@ class ScavioClient:
         self.ubiquiti = _UbiquitiNamespace(self)
         self.sparkfun = _SparkfunNamespace(self)
         self.pishop = _PishopNamespace(self)
+        self.hpstore = _HpstoreNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 320 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, SparkFun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 321 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, SparkFun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 320 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 321 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -247,6 +247,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Ubiquiti Store Search, Categories and Products, 10 Regional Stores (3 endpoints) | Yes | No | No | No |
 | SparkFun Store Search, Categories and Products, US (3 endpoints) | Yes | No | No | No |
 | PiShop Store Search, Categories and Products, US and Canada (3 endpoints) | Yes | No | No | No |
+| HP Store Categories and Products, US (2 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -17492,6 +17493,104 @@ available and 1,173 on hand, IN STOCK, with 31 spec lines, 6
 Essential extras (5 in stock), a 5-star rating and 2 reviews. Failed
 calls and refused inputs are not charged; a not-found is charged.
 
+### 275. Computers -- HP Store categories and products
+
+HP's own US online store: laptops, desktops, printers, ink and toner,
+monitors and accessories. Scavio fetches the public page on request.
+One store, www.hp.com/us-en/shop, prices in USD (there is no `country`
+or `language`). Keyword search is not offered: browse with `category`.
+`category` takes a category as the store's category links name it
+(`laptops`, `desktops`, `printers`, `monitors`, `accessories`, `ink`,
+`business-solutions`, `gaming`, or a narrower one such as
+`17-inch-laptops` or `printers-on-sale`; `monitors` is the
+accessories category with the filter `subcat=Monitors`) or an HP
+Store category link (its filters, sort and page are read from the
+link). It gives one page of up to 48 products (`page` 1 to 100) with
+the store's total, page count and `has_next_page`, in the category's
+own default order or one of the store's sorts (`recommended`,
+`best_selling`, `price_asc`, `price_desc`, `newest`, `rating`,
+`best_deals` or `name`; each category shows some of them and `sorts`
+in the answer lists them), narrowed by up to 8 filter ids from
+`facets[].values[].id` (`filters`, a list or joined with `&`, e.g.
+`segm=Home`, `proc=Intel-Core-i7`, `Deal=Sale` or
+`availability=In-Stock`; one item can join several values of one
+filter with a comma, e.g. `segm=Home,Business`). Several values of one
+filter match any of them; different filters must all match. Every
+facet comes with its values and counts. A category with no products
+for these filters answers `total` 0 with no items; an unknown
+category, or a page past the last, is a charged 404. Each item has its
+SKU, item id, name, slug, link, brand, the price shown, the struck
+price shown next to it and the store's own instant-savings line
+(`promo_message`), the store's stock line (`in_stock`,
+`stock_message` such as In Stock, Limited Stock or Hurry, last few
+remaining, `low_stock`, `coming_soon`, `backorder`, `available_date`
+and `units_left` where the store gives a figure, else null),
+`product_type` (`ready_to_ship`, `customizable` for built to order,
+`bundle` or `third_party` for another brand sold by the HP Store),
+badges, rating and review count, UPC / GTIN, category, series, form
+factor, operating system, key points (`highlights`), the titles of the
+store's offers, ship date and delivery estimate. `product` takes a
+slug (`items[].slug`, the part of the link after `/pdp/`) or a link
+(`url`, `items[].url`) and gives the same price and stock fields plus
+the model, the store's offers with title and text, the ship message,
+warranty, country of origin and the category path (`breadcrumb`); an
+unknown product is a charged 404. Prices are as shown on the HP Store,
+before tax: the public price shown to any visitor; member, employee
+and rewards prices are never returned and savings are never computed.
+Not offered: keyword search, full tech spec sheets, review texts,
+images, other countries and ordering. Namespace `hpstore`, 2
+endpoints: `category`, `product`. Credits: 1 per call. Calls usually
+take 5 to 45 s (the request timeout is raised to at least 180s on
+every `hpstore` endpoint); a longer timeout is never lowered. HP is a
+trademark of its owner; Scavio is not affiliated with HP. See the
+[HP Store API
+page](https://scavio.dev/hpstore-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/hpstore-category?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+hs = client.hpstore
+printers = hs.category("printers")["data"]
+print(printers["name"], printers["sort"], printers["total"], printers["pages"])
+print(printers["count"], printers["has_next_page"], printers["sorts"])
+for item in printers["items"]:
+    print(item["sku"], item["name"], item["price"], item["regular_price"], item["promo_message"])
+    print(item["stock_message"], item["low_stock"], item["units_left"], item["product_type"])
+for facet in printers["facets"]:
+    print(facet["id"], facet["name"], [(v["id"], v["count"]) for v in facet["values"]])
+home = hs.category(
+    "laptops", filters=["segm=Home,Business", "availability=In-Stock"], sort="price_asc"
+)["data"]
+print(home["filters"], home["total"], [i["name"] for i in home["items"]])
+monitors = hs.category("monitors", page=2)["data"]
+print(monitors["category"], monitors["filters"], monitors["page"], monitors["has_next_page"])
+printer = hs.product("hp-officejet-pro-8125-all-in-one-printer")["data"]
+print(printer["sku"], printer["price"], printer["regular_price"], printer["promo_message"])
+print(printer["in_stock"], printer["stock_message"], printer["product_type"], printer["upc"])
+print(printer["rating"], printer["review_count"], printer["warranty"], printer["country_of_origin"])
+print([(o["title"], o["text"]) for o in printer["offers"]], printer["ship_message"])
+print([b["name"] for b in printer["breadcrumb"]])
+```
+
+Captured on December 13, 2026: the category `printers` (HP Printers)
+in its own `recommended` order had the store's total of 204 over 5
+pages and answered 48 products from $49.99 to $8,829, every one in
+stock (31 In Stock, 7 Limited Stock, 10 Hurry, last few remaining with
+1 to 8 units left shown), 23 with a struck price and an
+instant-savings line, with 7 sorts and 16 filters (sale, color output,
+functions, type, two-sided printing, use, brand, connectivity,
+features, paper size and more, most with counts). The first product,
+the HP OfficeJet Pro 8125 All-in-One Printer (SKU C2VJ4A#B1H), read
+$109.99 next to a struck $179.99 with "Save $70 instantly", In Stock,
+ready to ship, 4.2 stars from 1,029 reviews; its product page added
+UPC 199485544946, 5 key points, 5 offers, "Ships in 1 business day",
+a 1-Year Standard Warranty, Thailand as the country of origin and a
+4-level category path. Failed calls and refused inputs are not
+charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -17853,6 +17952,7 @@ Scavio works with popular AI/LLM frameworks:
 | Ubiquiti Store (`ubiquiti`) | `search`, `category`, `product`; Ubiquiti's own online store (UniFi Wi-Fi, switching, cloud gateways, cameras, door access, accessories): `country` `us` (the default, USD), `ca` (CAD), `uk` (GBP), `eu` (EUR), `jp` (JPY), `br` (BRL), `mx` (MXN), `sg` (SGD), `tw` (TWD) or `me` (AED), each its own store and prices; `language` `en` everywhere, also `ja` (`jp`), `pt` (`br`), `es` (`mx`) and `zh` (`tw`), the default in those four; prices as shown on the Ubiquiti Store to a visitor who is not signed in: the price, the price with the store's surcharges included and the surcharge types it names (e.g. Memory, Tariff), the struck regular price where shown, the store's tax flags; savings and surcharge amounts never computed; `search` by `query` (a model, SKU or product words; exact model or SKU first) over every product of the seven top-level categories or, with `category` (slug or category link), of that category or section: up to `limit` items (default 50, at most 100), `total`, `products_searched`, matches per category, `no_match` true when nothing matches; `category` by slug (`all-wifi`, `all-switching`, `all-cloud-gateways`, ..., or a section such as `wifi-flagship`) or category link: every product in the store's order with its sections and their counts; each item with slug, title, SKU, collection, section, status (`available`, `sold_out`, `coming_soon`), prices, surcharge types, feature tags, headline specs and every variant with its prices, status, sold-out time and back-in-stock date as shown and quantity offers; coming-soon items have null prices; `product` by `slug` or `url` (store and language read from the link): options, variants, full spec sheet, documents, datasheet, UI Care add-on prices, accessories, linked products, the other regional stores that list it and images; an old slug answers the current slug with a note; unknown category or slug = charged 404; 60 s timeout floor; no reviews, units in stock or store stock, required products, bundle discounts or ordering | `search` 2 (whole store), 1 with `category`; `category` 1; `product` 1 |
 | SparkFun (`sparkfun`) | `search`, `category`, `product`; SparkFun Electronics' own online store (development boards, sensors, GNSS / RTK, kits, parts): one US store, USD, `country` optional (`us` only), no `language`; prices as shown by SparkFun, the price, the struck regular price next to a special price and the lowest quantity price shown ("As low as"), savings never computed; `search` by `query` and `category` by path (`subcategories[].path`, e.g. `gnss`, `sensors/environmental-sensors/temperature`) or category link: one page of 24 items (`per_page` 12, 24, 36 or 48; `page` 1 to 200) with the exact total and page count, `sort` `relevance` (search default) or `position` (category default), `name_asc`, `name_desc`, `price_asc`, `price_desc`, `newest` or `oldest`, up to 8 `filters` from `facets[].values[].id` (several values of one filter match any of them), every facet with its counts, `no_match` true when nothing matches (charged); `category` adds the breadcrumb and subcategories with counts; each item with product id, SKU, name, slug, link, image, price, regular price, as-low-as quantity price and the stock label as shown (`In stock`, `Backorder`, `Discontinued`); `product` by `slug` (`items[].slug`) or `url`: summary, quantity price breaks (e.g. 10+, 25+, 100+ as shown), order step, stock label, retired flag and store notices (retired: every price null), category path, Features & Specs list, documents, images and videos; unknown category or product = charged 404; 60 s timeout floor; no stock counts, reviews, recommended products, search suggestions, other countries or ordering | 1 each |
 | PiShop (`pishop`) | `search`, `category`, `product`; PiShop's own online stores (Raspberry Pi boards, kits and accessories): `country` `us` (www.pishop.us, USD, the default) or `ca` (www.pishop.ca, CAD), each with its own products, ids, category paths, prices and stock, a store link sets the store, no `language`; prices as shown by PiShop, before tax: the price and the struck price next to a sale price (product: also a retail price where shown), savings never computed; `search` by `query` and `category` by path (`breadcrumb[].path`, e.g. `raspberry-pi/pi-boards`, `power/power-supplies`) or category link: one page of up to 20 items (`page` 1 to 100), `sort` `relevance` (search default), `featured`, `newest`, `bestselling`, `name_asc`, `name_desc`, `rating`, `price_asc` or `price_desc` (category: left out = the category's own order), `filters` from `facets[].values[].id` (`in_stock=1`, one brand, one category in search only); `search` answers PiShop's total (its own count, can include products it does not list) and page count, `no_match` true when nothing matches (charged); `category` answers the name, breadcrumb and `has_next_page` (no total); each item with product id, name, slug, link, price, struck price, short description, `availability` (`in_stock` / `out_of_stock` as listed) and `has_add_ons`; `product` by `slug` (`items[].slug`) or `url`: SKU, MPN, UPC / GTIN, brand, condition, details, summary, spec lists, the units shown as available (`stock`) and on hand, in-stock and purchasable flags, stock wording, backorder figures, Essential extras add-ons (id, SKU, in-stock flag), category path, star rating, review count and the reviews the page shows (no reviewer names); unknown category or product = charged 404; 60 s timeout floor; no images, reviews beyond the page, multi-brand or spec filters, brand pages, other countries or ordering | 1 each |
+| HP Store (`hpstore`) | `category`, `product`; HP's own US online store (laptops, desktops, printers, ink and toner, monitors, accessories): one store, www.hp.com/us-en/shop, USD, no `country` or `language`; no keyword search: browse with `category`; prices as shown on the HP Store, before tax: the public price shown to any visitor, the struck price shown next to it and the store's own instant-savings line, savings never computed, member, employee and rewards prices never returned; `category` by name (e.g. `laptops`, `printers`, `ink`, `accessories`, `17-inch-laptops`; `monitors` = accessories with `subcat=Monitors`) or category link (its filters, sort and page read from the link): 48 products a page (`page` 1 to 100) with the store's total, page count and `has_next_page`, `sort` `recommended`, `best_selling`, `price_asc`, `price_desc`, `newest`, `rating`, `best_deals` or `name` (left out = the category's own order), up to 8 `filters` from `facets[].values[].id` (a list or joined with `&`; a comma joins several values of one filter, e.g. `segm=Home,Business`), every facet with its counts; each item with SKU, item id, name, slug, link, price, struck price, instant-savings line, the store's stock line (`stock_message`, low stock, coming soon, back order and its date, `units_left` where the store gives a figure), product type, badges, rating and review count, UPC / GTIN, series, key points, offer titles, ship date and delivery estimate; `product` by `slug` (`items[].slug`) or `url`: the same price and stock fields plus model, offers with title and text, ship message, warranty, country of origin and category path; unknown category, page past the last or product = charged 404; 180 s timeout floor; no keyword search, full tech spec sheets, review texts, images, other countries or ordering | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -17961,6 +18061,21 @@ for field-level details.
   reviews the page shows (no reviewer names). Prices and stock as shown
   by PiShop, before tax; no images. The request timeout is raised to at
   least 60s on every `pishop` endpoint.
+- **New namespace** (sync and async), 2 endpoints: `hpstore` (HP
+  Store: category, product; 1 credit each). HP's own US online store
+  (laptops, desktops, printers, ink and toner, monitors, accessories),
+  prices in USD. No keyword search: `category` by name or link gives
+  one page of up to 48 products (`page` up to 100) with the store's
+  total, in the category's own order or one of the store's sorts,
+  narrowed by its own filters from `facets` (several values of one
+  filter comma-joined in one item); each product with its price, the
+  struck price and the instant-savings line as shown, the store's stock
+  line with units left where the store gives a figure, rating, review
+  count, UPC and key points. `product` by slug or link adds GTIN,
+  model, offers, ship date, delivery estimate, warranty, country of
+  origin and the category path. Prices as shown on the HP Store to any
+  visitor, before tax; member prices are never returned. The request
+  timeout is raised to at least 180s on every `hpstore` endpoint.
 - No other method changed.
 
 ### Changed in 0.126.0

@@ -36310,3 +36310,325 @@ def test_pishop_docstrings_state_the_credits(module, monkeypatch):
     for method in PISHOP:
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
+
+
+# --- 2026-12-13: hpstore (HP's own US online store; USD) ---
+
+HPSTORE = ("category", "product")
+# The backend TIME const, one for every endpoint.
+HPSTORE_TIME = "Usually 5 to 45 s; allow 180 s."
+HPSTORE_FLOOR = 180.0
+HPSTORE_SORTS = (
+    'Optional[Literal["recommended", "best_selling", "price_asc", "price_desc", "newest", '
+    '"rating", "best_deals", "name"]]'
+)
+
+
+def _hpstore_block_network(monkeypatch):
+    """No HP Store test may reach the network: any request that is not expected fails."""
+
+    def no_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    async def no_async_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    monkeypatch.setattr("scavio._client.sync_request", no_network)
+    monkeypatch.setattr("scavio._async_client.async_request", no_async_network)
+
+
+def _hpstore_record(monkeypatch):
+    """Record (path, body, timeout) of every request, sync and async, without sending it."""
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    return seen
+
+
+def test_hpstore_paths_credits_timeouts(monkeypatch):
+    """Every endpoint: path, 1 credit, the 180 s timeout floor, normal retries, descriptive copy."""
+    _hpstore_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "hpstore"}
+    assert sorted(eps) == sorted(HPSTORE)
+    for method, ep in eps.items():
+        assert ep.key == f"hpstore_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/hpstore/{method}", ep.key
+        # HPSTORE_CREDIT_COST = 1 on every endpoint in the backend
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == HPSTORE_FLOOR, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        # descriptive copy: stock is the store's own stock line, never availability trackers,
+        # restock alerts or watching; "monitors" is the product category, never a verb; no use
+        # cases, no fetching method, no partnership, no reason for the missing search
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|track\w*|watch\w*|notif\w*|monitoring|"
+            r"monitor(s|ed)? (prices?|stock|the)|resale|resell\w*|flip\w*|browser|render\w*|"
+            r"prox(y|ies)|official|affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|upstream|"
+            r"mining|timeout|largest|restock\w*|drops?|breach\w*|lawsuits?|class action|"
+            r"blocked|robots?|bots?|crawl\w*|scrap\w*|extract\w*|clicks?|savings? of|you save|"
+            r"hidden|junk|unfair|benchmark\w*|comparisons?|compare prices|hunt\w*|vendor|xhr|"
+            r"script|json-ld|high-volume|acceptable use|member prices? (is|are) returned|"
+            r"reviewer names?)\b"
+        )
+        assert not re.search(banned, text), ep.key
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert (
+            "Failed calls and refused inputs are not charged; a not-found is charged."
+            in ep.summary
+        ), ep.key
+        # the backend TIME const, verbatim, once per endpoint
+        assert ep.summary.count(HPSTORE_TIME) == 1, method
+        assert (
+            "The HP Store in the United States (www.hp.com/us-en/shop), prices in USD."
+            in ep.summary
+        ), method
+        assert (
+            "Prices are as shown on the HP Store, before tax: the price shown, the struck price "
+            "shown next to it and the store's own instant-savings line. Savings are never "
+            "computed. Member, employee and rewards prices are never returned: the price is the "
+            "public price shown to any visitor." in ep.summary
+        ), method
+        assert (
+            "in_stock, stock_message, low_stock, coming_soon, backorder, available_date and "
+            "units_left are the store's own stock line, flags and dates (units_left where the "
+            "store gives a figure, else null)." in ep.summary
+        ), method
+        params = {p.name: p for p in ep.params}
+        # one US store: no country or language choice
+        assert "country" not in params, method
+        assert "language" not in params, method
+        assert "per_page" not in params, method
+        assert "query" not in params, method
+    category = eps["category"].summary
+    assert category.startswith("One page of an HP Store category (laptops, desktops, printers, ")
+    assert "Keyword search is not offered: browse with category." in category
+    assert (
+        "Returns store, country, currency, site, category, name, url, sort, filters, page, "
+        "pages, per_page, total, count, has_next_page, items [{sku, name, item_id, slug, url, "
+        "brand, price, regular_price, promo_message, in_stock, stock_message, low_stock, "
+        "units_left, coming_soon, backorder, available_date, product_type, badges, rating, "
+        "review_count, upc, gtin, category, series, form_factor, operating_system, highlights, "
+        "offers, ship_date, delivery_estimate, is_new}], facets [{id, name, values [{id, name, "
+        "count, selected}]}], sorts, notes." in category
+    )
+    assert "48 products a page" in category
+    assert "A category with no products for these filters answers total 0 with no items." in (
+        category
+    )
+    assert "An unknown category, or a page past the last, is a charged 404." in category
+    product = eps["product"].summary
+    assert product.startswith("One HP Store product page by its link or slug: ")
+    assert (
+        "Returns store, country, currency, site, sku, name, item_id, slug, url, brand, price, "
+        "regular_price, promo_message, in_stock, stock_message, low_stock, units_left, "
+        "coming_soon, backorder, available_date, product_type, badges, rating, review_count, "
+        "upc, gtin, category, series, model, form_factor, operating_system, highlights, offers "
+        "[{title, text}], ship_date, ship_message, delivery_estimate, warranty, "
+        "country_of_origin, is_new, breadcrumb [{name, url}], notes." in product
+    )
+    assert "Full tech specs, reviews and images are not returned." in product
+    assert "An unknown product is a charged 404." in product
+    assert tuple(eps["category"].one_of) == ()
+    assert [tuple(g) for g in eps["product"].one_of] == [("slug", "url")]
+
+
+def test_hpstore_params(monkeypatch):
+    _hpstore_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "hpstore"}
+    want = {
+        "category": {
+            "category": "str",
+            "page": "Optional[int]",
+            "sort": HPSTORE_SORTS,
+            "filters": "Optional[Union[str, list[str]]]",
+        },
+        "product": {"slug": "Optional[str]", "url": "Optional[str]"},
+    }
+    required = {"category": ["category"]}
+    positional = {"product": ["slug"]}
+    assert set(want) == set(HPSTORE)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert [p.name for p in ep.params] == list(params), method
+        assert all(p.wire_field == p.name for p in ep.params), method
+        assert [p.name for p in ep.required_params] == required.get(method, []), method
+        assert [p.name for p in ep.positional_optional_params] == positional.get(method, [])
+    docs = {(m, p.name): p.doc for m, ep in eps.items() for p in ep.params}
+    # HS_MAX_PAGE 100, HS_PAGE_SIZE 48
+    assert docs[("category", "page")] == "Page number (default 1, up to 100); 48 products a page."
+    # HS_SORTS: the backend's eight sorts, name included
+    assert docs[("category", "sort")] == (
+        "One of recommended, best_selling, price_asc, price_desc, newest, rating, best_deals, "
+        "name: the sorts of the store's own sort menu (each category shows some of them; sorts "
+        "in the answer lists them). Leave it out for the category's own default order."
+    )
+    # HS_MAX_FILTERS 8; several values of one filter comma-joined in one item
+    filters = docs[("category", "filters")]
+    assert filters.startswith("Up to 8 filter ids as facets[].values[].id gives them (a list, ")
+    assert "One item can join several values of one filter with a comma (e.g. " in filters
+    assert "segm=Home,Business" in filters
+    assert "subcat=Monitors (in accessories)" in filters
+    assert "Several values of one filter match any of them; different filters must all match." in (
+        filters
+    )
+    category = docs[("category", "category")]
+    assert category.startswith("A category as the store's category links name it (laptops, ")
+    assert "https://www.hp.com/us-en/shop/vwa/laptops/segm=Home" in category
+    assert "(its filters, sort and page are read from the link)" in category
+    assert category.endswith(
+        "monitors is the accessories category with the filter subcat=Monitors."
+    )
+    assert "items[].slug" in docs[("product", "slug")]
+    assert "the part of the link after /pdp/" in docs[("product", "slug")]
+    assert docs[("product", "slug")].endswith("Send slug or url.")
+    assert "items[].url" in docs[("product", "url")]
+    assert docs[("product", "url")].endswith("Send slug or url.")
+
+
+def test_hpstore_has_its_own_namespace(monkeypatch):
+    _hpstore_block_network(monkeypatch)
+    client = ScavioClient(api_key="sk_test")
+    aclient = AsyncScavioClient(api_key="sk_test")
+    assert type(client.hpstore).__name__ == "_HpstoreNamespace"
+    assert type(aclient.hpstore).__name__ == "_AsyncHpstoreNamespace"
+    for missing in ("search", "reviews", "specs", "suggestions", "stores", "images", "deals"):
+        assert not hasattr(client.hpstore, missing), missing
+        assert not hasattr(aclient.hpstore, missing), missing
+    # `hpstore` is a fresh attribute: no client method or other namespace uses the name
+    for cls in (ScavioClient, AsyncScavioClient):
+        for base in cls.__mro__:
+            assert "hpstore" not in vars(base), base
+    keys = [ep.key for ep in ENDPOINTS.values() if ep.key.startswith("hpstore_")]
+    assert len(keys) == len(HPSTORE)
+    for ep in ENDPOINTS.values():
+        if ep.namespace != "hpstore":
+            assert not ep.path.startswith("/api/v1/hpstore/"), ep.key
+
+
+HPSTORE_PRODUCT = (
+    "https://www.hp.com/us-en/shop/pdp/hp-officejet-pro-8125-all-in-one-printer"
+)
+HPSTORE_CATEGORY_LINK = "https://www.hp.com/us-en/shop/vwa/laptops/segm=Home"
+HPSTORE_WIRE = [
+    ("category", ("laptops",), {}, {"category": "laptops"}),
+    (
+        "category",
+        ("printers",),
+        {"page": 2, "sort": "price_asc"},
+        {"category": "printers", "page": 2, "sort": "price_asc"},
+    ),
+    (
+        "category",
+        ("laptops",),
+        {"filters": ["segm=Home,Business", "proc=Intel-Core-i7"], "sort": "name"},
+        {
+            "category": "laptops",
+            "filters": ["segm=Home,Business", "proc=Intel-Core-i7"],
+            "sort": "name",
+        },
+    ),
+    (
+        "category",
+        ("monitors",),
+        {"filters": "availability=In-Stock&Deal=Sale", "sort": "best_deals"},
+        {
+            "category": "monitors",
+            "filters": "availability=In-Stock&Deal=Sale",
+            "sort": "best_deals",
+        },
+    ),
+    ("category", (HPSTORE_CATEGORY_LINK,), {}, {"category": HPSTORE_CATEGORY_LINK}),
+    (
+        "product",
+        ("hp-officejet-pro-8125-all-in-one-printer",),
+        {},
+        {"slug": "hp-officejet-pro-8125-all-in-one-printer"},
+    ),
+    ("product", (), {"url": HPSTORE_PRODUCT}, {"url": HPSTORE_PRODUCT}),
+]
+
+
+def test_hpstore_every_endpoint_has_a_wire_case(monkeypatch):
+    _hpstore_block_network(monkeypatch)
+    assert {row[0] for row in HPSTORE_WIRE} == set(HPSTORE)
+
+
+@pytest.mark.parametrize("own", [None, 10.0, 180.0, 300.0])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), HPSTORE_WIRE)
+def test_hpstore_wire(method, args, kwargs, body, own, monkeypatch):
+    """Body on the wire, sync and async; the floor raises a shorter timeout, never lowers one."""
+    import asyncio
+
+    seen = _hpstore_record(monkeypatch)
+    config = {} if own is None else {"timeout": own}
+    sent = max(HPSTORE_FLOOR, own) if own is not None else HPSTORE_FLOOR
+    getattr(ScavioClient(api_key="sk_test", **config).hpstore, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.hpstore, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/hpstore/{method}", body, sent)] * 2
+
+
+def test_hpstore_unknown_keyword_is_sent_as_is(monkeypatch):
+    """An unknown keyword is a wire field: the transport is patched, nothing leaves the machine."""
+    seen = _hpstore_record(monkeypatch)
+    ScavioClient(api_key="sk_test").hpstore.product(
+        "hp-officejet-pro-8125-all-in-one-printer", variant="x"
+    )
+    assert seen == [
+        (
+            "/api/v1/hpstore/product",
+            {"slug": "hp-officejet-pro-8125-all-in-one-printer", "variant": "x"},
+            HPSTORE_FLOOR,
+        )
+    ]
+
+
+def test_hpstore_signatures(monkeypatch):
+    import asyncio
+
+    _hpstore_block_network(monkeypatch)
+    hs = ScavioClient(api_key="sk_test").hpstore
+    with pytest.raises(TypeError):
+        hs.category()  # category is required
+    with pytest.raises(TypeError):
+        hs.category("laptops", 2)  # page is keyword-only
+    with pytest.raises(TypeError):
+        hs.product("hp-officejet-pro-8125-all-in-one-printer", HPSTORE_PRODUCT)  # url keyword
+    with pytest.raises(ScavioError, match="slug or url"):
+        hs.product()
+    ahs = AsyncScavioClient(api_key="sk_test").hpstore
+    with pytest.raises(ScavioError, match="slug or url"):
+        asyncio.run(ahs.product())
+    names = lambda fn: [n for n in inspect.signature(fn).parameters if n != "extra"]  # noqa: E731
+    assert names(hs.category) == ["category", "page", "sort", "filters"]
+    assert names(hs.product) == ["slug", "url"]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_hpstore_docstrings_state_the_credits(module, monkeypatch):
+    import importlib
+
+    _hpstore_block_network(monkeypatch)
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_HpstoreNamespace", None) or mod._AsyncHpstoreNamespace
+    for method in HPSTORE:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert HPSTORE_TIME in doc, method

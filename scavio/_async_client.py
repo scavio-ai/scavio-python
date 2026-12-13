@@ -138,6 +138,7 @@ from ._namespaces_async import (
     _AsyncHomeDepotNamespace,
     _AsyncHotpadsNamespace,
     _AsyncHottopicNamespace,
+    _AsyncHpstoreNamespace,
     _AsyncIherbNamespace,
     _AsyncIkeaNamespace,
     _AsyncIlvaNamespace,
@@ -670,6 +671,7 @@ class AsyncScavioClient:
         self.ubiquiti = _AsyncUbiquitiNamespace(self)
         self.sparkfun = _AsyncSparkfunNamespace(self)
         self.pishop = _AsyncPishopNamespace(self)
+        self.hpstore = _AsyncHpstoreNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

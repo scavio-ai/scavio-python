@@ -81433,6 +81433,156 @@ _PISHOP_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-13: HP Store (HP's own US online store: laptops, desktops, printers, ink and toner, monitors, accessories) ======
+# From backend src/routes/hpstore.ts (each OpenAPI description is the summary and each schema field description the
+# param doc; the credit sentence is the generated one), the backend HP Store input module (input rules and limits: one
+# US store in USD, no country or language; HS_PAGE_SIZE 48 products a page, page 1 to 100 (HS_MAX_PAGE); HS_SORTS
+# recommended, best_selling, price_asc, price_desc, newest, rating, best_deals, name, left out = the category's own
+# default order; up to 8 filter ids (HS_MAX_FILTERS) as facets[].values[].id gives them, a list or joined with &, one
+# item can join several values of one filter with a comma (key=v1,v2), at most 8 values in all; category takes a
+# category name (aliases accessories, gaming, ink; monitors = accessories with subcat=Monitors) or a category link
+# whose filters, sort and page are read from it; product takes url or slug), the service notes (prices as shown
+# before tax, savings never computed, member, employee and rewards prices never returned; the store's own stock line
+# with units_left only where the store gives a figure; full tech specs, reviews and images never returned) and
+# src/lib/credit-costs.ts: 1 credit per call on every endpoint. There is no keyword search. category needs category
+# (positional); product takes slug (positional) or url. One backend time const: TIME "Usually 5 to 45 s; allow 180 s."
+# (every endpoint: floor 180 s). The module prefix is _HPSTORE_ (no other name in the spec starts with it).
+
+_HPSTORE_SITE = "Scavio fetches the public page on request."
+_HPSTORE_MARKET = "The HP Store in the United States (www.hp.com/us-en/shop), prices in USD."
+_HPSTORE_CREDITS = "Failed calls and refused inputs are not charged; a not-found is charged."
+_HPSTORE_TIME = "Usually 5 to 45 s; allow 180 s."
+_HPSTORE_PRICES = (
+    "Prices are as shown on the HP Store, before tax: the price shown, the struck price shown "
+    "next to it and the store's own instant-savings line. Savings are never computed. Member, "
+    "employee and rewards prices are never returned: the price is the public price shown to any "
+    "visitor."
+)
+_HPSTORE_STOCK = (
+    "in_stock, stock_message, low_stock, coming_soon, backorder, available_date and units_left "
+    "are the store's own stock line, flags and dates (units_left where the store gives a "
+    "figure, else null)."
+)
+_HPSTORE_NO_SEARCH = "Keyword search is not offered: browse with category."
+_HPSTORE_ITEM_FIELDS = (
+    "items [{sku, name, item_id, slug, url, brand, price, regular_price, promo_message, "
+    "in_stock, stock_message, low_stock, units_left, coming_soon, backorder, available_date, "
+    "product_type, badges, rating, review_count, upc, gtin, category, series, form_factor, "
+    "operating_system, highlights, offers, ship_date, delivery_estimate, is_new}]"
+)
+_HPSTORE_SORTS = (
+    "recommended",
+    "best_selling",
+    "price_asc",
+    "price_desc",
+    "newest",
+    "rating",
+    "best_deals",
+    "name",
+)
+
+_HPSTORE_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="hpstore_category",
+        namespace="hpstore",
+        method="category",
+        http="POST",
+        path="/api/v1/hpstore/category",
+        summary=(
+            "One page of an HP Store category (laptops, desktops, printers, ink and toner, "
+            "accessories including monitors, business and gaming, or a narrower category such as "
+            "17-inch-laptops) by its name or link, in the category's own order or by best "
+            "selling, price, newest, rating, best deals or name, narrowed by the store's own "
+            "filters (use, processor, memory, screen size, sale, availability and more), with the "
+            "store's total, 48 products a page and each product's price, struck price, "
+            "instant-savings line, stock line, rating, review count, UPC and key points. "
+            f"{_HPSTORE_NO_SEARCH} {_HPSTORE_MARKET} {_HPSTORE_SITE} Returns store, country, "
+            "currency, site, category, name, url, sort, filters, page, pages, per_page, total, "
+            f"count, has_next_page, {_HPSTORE_ITEM_FIELDS}, facets [{{id, name, values [{{id, "
+            f"name, count, selected}}]}}], sorts, notes. {_HPSTORE_PRICES} {_HPSTORE_STOCK} "
+            "product_type is ready_to_ship, customizable (built to order), bundle or third_party "
+            "(another brand sold by the HP Store). A category with no products for these filters "
+            "answers total 0 with no items. An unknown category, or a page past the last, is a "
+            f"charged 404. {_HPSTORE_TIME} {_HPSTORE_CREDITS}"
+        ),
+        params=(
+            _req(
+                "category",
+                "A category as the store's category links name it (laptops, desktops, printers, "
+                "monitors, accessories, ink, business-solutions, gaming, or a narrower one such as "
+                "17-inch-laptops or printers-on-sale) or an HP Store category link such as "
+                "https://www.hp.com/us-en/shop/vwa/laptops/segm=Home (its filters, sort and page "
+                "are read from the link). monitors is the accessories category with the filter "
+                "subcat=Monitors.",
+            ),
+            _int("page", "Page number (default 1, up to 100); 48 products a page."),
+            _lit(
+                "sort",
+                _HPSTORE_SORTS,
+                "One of recommended, best_selling, price_asc, price_desc, newest, rating, "
+                "best_deals, name: the sorts of the store's own sort menu (each category shows "
+                "some of them; sorts in the answer lists them). Leave it out for the category's "
+                "own default order.",
+            ),
+            _str_or_list(
+                "filters",
+                "Up to 8 filter ids as facets[].values[].id gives them (a list, or joined with "
+                "&): e.g. segm=Home, proc=Intel-Core-i7, scrs=17-, Deal=Sale, "
+                "availability=In-Stock or subcat=Monitors (in accessories). One item can join "
+                "several values of one filter with a comma (e.g. segm=Home,Business). Several "
+                "values of one filter match any of them; different filters must all match.",
+            ),
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="hpstore_product",
+        namespace="hpstore",
+        method="product",
+        http="POST",
+        path="/api/v1/hpstore/product",
+        summary=(
+            "One HP Store product page by its link or slug: SKU, item id, name, brand, price, "
+            "the struck price, the store's instant-savings line, the out-of-stock flag and the "
+            "store's stock line (with units left where the store gives a figure), ready-to-ship "
+            "or customizable, badges, rating and review count, UPC, GTIN, category, series, "
+            "model, key points, the store's offers (title and text), ship date, delivery "
+            f"estimate, warranty, country of origin and the category path. {_HPSTORE_MARKET} "
+            f"{_HPSTORE_SITE} Returns store, country, currency, site, sku, name, item_id, slug, "
+            "url, brand, price, regular_price, promo_message, in_stock, stock_message, low_stock, "
+            "units_left, coming_soon, backorder, available_date, product_type, badges, rating, "
+            "review_count, upc, gtin, category, series, model, form_factor, operating_system, "
+            "highlights, offers [{title, text}], ship_date, ship_message, delivery_estimate, "
+            f"warranty, country_of_origin, is_new, breadcrumb [{{name, url}}], notes. "
+            f"{_HPSTORE_PRICES} {_HPSTORE_STOCK} Full tech specs, reviews and images are not "
+            f"returned. An unknown product is a charged 404. {_HPSTORE_TIME} {_HPSTORE_CREDITS}"
+        ),
+        params=(
+            Param(
+                "slug",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "An HP Store product page name as items[].slug gives it (the part of the "
+                    "link after /pdp/, e.g. hp-officejet-pro-8125-all-in-one-printer). Send slug "
+                    "or url."
+                ),
+            ),
+            _str(
+                "url",
+                "An HP Store product link as items[].url gives it, e.g. "
+                "https://www.hp.com/us-en/shop/pdp/hp-officejet-pro-8125-all-in-one-printer. "
+                "Send slug or url.",
+            ),
+        ),
+        one_of=(("slug", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -99185,6 +99335,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_UBIQUITI_ENDPOINTS,
     *_SPARKFUN_ENDPOINTS,
     *_PISHOP_ENDPOINTS,
+    *_HPSTORE_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -106302,6 +106453,7 @@ NAMESPACES: tuple[str, ...] = (
     "ubiquiti",
     "sparkfun",
     "pishop",
+    "hpstore",
 )
 
 
