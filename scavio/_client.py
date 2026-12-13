@@ -288,6 +288,7 @@ from ._namespaces_sync import (
     _UnderarmourNamespace,
     _UniqloNamespace,
     _VeepeeNamespace,
+    _VerizonNamespace,
     _VestiaireNamespace,
     _VevorNamespace,
     _VictoriassecretNamespace,
@@ -677,6 +678,7 @@ class ScavioClient:
         self.sparkfun = _SparkfunNamespace(self)
         self.pishop = _PishopNamespace(self)
         self.hpstore = _HpstoreNamespace(self)
+        self.verizon = _VerizonNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

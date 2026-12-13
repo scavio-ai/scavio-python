@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 321 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, SparkFun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 322 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, SparkFun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 321 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 322 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -248,6 +248,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | SparkFun Store Search, Categories and Products, US (3 endpoints) | Yes | No | No | No |
 | PiShop Store Search, Categories and Products, US and Canada (3 endpoints) | Yes | No | No | No |
 | HP Store Categories and Products, US (2 endpoints) | Yes | No | No | No |
+| Verizon Device Shop Categories and Products, US (2 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -17591,6 +17592,108 @@ a 1-Year Standard Warranty, Thailand as the country of origin and a
 4-level category path. Failed calls and refused inputs are not
 charged; a not-found is charged.
 
+### 276. Phones -- Verizon device shop categories and products
+
+Verizon's own US online device shop: phones, smartwatches, tablets,
+hotspots and accessories. Scavio fetches the public page on request.
+One shop, www.verizon.com, prices in USD (there is no `country` or
+`language`). Keyword search and sorting are not offered: browse with
+`category` and `brand`. `category` takes a category as the shop's
+links name it (`smartphones`, `basic-phones`,
+`connected-smartwatches`, `tablets`, `internet-devices`,
+`certified-pre-owned`, `accessories`, or an accessory category such as
+`phone-cases`, `audio`, `chargers` or `screen-protectors`) or a
+Verizon category link (its brand and page are read from the link). It
+gives one page of up to 24 products (`page` 1 to 100) in the shop's
+featured order with Verizon's total, page count and `has_next_page`,
+optionally for one brand (`brand`, as `facets.brands[].value` gives
+it, e.g. `apple`, `samsung` or `otterbox`); `facets.brands` lists the
+category's brands with their counts. A category with no products
+answers `total` 0 with no items; an unknown category or brand, or a
+page past the last, is a charged 404. Each item has its product id,
+name, brand, slug, link, default SKU and model, storage, colors with
+the shop's out-of-stock flag, the certified pre-owned flag, rating and
+review count, the full retail price (`full_retail_price`, original and
+discounted where shown), the monthly device-payment price with its
+term and down payment (`monthly_price`; accessories show none),
+Verizon's promotion lines (`promotions`: text, type and the buying
+paths they apply to, `new_customer`, `add_a_line`, `upgrade`) and the
+release date. `product` takes a `slug` (`items[].slug`, e.g.
+`smartphones/apple-iphone-18-pro`) or a `url` (`items[].url`) and
+gives the operating system, the certified pre-owned, coming-soon and
+out-of-stock flags, rating, review count, release date, conditions,
+the promotions (text, type such as `trade_in`, `bill_credit`, `deal`,
+`buy_more_save_more` or `featured`, the buying paths and the line and
+plan requirement as written) and every SKU (color, capacity,
+condition) with its UPC, full retail price and device-payment terms
+(`device_payment`: monthly price per term, down payment, the offer
+monthly price with the offer it needs and its buying paths, and
+`terms_text`, Verizon's own payment disclosure as written), the shop's
+in-stock flag, units available (only where the SKU shows in stock,
+else null), back-order and pre-order flags, ship date and store-pickup
+flag; plus box contents, specs and the category path. An unknown
+product is a charged 404. Prices are as shown by Verizon, before tax:
+the full retail price and the monthly device-payment price as Verizon
+shows them; promotions are Verizon's own offer lines with their plan,
+line and trade-in conditions. Savings are never computed and a plan
+price is never part of a device price. Not offered: keyword search,
+sorting, review texts, images, store stock, prepaid prices, the
+business shop, other countries and ordering. Namespace `verizon`, 2 endpoints: `category`, `product`.
+Credits: 1 per call. Calls usually take 3 to 25 s (the request timeout
+is raised to at least 90s on every `verizon` endpoint); a longer
+timeout is never lowered. Verizon is a trademark of its owner; Scavio
+is not affiliated with Verizon. See the
+[Verizon API
+page](https://scavio.dev/verizon-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/verizon-category?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+vz = client.verizon
+phones = vz.category("smartphones")["data"]
+print(phones["name"], phones["total"], phones["pages"], phones["has_next_page"])
+print([(b["value"], b["count"]) for b in phones["facets"]["brands"]])
+for item in phones["items"]:
+    print(item["name"], item["brand"], item["full_retail_price"]["original_price"])
+    print(item["monthly_price"], [p["text"] for p in item["promotions"]])
+apple = vz.category("smartphones", brand="apple", page=2)["data"]
+print(apple["brand"], apple["page"], [i["slug"] for i in apple["items"]])
+cases = vz.category("phone-cases", brand="otterbox")["data"]
+print(cases["category"], cases["total"], [i["name"] for i in cases["items"]])
+fold = vz.product("smartphones/samsung-galaxy-z-fold8")["data"]
+print(fold["name"], fold["operating_system"], fold["rating"], fold["review_count"])
+for promo in fold["promotions"]:
+    print(promo["text"], promo["type"], promo["for"], promo["plan_requirement"])
+for sku in fold["skus"]:
+    print(sku["color"], sku["capacity"], sku["upc"], sku["in_stock"], sku["units_available"])
+    print(sku["full_retail_price"]["original_price"])
+    for term in sku["device_payment"]:
+        print(term["term_months"], term["monthly_price"], term["offer_monthly_price"], term["offer"])
+print(fold["in_the_box"], list(fold["specs"]), [b["name"] for b in fold["breadcrumb"]])
+```
+
+Captured on December 13, 2026: the category `smartphones`
+(Smartphones) had Verizon's total of 129 over 6 pages and answered 24
+phones from 4 brands with full retail prices from $269.99 to
+$1,999.99; 23 showed a monthly device-payment price for 36 months with
+$0 down ($7.49 to $58.33 a month), 23 carried Verizon's promotion lines
+(trade-in, bill credit, deal and buy-more-save-more offers), 16 had a
+rating and one showed every color out of stock; `facets.brands` listed
+9 brands (Samsung 49, Apple 37, Motorola 19, Google 17 and 5 more).
+The product page of the Samsung Galaxy Z Fold8 (Android, released July
+22, 2026, 4.8 stars from 2,856 reviews) carried 6 promotions with
+their buying paths and plan requirements and 6 SKUs (Graphite, Cream
+and Lavender in 256 GB and 512 GB) at a full retail price of $1,899.99
+or $2,099.99, each with 12-, 24-, 36- and 48-month device-payment terms
+(the 256 GB: $52.77 a month for 36 months, with an offer monthly price
+of $24.44 under Verizon's upgrade offer), every SKU in stock with 516
+to 2,017 units available, 3 box items, 44 spec lines in 8 groups and a
+3-level category path. Failed calls and refused inputs are not
+charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -17953,6 +18056,7 @@ Scavio works with popular AI/LLM frameworks:
 | SparkFun (`sparkfun`) | `search`, `category`, `product`; SparkFun Electronics' own online store (development boards, sensors, GNSS / RTK, kits, parts): one US store, USD, `country` optional (`us` only), no `language`; prices as shown by SparkFun, the price, the struck regular price next to a special price and the lowest quantity price shown ("As low as"), savings never computed; `search` by `query` and `category` by path (`subcategories[].path`, e.g. `gnss`, `sensors/environmental-sensors/temperature`) or category link: one page of 24 items (`per_page` 12, 24, 36 or 48; `page` 1 to 200) with the exact total and page count, `sort` `relevance` (search default) or `position` (category default), `name_asc`, `name_desc`, `price_asc`, `price_desc`, `newest` or `oldest`, up to 8 `filters` from `facets[].values[].id` (several values of one filter match any of them), every facet with its counts, `no_match` true when nothing matches (charged); `category` adds the breadcrumb and subcategories with counts; each item with product id, SKU, name, slug, link, image, price, regular price, as-low-as quantity price and the stock label as shown (`In stock`, `Backorder`, `Discontinued`); `product` by `slug` (`items[].slug`) or `url`: summary, quantity price breaks (e.g. 10+, 25+, 100+ as shown), order step, stock label, retired flag and store notices (retired: every price null), category path, Features & Specs list, documents, images and videos; unknown category or product = charged 404; 60 s timeout floor; no stock counts, reviews, recommended products, search suggestions, other countries or ordering | 1 each |
 | PiShop (`pishop`) | `search`, `category`, `product`; PiShop's own online stores (Raspberry Pi boards, kits and accessories): `country` `us` (www.pishop.us, USD, the default) or `ca` (www.pishop.ca, CAD), each with its own products, ids, category paths, prices and stock, a store link sets the store, no `language`; prices as shown by PiShop, before tax: the price and the struck price next to a sale price (product: also a retail price where shown), savings never computed; `search` by `query` and `category` by path (`breadcrumb[].path`, e.g. `raspberry-pi/pi-boards`, `power/power-supplies`) or category link: one page of up to 20 items (`page` 1 to 100), `sort` `relevance` (search default), `featured`, `newest`, `bestselling`, `name_asc`, `name_desc`, `rating`, `price_asc` or `price_desc` (category: left out = the category's own order), `filters` from `facets[].values[].id` (`in_stock=1`, one brand, one category in search only); `search` answers PiShop's total (its own count, can include products it does not list) and page count, `no_match` true when nothing matches (charged); `category` answers the name, breadcrumb and `has_next_page` (no total); each item with product id, name, slug, link, price, struck price, short description, `availability` (`in_stock` / `out_of_stock` as listed) and `has_add_ons`; `product` by `slug` (`items[].slug`) or `url`: SKU, MPN, UPC / GTIN, brand, condition, details, summary, spec lists, the units shown as available (`stock`) and on hand, in-stock and purchasable flags, stock wording, backorder figures, Essential extras add-ons (id, SKU, in-stock flag), category path, star rating, review count and the reviews the page shows (no reviewer names); unknown category or product = charged 404; 60 s timeout floor; no images, reviews beyond the page, multi-brand or spec filters, brand pages, other countries or ordering | 1 each |
 | HP Store (`hpstore`) | `category`, `product`; HP's own US online store (laptops, desktops, printers, ink and toner, monitors, accessories): one store, www.hp.com/us-en/shop, USD, no `country` or `language`; no keyword search: browse with `category`; prices as shown on the HP Store, before tax: the public price shown to any visitor, the struck price shown next to it and the store's own instant-savings line, savings never computed, member, employee and rewards prices never returned; `category` by name (e.g. `laptops`, `printers`, `ink`, `accessories`, `17-inch-laptops`; `monitors` = accessories with `subcat=Monitors`) or category link (its filters, sort and page read from the link): 48 products a page (`page` 1 to 100) with the store's total, page count and `has_next_page`, `sort` `recommended`, `best_selling`, `price_asc`, `price_desc`, `newest`, `rating`, `best_deals` or `name` (left out = the category's own order), up to 8 `filters` from `facets[].values[].id` (a list or joined with `&`; a comma joins several values of one filter, e.g. `segm=Home,Business`), every facet with its counts; each item with SKU, item id, name, slug, link, price, struck price, instant-savings line, the store's stock line (`stock_message`, low stock, coming soon, back order and its date, `units_left` where the store gives a figure), product type, badges, rating and review count, UPC / GTIN, series, key points, offer titles, ship date and delivery estimate; `product` by `slug` (`items[].slug`) or `url`: the same price and stock fields plus model, offers with title and text, ship message, warranty, country of origin and category path; unknown category, page past the last or product = charged 404; 180 s timeout floor; no keyword search, full tech spec sheets, review texts, images, other countries or ordering | 1 each |
+| Verizon (`verizon`) | `category`, `product`; Verizon's own US online device shop (phones, smartwatches, tablets, hotspots, accessories): one shop, www.verizon.com, USD, no `country` or `language`; no keyword search or sorting: browse with `category` and `brand`; prices as shown by Verizon, before tax: the full retail price (original and, where shown, discounted), the monthly device-payment price with its term and down payment, and Verizon's own promotion lines as written with the buying paths they apply to (`new_customer`, `add_a_line`, `upgrade`) and their line and plan conditions; savings never computed, a plan price never part of a device price; `category` by name (`smartphones`, `basic-phones`, `connected-smartwatches`, `tablets`, `internet-devices`, `certified-pre-owned`, `accessories` or an accessory category such as `phone-cases`) or category link (its brand and page read from the link): 24 products a page (`page` 1 to 100) in the shop's featured order with Verizon's total, page count and `has_next_page`, optional `brand` from `facets.brands[].value`, every brand with its count; each item with product id, name, brand, slug, link, default SKU and model, storage, colors with out-of-stock flags, certified pre-owned flag, rating, review count, full retail price, monthly device-payment price (accessories show none), promotion lines and release date; `product` by `slug` (`items[].slug`, e.g. `smartphones/apple-iphone-18-pro`) or `url`: operating system, flags, rating, review count, release date, conditions, promotions with type, buying paths and line and plan requirement, and every SKU (color, capacity, condition) with UPC, full retail price, device-payment terms (monthly price per term, down payment, offer monthly price with its offer and buying paths, Verizon's own payment disclosure as written), in-stock flag, units available (only where the SKU shows in stock), back-order, pre-order, ship date and store-pickup flags; box contents, specs and category path; unknown category, brand, page past the last or product = charged 404; 90 s timeout floor; no keyword search, sorting, review texts, images, store stock, prepaid prices, business shop, other countries or ordering | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -18076,6 +18180,21 @@ for field-level details.
   origin and the category path. Prices as shown on the HP Store to any
   visitor, before tax; member prices are never returned. The request
   timeout is raised to at least 180s on every `hpstore` endpoint.
+- **New namespace** (sync and async), 2 endpoints: `verizon` (Verizon:
+  category, product; 1 credit each). Verizon's own US online device
+  shop (phones, smartwatches, tablets, hotspots, accessories), prices in
+  USD. No keyword search or sorting: `category` by name or link gives
+  one page of up to 24 products (`page` up to 100) in the shop's
+  featured order, optionally for one brand from `facets.brands`; each
+  product with its full retail price, monthly device-payment price and
+  term, Verizon's promotion lines, colors, rating and review count.
+  `product` by slug or link adds every SKU (color, capacity, condition)
+  with its UPC, full retail price, device-payment terms with the offer
+  monthly price and Verizon's own payment disclosure, the shop's stock
+  flags and units available, plus the promotions with their line and
+  plan conditions, specs and box contents. Prices as shown by Verizon,
+  before tax; savings are never computed. The request timeout is raised
+  to at least 90s on every `verizon` endpoint.
 - No other method changed.
 
 ### Changed in 0.126.0

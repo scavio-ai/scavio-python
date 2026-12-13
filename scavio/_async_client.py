@@ -290,6 +290,7 @@ from ._namespaces_async import (
     _AsyncUnderarmourNamespace,
     _AsyncUniqloNamespace,
     _AsyncVeepeeNamespace,
+    _AsyncVerizonNamespace,
     _AsyncVestiaireNamespace,
     _AsyncVevorNamespace,
     _AsyncVictoriassecretNamespace,
@@ -672,6 +673,7 @@ class AsyncScavioClient:
         self.sparkfun = _AsyncSparkfunNamespace(self)
         self.pishop = _AsyncPishopNamespace(self)
         self.hpstore = _AsyncHpstoreNamespace(self)
+        self.verizon = _AsyncVerizonNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

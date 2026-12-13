@@ -313,6 +313,7 @@ __all__ = [
     "_SparkfunNamespace",
     "_PishopNamespace",
     "_HpstoreNamespace",
+    "_VerizonNamespace",
 ]
 
 class _GoogleNamespace:
@@ -54792,3 +54793,47 @@ class _HpstoreNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("hpstore_product", {"slug": slug, "url": url}, extra)
+
+class _VerizonNamespace:
+    """Verizon (Verizon's own US online device shop: phones, smartwatches, tablets, hotspots and accessories): category and product endpoints; one page of a category by name or link, 24 products a page in the shop's featured order, optionally for one brand, with Verizon's total and the brands with their counts, each product with its full retail price, monthly device-payment price and term, promotion lines, colors, rating and review count; one product by slug or link with every SKU (color, capacity, condition), its UPC, full retail price, monthly device-payment price per term, offer monthly price, stock flags and units available, the promotions with their conditions, specs and box contents. No keyword search. One US shop, prices in USD as shown by Verizon. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def category(
+        self,
+        category: str,
+        *,
+        brand: Optional[str] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One page of a Verizon shop category (smartphones, basic phones, smartwatches, tablets, hotspots, certified pre-owned phones or an accessory category) by its name or link, optionally for one brand, in the shop's featured order, with Verizon's total, 24 products a page and each product's full retail price, monthly device-payment price and term, promotion lines, colors, rating and review count. Keyword search, sorting and the shop's other filters are not offered: browse with category and brand. Verizon's online shop in the United States (www.verizon.com), prices in USD. Scavio fetches the public page on request. Returns store, country, currency, site, category, brand, name, url, page, pages, per_page, total, count, has_next_page, items [{name, brand, product_id, slug, url, product_type, default_sku_id, default_model, storage, colors [{name, out_of_stock}], certified_pre_owned, all_out_of_stock, rating, review_count, full_retail_price {original_price, discounted_price}, monthly_price {price, discounted_price, term_months, down_payment}, promotions [{text, type, for}], release_date}], facets {brands [{name, value, count}]}, notes. Prices are as shown by Verizon, before tax: the full retail price (original and, where shown, discounted), the monthly device-payment price with its term, and Verizon's own promotion lines as written with the buying paths they apply to (new customer, add a line, upgrade) and their line and plan conditions. Savings are never computed and a plan price is never part of a device price. Accessories show no monthly price. all_out_of_stock and colors[].out_of_stock are the shop's own flags. A category with no products answers total 0 with no items. An unknown category or brand, or a page past the last, is a charged 404. Usually 3 to 25 s; allow 90 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A category as the shop's links name it (smartphones, basic-phones, connected-smartwatches, tablets, internet-devices, certified-pre-owned, accessories, or an accessory category such as phone-cases, audio, chargers or screen-protectors) or a Verizon category link such as https://www.verizon.com/smartphones/apple/ (its brand and page are read from the link).
+            brand: One brand as facets.brands[].value gives it (e.g. apple, samsung, google, motorola, otterbox). Leave it out for every brand. Not with a category link that already names a brand.
+            page: Page number (default 1, up to 100); 24 products a page.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("verizon_category", {"category": category, "brand": brand, "page": page}, extra)
+
+    def product(
+        self,
+        slug: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Verizon device or accessory by its link or slug: every SKU (color, capacity, condition) with its UPC, full retail price, monthly device-payment price per term with the offer monthly price, the offer it needs and Verizon's own payment disclosure, the online in-stock flag, the shop's available quantity, back-order and pre-order flags, ship date and store-pickup flag; the product's promotions with the buying paths they apply to and their line and plan conditions, rating, review count, specs, box contents and category path. Verizon's online shop in the United States (www.verizon.com), prices in USD. Scavio fetches the public page on request. Returns store, country, currency, site, product_id, name, display_name, brand, category, slug, url, operating_system, certified_pre_owned, coming_soon, out_of_stock, rating, review_count, release_date, default_sku_id, conditions [{name, description}], promotions [{text, type, for, line_requirement, plan_requirement}], skus [{sku_id, model, name, color, capacity, condition, upc, in_stock, units_available, backorder, preorder, ship_date, coming_soon, store_pickup_eligible, full_retail_price {original_price, discounted_price}, device_payment [{term_months, monthly_price, down_payment, offer_monthly_price, offer, offer_for, terms_text}], default_term_months}], in_the_box, specs, breadcrumb [{name, url}], notes. Prices are as shown by Verizon, before tax: the full retail price (original and, where shown, discounted), the monthly device-payment price with its term, and Verizon's own promotion lines as written with the buying paths they apply to (new customer, add a line, upgrade) and their line and plan conditions. Savings are never computed and a plan price is never part of a device price. in_stock, backorder, preorder, ship_date, coming_soon and store_pickup_eligible are the shop's own flags per SKU; units_available is the shop's own available quantity for online orders where it shows the SKU in stock (null otherwise). terms_text is Verizon's own payment disclosure as written. Review texts and images are not returned. An unknown product is a charged 404. Usually 3 to 25 s; allow 90 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            slug: A Verizon product as items[].slug gives it: its category and name (e.g. smartphones/apple-iphone-18-pro, tablets/apple-ipad-a16 or products/apple-airpods-5). Send slug or url.
+            url: A Verizon product link as items[].url gives it, e.g. https://www.verizon.com/smartphones/apple-iphone-18-pro/. Send slug or url.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("verizon_product", {"slug": slug, "url": url}, extra)

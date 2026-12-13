@@ -36632,3 +36632,297 @@ def test_hpstore_docstrings_state_the_credits(module, monkeypatch):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
         assert HPSTORE_TIME in doc, method
+
+
+# --- 2026-12-13: verizon (Verizon's own US online device shop; USD) ---
+
+VERIZON = ("category", "product")
+# The backend TIME const, one for every endpoint.
+VERIZON_TIME = "Usually 3 to 25 s; allow 90 s."
+VERIZON_FLOOR = 90.0
+
+
+def _verizon_block_network(monkeypatch):
+    """No Verizon test may reach the network: any request that is not expected fails."""
+
+    def no_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    async def no_async_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    monkeypatch.setattr("scavio._client.sync_request", no_network)
+    monkeypatch.setattr("scavio._async_client.async_request", no_async_network)
+
+
+def _verizon_record(monkeypatch):
+    """Record (path, body, timeout) of every request, sync and async, without sending it."""
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    return seen
+
+
+def test_verizon_paths_credits_timeouts(monkeypatch):
+    """Every endpoint: path, 1 credit, the 90 s timeout floor, normal retries, descriptive copy."""
+    _verizon_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "verizon"}
+    assert sorted(eps) == sorted(VERIZON)
+    for method, ep in eps.items():
+        assert ep.key == f"verizon_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/verizon/{method}", ep.key
+        # VERIZON_CREDIT_COST = 1 on every endpoint in the backend
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == VERIZON_FLOOR, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        # descriptive copy: Verizon's own prices, flags and offer lines; no computed savings, no
+        # monthly or offer price called the device's price, no carrier comparison, no use cases,
+        # no fetching method, no partnership, no reason for the missing search
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|track\w*|watch|watching|watcher\w*|notif\w*|"
+            r"monitor\w*|resale|resell\w*|flip\w*|browser|render\w*|prox(y|ies)|official|"
+            r"affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|upstream|mining|timeout|largest|"
+            r"restock\w*|drops?|lawsuits?|class action|blocked|robots?|bots?|crawl\w*|scrap\w*|"
+            r"extract\w*|savings? of|you save|hidden|junk|unfair|benchmark\w*|comparisons?|"
+            r"compar\w*|carriers?|t-mobile|at&t|hunt\w*|vendor|xhr|script|json-ld|"
+            r"automated|device's price|effective price|true price|real price|reviewer names?)\b"
+        )
+        assert not re.search(banned, text), (ep.key, re.search(banned, text))
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert (
+            "Failed calls and refused inputs are not charged; a not-found is charged."
+            in ep.summary
+        ), ep.key
+        # the backend TIME const, verbatim, once per endpoint
+        assert ep.summary.count(VERIZON_TIME) == 1, method
+        assert (
+            "Verizon's online shop in the United States (www.verizon.com), prices in USD."
+            in ep.summary
+        ), method
+        # the route's PRICES const, verbatim
+        assert (
+            "Prices are as shown by Verizon, before tax: the full retail price (original and, "
+            "where shown, discounted), the monthly device-payment price with its term, and "
+            "Verizon's own promotion lines as written with the buying paths they apply to (new "
+            "customer, add a line, upgrade) and their line and plan conditions. Savings are never "
+            "computed and a plan price is never part of a device price." in ep.summary
+        ), method
+        params = {p.name: p for p in ep.params}
+        # one US shop: no country or language choice, no sort, no search
+        for missing in ("country", "language", "per_page", "query", "sort", "filters"):
+            assert missing not in params, (method, missing)
+    category = eps["category"].summary
+    assert category.startswith("One page of a Verizon shop category (smartphones, basic phones, ")
+    assert (
+        "Keyword search, sorting and the shop's other filters are not offered: browse with "
+        "category and brand." in category
+    )
+    assert (
+        "Returns store, country, currency, site, category, brand, name, url, page, pages, "
+        "per_page, total, count, has_next_page, items [{name, brand, product_id, slug, url, "
+        "product_type, default_sku_id, default_model, storage, colors [{name, out_of_stock}], "
+        "certified_pre_owned, all_out_of_stock, rating, review_count, full_retail_price "
+        "{original_price, discounted_price}, monthly_price {price, discounted_price, term_months, "
+        "down_payment}, promotions [{text, type, for}], release_date}], facets {brands [{name, "
+        "value, count}]}, notes." in category
+    )
+    assert "24 products a page" in category
+    assert "A category with no products answers total 0 with no items." in category
+    assert "An unknown category or brand, or a page past the last, is a charged 404." in category
+    product = eps["product"].summary
+    assert product.startswith("One Verizon device or accessory by its link or slug: every SKU ")
+    assert (
+        "Returns store, country, currency, site, product_id, name, display_name, brand, "
+        "category, slug, url, operating_system, certified_pre_owned, coming_soon, out_of_stock, "
+        "rating, review_count, release_date, default_sku_id, conditions [{name, description}], "
+        "promotions [{text, type, for, line_requirement, plan_requirement}], skus [{sku_id, "
+        "model, name, color, capacity, condition, upc, in_stock, units_available, backorder, "
+        "preorder, ship_date, coming_soon, store_pickup_eligible, full_retail_price "
+        "{original_price, discounted_price}, device_payment [{term_months, monthly_price, "
+        "down_payment, offer_monthly_price, offer, offer_for, terms_text}], "
+        "default_term_months}], in_the_box, specs, breadcrumb [{name, url}], notes." in product
+    )
+    assert (
+        "units_available is the shop's own available quantity for online orders where it shows "
+        "the SKU in stock (null otherwise)." in product
+    )
+    assert "Review texts and images are not returned." in product
+    assert "An unknown product is a charged 404." in product
+    assert tuple(eps["category"].one_of) == ()
+    assert [tuple(g) for g in eps["product"].one_of] == [("slug", "url")]
+
+
+def test_verizon_params(monkeypatch):
+    _verizon_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "verizon"}
+    want = {
+        "category": {"category": "str", "brand": "Optional[str]", "page": "Optional[int]"},
+        "product": {"slug": "Optional[str]", "url": "Optional[str]"},
+    }
+    required = {"category": ["category"]}
+    positional = {"product": ["slug"]}
+    assert set(want) == set(VERIZON)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert [p.name for p in ep.params] == list(params), method
+        # parameter names are the wire keys
+        assert all(p.wire_field == p.name for p in ep.params), method
+        assert [p.name for p in ep.required_params] == required.get(method, []), method
+        assert [p.name for p in ep.positional_optional_params] == positional.get(method, [])
+    docs = {(m, p.name): p.doc for m, ep in eps.items() for p in ep.params}
+    # VZ_MAX_PAGE 100, VZ_PAGE_SIZE 24
+    assert docs[("category", "page")] == "Page number (default 1, up to 100); 24 products a page."
+    brand = docs[("category", "brand")]
+    assert brand.startswith("One brand as facets.brands[].value gives it (e.g. apple, samsung, ")
+    assert "Leave it out for every brand." in brand
+    assert brand.endswith("Not with a category link that already names a brand.")
+    category = docs[("category", "category")]
+    assert category.startswith("A category as the shop's links name it (smartphones, ")
+    assert "certified-pre-owned, accessories, or an accessory category such as phone-cases" in (
+        category
+    )
+    assert "https://www.verizon.com/smartphones/apple/" in category
+    assert category.endswith("(its brand and page are read from the link).")
+    slug = docs[("product", "slug")]
+    assert "items[].slug" in slug
+    assert "smartphones/apple-iphone-18-pro" in slug
+    assert slug.endswith("Send slug or url.")
+    assert "items[].url" in docs[("product", "url")]
+    assert docs[("product", "url")].endswith("Send slug or url.")
+
+
+def test_verizon_has_its_own_namespace(monkeypatch):
+    _verizon_block_network(monkeypatch)
+    client = ScavioClient(api_key="sk_test")
+    aclient = AsyncScavioClient(api_key="sk_test")
+    assert type(client.verizon).__name__ == "_VerizonNamespace"
+    assert type(aclient.verizon).__name__ == "_AsyncVerizonNamespace"
+    for missing in ("search", "reviews", "stores", "deals", "plans", "suggestions", "images"):
+        assert not hasattr(client.verizon, missing), missing
+        assert not hasattr(aclient.verizon, missing), missing
+    # `verizon` is a fresh attribute: no client method or other namespace uses the name
+    for cls in (ScavioClient, AsyncScavioClient):
+        for base in cls.__mro__:
+            assert "verizon" not in vars(base), base
+    keys = [ep.key for ep in ENDPOINTS.values() if ep.key.startswith("verizon_")]
+    assert len(keys) == len(VERIZON)
+    for ep in ENDPOINTS.values():
+        if ep.namespace != "verizon":
+            assert not ep.path.startswith("/api/v1/verizon/"), ep.key
+
+
+VERIZON_PRODUCT = "https://www.verizon.com/smartphones/samsung-galaxy-z-fold8/"
+VERIZON_CATEGORY_LINK = "https://www.verizon.com/smartphones/apple/"
+VERIZON_WIRE = [
+    ("category", ("smartphones",), {}, {"category": "smartphones"}),
+    (
+        "category",
+        ("smartphones",),
+        {"brand": "samsung", "page": 2},
+        {"category": "smartphones", "brand": "samsung", "page": 2},
+    ),
+    (
+        "category",
+        ("products/phone-cases",),
+        {"brand": "otterbox"},
+        {"category": "products/phone-cases", "brand": "otterbox"},
+    ),
+    (
+        "category",
+        ("connected-smartwatches",),
+        {"page": 1},
+        {"category": "connected-smartwatches", "page": 1},
+    ),
+    ("category", (VERIZON_CATEGORY_LINK,), {}, {"category": VERIZON_CATEGORY_LINK}),
+    (
+        "product",
+        ("smartphones/samsung-galaxy-z-fold8",),
+        {},
+        {"slug": "smartphones/samsung-galaxy-z-fold8"},
+    ),
+    ("product", (), {"url": VERIZON_PRODUCT}, {"url": VERIZON_PRODUCT}),
+]
+
+
+def test_verizon_every_endpoint_has_a_wire_case(monkeypatch):
+    _verizon_block_network(monkeypatch)
+    assert {row[0] for row in VERIZON_WIRE} == set(VERIZON)
+
+
+@pytest.mark.parametrize("own", [None, 10.0, 90.0, 300.0])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), VERIZON_WIRE)
+def test_verizon_wire(method, args, kwargs, body, own, monkeypatch):
+    """Body on the wire, sync and async; the floor raises a shorter timeout, never lowers one."""
+    import asyncio
+
+    seen = _verizon_record(monkeypatch)
+    config = {} if own is None else {"timeout": own}
+    sent = max(VERIZON_FLOOR, own) if own is not None else VERIZON_FLOOR
+    getattr(ScavioClient(api_key="sk_test", **config).verizon, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.verizon, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/verizon/{method}", body, sent)] * 2
+
+
+def test_verizon_unknown_keyword_is_sent_as_is(monkeypatch):
+    """An unknown keyword is a wire field: the transport is patched, nothing leaves the machine."""
+    seen = _verizon_record(monkeypatch)
+    ScavioClient(api_key="sk_test").verizon.product("smartphones/samsung-galaxy-z-fold8", sku="x")
+    assert seen == [
+        (
+            "/api/v1/verizon/product",
+            {"slug": "smartphones/samsung-galaxy-z-fold8", "sku": "x"},
+            VERIZON_FLOOR,
+        )
+    ]
+
+
+def test_verizon_signatures(monkeypatch):
+    import asyncio
+
+    _verizon_block_network(monkeypatch)
+    vz = ScavioClient(api_key="sk_test").verizon
+    with pytest.raises(TypeError):
+        vz.category()  # category is required
+    with pytest.raises(TypeError):
+        vz.category("smartphones", "apple")  # brand is keyword-only
+    with pytest.raises(TypeError):
+        vz.product("smartphones/samsung-galaxy-z-fold8", VERIZON_PRODUCT)  # url is keyword-only
+    with pytest.raises(ScavioError, match="slug or url"):
+        vz.product()
+    avz = AsyncScavioClient(api_key="sk_test").verizon
+    with pytest.raises(ScavioError, match="slug or url"):
+        asyncio.run(avz.product())
+    names = lambda fn: [n for n in inspect.signature(fn).parameters if n != "extra"]  # noqa: E731
+    assert names(vz.category) == ["category", "brand", "page"]
+    assert names(vz.product) == ["slug", "url"]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_verizon_docstrings_state_the_credits(module, monkeypatch):
+    import importlib
+
+    _verizon_block_network(monkeypatch)
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_VerizonNamespace", None) or mod._AsyncVerizonNamespace
+    for method in VERIZON:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert VERIZON_TIME in doc, method

@@ -81583,6 +81583,142 @@ _HPSTORE_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-13: Verizon (Verizon's own US online device shop: phones, smartwatches, tablets, hotspots, accessories) ======
+# From backend src/routes/verizon.ts (each OpenAPI description is the summary and each schema field description the
+# param doc; the credit sentence is the generated one), the backend Verizon input module (input rules and limits: one
+# US shop in USD, no country or language; VZ_PAGE_SIZE 24 products a page, page 1 to 100 (VZ_MAX_PAGE); no sort and
+# no filter but one brand as facets.brands[].value gives it; category takes a category name (device categories
+# smartphones, basic-phones, connected-smartwatches, tablets, internet-devices; certified-pre-owned and accessories
+# aliases; any other single name is an accessory category) or a category link whose brand and page are read from it,
+# a brand both in the link and as brand is refused; product takes url or slug (<category>/<name>)), the service notes
+# (prices as shown before tax: full retail price, monthly device-payment price per term, Verizon's own promotion
+# lines; savings never computed, no plan price in a device price; units_available only where a SKU shows in stock;
+# review texts and images never returned) and src/lib/credit-costs.ts: 1 credit per call on every endpoint. There is
+# no keyword search. category needs category (positional); product takes slug (positional) or url. One backend time
+# const: TIME "Usually 3 to 25 s; allow 90 s." (every endpoint: floor 90 s). The module prefix is _VERIZON_ (no other
+# name in the spec starts with it).
+
+_VERIZON_SITE = "Scavio fetches the public page on request."
+_VERIZON_MARKET = "Verizon's online shop in the United States (www.verizon.com), prices in USD."
+_VERIZON_CREDITS = "Failed calls and refused inputs are not charged; a not-found is charged."
+_VERIZON_TIME = "Usually 3 to 25 s; allow 90 s."
+_VERIZON_PRICES = (
+    "Prices are as shown by Verizon, before tax: the full retail price (original and, where "
+    "shown, discounted), the monthly device-payment price with its term, and Verizon's own "
+    "promotion lines as written with the buying paths they apply to (new customer, add a line, "
+    "upgrade) and their line and plan conditions. Savings are never computed and a plan price "
+    "is never part of a device price."
+)
+_VERIZON_NO_SEARCH = (
+    "Keyword search, sorting and the shop's other filters are not offered: browse with "
+    "category and brand."
+)
+_VERIZON_ITEM_FIELDS = (
+    "items [{name, brand, product_id, slug, url, product_type, default_sku_id, default_model, "
+    "storage, colors [{name, out_of_stock}], certified_pre_owned, all_out_of_stock, rating, "
+    "review_count, full_retail_price {original_price, discounted_price}, monthly_price {price, "
+    "discounted_price, term_months, down_payment}, promotions [{text, type, for}], "
+    "release_date}]"
+)
+_VERIZON_SKU_FIELDS = (
+    "skus [{sku_id, model, name, color, capacity, condition, upc, in_stock, units_available, "
+    "backorder, preorder, ship_date, coming_soon, store_pickup_eligible, full_retail_price "
+    "{original_price, discounted_price}, device_payment [{term_months, monthly_price, "
+    "down_payment, offer_monthly_price, offer, offer_for, terms_text}], default_term_months}]"
+)
+
+_VERIZON_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="verizon_category",
+        namespace="verizon",
+        method="category",
+        http="POST",
+        path="/api/v1/verizon/category",
+        summary=(
+            "One page of a Verizon shop category (smartphones, basic phones, smartwatches, "
+            "tablets, hotspots, certified pre-owned phones or an accessory category) by its name "
+            "or link, optionally for one brand, in the shop's featured order, with Verizon's "
+            "total, 24 products a page and each product's full retail price, monthly "
+            "device-payment price and term, promotion lines, colors, rating and review count. "
+            f"{_VERIZON_NO_SEARCH} {_VERIZON_MARKET} {_VERIZON_SITE} Returns store, country, "
+            "currency, site, category, brand, name, url, page, pages, per_page, total, count, "
+            f"has_next_page, {_VERIZON_ITEM_FIELDS}, facets {{brands [{{name, value, count}}]}}, "
+            f"notes. {_VERIZON_PRICES} Accessories show no monthly price. all_out_of_stock and "
+            "colors[].out_of_stock are the shop's own flags. A category with no products answers "
+            "total 0 with no items. An unknown category or brand, or a page past the last, is a "
+            f"charged 404. {_VERIZON_TIME} {_VERIZON_CREDITS}"
+        ),
+        params=(
+            _req(
+                "category",
+                "A category as the shop's links name it (smartphones, basic-phones, "
+                "connected-smartwatches, tablets, internet-devices, certified-pre-owned, "
+                "accessories, or an accessory category such as phone-cases, audio, chargers or "
+                "screen-protectors) or a Verizon category link such as "
+                "https://www.verizon.com/smartphones/apple/ (its brand and page are read from the "
+                "link).",
+            ),
+            _str(
+                "brand",
+                "One brand as facets.brands[].value gives it (e.g. apple, samsung, google, "
+                "motorola, otterbox). Leave it out for every brand. Not with a category link that "
+                "already names a brand.",
+            ),
+            _int("page", "Page number (default 1, up to 100); 24 products a page."),
+        ),
+        credits=1,
+        min_timeout=90.0,
+    ),
+    Endpoint(
+        key="verizon_product",
+        namespace="verizon",
+        method="product",
+        http="POST",
+        path="/api/v1/verizon/product",
+        summary=(
+            "One Verizon device or accessory by its link or slug: every SKU (color, capacity, "
+            "condition) with its UPC, full retail price, monthly device-payment price per term "
+            "with the offer monthly price, the offer it needs and Verizon's own payment "
+            "disclosure, the online in-stock flag, the shop's available quantity, back-order and "
+            "pre-order flags, ship date and store-pickup flag; the product's promotions with the "
+            "buying paths they apply to and their line and plan conditions, rating, review "
+            f"count, specs, box contents and category path. {_VERIZON_MARKET} {_VERIZON_SITE} "
+            "Returns store, country, currency, site, product_id, name, display_name, brand, "
+            "category, slug, url, operating_system, certified_pre_owned, coming_soon, "
+            "out_of_stock, rating, review_count, release_date, default_sku_id, conditions "
+            "[{name, description}], promotions [{text, type, for, line_requirement, "
+            f"plan_requirement}}], {_VERIZON_SKU_FIELDS}, in_the_box, specs, breadcrumb [{{name, "
+            f"url}}], notes. {_VERIZON_PRICES} in_stock, backorder, preorder, ship_date, "
+            "coming_soon and store_pickup_eligible are the shop's own flags per SKU; "
+            "units_available is the shop's own available quantity for online orders where it "
+            "shows the SKU in stock (null otherwise). terms_text is Verizon's own payment "
+            "disclosure as written. Review texts and images are not returned. An unknown product "
+            f"is a charged 404. {_VERIZON_TIME} {_VERIZON_CREDITS}"
+        ),
+        params=(
+            Param(
+                "slug",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A Verizon product as items[].slug gives it: its category and name (e.g. "
+                    "smartphones/apple-iphone-18-pro, tablets/apple-ipad-a16 or "
+                    "products/apple-airpods-5). Send slug or url."
+                ),
+            ),
+            _str(
+                "url",
+                "A Verizon product link as items[].url gives it, e.g. "
+                "https://www.verizon.com/smartphones/apple-iphone-18-pro/. Send slug or url.",
+            ),
+        ),
+        one_of=(("slug", "url"),),
+        credits=1,
+        min_timeout=90.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -99336,6 +99472,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_SPARKFUN_ENDPOINTS,
     *_PISHOP_ENDPOINTS,
     *_HPSTORE_ENDPOINTS,
+    *_VERIZON_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -106454,6 +106591,7 @@ NAMESPACES: tuple[str, ...] = (
     "sparkfun",
     "pishop",
     "hpstore",
+    "verizon",
 )
 
 
