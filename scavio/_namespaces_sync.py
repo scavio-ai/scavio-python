@@ -309,6 +309,7 @@ __all__ = [
     "_DellNamespace",
     "_CorsairNamespace",
     "_CanadacomputersNamespace",
+    "_UbiquitiNamespace",
 ]
 
 class _GoogleNamespace:
@@ -54517,3 +54518,76 @@ class _CanadacomputersNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("canadacomputers_product", {"url": url, "id": id, "language": language, "country": country}, extra)
+
+class _UbiquitiNamespace:
+    """Ubiquiti Store (Ubiquiti's own online store: UniFi Wi-Fi, switching, cloud gateways, cameras, door access, accessories): search, category and product endpoints; a word match (a model, a SKU or product words) over every product of the store or of one category, exact model or SKU first; every product of a category or section in the store's order with its sections; one product page by slug or link with every variant, the full spec sheet, documents, UI Care add-on prices, accessories and the other regional stores that list it. Ten regional stores (us, ca, uk, eu, jp, br, mx, sg, tw, me), each in its own currency, English everywhere and Japanese, Portuguese, Spanish or Chinese where the store offers it; prices, prices with surcharges and statuses as shown by the store. search 2 credits for the whole store, 1 with a category; category and product 1."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        category: Optional[str] = None,
+        limit: Optional[int] = None,
+        country: Optional[Literal["us", "ca", "uk", "eu", "jp", "br", "mx", "sg", "tw", "me"]] = None,
+        language: Optional[Literal["en", "ja", "pt", "es", "zh"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The Ubiquiti Store products that match some words (a model or SKU such as U7-Pro or USW-Flex-Mini, or words such as wifi 7 outdoor) across every product the store lists in its seven top-level categories, or in one category or section, each with its prices, status and every variant. Ten regional Ubiquiti Stores (us default, ca, uk, eu, jp, br, mx, sg, tw, me), each in its own currency; English everywhere, also Japanese, Portuguese, Spanish or Chinese where that store offers it. Scavio fetches the public page on request. Returns store, country, language, currency, query, category, no_match, products_searched, total, count, limit, items [{slug, url, title, short_title, name, sku, summary, collection, category, subcategory, status, price, price_with_surcharges, regular_price, surcharge_types, tax_included, tax_rate, image, features, overview [{name, value}], variant_count, variants [{sku, title, options, status, price, price_with_surcharges, regular_price, sold_out_at, back_in_stock_eta, pre_order_launch_date, early_access, quantity_offers [{percent, min_quantity, max_quantity}]}]}], categories [{id, count}], notes. Prices are as shown on the Ubiquiti Store to a visitor who is not signed in: the price, the price with the store's surcharges included and the surcharge types it names (e.g. Memory, Tariff), and the struck regular price where it shows one. Savings and surcharge amounts are never computed. status is the store's own state (available, sold_out, coming_soon); sold_out_at and back_in_stock_eta are the dates the store shows for a variant. Units in stock are not shown by the store and are not returned. The words are matched against the product name, model, SKUs, short description, collection and the store's feature tags. Items come in match order (an exact model or SKU first); up to limit items are returned and total is the number of matching products. Words that match nothing answer no_match true with no items (charged). The whole store is 2 credits, one category or section 1. Usually 3 to 15 s; allow 60 s. Failed calls and refused inputs are not charged.
+
+        Costs 2 credits for a search of the whole store, 1 with category. credits_used in the
+        response is what was charged. Returns the API response as a dict.
+
+        Args:
+            query: Words to match against the store's products: a model or SKU (e.g. U7-Pro, usw-flex-mini, UDM-Pro-Max) or product words (e.g. access point wifi 7, poe switch 24, doorbell).
+            category: Search one category or section only (1 credit): a slug as categories[].id or subcategories[].id gives it (e.g. all-wifi, all-switching, all-cloud-gateways, all-physical-security, all-door-access, all-integrations, accessories-cables-dacs, wifi-outdoor) or a category link. Without it the whole store is searched (2 credits).
+            limit: How many matching items to return (default 50, at most 100); total is always the full number of matches.
+            country: The Ubiquiti Store to read: us (default), ca, uk, eu, jp, br, mx, sg, tw or me (Middle East). Prices come in that store's own currency (USD, CAD, GBP, EUR, JPY, BRL, MXN, SGD, TWD, AED).
+            language: The store's language: en in every store; jp also ja (its default), br pt (default), mx es (default), tw zh (default). Product names stay as the store writes them; descriptions follow the language.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("ubiquiti_search", {"query": query, "category": category, "limit": limit, "country": country, "language": language}, extra)
+
+    def category(
+        self,
+        category: str,
+        *,
+        country: Optional[Literal["us", "ca", "uk", "eu", "jp", "br", "mx", "sg", "tw", "me"]] = None,
+        language: Optional[Literal["en", "ja", "pt", "es", "zh"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Every product of a Ubiquiti Store category (e.g. all-wifi, all-switching, all-cloud-gateways, all-physical-security, all-door-access, all-integrations, accessories-cables-dacs) or of one of its sections (e.g. wifi-flagship, switching-utility) in the store's order, each with its prices, status, headline specs and every variant, plus the sections with their product counts. Ten regional Ubiquiti Stores (us default, ca, uk, eu, jp, br, mx, sg, tw, me), each in its own currency; English everywhere, also Japanese, Portuguese, Spanish or Chinese where that store offers it. Scavio fetches the public page on request. Returns store, country, language, currency, category, section, total, count, items [{slug, url, title, short_title, name, sku, summary, collection, category, subcategory, status, price, price_with_surcharges, regular_price, surcharge_types, tax_included, tax_rate, image, features, overview [{name, value}], variant_count, variants [{sku, title, options, status, price, price_with_surcharges, regular_price, sold_out_at, back_in_stock_eta, pre_order_launch_date, early_access, quantity_offers [{percent, min_quantity, max_quantity}]}]}], subcategories [{id, count}], notes. Prices are as shown on the Ubiquiti Store to a visitor who is not signed in: the price, the price with the store's surcharges included and the surcharge types it names (e.g. Memory, Tariff), and the struck regular price where it shows one. Savings and surcharge amounts are never computed. status is the store's own state (available, sold_out, coming_soon); sold_out_at and back_in_stock_eta are the dates the store shows for a variant. Units in stock are not shown by the store and are not returned. A category link carries its store and language; a country or language that differs from the link's is refused. An unknown category is a charged 404. Usually 3 to 15 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A category slug: one of the store's top-level categories (all-wifi, all-switching, all-cloud-gateways, all-physical-security, all-door-access, all-integrations, accessories-cables-dacs), a section as subcategories[].id gives it (e.g. wifi-flagship, switching-utility, physical-security-nvr) or a category link such as https://store.ui.com/us/en/category/all-wifi (the store is read from the link).
+            country: The Ubiquiti Store to read: us (default), ca, uk, eu, jp, br, mx, sg, tw or me (Middle East). Prices come in that store's own currency (USD, CAD, GBP, EUR, JPY, BRL, MXN, SGD, TWD, AED).
+            language: The store's language: en in every store; jp also ja (its default), br pt (default), mx es (default), tw zh (default). Product names stay as the store writes them; descriptions follow the language.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("ubiquiti_category", {"category": category, "country": country, "language": language}, extra)
+
+    def product(
+        self,
+        slug: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us", "ca", "uk", "eu", "jp", "br", "mx", "sg", "tw", "me"]] = None,
+        language: Optional[Literal["en", "ja", "pt", "es", "zh"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Ubiquiti Store product page by its slug or link: name, model, SKU, line (UniFi, UISP, AmpliFi), category, prices, surcharge types, tax flags, status, options and every variant with its prices, status, sold-out time, back-in-stock date and quantity offers as shown, the full spec sheet, documents, the UI Care add-on with its price, add-on accessories, linked products, the other regional stores that list it and images. Ten regional Ubiquiti Stores (us default, ca, uk, eu, jp, br, mx, sg, tw, me), each in its own currency; English everywhere, also Japanese, Portuguese, Spanish or Chinese where that store offers it. Scavio fetches the public page on request. Returns store, country, language, currency, slug, url, title, short_title, name, sku, summary, description, key_features, line, type, collection, category {id, name}, subcategory, status, price, price_with_surcharges, regular_price, surcharge_types, tax_included, tax_rate, image, features, options [{name, values}], variant_count, variants [{sku, title, options, status, price, price_with_surcharges, regular_price, sold_out_at, back_in_stock_eta, pre_order_launch_date, early_access, quantity_offers [{percent, min_quantity, max_quantity}]}], specs [{section, group, name, value, note}], documents [{type, url}], datasheet, ui_care [{title, sku, price, status, applies_to_skus}], accessories [{slug, url, title, sku, status, price, price_with_surcharges}], linked_products [{slug, url, name, status, variants}], other_stores [{country, slug}], images, notes. Prices are as shown on the Ubiquiti Store to a visitor who is not signed in: the price, the price with the store's surcharges included and the surcharge types it names (e.g. Memory, Tariff), and the struck regular price where it shows one. Savings and surcharge amounts are never computed. status is the store's own state (available, sold_out, coming_soon); sold_out_at and back_in_stock_eta are the dates the store shows for a variant. Units in stock are not shown by the store and are not returned. An old slug answers the product's current slug with a note. A link carries its store and language; a country or language that differs from the link's is refused. An unknown slug is a charged 404. Usually 3 to 15 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            slug: A product slug as items[].slug gives it (the last part of its store link, e.g. e7, u7-pro, udm-pro-max). Send slug or url.
+            url: A Ubiquiti Store product link as items[].url gives it (the store and language are read from the link), e.g. https://store.ui.com/us/en/products/e7.
+            country: The Ubiquiti Store to read: us (default), ca, uk, eu, jp, br, mx, sg, tw or me (Middle East). Prices come in that store's own currency (USD, CAD, GBP, EUR, JPY, BRL, MXN, SGD, TWD, AED).
+            language: The store's language: en in every store; jp also ja (its default), br pt (default), mx es (default), tw zh (default). Product names stay as the store writes them; descriptions follow the language.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("ubiquiti_product", {"slug": slug, "url": url, "country": country, "language": language}, extra)

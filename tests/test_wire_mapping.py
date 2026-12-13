@@ -776,6 +776,7 @@ BODY_PRICED_KEYS = {
     "coach_reviews",
     "coach_suggestions",
     "pokemoncenter_category",
+    "ubiquiti_search",
 }
 
 
@@ -35266,3 +35267,357 @@ def test_canadacomputers_docstrings_state_the_credits(module, monkeypatch):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
         assert CANADACOMPUTERS_TIME in doc, method
+
+
+# --- 2026-12-13: ubiquiti (Ubiquiti Store, Ubiquiti's own online store; ten regional stores) ---
+
+UBIQUITI = ("search", "category", "product")
+# The backend TIME const, one for every endpoint.
+UBIQUITI_TIME = "Usually 3 to 15 s; allow 60 s."
+UBIQUITI_FLOOR = 60.0
+UBIQUITI_COUNTRY = (
+    'Optional[Literal["us", "ca", "uk", "eu", "jp", "br", "mx", "sg", "tw", "me"]]'
+)
+UBIQUITI_LANGUAGE = 'Optional[Literal["en", "ja", "pt", "es", "zh"]]'
+
+
+def _ubiquiti_block_network(monkeypatch):
+    """No Ubiquiti Store test may reach the network: any request that is not expected fails."""
+
+    def no_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    async def no_async_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    monkeypatch.setattr("scavio._client.sync_request", no_network)
+    monkeypatch.setattr("scavio._async_client.async_request", no_async_network)
+
+
+def _ubiquiti_record(monkeypatch):
+    """Record (path, body, timeout) of every request, sync and async, without sending it."""
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    return seen
+
+
+def test_ubiquiti_paths_credits_timeouts(monkeypatch):
+    """Every endpoint: path, credits, the 60 s timeout floor, normal retries, descriptive copy."""
+    _ubiquiti_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "ubiquiti"}
+    assert sorted(eps) == sorted(UBIQUITI)
+    for method, ep in eps.items():
+        assert ep.key == f"ubiquiti_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/ubiquiti/{method}", ep.key
+        # credits is the floor; search of the whole store is 2 (the credits_note)
+        assert ep.credits == 1, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == UBIQUITI_FLOOR, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        # personal-use licence: descriptive copy; a sold-out time or back-in-stock date is the
+        # date shown, never restock alerts, tracking or watching; surcharges are shown, never
+        # computed or commented on
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|track\w*|watch\w*|notif\w*|monitoring|resale|"
+            r"resell\w*|flip\w*|browser|render\w*|prox(y|ies)|official|affiliat\w*|partner\w*|"
+            r"cheap\w*|real[- ]time|live|upstream|mining|timeout|largest|restock\w*|drops?|"
+            r"third-party|breach\w*|lawsuits?|class action|blocked|robots?|bots?|crawl\w*|"
+            r"scrap\w*|extract\w*|press\w*|clicks?|savings? of|you save|hidden|junk|unfair|"
+            r"benchmark\w*|comparisons?|compare prices|hunt\w*|vendor|xhr|script|reviews?)\b"
+        )
+        assert not re.search(banned, text), ep.key
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert "failed calls and refused inputs are not charged" in text, ep.key
+        # the backend TIME const, verbatim, once per endpoint
+        assert ep.summary.count(UBIQUITI_TIME) == 1, method
+        assert (
+            "Ten regional Ubiquiti Stores (us default, ca, uk, eu, jp, br, mx, sg, tw, me), each "
+            "in its own currency; English everywhere, also Japanese, Portuguese, Spanish or "
+            "Chinese where that store offers it." in ep.summary
+        ), method
+        assert (
+            "Prices are as shown on the Ubiquiti Store to a visitor who is not signed in: the "
+            "price, the price with the store's surcharges included and the surcharge types it "
+            "names (e.g. Memory, Tariff), and the struck regular price where it shows one. "
+            "Savings and surcharge amounts are never computed." in ep.summary
+        ), method
+        assert (
+            "status is the store's own state (available, sold_out, coming_soon); sold_out_at and "
+            "back_in_stock_eta are the dates the store shows for a variant. Units in stock are "
+            "not shown by the store and are not returned." in ep.summary
+        ), method
+        params = {p.name: p for p in ep.params}
+        assert params["country"].annotation == UBIQUITI_COUNTRY
+        assert params["country"].doc == (
+            "The Ubiquiti Store to read: us (default), ca, uk, eu, jp, br, mx, sg, tw or me "
+            "(Middle East). Prices come in that store's own currency (USD, CAD, GBP, EUR, JPY, "
+            "BRL, MXN, SGD, TWD, AED)."
+        )
+        assert params["language"].annotation == UBIQUITI_LANGUAGE
+        assert params["language"].doc == (
+            "The store's language: en in every store; jp also ja (its default), br pt "
+            "(default), mx es (default), tw zh (default). Product names stay as the store writes "
+            "them; descriptions follow the language."
+        )
+    variants = (
+        "variants [{sku, title, options, status, price, price_with_surcharges, regular_price, "
+        "sold_out_at, back_in_stock_eta, pre_order_launch_date, early_access, quantity_offers "
+        "[{percent, min_quantity, max_quantity}]}]"
+    )
+    items = (
+        "items [{slug, url, title, short_title, name, sku, summary, collection, category, "
+        "subcategory, status, price, price_with_surcharges, regular_price, surcharge_types, "
+        "tax_included, tax_rate, image, features, overview [{name, value}], variant_count, "
+        f"{variants}}}]"
+    )
+    search = eps["search"]
+    assert search.key in BODY_PRICED_KEYS
+    # UBIQUITI_STORE_SEARCH_CREDIT_COST (7 pages) = 2, one category 1, in the backend
+    assert search.credits_note == (
+        "Costs 2 credits for a search of the whole store, 1 with category. credits_used in the "
+        "response is what was charged."
+    )
+    assert search.summary.startswith(
+        "The Ubiquiti Store products that match some words (a model or SKU such as U7-Pro or "
+        "USW-Flex-Mini, or words such as wifi 7 outdoor) across every product the store lists in "
+        "its seven top-level categories, or in one category or section, "
+    )
+    assert (
+        "Returns store, country, language, currency, query, category, no_match, "
+        f"products_searched, total, count, limit, {items}, categories [{{id, count}}], notes."
+        in search.summary
+    )
+    assert "Items come in match order (an exact model or SKU first)" in search.summary
+    assert "Words that match nothing answer no_match true with no items (charged)." in (
+        search.summary
+    )
+    assert "The whole store is 2 credits, one category or section 1." in search.summary
+    for method in ("category", "product"):
+        assert eps[method].key not in BODY_PRICED_KEYS, method
+        assert eps[method].credits_note is None, method
+        assert "a not-found is charged." in eps[method].summary, method
+    category = eps["category"].summary
+    assert category.startswith("Every product of a Ubiquiti Store category (e.g. all-wifi, ")
+    assert (
+        f"Returns store, country, language, currency, category, section, total, count, {items}, "
+        "subcategories [{id, count}], notes." in category
+    )
+    assert "An unknown category is a charged 404." in category
+    assert "a country or language that differs from the link's is refused." in category
+    product = eps["product"].summary
+    assert product.startswith("One Ubiquiti Store product page by its slug or link: ")
+    assert (
+        "Returns store, country, language, currency, slug, url, title, short_title, name, sku, "
+        "summary, description, key_features, line, type, collection, category {id, name}, "
+        "subcategory, status, price, price_with_surcharges, regular_price, surcharge_types, "
+        "tax_included, tax_rate, image, features, options [{name, values}], variant_count, "
+        f"{variants}, specs [{{section, group, name, value, note}}], documents [{{type, url}}], "
+        "datasheet, ui_care [{title, sku, price, status, applies_to_skus}], accessories [{slug, "
+        "url, title, sku, status, price, price_with_surcharges}], linked_products [{slug, url, "
+        "name, status, variants}], other_stores [{country, slug}], images, notes." in product
+    )
+    assert "An old slug answers the product's current slug with a note." in product
+    assert "An unknown slug is a charged 404." in product
+    assert "a country or language that differs from the link's is refused." in product
+    assert tuple(eps["search"].one_of) == ()
+    assert tuple(eps["category"].one_of) == ()
+    assert [tuple(g) for g in eps["product"].one_of] == [("slug", "url")]
+
+
+def test_ubiquiti_params(monkeypatch):
+    _ubiquiti_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "ubiquiti"}
+    market = {"country": UBIQUITI_COUNTRY, "language": UBIQUITI_LANGUAGE}
+    want = {
+        "search": {
+            "query": "str",
+            "category": "Optional[str]",
+            "limit": "Optional[int]",
+            **market,
+        },
+        "category": {"category": "str", **market},
+        "product": {"slug": "Optional[str]", "url": "Optional[str]", **market},
+    }
+    required = {"search": ["query"], "category": ["category"]}
+    positional = {"product": ["slug"]}
+    assert set(want) == set(UBIQUITI)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert [p.name for p in ep.params] == list(params), method
+        assert all(p.wire_field == p.name for p in ep.params), method
+        assert [p.name for p in ep.required_params] == required.get(method, []), method
+        assert [p.name for p in ep.positional_optional_params] == positional.get(method, [])
+    docs = {(m, p.name): p.doc for m, ep in eps.items() for p in ep.params}
+    # UBIQUITI_SEARCH_LIMIT 50, UBIQUITI_SEARCH_MAX_LIMIT 100 in the backend
+    assert docs[("search", "limit")] == (
+        "How many matching items to return (default 50, at most 100); total is always the full "
+        "number of matches."
+    )
+    assert docs[("search", "query")].startswith("Words to match against the store's products")
+    assert "(1 credit)" in docs[("search", "category")]
+    assert docs[("search", "category")].endswith(
+        "Without it the whole store is searched (2 credits)."
+    )
+    assert docs[("category", "category")].startswith("A category slug: one of the store's ")
+    assert "https://store.ui.com/us/en/category/all-wifi" in docs[("category", "category")]
+    assert "(the store is read from the link)" in docs[("category", "category")]
+    assert "items[].slug" in docs[("product", "slug")]
+    assert docs[("product", "slug")].endswith("Send slug or url.")
+    assert "items[].url" in docs[("product", "url")]
+    assert "(the store and language are read from the link)" in docs[("product", "url")]
+
+
+def test_ubiquiti_has_its_own_namespace(monkeypatch):
+    _ubiquiti_block_network(monkeypatch)
+    client = ScavioClient(api_key="sk_test")
+    aclient = AsyncScavioClient(api_key="sk_test")
+    assert type(client.ubiquiti).__name__ == "_UbiquitiNamespace"
+    assert type(aclient.ubiquiti).__name__ == "_AsyncUbiquitiNamespace"
+    for missing in ("reviews", "suggestions", "stores", "store_stock", "deals", "categories"):
+        assert not hasattr(client.ubiquiti, missing), missing
+    # `ubiquiti` is a fresh attribute: no client method or other namespace uses the name
+    for cls in (ScavioClient, AsyncScavioClient):
+        for base in cls.__mro__:
+            assert "ubiquiti" not in vars(base), base
+    keys = [ep.key for ep in ENDPOINTS.values() if ep.key.startswith("ubiquiti_")]
+    assert len(keys) == len(UBIQUITI)
+    for ep in ENDPOINTS.values():
+        if ep.namespace != "ubiquiti":
+            assert not ep.path.startswith("/api/v1/ubiquiti/"), ep.key
+
+
+UBIQUITI_PRODUCT = "https://store.ui.com/us/en/products/u7-pro"
+UBIQUITI_CATEGORY_LINK = "https://store.ui.com/us/en/category/all-wifi"
+UBIQUITI_WIRE = [
+    ("search", ("u7 pro",), {}, {"query": "u7 pro"}),
+    (
+        "search",
+        ("u7 pro",),
+        {"category": "all-wifi", "limit": 10},
+        {"query": "u7 pro", "category": "all-wifi", "limit": 10},
+    ),
+    (
+        "search",
+        ("poe switch 24",),
+        {"category": UBIQUITI_CATEGORY_LINK, "limit": 100},
+        {"query": "poe switch 24", "category": UBIQUITI_CATEGORY_LINK, "limit": 100},
+    ),
+    (
+        "search",
+        ("doorbell",),
+        {"country": "jp", "language": "ja"},
+        {"query": "doorbell", "country": "jp", "language": "ja"},
+    ),
+    ("category", ("all-cloud-gateways",), {}, {"category": "all-cloud-gateways"}),
+    (
+        "category",
+        ("wifi-flagship",),
+        {"country": "uk"},
+        {"category": "wifi-flagship", "country": "uk"},
+    ),
+    ("category", (UBIQUITI_CATEGORY_LINK,), {}, {"category": UBIQUITI_CATEGORY_LINK}),
+    (
+        "category",
+        ("all-switching",),
+        {"country": "br", "language": "pt"},
+        {"category": "all-switching", "country": "br", "language": "pt"},
+    ),
+    ("product", ("u7-pro",), {}, {"slug": "u7-pro"}),
+    ("product", (), {"url": UBIQUITI_PRODUCT}, {"url": UBIQUITI_PRODUCT}),
+    (
+        "product",
+        ("udm-pro-max",),
+        {"country": "tw", "language": "zh"},
+        {"slug": "udm-pro-max", "country": "tw", "language": "zh"},
+    ),
+    ("product", ("e7",), {"country": "me"}, {"slug": "e7", "country": "me"}),
+]
+
+
+def test_ubiquiti_every_endpoint_has_a_wire_case(monkeypatch):
+    _ubiquiti_block_network(monkeypatch)
+    assert {row[0] for row in UBIQUITI_WIRE} == set(UBIQUITI)
+
+
+@pytest.mark.parametrize("own", [None, 10.0, 60.0, 300.0])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), UBIQUITI_WIRE)
+def test_ubiquiti_wire(method, args, kwargs, body, own, monkeypatch):
+    """Body on the wire, sync and async; the floor raises a shorter timeout, never lowers one."""
+    import asyncio
+
+    seen = _ubiquiti_record(monkeypatch)
+    config = {} if own is None else {"timeout": own}
+    sent = max(UBIQUITI_FLOOR, own) if own is not None else UBIQUITI_FLOOR
+    getattr(ScavioClient(api_key="sk_test", **config).ubiquiti, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.ubiquiti, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/ubiquiti/{method}", body, sent)] * 2
+
+
+def test_ubiquiti_unknown_keyword_is_sent_as_is(monkeypatch):
+    """An unknown keyword is a wire field: the transport is patched, nothing leaves the machine."""
+    seen = _ubiquiti_record(monkeypatch)
+    ScavioClient(api_key="sk_test").ubiquiti.product("u7-pro", variant="x")
+    assert seen == [
+        ("/api/v1/ubiquiti/product", {"slug": "u7-pro", "variant": "x"}, UBIQUITI_FLOOR)
+    ]
+
+
+def test_ubiquiti_signatures(monkeypatch):
+    import asyncio
+
+    _ubiquiti_block_network(monkeypatch)
+    ui = ScavioClient(api_key="sk_test").ubiquiti
+    with pytest.raises(TypeError):
+        ui.search()  # query is required
+    with pytest.raises(TypeError):
+        ui.search("u7 pro", "all-wifi")  # category is keyword-only
+    with pytest.raises(TypeError):
+        ui.category()  # category is required
+    with pytest.raises(TypeError):
+        ui.category("all-wifi", "us")  # country is keyword-only
+    with pytest.raises(TypeError):
+        ui.product("u7-pro", UBIQUITI_PRODUCT)  # url is keyword-only
+    with pytest.raises(ScavioError, match="slug or url"):
+        ui.product()
+    with pytest.raises(ScavioError, match="slug or url"):
+        ui.product(country="jp")
+    aui = AsyncScavioClient(api_key="sk_test").ubiquiti
+    with pytest.raises(ScavioError, match="slug or url"):
+        asyncio.run(aui.product())
+    names = lambda fn: [n for n in inspect.signature(fn).parameters if n != "extra"]  # noqa: E731
+    assert names(ui.search) == ["query", "category", "limit", "country", "language"]
+    assert names(ui.category) == ["category", "country", "language"]
+    assert names(ui.product) == ["slug", "url", "country", "language"]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_ubiquiti_docstrings_state_the_credits(module, monkeypatch):
+    import importlib
+
+    _ubiquiti_block_network(monkeypatch)
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_UbiquitiNamespace", None) or mod._AsyncUbiquitiNamespace
+    for method in UBIQUITI:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert UBIQUITI_TIME in doc, method
+        if method == "search":
+            assert "Costs 2 credits for a search of the whole store, 1 with category." in doc
+            assert "Costs 1 credit. Returns" not in doc
+        else:
+            assert "Costs 1 credit. Returns" in doc, method

@@ -280,6 +280,7 @@ from ._namespaces_async import (
     _AsyncTruecarNamespace,
     _AsyncTruliaNamespace,
     _AsyncTrustpilotNamespace,
+    _AsyncUbiquitiNamespace,
     _AsyncUggNamespace,
     _AsyncUhaulNamespace,
     _AsyncUltaNamespace,
@@ -664,6 +665,7 @@ class AsyncScavioClient:
         self.dell = _AsyncDellNamespace(self)
         self.corsair = _AsyncCorsairNamespace(self)
         self.canadacomputers = _AsyncCanadacomputersNamespace(self)
+        self.ubiquiti = _AsyncUbiquitiNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

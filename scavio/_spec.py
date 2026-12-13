@@ -80886,6 +80886,204 @@ _CANADACOMPUTERS_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-13: Ubiquiti Store (Ubiquiti's own online store; ten regional stores, each in its own currency) ======
+# From backend src/routes/ubiquiti.ts (each OpenAPI description is the summary and each schema field description the
+# param doc), the backend Ubiquiti Store input module (input rules and limits: country us (default), ca, uk, eu, jp,
+# br, mx, sg, tw, me, each its own store and currency; language en in every store, also ja (jp, its default), pt (br,
+# default), es (mx, default), zh (tw, default); search limit default 50, 1 to 100, at most 10 words; search category
+# and category take a slug or a category link; product takes slug or url; a link carries its store and language and a
+# country or language that differs from the link's is refused), the service notes (prices as shown, savings and
+# surcharge amounts never computed; status, sold-out time and back-in-stock date as the store shows them; units in
+# stock are not shown by the store) and src/lib/credit-costs.ts: search 2 credits for the whole store (the seven
+# top-level categories), 1 with category; category and product 1. search needs query and category needs category
+# (both positional); product takes slug (positional) or url. One backend time const: TIME "Usually 3 to 15 s; allow
+# 60 s." (every endpoint: floor 60 s). The module prefix is _UBIQUITI_ (no other name in the spec starts with it).
+
+_UBIQUITI_SITE = "Scavio fetches the public page on request."
+_UBIQUITI_MARKET = (
+    "Ten regional Ubiquiti Stores (us default, ca, uk, eu, jp, br, mx, sg, tw, me), each in its "
+    "own currency; English everywhere, also Japanese, Portuguese, Spanish or Chinese where that "
+    "store offers it."
+)
+_UBIQUITI_CREDITS = "Failed calls and refused inputs are not charged; a not-found is charged."
+_UBIQUITI_TIME = "Usually 3 to 15 s; allow 60 s."
+_UBIQUITI_PRICES = (
+    "Prices are as shown on the Ubiquiti Store to a visitor who is not signed in: the price, the "
+    "price with the store's surcharges included and the surcharge types it names (e.g. Memory, "
+    "Tariff), and the struck regular price where it shows one. Savings and surcharge amounts are "
+    "never computed."
+)
+_UBIQUITI_STATUS = (
+    "status is the store's own state (available, sold_out, coming_soon); sold_out_at and "
+    "back_in_stock_eta are the dates the store shows for a variant. Units in stock are not shown "
+    "by the store and are not returned."
+)
+_UBIQUITI_VARIANT_FIELDS = (
+    "variants [{sku, title, options, status, price, price_with_surcharges, regular_price, "
+    "sold_out_at, back_in_stock_eta, pre_order_launch_date, early_access, quantity_offers "
+    "[{percent, min_quantity, max_quantity}]}]"
+)
+_UBIQUITI_ITEM_FIELDS = (
+    "items [{slug, url, title, short_title, name, sku, summary, collection, category, "
+    "subcategory, status, price, price_with_surcharges, regular_price, surcharge_types, "
+    "tax_included, tax_rate, image, features, overview [{name, value}], variant_count, "
+    f"{_UBIQUITI_VARIANT_FIELDS}}}]"
+)
+_UBIQUITI_COUNTRY = _lit(
+    "country",
+    ("us", "ca", "uk", "eu", "jp", "br", "mx", "sg", "tw", "me"),
+    "The Ubiquiti Store to read: us (default), ca, uk, eu, jp, br, mx, sg, tw or me (Middle "
+    "East). Prices come in that store's own currency (USD, CAD, GBP, EUR, JPY, BRL, MXN, SGD, "
+    "TWD, AED).",
+)
+_UBIQUITI_LANGUAGE = _lit(
+    "language",
+    ("en", "ja", "pt", "es", "zh"),
+    "The store's language: en in every store; jp also ja (its default), br pt (default), mx es "
+    "(default), tw zh (default). Product names stay as the store writes them; descriptions "
+    "follow the language.",
+)
+_UBIQUITI_SEARCH_NOTE = (
+    "Costs 2 credits for a search of the whole store, 1 with category. credits_used in the "
+    "response is what was charged."
+)
+
+_UBIQUITI_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="ubiquiti_search",
+        namespace="ubiquiti",
+        method="search",
+        http="POST",
+        path="/api/v1/ubiquiti/search",
+        summary=(
+            "The Ubiquiti Store products that match some words (a model or SKU such as U7-Pro "
+            "or USW-Flex-Mini, or words such as wifi 7 outdoor) across every product the store "
+            "lists in its seven top-level categories, or in one category or section, each with "
+            f"its prices, status and every variant. {_UBIQUITI_MARKET} {_UBIQUITI_SITE} Returns "
+            "store, country, language, currency, query, category, no_match, products_searched, "
+            f"total, count, limit, {_UBIQUITI_ITEM_FIELDS}, categories [{{id, count}}], notes. "
+            f"{_UBIQUITI_PRICES} {_UBIQUITI_STATUS} The words are matched against the product "
+            "name, model, SKUs, short description, collection and the store's feature tags. "
+            "Items come in match order (an exact model or SKU first); up to limit items are "
+            "returned and total is the number of matching products. Words that match nothing "
+            "answer no_match true with no items (charged). The whole store is 2 credits, one "
+            f"category or section 1. {_UBIQUITI_TIME} Failed calls and refused inputs are not "
+            "charged."
+        ),
+        params=(
+            _req(
+                "query",
+                "Words to match against the store's products: a model or SKU (e.g. U7-Pro, "
+                "usw-flex-mini, UDM-Pro-Max) or product words (e.g. access point wifi 7, poe "
+                "switch 24, doorbell).",
+            ),
+            _str(
+                "category",
+                "Search one category or section only (1 credit): a slug as categories[].id or "
+                "subcategories[].id gives it (e.g. all-wifi, all-switching, all-cloud-gateways, "
+                "all-physical-security, all-door-access, all-integrations, "
+                "accessories-cables-dacs, wifi-outdoor) or a category link. Without it the whole "
+                "store is searched (2 credits).",
+            ),
+            _int(
+                "limit",
+                "How many matching items to return (default 50, at most 100); total is always "
+                "the full number of matches.",
+            ),
+            _UBIQUITI_COUNTRY,
+            _UBIQUITI_LANGUAGE,
+        ),
+        credits=1,
+        credits_note=_UBIQUITI_SEARCH_NOTE,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="ubiquiti_category",
+        namespace="ubiquiti",
+        method="category",
+        http="POST",
+        path="/api/v1/ubiquiti/category",
+        summary=(
+            "Every product of a Ubiquiti Store category (e.g. all-wifi, all-switching, "
+            "all-cloud-gateways, all-physical-security, all-door-access, all-integrations, "
+            "accessories-cables-dacs) or of one of its sections (e.g. wifi-flagship, "
+            "switching-utility) in the store's order, each with its prices, status, headline "
+            "specs and every variant, plus the sections with their product counts. "
+            f"{_UBIQUITI_MARKET} {_UBIQUITI_SITE} Returns store, country, language, currency, "
+            f"category, section, total, count, {_UBIQUITI_ITEM_FIELDS}, subcategories [{{id, "
+            f"count}}], notes. {_UBIQUITI_PRICES} {_UBIQUITI_STATUS} A category link carries "
+            "its store and language; a country or language that differs from the link's is "
+            f"refused. An unknown category is a charged 404. {_UBIQUITI_TIME} "
+            f"{_UBIQUITI_CREDITS}"
+        ),
+        params=(
+            _req(
+                "category",
+                "A category slug: one of the store's top-level categories (all-wifi, "
+                "all-switching, all-cloud-gateways, all-physical-security, all-door-access, "
+                "all-integrations, accessories-cables-dacs), a section as subcategories[].id "
+                "gives it (e.g. wifi-flagship, switching-utility, physical-security-nvr) or a "
+                "category link such as https://store.ui.com/us/en/category/all-wifi (the store "
+                "is read from the link).",
+            ),
+            _UBIQUITI_COUNTRY,
+            _UBIQUITI_LANGUAGE,
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="ubiquiti_product",
+        namespace="ubiquiti",
+        method="product",
+        http="POST",
+        path="/api/v1/ubiquiti/product",
+        summary=(
+            "One Ubiquiti Store product page by its slug or link: name, model, SKU, line "
+            "(UniFi, UISP, AmpliFi), category, prices, surcharge types, tax flags, status, "
+            "options and every variant with its prices, status, sold-out time, back-in-stock "
+            "date and quantity offers as shown, the full spec sheet, documents, the UI Care "
+            "add-on with its price, add-on accessories, linked products, the other regional "
+            f"stores that list it and images. {_UBIQUITI_MARKET} {_UBIQUITI_SITE} Returns "
+            "store, country, language, currency, slug, url, title, short_title, name, sku, "
+            "summary, description, key_features, line, type, collection, category {id, name}, "
+            "subcategory, status, price, price_with_surcharges, regular_price, surcharge_types, "
+            "tax_included, tax_rate, image, features, options [{name, values}], variant_count, "
+            f"{_UBIQUITI_VARIANT_FIELDS}, specs [{{section, group, name, value, note}}], "
+            "documents [{type, url}], datasheet, ui_care [{title, sku, price, status, "
+            "applies_to_skus}], accessories [{slug, url, title, sku, status, price, "
+            "price_with_surcharges}], linked_products [{slug, url, name, status, variants}], "
+            f"other_stores [{{country, slug}}], images, notes. {_UBIQUITI_PRICES} "
+            f"{_UBIQUITI_STATUS} An old slug answers the product's current slug with a note. A "
+            "link carries its store and language; a country or language that differs from the "
+            f"link's is refused. An unknown slug is a charged 404. {_UBIQUITI_TIME} "
+            f"{_UBIQUITI_CREDITS}"
+        ),
+        params=(
+            Param(
+                "slug",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A product slug as items[].slug gives it (the last part of its store link, "
+                    "e.g. e7, u7-pro, udm-pro-max). Send slug or url."
+                ),
+            ),
+            _str(
+                "url",
+                "A Ubiquiti Store product link as items[].url gives it (the store and language "
+                "are read from the link), e.g. https://store.ui.com/us/en/products/e7.",
+            ),
+            _UBIQUITI_COUNTRY,
+            _UBIQUITI_LANGUAGE,
+        ),
+        one_of=(("slug", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -98635,6 +98833,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_DELL_ENDPOINTS,
     *_CORSAIR_ENDPOINTS,
     *_CANADACOMPUTERS_ENDPOINTS,
+    *_UBIQUITI_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -105749,6 +105948,7 @@ NAMESPACES: tuple[str, ...] = (
     "dell",
     "corsair",
     "canadacomputers",
+    "ubiquiti",
 )
 
 

@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 317 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 318 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 317 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 318 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -244,6 +244,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Dell Store Search, Products and Deals, 7 Countries (3 endpoints) | Yes | No | No | No |
 | Corsair Store Search, Categories and Products, 10 Countries (3 endpoints) | Yes | No | No | No |
 | Canada Computers Store Search, Categories and Products, Canada (3 endpoints) | Yes | No | No | No |
+| Ubiquiti Store Search, Categories and Products, 10 Regional Stores (3 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -17207,6 +17208,105 @@ and the units shown at each of 42 stores in Ontario, Quebec, British
 Columbia, Alberta and Nova Scotia. Failed calls and refused inputs are
 not charged; a not-found is charged.
 
+### 272. Networking -- Ubiquiti Store search, categories and products
+
+The Ubiquiti Store, Ubiquiti's own online store: UniFi Wi-Fi,
+switching, cloud gateways, cameras, door access and accessories.
+Scavio fetches the public page on request. Ten regional stores, each
+with its own prices in its own currency: `country` `us` (the default,
+USD), `ca` (CAD), `uk` (GBP), `eu` (EUR), `jp` (JPY), `br` (BRL), `mx`
+(MXN), `sg` (SGD), `tw` (TWD) or `me` (Middle East, AED). `language` is
+`en` in every store, and also `ja` in `jp`, `pt` in `br`, `es` in `mx`
+and `zh` in `tw` (the default in those four stores); product names stay
+as the store writes them, descriptions follow the language. `search`
+matches words (`query`: a model or SKU such as `U7-Pro` or
+`usw-flex-mini`, or product words such as `access point wifi 7`)
+against each product's name, model, SKUs, short description,
+collection and the store's feature tags, an exact model or SKU first:
+over every product of the store's seven top-level categories, or with
+`category` (a slug as `categories[].id` or `subcategories[].id` gives
+it, e.g. `all-wifi`, `wifi-outdoor`, or a category link) over that
+category or section only. It answers up to `limit` items (default 50,
+at most 100) with `total` matches, `products_searched` and the matches
+per top-level category; words that match nothing answer `no_match` true
+with no items. `category` takes a top-level category (`all-wifi`,
+`all-switching`, `all-cloud-gateways`, `all-physical-security`,
+`all-door-access`, `all-integrations`, `accessories-cables-dacs`), a
+section as `subcategories[].id` gives it (e.g. `wifi-flagship`) or a
+category link, and answers every product of it in the store's order
+with its sections and their product counts; an unknown category is a
+charged 404. Each item has its slug, link, title, SKU, summary,
+collection, section, status (`available`, `sold_out`, `coming_soon`),
+the price, the price with the store's surcharges included and the
+surcharge types the store names (e.g. Memory, Tariff), the struck
+regular price where the store shows one, the store's tax flags
+(`tax_included`, `tax_rate`), feature tags, the headline spec grid and
+every variant with its own prices, status, the sold-out time and
+back-in-stock date as shown, and the store's quantity offers (e.g. 20%
+off from 3 units). Coming-soon items have null prices. `product` takes
+a slug (`items[].slug`, e.g. `u7-pro`) or a link (`url`, `items[].url`;
+the store and language are read from it) and adds the line, options
+and variant titles, the full spec sheet, documents and datasheet, UI
+Care add-on prices, the accessories and linked products the page
+offers, the other regional stores that list it (with its slug there)
+and images; an old slug answers the product's current slug with a note
+and an unknown slug is a charged 404. Prices are as shown on the
+Ubiquiti Store to a visitor who is not signed in; savings and
+surcharge amounts are never computed. Not offered: reviews (the store
+has none), units in stock or store stock (a status, not units),
+required products, bundle discounts and ordering. Namespace `ubiquiti`,
+3 endpoints: `search`, `category`, `product`. Credits: `search` 2 for
+the whole store, 1 with `category`; `category` 1; `product` 1. Calls
+usually take 3 to 15 s (the request timeout is raised to at least 60s
+on every `ubiquiti` endpoint); a longer timeout is never lowered.
+Ubiquiti and UniFi are trademarks of their owner; Scavio is not
+affiliated with Ubiquiti. See the [Ubiquiti Store API
+page](https://scavio.dev/ubiquiti-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/ubiquiti-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+ui = client.ubiquiti
+aps = ui.search("u7 pro", category="all-wifi")["data"]  # 1 credit; whole store 2
+print(aps["products_searched"], aps["total"], aps["count"], aps["no_match"], aps["categories"])
+for item in aps["items"]:
+    print(item["slug"], item["title"], item["sku"], item["status"], item["subcategory"])
+    print(item["price"], item["price_with_surcharges"], item["regular_price"], item["surcharge_types"])
+    for v in item["variants"]:
+        print(v["sku"], v["options"], v["status"], v["price"], v["price_with_surcharges"])
+gateways = ui.category("all-cloud-gateways")["data"]
+print(gateways["total"], gateways["subcategories"])
+for item in gateways["items"]:
+    for v in item["variants"]:
+        print(item["title"], v["sku"], v["status"], v["sold_out_at"], v["back_in_stock_eta"])
+ap = ui.product("u7-pro")["data"]
+print(ap["title"], ap["sku"], ap["line"], ap["category"], ap["price"], ap["price_with_surcharges"])
+print(ap["options"], [(c["sku"], c["price"]) for c in ap["ui_care"]], ap["other_stores"])
+print(len(ap["specs"]), [a["title"] for a in ap["accessories"]])
+br = ui.product("u7-pro", country="br", language="pt")["data"]
+print(br["currency"], br["price"], br["tax_included"], br["tax_rate"])
+```
+
+Captured on December 13, 2026 in the US store: the search `u7 pro` in
+`all-wifi` (1 credit) looked through 41 products and answered 7 items,
+the U7 Pro first at $189 ($208 with surcharges, surcharge type Memory)
+with two variants (Single Unit $189, 5-Pack $899), then the U7 Pro XGS,
+U7 Pro XG, U7 Pro Max, U7 Pro XG Wall, U7 Pro Wall and U7 Pro Outdoor,
+all available. The category `all-cloud-gateways` listed 14 products in
+5 sections, from the Cloud Gateway Ultra at $129 ($142 with surcharges)
+to the Enterprise Firewall Core at $3,499 ($3,855 with surcharges);
+three were sold out, the Cloud Gateway Max NS with a back-in-stock date
+of 2026-12-30 shown, and the 3-pack of the UniFi Express 7 was sold out
+with a back-in-stock date of 2026-12-22 shown. The product `u7-pro`
+(Unifi line, section Flagship) read $189 ($208 with surcharges) with
+two pack options, 59 spec rows, two UI Care add-ons (single unit $30,
+5-pack $150), 3 accessories, 7 images and 9 other regional stores that
+list it. Failed calls and refused inputs are not charged; a not-found
+is charged.
+
 ## Error Handling
 
 ```python
@@ -17565,6 +17665,7 @@ Scavio works with popular AI/LLM frameworks:
 | Dell (`dell`) | `search`, `product`, `deals`; Dell's own online store (laptops, desktops, monitors, accessories and the other brands Dell sells): `country` `us` (the default, USD), `ca` (CAD), `gb` (GBP; `uk` accepted), `de` (EUR, German), `fr` (EUR, French), `au` (AUD) or `jp` (JPY, Japanese), each its own store, prices and language; prices as shown by Dell, the price asked now and the struck-through compare price with Dell's own label (Estimated Value in the US store) and the saving Dell shows, savings never computed; `search` by `query`: 12 items a page (`page` 1 to 50) with Dell's total and page count, `sort` `relevance` (default), `price_asc` or `price_desc`, up to 10 `filters` from `facets[].values[].id` (price bands are filters), every facet with its value counts, `no_match` true when Dell matches nothing; each item with id (one per configuration), name, link, model code, price, compare price and label, savings, price before tax and tax wording where shown, availability, deal flag, rating, review count, key specs, promo text and image (price null when Dell shows none); `product` by `url` (`items[].url`; market read from the link): a computer configuration with the configurations the page shows and `configurations_offered`, or an accessory, monitor or other-brand item with GTIN and manufacturer part number; price, availability, stock status, hot deal flag, tech specs, rating, rating count, the newest reviews the page carries (no reviewer names), images; a configuration Dell no longer offers or an unlisted item = charged 404; `deals` by `category` (`all` default, `laptop-deals`, `desktop-deals`, `gaming-pc-deals`, `monitor-deals`, `pc-accessories-deals`, `business-deals`): up to 36 items with Dell's total, US only (other countries refused); 60 s timeout floor; no category pages, deals outside the US, min / max price params, more reviews than the page carries, other countries or ordering | 1 each |
 | Corsair (`corsair`) | `search`, `category`, `product`; Corsair's own online store (keyboards, mice, headsets, PC components and cases, power supplies, cooling, memory, streaming gear and the Elgato and SCUF items it sells): `country` `us` (the default, USD), `ca` (CAD; `language` `en` or `fr`), `gb` (GBP; `uk` accepted), `de`, `fr`, `es` or `it` (EUR, each in its own language), `pl` (PLN), `se` (SEK) or `jp` (JPY), each its own store, prices and language; prices as shown by Corsair, the current price, the original price and the discount Corsair shows, savings never computed, every price field null when Corsair shows no price; `search` by `query`: one page of up to 36 items in Corsair's relevance order with Corsair's total, `no_match` true when Corsair matches nothing, no paging, sorts or filters (use `category`); `category` by slug (`items[].categories[].slug`, e.g. `keyboards`, `gaming-headsets`, `keyboards/tkl-keyboards`) or category link: up to 24 items, first page only, `sort` `featured` (default), `newest`, `popular`, `price_asc` or `price_desc`, up to 6 `filters` from `facets[].values[].id`, every facet with its value counts, filters Corsair does not apply in `filters_ignored`; each item with SKU, name in the store's language, link, kind, price, original price, discount, stock state, inventory as Corsair's own data carries it (0 or below on backorder; `gb`, `de`, `fr`, `es`, `it`, `se` share one figure, as do `us` and `ca`), backorder ship dates, badges, free shipping flag, delivery estimate, categories, bundle contents and image (null on some rows); `product` by `url` (`items[].url`; store read from the link) or `sku` with `country` / `language`: the same fields plus options and every variant with its SKU, link, price and stock state, tech specs (labels in English) and images; unknown category or SKU = charged 404; 60 s timeout floor; no search paging, sorts or filters, category pages past the first, ratings or reviews, suggestions, store stock, Brazil, Korea, other countries or ordering | 1 each |
 | Canada Computers (`canadacomputers`) | `search`, `category`, `product`; Canada Computers & Electronics' own online store (PC components, graphics cards, laptops, monitors, networking): Canada only, CAD, `language` `en` (default) or `fr`, `country` optional (`ca` only); prices as shown by Canada Computers to a visitor who is not signed in, the price, the struck regular price and the saving it shows, savings never computed, member deal prices flagged, never returned; `search` by `query` (optional `category` path from `categories[].value`) and `category` by id (`categories[].id`, e.g. `914`, `1291`) or category link: 12 items a page (`page` 1 to 500) with the total and page count, `sort` `best_match` (default), `best_selling`, `best_rating`, `price_asc`, `price_desc` or `most_reviews`, up to 8 `filters` from `facets[].values[].id` (several values of one filter match any of them; in stock at a store is a filter), `price_min` / `price_max` in CAD, every facet with its counts and price-band counts, `no_match` true when nothing matches; each item with id, item code, name, link, price, regular price, saving and percentage, in-store reduction, clearance, open box, member deal flag, promotion, coupon, free shipping, rating and count and the online / in-store availability messages as shown; `product` by `url` (`items[].url`; language read from the link) or `id`: price with saving and sale end, open box or new listing of the same item, protection plans, specs, warranty, rating with star distribution and the units shown online and at each store (code, province, address, today's and tomorrow's hours; `units_shown` exactly as shown, e.g. `10+`); unknown category or id = charged 404; 180 s timeout floor; no review texts, member prices, delivery estimates, other countries or ordering | 1 each |
+| Ubiquiti Store (`ubiquiti`) | `search`, `category`, `product`; Ubiquiti's own online store (UniFi Wi-Fi, switching, cloud gateways, cameras, door access, accessories): `country` `us` (the default, USD), `ca` (CAD), `uk` (GBP), `eu` (EUR), `jp` (JPY), `br` (BRL), `mx` (MXN), `sg` (SGD), `tw` (TWD) or `me` (AED), each its own store and prices; `language` `en` everywhere, also `ja` (`jp`), `pt` (`br`), `es` (`mx`) and `zh` (`tw`), the default in those four; prices as shown on the Ubiquiti Store to a visitor who is not signed in: the price, the price with the store's surcharges included and the surcharge types it names (e.g. Memory, Tariff), the struck regular price where shown, the store's tax flags; savings and surcharge amounts never computed; `search` by `query` (a model, SKU or product words; exact model or SKU first) over every product of the seven top-level categories or, with `category` (slug or category link), of that category or section: up to `limit` items (default 50, at most 100), `total`, `products_searched`, matches per category, `no_match` true when nothing matches; `category` by slug (`all-wifi`, `all-switching`, `all-cloud-gateways`, ..., or a section such as `wifi-flagship`) or category link: every product in the store's order with its sections and their counts; each item with slug, title, SKU, collection, section, status (`available`, `sold_out`, `coming_soon`), prices, surcharge types, feature tags, headline specs and every variant with its prices, status, sold-out time and back-in-stock date as shown and quantity offers; coming-soon items have null prices; `product` by `slug` or `url` (store and language read from the link): options, variants, full spec sheet, documents, datasheet, UI Care add-on prices, accessories, linked products, the other regional stores that list it and images; an old slug answers the current slug with a note; unknown category or slug = charged 404; 60 s timeout floor; no reviews, units in stock or store stock, required products, bundle discounts or ordering | `search` 2 (whole store), 1 with `category`; `category` 1; `product` 1 |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -17625,6 +17726,25 @@ for field-level details.
   Prices as shown by Canada Computers; member deal prices are flagged,
   never returned. The request timeout is raised to at least 180s on
   every `canadacomputers` endpoint.
+- **New namespace** (sync and async), 3 endpoints: `ubiquiti`
+  (Ubiquiti Store: search, category, product; `search` 2 credits for
+  the whole store, 1 with `category`; `category` and `product` 1).
+  Ubiquiti's own online store in ten regional stores (`country` `us`,
+  `ca`, `uk`, `eu`, `jp`, `br`, `mx`, `sg`, `tw`, `me`), each in its own
+  currency, English everywhere and Japanese, Portuguese, Spanish or
+  Chinese where the store offers it (`language` `ja`, `pt`, `es`,
+  `zh`). `search` matches words, a model or a SKU over every product of
+  the store or of one category (up to `limit` items, default 50, at most
+  100, exact model or SKU first); `category` by slug or link gives every
+  product of a category or section in the store's order with its
+  sections. Each item with its price, the price with surcharges and the
+  surcharge types, status and every variant with its sold-out time,
+  back-in-stock date and quantity offers as shown. `product` by slug or
+  link adds the spec sheet, documents, UI Care add-on prices,
+  accessories and the other regional stores that list it. Prices as
+  shown on the Ubiquiti Store; savings and surcharge amounts are never
+  computed. The request timeout is raised to at least 60s on every
+  `ubiquiti` endpoint.
 - No other method changed.
 
 ### Changed in 0.126.0
