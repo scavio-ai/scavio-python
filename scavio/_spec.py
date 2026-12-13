@@ -82176,6 +82176,118 @@ _ANTONLINE_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-13: CanaKit (CanaKit's own online store: Raspberry Pi kits and boards, Arduino, electronic kits and parts) ======
+# From backend src/routes/canakit.ts (each OpenAPI description is the summary and each schema field description the
+# param doc; the credit sentence is the generated one), the backend CanaKit input module (input rules and limits:
+# category takes a path (up to 4 segments) or a category link without a query, and country us or left out (category
+# prices are answered in USD; ca is refused there); product takes slug or url (both together are refused) and country
+# us (default, USD) or ca (CAD, the store's own Canadian prices); no paging, sort, filters, page size or language
+# exist), the service notes (prices as shown before tax and shipping, savings never computed; price null where a
+# category tile shows none, price_is_from for a "From" price; the whole category in one answer; stock units, ratings
+# and review texts not shown by the store) and src/lib/credit-costs.ts: 1 credit per call on every endpoint. There is
+# no keyword search. category needs category (positional); product takes slug (positional) or url. One backend time
+# const: TIME "Usually 1 to 5 s; allow 30 s." (every endpoint: floor 30 s). The module prefix is _CANAKIT_ (no other
+# name in the spec starts with it).
+
+_CANAKIT_SITE = "Scavio fetches the public page on request."
+_CANAKIT_STORE = (
+    "CanaKit (www.canakit.com, CanaKit's own online store: Raspberry Pi kits and boards, Arduino, "
+    "electronic kits and parts)."
+)
+_CANAKIT_CREDITS = "Failed calls and refused inputs are not charged; a not-found is charged."
+_CANAKIT_TIME = "Usually 1 to 5 s; allow 30 s."
+_CANAKIT_PRICES = (
+    "Prices are as shown on canakit.com, before tax and shipping. Savings are never computed."
+)
+_CANAKIT_TILE_FIELDS = "{slug, name, url, price, price_is_from, badge}"
+
+_CANAKIT_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="canakit_category",
+        namespace="canakit",
+        method="category",
+        http="POST",
+        path="/api/v1/canakit/category",
+        summary=(
+            "A CanaKit category (Raspberry Pi 5, Pi Pico, Pi 4 kits, Pi 500, boards and "
+            "accessories, Arduino boards and kits, electronic kits, cables, breadboards, power "
+            "supplies and other parts) by its path or link: every product the category shows, in "
+            "the store's order, with its name, page link, the store's badge and the price as shown "
+            '(a "From" price flagged, no price where the tile shows none), or for a parent '
+            f"category its subcategories. Prices in USD. {_CANAKIT_STORE} {_CANAKIT_SITE} Returns "
+            "store, country, currency, site, category, name, url, count, items "
+            f"[{_CANAKIT_TILE_FIELDS}], subcategories [{{name, category, url}}], breadcrumb "
+            f"[{{name, category, url}}], notes. {_CANAKIT_PRICES} The store shows no pages, "
+            "sorting, filters or stock on a category: the whole category is answered at once. An "
+            "unknown category is a charged 404. Keyword search is not available: use a category "
+            f"path. {_CANAKIT_TIME} {_CANAKIT_CREDITS}"
+        ),
+        params=(
+            _req(
+                "category",
+                "A category path as the store's links name it (e.g. raspberry-pi-5, "
+                "raspberry-pi/pi-pico, raspberry-pi/pi-4-kits, raspberry-pi/pi-500, "
+                "arduino/boards, arduino/arduino-kits, accessories/cables, "
+                "accessories/breadboards, electronic-kits/color-organs; raspberry-pi, arduino, "
+                "electronic-kits, accessories or categories list subcategories) or a CanaKit "
+                "category link such as https://www.canakit.com/raspberry-pi-5 (without a query). "
+                "subcategories[].category gives the paths below a category.",
+            ),
+            _lit("country", ("us",), "us (the default): category prices are in USD."),
+        ),
+        credits=1,
+        min_timeout=30.0,
+    ),
+    Endpoint(
+        key="canakit_product",
+        namespace="canakit",
+        method="product",
+        http="POST",
+        path="/api/v1/canakit/product",
+        summary=(
+            "One CanaKit product by its link or page name: name, brand, SKU, the price as shown, "
+            "the store's stock label (e.g. In Stock), whether an order option is shown, every "
+            "option the page lists (e.g. memory size or kit contents) with its SKU, price, "
+            "orderable flag and the store's label where it shows one instead (e.g. Sold Out), the "
+            "option selector linking sibling pages, bullet features, breadcrumb and related "
+            f"items. Prices in USD, or in CAD with country ca. {_CANAKIT_STORE} {_CANAKIT_SITE} "
+            "Returns store, country, currency, site, slug, name, url, brand, sku, price, "
+            "stock_label, orderable, option_groups [{name, values [{name, slug, url, selected}]}], "
+            "variants [{name, sku, slug, url, price, orderable, stock_label}], features, "
+            f"breadcrumb [{{name, category, url}}], related [{_CANAKIT_TILE_FIELDS}], notes. "
+            f"{_CANAKIT_PRICES} Stock units, ratings and review texts are not shown by the store. "
+            f"An unknown product is a charged 404. {_CANAKIT_TIME} {_CANAKIT_CREDITS}"
+        ),
+        params=(
+            Param(
+                "slug",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "The product page name as items[].slug gives it (the link without "
+                    "https://www.canakit.com/ and .html, e.g. raspberry-pi-5-8gb). Send slug or "
+                    "url."
+                ),
+            ),
+            _str(
+                "url",
+                "A CanaKit product link as items[].url gives it, e.g. "
+                "https://www.canakit.com/raspberry-pi-5-8gb.html. Send slug or url.",
+            ),
+            _lit(
+                "country",
+                ("us", "ca"),
+                "us (the default, prices in USD) or ca (prices in CAD, as canakit.com shows them "
+                "for Canada).",
+            ),
+        ),
+        one_of=(("slug", "url"),),
+        credits=1,
+        min_timeout=30.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -99933,6 +100045,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_CANON_ENDPOINTS,
     *_BROTHER_ENDPOINTS,
     *_ANTONLINE_ENDPOINTS,
+    *_CANAKIT_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -107055,6 +107168,7 @@ NAMESPACES: tuple[str, ...] = (
     "canon",
     "brother",
     "antonline",
+    "canakit",
 )
 
 

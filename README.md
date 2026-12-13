@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 325 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, SparkFun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 326 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, SparkFun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 325 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 326 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -252,6 +252,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Canon USA Store Categories and Products, US (2 endpoints) | Yes | No | No | No |
 | Brother USA Store Categories and Products, US (2 endpoints) | Yes | No | No | No |
 | ANTOnline Search and Products, US (2 endpoints) | Yes | No | No | No |
+| CanaKit Categories and Products, US and Canada (2 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -17997,6 +17998,82 @@ highlights, 121 spec lines in 17 groups, 6 images and a 5-level
 category path. Failed calls and refused inputs are not charged; a
 not-found is charged.
 
+### 280. Raspberry Pi and electronics -- CanaKit categories and products
+
+CanaKit's own online store: Raspberry Pi kits and boards, Arduino,
+electronic kits and parts. Scavio fetches the public page on request.
+One store, www.canakit.com; no `language`. Keyword search is not
+offered: browse with `category`. `category` takes a category path as
+the store's links name it (`raspberry-pi-5`, `raspberry-pi/pi-pico`,
+`raspberry-pi/pi-4-kits`, `raspberry-pi/pi-500`, `arduino/boards`,
+`arduino/arduino-kits`, `accessories/cables`,
+`accessories/breadboards`, `electronic-kits/color-organs`) or a CanaKit
+category link without a query, and `country` optional (`us` only:
+category prices are in USD). It gives the whole category in one answer
+(the store shows no pages, sorting, filters or stock on a category)
+with its name, link, `count` and category path; each item has its page
+name (`slug`), name, link, the price as shown (`price_is_from` true for
+a "From" price; `price` null where the tile shows none, most often on
+kits with several options) and the store's own badge (e.g. BEST SELLER,
+NEW). A parent category (`raspberry-pi`, `arduino`, `electronic-kits`,
+`accessories` or `categories`) lists `subcategories` with their paths
+instead of products. An unknown category is a charged 404. `product`
+takes a `slug` (`items[].slug`) or a `url` (`items[].url`) and
+`country` `us` (the default, prices in USD) or `ca` (prices in CAD, the
+store's own Canadian prices as canakit.com shows them for Canada), and
+gives the name, brand, SKU, the price as shown, the store's stock label
+(e.g. In Stock) where the page shows one, `orderable` (an order option
+is shown), the option selector (`option_groups`, e.g. memory size,
+linking sibling pages), every option the page lists (`variants`: name,
+SKU, its own page where the store links one, price, `orderable` and the
+store's label where it shows one instead, e.g. Sold Out), bullet
+features, the category path and related items. An unknown product is a
+charged 404. Prices are as shown on canakit.com, before tax and
+shipping; savings are never computed. Not offered: keyword search,
+stock units, was or sale prices, ratings and reviews, descriptions,
+images, Canadian prices on `category`, other countries and ordering. Namespace `canakit`, 2 endpoints: `category`, `product`.
+Credits: 1 per call. Calls usually take 1 to 5 s (the request timeout
+is raised to at least 30s on every `canakit` endpoint); a longer
+timeout is never lowered. CanaKit and Raspberry Pi are trademarks of
+their owners; Scavio is not affiliated with CanaKit or Raspberry Pi.
+See the [CanaKit API
+page](https://scavio.dev/canakit-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/canakit-category?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+canakit = client.canakit
+pi5 = canakit.category("raspberry-pi-5")["data"]
+print(pi5["name"], pi5["count"], pi5["breadcrumb"])
+for item in pi5["items"]:
+    print(item["slug"], item["name"], item["price"], item["price_is_from"], item["badge"])
+parent = canakit.category("raspberry-pi")["data"]
+print([(s["name"], s["category"]) for s in parent["subcategories"]])
+body = canakit.product("canakit-raspberry-pi-5-starter-kit-turbine-black")["data"]
+print(body["name"], body["brand"], body["sku"], body["price"], body["stock_label"], body["orderable"])
+for v in body["variants"]:
+    print(v["name"], v["sku"], v["price"], v["orderable"], v["stock_label"])
+print(body["option_groups"], body["features"], body["breadcrumb"], len(body["related"]))
+canada = canakit.product(url="https://www.canakit.com/raspberry-pi-5-8gb.html", country="ca")["data"]
+print(canada["currency"], canada["price"])
+```
+
+Captured on December 13, 2026: the category `raspberry-pi-5` (Raspberry
+Pi 5) answered all 41 products in one answer, 25 with a price from
+$1.00 to $489.95 (9 of them "From" prices) and 16 without a price on
+the tile, 14 with a store badge such as BEST SELLER or NEW, and a
+2-level category path. The product page of the CanaKit Raspberry Pi 5
+Starter Kit - Turbine Black
+(`canakit-raspberry-pi-5-starter-kit-turbine-black`) showed brand
+CanaKit, $149.95 (the option listed at the top), orderable, 5 options
+from the 1GB kit at $149.95 to the 16GB kit at $479.95, each with its
+SKU and orderable, 8 bullet features, a 2-level category path and 8
+related items. Failed calls and refused inputs are not charged; a
+not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -18363,6 +18440,7 @@ Scavio works with popular AI/LLM frameworks:
 | Canon USA Store (`canon`) | `category`, `product`; Canon U.S.A.'s own online store (cameras, lenses, printers, ink and paper, scanners, refurbished items): one store, www.usa.canon.com, USD, `country` optional (`us` only), no `language`; no keyword search: browse with `category`; prices as shown on the Canon USA store, before tax and shipping: the price with its own label (`Special Price`, or `As low as` for items with options) and the struck regular price where shown, the store's own offer lines as written, savings never computed; `category` by path (e.g. `digital-cameras/mirrorless-cameras`, `printers/megatank-printers`, `office/scanners`, `digital-cameras/refurbished-cameras`) or category link (its page, page size, sort and filters read from the link): 24 products a page (`per_page` 12, 24 or 36; `page` 1 to 100) with the store's total, page count and `has_next_page`, `sort` `recommended` (default), `price_asc`, `price_desc` or `rating`, up to 8 `filters` from `facets[].values[].id` (several ids of one filter match any of them; one price range; at most 2 different filters of one `facet_printer`, `facet_lens` or `facet_cameras` family), `in_stock_only`, every facet with its counts, the in-stock count and category path; each item with product id, item code, name, slug, link, price, price label, struck regular price, `sellable` (false: listed without an online price, no price returned), in-stock flag, stock label and offer lines; `product` by `slug` (`items[].slug`), `url` or `product_id`: SKU, the same price and stock fields, rating and review count, offer blocks with their terms, and every option (new or refurbished, color) with item code, UPC, price, struck regular price, tier prices, stock flag and label, the store's stock quantity (only where the option shows in stock), discontinued and free-shipping flags and per-order limit; overview, spec table, box contents and category path; unknown category, page past the last or product = charged 404; 180 s timeout floor; no keyword search, review texts, images, store stock, other countries or ordering | 1 each |
 | Brother USA Store (`brother`) | `category`, `product`; Brother International's own US online store (printers, ink and toner, label makers, sewing and crafting machines, refurbished items): one store, www.brother-usa.com, USD, `country` optional (`us` only), no `language`; no keyword search: browse with `category`; prices as shown on the Brother USA store, before tax and shipping: the promotional price where the store shows one, with the list price it replaces as `regular_price`, else the list price, the store's own promotion lines as written, savings never computed; `category` by path (e.g. `shop/printers/laser-printers`, `shop/ink-toner/toner`, `shop/sewing-embroidery/sewing`, `shop/deals/refurbished`, `outlet`) or category link (its page, sort and filters read from the link): 15 products a page (fixed; `page` 1 to 300) with the store's total, page count and `has_next_page`, `sort` `recommended` (default), `price_asc` or `price_desc`, up to 8 `filters` values from `facets[].values[].id` (several values of one filter joined with `|`; values whose id is null are listed for information only), every facet with its counts, subcategories and category path; each item with product id, name, link, condition, price, `regular_price`, `sellable` (false: listed without an online price, no price returned), `orderable`, tier prices, promotion lines and its options (New or Refurbished) with their prices; `product` by `product_id` (`items[].product_id`, e.g. `HLL2405W`) or `url`: brand, condition, the same price fields, `orderable`, `backorderable`, `preorderable`, `stock_level` and `available_to_sell` (the store's own stock figures, exact units as its data holds them), minimum and step order quantity, option attributes and every option with its product id, list price and flags, highlights, spec table, box contents and launch date; unknown category, page past the last or product = charged 404; 60 s timeout floor; no keyword search, ratings and reviews, images, store stock, page size choice, other countries or ordering | 1 each |
 | ANTOnline (`antonline`) | `search`, `product`; ANTOnline, a US online electronics store (graphics cards, consoles, computers, monitors, networking): one store, www.antonline.com, USD, `country` optional (`us` only), no `language`; prices as shown on ANTOnline, before tax and shipping: the price, the struck MSRP and the "Save" amount where the store prints them, savings never computed; `search` by exactly one of `query` (up to 8 words), `category` path (e.g. `Computers/Computer_Displays/Monitors`) or listing `url`, optional `brand` and up to 6 `filters` values from `facets[].values[].value` as a list (several narrow the list together): 20, 40, 60 or 80 products a page (`page` 1 to 100) with the store's total, page count and `has_next_page`, `sort` `relevance` (default), `price_asc` or `price_desc`, the filter panel, subcategories and breadcrumb; `page_type` (`results`; `landing_page`, a curated page with its products but no total, sort or further pages; `product`; `no_results`) with `name`, `url` and `redirected` saying where the listing landed; each item with product id, name, brand, link, image, price, MSRP, "Save" amount, availability, highlights and badges; `product` by `url`, or `product_id` with `brand`: MPN, GTIN, UPC, condition, availability, the same price fields, price date, stock and shipping labels, the most one order can hold and the store's limit line, badges, highlights, spec table by group, images and category path; an item shown as not available has no price fields; unknown category, link, page past the last or product = charged 404; timeout raised to at least 180s on `search` and 60s on `product`; no search suggestions, ratings and reviews, bundles, shipping estimates, other countries or ordering | 1 each |
+| CanaKit (`canakit`) | `category`, `product`; CanaKit's own online store (Raspberry Pi kits and boards, Arduino, electronic kits and parts): one store, www.canakit.com, no `language`; no keyword search: browse with `category`; prices as shown on canakit.com, before tax and shipping, savings never computed; `category` by path (e.g. `raspberry-pi-5`, `raspberry-pi/pi-pico`, `arduino/boards`, `accessories/cables`) or category link without a query, `country` optional (`us` only, USD): the whole category in one answer (no pages, sorting, filters or stock) with its name, `count` and category path; each item with page name (`slug`), name, link, price as shown, `price_is_from` (a "From" price), `price` null where the tile shows none, and the store's badge; a parent category (`raspberry-pi`, `arduino`, `electronic-kits`, `accessories`, `categories`) lists `subcategories` instead of products; `product` by `slug` (`items[].slug`) or `url`, `country` `us` (default, USD) or `ca` (CAD, the store's own Canadian prices): brand, SKU, price, the store's stock label where shown, `orderable`, option selector linking sibling pages, every option with name, SKU, own page where linked, price, `orderable` and the store's label (e.g. Sold Out), bullet features, category path and related items; unknown category or product = charged 404; 30 s timeout floor; no keyword search, stock units, was or sale prices, ratings and reviews, descriptions, images, Canadian prices on `category`, other countries or ordering | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -18550,6 +18628,21 @@ for field-level details.
   group and images. Prices as shown on ANTOnline, before tax and
   shipping; savings are never computed. The request timeout is raised
   to at least 180s on `search` and 60s on `product`.
+- **New namespace** (sync and async), 2 endpoints: `canakit` (CanaKit:
+  category, product; 1 credit each). CanaKit's own online store
+  (Raspberry Pi kits and boards, Arduino, electronic kits and parts).
+  No keyword search: `category` by path or link gives the whole
+  category in one answer, each product with its page name, link, the
+  price as shown (a "From" price flagged, none where the tile shows
+  none) and the store's badge, or a parent category's subcategories;
+  prices in USD. `product` by page name or link, in USD or, with
+  `country` `ca`, in CAD as the store shows them for Canada, gives the
+  brand, SKU, price, the store's stock label, the orderable flag, the
+  option selector and every option with its SKU, price, orderable flag
+  and the store's label (e.g. Sold Out), plus bullet features and
+  related items. Prices as shown on canakit.com, before tax and
+  shipping; savings are never computed. The request timeout is raised
+  to at least 30s on every `canakit` endpoint.
 - No other method changed.
 
 ### Changed in 0.126.0

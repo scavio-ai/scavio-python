@@ -317,6 +317,7 @@ __all__ = [
     "_AsyncCanonNamespace",
     "_AsyncBrotherNamespace",
     "_AsyncAntonlineNamespace",
+    "_AsyncCanakitNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -55006,3 +55007,47 @@ class _AsyncAntonlineNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("antonline_product", {"url": url, "product_id": product_id, "brand": brand, "country": country}, extra)
+
+class _AsyncCanakitNamespace:
+    """CanaKit (CanaKit's own online store: Raspberry Pi kits and boards, Arduino, electronic kits and parts): category and product endpoints; a whole category by path or link in one answer, in the store's order, with each product's name, link, the store's badge and the price as shown (a "From" price flagged, no price where the tile shows none), or for a parent category its subcategories; one product by page name or link with its brand, SKU, price, the store's stock label, orderable flag, every option with its SKU, price, orderable flag and the store's label where it shows one (e.g. Sold Out), the option selector, bullet features, breadcrumb and related items. No keyword search. Category prices in USD; product prices in USD or, with country ca, in CAD as the store shows them for Canada. 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def category(
+        self,
+        category: str,
+        *,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A CanaKit category (Raspberry Pi 5, Pi Pico, Pi 4 kits, Pi 500, boards and accessories, Arduino boards and kits, electronic kits, cables, breadboards, power supplies and other parts) by its path or link: every product the category shows, in the store's order, with its name, page link, the store's badge and the price as shown (a "From" price flagged, no price where the tile shows none), or for a parent category its subcategories. Prices in USD. CanaKit (www.canakit.com, CanaKit's own online store: Raspberry Pi kits and boards, Arduino, electronic kits and parts). Scavio fetches the public page on request. Returns store, country, currency, site, category, name, url, count, items [{slug, name, url, price, price_is_from, badge}], subcategories [{name, category, url}], breadcrumb [{name, category, url}], notes. Prices are as shown on canakit.com, before tax and shipping. Savings are never computed. The store shows no pages, sorting, filters or stock on a category: the whole category is answered at once. An unknown category is a charged 404. Keyword search is not available: use a category path. Usually 1 to 5 s; allow 30 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A category path as the store's links name it (e.g. raspberry-pi-5, raspberry-pi/pi-pico, raspberry-pi/pi-4-kits, raspberry-pi/pi-500, arduino/boards, arduino/arduino-kits, accessories/cables, accessories/breadboards, electronic-kits/color-organs; raspberry-pi, arduino, electronic-kits, accessories or categories list subcategories) or a CanaKit category link such as https://www.canakit.com/raspberry-pi-5 (without a query). subcategories[].category gives the paths below a category.
+            country: us (the default): category prices are in USD.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("canakit_category", {"category": category, "country": country}, extra)
+
+    async def product(
+        self,
+        slug: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us", "ca"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One CanaKit product by its link or page name: name, brand, SKU, the price as shown, the store's stock label (e.g. In Stock), whether an order option is shown, every option the page lists (e.g. memory size or kit contents) with its SKU, price, orderable flag and the store's label where it shows one instead (e.g. Sold Out), the option selector linking sibling pages, bullet features, breadcrumb and related items. Prices in USD, or in CAD with country ca. CanaKit (www.canakit.com, CanaKit's own online store: Raspberry Pi kits and boards, Arduino, electronic kits and parts). Scavio fetches the public page on request. Returns store, country, currency, site, slug, name, url, brand, sku, price, stock_label, orderable, option_groups [{name, values [{name, slug, url, selected}]}], variants [{name, sku, slug, url, price, orderable, stock_label}], features, breadcrumb [{name, category, url}], related [{slug, name, url, price, price_is_from, badge}], notes. Prices are as shown on canakit.com, before tax and shipping. Savings are never computed. Stock units, ratings and review texts are not shown by the store. An unknown product is a charged 404. Usually 1 to 5 s; allow 30 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            slug: The product page name as items[].slug gives it (the link without https://www.canakit.com/ and .html, e.g. raspberry-pi-5-8gb). Send slug or url.
+            url: A CanaKit product link as items[].url gives it, e.g. https://www.canakit.com/raspberry-pi-5-8gb.html. Send slug or url.
+            country: us (the default, prices in USD) or ca (prices in CAD, as canakit.com shows them for Canada).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("canakit_product", {"slug": slug, "url": url, "country": country}, extra)

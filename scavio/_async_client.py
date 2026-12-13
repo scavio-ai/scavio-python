@@ -60,6 +60,7 @@ from ._namespaces_async import (
     _AsyncBuscapeNamespace,
     _AsyncCanadacomputersNamespace,
     _AsyncCanadianTireNamespace,
+    _AsyncCanakitNamespace,
     _AsyncCanonNamespace,
     _AsyncCapterraNamespace,
     _AsyncCargurusNamespace,
@@ -680,6 +681,7 @@ class AsyncScavioClient:
         self.canon = _AsyncCanonNamespace(self)
         self.brother = _AsyncBrotherNamespace(self)
         self.antonline = _AsyncAntonlineNamespace(self)
+        self.canakit = _AsyncCanakitNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

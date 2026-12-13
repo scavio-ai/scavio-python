@@ -37969,3 +37969,294 @@ def test_antonline_docstrings_state_the_credits(module, monkeypatch):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
         assert ANTONLINE_TIME[method] in doc, method
+
+
+# --- 2026-12-13: canakit (CanaKit's own online store; category USD, product us USD or ca CAD) ---
+
+CANAKIT = ("category", "product")
+# The backend TIME const, one for every endpoint.
+CANAKIT_TIME = "Usually 1 to 5 s; allow 30 s."
+CANAKIT_FLOOR = 30.0
+
+
+def _canakit_block_network(monkeypatch):
+    """No CanaKit test may reach the network: any request that is not expected fails."""
+
+    def no_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    async def no_async_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    monkeypatch.setattr("scavio._client.sync_request", no_network)
+    monkeypatch.setattr("scavio._async_client.async_request", no_async_network)
+
+
+def _canakit_record(monkeypatch):
+    """Record (path, body, timeout) of every request, sync and async, without sending it."""
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    return seen
+
+
+def test_canakit_paths_credits_timeouts(monkeypatch):
+    """Every endpoint: path, 1 credit, the 30 s timeout floor, normal retries, descriptive copy."""
+    _canakit_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "canakit"}
+    assert sorted(eps) == sorted(CANAKIT)
+    for method, ep in eps.items():
+        assert ep.key == f"canakit_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/canakit/{method}", ep.key
+        # CANAKIT_CREDIT_COST = 1 on every endpoint in the backend
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == CANAKIT_FLOOR, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        # descriptive copy: the store's own prices, labels and flags; no computed savings, no use
+        # cases, no fetching method, no partnership, no reason for the missing search
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|track\w*|watch|watching|watcher\w*|notif\w*|"
+            r"monitor\w*|resale|resell\w*|flip\w*|browser|render\w*|prox(y|ies)|official|"
+            r"affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|upstream|mining|timeout|largest|"
+            r"restock\w*|drops?|lawsuits?|class action|blocked|robots?|bots?|crawl\w*|scrap\w*|"
+            r"extract\w*|savings? of|you save|hidden|junk|unfair|benchmark\w*|comparisons?|"
+            r"compar\w*|hunt\w*|vendor|xhr|script|markup|cid|conver\w*|exchange rate|"
+            r"automated|true price|real price|reviewer names?|holding a space)\b"
+        )
+        assert not re.search(banned, text), (ep.key, re.search(banned, text))
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert (
+            "Failed calls and refused inputs are not charged; a not-found is charged."
+            in ep.summary
+        ), ep.key
+        # the generated credit sentence replaces the route's "Credits: 1 per request."
+        assert "Credits:" not in ep.summary, ep.key
+        # the backend TIME const, verbatim, once per endpoint
+        assert ep.summary.count(CANAKIT_TIME) == 1, method
+        # the route's STORE const, verbatim
+        assert (
+            "CanaKit (www.canakit.com, CanaKit's own online store: Raspberry Pi kits and boards, "
+            "Arduino, electronic kits and parts)." in ep.summary
+        ), method
+        # the route's PRICES const, verbatim
+        assert (
+            "Prices are as shown on canakit.com, before tax and shipping. Savings are never "
+            "computed." in ep.summary
+        ), method
+        params = {p.name: p for p in ep.params}
+        # no language, search, paging, sort, filters or page size
+        for missing in (
+            "language", "query", "page", "per_page", "sort", "filters", "brand", "store_id", "zip"
+        ):
+            assert missing not in params, (method, missing)
+    category = eps["category"].summary
+    assert category.startswith("A CanaKit category (Raspberry Pi 5, Pi Pico, Pi 4 kits, Pi 500, ")
+    assert (
+        "Returns store, country, currency, site, category, name, url, count, items [{slug, name, "
+        "url, price, price_is_from, badge}], subcategories [{name, category, url}], breadcrumb "
+        "[{name, category, url}], notes." in category
+    )
+    assert "Prices in USD." in category
+    assert (
+        "The store shows no pages, sorting, filters or stock on a category: the whole category "
+        "is answered at once." in category
+    )
+    assert "An unknown category is a charged 404." in category
+    assert "Keyword search is not available: use a category path." in category
+    product = eps["product"].summary
+    assert product.startswith("One CanaKit product by its link or page name: ")
+    assert (
+        "Returns store, country, currency, site, slug, name, url, brand, sku, price, "
+        "stock_label, orderable, option_groups [{name, values [{name, slug, url, selected}]}], "
+        "variants [{name, sku, slug, url, price, orderable, stock_label}], features, breadcrumb "
+        "[{name, category, url}], related [{slug, name, url, price, price_is_from, badge}], "
+        "notes." in product
+    )
+    assert "Prices in USD, or in CAD with country ca." in product
+    assert "Stock units, ratings and review texts are not shown by the store." in product
+    assert "An unknown product is a charged 404." in product
+    assert tuple(eps["category"].one_of) == ()
+    assert [tuple(g) for g in eps["product"].one_of] == [("slug", "url")]
+
+
+def test_canakit_params(monkeypatch):
+    _canakit_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "canakit"}
+    want = {
+        "category": {
+            "category": "str",
+            "country": 'Optional[Literal["us"]]',
+        },
+        "product": {
+            "slug": "Optional[str]",
+            "url": "Optional[str]",
+            "country": 'Optional[Literal["us", "ca"]]',
+        },
+    }
+    required = {"category": ["category"]}
+    positional = {"product": ["slug"]}
+    assert set(want) == set(CANAKIT)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert [p.name for p in ep.params] == list(params), method
+        # parameter names are the wire keys
+        assert all(p.wire_field == p.name for p in ep.params), method
+        assert [p.name for p in ep.required_params] == required.get(method, []), method
+        assert [p.name for p in ep.positional_optional_params] == positional.get(method, [])
+    docs = {(m, p.name): p.doc for m, ep in eps.items() for p in ep.params}
+    # category prices are USD only (country ca is refused on category)
+    assert docs[("category", "country")] == "us (the default): category prices are in USD."
+    # product: us (USD) or ca (CAD, the store's own Canadian prices)
+    assert docs[("product", "country")] == (
+        "us (the default, prices in USD) or ca (prices in CAD, as canakit.com shows them for "
+        "Canada)."
+    )
+    category = docs[("category", "category")]
+    assert category.startswith("A category path as the store's links name it (e.g. ")
+    assert "arduino/boards" in category
+    assert (
+        "raspberry-pi, arduino, electronic-kits, accessories or categories list subcategories"
+        in category
+    )
+    assert "https://www.canakit.com/raspberry-pi-5 (without a query)." in category
+    assert category.endswith("subcategories[].category gives the paths below a category.")
+    for name, needle in (("url", "items[].url"), ("slug", "items[].slug")):
+        assert needle in docs[("product", name)], name
+        assert docs[("product", name)].endswith("Send slug or url."), name
+    assert "https://www.canakit.com/raspberry-pi-5-8gb.html" in docs[("product", "url")]
+    assert "e.g. raspberry-pi-5-8gb" in docs[("product", "slug")]
+
+
+def test_canakit_has_its_own_namespace(monkeypatch):
+    _canakit_block_network(monkeypatch)
+    client = ScavioClient(api_key="sk_test")
+    aclient = AsyncScavioClient(api_key="sk_test")
+    assert type(client.canakit).__name__ == "_CanakitNamespace"
+    assert type(aclient.canakit).__name__ == "_AsyncCanakitNamespace"
+    for missing in ("search", "reviews", "stores", "store_stock", "deals", "suggestions", "images"):
+        assert not hasattr(client.canakit, missing), missing
+        assert not hasattr(aclient.canakit, missing), missing
+    # `canakit` is a fresh attribute: no client method or other namespace uses the name
+    for cls in (ScavioClient, AsyncScavioClient):
+        for base in cls.__mro__:
+            assert "canakit" not in vars(base), base
+    keys = [ep.key for ep in ENDPOINTS.values() if ep.key.startswith("canakit_")]
+    assert len(keys) == len(CANAKIT)
+    for ep in ENDPOINTS.values():
+        if ep.namespace != "canakit":
+            assert not ep.path.startswith("/api/v1/canakit/"), ep.key
+
+
+CANAKIT_PRODUCT = "https://www.canakit.com/raspberry-pi-5-8gb.html"
+CANAKIT_CATEGORY_LINK = "https://www.canakit.com/raspberry-pi-5"
+CANAKIT_WIRE = [
+    ("category", ("raspberry-pi-5",), {}, {"category": "raspberry-pi-5"}),
+    (
+        "category",
+        ("arduino/boards",),
+        {"country": "us"},
+        {"category": "arduino/boards", "country": "us"},
+    ),
+    ("category", ("raspberry-pi",), {}, {"category": "raspberry-pi"}),
+    ("category", (CANAKIT_CATEGORY_LINK,), {}, {"category": CANAKIT_CATEGORY_LINK}),
+    (
+        "product",
+        ("canakit-raspberry-pi-5-starter-kit-turbine-black",),
+        {},
+        {"slug": "canakit-raspberry-pi-5-starter-kit-turbine-black"},
+    ),
+    ("product", (), {"slug": "raspberry-pi-5-8gb"}, {"slug": "raspberry-pi-5-8gb"}),
+    ("product", (), {"url": CANAKIT_PRODUCT}, {"url": CANAKIT_PRODUCT}),
+    (
+        "product",
+        ("raspberry-pi-5-8gb",),
+        {"country": "ca"},
+        {"slug": "raspberry-pi-5-8gb", "country": "ca"},
+    ),
+    (
+        "product",
+        (),
+        {"url": CANAKIT_PRODUCT, "country": "us"},
+        {"url": CANAKIT_PRODUCT, "country": "us"},
+    ),
+]
+
+
+def test_canakit_every_endpoint_has_a_wire_case(monkeypatch):
+    _canakit_block_network(monkeypatch)
+    assert {row[0] for row in CANAKIT_WIRE} == set(CANAKIT)
+
+
+@pytest.mark.parametrize("own", [None, 10.0, 30.0, 300.0])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), CANAKIT_WIRE)
+def test_canakit_wire(method, args, kwargs, body, own, monkeypatch):
+    """Body on the wire, sync and async; the floor raises a shorter timeout, never lowers one."""
+    import asyncio
+
+    seen = _canakit_record(monkeypatch)
+    config = {} if own is None else {"timeout": own}
+    sent = max(CANAKIT_FLOOR, own) if own is not None else CANAKIT_FLOOR
+    getattr(ScavioClient(api_key="sk_test", **config).canakit, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.canakit, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/canakit/{method}", body, sent)] * 2
+
+
+def test_canakit_unknown_keyword_is_sent_as_is(monkeypatch):
+    """An unknown keyword is a wire field: the transport is patched, nothing leaves the machine."""
+    seen = _canakit_record(monkeypatch)
+    ScavioClient(api_key="sk_test").canakit.product("raspberry-pi-5-8gb", color="x")
+    assert seen == [
+        ("/api/v1/canakit/product", {"slug": "raspberry-pi-5-8gb", "color": "x"}, CANAKIT_FLOOR)
+    ]
+
+
+def test_canakit_signatures(monkeypatch):
+    import asyncio
+
+    _canakit_block_network(monkeypatch)
+    ck = ScavioClient(api_key="sk_test").canakit
+    with pytest.raises(TypeError):
+        ck.category()  # category is required
+    with pytest.raises(TypeError):
+        ck.category("raspberry-pi-5", "us")  # country is keyword-only
+    with pytest.raises(TypeError):
+        ck.product("raspberry-pi-5-8gb", CANAKIT_PRODUCT)  # url is keyword-only
+    with pytest.raises(ScavioError, match="slug or url"):
+        ck.product()
+    ack = AsyncScavioClient(api_key="sk_test").canakit
+    with pytest.raises(ScavioError, match="slug or url"):
+        asyncio.run(ack.product())
+    names = lambda fn: [n for n in inspect.signature(fn).parameters if n != "extra"]  # noqa: E731
+    assert names(ck.category) == ["category", "country"]
+    assert names(ck.product) == ["slug", "url", "country"]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_canakit_docstrings_state_the_credits(module, monkeypatch):
+    import importlib
+
+    _canakit_block_network(monkeypatch)
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_CanakitNamespace", None) or mod._AsyncCanakitNamespace
+    for method in CANAKIT:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert CANAKIT_TIME in doc, method

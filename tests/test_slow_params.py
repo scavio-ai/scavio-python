@@ -26,7 +26,9 @@ def test_min_timeout_endpoints_unchanged():
     slow = [ep for ep in ENDPOINTS.values() if ep.min_timeout]
     assert slow
     for ep in slow:
-        assert ep.timeout_for({}, 30.0) == ep.min_timeout
+        assert ep.timeout_for({}, 10.0) == ep.min_timeout
+        # a floor above the 30 s default raises it; a 30 s floor (canakit) keeps the default
+        assert ep.timeout_for({}, 30.0) == (ep.min_timeout if ep.min_timeout > 30.0 else None)
 
 
 def test_custom_search_resolve_goto_raises_the_timeout():
