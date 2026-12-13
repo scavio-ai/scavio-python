@@ -54,6 +54,7 @@ from ._namespaces_sync import (
     _BuildabearNamespace,
     _BunningsNamespace,
     _BuscapeNamespace,
+    _CanadacomputersNamespace,
     _CanadianTireNamespace,
     _CapterraNamespace,
     _CargurusNamespace,
@@ -667,6 +668,7 @@ class ScavioClient:
         self.asus = _AsusNamespace(self)
         self.dell = _DellNamespace(self)
         self.corsair = _CorsairNamespace(self)
+        self.canadacomputers = _CanadacomputersNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

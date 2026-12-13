@@ -34873,3 +34873,396 @@ def test_corsair_docstrings_state_the_credits(module, monkeypatch):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
         assert CORSAIR_TIME in doc, method
+
+
+# --- 2026-12-13: canadacomputers (Canada Computers & Electronics' own store; CAD, en / fr) ---
+
+CANADACOMPUTERS = ("search", "category", "product")
+# The backend TIME const, one for every endpoint.
+CANADACOMPUTERS_TIME = "Usually 2 to 30 s; allow 180 s."
+CANADACOMPUTERS_FLOOR = 180.0
+CANADACOMPUTERS_LANGUAGE = 'Optional[Literal["en", "fr"]]'
+CANADACOMPUTERS_COUNTRY = 'Optional[Literal["ca"]]'
+CANADACOMPUTERS_SORT = (
+    'Optional[Literal["best_match", "best_selling", "best_rating", "price_asc", "price_desc", '
+    '"most_reviews"]]'
+)
+
+
+def _canadacomputers_block_network(monkeypatch):
+    """No Canada Computers test may reach the network: any request that is not expected fails."""
+
+    def no_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    async def no_async_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    monkeypatch.setattr("scavio._client.sync_request", no_network)
+    monkeypatch.setattr("scavio._async_client.async_request", no_async_network)
+
+
+def _canadacomputers_record(monkeypatch):
+    """Record (path, body, timeout) of every request, sync and async, without sending it."""
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    return seen
+
+
+def test_canadacomputers_paths_credits_timeouts(monkeypatch):
+    """Every endpoint: path, 1 credit, the 180 s timeout floor, normal retries, descriptive copy."""
+    _canadacomputers_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "canadacomputers"}
+    assert sorted(eps) == sorted(CANADACOMPUTERS)
+    for method, ep in eps.items():
+        assert ep.key == f"canadacomputers_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/canadacomputers/{method}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == CANADACOMPUTERS_FLOOR, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        # robots allow everything but opt out of AI training: no AI / RAG use cases; store stock
+        # is the units shown, never restock alerts or tracking
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|track\w*|monitoring|resale|resell\w*|flip\w*|"
+            r"browser|render\w*|prox(y|ies)|official|affiliat\w*|partner\w*|cheap\w*|"
+            r"real[- ]time|live|upstream|mining|timeout|largest|restock\w*|drops?|third-party|"
+            r"suggestions?|breach\w*|lawsuits?|blocked|robots?|bots?|crawl\w*|scrap\w*|"
+            r"extract\w*|press\w*|clicks?|savings? of|you save|benchmark\w*|comparisons?|"
+            r"compare prices|launch\w*|hunt\w*|vendor|xhr|script)\b"
+        )
+        assert not re.search(banned, text), ep.key
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert "failed calls and refused inputs are not charged; a not-found is charged" in text
+        # the backend TIME const, verbatim, once per endpoint
+        assert ep.summary.count(CANADACOMPUTERS_TIME) == 1, method
+        assert "Canada only, prices in CAD; English (default) or French." in ep.summary, method
+        assert "Savings are never computed." in ep.summary, method
+        assert "to a visitor who is not signed in" in ep.summary, method
+        params = {p.name: p for p in ep.params}
+        assert params["country"].annotation == CANADACOMPUTERS_COUNTRY
+        assert params["country"].doc == "Optional: ca (Canada Computers serves Canada only)."
+        assert params["language"].annotation == CANADACOMPUTERS_LANGUAGE
+        assert params["language"].doc == (
+            "The store's language: en (default) or fr (French names, descriptions and filter "
+            "values, prices in CAD)."
+        )
+    prices = (
+        "Prices are as shown by Canada Computers to a visitor who is not signed in: the price, "
+        "the struck regular price and the saving it shows. Member deal prices are flagged, never "
+        "returned. Savings are never computed."
+    )
+    listing = (
+        "sort, filters, price_min, price_max, page, pages, per_page, total, count, items [{id, "
+        "item_code, name, url, summary, image, price, regular_price, save_amount, save_percent, "
+        "price_from, clearance, open_box, member_deal, member_price_badge, in_store_only, "
+        "in_store_saving, coupon, promotion_label, rating {average, count}, free_shipping, online "
+        "{available, message}, in_store {available, message}, available_for_order, preorder, "
+        "backorder, special_order, limit_per_customer}], facets [{id, name, values [{id, name, "
+        "count, selected}]}], price_ranges [{from, to, count}], sorts"
+    )
+    search = eps["search"].summary
+    # CC_PAGE_SIZE 12 in the backend
+    assert search.startswith(
+        "One page of 12 items of Canada Computers' own store search for some words, in its best "
+        "match order or by best selling, rating, price or review count, narrowed by its own "
+        "filters (brand, current offers such as on sale, clearance or open box, in stock at a "
+        "given store, rating, specs), a price range or a category, "
+    )
+    assert (
+        f"Returns store, country, language, currency, query, category, no_match, {listing}, "
+        "breadcrumb [{id, name}], categories [{id, name, count, value}], notes." in search
+    )
+    assert prices in search
+    assert "Several values of one filter match any of them" in search
+    assert "Words Canada Computers matches nothing for answer no_match true with no items." in (
+        search
+    )
+    category = eps["category"].summary
+    assert category.startswith(
+        "One page of 12 items of a Canada Computers store category (e.g. 914 graphics cards, "
+        "1291 internal SSDs) by its id or link, "
+    )
+    assert (
+        f"Returns store, country, language, currency, category, {listing}, breadcrumb [{{id, "
+        "name}], subcategories [{id, name, count}], notes." in category
+    )
+    assert prices in category
+    assert "a language that differs from the link's is refused." in category
+    assert "An unknown category is a charged 404." in category
+    product = eps["product"].summary
+    assert product.startswith("One Canada Computers product page by its link or id: ")
+    assert (
+        "Returns store, country, language, currency, id, item_code, part_number, gtin, name, "
+        "title, url, brand, category, breadcrumb, badge, member_deal, price, save_amount, "
+        "offer_ends, open_box, other_condition {kind, id, url, price}, condition, availability, "
+        "delivery, free_shipping, rating, rating_distribution [{stars, count, percent}], "
+        "protection_plan, protection_plans [{term, price}], returns_and_warranty [{name, "
+        "value}], specs [{name, value}], weight, images, online_stock {units, units_shown}, "
+        "store_stock [{store, code, province, address, units, units_shown, hours_today, "
+        "hours_tomorrow}], notes." in product
+    )
+    assert "member deal badge (its member price is not returned)" in product
+    assert "capped figures such as 10+ kept as shown" in product
+    assert "units_shown is the figure exactly as shown (e.g. 10+)." in product
+    assert "Review texts are not returned." in product
+    assert "a language that differs from the link's is refused." in product
+    assert "An unknown id is a charged 404." in product
+    assert tuple(eps["search"].one_of) == ()
+    assert tuple(eps["category"].one_of) == ()
+    assert [tuple(g) for g in eps["product"].one_of] == [("url", "id")]
+
+
+def test_canadacomputers_params(monkeypatch):
+    _canadacomputers_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "canadacomputers"}
+    listing = {
+        "page": "Optional[int]",
+        "sort": CANADACOMPUTERS_SORT,
+        "filters": "Optional[Union[str, list[str]]]",
+        "price_min": "Optional[float]",
+        "price_max": "Optional[float]",
+        "language": CANADACOMPUTERS_LANGUAGE,
+        "country": CANADACOMPUTERS_COUNTRY,
+    }
+    want = {
+        "search": {"query": "str", "category": "Optional[str]", **listing},
+        "category": {"category": "str", **listing},
+        "product": {
+            "url": "Optional[str]",
+            "id": "Optional[Union[str, int]]",
+            "language": CANADACOMPUTERS_LANGUAGE,
+            "country": CANADACOMPUTERS_COUNTRY,
+        },
+    }
+    required = {"search": ["query"], "category": ["category"]}
+    positional = {"product": ["url"]}
+    assert set(want) == set(CANADACOMPUTERS)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert [p.name for p in ep.params] == list(params), method
+        assert all(p.wire_field == p.name for p in ep.params), method
+        assert [p.name for p in ep.required_params] == required.get(method, []), method
+        assert [p.name for p in ep.positional_optional_params] == positional.get(method, [])
+    docs = {(m, p.name): p.doc for m, ep in eps.items() for p in ep.params}
+    for method in ("search", "category"):
+        # CC_SORTS, CC_MAX_PAGE 500, CC_PAGE_SIZE 12 and CC_MAX_FILTERS 8 in the backend
+        assert docs[(method, "sort")] == (
+            "One of best_match, best_selling, best_rating, price_asc, price_desc, most_reviews "
+            "(default best_match): the sorts of Canada Computers' own sort menu."
+        )
+        assert docs[(method, "page")] == "Page number (default 1, up to 500); 12 items a page."
+        assert docs[(method, "filters")].startswith(
+            "Up to 8 filter ids as facets[].values[].id gives them (a list or comma-separated)"
+        )
+        assert "stockAvailability=Ottawa|OD (in stock at that store)" in docs[(method, "filters")]
+        assert docs[(method, "filters")].endswith(
+            "Several values of one facet match any of them."
+        )
+        assert docs[(method, "price_min")] == (
+            "Lowest price in CAD (Canada Computers' own price filter)."
+        )
+        assert docs[(method, "price_max")] == (
+            "Highest price in CAD (Canada Computers' own price filter)."
+        )
+    assert docs[("search", "query")].startswith(
+        "Search words, as typed in Canada Computers' own store search"
+    )
+    assert docs[("search", "category")].startswith(
+        "Narrow to a category: a categories[].value from a search answer"
+    )
+    assert "(e.g. 914 for graphics cards, 1291 for internal SSDs)" in docs[("category", "category")]
+    assert "(the language is read from the link)" in docs[("category", "category")]
+    assert "Send url or id." in docs[("product", "url")]
+    assert "items[].url" in docs[("product", "url")]
+    assert docs[("product", "id")].startswith(
+        "A Canada Computers product id as items[].id gives it"
+    )
+
+
+def test_canadacomputers_has_its_own_namespace(monkeypatch):
+    _canadacomputers_block_network(monkeypatch)
+    client = ScavioClient(api_key="sk_test")
+    aclient = AsyncScavioClient(api_key="sk_test")
+    assert type(client.canadacomputers).__name__ == "_CanadacomputersNamespace"
+    assert type(aclient.canadacomputers).__name__ == "_AsyncCanadacomputersNamespace"
+    for missing in ("reviews", "suggestions", "stores", "store_stock", "deals"):
+        assert not hasattr(client.canadacomputers, missing), missing
+    # `canadacomputers` is a fresh attribute: no client method or other namespace uses the name
+    for cls in (ScavioClient, AsyncScavioClient):
+        for base in cls.__mro__:
+            assert "canadacomputers" not in vars(base), base
+    # not to be confused with Canadian Tire, which keeps its own namespace
+    assert type(client.canadian_tire).__name__ == "_CanadianTireNamespace"
+    keys = [ep.key for ep in ENDPOINTS.values() if ep.key.startswith("canadacomputers_")]
+    assert len(keys) == len(CANADACOMPUTERS)
+    for ep in ENDPOINTS.values():
+        if ep.namespace != "canadacomputers":
+            assert not ep.path.startswith("/api/v1/canadacomputers/"), ep.key
+
+
+CANADACOMPUTERS_PRODUCT = (
+    "https://www.canadacomputers.com/en/powered-by-nvidia/268300/asus-prime-geforce-rtx-5070-12gb-"
+    "gddr7-graphics-card-prime-rtx5070-12g.html"
+)
+CANADACOMPUTERS_CATEGORY_LINK = "https://www.canadacomputers.com/en/914/graphics-cards"
+CANADACOMPUTERS_WIRE = [
+    ("search", ("rtx 5070",), {}, {"query": "rtx 5070"}),
+    (
+        "search",
+        ("rtx 5070",),
+        {"filters": ["brand=ASUS", "brand=MSI"], "sort": "price_asc", "page": 2},
+        {
+            "query": "rtx 5070",
+            "filters": ["brand=ASUS", "brand=MSI"],
+            "sort": "price_asc",
+            "page": 2,
+        },
+    ),
+    (
+        "search",
+        ("nvme ssd",),
+        {
+            "category": "Graphics Cards|914>Desktop Graphics Cards|915",
+            "filters": "stockAvailability=Ottawa|OD,currentOffers=On Sale",
+            "price_min": 1000,
+            "price_max": 1500.5,
+            "language": "fr",
+            "country": "ca",
+        },
+        {
+            "query": "nvme ssd",
+            "category": "Graphics Cards|914>Desktop Graphics Cards|915",
+            "filters": "stockAvailability=Ottawa|OD,currentOffers=On Sale",
+            "price_min": 1000,
+            "price_max": 1500.5,
+            "language": "fr",
+            "country": "ca",
+        },
+    ),
+    ("category", ("914",), {}, {"category": "914"}),
+    (
+        "category",
+        ("1291",),
+        {
+            "sort": "best_selling",
+            "page": 3,
+            "filters": ["customerReviews=4 & Up"],
+            "price_max": 300,
+        },
+        {
+            "category": "1291",
+            "sort": "best_selling",
+            "page": 3,
+            "filters": ["customerReviews=4 & Up"],
+            "price_max": 300,
+        },
+    ),
+    (
+        "category",
+        (CANADACOMPUTERS_CATEGORY_LINK,),
+        {},
+        {"category": CANADACOMPUTERS_CATEGORY_LINK},
+    ),
+    ("category", ("914",), {"language": "fr"}, {"category": "914", "language": "fr"}),
+    ("product", (CANADACOMPUTERS_PRODUCT,), {}, {"url": CANADACOMPUTERS_PRODUCT}),
+    ("product", (), {"id": "268300"}, {"id": "268300"}),
+    (
+        "product",
+        (),
+        {"id": 268300, "language": "fr", "country": "ca"},
+        {"id": 268300, "language": "fr", "country": "ca"},
+    ),
+]
+
+
+def test_canadacomputers_every_endpoint_has_a_wire_case(monkeypatch):
+    _canadacomputers_block_network(monkeypatch)
+    assert {row[0] for row in CANADACOMPUTERS_WIRE} == set(CANADACOMPUTERS)
+
+
+@pytest.mark.parametrize("own", [None, 10.0, 100.0, 300.0])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), CANADACOMPUTERS_WIRE)
+def test_canadacomputers_wire(method, args, kwargs, body, own, monkeypatch):
+    """Body on the wire, sync and async; the floor raises a shorter timeout, never lowers one."""
+    import asyncio
+
+    seen = _canadacomputers_record(monkeypatch)
+    config = {} if own is None else {"timeout": own}
+    sent = max(CANADACOMPUTERS_FLOOR, own) if own is not None else CANADACOMPUTERS_FLOOR
+    getattr(ScavioClient(api_key="sk_test", **config).canadacomputers, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.canadacomputers, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/canadacomputers/{method}", body, sent)] * 2
+
+
+def test_canadacomputers_unknown_keyword_is_sent_as_is(monkeypatch):
+    """An unknown keyword is a wire field: the transport is patched, nothing leaves the machine."""
+    seen = _canadacomputers_record(monkeypatch)
+    ScavioClient(api_key="sk_test").canadacomputers.product(CANADACOMPUTERS_PRODUCT, open_box="x")
+    assert seen == [
+        (
+            "/api/v1/canadacomputers/product",
+            {"url": CANADACOMPUTERS_PRODUCT, "open_box": "x"},
+            CANADACOMPUTERS_FLOOR,
+        )
+    ]
+
+
+def test_canadacomputers_signatures(monkeypatch):
+    import asyncio
+
+    _canadacomputers_block_network(monkeypatch)
+    cc = ScavioClient(api_key="sk_test").canadacomputers
+    with pytest.raises(TypeError):
+        cc.search()  # query is required
+    with pytest.raises(TypeError):
+        cc.search("rtx 5070", "Graphics Cards|914")  # category is keyword-only
+    with pytest.raises(TypeError):
+        cc.category()  # category is required
+    with pytest.raises(TypeError):
+        cc.category("914", 2)  # page is keyword-only
+    with pytest.raises(TypeError):
+        cc.product(CANADACOMPUTERS_PRODUCT, "268300")  # id is keyword-only
+    with pytest.raises(ScavioError, match="url or id"):
+        cc.product()
+    with pytest.raises(ScavioError, match="url or id"):
+        cc.product(language="fr")
+    acc = AsyncScavioClient(api_key="sk_test").canadacomputers
+    with pytest.raises(ScavioError, match="url or id"):
+        asyncio.run(acc.product())
+    names = lambda fn: [n for n in inspect.signature(fn).parameters if n != "extra"]  # noqa: E731
+    listing = ["page", "sort", "filters", "price_min", "price_max", "language", "country"]
+    assert names(cc.search) == ["query", "category", *listing]
+    assert names(cc.category) == ["category", *listing]
+    assert names(cc.product) == ["url", "id", "language", "country"]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_canadacomputers_docstrings_state_the_credits(module, monkeypatch):
+    import importlib
+
+    _canadacomputers_block_network(monkeypatch)
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_CanadacomputersNamespace", None) or mod._AsyncCanadacomputersNamespace
+    for method in CANADACOMPUTERS:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert CANADACOMPUTERS_TIME in doc, method

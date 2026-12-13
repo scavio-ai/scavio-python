@@ -308,6 +308,7 @@ __all__ = [
     "_AsusNamespace",
     "_DellNamespace",
     "_CorsairNamespace",
+    "_CanadacomputersNamespace",
 ]
 
 class _GoogleNamespace:
@@ -54426,3 +54427,93 @@ class _CorsairNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("corsair_product", {"url": url, "sku": sku, "country": country, "language": language}, extra)
+
+class _CanadacomputersNamespace:
+    """Canada Computers (Canada Computers & Electronics' own online store: PC components, graphics cards, laptops, monitors, networking): search, category and product endpoints; store search, 12 items a page with Canada Computers' total and page count, in its best match order or by best selling, rating, price or review count, narrowed by its own filters (several values of one filter match any of them), a price range or a category; one store category by id or link with the same options and its subcategories; one product page by link or id with the saving and sale end as shown, the open box or new listing of the same item, protection plans, specs, rating with its star distribution and the units shown online and at each store with its address and hours. Canada only, prices in CAD, English or French; prices as shown by Canada Computers to a visitor who is not signed in (member deal prices are flagged, never returned). 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        category: Optional[str] = None,
+        page: Optional[int] = None,
+        sort: Optional[Literal["best_match", "best_selling", "best_rating", "price_asc", "price_desc", "most_reviews"]] = None,
+        filters: Optional[Union[str, list[str]]] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        language: Optional[Literal["en", "fr"]] = None,
+        country: Optional[Literal["ca"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One page of 12 items of Canada Computers' own store search for some words, in its best match order or by best selling, rating, price or review count, narrowed by its own filters (brand, current offers such as on sale, clearance or open box, in stock at a given store, rating, specs), a price range or a category, with Canada Computers' total and page count, every filter with its counts, the categories of the results and price-band counts. Canada only, prices in CAD; English (default) or French. Scavio fetches the public page on request. Returns store, country, language, currency, query, category, no_match, sort, filters, price_min, price_max, page, pages, per_page, total, count, items [{id, item_code, name, url, summary, image, price, regular_price, save_amount, save_percent, price_from, clearance, open_box, member_deal, member_price_badge, in_store_only, in_store_saving, coupon, promotion_label, rating {average, count}, free_shipping, online {available, message}, in_store {available, message}, available_for_order, preorder, backorder, special_order, limit_per_customer}], facets [{id, name, values [{id, name, count, selected}]}], price_ranges [{from, to, count}], sorts, breadcrumb [{id, name}], categories [{id, name, count, value}], notes. Prices are as shown by Canada Computers to a visitor who is not signed in: the price, the struck regular price and the saving it shows. Member deal prices are flagged, never returned. Savings are never computed. Several values of one filter match any of them; values of different filters narrow the results. Send an item's url or id to product for the units shown online and at each store. Words Canada Computers matches nothing for answer no_match true with no items. Usually 2 to 30 s; allow 180 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search words, as typed in Canada Computers' own store search (e.g. rtx 5070, nvme ssd, ryzen 7 9800x3d, 27 inch 1440p).
+            category: Narrow to a category: a categories[].value from a search answer (e.g. "Graphics Cards|914" or "Graphics Cards|914>Desktop Graphics Cards|915").
+            page: Page number (default 1, up to 500); 12 items a page.
+            sort: One of best_match, best_selling, best_rating, price_asc, price_desc, most_reviews (default best_match): the sorts of Canada Computers' own sort menu.
+            filters: Up to 8 filter ids as facets[].values[].id gives them (a list or comma-separated), e.g. brand=ASUS, currentOffers=On Sale, customerReviews=4 & Up or stockAvailability=Ottawa|OD (in stock at that store). Several values of one facet match any of them.
+            price_min: Lowest price in CAD (Canada Computers' own price filter).
+            price_max: Highest price in CAD (Canada Computers' own price filter).
+            language: The store's language: en (default) or fr (French names, descriptions and filter values, prices in CAD).
+            country: Optional: ca (Canada Computers serves Canada only).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("canadacomputers_search", {"query": query, "category": category, "page": page, "sort": sort, "filters": filters, "price_min": price_min, "price_max": price_max, "language": language, "country": country}, extra)
+
+    def category(
+        self,
+        category: str,
+        *,
+        page: Optional[int] = None,
+        sort: Optional[Literal["best_match", "best_selling", "best_rating", "price_asc", "price_desc", "most_reviews"]] = None,
+        filters: Optional[Union[str, list[str]]] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        language: Optional[Literal["en", "fr"]] = None,
+        country: Optional[Literal["ca"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One page of 12 items of a Canada Computers store category (e.g. 914 graphics cards, 1291 internal SSDs) by its id or link, in the same sorts, filters and price range as search, with Canada Computers' total and page count, every filter with its counts, the category path and its subcategories with counts. Canada only, prices in CAD; English (default) or French. Scavio fetches the public page on request. Returns store, country, language, currency, category, sort, filters, price_min, price_max, page, pages, per_page, total, count, items [{id, item_code, name, url, summary, image, price, regular_price, save_amount, save_percent, price_from, clearance, open_box, member_deal, member_price_badge, in_store_only, in_store_saving, coupon, promotion_label, rating {average, count}, free_shipping, online {available, message}, in_store {available, message}, available_for_order, preorder, backorder, special_order, limit_per_customer}], facets [{id, name, values [{id, name, count, selected}]}], price_ranges [{from, to, count}], sorts, breadcrumb [{id, name}], subcategories [{id, name, count}], notes. Prices are as shown by Canada Computers to a visitor who is not signed in: the price, the struck regular price and the saving it shows. Member deal prices are flagged, never returned. Savings are never computed. Several values of one filter match any of them; values of different filters narrow the results. Send an item's url or id to product for the units shown online and at each store. A category link carries its language; a language that differs from the link's is refused. An unknown category is a charged 404. Usually 2 to 30 s; allow 180 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A category id as categories[].id, subcategories[].id or breadcrumb[].id gives it (e.g. 914 for graphics cards, 1291 for internal SSDs) or a Canada Computers category link such as https://www.canadacomputers.com/en/914/graphics-cards (the language is read from the link).
+            page: Page number (default 1, up to 500); 12 items a page.
+            sort: One of best_match, best_selling, best_rating, price_asc, price_desc, most_reviews (default best_match): the sorts of Canada Computers' own sort menu.
+            filters: Up to 8 filter ids as facets[].values[].id gives them (a list or comma-separated), e.g. brand=ASUS, currentOffers=On Sale, customerReviews=4 & Up or stockAvailability=Ottawa|OD (in stock at that store). Several values of one facet match any of them.
+            price_min: Lowest price in CAD (Canada Computers' own price filter).
+            price_max: Highest price in CAD (Canada Computers' own price filter).
+            language: The store's language: en (default) or fr (French names, descriptions and filter values, prices in CAD).
+            country: Optional: ca (Canada Computers serves Canada only).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("canadacomputers_category", {"category": category, "page": page, "sort": sort, "filters": filters, "price_min": price_min, "price_max": price_max, "language": language, "country": country}, extra)
+
+    def product(
+        self,
+        url: Optional[str] = None,
+        *,
+        id: Optional[Union[str, int]] = None,
+        language: Optional[Literal["en", "fr"]] = None,
+        country: Optional[Literal["ca"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Canada Computers product page by its link or id: name, item code, part number, GTIN, brand, category path, price and the saving and sale end the page shows, clearance badge, member deal badge (its member price is not returned), open box status and the open box or new listing of the same item, stock state, delivery status, units online and at each of its stores (store, code, province, address, today's and tomorrow's hours; units exactly as shown, capped figures such as 10+ kept as shown), rating with its star distribution, protection plans with prices, return and warranty periods, specs and images. Canada only, prices in CAD; English (default) or French. Scavio fetches the public page on request. Returns store, country, language, currency, id, item_code, part_number, gtin, name, title, url, brand, category, breadcrumb, badge, member_deal, price, save_amount, offer_ends, open_box, other_condition {kind, id, url, price}, condition, availability, delivery, free_shipping, rating, rating_distribution [{stars, count, percent}], protection_plan, protection_plans [{term, price}], returns_and_warranty [{name, value}], specs [{name, value}], weight, images, online_stock {units, units_shown}, store_stock [{store, code, province, address, units, units_shown, hours_today, hours_tomorrow}], notes. Prices are as shown by Canada Computers on the product page to a visitor who is not signed in. Savings are never computed. units is the exact figure, null when the page shows a capped figure; units_shown is the figure exactly as shown (e.g. 10+). Review texts are not returned. A link carries its language; a language that differs from the link's is refused. An unknown id is a charged 404. Usually 2 to 30 s; allow 180 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A Canada Computers product link as items[].url gives it (the language is read from the link), e.g. https://www.canadacomputers.com/en/powered-by-nvidia/268300/asus-prime-geforce-rtx-5070-12gb-gddr7-graphics-card-prime-rtx5070-12g.html. Send url or id.
+            id: A Canada Computers product id as items[].id gives it (the number in its product links), looked up in the store of language.
+            language: The store's language: en (default) or fr (French names, descriptions and filter values, prices in CAD).
+            country: Optional: ca (Canada Computers serves Canada only).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("canadacomputers_product", {"url": url, "id": id, "language": language, "country": country}, extra)

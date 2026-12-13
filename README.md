@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 316 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 317 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 316 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 317 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -243,6 +243,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | ASUS Store Categories and Products, 5 Countries (2 endpoints) | Yes | No | No | No |
 | Dell Store Search, Products and Deals, 7 Countries (3 endpoints) | Yes | No | No | No |
 | Corsair Store Search, Categories and Products, 10 Countries (3 endpoints) | Yes | No | No | No |
+| Canada Computers Store Search, Categories and Products, Canada (3 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -17103,6 +17104,109 @@ delivery estimate of 3-4 days, one layout option, 31 tech spec rows and
 3 images. Failed calls and refused inputs are not charged; a not-found
 is charged.
 
+### 271. Computers -- Canada Computers store search, categories and products
+
+Canada Computers & Electronics' own online store: PC components,
+graphics cards, laptops, monitors and networking. Scavio fetches the
+public page on request. Canada only, prices in CAD: `language` `en`
+(the default) or `fr` (French names, descriptions and filter values);
+`country` is optional and only `ca` is accepted. `search` takes words
+as typed in Canada Computers' own store search (`query`, e.g.
+`rtx 5070`, `nvme ssd`) and an optional `category` path as
+`categories[].value` gives it (e.g. `Graphics Cards|914`); `category`
+takes a category id as `categories[].id`, `subcategories[].id` or
+`breadcrumb[].id` gives it (e.g. `914` graphics cards, `1291` internal
+SSDs) or a category link (the language is read from the link). Both
+give 12 items a page (`page` 1 to 500) with Canada Computers' total and
+page count, in its best match order (`sort` `best_match`, the default)
+or `best_selling`, `best_rating`, `price_asc`, `price_desc` or
+`most_reviews`, narrowed by up to 8 filter ids from
+`facets[].values[].id` (`filters`, a list or comma-separated, e.g.
+`brand=ASUS`, `currentOffers=On Sale`, `customerReviews=4 & Up` or
+`stockAvailability=Ottawa|OD`, in stock at that store; several values
+of one filter match any of them) and Canada Computers' own price filter
+(`price_min` / `price_max`, CAD), with every filter and its counts and
+the price-band counts. `search` adds the categories of the results with
+counts; `category` adds the category path and its subcategories with
+counts, and an unknown category is a charged 404. Words Canada
+Computers matches nothing for answer `no_match` true with no items.
+Each item has its id, item code, name, link, summary, image, the price,
+the struck regular price and the saving (amount and percentage) as
+shown, the in-store reduction, clearance and open box flags, the member
+deal flag, promotion text, coupon, free shipping, rating and count, and
+the online and in-store availability messages as shown. `product`
+takes an item's link (`url`, `items[].url`; a `language` that differs
+from the link's is refused) or its `id` (looked up in the store of
+`language`) and gives the item code, part number, GTIN, brand, category
+path, price with the saving and sale end as shown, clearance and member
+deal badges, open box status and the open box or new listing of the
+same item with its own id, link and price, stock state, delivery
+status, rating with its star distribution, protection plans with
+prices, return and warranty periods, specs, images and the units shown
+online and at each store (store, code, province, address, today's and
+tomorrow's hours): `units` is the exact figure, null when the page
+shows a capped figure, and `units_shown` is the figure exactly as shown
+(e.g. `10+`); an unknown id is a charged 404. Prices are as shown by
+Canada Computers to a visitor who is not signed in; savings are never
+computed, and a member deal's member price is shown only after sign-in,
+so it is flagged and never returned. Not offered: review texts, member
+prices, delivery estimates, a separate store list (every product answer
+lists the stores), other countries and ordering. Namespace
+`canadacomputers`, 3 endpoints: `search`, `category`, `product`.
+Credits: 1 per call. Calls usually take 2 to 30 s (the request timeout
+is raised to at least 180s on every `canadacomputers` endpoint); a
+longer timeout is never lowered. Canada Computers is a trademark of its
+owner; Scavio is not affiliated with Canada Computers & Electronics.
+See the [Canada Computers API
+page](https://scavio.dev/canadacomputers-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/canadacomputers-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+cc = client.canadacomputers
+cards = cc.search("rtx 5070", filters=["brand=ASUS"])["data"]
+print(cards["total"], cards["pages"], cards["count"], cards["no_match"])
+for item in cards["items"]:
+    print(item["id"], item["name"], item["price"], item["regular_price"], item["save_amount"])
+    print(item["clearance"], item["open_box"], item["online"]["message"], item["in_store"]["message"])
+for facet in cards["facets"]:
+    print(facet["id"], [(v["id"], v["count"]) for v in facet["values"]])
+print([c["value"] for c in cards["categories"]])
+ssds = cc.category("1291", sort="best_selling", price_max=300)["data"]
+print([b["name"] for b in ssds["breadcrumb"]], ssds["total"], ssds["pages"], ssds["price_ranges"])
+on_sale = cc.category("914", page=2, filters=["currentOffers=On Sale"], language="fr")["data"]
+print(on_sale["page"], on_sale["count"], on_sale["language"])
+card = cc.product(id=268300)["data"]
+print(card["name"], card["item_code"], card["part_number"], card["price"], card["offer_ends"])
+print(card["other_condition"], card["protection_plans"], card["rating"], card["rating_distribution"])
+print(card["online_stock"]["units_shown"])
+for store in card["store_stock"]:
+    print(store["store"], store["code"], store["province"], store["units_shown"], store["hours_today"])
+```
+
+Captured on December 13, 2026: the search `rtx 5070` with the filter
+`brand=ASUS` had a total of 42 over 4 pages and answered 12 items from
+$1,244.49 to $2,119.99 (3 of them open box listings), 17 facets
+(Brands, Current Offers, Availability by store and more), 9 price bands
+and 3 result categories (Laptops, Tablet 24; Graphics Cards 15; Desktop
+Computers 3). The first, the ASUS Prime GeForce RTX 5070 12GB GDDR7
+Graphics Card, read $1,309.99 with a rating of 5 from 4, "Online -
+Available to Ship" and "In Store - Available for Pickup". The category
+`1291` by `best_selling` (Desktop/Laptop Internal SSDs, under SSDs) had
+a total of 182 over 16 pages and answered 12 items from $134.99 to
+$1,179.99; two clearance items showed a saving, the WD Black SN850X 2TB
+at $649.99 against a regular price of $759.99, a saving of $110 (14%).
+The product `268300` read $1,309.99, in stock and "Available to Ship",
+with its open box listing at $1,244.49, two protection plans (2 Year
+$196.50, 3 Year $235.80), a 15-day return period, a 3-year
+manufacturer warranty, 15 spec rows, 7 images, "10+" units shown online
+and the units shown at each of 42 stores in Ontario, Quebec, British
+Columbia, Alberta and Nova Scotia. Failed calls and refused inputs are
+not charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -17460,6 +17564,7 @@ Scavio works with popular AI/LLM frameworks:
 | ASUS (`asus`) | `category`, `product`; ASUS's own online store (laptops, displays and desktops, handhelds, motherboards and components, networking, accessories): `country` `us` (the default, USD), `ca` (CAD, English), `gb` (GBP; `uk` accepted), `au` (AUD) or `de` (EUR, German), each its own store, prices and text; prices as shown by ASUS, the price asked now and the higher regular price with the site's own discount text when ASUS shows them, savings never computed; no keyword search: browse with `category`; `category` by `category` slug (`categories[].slug`, e.g. `laptops`) and optional `subcategory` slug (e.g. `for-gaming`): 12 items a page (`page` 1 to 5) with the store's total and page count, `sort` `newest` (default in `us`, `ca`, `au`), `in_stock` (default in `gb`, `de`), `price_asc` or `price_desc` (not in `gb`); each item with id, part number, name, model link, store link (`buy_url`, null for items you configure first), price, regular price, discount text, starting-at flag, availability as the store's button shows it, button text, New and Deal flags, size, colors, spec bullets and image, plus the subcategories with counts and the store's categories; `product` by store link `url` (`items[].buy_url`; market read from the link) or `slug` with `country`: SKU, name, brand, price, regular price, starting-at, availability, configurable, options and every configuration with its SKU, price, regular price and offered flag, images; a link's configuration SKU echoed as `requested_sku`; unknown category, subcategory or product = charged 404; 180 s timeout floor on `category` and 60 s on `product`; no keyword search, most-popular or rating sorts, filters, ratings or reviews, pages past 5, other countries or ordering | 1 each |
 | Dell (`dell`) | `search`, `product`, `deals`; Dell's own online store (laptops, desktops, monitors, accessories and the other brands Dell sells): `country` `us` (the default, USD), `ca` (CAD), `gb` (GBP; `uk` accepted), `de` (EUR, German), `fr` (EUR, French), `au` (AUD) or `jp` (JPY, Japanese), each its own store, prices and language; prices as shown by Dell, the price asked now and the struck-through compare price with Dell's own label (Estimated Value in the US store) and the saving Dell shows, savings never computed; `search` by `query`: 12 items a page (`page` 1 to 50) with Dell's total and page count, `sort` `relevance` (default), `price_asc` or `price_desc`, up to 10 `filters` from `facets[].values[].id` (price bands are filters), every facet with its value counts, `no_match` true when Dell matches nothing; each item with id (one per configuration), name, link, model code, price, compare price and label, savings, price before tax and tax wording where shown, availability, deal flag, rating, review count, key specs, promo text and image (price null when Dell shows none); `product` by `url` (`items[].url`; market read from the link): a computer configuration with the configurations the page shows and `configurations_offered`, or an accessory, monitor or other-brand item with GTIN and manufacturer part number; price, availability, stock status, hot deal flag, tech specs, rating, rating count, the newest reviews the page carries (no reviewer names), images; a configuration Dell no longer offers or an unlisted item = charged 404; `deals` by `category` (`all` default, `laptop-deals`, `desktop-deals`, `gaming-pc-deals`, `monitor-deals`, `pc-accessories-deals`, `business-deals`): up to 36 items with Dell's total, US only (other countries refused); 60 s timeout floor; no category pages, deals outside the US, min / max price params, more reviews than the page carries, other countries or ordering | 1 each |
 | Corsair (`corsair`) | `search`, `category`, `product`; Corsair's own online store (keyboards, mice, headsets, PC components and cases, power supplies, cooling, memory, streaming gear and the Elgato and SCUF items it sells): `country` `us` (the default, USD), `ca` (CAD; `language` `en` or `fr`), `gb` (GBP; `uk` accepted), `de`, `fr`, `es` or `it` (EUR, each in its own language), `pl` (PLN), `se` (SEK) or `jp` (JPY), each its own store, prices and language; prices as shown by Corsair, the current price, the original price and the discount Corsair shows, savings never computed, every price field null when Corsair shows no price; `search` by `query`: one page of up to 36 items in Corsair's relevance order with Corsair's total, `no_match` true when Corsair matches nothing, no paging, sorts or filters (use `category`); `category` by slug (`items[].categories[].slug`, e.g. `keyboards`, `gaming-headsets`, `keyboards/tkl-keyboards`) or category link: up to 24 items, first page only, `sort` `featured` (default), `newest`, `popular`, `price_asc` or `price_desc`, up to 6 `filters` from `facets[].values[].id`, every facet with its value counts, filters Corsair does not apply in `filters_ignored`; each item with SKU, name in the store's language, link, kind, price, original price, discount, stock state, inventory as Corsair's own data carries it (0 or below on backorder; `gb`, `de`, `fr`, `es`, `it`, `se` share one figure, as do `us` and `ca`), backorder ship dates, badges, free shipping flag, delivery estimate, categories, bundle contents and image (null on some rows); `product` by `url` (`items[].url`; store read from the link) or `sku` with `country` / `language`: the same fields plus options and every variant with its SKU, link, price and stock state, tech specs (labels in English) and images; unknown category or SKU = charged 404; 60 s timeout floor; no search paging, sorts or filters, category pages past the first, ratings or reviews, suggestions, store stock, Brazil, Korea, other countries or ordering | 1 each |
+| Canada Computers (`canadacomputers`) | `search`, `category`, `product`; Canada Computers & Electronics' own online store (PC components, graphics cards, laptops, monitors, networking): Canada only, CAD, `language` `en` (default) or `fr`, `country` optional (`ca` only); prices as shown by Canada Computers to a visitor who is not signed in, the price, the struck regular price and the saving it shows, savings never computed, member deal prices flagged, never returned; `search` by `query` (optional `category` path from `categories[].value`) and `category` by id (`categories[].id`, e.g. `914`, `1291`) or category link: 12 items a page (`page` 1 to 500) with the total and page count, `sort` `best_match` (default), `best_selling`, `best_rating`, `price_asc`, `price_desc` or `most_reviews`, up to 8 `filters` from `facets[].values[].id` (several values of one filter match any of them; in stock at a store is a filter), `price_min` / `price_max` in CAD, every facet with its counts and price-band counts, `no_match` true when nothing matches; each item with id, item code, name, link, price, regular price, saving and percentage, in-store reduction, clearance, open box, member deal flag, promotion, coupon, free shipping, rating and count and the online / in-store availability messages as shown; `product` by `url` (`items[].url`; language read from the link) or `id`: price with saving and sale end, open box or new listing of the same item, protection plans, specs, warranty, rating with star distribution and the units shown online and at each store (code, province, address, today's and tomorrow's hours; `units_shown` exactly as shown, e.g. `10+`); unknown category or id = charged 404; 180 s timeout floor; no review texts, member prices, delivery estimates, other countries or ordering | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -17503,6 +17608,23 @@ for field-level details.
   variant, the tech specs and the images. Prices as shown by Corsair.
   The request timeout is raised to at least 60s on every `corsair`
   endpoint.
+- **New namespace** (sync and async), 3 endpoints: `canadacomputers`
+  (Canada Computers: search, category, product; 1 credit each). Canada
+  Computers & Electronics' own online store, Canada only, CAD, English
+  or French (`language` `en` or `fr`). `search` by words and `category`
+  by id or link give 12 items a page with the total and page count, in
+  the store's best match order or by best selling, rating, price or
+  review count, narrowed by its own filters (several values of one
+  filter match any of them) and a price range in CAD, with every filter
+  and its counts. Each item with its price, the struck regular price
+  and the saving as shown, clearance, open box and member deal flags
+  and the online and in-store availability messages. `product` by link
+  or id adds the sale end, the open box or new listing of the same
+  item, protection plans, specs, rating with its star distribution and
+  the units shown online and at each store with its address and hours.
+  Prices as shown by Canada Computers; member deal prices are flagged,
+  never returned. The request timeout is raised to at least 180s on
+  every `canadacomputers` endpoint.
 - No other method changed.
 
 ### Changed in 0.126.0

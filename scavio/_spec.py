@@ -80695,6 +80695,197 @@ _CORSAIR_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-13: Canada Computers (Canada Computers & Electronics' own online store; Canada, CAD, en / fr) ======
+# From backend src/routes/canadacomputers.ts (each OpenAPI description is the summary and each schema field
+# description the param doc; the credit sentence is the generated one), the backend Canada Computers input module
+# (input rules and limits: Canada only, country ca (can / canada accepted) or left out; language en (default) or fr;
+# CC_PAGE_SIZE 12, CC_MAX_PAGE 500; CC_SORTS best_match / best_selling / best_rating / price_asc / price_desc /
+# most_reviews, best_match the default; CC_MAX_FILTERS 8 filter ids, a list or comma-separated, several values of one
+# facet match any of them; price_min / price_max in CAD, price_max above price_min; search category is a
+# categories[].value path; category takes an id or a category link; product takes url or id; a link carries its
+# language and a language that differs from the link's is refused), the service notes (member deal prices flagged,
+# never returned; units exactly as shown, capped figures such as 10+ kept in units_shown) and
+# src/lib/credit-costs.ts: 1 credit per call on every endpoint. search needs query and category needs category (both
+# positional); product takes url (positional) or id. One backend time const: TIME "Usually 2 to 30 s; allow 180 s."
+# (every endpoint: floor 180 s). The module prefix is _CANADACOMPUTERS_ (no other name in the spec starts with it).
+
+_CANADACOMPUTERS_SITE = "Scavio fetches the public page on request."
+_CANADACOMPUTERS_MARKET = "Canada only, prices in CAD; English (default) or French."
+_CANADACOMPUTERS_CREDITS = "Failed calls and refused inputs are not charged; a not-found is charged."
+_CANADACOMPUTERS_TIME = "Usually 2 to 30 s; allow 180 s."
+_CANADACOMPUTERS_PRICES = (
+    "Prices are as shown by Canada Computers to a visitor who is not signed in: the price, the "
+    "struck regular price and the saving it shows. Member deal prices are flagged, never "
+    "returned. Savings are never computed."
+)
+_CANADACOMPUTERS_LISTING_FIELDS = (
+    "sort, filters, price_min, price_max, page, pages, per_page, total, count, items [{id, "
+    "item_code, name, url, summary, image, price, regular_price, save_amount, save_percent, "
+    "price_from, clearance, open_box, member_deal, member_price_badge, in_store_only, "
+    "in_store_saving, coupon, promotion_label, rating {average, count}, free_shipping, online "
+    "{available, message}, in_store {available, message}, available_for_order, preorder, "
+    "backorder, special_order, limit_per_customer}], facets [{id, name, values [{id, name, "
+    "count, selected}]}], price_ranges [{from, to, count}], sorts"
+)
+_CANADACOMPUTERS_LISTING_NOTE = (
+    "Several values of one filter match any of them; values of different filters narrow the "
+    "results. Send an item's url or id to product for the units shown online and at each store."
+)
+_CANADACOMPUTERS_LISTING_PARAMS = (
+    _int("page", "Page number (default 1, up to 500); 12 items a page."),
+    _lit(
+        "sort",
+        ("best_match", "best_selling", "best_rating", "price_asc", "price_desc", "most_reviews"),
+        "One of best_match, best_selling, best_rating, price_asc, price_desc, most_reviews "
+        "(default best_match): the sorts of Canada Computers' own sort menu.",
+    ),
+    _str_or_list(
+        "filters",
+        "Up to 8 filter ids as facets[].values[].id gives them (a list or comma-separated), e.g. "
+        "brand=ASUS, currentOffers=On Sale, customerReviews=4 & Up or stockAvailability=Ottawa|OD "
+        "(in stock at that store). Several values of one facet match any of them.",
+    ),
+    _float("price_min", "Lowest price in CAD (Canada Computers' own price filter)."),
+    _float("price_max", "Highest price in CAD (Canada Computers' own price filter)."),
+)
+_CANADACOMPUTERS_LANGUAGE = _lit(
+    "language",
+    ("en", "fr"),
+    "The store's language: en (default) or fr (French names, descriptions and filter values, "
+    "prices in CAD).",
+)
+_CANADACOMPUTERS_COUNTRY = _lit(
+    "country", ("ca",), "Optional: ca (Canada Computers serves Canada only)."
+)
+
+_CANADACOMPUTERS_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="canadacomputers_search",
+        namespace="canadacomputers",
+        method="search",
+        http="POST",
+        path="/api/v1/canadacomputers/search",
+        summary=(
+            "One page of 12 items of Canada Computers' own store search for some words, in its "
+            "best match order or by best selling, rating, price or review count, narrowed by its "
+            "own filters (brand, current offers such as on sale, clearance or open box, in stock "
+            "at a given store, rating, specs), a price range or a category, with Canada "
+            "Computers' total and page count, every filter with its counts, the categories of "
+            f"the results and price-band counts. {_CANADACOMPUTERS_MARKET} "
+            f"{_CANADACOMPUTERS_SITE} Returns store, country, language, currency, query, "
+            f"category, no_match, {_CANADACOMPUTERS_LISTING_FIELDS}, breadcrumb [{{id, name}}], "
+            f"categories [{{id, name, count, value}}], notes. {_CANADACOMPUTERS_PRICES} "
+            f"{_CANADACOMPUTERS_LISTING_NOTE} Words Canada Computers matches nothing for answer "
+            f"no_match true with no items. {_CANADACOMPUTERS_TIME} {_CANADACOMPUTERS_CREDITS}"
+        ),
+        params=(
+            _req(
+                "query",
+                "Search words, as typed in Canada Computers' own store search (e.g. rtx 5070, "
+                "nvme ssd, ryzen 7 9800x3d, 27 inch 1440p).",
+            ),
+            _str(
+                "category",
+                'Narrow to a category: a categories[].value from a search answer (e.g. "Graphics '
+                'Cards|914" or "Graphics Cards|914>Desktop Graphics Cards|915").',
+            ),
+            *_CANADACOMPUTERS_LISTING_PARAMS,
+            _CANADACOMPUTERS_LANGUAGE,
+            _CANADACOMPUTERS_COUNTRY,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="canadacomputers_category",
+        namespace="canadacomputers",
+        method="category",
+        http="POST",
+        path="/api/v1/canadacomputers/category",
+        summary=(
+            "One page of 12 items of a Canada Computers store category (e.g. 914 graphics cards, "
+            "1291 internal SSDs) by its id or link, in the same sorts, filters and price range "
+            "as search, with Canada Computers' total and page count, every filter with its "
+            "counts, the category path and its subcategories with counts. "
+            f"{_CANADACOMPUTERS_MARKET} {_CANADACOMPUTERS_SITE} Returns store, country, "
+            f"language, currency, category, {_CANADACOMPUTERS_LISTING_FIELDS}, breadcrumb [{{id, "
+            f"name}}], subcategories [{{id, name, count}}], notes. {_CANADACOMPUTERS_PRICES} "
+            f"{_CANADACOMPUTERS_LISTING_NOTE} A category link carries its language; a language "
+            "that differs from the link's is refused. An unknown category is a charged 404. "
+            f"{_CANADACOMPUTERS_TIME} {_CANADACOMPUTERS_CREDITS}"
+        ),
+        params=(
+            _req(
+                "category",
+                "A category id as categories[].id, subcategories[].id or breadcrumb[].id gives it "
+                "(e.g. 914 for graphics cards, 1291 for internal SSDs) or a Canada Computers "
+                "category link such as https://www.canadacomputers.com/en/914/graphics-cards (the "
+                "language is read from the link).",
+            ),
+            *_CANADACOMPUTERS_LISTING_PARAMS,
+            _CANADACOMPUTERS_LANGUAGE,
+            _CANADACOMPUTERS_COUNTRY,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="canadacomputers_product",
+        namespace="canadacomputers",
+        method="product",
+        http="POST",
+        path="/api/v1/canadacomputers/product",
+        summary=(
+            "One Canada Computers product page by its link or id: name, item code, part number, "
+            "GTIN, brand, category path, price and the saving and sale end the page shows, "
+            "clearance badge, member deal badge (its member price is not returned), open box "
+            "status and the open box or new listing of the same item, stock state, delivery "
+            "status, units online and at each of its stores (store, code, province, address, "
+            "today's and tomorrow's hours; units exactly as shown, capped figures such as 10+ "
+            "kept as shown), rating with its star distribution, protection plans with prices, "
+            "return and warranty periods, specs and images. "
+            f"{_CANADACOMPUTERS_MARKET} {_CANADACOMPUTERS_SITE} Returns store, country, "
+            "language, currency, id, item_code, part_number, gtin, name, title, url, brand, "
+            "category, breadcrumb, badge, member_deal, price, save_amount, offer_ends, open_box, "
+            "other_condition {kind, id, url, price}, condition, availability, delivery, "
+            "free_shipping, rating, rating_distribution [{stars, count, percent}], "
+            "protection_plan, protection_plans [{term, price}], returns_and_warranty [{name, "
+            "value}], specs [{name, value}], weight, images, online_stock {units, units_shown}, "
+            "store_stock [{store, code, province, address, units, units_shown, hours_today, "
+            "hours_tomorrow}], notes. Prices are as shown by Canada Computers on the product "
+            "page to a visitor who is not signed in. Savings are never computed. units is the "
+            "exact figure, null when the page shows a capped figure; units_shown is the figure "
+            "exactly as shown (e.g. 10+). Review texts are not returned. A link carries its "
+            "language; a language that differs from the link's is refused. An unknown id is a "
+            f"charged 404. {_CANADACOMPUTERS_TIME} {_CANADACOMPUTERS_CREDITS}"
+        ),
+        params=(
+            Param(
+                "url",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A Canada Computers product link as items[].url gives it (the language is "
+                    "read from the link), e.g. https://www.canadacomputers.com/en/"
+                    "powered-by-nvidia/268300/asus-prime-geforce-rtx-5070-12gb-gddr7-graphics-"
+                    "card-prime-rtx5070-12g.html. Send url or id."
+                ),
+            ),
+            _str_or_int(
+                "id",
+                "A Canada Computers product id as items[].id gives it (the number in its product "
+                "links), looked up in the store of language.",
+            ),
+            _CANADACOMPUTERS_LANGUAGE,
+            _CANADACOMPUTERS_COUNTRY,
+        ),
+        one_of=(("url", "id"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -98443,6 +98634,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_ASUS_ENDPOINTS,
     *_DELL_ENDPOINTS,
     *_CORSAIR_ENDPOINTS,
+    *_CANADACOMPUTERS_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -105556,6 +105748,7 @@ NAMESPACES: tuple[str, ...] = (
     "asus",
     "dell",
     "corsair",
+    "canadacomputers",
 )
 
 
