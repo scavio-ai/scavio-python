@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 314 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 315 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 314 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 315 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -241,6 +241,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | UGG Search, Listings and Products, US (3 endpoints) | Yes | No | No | No |
 | Revolve Search, Listings and Products, US (3 endpoints) | Yes | No | No | No |
 | ASUS Store Categories and Products, 5 Countries (2 endpoints) | Yes | No | No | No |
+| Dell Store Search, Products and Deals, 7 Countries (3 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -16900,6 +16901,102 @@ with no regular price shown, in stock, not configurable, with 10
 images. Failed calls and refused inputs are not charged; a not-found
 is charged.
 
+### 269. Computers -- Dell store search, products and deals
+
+Dell's own online store: laptops, desktops, monitors, accessories and
+the other brands Dell sells. Scavio fetches the public page on request.
+Seven markets, each its own store with its own prices and language:
+`country` `us` (the default, USD), `ca` (CAD), `gb` (GBP; `uk` is
+accepted), `de` (EUR, German), `fr` (EUR, French), `au` (AUD) and `jp`
+(JPY, Japanese). `search` takes words as typed in Dell's own store
+search (`query`) and gives 12 items a page (`page` 1 to 50) with Dell's
+total and page count, in Dell's relevance order (`sort` `relevance`,
+the default) or by price (`price_asc`, `price_desc`), narrowed by up to
+10 refinement ids from `facets[].values[].id` (`filters`, a list or
+comma-separated, e.g. `xps-product-line`, `16-gb-memory`,
+`1001-3000-price`; price bands are filters too). Every facet of the
+page comes back with its values and counts. `total` is Dell's own
+figure for the words and filters and can differ from one page to the
+next. Words Dell matches nothing for answer `no_match` true with no
+items. Each item has its id (systems appear once per configuration),
+name, link, model code, image, the price, the struck-through compare
+price with Dell's own label for it (Estimated Value in the US store)
+and the saving Dell shows, the price before tax and Dell's tax wording
+where the store shows them, the stock state, the deal flag, rating and
+review count, key specs and the item's promo text as shown (`price` is
+null when Dell shows no price, as on some business systems). `product`
+takes an item's link (`items[].url` of `search` or `deals`; the market
+is read from the link, and a `country` that differs from it is
+refused). A computer page is one configuration: it answers the
+configurations the page shows with their price, compare price, savings
+and spec lines, and `configurations_offered`, the number Dell gives
+for the model. An accessory, monitor or other-brand item answers its
+GTIN and manufacturer part number. Both answer the price, availability,
+stock status, the hot deal flag, the tech specs, rating and rating
+count, the newest reviews the page carries (up to 10: title, text,
+rating, date and Dell's verified-buyer mark; no reviewer names) and
+the images. A configuration Dell no longer offers, or an item it does
+not list, is a charged 404. `deals` reads one of Dell's own deals pages
+(`category` `all`, the default deals home, `laptop-deals`,
+`desktop-deals`, `gaming-pc-deals`, `monitor-deals`,
+`pc-accessories-deals` or `business-deals`): up to 36 items in Dell's
+order with the same fields as `search`, and Dell's total. `deals` is
+offered for the US store only; another `country` is refused. Prices
+are as shown by Dell; savings are never computed. Not offered: category
+pages, deals outside the US, min / max price params (use the price
+filters), more reviews than the page carries, other countries and
+ordering. Namespace `dell`, 3 endpoints: `search`, `product`, `deals`.
+Credits: 1 per call. Calls usually take 4 to 15 s (the request timeout
+is raised to at least 60s on every `dell` endpoint); a longer timeout
+is never lowered. Dell is a trademark of its owner; Scavio is not
+affiliated with Dell. See the [Dell API
+page](https://scavio.dev/dell-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/dell-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+dell = client.dell
+laptops = dell.search("laptop")["data"]
+print(laptops["total"], laptops["pages"], laptops["no_match"], laptops["sorts"])
+for item in laptops["items"]:
+    print(item["id"], item["name"], item["price"], item["compare_price"], item["compare_price_label"])
+    print(item["savings"], item["availability"], item["deal"], item["rating"], item["promo"])
+for facet in laptops["facets"]:
+    print(facet["id"], [(v["id"], v["count"]) for v in facet["values"]])
+narrowed = dell.search("laptop", filters=["dell-product-line"], sort="price_asc", page=2)["data"]
+uk = dell.search("monitor", country="gb")["data"]
+laptop = dell.product(
+    "https://www.dell.com/en-us/shop/laptop-computers/spd/dell16laptopdc16250/dc16250_fixed_16"
+)["data"]
+print(laptop["kind"], laptop["name"], laptop["price"], laptop["compare_price"], laptop["savings"])
+print(laptop["availability"], laptop["configurations_offered"], laptop["rating"], laptop["rating_count"])
+for config in laptop["configurations"]:
+    print(config["id"], config["price"], config["selected"], config["specs"])
+for review in laptop["reviews"]:
+    print(review["date"], review["rating"], review["verified_buyer"], review["text"])
+deals = dell.deals(category="laptop-deals")["data"]
+print(deals["title"], deals["total"], deals["count"])
+```
+
+Captured on December 13, 2026 in the US store: the search `laptop` in
+Dell's relevance order had a total of 353 over 30 pages, with
+`relevance`, `price_asc` and `price_desc` as its sorts and 16 facets
+(Product Line, Processor, Memory, Price and more); its first 12 items
+ran from $679.99 to $1,629.99, and the first, the New Dell 14S Laptop,
+read $749.99 with the promo text "Student pricing starting at $649".
+The product page of the Dell 16 Laptop (configuration
+`dc16250_fixed_16`) read $899.99 against an Estimated Value of
+$1,199.98, a saving of $299.99, in stock and flagged as a hot deal,
+with 14 configurations offered for the model (the page showed 2), a
+rating of 4.6 from 1,155 ratings, the 10 newest reviews, 19 tech spec
+rows and 8 images. The Laptop Deals & Sales page listed 31 items with
+a total of 31, from $749.99 to $4,801, 30 of them with an Estimated
+Value compare price. Failed calls and refused inputs are not charged;
+a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -17255,6 +17352,7 @@ Scavio works with popular AI/LLM frameworks:
 | UGG (`ugg`) | `search`, `category`, `product`; UGG's own US shop (www.ugg.com: boots, slippers, sandals, clothing): `country` `us` only (any other value is refused), USD; prices as shown by UGG, the price shown now and the struck-through price during a sale with the site's own discount label, savings never computed; `search` by keywords and `category` by `id` (the first part of a listing link, e.g. `women-slippers`) or `url`: 36 tiles a page (`page` 1 to 50), one per color of a style, with the site's total, `sort` `recommended` (default), `price_asc`, `price_desc` or `top_rated`; a keyword that leads straight to one product comes back in `redirect` with no rows; each tile with group, price, struck-through price and discount label, the site's badge, `member_exclusive` (flagged as a UGG Rewards member exclusive), color code, colors and image; `product` by `id` or `url`, optional `color`: one color per answer, its colors with availability, every size with its status as shown (in stock, selling fast, backorder with the site's estimated shipping text, out of stock; no unit counts), widths, description, features, details, fit, item number and images; an old id answered by its replacement says so; unknown product or listing = charged 404; 60 s timeout floor; no ratings or reviews, store locator, store stock, filters, other countries or ordering | 2 each |
 | Revolve (`revolve`) | `search`, `category`, `product`; Revolve's own US shop (www.revolve.com: women's and men's clothing, dresses, shoes, bags, designer brands, sale): `country` `us` only (any other value is refused), USD; prices as shown by Revolve, the price shown now and the earlier price struck through during a sale with the site's own text, savings never computed; `search` by keywords and `category` by `url` or `path` (ending in `/br/` and a six-character id; designer pages, sale pages and top-level listings such as clothing, dresses and sale): 50 rows a page (`page` 1 to 200) with the site's total and page count, `sort` `featured` (default), `newest`, `popular`, `price_asc`, `price_desc` or `designer`, plus `newest_markdowns` on sale listings; each row with style number, brand, department, price and was price, other colors and image, and color, category, pre-order flag and sizes in stock for the first 25 rows of the first page when the page shows them; some subcategory listings answer an unbilled 502; `product` by style number `id` or `url`: price and was price, in-stock, pre-order-only and final-sale flags, the delivery window shown, colors, every size with its own price and the site's sold-out, last-one, pre-order and final-sale flags, details, the size the model wears, product measurements and images; unknown product or listing = charged 404; 60 s timeout floor; no ratings or reviews, store stock, search suggestions, filters, other countries or ordering | 2 each |
 | ASUS (`asus`) | `category`, `product`; ASUS's own online store (laptops, displays and desktops, handhelds, motherboards and components, networking, accessories): `country` `us` (the default, USD), `ca` (CAD, English), `gb` (GBP; `uk` accepted), `au` (AUD) or `de` (EUR, German), each its own store, prices and text; prices as shown by ASUS, the price asked now and the higher regular price with the site's own discount text when ASUS shows them, savings never computed; no keyword search: browse with `category`; `category` by `category` slug (`categories[].slug`, e.g. `laptops`) and optional `subcategory` slug (e.g. `for-gaming`): 12 items a page (`page` 1 to 5) with the store's total and page count, `sort` `newest` (default in `us`, `ca`, `au`), `in_stock` (default in `gb`, `de`), `price_asc` or `price_desc` (not in `gb`); each item with id, part number, name, model link, store link (`buy_url`, null for items you configure first), price, regular price, discount text, starting-at flag, availability as the store's button shows it, button text, New and Deal flags, size, colors, spec bullets and image, plus the subcategories with counts and the store's categories; `product` by store link `url` (`items[].buy_url`; market read from the link) or `slug` with `country`: SKU, name, brand, price, regular price, starting-at, availability, configurable, options and every configuration with its SKU, price, regular price and offered flag, images; a link's configuration SKU echoed as `requested_sku`; unknown category, subcategory or product = charged 404; 180 s timeout floor on `category` and 60 s on `product`; no keyword search, most-popular or rating sorts, filters, ratings or reviews, pages past 5, other countries or ordering | 1 each |
+| Dell (`dell`) | `search`, `product`, `deals`; Dell's own online store (laptops, desktops, monitors, accessories and the other brands Dell sells): `country` `us` (the default, USD), `ca` (CAD), `gb` (GBP; `uk` accepted), `de` (EUR, German), `fr` (EUR, French), `au` (AUD) or `jp` (JPY, Japanese), each its own store, prices and language; prices as shown by Dell, the price asked now and the struck-through compare price with Dell's own label (Estimated Value in the US store) and the saving Dell shows, savings never computed; `search` by `query`: 12 items a page (`page` 1 to 50) with Dell's total and page count, `sort` `relevance` (default), `price_asc` or `price_desc`, up to 10 `filters` from `facets[].values[].id` (price bands are filters), every facet with its value counts, `no_match` true when Dell matches nothing; each item with id (one per configuration), name, link, model code, price, compare price and label, savings, price before tax and tax wording where shown, availability, deal flag, rating, review count, key specs, promo text and image (price null when Dell shows none); `product` by `url` (`items[].url`; market read from the link): a computer configuration with the configurations the page shows and `configurations_offered`, or an accessory, monitor or other-brand item with GTIN and manufacturer part number; price, availability, stock status, hot deal flag, tech specs, rating, rating count, the newest reviews the page carries (no reviewer names), images; a configuration Dell no longer offers or an unlisted item = charged 404; `deals` by `category` (`all` default, `laptop-deals`, `desktop-deals`, `gaming-pc-deals`, `monitor-deals`, `pc-accessories-deals`, `business-deals`): up to 36 items with Dell's total, US only (other countries refused); 60 s timeout floor; no category pages, deals outside the US, min / max price params, more reviews than the page carries, other countries or ordering | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -17263,6 +17361,26 @@ Scavio works with popular AI/LLM frameworks:
 Every method's full parameter list is available inline in your editor (typed
 keyword arguments with docstrings). See the [API docs](https://scavio.dev/docs?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
 for field-level details.
+
+### Changed in 0.127.0
+
+- **New namespace** (sync and async), 3 endpoints: `dell` (Dell:
+  search, product, deals; 1 credit each). Dell's own online store in
+  seven markets: `country` `us` (USD), `ca` (CAD), `gb` (GBP; `uk`
+  accepted), `de` (EUR, German), `fr` (EUR, French), `au` (AUD) and
+  `jp` (JPY, Japanese), each its own store. `search` gives 12 items a
+  page (pages 1 to 50) in Dell's relevance order or by price, narrowed
+  by Dell's own filters, with Dell's total and every filter with its
+  count; each item with its price, compare price with Dell's own label
+  and the saving Dell shows, stock state, deal flag, key specs and
+  promo text. `product` by an item's link gives a computer
+  configuration with the configurations the page shows, or an
+  accessory, monitor or other-brand item with GTIN and manufacturer
+  part number, plus tech specs, rating and the newest reviews the page
+  carries (no reviewer names). `deals` reads one of Dell's US deals
+  pages, up to 36 items. Prices as shown by Dell. The request timeout
+  is raised to at least 60s on every `dell` endpoint.
+- No other method changed.
 
 ### Changed in 0.126.0
 

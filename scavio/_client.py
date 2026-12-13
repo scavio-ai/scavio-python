@@ -83,6 +83,7 @@ from ._namespaces_sync import (
     _DafitiNamespace,
     _DartyNamespace,
     _DecathlonNamespace,
+    _DellNamespace,
     _DepopNamespace,
     _DermstoreNamespace,
     _DicksNamespace,
@@ -663,6 +664,7 @@ class ScavioClient:
         self.ugg = _UggNamespace(self)
         self.revolve = _RevolveNamespace(self)
         self.asus = _AsusNamespace(self)
+        self.dell = _DellNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

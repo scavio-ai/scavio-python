@@ -34239,3 +34239,302 @@ def test_asus_docstrings_state_the_credits(module, monkeypatch):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
         assert (ASUS_TIME_LISTING if method == "category" else ASUS_TIME) in doc, method
+
+
+# --- 2026-12-13: dell (Dell, Dell's own online store; us, ca, gb, de, fr, au, jp) ---
+
+DELL = ("search", "product", "deals")
+# The backend TIME const, one for every endpoint.
+DELL_TIME = "Usually 4 to 15 s; allow 60 s."
+DELL_FLOOR = 60.0
+DELL_COUNTRY = 'Optional[Literal["us", "ca", "gb", "uk", "de", "fr", "au", "jp"]]'
+
+
+def _dell_block_network(monkeypatch):
+    """No Dell test may reach the network: any request that is not expected fails the test."""
+
+    def no_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    async def no_async_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    monkeypatch.setattr("scavio._client.sync_request", no_network)
+    monkeypatch.setattr("scavio._async_client.async_request", no_async_network)
+
+
+def _dell_record(monkeypatch):
+    """Record (path, body, timeout) of every request, sync and async, without sending it."""
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    return seen
+
+
+def test_dell_paths_credits_timeouts(monkeypatch):
+    """Every endpoint: path, 1 credit, the 60 s timeout floor, normal retries, descriptive copy."""
+    _dell_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "dell"}
+    assert sorted(eps) == sorted(DELL)
+    for method, ep in eps.items():
+        assert ep.key == f"dell_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/dell/{method}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == DELL_FLOOR, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        assert tuple(ep.one_of) == (), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|track\w*|monitoring|resale|resell\w*|flip\w*|"
+            r"browser|official|affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|upstream|"
+            r"mining|timeout|largest|restock\w*|drops?|third-party|suggestions?|breach\w*|"
+            r"lawsuits?|protection|blocked|press\w*|clicks?|savings? of|you save|benchmark\w*|"
+            r"comparisons?|compare prices|alienware|units left|reviewer names? (is|are) returned)\b"
+        )
+        assert not re.search(banned, text), ep.key
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert "failed calls and refused inputs are not charged; a not-found is charged" in text
+        # the backend TIME const, verbatim, once per endpoint
+        assert ep.summary.count(DELL_TIME) == 1, method
+        assert (
+            "Prices are as shown by Dell: the price asked now and, when Dell shows one, the "
+            "struck-through compare price with Dell's own label for it (Estimated Value in the US "
+            "store) and the saving Dell shows. Savings are never computed." in ep.summary
+        ), method
+        if method != "deals":
+            assert (
+                "Markets: us (USD), ca (CAD), gb (GBP), de (EUR, German store), fr (EUR, French "
+                "store), au (AUD) and jp (JPY, Japanese store), each in its own currency and "
+                "language." in ep.summary
+            ), method
+            # country: the seven DELL_COUNTRIES, uk accepted for gb
+            country = {p.name: p for p in ep.params}["country"]
+            assert country.annotation == DELL_COUNTRY
+            assert country.doc == (
+                "One of us, ca, gb, de, fr, au, jp (default us). uk is accepted for gb."
+            )
+    item_fields = (
+        "items [{id, name, url, model_code, image, price, compare_price, compare_price_label, "
+        "savings, savings_percent, price_excluding_tax, tax_note, availability, deal, rating, "
+        "review_count, specs [{name, value}], promo}]"
+    )
+    search = eps["search"].summary
+    # DELL_PAGE_SIZE 12 in the backend
+    assert search.startswith("One page of Dell's own store search (12 items): ")
+    assert (
+        "Returns store, country, currency, query, sort, filters, page, page_size, pages, total, "
+        f"count, no_match, {item_fields}, facets [{{id, name, values [{{id, name, count, "
+        "selected}]}], sorts, notes." in search
+    )
+    assert "Words Dell matches nothing for answer no_match true with no items." in search
+    assert "total is Dell's own figure for the words and filters and can differ" in search
+    product = eps["product"].summary
+    assert product.startswith("One Dell product page by its link (items[].url of search or deals)")
+    assert (
+        "Returns store, country, currency, id, kind, name, brand, model, model_code, "
+        "manufacturer_part_number, gtin, url, category, price, compare_price, "
+        "compare_price_label, savings, availability, stock_status, hot_deal, "
+        "configurations_offered, configurations [{id, url, price, compare_price, "
+        "compare_price_label, savings, deal, promo, specs, selected}], rating, rating_count, "
+        "review_count, reviews [{title, text, rating, date, verified_buyer}], tech_specs "
+        "[{group, name, value}], images, notes." in product
+    )
+    assert "(no reviewer names)" in product
+    assert "a country that differs from the link's is refused." in product
+    assert (
+        "A configuration Dell no longer offers, or an item it does not list, is a charged 404."
+        in product
+    )
+    deals = eps["deals"].summary
+    assert (
+        "(the deals home or laptop, desktop, gaming PC, monitor, PC accessory or business "
+        "deals; up to 36)" in deals
+    )
+    assert "Markets: us (USD); any other country is refused." in deals
+    assert (
+        f"Returns store, country, currency, category, title, total, count, {item_fields}, "
+        "notes." in deals
+    )
+    assert not any(ep.method in ("category", "reviews", "suggestions") for ep in eps.values())
+
+
+def test_dell_params(monkeypatch):
+    _dell_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "dell"}
+    want = {
+        "search": {
+            "query": "str",
+            "sort": 'Optional[Literal["relevance", "price_asc", "price_desc"]]',
+            "filters": "Optional[Union[str, list[str]]]",
+            "page": "Optional[int]",
+            "country": DELL_COUNTRY,
+        },
+        "product": {"url": "str", "country": DELL_COUNTRY},
+        "deals": {
+            "category": (
+                'Optional[Literal["all", "laptop-deals", "desktop-deals", "gaming-pc-deals", '
+                '"monitor-deals", "pc-accessories-deals", "business-deals"]]'
+            ),
+            "country": 'Optional[Literal["us"]]',
+        },
+    }
+    required = {"search": ["query"], "product": ["url"]}
+    assert set(want) == set(DELL)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert all(p.wire_field == p.name for p in ep.params), method
+        assert [p.name for p in ep.required_params] == required.get(method, []), method
+        assert [p.name for p in ep.positional_optional_params] == [], method
+    docs = {(m, p.name): p.doc for m, ep in eps.items() for p in ep.params}
+    # DELL_SORTS, DELL_PAGE_SIZE 12, DELL_MAX_PAGE 50, DELL_MAX_FILTERS 10 and DELL_DEAL_CATEGORIES
+    assert docs[("search", "sort")] == (
+        "One of relevance, price_asc, price_desc (default relevance): the sorts of Dell's own "
+        "Sort By menu."
+    )
+    assert docs[("search", "page")] == "Page of 12 items, 1 to 50 (default 1)."
+    assert docs[("search", "filters")].startswith(
+        "Up to 10 refinement ids as facets[].values[].id lists them (a list or comma-separated)"
+    )
+    assert docs[("search", "query")].startswith("Search words, as typed in Dell's own store search")
+    assert "The market is read from the link." in docs[("product", "url")]
+    assert ".../spd/<model>/<configuration>" in docs[("product", "url")]
+    assert docs[("deals", "category")].startswith(
+        "One of all, laptop-deals, desktop-deals, gaming-pc-deals, monitor-deals, "
+        "pc-accessories-deals, business-deals (default all, Dell's deals home)"
+    )
+    assert docs[("deals", "country")] == "us (the only market offered for deals)."
+
+
+def test_dell_has_its_own_namespace(monkeypatch):
+    _dell_block_network(monkeypatch)
+    client = ScavioClient(api_key="sk_test")
+    aclient = AsyncScavioClient(api_key="sk_test")
+    assert type(client.dell).__name__ == "_DellNamespace"
+    assert type(aclient.dell).__name__ == "_AsyncDellNamespace"
+    assert not hasattr(client.dell, "category")
+    assert not hasattr(client.dell, "reviews")
+    # `dell` is a fresh attribute: no client method or other namespace uses the name
+    for cls in (ScavioClient, AsyncScavioClient):
+        for base in cls.__mro__:
+            assert "dell" not in vars(base), base
+    assert sum(1 for ep in ENDPOINTS.values() if ep.key.startswith("dell_")) == len(DELL)
+    for ep in ENDPOINTS.values():
+        if ep.namespace != "dell":
+            assert not ep.path.startswith("/api/v1/dell/"), ep.key
+
+
+DELL_PRODUCT = (
+    "https://www.dell.com/en-us/shop/laptop-computers/spd/dell16laptopdc16250/dc16250_fixed_16"
+)
+DELL_ACCESSORY = "https://www.dell.com/en-us/shop/monitors/apd/dell-24-monitor-se2426h/se2426h/-"
+DELL_WIRE = [
+    ("search", ("laptop",), {}, {"query": "laptop"}),
+    (
+        "search",
+        ("laptop",),
+        {
+            "sort": "price_asc",
+            "filters": ["xps-product-line", "16-gb-memory"],
+            "page": 2,
+            "country": "us",
+        },
+        {
+            "query": "laptop",
+            "sort": "price_asc",
+            "filters": ["xps-product-line", "16-gb-memory"],
+            "page": 2,
+            "country": "us",
+        },
+    ),
+    (
+        "search",
+        ("monitor",),
+        {"filters": "1001-3000-price", "country": "uk"},
+        {"query": "monitor", "filters": "1001-3000-price", "country": "uk"},
+    ),
+    ("search", ("laptop",), {"country": "jp"}, {"query": "laptop", "country": "jp"}),
+    ("product", (DELL_PRODUCT,), {}, {"url": DELL_PRODUCT}),
+    ("product", (DELL_ACCESSORY,), {"country": "us"}, {"url": DELL_ACCESSORY, "country": "us"}),
+    ("deals", (), {}, {}),
+    (
+        "deals",
+        (),
+        {"category": "laptop-deals", "country": "us"},
+        {"category": "laptop-deals", "country": "us"},
+    ),
+]
+
+
+def test_dell_every_endpoint_has_a_wire_case(monkeypatch):
+    _dell_block_network(monkeypatch)
+    assert {row[0] for row in DELL_WIRE} == set(DELL)
+
+
+@pytest.mark.parametrize("own", [None, 10.0, 100.0, 300.0])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), DELL_WIRE)
+def test_dell_wire(method, args, kwargs, body, own, monkeypatch):
+    """Body on the wire, sync and async; the floor raises a shorter timeout, never lowers one."""
+    import asyncio
+
+    seen = _dell_record(monkeypatch)
+    config = {} if own is None else {"timeout": own}
+    sent = max(DELL_FLOOR, own) if own is not None else DELL_FLOOR
+    getattr(ScavioClient(api_key="sk_test", **config).dell, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.dell, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/dell/{method}", body, sent)] * 2
+
+
+def test_dell_unknown_keyword_is_sent_as_is(monkeypatch):
+    """An unknown keyword is a wire field: the transport is patched, nothing leaves the machine."""
+    seen = _dell_record(monkeypatch)
+    ScavioClient(api_key="sk_test").dell.product(DELL_PRODUCT, variant="x")
+    assert seen == [("/api/v1/dell/product", {"url": DELL_PRODUCT, "variant": "x"}, 60.0)]
+
+
+def test_dell_signatures(monkeypatch):
+    _dell_block_network(monkeypatch)
+    dell = ScavioClient(api_key="sk_test").dell
+    with pytest.raises(TypeError):
+        dell.search()  # query is required
+    with pytest.raises(TypeError):
+        dell.search("laptop", "price_asc")  # sort is keyword-only
+    with pytest.raises(TypeError):
+        dell.product()  # url is required
+    with pytest.raises(TypeError):
+        dell.product(DELL_PRODUCT, "us")  # country is keyword-only
+    with pytest.raises(TypeError):
+        dell.deals("laptop-deals")  # category is keyword-only
+    names = lambda fn: [n for n in inspect.signature(fn).parameters if n != "extra"]  # noqa: E731
+    assert names(dell.search) == ["query", "sort", "filters", "page", "country"]
+    assert names(dell.product) == ["url", "country"]
+    assert names(dell.deals) == ["category", "country"]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_dell_docstrings_state_the_credits(module, monkeypatch):
+    import importlib
+
+    _dell_block_network(monkeypatch)
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_DellNamespace", None) or mod._AsyncDellNamespace
+    for method in DELL:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert DELL_TIME in doc, method

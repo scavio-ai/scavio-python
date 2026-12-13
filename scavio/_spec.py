@@ -80367,6 +80367,160 @@ _ASUS_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-13: Dell (Dell's own online store; us, ca, gb, de, fr, au, jp) ======
+# From backend src/routes/dell.ts (each OpenAPI description is the summary and each schema field description the
+# param doc; the credit sentence is the generated one), the backend Dell input module (input rules and limits:
+# DELL_COUNTRIES us / ca / gb / de / fr / au / jp, us the default, uk accepted for gb; DELL_SORTS relevance /
+# price_asc / price_desc, relevance the default; DELL_PAGE_SIZE 12, DELL_MAX_PAGE 50; DELL_MAX_FILTERS 10 refinement
+# ids, a list or comma-separated; a product url must be a Dell store product page (.../spd/<model>/<configuration> or
+# .../apd/...), its market is read from the link and a country that differs from the link's is refused;
+# DELL_DEAL_CATEGORIES all / laptop-deals / desktop-deals / gaming-pc-deals / monitor-deals / pc-accessories-deals /
+# business-deals, all the default, and deals is offered for the us store only: any other country is a refused input)
+# and src/lib/credit-costs.ts: 1 credit per call on every endpoint. search needs query and product needs url (both
+# positional). One backend time const: TIME "Usually 4 to 15 s; allow 60 s." (every endpoint: floor 60 s). The
+# module prefix is _DELL_ (no other name in the spec starts with it).
+
+_DELL_SITE = "Scavio fetches the public page on request."
+_DELL_MARKETS = (
+    "Markets: us (USD), ca (CAD), gb (GBP), de (EUR, German store), fr (EUR, French store), "
+    "au (AUD) and jp (JPY, Japanese store), each in its own currency and language."
+)
+_DELL_CREDITS = "Failed calls and refused inputs are not charged; a not-found is charged."
+_DELL_TIME = "Usually 4 to 15 s; allow 60 s."
+_DELL_PRICES = (
+    "Prices are as shown by Dell: the price asked now and, when Dell shows one, the "
+    "struck-through compare price with Dell's own label for it (Estimated Value in the US "
+    "store) and the saving Dell shows. Savings are never computed."
+)
+_DELL_ITEM_FIELDS = (
+    "items [{id, name, url, model_code, image, price, compare_price, compare_price_label, "
+    "savings, savings_percent, price_excluding_tax, tax_note, availability, deal, rating, "
+    "review_count, specs [{name, value}], promo}]"
+)
+_DELL_COUNTRY = _lit(
+    "country",
+    ("us", "ca", "gb", "uk", "de", "fr", "au", "jp"),
+    "One of us, ca, gb, de, fr, au, jp (default us). uk is accepted for gb.",
+)
+
+_DELL_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="dell_search",
+        namespace="dell",
+        method="search",
+        http="POST",
+        path="/api/v1/dell/search",
+        summary=(
+            "One page of Dell's own store search (12 items): Dell computers, monitors, "
+            "accessories and the other brands Dell sells, in Dell's relevance order or by price, "
+            "narrowed by Dell's own filters, with Dell's total and every filter of the page with "
+            f"its count. {_DELL_MARKETS} {_DELL_SITE} Returns store, country, currency, query, "
+            "sort, filters, page, page_size, pages, total, count, no_match, "
+            f"{_DELL_ITEM_FIELDS}, facets [{{id, name, values [{{id, name, count, selected}}]}}], "
+            f"sorts, notes. {_DELL_PRICES} Words Dell matches nothing for answer no_match true "
+            "with no items. total is Dell's own figure for the words and filters and can differ "
+            "from one page to the next. Systems appear once per configuration (id is the "
+            "configuration); send an item's url to product for its full page. price is null when "
+            f"Dell shows no price for an item. {_DELL_TIME} {_DELL_CREDITS}"
+        ),
+        params=(
+            _req(
+                "query",
+                "Search words, as typed in Dell's own store search (e.g. laptop, monitor, docking "
+                "station).",
+            ),
+            _lit(
+                "sort",
+                ("relevance", "price_asc", "price_desc"),
+                "One of relevance, price_asc, price_desc (default relevance): the sorts of Dell's "
+                "own Sort By menu.",
+            ),
+            _str_or_list(
+                "filters",
+                "Up to 10 refinement ids as facets[].values[].id lists them (a list or "
+                "comma-separated), e.g. xps-product-line, 16-gb-memory, 1001-3000-price.",
+            ),
+            _int("page", "Page of 12 items, 1 to 50 (default 1)."),
+            _DELL_COUNTRY,
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="dell_product",
+        namespace="dell",
+        method="product",
+        http="POST",
+        path="/api/v1/dell/product",
+        summary=(
+            "One Dell product page by its link (items[].url of search or deals): a computer "
+            "configuration with the configurations the page shows (price, compare price, "
+            "savings, spec lines) and the number of configurations Dell offers for the model, or "
+            "an accessory, monitor or other-brand item with GTIN and manufacturer part number; "
+            "plus price, stock state, tech specs, rating and the newest reviews the page carries "
+            f"(no reviewer names). {_DELL_MARKETS} {_DELL_SITE} Returns store, country, "
+            "currency, id, kind, name, brand, model, model_code, manufacturer_part_number, gtin, "
+            "url, category, price, compare_price, compare_price_label, savings, availability, "
+            "stock_status, hot_deal, configurations_offered, configurations [{id, url, price, "
+            "compare_price, compare_price_label, savings, deal, promo, specs, selected}], rating, "
+            "rating_count, review_count, reviews [{title, text, rating, date, verified_buyer}], "
+            f"tech_specs [{{group, name, value}}], images, notes. {_DELL_PRICES} The market is "
+            "read from the link; a country that differs from the link's is refused. reviews are "
+            "the newest the page itself carries (up to 10). A configuration Dell no longer "
+            f"offers, or an item it does not list, is a charged 404. {_DELL_TIME} "
+            f"{_DELL_CREDITS}"
+        ),
+        params=(
+            _req(
+                "url",
+                "A Dell product page link as items[].url of search or deals gives it: a computer "
+                "configuration (.../spd/<model>/<configuration>) or an accessory, monitor or "
+                "other-brand item (.../apd/<name>/<id>/...). The market is read from the link.",
+            ),
+            _DELL_COUNTRY,
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="dell_deals",
+        namespace="dell",
+        method="deals",
+        http="POST",
+        path="/api/v1/dell/deals",
+        summary=(
+            "The items of one of Dell's own deals pages (the deals home or laptop, desktop, "
+            "gaming PC, monitor, PC accessory or business deals; up to 36) in Dell's order, with "
+            "the same item fields as search. Markets: us (USD); any other country is refused. "
+            f"{_DELL_SITE} Returns store, country, currency, category, title, total, count, "
+            f"{_DELL_ITEM_FIELDS}, notes. {_DELL_PRICES} total is Dell's own count for the page "
+            "and can be higher than the items listed. price is null when Dell shows no price for "
+            f"an item. {_DELL_TIME} {_DELL_CREDITS}"
+        ),
+        params=(
+            _lit(
+                "category",
+                (
+                    "all",
+                    "laptop-deals",
+                    "desktop-deals",
+                    "gaming-pc-deals",
+                    "monitor-deals",
+                    "pc-accessories-deals",
+                    "business-deals",
+                ),
+                "One of all, laptop-deals, desktop-deals, gaming-pc-deals, monitor-deals, "
+                "pc-accessories-deals, business-deals (default all, Dell's deals home): the pages "
+                "of Dell's own deals menu.",
+            ),
+            _lit("country", ("us",), "us (the only market offered for deals)."),
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -98113,6 +98267,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_UGG_ENDPOINTS,
     *_REVOLVE_ENDPOINTS,
     *_ASUS_ENDPOINTS,
+    *_DELL_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -105224,6 +105379,7 @@ NAMESPACES: tuple[str, ...] = (
     "ugg",
     "revolve",
     "asus",
+    "dell",
 )
 
 

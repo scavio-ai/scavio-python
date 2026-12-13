@@ -306,6 +306,7 @@ __all__ = [
     "_UggNamespace",
     "_RevolveNamespace",
     "_AsusNamespace",
+    "_DellNamespace",
 ]
 
 class _GoogleNamespace:
@@ -54286,3 +54287,69 @@ class _AsusNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("asus_product", {"url": url, "slug": slug, "country": country}, extra)
+
+class _DellNamespace:
+    """Dell (Dell's own online store: laptops, desktops, monitors, accessories and the other brands Dell sells): search, product and deals endpoints; store search, 12 items a page (pages 1 to 50) in Dell's relevance order or by price, narrowed by Dell's own filters, with Dell's total and every filter with its count, each item with its price, compare price with Dell's own label and the saving Dell shows, stock state, deal flag, key specs and promo text; one product page with its configurations or GTIN and manufacturer part number, tech specs, rating and the newest reviews the page carries (no reviewer names); one of Dell's US deals pages, up to 36 items. Markets us, ca, gb, de, fr, au and jp, each in its own currency and language (deals: us only); prices as shown by Dell. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc"]] = None,
+        filters: Optional[Union[str, list[str]]] = None,
+        page: Optional[int] = None,
+        country: Optional[Literal["us", "ca", "gb", "uk", "de", "fr", "au", "jp"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One page of Dell's own store search (12 items): Dell computers, monitors, accessories and the other brands Dell sells, in Dell's relevance order or by price, narrowed by Dell's own filters, with Dell's total and every filter of the page with its count. Markets: us (USD), ca (CAD), gb (GBP), de (EUR, German store), fr (EUR, French store), au (AUD) and jp (JPY, Japanese store), each in its own currency and language. Scavio fetches the public page on request. Returns store, country, currency, query, sort, filters, page, page_size, pages, total, count, no_match, items [{id, name, url, model_code, image, price, compare_price, compare_price_label, savings, savings_percent, price_excluding_tax, tax_note, availability, deal, rating, review_count, specs [{name, value}], promo}], facets [{id, name, values [{id, name, count, selected}]}], sorts, notes. Prices are as shown by Dell: the price asked now and, when Dell shows one, the struck-through compare price with Dell's own label for it (Estimated Value in the US store) and the saving Dell shows. Savings are never computed. Words Dell matches nothing for answer no_match true with no items. total is Dell's own figure for the words and filters and can differ from one page to the next. Systems appear once per configuration (id is the configuration); send an item's url to product for its full page. price is null when Dell shows no price for an item. Usually 4 to 15 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search words, as typed in Dell's own store search (e.g. laptop, monitor, docking station).
+            sort: One of relevance, price_asc, price_desc (default relevance): the sorts of Dell's own Sort By menu.
+            filters: Up to 10 refinement ids as facets[].values[].id lists them (a list or comma-separated), e.g. xps-product-line, 16-gb-memory, 1001-3000-price.
+            page: Page of 12 items, 1 to 50 (default 1).
+            country: One of us, ca, gb, de, fr, au, jp (default us). uk is accepted for gb.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("dell_search", {"query": query, "sort": sort, "filters": filters, "page": page, "country": country}, extra)
+
+    def product(
+        self,
+        url: str,
+        *,
+        country: Optional[Literal["us", "ca", "gb", "uk", "de", "fr", "au", "jp"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Dell product page by its link (items[].url of search or deals): a computer configuration with the configurations the page shows (price, compare price, savings, spec lines) and the number of configurations Dell offers for the model, or an accessory, monitor or other-brand item with GTIN and manufacturer part number; plus price, stock state, tech specs, rating and the newest reviews the page carries (no reviewer names). Markets: us (USD), ca (CAD), gb (GBP), de (EUR, German store), fr (EUR, French store), au (AUD) and jp (JPY, Japanese store), each in its own currency and language. Scavio fetches the public page on request. Returns store, country, currency, id, kind, name, brand, model, model_code, manufacturer_part_number, gtin, url, category, price, compare_price, compare_price_label, savings, availability, stock_status, hot_deal, configurations_offered, configurations [{id, url, price, compare_price, compare_price_label, savings, deal, promo, specs, selected}], rating, rating_count, review_count, reviews [{title, text, rating, date, verified_buyer}], tech_specs [{group, name, value}], images, notes. Prices are as shown by Dell: the price asked now and, when Dell shows one, the struck-through compare price with Dell's own label for it (Estimated Value in the US store) and the saving Dell shows. Savings are never computed. The market is read from the link; a country that differs from the link's is refused. reviews are the newest the page itself carries (up to 10). A configuration Dell no longer offers, or an item it does not list, is a charged 404. Usually 4 to 15 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A Dell product page link as items[].url of search or deals gives it: a computer configuration (.../spd/<model>/<configuration>) or an accessory, monitor or other-brand item (.../apd/<name>/<id>/...). The market is read from the link.
+            country: One of us, ca, gb, de, fr, au, jp (default us). uk is accepted for gb.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("dell_product", {"url": url, "country": country}, extra)
+
+    def deals(
+        self,
+        *,
+        category: Optional[Literal["all", "laptop-deals", "desktop-deals", "gaming-pc-deals", "monitor-deals", "pc-accessories-deals", "business-deals"]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The items of one of Dell's own deals pages (the deals home or laptop, desktop, gaming PC, monitor, PC accessory or business deals; up to 36) in Dell's order, with the same item fields as search. Markets: us (USD); any other country is refused. Scavio fetches the public page on request. Returns store, country, currency, category, title, total, count, items [{id, name, url, model_code, image, price, compare_price, compare_price_label, savings, savings_percent, price_excluding_tax, tax_note, availability, deal, rating, review_count, specs [{name, value}], promo}], notes. Prices are as shown by Dell: the price asked now and, when Dell shows one, the struck-through compare price with Dell's own label for it (Estimated Value in the US store) and the saving Dell shows. Savings are never computed. total is Dell's own count for the page and can be higher than the items listed. price is null when Dell shows no price for an item. Usually 4 to 15 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: One of all, laptop-deals, desktop-deals, gaming-pc-deals, monitor-deals, pc-accessories-deals, business-deals (default all, Dell's deals home): the pages of Dell's own deals menu.
+            country: us (the only market offered for deals).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("dell_deals", {"category": category, "country": country}, extra)
