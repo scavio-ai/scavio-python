@@ -325,6 +325,7 @@ __all__ = [
     "_AsyncTheworksNamespace",
     "_AsyncVidaxlNamespace",
     "_AsyncHmvNamespace",
+    "_AsyncCostwayNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -55644,3 +55645,51 @@ class _AsyncHmvNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("hmv_product", {"url": url, "path": path}, extra)
+
+class _AsyncCostwayNamespace:
+    """Costway (costway.com and costway.ca, the online home, furniture, appliance, outdoor and baby store): search and product endpoints; one page of items for keywords (48 a page on costway.com, 36 on costway.ca, up to 200 pages), sorted by relevance, price, rating or best sellers, with each item's name, price, the compare figure and saving line as printed, tags, offer and stock lines, delivery flags and review count; one item by link or page name with sku, brand, the price as shown, coupon line, availability, rating, shipping and return terms, options, the Specifications table and the category path. Review texts are not returned. Two markets: us (costway.com, USD, the default) and ca (costway.ca, CAD), each with its own listings and prices. Savings are never computed. 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: str,
+        *,
+        page: Optional[int] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc", "rating", "best_sellers"]] = None,
+        country: Optional[Literal["us", "ca"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search Costway by keywords (sofa, office chair, mini fridge, patio set): every item the results page lists (48 a page on costway.com, 36 on costway.ca) with its name, price, the compare figure and saving line where the card prints them, its tags (Clearance, New Arrivals, Bestseller), the offer line, the stock line as shown (low stock, out of stock), the "sold recently" line, free shipping and 2-Day Delivery flags, colour and size counts and the review count, sorted by relevance, price, rating or best sellers. Costway (the online home, furniture, appliance and outdoor store): costway.com for the United States, prices in USD, and costway.ca for Canada, prices in CAD. Scavio fetches the public page on request. Returns store, country, currency, site, query, url, page, per_page, sort, pages, count, has_next_page, items [{name, url, price, compare_price, compare_label, save_text, tags, offer_text, limited_time_offer, stock_label, sold_recently, free_shipping, two_day_delivery, colors_shown, sizes_label, review_count}], notes. Prices are as shown on Costway: the price, the compare figure the site prints next to it ("Comp. Value" on costway.com) and the saving line as printed. Savings are never computed. A search that matches nothing is an empty answer (charged); a page past the last is a charged 404. Usually 2 to 9 s; allow 45 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, as typed in the site's search box: a kind of item, a room, a material or a product name (e.g. office chair; up to 150 characters).
+            page: 1 (the default) to 200; 48 items a page on costway.com, 36 on costway.ca.
+            sort: One of relevance, price_asc, price_desc, rating, best_sellers (default relevance, the site's own order).
+            country: us (the default: costway.com, prices in USD) or ca (costway.ca, prices in CAD).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("costway_search", {"query": query, "page": page, "sort": sort, "country": country}, extra)
+
+    async def product(
+        self,
+        url: Optional[str] = None,
+        *,
+        path: Optional[str] = None,
+        country: Optional[Literal["us", "ca"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Costway item by link or page name: name, sku, item number, brand, the price, compare figure and saving line as shown, the sale label (e.g. Clearance), the coupon line, availability, rating and review count, shipping terms (free shipping, handling and transit days) and return terms, the option selectors (colour, set or size) with the values offered, the Specifications table (dimensions, materials, weight capacity, package contents), the category path and the main image. Costway (the online home, furniture, appliance and outdoor store): costway.com for the United States, prices in USD, and costway.ca for Canada, prices in CAD. Scavio fetches the public page on request. Returns store, country, currency, site, name, url, sku, item_no, brand, price, compare_price, compare_label, save_text, sale_label, limited_time_offer, coupon {text, code}, availability, rating, review_count, shipping {free, ships_to, handling_days {min, max}, transit_days {min, max}}, returns {days, free, by_mail}, options [{name, selected, values [{label, selected, available}]}], specifications [{name, value}], categories [{name, url}], image, notes. Prices are as shown on Costway: the price, the compare figure the site prints next to it ("Comp. Value" on costway.com) and the saving line as printed. Savings are never computed. Review texts are not returned. An unknown item is a charged 404. Usually 2 to 9 s; allow 45 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A Costway product link as items[].url gives it (costway.com or costway.ca; the link sets the market), e.g. https://www.costway.com/criss-cross-home-office-chair-with-airbag-lumbar-support.html. Send url or path.
+            path: The product link's page name (<name>.html), with country, e.g. criss-cross-home-office-chair-with-airbag-lumbar-support.html. Send url or path.
+            country: us (the default: costway.com, prices in USD) or ca (costway.ca, prices in CAD). A Costway link sets it by itself; a different country beside a link is refused.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("costway_product", {"url": url, "path": path, "country": country}, extra)

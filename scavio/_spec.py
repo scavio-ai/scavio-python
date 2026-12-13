@@ -83664,6 +83664,128 @@ _HMV_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-13: Costway (online home, furniture, appliance and outdoor store) ======
+# From backend src/routes/costway.ts (each OpenAPI description is the summary and each schema field description the
+# param doc; the credit sentence is the generated one), the backend Costway input module (two markets: us, the
+# default, costway.com in USD, and ca, costway.ca in CAD; search takes query (up to 150 characters, a word or a
+# number), page 1 to 200 (COSTWAY_MAX_PAGE) at 48 a page on costway.com and 36 on costway.ca, sorts COSTWAY_SORTS
+# (default relevance = the site's own order); no filters; product takes exactly one of url (a costway.com or
+# costway.ca product link, which sets the market; a different country beside it is refused) or path (the page
+# name, <name>.html, with country)), the service notes (prices as shown, the compare figure and the saving line as
+# printed, savings never computed; review texts are not returned) and src/lib/credit-costs.ts: 1 credit per call on
+# every endpoint and market. search needs query (positional); product takes url (positional) or path. One backend
+# time const: TIME "Usually 2 to 9 s; allow 45 s." (every endpoint: floor 45 s). The module prefix is _COSTWAY_
+# (no other name in the spec starts with it).
+
+_COSTWAY_SITE = "Scavio fetches the public page on request."
+_COSTWAY_STORE = (
+    "Costway (the online home, furniture, appliance and outdoor store): costway.com for the United "
+    "States, prices in USD, and costway.ca for Canada, prices in CAD."
+)
+_COSTWAY_CREDITS = "Failed calls and refused inputs are not charged; a not-found is charged."
+_COSTWAY_TIME = "Usually 2 to 9 s; allow 45 s."
+_COSTWAY_PRICES = (
+    "Prices are as shown on Costway: the price, the compare figure the site prints next to it "
+    '("Comp. Value" on costway.com) and the saving line as printed. Savings are never computed.'
+)
+_COSTWAY_ITEM_FIELDS = (
+    "items [{name, url, price, compare_price, compare_label, save_text, tags, offer_text, "
+    "limited_time_offer, stock_label, sold_recently, free_shipping, two_day_delivery, "
+    "colors_shown, sizes_label, review_count}]"
+)
+_COSTWAY_COUNTRIES = ("us", "ca")
+_COSTWAY_COUNTRY_DOC = "us (the default: costway.com, prices in USD) or ca (costway.ca, prices in CAD)."
+_COSTWAY_SORTS = ("relevance", "price_asc", "price_desc", "rating", "best_sellers")
+
+_COSTWAY_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="costway_search",
+        namespace="costway",
+        method="search",
+        http="POST",
+        path="/api/v1/costway/search",
+        summary=(
+            "Search Costway by keywords (sofa, office chair, mini fridge, patio set): every item the "
+            "results page lists (48 a page on costway.com, 36 on costway.ca) with its name, price, "
+            "the compare figure and saving line where the card prints them, its tags (Clearance, New "
+            "Arrivals, Bestseller), the offer line, the stock line as shown (low stock, out of "
+            'stock), the "sold recently" line, free shipping and 2-Day Delivery flags, colour and '
+            "size counts and the review count, sorted by relevance, price, rating or best sellers. "
+            f"{_COSTWAY_STORE} {_COSTWAY_SITE} Returns store, country, currency, site, query, url, "
+            f"page, per_page, sort, pages, count, has_next_page, {_COSTWAY_ITEM_FIELDS}, notes. "
+            f"{_COSTWAY_PRICES} A search that matches nothing is an empty answer (charged); a page "
+            f"past the last is a charged 404. {_COSTWAY_TIME} {_COSTWAY_CREDITS}"
+        ),
+        params=(
+            _req(
+                "query",
+                "Keywords, as typed in the site's search box: a kind of item, a room, a material or "
+                "a product name (e.g. office chair; up to 150 characters).",
+            ),
+            _int("page", "1 (the default) to 200; 48 items a page on costway.com, 36 on costway.ca."),
+            _lit(
+                "sort",
+                _COSTWAY_SORTS,
+                "One of relevance, price_asc, price_desc, rating, best_sellers (default relevance, "
+                "the site's own order).",
+            ),
+            _lit("country", _COSTWAY_COUNTRIES, _COSTWAY_COUNTRY_DOC),
+        ),
+        credits=1,
+        min_timeout=45.0,
+    ),
+    Endpoint(
+        key="costway_product",
+        namespace="costway",
+        method="product",
+        http="POST",
+        path="/api/v1/costway/product",
+        summary=(
+            "One Costway item by link or page name: name, sku, item number, brand, the price, "
+            "compare figure and saving line as shown, the sale label (e.g. Clearance), the coupon "
+            "line, availability, rating and review count, shipping terms (free shipping, handling "
+            "and transit days) and return terms, the option selectors (colour, set or size) with the "
+            "values offered, the Specifications table (dimensions, materials, weight capacity, "
+            f"package contents), the category path and the main image. {_COSTWAY_STORE} "
+            f"{_COSTWAY_SITE} Returns store, country, currency, site, name, url, sku, item_no, "
+            "brand, price, compare_price, compare_label, save_text, sale_label, limited_time_offer, "
+            "coupon {text, code}, availability, rating, review_count, shipping {free, ships_to, "
+            "handling_days {min, max}, transit_days {min, max}}, returns {days, free, by_mail}, "
+            "options [{name, selected, values [{label, selected, available}]}], specifications "
+            "[{name, value}], categories [{name, url}], image, notes. "
+            f"{_COSTWAY_PRICES} Review texts are not returned. An unknown item is a charged 404. "
+            f"{_COSTWAY_TIME} {_COSTWAY_CREDITS}"
+        ),
+        params=(
+            Param(
+                "url",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A Costway product link as items[].url gives it (costway.com or costway.ca; the "
+                    "link sets the market), e.g. https://www.costway.com/criss-cross-home-office-"
+                    "chair-with-airbag-lumbar-support.html. Send url or path."
+                ),
+            ),
+            _str(
+                "path",
+                "The product link's page name (<name>.html), with country, e.g. "
+                "criss-cross-home-office-chair-with-airbag-lumbar-support.html. Send url or path.",
+            ),
+            _lit(
+                "country",
+                _COSTWAY_COUNTRIES,
+                f"{_COSTWAY_COUNTRY_DOC} A Costway link sets it by itself; a different country "
+                "beside a link is refused.",
+            ),
+        ),
+        one_of=(("url", "path"),),
+        credits=1,
+        min_timeout=45.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -101429,6 +101551,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_THEWORKS_ENDPOINTS,
     *_VIDAXL_ENDPOINTS,
     *_HMV_ENDPOINTS,
+    *_COSTWAY_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -108559,6 +108682,7 @@ NAMESPACES: tuple[str, ...] = (
     "theworks",
     "vidaxl",
     "hmv",
+    "costway",
 )
 
 

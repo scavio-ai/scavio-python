@@ -40792,3 +40792,301 @@ def test_hmv_docstrings_state_the_credits(module, monkeypatch):
     assert "UK music, film and pop-culture retailer" in meta
     assert "Savings are never computed." in meta
     assert "One market: the United Kingdom, prices in GBP." in meta
+
+
+# --- 2026-12-13: costway (Costway; us costway.com USD, the default, and ca costway.ca CAD) ---
+
+COSTWAY = ("search", "product")
+# The backend TIME const, one for every endpoint.
+COSTWAY_TIME = "Usually 2 to 9 s; allow 45 s."
+COSTWAY_FLOOR = 45.0
+
+
+def _costway_block_network(monkeypatch):
+    """No Costway test may reach the network: any request that is not expected fails."""
+
+    def no_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    async def no_async_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    monkeypatch.setattr("scavio._client.sync_request", no_network)
+    monkeypatch.setattr("scavio._async_client.async_request", no_async_network)
+
+
+def _costway_record(monkeypatch):
+    """Record (path, body, timeout) of every request, sync and async, without sending it."""
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    return seen
+
+
+def test_costway_paths_credits_timeouts(monkeypatch):
+    """Every endpoint: path, 1 credit, the 45 s timeout floor, normal retries, descriptive copy."""
+    _costway_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "costway"}
+    assert sorted(eps) == sorted(COSTWAY)
+    for method, ep in eps.items():
+        assert ep.key == f"costway_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/costway/{method}", ep.key
+        # COSTWAY_CREDIT_COST = 1 on every endpoint and market in the backend
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == COSTWAY_FLOOR, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        # descriptive copy (the site's terms bar building a database and competing use): the
+        # site's own prices and lines; no computed savings, no use cases, no fetching method.
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|watch|watching|watcher\w*|notif\w*|track\w*|"
+            r"monitor\w*|resale|resell\w*|flip\w*|browser|render\w*|prox(y|ies)|official|"
+            r"affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|upstream|mining|timeout|largest|"
+            r"restock\w*|drops?|lawsuits?|class action|blocked|robots?|bots?|crawl\w*|scrap\w*|"
+            r"extract\w*|savings? of|hidden|junk|unfair|benchmark\w*|comparisons?|hunt\w*|"
+            r"vendor|xhr|script|markup|conver\w*|exchange rate|automated|true price|real price|"
+            r"deep links?|filters?|facets?|uk|united kingdom)\b"
+        )
+        assert not re.search(banned, text), (ep.key, re.search(banned, text))
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert (
+            "Failed calls and refused inputs are not charged; a not-found is charged."
+            in ep.summary
+        ), ep.key
+        # the generated credit sentence replaces the route's "Credits: 1 per request."
+        assert "Credits:" not in ep.summary, ep.key
+        # the backend TIME const, verbatim, once per endpoint
+        assert ep.summary.count(COSTWAY_TIME) == 1, method
+        # the route's STORE and PRICES consts, verbatim
+        assert (
+            "Costway (the online home, furniture, appliance and outdoor store): costway.com for "
+            "the United States, prices in USD, and costway.ca for Canada, prices in CAD."
+            in ep.summary
+        ), method
+        assert (
+            "Prices are as shown on Costway: the price, the compare figure the site prints next "
+            'to it ("Comp. Value" on costway.com) and the saving line as printed. Savings are '
+            "never computed." in ep.summary
+        ), method
+        params = {p.name: p for p in ep.params}
+        # no filters, language, store, postcode, per_page or reviews on either endpoint
+        for missing in (
+            "language",
+            "filters",
+            "min_price",
+            "max_price",
+            "store_id",
+            "postcode",
+            "zip",
+            "per_page",
+            "reviews",
+            "category",
+        ):
+            assert missing not in params, (method, missing)
+        # parameter names are the wire keys
+        assert all(p.wire_field == p.name for p in ep.params), method
+    item = (
+        "items [{name, url, price, compare_price, compare_label, save_text, tags, offer_text, "
+        "limited_time_offer, stock_label, sold_recently, free_shipping, two_day_delivery, "
+        "colors_shown, sizes_label, review_count}]"
+    )
+    search = eps["search"].summary
+    assert search.startswith(
+        "Search Costway by keywords (sofa, office chair, mini fridge, patio set): every item the "
+        "results page lists (48 a page on costway.com, 36 on costway.ca) "
+    )
+    assert (
+        "Returns store, country, currency, site, query, url, page, per_page, sort, pages, count, "
+        f"has_next_page, {item}, notes." in search
+    )
+    assert (
+        "A search that matches nothing is an empty answer (charged); a page past the last is a "
+        "charged 404." in search
+    )
+    product = eps["product"].summary
+    assert product.startswith("One Costway item by link or page name: ")
+    assert (
+        "Returns store, country, currency, site, name, url, sku, item_no, brand, price, "
+        "compare_price, compare_label, save_text, sale_label, limited_time_offer, coupon {text, "
+        "code}, availability, rating, review_count, shipping {free, ships_to, handling_days {min, "
+        "max}, transit_days {min, max}}, returns {days, free, by_mail}, options [{name, selected, "
+        "values [{label, selected, available}]}], specifications [{name, value}], categories "
+        "[{name, url}], image, notes." in product
+    )
+    assert "Review texts are not returned. An unknown item is a charged 404." in product
+    assert tuple(eps["search"].one_of) == ()
+    assert [tuple(g) for g in eps["product"].one_of] == [("url", "path")]
+
+
+def test_costway_params(monkeypatch):
+    _costway_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "costway"}
+    sorts = 'Optional[Literal["relevance", "price_asc", "price_desc", "rating", "best_sellers"]]'
+    country = 'Optional[Literal["us", "ca"]]'
+    want = {
+        "search": {"query": "str", "page": "Optional[int]", "sort": sorts, "country": country},
+        "product": {"url": "Optional[str]", "path": "Optional[str]", "country": country},
+    }
+    required = {"search": ["query"]}
+    positional = {"product": ["url"]}
+    assert set(want) == set(COSTWAY)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert [p.name for p in ep.params] == list(params), method
+        assert [p.name for p in ep.required_params] == required.get(method, []), method
+        assert [p.name for p in ep.positional_optional_params] == positional.get(method, [])
+    docs = {(m, p.name): p.doc for m, ep in eps.items() for p in ep.params}
+    # COSTWAY_MAX_PAGE 200, 48 a page on costway.com and 36 on costway.ca, COSTWAY_SORTS
+    assert docs[("search", "page")] == (
+        "1 (the default) to 200; 48 items a page on costway.com, 36 on costway.ca."
+    )
+    assert docs[("search", "sort")] == (
+        "One of relevance, price_asc, price_desc, rating, best_sellers (default relevance, the "
+        "site's own order)."
+    )
+    assert "up to 150 characters" in docs[("search", "query")]
+    country_doc = "us (the default: costway.com, prices in USD) or ca (costway.ca, prices in CAD)."
+    assert docs[("search", "country")] == country_doc
+    assert docs[("product", "country")].startswith(country_doc)
+    assert "a different country beside a link is refused." in docs[("product", "country")]
+    for name in ("url", "path"):
+        assert docs[("product", name)].endswith("Send url or path."), name
+    assert "items[].url" in docs[("product", "url")]
+    assert "the link sets the market" in docs[("product", "url")]
+    assert "(<name>.html), with country" in docs[("product", "path")]
+
+
+def test_costway_has_its_own_namespace(monkeypatch):
+    _costway_block_network(monkeypatch)
+    client = ScavioClient(api_key="sk_test")
+    aclient = AsyncScavioClient(api_key="sk_test")
+    assert type(client.costway).__name__ == "_CostwayNamespace"
+    assert type(aclient.costway).__name__ == "_AsyncCostwayNamespace"
+    for missing in ("category", "reviews", "stores", "stock", "suggestions", "deals", "filters"):
+        assert not hasattr(client.costway, missing), missing
+        assert not hasattr(aclient.costway, missing), missing
+    # `costway` is a fresh attribute: no client method or other namespace uses the name
+    for cls in (ScavioClient, AsyncScavioClient):
+        for base in cls.__mro__:
+            assert "costway" not in vars(base), base
+    assert type(client.costco).__name__ != type(client.costway).__name__
+    keys = [ep.key for ep in ENDPOINTS.values() if ep.key.startswith("costway_")]
+    assert len(keys) == len(COSTWAY)
+    for ep in ENDPOINTS.values():
+        if ep.namespace != "costway":
+            assert not ep.path.startswith("/api/v1/costway/"), ep.key
+
+
+COSTWAY_PRODUCT = (
+    "https://www.costway.com/criss-cross-home-office-chair-with-airbag-lumbar-support.html"
+)
+COSTWAY_PAGE = "criss-cross-home-office-chair-with-airbag-lumbar-support.html"
+COSTWAY_WIRE = [
+    ("search", ("office chair",), {}, {"query": "office chair"}),
+    (
+        "search",
+        ("office chair",),
+        {"page": 2, "sort": "price_asc"},
+        {"query": "office chair", "page": 2, "sort": "price_asc"},
+    ),
+    (
+        "search",
+        ("sofa",),
+        {"sort": "best_sellers", "country": "ca"},
+        {"query": "sofa", "sort": "best_sellers", "country": "ca"},
+    ),
+    ("search", ("patio set",), {"sort": "rating"}, {"query": "patio set", "sort": "rating"}),
+    ("product", (COSTWAY_PRODUCT,), {}, {"url": COSTWAY_PRODUCT}),
+    ("product", (), {"url": COSTWAY_PRODUCT}, {"url": COSTWAY_PRODUCT}),
+    (
+        "product",
+        (),
+        {"path": COSTWAY_PAGE, "country": "ca"},
+        {"path": COSTWAY_PAGE, "country": "ca"},
+    ),
+    ("product", (), {"path": COSTWAY_PAGE}, {"path": COSTWAY_PAGE}),
+]
+
+
+def test_costway_every_endpoint_has_a_wire_case(monkeypatch):
+    _costway_block_network(monkeypatch)
+    assert {row[0] for row in COSTWAY_WIRE} == set(COSTWAY)
+
+
+@pytest.mark.parametrize("own", [None, 10.0, 45.0, 300.0])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), COSTWAY_WIRE)
+def test_costway_wire(method, args, kwargs, body, own, monkeypatch):
+    """Body on the wire, sync and async; the floor raises a shorter timeout, never lowers one."""
+    import asyncio
+
+    seen = _costway_record(monkeypatch)
+    config = {} if own is None else {"timeout": own}
+    sent = max(COSTWAY_FLOOR, own) if own is not None else COSTWAY_FLOOR
+    getattr(ScavioClient(api_key="sk_test", **config).costway, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.costway, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/costway/{method}", body, sent)] * 2
+
+
+def test_costway_unknown_keyword_is_sent_as_is(monkeypatch):
+    """An unknown keyword is a wire field: the transport is patched, nothing leaves the machine."""
+    seen = _costway_record(monkeypatch)
+    ScavioClient(api_key="sk_test").costway.search("sofa", color="gray")
+    assert seen == [
+        ("/api/v1/costway/search", {"query": "sofa", "color": "gray"}, COSTWAY_FLOOR)
+    ]
+
+
+def test_costway_signatures(monkeypatch):
+    import asyncio
+
+    _costway_block_network(monkeypatch)
+    cw = ScavioClient(api_key="sk_test").costway
+    with pytest.raises(TypeError):
+        cw.search()  # query is required
+    with pytest.raises(TypeError):
+        cw.search("sofa", 2)  # page is keyword-only
+    with pytest.raises(TypeError):
+        cw.product(COSTWAY_PRODUCT, COSTWAY_PAGE)  # path is keyword-only
+    with pytest.raises(ScavioError, match="url or path"):
+        cw.product()
+    with pytest.raises(ScavioError, match="url or path"):
+        cw.product(country="ca")
+    acw = AsyncScavioClient(api_key="sk_test").costway
+    with pytest.raises(ScavioError, match="url or path"):
+        asyncio.run(acw.product())
+    names = lambda fn: [n for n in inspect.signature(fn).parameters if n != "extra"]  # noqa: E731
+    assert names(cw.search) == ["query", "page", "sort", "country"]
+    assert names(cw.product) == ["url", "path", "country"]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_costway_docstrings_state_the_credits(module, monkeypatch):
+    import importlib
+
+    _costway_block_network(monkeypatch)
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_CostwayNamespace", None) or mod._AsyncCostwayNamespace
+    for method in COSTWAY:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert COSTWAY_TIME in doc, method
+    meta = " ".join(cls.__doc__.split())
+    assert "online home, furniture, appliance, outdoor and baby store" in meta
+    assert "Savings are never computed." in meta

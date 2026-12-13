@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 333 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, SparkFun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 334 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, SparkFun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 333 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 334 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -260,6 +260,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | The Works Search, Categories, Products and Stores, UK (4 endpoints) | Yes | No | No | No |
 | vidaXL Home, Garden and Furniture Search, Categories and Products, UK, Ireland, Australia and UAE (3 endpoints) | Yes | No | No | No |
 | HMV Music, Film and Pop Culture Search, Listings and Products, UK (3 endpoints) | Yes | No | No | No |
+| Costway Home and Furniture Search and Products, US and Canada (2 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -18780,6 +18781,90 @@ the CD Album at £11.99 as the other format, and 20 tracks on 3 discs.
 Failed calls and refused inputs are not charged; a not-found is
 charged.
 
+### 288. Home and furniture -- Costway search and products
+
+Costway (costway.com and costway.ca), the online home, furniture,
+appliance, outdoor and baby store. Two markets via `country`: `us`
+(costway.com, prices in USD, the default) and `ca` (costway.ca, English,
+prices in CAD), each with the site's own listings and prices. Scavio
+fetches the public page on request. `search` takes `query` (keywords as
+typed in the site's search box: a kind of item, a room, a material or a
+product name, e.g. `office chair`; up to 150 characters), `page` (1 to
+200; 48 items a page on costway.com, 36 on costway.ca) and `sort`
+`relevance` (the site's own order, the default), `price_asc`,
+`price_desc`, `rating` or `best_sellers`; there are no filters. The site
+prints no result count, so the answer gives `pages` (the last page
+number its pagination shows), `count` and `has_next_page`, and each
+item's name, link, price, `compare_price` with its `compare_label`
+(`Comp. Value` on costway.com) and `save_text` exactly as printed, the
+card's `tags` (e.g. Clearance, New Arrivals, Bestseller), offer line
+(`offer_text`), `limited_time_offer`, stock line (`stock_label`, e.g.
+Only 9 left in stock - order soon), "sold recently" line
+(`sold_recently`), `free_shipping` and `two_day_delivery` flags, colour
+swatch count (`colors_shown`), size line (`sizes_label`) and
+`review_count`. A search that matches nothing is an empty answer
+(charged); a page past the last is a charged 404. `product` takes a
+`url` (as `items[].url` gives it; a costway.com or costway.ca link sets
+the market, and a different `country` beside it is refused) or its page
+name `path` (`<name>.html`) with `country`, and gives the name, SKU,
+item number, brand, the price, compare figure and saving line as shown,
+the sale label, the limited-time line, the coupon line (`coupon` text
+and code), `availability`, `rating` and `review_count` (null and 0 on an
+item the page shows as not yet reviewed), `shipping` (free shipping,
+destination, handling and transit days), `returns` (window, free
+returns, by mail), the option selectors with the values offered
+(`options`), the Specifications table (`specifications`), the category
+path (`categories`) and the main image. An unknown item is a charged
+404. Prices are as shown on Costway; savings are never computed. Not
+offered: category listings, filters, review texts, non-English sites
+and the UK store. Namespace `costway`, 2 endpoints: `search`,
+`product`. Credits: 1 per call. Calls usually take 2 to 9 s (the request
+timeout is raised to at least 45s on every `costway` endpoint); a longer
+timeout is never lowered. Costway is a trademark of its owner; Scavio is
+not affiliated with Costway. See the [Costway API
+page](https://scavio.dev/costway-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/costway-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+costway = client.costway
+found = costway.search("office chair")["data"]
+print(found["country"], found["currency"], found["pages"], found["count"], found["has_next_page"])
+for item in found["items"]:
+    print(item["name"], item["price"], item["compare_price"], item["compare_label"], item["save_text"])
+    print(item["tags"], item["offer_text"], item["stock_label"], item["free_shipping"], item["two_day_delivery"])
+by_price = costway.search("office chair", sort="price_asc", page=2)["data"]
+print([i["price"] for i in by_price["items"]])
+canada = costway.search("sofa", country="ca", sort="best_sellers")["data"]
+print(canada["site"], canada["currency"], canada["per_page"])
+url = "https://www.costway.com/criss-cross-home-office-chair-with-airbag-lumbar-support.html"
+item = costway.product(url)["data"]
+print(item["name"], item["sku"], item["item_no"], item["brand"], item["price"], item["availability"])
+print(item["coupon"], item["rating"], item["review_count"], item["shipping"], item["returns"])
+for option in item["options"]:
+    print(option["name"], option["selected"], [v["label"] for v in option["values"]])
+print(item["specifications"], [c["name"] for c in item["categories"]])
+same = costway.product(path="criss-cross-home-office-chair-with-airbag-lumbar-support.html", country="us")
+```
+
+Captured on December 13, 2026 (costway.com, USD): the search `office
+chair` answered 48 items on page 1 of 85, from $59.99 to $299.99, 19
+tagged Clearance, 44 with the 2-Day Delivery flag and 4 with free
+shipping, 5 with a compare figure printed as `Comp. Value` and a saving
+line as printed (e.g. $120.99 next to a Comp. Value of $162.84 and "Save
+$41.85 (25%)"), and 2 with a low-stock line (e.g. "Only 9 left in stock
+- order soon"). The product page of the Criss Cross Home Office Chair
+with Airbag Lumbar Support (SKU JV14775, item 12437521) showed $119.99,
+in stock, a coupon line with code CMDEAL8, not yet reviewed (rating
+null, 0 reviews), free shipping to the US with 0 to 1 handling days and
+2 to 5 transit days, 30-day free returns by mail, a Color selector with
+Black selected and Gray and Pink offered, 12 rows of specifications and
+the category path Furniture > Home Office > Office Chairs. Failed calls
+and refused inputs are not charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -19494,6 +19579,21 @@ for field-level details.
   the "Was" price only where the badge prints one; savings are never
   computed. The request timeout is raised to at least 45s on every
   `hmv` endpoint.
+- **New namespace** (sync and async), 2 endpoints: `costway` (Costway:
+  search, product; 1 credit each). Costway, the online home, furniture,
+  appliance, outdoor and baby store; two markets via `country`: `us`
+  (costway.com, USD, the default) and `ca` (costway.ca, CAD), each with
+  its own listings and prices. `search` by keywords gives one page of
+  items (48 a page on costway.com, 36 on costway.ca, pages 1 to 200) in
+  the site's own order or sorted by price, rating or best sellers (no
+  filters), with the last page number and each item's name, price, the
+  compare figure and saving line as printed, tags, offer and stock
+  lines, delivery flags and review count. `product` by link or page
+  name adds SKU, item number, brand, the coupon line, availability,
+  rating, shipping and return terms, options, the Specifications table
+  and the category path. Review texts are not returned. Prices as shown
+  on Costway; savings are never computed. The request timeout is raised
+  to at least 45s on every `costway` endpoint.
 - No other method changed.
 
 ### Changed in 0.126.0
