@@ -319,6 +319,7 @@ __all__ = [
     "_AntonlineNamespace",
     "_CanakitNamespace",
     "_SamsungNamespace",
+    "_RazerNamespace",
 ]
 
 class _GoogleNamespace:
@@ -55078,3 +55079,29 @@ class _SamsungNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("samsung_product", {"url": url, "model_code": model_code, "country": country}, extra)
+
+class _RazerNamespace:
+    """Razer Store (Razer's own online store: gaming mice, keyboards, headsets, laptops, chairs and accessories): one product endpoint; a product by its link or path, optionally another variant the page lists by sku, with the product's code and name, the variant's SKU, name, price as shown, regular price beside a sale price, the store's low and high price, stock status (pre-order with its ship date as shown), badge, offer line, category, summary, key features, specifications, delivery options, rating value, options and every variant the page lists with its own SKU, link, price, regular price and stock status. No keyword search or category listings: look up a product by its link. Storefronts us (USD, the default), ca, gb, eu, au, sg, ap and hk, each in its own currency, all in English. 1 credit."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def product(
+        self,
+        url: str,
+        *,
+        sku: Optional[str] = None,
+        country: Optional[Literal["us", "ca", "gb", "eu", "au", "sg", "ap", "hk"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product on the Razer Store by its link: the product's code and name, and for the variant the link or sku names its SKU, name, price as shown, regular price shown next to a sale price, the store's low and high price for the product, stock status (in stock, low stock, out of stock or pre-order with the ship date as shown), the store's badge and offer line, option values, category, summary, image, key features, specifications, delivery options as listed and rating value, plus every variant the page lists (colour, edition, configuration or bundle) with its own SKU, link, options, price, regular price, stock status and rating. Storefronts: us (USD, the default), ca (CAD), gb (GBP), eu (EUR), au (AUD), sg (SGD), ap (Asia-Pacific, NZD) and hk (HKD), all in English. Razer Store (www.razer.com, Razer's own online store: gaming mice, keyboards, headsets, laptops, chairs and accessories). Scavio fetches the public page on request. Returns store, country, storefront, currency, site, requested_url, url, redirected, product_code, name, sku, variant_name, variant_url, price, was_price, price_range {low, high}, in_stock, stock_status, preorder_ship_date, badge, offer_text, selected_options, category, summary, image, key_features, specs [{group, name, value}], delivery [{name, text, cost}], free_shipping, rating, early_access, vip_only, options [{name, values}], variant_count, variants [{sku, name, url, options, price, was_price, in_stock, stock_status, preorder_ship_date, badge, rating}], notes. Prices are as shown on razer.com; a sale price comes with the store's regular price as was_price. Savings are never computed. Prices shown to members are never returned as a price: vip_only flags them. Stock units, review counts and review texts are not returned. An unknown product, or a sku the page does not list, is a charged 404. Keyword search and category listings are not available: use a product link. Usually 2 to 10 s; allow 45 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A Razer Store product link (e.g. https://www.razer.com/gaming-mice/razer-viper-v3-pro or https://www.razer.com/gb-en/gaming-laptops/razer-blade-16), a variant's own link ending in its SKU (e.g. https://www.razer.com/gaming-mice/razer-viper-v3-pro/RZ01-05120200-R3U1), or its path (e.g. gaming-mice/razer-viper-v3-pro). variants[].url gives each variant's own link.
+            sku: Optional: one of the variants the page lists, as variants[].sku gives it (e.g. another colour, edition, configuration or bundle). Without it the answer is the variant the link names, else the one the store opens the page with. SKUs differ by storefront.
+            country: The storefront: us (USD, the default), ca (CAD), gb (GBP), eu (EUR), au (AUD), sg (SGD), ap (Asia-Pacific, NZD) or hk (HKD), all in English. A link from one of these storefronts (e.g. /gb-en/...) sets it by itself.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("razer_product", {"url": url, "sku": sku, "country": country}, extra)

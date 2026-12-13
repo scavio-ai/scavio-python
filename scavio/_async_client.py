@@ -227,6 +227,7 @@ from ._namespaces_async import (
     _AsyncQvcNamespace,
     _AsyncRackroomshoesNamespace,
     _AsyncRakutenNamespace,
+    _AsyncRazerNamespace,
     _AsyncRdsaudeNamespace,
     _AsyncRealtorNamespace,
     _AsyncReclameaquiNamespace,
@@ -684,6 +685,7 @@ class AsyncScavioClient:
         self.antonline = _AsyncAntonlineNamespace(self)
         self.canakit = _AsyncCanakitNamespace(self)
         self.samsung = _AsyncSamsungNamespace(self)
+        self.razer = _AsyncRazerNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

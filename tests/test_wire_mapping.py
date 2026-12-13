@@ -38521,3 +38521,276 @@ def test_samsung_docstrings_state_the_credits(module, monkeypatch):
     assert "Costs 1 credit. Returns" in doc
     assert SAMSUNG_TIME in doc
     assert "Consumer Report" not in doc
+
+
+# --- 2026-12-13: razer (Razer Store; one endpoint, product, 8 English storefronts) ---
+
+RAZER = ("product",)
+# The backend TIME const.
+RAZER_TIME = "Usually 2 to 10 s; allow 45 s."
+RAZER_FLOOR = 45.0
+# The backend RZ_COUNTRIES.
+RAZER_COUNTRIES = ("us", "ca", "gb", "eu", "au", "sg", "ap", "hk")
+
+
+def _razer_block_network(monkeypatch):
+    """No Razer test may reach the network: any request that is not expected fails."""
+
+    def no_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    async def no_async_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    monkeypatch.setattr("scavio._client.sync_request", no_network)
+    monkeypatch.setattr("scavio._async_client.async_request", no_async_network)
+
+
+def _razer_record(monkeypatch):
+    """Record (path, body, timeout) of every request, sync and async, without sending it."""
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    return seen
+
+
+def test_razer_path_credits_timeout(monkeypatch):
+    """The one endpoint: path, 1 credit, the 45 s floor, normal retries, descriptive copy."""
+    _razer_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "razer"}
+    assert sorted(eps) == sorted(RAZER)
+    ep = eps["product"]
+    assert ep.key == "razer_product"
+    assert ep.http == "POST"
+    assert ep.path == "/api/v1/razer/product"
+    # RAZER_CREDIT_COST = 1 in the backend
+    assert ep.credits == 1
+    assert ep.credits_note is None
+    assert ep.key not in BODY_PRICED_KEYS
+    assert ep.slow_params == ()
+    assert ep.min_timeout == RAZER_FLOOR
+    assert tuple(ep.no_retry) == ()
+    assert tuple(ep.one_of) == ()
+    assert all(p.doc for p in ep.params)
+    text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+    assert not BATCH7_1127_BANNED.search(text)
+    # descriptive copy: the store's own prices, labels and flags; no computed savings, no use
+    # cases, no fetching method, no partnership, no reason for the missing search, no award or
+    # ranking line, no edition named after a person, no launch or early-access pitch
+    banned = (
+        r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+        r"data sets?|machine learning|alerts?|track\w*|watch|watching|watcher\w*|notif\w*|"
+        r"monitoring|resale|resell\w*|flip\w*|browser|render\w*|prox(y|ies)|official|"
+        r"affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|upstream|mining|timeout|largest|"
+        r"restock\w*|drops?|launch\w*|lawsuits?|class action|blocked|robots?|bots?|crawl\w*|"
+        r"scrap\w*|extract\w*|savings? of|you save|hidden|junk|unfair|benchmark\w*|"
+        r"comparisons?|compar\w*|hunt\w*|vendor|xhr|script|markup|conver\w*|exchange rate|"
+        r"automated|true price|real price|reviewer names?|awards?|top-rated|rated #?1|ranked|"
+        r"prosettings|faker|sentinels)\b"
+    )
+    assert not re.search(banned, text), re.search(banned, text)
+    assert "scavio fetches the public page on request." in text
+    assert (
+        "Failed calls and refused inputs are not charged; a not-found is charged." in ep.summary
+    )
+    # the generated credit sentence replaces the route's "Credits: 1 per request."
+    assert "Credits:" not in ep.summary
+    # the backend TIME const, verbatim, once
+    assert ep.summary.count(RAZER_TIME) == 1
+    # the route's STORE const, verbatim
+    assert (
+        "Razer Store (www.razer.com, Razer's own online store: gaming mice, keyboards, headsets, "
+        "laptops, chairs and accessories)." in ep.summary
+    )
+    # the route's PRICES const, verbatim
+    assert (
+        "Prices are as shown on razer.com; a sale price comes with the store's regular price as "
+        "was_price. Savings are never computed." in ep.summary
+    )
+    summary = ep.summary
+    assert summary.startswith("One product on the Razer Store by its link: ")
+    assert (
+        "Returns store, country, storefront, currency, site, requested_url, url, redirected, "
+        "product_code, name, sku, variant_name, variant_url, price, was_price, price_range "
+        "{low, high}, in_stock, stock_status, preorder_ship_date, badge, offer_text, "
+        "selected_options, category, summary, image, key_features, specs [{group, name, value}], "
+        "delivery [{name, text, cost}], free_shipping, rating, early_access, vip_only, options "
+        "[{name, values}], variant_count, variants [{sku, name, url, options, price, was_price, "
+        "in_stock, stock_status, preorder_ship_date, badge, rating}], notes." in summary
+    )
+    assert (
+        "Storefronts: us (USD, the default), ca (CAD), gb (GBP), eu (EUR), au (AUD), sg (SGD), "
+        "ap (Asia-Pacific, NZD) and hk (HKD), all in English." in summary
+    )
+    assert (
+        "Prices shown to members are never returned as a price: vip_only flags them." in summary
+    )
+    assert "Stock units, review counts and review texts are not returned." in summary
+    assert "An unknown product, or a sku the page does not list, is a charged 404." in summary
+    assert "Keyword search and category listings are not available: use a product link." in summary
+    params = {p.name: p for p in ep.params}
+    # no language, search, paging, sort, filters, zip or store
+    for missing in (
+        "language", "query", "page", "per_page", "sort", "filters", "brand", "store_id", "zip",
+        "slug", "category", "model_code",
+    ):
+        assert missing not in params, missing
+
+
+def test_razer_params(monkeypatch):
+    _razer_block_network(monkeypatch)
+    ep = next(ep for ep in ENDPOINTS.values() if ep.key == "razer_product")
+    want = {
+        "url": "str",
+        "sku": "Optional[str]",
+        "country": 'Optional[Literal["us", "ca", "gb", "eu", "au", "sg", "ap", "hk"]]',
+    }
+    assert {p.name: p.annotation for p in ep.params} == want
+    assert [p.name for p in ep.params] == list(want)
+    # parameter names are the wire keys
+    assert all(p.wire_field == p.name for p in ep.params)
+    assert [p.name for p in ep.required_params] == ["url"]
+    assert [p.name for p in ep.positional_optional_params] == []
+    docs = {p.name: p.doc for p in ep.params}
+    assert docs["country"] == (
+        "The storefront: us (USD, the default), ca (CAD), gb (GBP), eu (EUR), au (AUD), sg "
+        "(SGD), ap (Asia-Pacific, NZD) or hk (HKD), all in English. A link from one of these "
+        "storefronts (e.g. /gb-en/...) sets it by itself."
+    )
+    url = docs["url"]
+    assert url.startswith("A Razer Store product link (e.g. ")
+    assert "https://www.razer.com/gaming-mice/razer-viper-v3-pro" in url
+    assert "https://www.razer.com/gb-en/gaming-laptops/razer-blade-16" in url
+    assert "https://www.razer.com/gaming-mice/razer-viper-v3-pro/RZ01-05120200-R3U1" in url
+    assert "or its path (e.g. gaming-mice/razer-viper-v3-pro)." in url
+    assert url.endswith("variants[].url gives each variant's own link.")
+    assert docs["sku"] == (
+        "Optional: one of the variants the page lists, as variants[].sku gives it (e.g. another "
+        "colour, edition, configuration or bundle). Without it the answer is the variant the "
+        "link names, else the one the store opens the page with. SKUs differ by storefront."
+    )
+
+
+def test_razer_has_its_own_namespace(monkeypatch):
+    _razer_block_network(monkeypatch)
+    client = ScavioClient(api_key="sk_test")
+    aclient = AsyncScavioClient(api_key="sk_test")
+    assert type(client.razer).__name__ == "_RazerNamespace"
+    assert type(aclient.razer).__name__ == "_AsyncRazerNamespace"
+    for missing in (
+        "search", "category", "categories", "reviews", "stores", "deals", "suggestions", "variant"
+    ):
+        assert not hasattr(client.razer, missing), missing
+        assert not hasattr(aclient.razer, missing), missing
+    # `razer` is a fresh attribute: no client method or other namespace uses the name
+    for cls in (ScavioClient, AsyncScavioClient):
+        for base in cls.__mro__:
+            assert "razer" not in vars(base), base
+    keys = [ep.key for ep in ENDPOINTS.values() if ep.key.startswith("razer_")]
+    assert keys == ["razer_product"]
+    for ep in ENDPOINTS.values():
+        if ep.namespace != "razer":
+            assert not ep.path.startswith("/api/v1/razer/"), ep.key
+
+
+RAZER_LINK = "https://www.razer.com/gaming-mice/razer-viper-v3-pro"
+RAZER_VARIANT = "https://www.razer.com/gaming-mice/razer-viper-v3-pro/RZ01-05120200-R3U1"
+RAZER_GB = "https://www.razer.com/gb-en/gaming-laptops/razer-blade-16"
+RAZER_WIRE = [
+    ("product", (RAZER_LINK,), {}, {"url": RAZER_LINK}),
+    (
+        "product",
+        (RAZER_LINK,),
+        {"sku": "RZ01-05120200-R3U1"},
+        {"url": RAZER_LINK, "sku": "RZ01-05120200-R3U1"},
+    ),
+    ("product", (RAZER_VARIANT,), {"country": "us"}, {"url": RAZER_VARIANT, "country": "us"}),
+    ("product", (RAZER_GB,), {}, {"url": RAZER_GB}),
+    (
+        "product",
+        ("gaming-mice/razer-viper-v3-pro",),
+        {"country": "au"},
+        {"url": "gaming-mice/razer-viper-v3-pro", "country": "au"},
+    ),
+    (
+        "product",
+        (),
+        {"url": RAZER_LINK, "sku": "RZ01-05120100-R3U1", "country": "ca"},
+        {"url": RAZER_LINK, "sku": "RZ01-05120100-R3U1", "country": "ca"},
+    ),
+]
+
+
+def test_razer_every_endpoint_has_a_wire_case(monkeypatch):
+    _razer_block_network(monkeypatch)
+    assert {row[0] for row in RAZER_WIRE} == set(RAZER)
+
+
+@pytest.mark.parametrize("own", [None, 10.0, 30.0, 45.0, 300.0])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), RAZER_WIRE)
+def test_razer_wire(method, args, kwargs, body, own, monkeypatch):
+    """Body on the wire, sync and async; the floor raises a shorter timeout, never lowers one."""
+    import asyncio
+
+    seen = _razer_record(monkeypatch)
+    config = {} if own is None else {"timeout": own}
+    sent = max(RAZER_FLOOR, own) if own is not None else RAZER_FLOOR
+    getattr(ScavioClient(api_key="sk_test", **config).razer, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.razer, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/razer/{method}", body, sent)] * 2
+
+
+@pytest.mark.parametrize("country", RAZER_COUNTRIES)
+def test_razer_every_storefront_is_sent_as_is(country, monkeypatch):
+    seen = _razer_record(monkeypatch)
+    ScavioClient(api_key="sk_test").razer.product(RAZER_LINK, country=country)
+    assert seen == [
+        ("/api/v1/razer/product", {"url": RAZER_LINK, "country": country}, RAZER_FLOOR)
+    ]
+
+
+def test_razer_unknown_keyword_is_sent_as_is(monkeypatch):
+    """An unknown keyword is a wire field: the transport is patched, nothing leaves the machine."""
+    seen = _razer_record(monkeypatch)
+    ScavioClient(api_key="sk_test").razer.product(RAZER_LINK, color="x")
+    assert seen == [("/api/v1/razer/product", {"url": RAZER_LINK, "color": "x"}, RAZER_FLOOR)]
+
+
+def test_razer_signatures(monkeypatch):
+    import asyncio
+
+    _razer_block_network(monkeypatch)
+    rz = ScavioClient(api_key="sk_test").razer
+    with pytest.raises(TypeError):
+        rz.product()  # url is required
+    with pytest.raises(TypeError):
+        rz.product(RAZER_LINK, "RZ01-05120200-R3U1")  # sku is keyword-only
+    arz = AsyncScavioClient(api_key="sk_test").razer
+    with pytest.raises(TypeError):
+        asyncio.run(arz.product())
+    names = lambda fn: [n for n in inspect.signature(fn).parameters if n != "extra"]  # noqa: E731
+    assert names(rz.product) == ["url", "sku", "country"]
+    assert names(arz.product) == ["url", "sku", "country"]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_razer_docstrings_state_the_credits(module, monkeypatch):
+    import importlib
+
+    _razer_block_network(monkeypatch)
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_RazerNamespace", None) or mod._AsyncRazerNamespace
+    doc = " ".join(cls.__doc__.split() + cls.product.__doc__.split())
+    assert "Costs 1 credit. Returns" in doc
+    assert RAZER_TIME in doc
+    assert "ProSettings" not in doc
+    assert "Faker" not in doc

@@ -82367,6 +82367,94 @@ _SAMSUNG_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-13: Razer Store (Razer's own online store: gaming mice, keyboards, headsets, laptops, chairs and accessories) ======
+# From backend src/routes/razer.ts (the OpenAPI description is the summary and each schema field description the
+# param doc; the credit sentence is the generated one), the backend Razer input module (input rules: url is a
+# razer.com product link, a variant's own link ending in its SKU, or its path; a link from an English storefront
+# (/ca-en/, /gb-en/, /eu-en/, /au-en/, /sg-en/, /ap-en/, /hk-en/) sets the storefront, other-language storefronts are
+# refused; a link's storefront and a different country, or a link's SKU and a different sku, are refused; sku is one of
+# the variants the page lists, else a charged 404; country one of us, ca, gb, eu, au, sg, ap, hk, each its own
+# currency, prices and SKUs), the service notes (prices as shown, was_price the store's regular price beside a sale
+# price, savings never computed; member prices never returned, vip_only flags them; stock units, review counts and
+# review texts not returned) and src/lib/credit-costs.ts: 1 credit per call. ONE endpoint: there is no keyword search
+# or category listing. product needs url (positional). One backend time const: TIME "Usually 2 to 10 s; allow 45 s."
+# (floor 45 s). The module prefix is _RAZER_ (no other name in the spec starts with it).
+
+_RAZER_SITE = "Scavio fetches the public page on request."
+_RAZER_STORE = (
+    "Razer Store (www.razer.com, Razer's own online store: gaming mice, keyboards, headsets, "
+    "laptops, chairs and accessories)."
+)
+_RAZER_CREDITS = "Failed calls and refused inputs are not charged; a not-found is charged."
+_RAZER_TIME = "Usually 2 to 10 s; allow 45 s."
+_RAZER_PRICES = (
+    "Prices are as shown on razer.com; a sale price comes with the store's regular price as "
+    "was_price. Savings are never computed."
+)
+
+_RAZER_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="razer_product",
+        namespace="razer",
+        method="product",
+        http="POST",
+        path="/api/v1/razer/product",
+        summary=(
+            "One product on the Razer Store by its link: the product's code and name, and for "
+            "the variant the link or sku names its SKU, name, price as shown, regular price shown "
+            "next to a sale price, the store's low and high price for the product, stock status "
+            "(in stock, low stock, out of stock or pre-order with the ship date as shown), the "
+            "store's badge and offer line, option values, category, summary, image, key "
+            "features, specifications, delivery options as listed and rating value, plus every "
+            "variant the page lists (colour, edition, configuration or bundle) with its own SKU, "
+            "link, options, price, regular price, stock status and rating. Storefronts: us (USD, "
+            "the default), ca (CAD), gb (GBP), eu (EUR), au (AUD), sg (SGD), ap (Asia-Pacific, "
+            f"NZD) and hk (HKD), all in English. {_RAZER_STORE} {_RAZER_SITE} Returns store, "
+            "country, storefront, currency, site, requested_url, url, redirected, product_code, "
+            "name, sku, variant_name, variant_url, price, was_price, price_range {low, high}, "
+            "in_stock, stock_status, preorder_ship_date, badge, offer_text, selected_options, "
+            "category, summary, image, key_features, specs [{group, name, value}], delivery "
+            "[{name, text, cost}], free_shipping, rating, early_access, vip_only, options [{name, "
+            "values}], variant_count, variants [{sku, name, url, options, price, was_price, "
+            "in_stock, stock_status, preorder_ship_date, badge, rating}], notes. "
+            f"{_RAZER_PRICES} Prices shown to members are never returned as a price: vip_only "
+            "flags them. Stock units, review counts and review texts are not returned. An "
+            "unknown product, or a sku the page does not list, is a charged 404. Keyword search "
+            f"and category listings are not available: use a product link. {_RAZER_TIME} "
+            f"{_RAZER_CREDITS}"
+        ),
+        params=(
+            _req(
+                "url",
+                "A Razer Store product link (e.g. "
+                "https://www.razer.com/gaming-mice/razer-viper-v3-pro or "
+                "https://www.razer.com/gb-en/gaming-laptops/razer-blade-16), a variant's own link "
+                "ending in its SKU (e.g. "
+                "https://www.razer.com/gaming-mice/razer-viper-v3-pro/RZ01-05120200-R3U1), or its "
+                "path (e.g. gaming-mice/razer-viper-v3-pro). variants[].url gives each variant's "
+                "own link.",
+            ),
+            _str(
+                "sku",
+                "Optional: one of the variants the page lists, as variants[].sku gives it (e.g. "
+                "another colour, edition, configuration or bundle). Without it the answer is the "
+                "variant the link names, else the one the store opens the page with. SKUs differ "
+                "by storefront.",
+            ),
+            _lit(
+                "country",
+                ("us", "ca", "gb", "eu", "au", "sg", "ap", "hk"),
+                "The storefront: us (USD, the default), ca (CAD), gb (GBP), eu (EUR), au (AUD), "
+                "sg (SGD), ap (Asia-Pacific, NZD) or hk (HKD), all in English. A link from one of "
+                "these storefronts (e.g. /gb-en/...) sets it by itself.",
+            ),
+        ),
+        credits=1,
+        min_timeout=45.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -100126,6 +100214,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_ANTONLINE_ENDPOINTS,
     *_CANAKIT_ENDPOINTS,
     *_SAMSUNG_ENDPOINTS,
+    *_RAZER_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -107250,6 +107339,7 @@ NAMESPACES: tuple[str, ...] = (
     "antonline",
     "canakit",
     "samsung",
+    "razer",
 )
 
 
