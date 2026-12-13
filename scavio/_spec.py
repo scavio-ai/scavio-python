@@ -82697,6 +82697,323 @@ _ONBUY_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-13: Waterstones (the UK bookseller: books, stationery, games and gifts) ======
+# From backend src/routes/waterstones.ts (each OpenAPI description is the summary and each schema field description
+# the param doc; the credit sentence is the generated one), the backend Waterstones input module (one market: the
+# United Kingdom in GBP, country gb only, so it is left out here and nothing else is accepted; search takes query (up
+# to 150 characters and 15 words, plain words, no link); category takes exactly one of category (a path), collection
+# (a collection name) or url; page 1 to 100 (WS_MAX_PAGE) at 24 a page (WS_PER_PAGE); sorts WS_SORTS (search default
+# relevance) and CATEGORY_SORTS (no relevance, default bestselling); filters format (a name or a format id),
+# category_id and publisher_id (search and collections only, refused on a category page), facets (up to 5,
+# WS_MAX_FACETS), min_price / max_price (whole pounds, 0 to 5000, min not above max), min_rating 1 to 5; product takes
+# isbn (ISBN-13 / EAN-13 or ISBN-10) or url (both together are refused); bookshops takes location (the 10 nearest) or
+# the A-Z directory by page (1 to 30, WS_SHOP_DIRECTORY_MAX_PAGE; page with a location is refused); bookshop takes
+# shop or url), the service notes (prices as shown, RRP and "Save" line only where the site prints them, savings never
+# computed; total exact below 2400 (WS_LIST_CAP), where the site shows "2400 items" total is null and total_label is
+# the text as shown, the most the site lists for one listing, not a count; a collection shows no total; review texts
+# are not returned) and src/lib/credit-costs.ts: 1 credit per call on every endpoint. search needs query
+# (positional); product takes isbn (positional) or url; category takes category (positional), collection or url;
+# bookshops takes location (positional) or nothing; bookshop takes shop (positional) or url. One backend time const:
+# TIME "Usually 3 to 20 s; allow 60 s." (every endpoint: floor 60 s). The module prefix is _WATERSTONES_ (no other
+# name in the spec starts with it).
+
+_WATERSTONES_SITE = "Scavio fetches the public page on request."
+_WATERSTONES_STORE = (
+    "Waterstones (www.waterstones.com, the UK bookseller: books, stationery, games and gifts), "
+    "prices in GBP."
+)
+_WATERSTONES_CREDITS = "Failed calls and refused inputs are not charged; a not-found is charged."
+_WATERSTONES_TIME = "Usually 3 to 20 s; allow 60 s."
+_WATERSTONES_PRICES = (
+    "Prices are as shown on waterstones.com: the price and, where the site prints them, the RRP "
+    'and its "Save" line. Savings are never computed.'
+)
+_WATERSTONES_MARKET = "One market: the United Kingdom, prices in GBP."
+_WATERSTONES_ITEM_FIELDS = (
+    "items [{isbn, product_id, name, url, authors [{name, url}], image, price, rrp, format, "
+    "stock_label, rating}]"
+)
+_WATERSTONES_LISTING_LIMITS = (
+    'Up to 24 items a page and 100 pages: where the site shows "2400 items", total is null and '
+    "total_label carries the text as shown (the most the site lists for one listing, not a "
+    "count)."
+)
+_WATERSTONES_FACETS_NOTE = (
+    "facets are the site's filter panel for the listing: send a value back in the field its "
+    "param names (format, category_id, publisher_id, facets, min_rating); a Price value is sent "
+    "as min_price and max_price."
+)
+_WATERSTONES_SORTS = (
+    "relevance",
+    "bestselling",
+    "price_asc",
+    "price_desc",
+    "rating",
+    "pub_date_asc",
+    "pub_date_desc",
+)
+_WATERSTONES_CATEGORY_SORTS = _WATERSTONES_SORTS[1:]
+_WATERSTONES_PAGE = _int("page", "1 (the default) to 100: 24 items a page.")
+_WATERSTONES_FILTERS: tuple[Param, ...] = (
+    Param(
+        "format",
+        "Optional[Union[str, int]]",
+        doc=(
+            "paperback, hardback, board_book, spiral_bound, game, vinyl, calendar, cards, or a "
+            "format id as the Format filter gives it (facets[].values[].value)."
+        ),
+    ),
+    _str_list(
+        "facets",
+        "Filter ids as facets[].values[].value gives them for the site's other filters (e.g. "
+        "732 Signed Edition and 733 Exclusive Edition under Edition type, 352 French under "
+        "Language, 499 Ages 9-12 under Interest age / level), as a list; up to 5.",
+    ),
+    _int("min_price", "Lowest price in whole pounds (GBP), 0 to 5000."),
+    _int("max_price", "Highest price in whole pounds (GBP), 0 to 5000; not below min_price."),
+    _ilit(
+        "min_rating",
+        (1, 2, 3, 4, 5),
+        "1 to 5: items rated that many stars and up, as the site's Review ratings filter.",
+    ),
+)
+
+_WATERSTONES_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="waterstones_search",
+        namespace="waterstones",
+        method="search",
+        http="POST",
+        path="/api/v1/waterstones/search",
+        summary=(
+            "Search Waterstones by keywords (a title, author, subject or ISBN): every item the "
+            "results page shows with its ISBN, title, authors, format, price and RRP as shown, "
+            "the card's stock label and stars, plus the site's filters, sorted by relevance, "
+            "bestselling, price, rating or publication date, and narrowed by format, category, "
+            "publisher, price, rating or the site's other filters (age, language, edition type). "
+            f"{_WATERSTONES_STORE} {_WATERSTONES_SITE} Returns store, country, currency, site, "
+            "query, page_type, name, url, page, per_page, sort, filters, applied_filters, total, "
+            f"total_label, pages, count, has_next_page, {_WATERSTONES_ITEM_FIELDS}, facets "
+            "[{name, param, values [{name, value, min_price, max_price}]}], notes. "
+            f"{_WATERSTONES_PRICES} {_WATERSTONES_LISTING_LIMITS} {_WATERSTONES_FACETS_NOTE} "
+            "An ISBN or an exact title can open one item's page: page_type is product and items "
+            "holds that one item. A search that matches nothing is an empty answer with "
+            "page_type no_results (charged); a page past the last is a charged 404. "
+            f"{_WATERSTONES_MARKET} {_WATERSTONES_TIME} {_WATERSTONES_CREDITS}"
+        ),
+        params=(
+            _req(
+                "query",
+                "Keywords, as typed in the site's search box: a title, an author, a subject or an "
+                "ISBN (e.g. dune or 9780340960196; up to 150 characters and 15 words).",
+            ),
+            _WATERSTONES_PAGE,
+            _lit(
+                "sort",
+                _WATERSTONES_SORTS,
+                "relevance (the default), bestselling, price_asc, price_desc, rating, "
+                "pub_date_asc (oldest first) or pub_date_desc (newest first).",
+            ),
+            _str_or_int(
+                "category_id",
+                "A category id as the Category filter gives it (facets[].values[].value, e.g. "
+                "4899 Fiction, 4972 Non-Fiction, 2602 Children's).",
+            ),
+            _str_or_int(
+                "publisher_id",
+                "A publisher id as the Publisher filter gives it (facets[].values[].value).",
+            ),
+            *_WATERSTONES_FILTERS,
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="waterstones_product",
+        namespace="waterstones",
+        method="product",
+        http="POST",
+        path="/api/v1/waterstones/product",
+        summary=(
+            "One Waterstones item by ISBN / EAN or link: title, format, contributors with their "
+            "roles, publisher, publication date, pages, language, dimensions and weight, the "
+            'price, RRP and "Save" line as shown, availability with the stock and dispatch labels '
+            "shown, the stars and review count shown, the site's subject categories and category "
+            "paths, images and the search for its other formats and editions. "
+            f"{_WATERSTONES_STORE} {_WATERSTONES_SITE} Returns store, country, currency, site, "
+            "isbn, product_id, name, title_shown, url, format, contributors [{name, role, url}], "
+            "publisher, published, pages, language, dimensions_mm {height, width, depth}, "
+            "weight_g, price, rrp, saving_label, availability, orderable, availability_label, "
+            "dispatch_label, rating, rating_count, categories, category_paths [[{name, category, "
+            f"url}}]], images, other_formats_query, notes. {_WATERSTONES_PRICES} rating is in half "
+            "stars. Send other_formats_query as query to search for the other formats and "
+            "editions. Review texts and stock per shop are not returned. An unknown ISBN is a "
+            f"charged 404. {_WATERSTONES_MARKET} {_WATERSTONES_TIME} {_WATERSTONES_CREDITS}"
+        ),
+        params=(
+            Param(
+                "isbn",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc=(
+                    "An ISBN-13 or EAN-13 as items[].isbn gives it (hyphens allowed, e.g. "
+                    "9780340960196), or an ISBN-10. Send isbn or url."
+                ),
+            ),
+            _str(
+                "url",
+                "A Waterstones product link as items[].url gives it, e.g. "
+                "https://www.waterstones.com/book/dune/frank-herbert/9780340960196. Send isbn or "
+                "url.",
+            ),
+        ),
+        one_of=(("isbn", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="waterstones_category",
+        namespace="waterstones",
+        method="category",
+        http="POST",
+        path="/api/v1/waterstones/category",
+        summary=(
+            "One Waterstones category (e.g. Science Fiction, Food and Drink, Children's) or "
+            "collection (e.g. Signed & Special Editions, Great Book Deals) by its path, name or "
+            "link: the items it lists with the same fields as search, the site's filters and, "
+            "for a category, its sub-categories, sorted by bestselling, price, rating or "
+            f"publication date. {_WATERSTONES_STORE} {_WATERSTONES_SITE} Returns store, country, "
+            "currency, site, category, collection, page_type, name, url, page, per_page, sort, "
+            "filters, applied_filters, total, total_label, pages, count, has_next_page, "
+            f"{_WATERSTONES_ITEM_FIELDS}, facets, subcategories [{{name, category, url}}], notes. "
+            f"{_WATERSTONES_PRICES} {_WATERSTONES_LISTING_LIMITS} A collection shows no total; "
+            "pages is the site's own page count. A category page filters by format, facets, "
+            "price and rating; a collection also by category_id and publisher_id. "
+            f"{_WATERSTONES_FACETS_NOTE} An unknown category or collection, or a page past the "
+            f"last, is a charged 404. {_WATERSTONES_MARKET} {_WATERSTONES_TIME} "
+            f"{_WATERSTONES_CREDITS}"
+        ),
+        params=(
+            Param(
+                "category",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A category path as the site's category links name it (e.g. "
+                    "fiction/science-fiction-fantasy-horror/science-fiction, "
+                    "fiction/crime-thrillers-mystery, non-fiction/food-drink, "
+                    "childrens-teenage-education); a product's category_paths and a category's "
+                    "subcategories give them. Send one of category, collection or url."
+                ),
+            ),
+            _str(
+                "collection",
+                "A collection as its link names it (e.g. special-editions for Signed & Special "
+                "Editions, great-book-deals). Send one of category, collection or url.",
+            ),
+            _str(
+                "url",
+                "A Waterstones category or collection link, e.g. "
+                "https://www.waterstones.com/category/fiction/crime-thrillers-mystery or "
+                "https://www.waterstones.com/campaign/special-editions. Send one of category, "
+                "collection or url.",
+            ),
+            _WATERSTONES_PAGE,
+            _lit(
+                "sort",
+                _WATERSTONES_CATEGORY_SORTS,
+                "bestselling (the default), price_asc, price_desc, rating, pub_date_asc (oldest "
+                "first) or pub_date_desc (newest first).",
+            ),
+            _str_or_int(
+                "category_id",
+                "For a collection only: a category id as the Category filter gives it "
+                "(facets[].values[].value).",
+            ),
+            _str_or_int(
+                "publisher_id",
+                "For a collection only: a publisher id as the Publisher filter gives it "
+                "(facets[].values[].value).",
+            ),
+            *_WATERSTONES_FILTERS,
+        ),
+        one_of=(("category", "collection", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="waterstones_bookshops",
+        namespace="waterstones",
+        method="bookshops",
+        http="POST",
+        path="/api/v1/waterstones/bookshops",
+        summary=(
+            "Waterstones shops near a town, city or postcode (the 10 nearest, with the distance "
+            "in miles), or the A-Z shop directory a page at a time: each shop's name, address, "
+            "opening line for today or tomorrow and facilities (café, step-free access, Wi-Fi, "
+            f"toilets). {_WATERSTONES_SITE} Returns store, country, site, location, page, pages, "
+            "has_next_page, count, shops [{shop, name, url, address, distance_miles, "
+            "opening_label, facilities}], notes. Send shops[].shop to bookshop for opening "
+            "times, coordinates and the shop's phone. Stock per shop is not returned. "
+            f"{_WATERSTONES_TIME} {_WATERSTONES_CREDITS}"
+        ),
+        params=(
+            Param(
+                "location",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A town, city or postcode (e.g. Leeds, Piccadilly or EH2 2AN): the shops "
+                    "nearest it. Leave it out for the A-Z directory."
+                ),
+            ),
+            _int(
+                "page",
+                "For the A-Z directory only (no location): the page, 1 (the default) to 30. "
+                "Sending page with a location is refused.",
+            ),
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="waterstones_bookshop",
+        namespace="waterstones",
+        method="bookshop",
+        http="POST",
+        path="/api/v1/waterstones/bookshop",
+        summary=(
+            "One Waterstones shop by its name or link: address, coordinates, facilities, the "
+            "opening times the shop page lists for the coming days with the site's notes for "
+            f"special days, and the shop's published phone number. {_WATERSTONES_SITE} Returns "
+            "store, country, site, shop, shop_id, name, url, address, latitude, longitude, "
+            "facilities, opening_label, opening_times [{day, date_label, opens, closes, closed, "
+            "note}], phone, notes. Stock per shop is not returned. An unknown shop is a charged "
+            f"404. {_WATERSTONES_TIME} {_WATERSTONES_CREDITS}"
+        ),
+        params=(
+            Param(
+                "shop",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A shop as shops[].shop gives it (e.g. leeds-93 or edinburgh-west-end). Send "
+                    "shop or url."
+                ),
+            ),
+            _str(
+                "url",
+                "A Waterstones bookshop link, e.g. https://www.waterstones.com/bookshops/leeds-93. "
+                "Send shop or url.",
+            ),
+        ),
+        one_of=(("shop", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -100458,6 +100775,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_SAMSUNG_ENDPOINTS,
     *_RAZER_ENDPOINTS,
     *_ONBUY_ENDPOINTS,
+    *_WATERSTONES_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -107584,6 +107902,7 @@ NAMESPACES: tuple[str, ...] = (
     "samsung",
     "razer",
     "onbuy",
+    "waterstones",
 )
 
 

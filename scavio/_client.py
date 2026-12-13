@@ -304,6 +304,7 @@ from ._namespaces_sync import (
     _WalgreensNamespace,
     _WallapopNamespace,
     _WalmartNamespace,
+    _WaterstonesNamespace,
     _WayfairNamespace,
     _WhatnotNamespace,
     _WholeFoodsNamespace,
@@ -693,6 +694,7 @@ class ScavioClient:
         self.samsung = _SamsungNamespace(self)
         self.razer = _RazerNamespace(self)
         self.onbuy = _OnbuyNamespace(self)
+        self.waterstones = _WaterstonesNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

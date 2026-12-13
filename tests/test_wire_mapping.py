@@ -39209,3 +39209,428 @@ def test_onbuy_docstrings_state_the_credits(module, monkeypatch):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
         assert ONBUY_TIME in doc, method
+
+
+# --- 2026-12-13: waterstones (Waterstones, the UK bookseller; one market, gb, GBP) ---
+
+WATERSTONES = ("search", "product", "category", "bookshops", "bookshop")
+# The backend TIME const, one for every endpoint.
+WATERSTONES_TIME = "Usually 3 to 20 s; allow 60 s."
+WATERSTONES_FLOOR = 60.0
+
+
+def _waterstones_block_network(monkeypatch):
+    """No Waterstones test may reach the network: any request that is not expected fails."""
+
+    def no_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    async def no_async_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    monkeypatch.setattr("scavio._client.sync_request", no_network)
+    monkeypatch.setattr("scavio._async_client.async_request", no_async_network)
+
+
+def _waterstones_record(monkeypatch):
+    """Record (path, body, timeout) of every request, sync and async, without sending it."""
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    return seen
+
+
+def test_waterstones_paths_credits_timeouts(monkeypatch):
+    """Every endpoint: path, 1 credit, the 60 s timeout floor, normal retries, descriptive copy."""
+    _waterstones_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "waterstones"}
+    assert sorted(eps) == sorted(WATERSTONES)
+    for method, ep in eps.items():
+        assert ep.key == f"waterstones_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/waterstones/{method}", ep.key
+        # WATERSTONES_CREDIT_COST = 1 on every endpoint in the backend
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == WATERSTONES_FLOOR, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        # descriptive copy (the site's terms bar text and data mining): the site's own prices,
+        # labels and figures; no computed savings, no use cases, no fetching method, no partnership
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|track\w*|watch|watching|watcher\w*|notif\w*|"
+            r"monitor\w*|resale|resell\w*|flip\w*|browser|render\w*|prox(y|ies)|official|"
+            r"affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|upstream|mining|timeout|largest|"
+            r"restock\w*|drops?|lawsuits?|class action|blocked|robots?|bots?|crawl\w*|scrap\w*|"
+            r"extract\w*|savings? of|you save|hidden|junk|unfair|benchmark\w*|comparisons?|"
+            r"compar\w*|hunt\w*|vendor|xhr|script|markup|conver\w*|exchange rate|automated|"
+            r"true price|real price|review text bodies|total of 2400|2400 results|2400 books|"
+            r"2400 matching)\b"
+        )
+        assert not re.search(banned, text), (ep.key, re.search(banned, text))
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert (
+            "Failed calls and refused inputs are not charged; a not-found is charged."
+            in ep.summary
+        ), ep.key
+        # the generated credit sentence replaces the route's "Credits: 1 per request."
+        assert "Credits:" not in ep.summary, ep.key
+        # the backend TIME const, verbatim, once per endpoint
+        assert ep.summary.count(WATERSTONES_TIME) == 1, method
+        params = {p.name: p for p in ep.params}
+        # one market (gb only): no country, language, store or stock parameter
+        for missing in ("country", "language", "per_page", "store_id", "zip", "reviews", "stock"):
+            assert missing not in params, (method, missing)
+        # parameter names are the wire keys
+        assert all(p.wire_field == p.name for p in ep.params), method
+    for method in ("search", "product", "category"):
+        summary = eps[method].summary
+        # the route's STORE and PRICES consts, verbatim
+        assert (
+            "Waterstones (www.waterstones.com, the UK bookseller: books, stationery, games and "
+            "gifts), prices in GBP." in summary
+        ), method
+        assert (
+            'Prices are as shown on waterstones.com: the price and, where the site prints them, '
+            'the RRP and its "Save" line. Savings are never computed.' in summary
+        ), method
+        assert "One market: the United Kingdom, prices in GBP." in summary, method
+    item = (
+        "items [{isbn, product_id, name, url, authors [{name, url}], image, price, rrp, format, "
+        "stock_label, rating}]"
+    )
+    for method in ("search", "category"):
+        summary = eps[method].summary
+        assert item in summary, method
+        # 2400 is the most the site lists for one listing, never a total
+        assert (
+            'where the site shows "2400 items", total is null and total_label carries the text '
+            "as shown (the most the site lists for one listing, not a count)." in summary
+        ), method
+        assert "Up to 24 items a page and 100 pages" in summary, method
+    search = eps["search"].summary
+    assert search.startswith("Search Waterstones by keywords (a title, author, subject or ISBN): ")
+    assert (
+        "Returns store, country, currency, site, query, page_type, name, url, page, per_page, "
+        "sort, filters, applied_filters, total, total_label, pages, count, has_next_page, "
+        f"{item}, facets [{{name, param, values [{{name, value, min_price, max_price}}]}}], "
+        "notes." in search
+    )
+    assert "page_type is product and items holds that one item." in search
+    assert (
+        "A search that matches nothing is an empty answer with page_type no_results (charged); "
+        "a page past the last is a charged 404." in search
+    )
+    category = eps["category"].summary
+    assert category.startswith("One Waterstones category (e.g. Science Fiction, Food and Drink, ")
+    assert "A collection shows no total" in category
+    assert (
+        "A category page filters by format, facets, price and rating; a collection also by "
+        "category_id and publisher_id." in category
+    )
+    assert (
+        "An unknown category or collection, or a page past the last, is a charged 404." in category
+    )
+    product = eps["product"].summary
+    assert product.startswith("One Waterstones item by ISBN / EAN or link: ")
+    assert (
+        "Returns store, country, currency, site, isbn, product_id, name, title_shown, url, "
+        "format, contributors [{name, role, url}], publisher, published, pages, language, "
+        "dimensions_mm {height, width, depth}, weight_g, price, rrp, saving_label, availability, "
+        "orderable, availability_label, dispatch_label, rating, rating_count, categories, "
+        "category_paths [[{name, category, url}]], images, other_formats_query, notes." in product
+    )
+    assert "Review texts and stock per shop are not returned." in product
+    assert "An unknown ISBN is a charged 404." in product
+    shops = eps["bookshops"].summary
+    assert shops.startswith("Waterstones shops near a town, city or postcode (the 10 nearest, ")
+    assert (
+        "Returns store, country, site, location, page, pages, has_next_page, count, shops [{shop, "
+        "name, url, address, distance_miles, opening_label, facilities}], notes." in shops
+    )
+    shop = eps["bookshop"].summary
+    assert shop.startswith("One Waterstones shop by its name or link: ")
+    assert (
+        "Returns store, country, site, shop, shop_id, name, url, address, latitude, longitude, "
+        "facilities, opening_label, opening_times [{day, date_label, opens, closes, closed, "
+        "note}], phone, notes." in shop
+    )
+    assert "An unknown shop is a charged 404." in shop
+    for method in ("bookshops", "bookshop"):
+        assert "Stock per shop is not returned." in eps[method].summary, method
+    assert tuple(eps["search"].one_of) == ()
+    assert tuple(eps["bookshops"].one_of) == ()
+    assert [tuple(g) for g in eps["product"].one_of] == [("isbn", "url")]
+    assert [tuple(g) for g in eps["category"].one_of] == [("category", "collection", "url")]
+    assert [tuple(g) for g in eps["bookshop"].one_of] == [("shop", "url")]
+
+
+def test_waterstones_params(monkeypatch):
+    _waterstones_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "waterstones"}
+    filters = {
+        "category_id": "Optional[Union[str, int]]",
+        "publisher_id": "Optional[Union[str, int]]",
+        "format": "Optional[Union[str, int]]",
+        "facets": "Optional[list[str]]",
+        "min_price": "Optional[int]",
+        "max_price": "Optional[int]",
+        "min_rating": "Optional[Literal[1, 2, 3, 4, 5]]",
+    }
+    sorts = '"bestselling", "price_asc", "price_desc", "rating", "pub_date_asc", "pub_date_desc"'
+    want = {
+        "search": {
+            "query": "str",
+            "page": "Optional[int]",
+            "sort": f'Optional[Literal["relevance", {sorts}]]',
+            **filters,
+        },
+        # category_id and publisher_id are refused on a category page, kept for collections
+        "category": {
+            "category": "Optional[str]",
+            "collection": "Optional[str]",
+            "url": "Optional[str]",
+            "page": "Optional[int]",
+            "sort": f"Optional[Literal[{sorts}]]",
+            **filters,
+        },
+        "product": {"isbn": "Optional[Union[str, int]]", "url": "Optional[str]"},
+        "bookshops": {"location": "Optional[str]", "page": "Optional[int]"},
+        "bookshop": {"shop": "Optional[str]", "url": "Optional[str]"},
+    }
+    required = {"search": ["query"]}
+    positional = {
+        "product": ["isbn"],
+        "category": ["category"],
+        "bookshops": ["location"],
+        "bookshop": ["shop"],
+    }
+    assert set(want) == set(WATERSTONES)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert [p.name for p in ep.params] == list(params), method
+        assert [p.name for p in ep.required_params] == required.get(method, []), method
+        assert [p.name for p in ep.positional_optional_params] == positional.get(method, [])
+    docs = {(m, p.name): p.doc for m, ep in eps.items() for p in ep.params}
+    # WS_MAX_PAGE 100 at WS_PER_PAGE 24, WS_MAX_FACETS 5, prices 0 to 5000 whole pounds
+    for method in ("search", "category"):
+        assert docs[(method, "page")] == "1 (the default) to 100: 24 items a page."
+        assert docs[(method, "facets")].endswith("as a list; up to 5.")
+        assert "732 Signed Edition" in docs[(method, "facets")]
+        assert docs[(method, "min_price")] == "Lowest price in whole pounds (GBP), 0 to 5000."
+        assert docs[(method, "min_rating")].startswith("1 to 5: items rated")
+        assert docs[(method, "format")].startswith("paperback, hardback, board_book, ")
+    assert docs[("search", "sort")].startswith("relevance (the default), bestselling, ")
+    assert docs[("category", "sort")].startswith("bestselling (the default), price_asc, ")
+    for name in ("category_id", "publisher_id"):
+        assert docs[("category", name)].startswith("For a collection only: "), name
+    assert "e.g. 4899 Fiction" in docs[("search", "category_id")]
+    assert "up to 150 characters and 15 words" in docs[("search", "query")]
+    for name in ("category", "collection", "url"):
+        assert docs[("category", name)].endswith(
+            "Send one of category, collection or url."
+        ), name
+    assert "special-editions" in docs[("category", "collection")]
+    for name in ("isbn", "url"):
+        assert docs[("product", name)].endswith("Send isbn or url."), name
+    assert "items[].isbn" in docs[("product", "isbn")]
+    assert "ISBN-10" in docs[("product", "isbn")]
+    assert docs[("bookshops", "page")].endswith("Sending page with a location is refused.")
+    assert "1 (the default) to 30" in docs[("bookshops", "page")]
+    assert docs[("bookshops", "location")].endswith("Leave it out for the A-Z directory.")
+    for name in ("shop", "url"):
+        assert docs[("bookshop", name)].endswith("Send shop or url."), name
+    assert "shops[].shop" in docs[("bookshop", "shop")]
+
+
+def test_waterstones_has_its_own_namespace(monkeypatch):
+    _waterstones_block_network(monkeypatch)
+    client = ScavioClient(api_key="sk_test")
+    aclient = AsyncScavioClient(api_key="sk_test")
+    assert type(client.waterstones).__name__ == "_WaterstonesNamespace"
+    assert type(aclient.waterstones).__name__ == "_AsyncWaterstonesNamespace"
+    for missing in ("reviews", "author", "authors", "stock", "store_stock", "suggestions", "deals"):
+        assert not hasattr(client.waterstones, missing), missing
+        assert not hasattr(aclient.waterstones, missing), missing
+    # `waterstones` is a fresh attribute: no client method or other namespace uses the name
+    for cls in (ScavioClient, AsyncScavioClient):
+        for base in cls.__mro__:
+            assert "waterstones" not in vars(base), base
+    keys = [ep.key for ep in ENDPOINTS.values() if ep.key.startswith("waterstones_")]
+    assert len(keys) == len(WATERSTONES)
+    for ep in ENDPOINTS.values():
+        if ep.namespace != "waterstones":
+            assert not ep.path.startswith("/api/v1/waterstones/"), ep.key
+
+
+WATERSTONES_PRODUCT = "https://www.waterstones.com/book/dune/frank-herbert/9780340960196"
+WATERSTONES_COLLECTION = "https://www.waterstones.com/campaign/special-editions"
+WATERSTONES_SHOP = "https://www.waterstones.com/bookshops/leeds-93"
+WATERSTONES_WIRE = [
+    ("search", ("dune",), {}, {"query": "dune"}),
+    (
+        "search",
+        ("terry pratchett",),
+        {
+            "page": 2,
+            "sort": "pub_date_desc",
+            "category_id": "4899",
+            "publisher_id": 271,
+            "format": "hardback",
+            "facets": ["732", "352"],
+            "min_price": 10,
+            "max_price": 30,
+            "min_rating": 4,
+        },
+        {
+            "query": "terry pratchett",
+            "page": 2,
+            "sort": "pub_date_desc",
+            "category_id": "4899",
+            "publisher_id": 271,
+            "format": "hardback",
+            "facets": ["732", "352"],
+            "min_price": 10,
+            "max_price": 30,
+            "min_rating": 4,
+        },
+    ),
+    ("search", ("9780340960196",), {}, {"query": "9780340960196"}),
+    ("product", ("9780340960196",), {}, {"isbn": "9780340960196"}),
+    ("product", ("0-340-96019-1",), {}, {"isbn": "0-340-96019-1"}),
+    ("product", (), {"url": WATERSTONES_PRODUCT}, {"url": WATERSTONES_PRODUCT}),
+    (
+        "category",
+        ("fiction/science-fiction-fantasy-horror/science-fiction",),
+        {},
+        {"category": "fiction/science-fiction-fantasy-horror/science-fiction"},
+    ),
+    (
+        "category",
+        ("non-fiction/food-drink",),
+        {"sort": "price_asc", "page": 3, "format": 17, "facets": ["499"], "min_rating": 5},
+        {
+            "category": "non-fiction/food-drink",
+            "sort": "price_asc",
+            "page": 3,
+            "format": 17,
+            "facets": ["499"],
+            "min_rating": 5,
+        },
+    ),
+    (
+        "category",
+        (),
+        {"collection": "special-editions", "category_id": 2602, "publisher_id": "271"},
+        {"collection": "special-editions", "category_id": 2602, "publisher_id": "271"},
+    ),
+    ("category", (), {"url": WATERSTONES_COLLECTION}, {"url": WATERSTONES_COLLECTION}),
+    ("bookshops", ("Leeds",), {}, {"location": "Leeds"}),
+    ("bookshops", ("EH2 2AN",), {}, {"location": "EH2 2AN"}),
+    ("bookshops", (), {}, {}),
+    ("bookshops", (), {"page": 3}, {"page": 3}),
+    ("bookshop", ("leeds-93",), {}, {"shop": "leeds-93"}),
+    ("bookshop", (), {"url": WATERSTONES_SHOP}, {"url": WATERSTONES_SHOP}),
+]
+
+
+def test_waterstones_every_endpoint_has_a_wire_case(monkeypatch):
+    _waterstones_block_network(monkeypatch)
+    assert {row[0] for row in WATERSTONES_WIRE} == set(WATERSTONES)
+
+
+@pytest.mark.parametrize("own", [None, 10.0, 60.0, 300.0])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), WATERSTONES_WIRE)
+def test_waterstones_wire(method, args, kwargs, body, own, monkeypatch):
+    """Body on the wire, sync and async; the floor raises a shorter timeout, never lowers one."""
+    import asyncio
+
+    seen = _waterstones_record(monkeypatch)
+    config = {} if own is None else {"timeout": own}
+    sent = max(WATERSTONES_FLOOR, own) if own is not None else WATERSTONES_FLOOR
+    getattr(ScavioClient(api_key="sk_test", **config).waterstones, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.waterstones, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/waterstones/{method}", body, sent)] * 2
+
+
+def test_waterstones_unknown_keyword_is_sent_as_is(monkeypatch):
+    """An unknown keyword is a wire field: the transport is patched, nothing leaves the machine."""
+    seen = _waterstones_record(monkeypatch)
+    ScavioClient(api_key="sk_test").waterstones.product("9780340960196", country="gb")
+    assert seen == [
+        (
+            "/api/v1/waterstones/product",
+            {"isbn": "9780340960196", "country": "gb"},
+            WATERSTONES_FLOOR,
+        )
+    ]
+
+
+def test_waterstones_signatures(monkeypatch):
+    import asyncio
+
+    _waterstones_block_network(monkeypatch)
+    ws = ScavioClient(api_key="sk_test").waterstones
+    with pytest.raises(TypeError):
+        ws.search()  # query is required
+    with pytest.raises(TypeError):
+        ws.search("dune", 2)  # page is keyword-only
+    with pytest.raises(TypeError):
+        ws.product("9780340960196", WATERSTONES_PRODUCT)  # url is keyword-only
+    with pytest.raises(TypeError):
+        ws.category("fiction", "special-editions")  # collection is keyword-only
+    with pytest.raises(TypeError):
+        ws.bookshops("Leeds", 2)  # page is keyword-only
+    with pytest.raises(TypeError):
+        ws.bookshop("leeds-93", WATERSTONES_SHOP)  # url is keyword-only
+    with pytest.raises(ScavioError, match="isbn or url"):
+        ws.product()
+    with pytest.raises(ScavioError, match="category or collection or url"):
+        ws.category()
+    with pytest.raises(ScavioError, match="category or collection or url"):
+        ws.category(sort="price_asc", page=2)
+    with pytest.raises(ScavioError, match="shop or url"):
+        ws.bookshop()
+    aws = AsyncScavioClient(api_key="sk_test").waterstones
+    with pytest.raises(ScavioError, match="isbn or url"):
+        asyncio.run(aws.product())
+    with pytest.raises(ScavioError, match="shop or url"):
+        asyncio.run(aws.bookshop())
+    names = lambda fn: [n for n in inspect.signature(fn).parameters if n != "extra"]  # noqa: E731
+    tail = [
+        "category_id", "publisher_id", "format", "facets", "min_price", "max_price", "min_rating"
+    ]
+    assert names(ws.search) == ["query", "page", "sort", *tail]
+    assert names(ws.category) == ["category", "collection", "url", "page", "sort", *tail]
+    assert names(ws.product) == ["isbn", "url"]
+    assert names(ws.bookshops) == ["location", "page"]
+    assert names(ws.bookshop) == ["shop", "url"]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_waterstones_docstrings_state_the_credits(module, monkeypatch):
+    import importlib
+
+    _waterstones_block_network(monkeypatch)
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_WaterstonesNamespace", None) or mod._AsyncWaterstonesNamespace
+    for method in WATERSTONES:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert WATERSTONES_TIME in doc, method
+    assert "2400" in " ".join(cls.__doc__.split())

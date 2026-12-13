@@ -321,6 +321,7 @@ __all__ = [
     "_SamsungNamespace",
     "_RazerNamespace",
     "_OnbuyNamespace",
+    "_WaterstonesNamespace",
 ]
 
 class _GoogleNamespace:
@@ -55250,3 +55251,135 @@ class _OnbuyNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("onbuy_product", {"url": url, "product_id": product_id, "condition": condition, "country": country}, extra)
+
+class _WaterstonesNamespace:
+    """Waterstones (the UK bookseller: books, stationery, games and gifts): search, product, category, bookshops and bookshop endpoints; one page of up to 24 items for keywords (a title, author, subject or ISBN), a category or a collection (e.g. Signed & Special Editions), sorted by relevance, bestselling, price, rating or publication date and narrowed by the site's own filters (format, category, publisher, price, rating, age, language, edition type), with each item's ISBN, title, authors, format, price and RRP as shown, stock label and stars, the filters, and the site's total or its "2400 items" label as shown (the most the site lists for one listing, not a count); one item by ISBN or link with its contributors and roles, publisher, publication date, pages, dimensions, price, RRP and "Save" line as shown, availability and dispatch labels, stars and review count, and category paths; the 10 bookshops nearest a town or postcode, or the A-Z shop directory; one bookshop with its address, coordinates, facilities, opening times with special-day notes and published phone. Review texts and stock per shop are not returned. One market: the United Kingdom, prices in GBP. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        page: Optional[int] = None,
+        sort: Optional[Literal["relevance", "bestselling", "price_asc", "price_desc", "rating", "pub_date_asc", "pub_date_desc"]] = None,
+        category_id: Optional[Union[str, int]] = None,
+        publisher_id: Optional[Union[str, int]] = None,
+        format: Optional[Union[str, int]] = None,
+        facets: Optional[list[str]] = None,
+        min_price: Optional[int] = None,
+        max_price: Optional[int] = None,
+        min_rating: Optional[Literal[1, 2, 3, 4, 5]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search Waterstones by keywords (a title, author, subject or ISBN): every item the results page shows with its ISBN, title, authors, format, price and RRP as shown, the card's stock label and stars, plus the site's filters, sorted by relevance, bestselling, price, rating or publication date, and narrowed by format, category, publisher, price, rating or the site's other filters (age, language, edition type). Waterstones (www.waterstones.com, the UK bookseller: books, stationery, games and gifts), prices in GBP. Scavio fetches the public page on request. Returns store, country, currency, site, query, page_type, name, url, page, per_page, sort, filters, applied_filters, total, total_label, pages, count, has_next_page, items [{isbn, product_id, name, url, authors [{name, url}], image, price, rrp, format, stock_label, rating}], facets [{name, param, values [{name, value, min_price, max_price}]}], notes. Prices are as shown on waterstones.com: the price and, where the site prints them, the RRP and its "Save" line. Savings are never computed. Up to 24 items a page and 100 pages: where the site shows "2400 items", total is null and total_label carries the text as shown (the most the site lists for one listing, not a count). facets are the site's filter panel for the listing: send a value back in the field its param names (format, category_id, publisher_id, facets, min_rating); a Price value is sent as min_price and max_price. An ISBN or an exact title can open one item's page: page_type is product and items holds that one item. A search that matches nothing is an empty answer with page_type no_results (charged); a page past the last is a charged 404. One market: the United Kingdom, prices in GBP. Usually 3 to 20 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, as typed in the site's search box: a title, an author, a subject or an ISBN (e.g. dune or 9780340960196; up to 150 characters and 15 words).
+            page: 1 (the default) to 100: 24 items a page.
+            sort: relevance (the default), bestselling, price_asc, price_desc, rating, pub_date_asc (oldest first) or pub_date_desc (newest first).
+            category_id: A category id as the Category filter gives it (facets[].values[].value, e.g. 4899 Fiction, 4972 Non-Fiction, 2602 Children's).
+            publisher_id: A publisher id as the Publisher filter gives it (facets[].values[].value).
+            format: paperback, hardback, board_book, spiral_bound, game, vinyl, calendar, cards, or a format id as the Format filter gives it (facets[].values[].value).
+            facets: Filter ids as facets[].values[].value gives them for the site's other filters (e.g. 732 Signed Edition and 733 Exclusive Edition under Edition type, 352 French under Language, 499 Ages 9-12 under Interest age / level), as a list; up to 5.
+            min_price: Lowest price in whole pounds (GBP), 0 to 5000.
+            max_price: Highest price in whole pounds (GBP), 0 to 5000; not below min_price.
+            min_rating: 1 to 5: items rated that many stars and up, as the site's Review ratings filter.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("waterstones_search", {"query": query, "page": page, "sort": sort, "category_id": category_id, "publisher_id": publisher_id, "format": format, "facets": facets, "min_price": min_price, "max_price": max_price, "min_rating": min_rating}, extra)
+
+    def product(
+        self,
+        isbn: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Waterstones item by ISBN / EAN or link: title, format, contributors with their roles, publisher, publication date, pages, language, dimensions and weight, the price, RRP and "Save" line as shown, availability with the stock and dispatch labels shown, the stars and review count shown, the site's subject categories and category paths, images and the search for its other formats and editions. Waterstones (www.waterstones.com, the UK bookseller: books, stationery, games and gifts), prices in GBP. Scavio fetches the public page on request. Returns store, country, currency, site, isbn, product_id, name, title_shown, url, format, contributors [{name, role, url}], publisher, published, pages, language, dimensions_mm {height, width, depth}, weight_g, price, rrp, saving_label, availability, orderable, availability_label, dispatch_label, rating, rating_count, categories, category_paths [[{name, category, url}]], images, other_formats_query, notes. Prices are as shown on waterstones.com: the price and, where the site prints them, the RRP and its "Save" line. Savings are never computed. rating is in half stars. Send other_formats_query as query to search for the other formats and editions. Review texts and stock per shop are not returned. An unknown ISBN is a charged 404. One market: the United Kingdom, prices in GBP. Usually 3 to 20 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            isbn: An ISBN-13 or EAN-13 as items[].isbn gives it (hyphens allowed, e.g. 9780340960196), or an ISBN-10. Send isbn or url.
+            url: A Waterstones product link as items[].url gives it, e.g. https://www.waterstones.com/book/dune/frank-herbert/9780340960196. Send isbn or url.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("waterstones_product", {"isbn": isbn, "url": url}, extra)
+
+    def category(
+        self,
+        category: Optional[str] = None,
+        *,
+        collection: Optional[str] = None,
+        url: Optional[str] = None,
+        page: Optional[int] = None,
+        sort: Optional[Literal["bestselling", "price_asc", "price_desc", "rating", "pub_date_asc", "pub_date_desc"]] = None,
+        category_id: Optional[Union[str, int]] = None,
+        publisher_id: Optional[Union[str, int]] = None,
+        format: Optional[Union[str, int]] = None,
+        facets: Optional[list[str]] = None,
+        min_price: Optional[int] = None,
+        max_price: Optional[int] = None,
+        min_rating: Optional[Literal[1, 2, 3, 4, 5]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Waterstones category (e.g. Science Fiction, Food and Drink, Children's) or collection (e.g. Signed & Special Editions, Great Book Deals) by its path, name or link: the items it lists with the same fields as search, the site's filters and, for a category, its sub-categories, sorted by bestselling, price, rating or publication date. Waterstones (www.waterstones.com, the UK bookseller: books, stationery, games and gifts), prices in GBP. Scavio fetches the public page on request. Returns store, country, currency, site, category, collection, page_type, name, url, page, per_page, sort, filters, applied_filters, total, total_label, pages, count, has_next_page, items [{isbn, product_id, name, url, authors [{name, url}], image, price, rrp, format, stock_label, rating}], facets, subcategories [{name, category, url}], notes. Prices are as shown on waterstones.com: the price and, where the site prints them, the RRP and its "Save" line. Savings are never computed. Up to 24 items a page and 100 pages: where the site shows "2400 items", total is null and total_label carries the text as shown (the most the site lists for one listing, not a count). A collection shows no total; pages is the site's own page count. A category page filters by format, facets, price and rating; a collection also by category_id and publisher_id. facets are the site's filter panel for the listing: send a value back in the field its param names (format, category_id, publisher_id, facets, min_rating); a Price value is sent as min_price and max_price. An unknown category or collection, or a page past the last, is a charged 404. One market: the United Kingdom, prices in GBP. Usually 3 to 20 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A category path as the site's category links name it (e.g. fiction/science-fiction-fantasy-horror/science-fiction, fiction/crime-thrillers-mystery, non-fiction/food-drink, childrens-teenage-education); a product's category_paths and a category's subcategories give them. Send one of category, collection or url.
+            collection: A collection as its link names it (e.g. special-editions for Signed & Special Editions, great-book-deals). Send one of category, collection or url.
+            url: A Waterstones category or collection link, e.g. https://www.waterstones.com/category/fiction/crime-thrillers-mystery or https://www.waterstones.com/campaign/special-editions. Send one of category, collection or url.
+            page: 1 (the default) to 100: 24 items a page.
+            sort: bestselling (the default), price_asc, price_desc, rating, pub_date_asc (oldest first) or pub_date_desc (newest first).
+            category_id: For a collection only: a category id as the Category filter gives it (facets[].values[].value).
+            publisher_id: For a collection only: a publisher id as the Publisher filter gives it (facets[].values[].value).
+            format: paperback, hardback, board_book, spiral_bound, game, vinyl, calendar, cards, or a format id as the Format filter gives it (facets[].values[].value).
+            facets: Filter ids as facets[].values[].value gives them for the site's other filters (e.g. 732 Signed Edition and 733 Exclusive Edition under Edition type, 352 French under Language, 499 Ages 9-12 under Interest age / level), as a list; up to 5.
+            min_price: Lowest price in whole pounds (GBP), 0 to 5000.
+            max_price: Highest price in whole pounds (GBP), 0 to 5000; not below min_price.
+            min_rating: 1 to 5: items rated that many stars and up, as the site's Review ratings filter.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("waterstones_category", {"category": category, "collection": collection, "url": url, "page": page, "sort": sort, "category_id": category_id, "publisher_id": publisher_id, "format": format, "facets": facets, "min_price": min_price, "max_price": max_price, "min_rating": min_rating}, extra)
+
+    def bookshops(
+        self,
+        location: Optional[str] = None,
+        *,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Waterstones shops near a town, city or postcode (the 10 nearest, with the distance in miles), or the A-Z shop directory a page at a time: each shop's name, address, opening line for today or tomorrow and facilities (café, step-free access, Wi-Fi, toilets). Scavio fetches the public page on request. Returns store, country, site, location, page, pages, has_next_page, count, shops [{shop, name, url, address, distance_miles, opening_label, facilities}], notes. Send shops[].shop to bookshop for opening times, coordinates and the shop's phone. Stock per shop is not returned. Usually 3 to 20 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            location: A town, city or postcode (e.g. Leeds, Piccadilly or EH2 2AN): the shops nearest it. Leave it out for the A-Z directory.
+            page: For the A-Z directory only (no location): the page, 1 (the default) to 30. Sending page with a location is refused.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("waterstones_bookshops", {"location": location, "page": page}, extra)
+
+    def bookshop(
+        self,
+        shop: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Waterstones shop by its name or link: address, coordinates, facilities, the opening times the shop page lists for the coming days with the site's notes for special days, and the shop's published phone number. Scavio fetches the public page on request. Returns store, country, site, shop, shop_id, name, url, address, latitude, longitude, facilities, opening_label, opening_times [{day, date_label, opens, closes, closed, note}], phone, notes. Stock per shop is not returned. An unknown shop is a charged 404. Usually 3 to 20 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            shop: A shop as shops[].shop gives it (e.g. leeds-93 or edinburgh-west-end). Send shop or url.
+            url: A Waterstones bookshop link, e.g. https://www.waterstones.com/bookshops/leeds-93. Send shop or url.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("waterstones_bookshop", {"shop": shop, "url": url}, extra)
