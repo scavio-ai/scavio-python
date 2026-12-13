@@ -35621,3 +35621,350 @@ def test_ubiquiti_docstrings_state_the_credits(module, monkeypatch):
             assert "Costs 1 credit. Returns" not in doc
         else:
             assert "Costs 1 credit. Returns" in doc, method
+
+
+# --- 2026-12-13: sparkfun (SparkFun Electronics' own online store; one US store, USD) ---
+
+SPARKFUN = ("search", "category", "product")
+# The backend TIME const, one for every endpoint.
+SPARKFUN_TIME = "Usually 2 to 10 s; allow 60 s."
+SPARKFUN_FLOOR = 60.0
+SPARKFUN_COUNTRY = 'Optional[Literal["us"]]'
+SPARKFUN_PER_PAGE = "Optional[Literal[12, 24, 36, 48]]"
+SPARKFUN_SEARCH_SORTS = (
+    'Optional[Literal["relevance", "name_asc", "name_desc", "price_asc", "price_desc", '
+    '"newest", "oldest"]]'
+)
+SPARKFUN_CATEGORY_SORTS = (
+    'Optional[Literal["position", "name_asc", "name_desc", "price_asc", "price_desc", '
+    '"newest", "oldest"]]'
+)
+
+
+def _sparkfun_block_network(monkeypatch):
+    """No SparkFun test may reach the network: any request that is not expected fails."""
+
+    def no_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    async def no_async_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    monkeypatch.setattr("scavio._client.sync_request", no_network)
+    monkeypatch.setattr("scavio._async_client.async_request", no_async_network)
+
+
+def _sparkfun_record(monkeypatch):
+    """Record (path, body, timeout) of every request, sync and async, without sending it."""
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    return seen
+
+
+def test_sparkfun_paths_credits_timeouts(monkeypatch):
+    """Every endpoint: path, 1 credit, the 60 s timeout floor, normal retries, descriptive copy."""
+    _sparkfun_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "sparkfun"}
+    assert sorted(eps) == sorted(SPARKFUN)
+    for method, ep in eps.items():
+        assert ep.key == f"sparkfun_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/sparkfun/{method}", ep.key
+        # SPARKFUN_CREDIT_COST = 1 on every endpoint in the backend
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == SPARKFUN_FLOOR, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        # descriptive copy: a stock label is the label shown, never restock alerts, tracking or
+        # watching; no use cases, no fetching method, no partnership
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|track\w*|watch\w*|notif\w*|monitoring|resale|"
+            r"resell\w*|flip\w*|browser|render\w*|prox(y|ies)|official|affiliat\w*|partner\w*|"
+            r"cheap\w*|real[- ]time|live|upstream|mining|timeout|largest|restock\w*|drops?|"
+            r"third-party|breach\w*|lawsuits?|class action|blocked|robots?|bots?|crawl\w*|"
+            r"scrap\w*|extract\w*|clicks?|savings? of|you save|hidden|junk|unfair|"
+            r"benchmark\w*|comparisons?|compare prices|hunt\w*|vendor|xhr|script|magento)\b"
+        )
+        assert not re.search(banned, text), ep.key
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert (
+            "Failed calls and refused inputs are not charged; a not-found is charged."
+            in ep.summary
+        ), ep.key
+        # the backend TIME const, verbatim, once per endpoint
+        assert ep.summary.count(SPARKFUN_TIME) == 1, method
+        assert "One US store, prices in USD." in ep.summary, method
+        params = {p.name: p for p in ep.params}
+        assert params["country"].annotation == SPARKFUN_COUNTRY
+        assert params["country"].doc == (
+            "Optional: us (SparkFun's online store is one US store, prices in USD)."
+        )
+        assert "language" not in params, method
+    prices = (
+        "Prices are as shown by SparkFun: the price, the struck regular price next to a special "
+        "price and the lowest quantity price it shows (As low as). Savings are never computed."
+    )
+    listing = (
+        "sort, filters, page, pages, per_page, total, count, items [{id, sku, name, slug, url, "
+        "image, price, regular_price, as_low_as, stock, availability}], facets [{id, name, values "
+        "[{id, name, count, selected}]}], sorts"
+    )
+    search = eps["search"].summary
+    assert search.startswith(
+        "One page of SparkFun's own store search for some words (development boards, sensors, "
+        "GNSS / RTK, kits, parts), in its relevance order or by name, price or release date, "
+    )
+    assert f"Returns store, country, currency, query, no_match, {listing}, notes." in search
+    assert prices in search
+    assert "stock is SparkFun's stock label as shown (In stock, Backorder, Discontinued)." in search
+    assert "Words SparkFun matches nothing for answer no_match true with no items." in search
+    category = eps["category"].summary
+    assert category.startswith("One page of a SparkFun store category (e.g. gnss, ")
+    assert (
+        f"Returns store, country, currency, category, name, url, {listing}, breadcrumb [{{name, "
+        "path}], subcategories [{name, path, count}], notes." in category
+    )
+    assert prices in category
+    assert "An unknown category is a charged 404." in category
+    product = eps["product"].summary
+    assert product.startswith("One SparkFun product page by its link or slug: ")
+    assert (
+        "Returns store, country, currency, id, sku, name, slug, url, summary, price, "
+        "regular_price, quantity_breaks [{min_quantity, price}], quantity_increment, stock, "
+        "availability, retired, notices, breadcrumb [{name, path}], features, documents [{name, "
+        "url}], images, videos, notes." in product
+    )
+    assert "a retired product shows none and every price field is null." in product
+    assert "SparkFun shows no stock count." in product
+    assert "An unknown product is a charged 404." in product
+    assert tuple(eps["search"].one_of) == ()
+    assert tuple(eps["category"].one_of) == ()
+    assert [tuple(g) for g in eps["product"].one_of] == [("slug", "url")]
+
+
+def test_sparkfun_params(monkeypatch):
+    _sparkfun_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "sparkfun"}
+
+    def listing(sorts):
+        return {
+            "page": "Optional[int]",
+            "per_page": SPARKFUN_PER_PAGE,
+            "sort": sorts,
+            "filters": "Optional[Union[str, list[str]]]",
+            "country": SPARKFUN_COUNTRY,
+        }
+
+    want = {
+        "search": {"query": "str", **listing(SPARKFUN_SEARCH_SORTS)},
+        "category": {"category": "str", **listing(SPARKFUN_CATEGORY_SORTS)},
+        "product": {"slug": "Optional[str]", "url": "Optional[str]", "country": SPARKFUN_COUNTRY},
+    }
+    required = {"search": ["query"], "category": ["category"]}
+    positional = {"product": ["slug"]}
+    assert set(want) == set(SPARKFUN)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert [p.name for p in ep.params] == list(params), method
+        assert all(p.wire_field == p.name for p in ep.params), method
+        assert [p.name for p in ep.required_params] == required.get(method, []), method
+        assert [p.name for p in ep.positional_optional_params] == positional.get(method, [])
+    docs = {(m, p.name): p.doc for m, ep in eps.items() for p in ep.params}
+    for method in ("search", "category"):
+        # SF_MAX_PAGE 200, SF_PAGE_SIZES 12 / 24 / 36 / 48 (24 default), SF_MAX_FILTERS 8
+        assert docs[(method, "page")] == "Page number (default 1, up to 200)."
+        assert docs[(method, "per_page")] == (
+            "Items a page: 12, 24, 36, 48 (default 24), the sizes of SparkFun's own "
+            "items-per-page menu."
+        )
+        assert docs[(method, "filters")].startswith(
+            "Up to 8 filter ids as facets[].values[].id gives them (a list or comma-separated)"
+        )
+        assert docs[(method, "filters")].endswith(
+            "Several values of one facet match any of them."
+        )
+    assert docs[("search", "sort")] == (
+        "One of relevance, name_asc, name_desc, price_asc, price_desc, newest, oldest (default "
+        "relevance): the sorts of SparkFun's own sort menu (newest / oldest by release date)."
+    )
+    assert docs[("category", "sort")] == (
+        "One of position, name_asc, name_desc, price_asc, price_desc, newest, oldest (default "
+        "position, SparkFun's own category order): the sorts of SparkFun's own sort menu."
+    )
+    assert docs[("search", "query")].startswith("Search words, as typed in SparkFun's own")
+    assert docs[("category", "category")].startswith(
+        "A category path as subcategories[].path or breadcrumb[].path gives it"
+    )
+    assert "https://www.sparkfun.com/gnss.html" in docs[("category", "category")]
+    assert "items[].slug" in docs[("product", "slug")]
+    assert docs[("product", "slug")].endswith("Send slug or url.")
+    assert "items[].url" in docs[("product", "url")]
+
+
+def test_sparkfun_has_its_own_namespace(monkeypatch):
+    _sparkfun_block_network(monkeypatch)
+    client = ScavioClient(api_key="sk_test")
+    aclient = AsyncScavioClient(api_key="sk_test")
+    assert type(client.sparkfun).__name__ == "_SparkfunNamespace"
+    assert type(aclient.sparkfun).__name__ == "_AsyncSparkfunNamespace"
+    for missing in ("reviews", "suggestions", "stores", "store_stock", "deals", "recommended"):
+        assert not hasattr(client.sparkfun, missing), missing
+    # `sparkfun` is a fresh attribute: no client method or other namespace uses the name
+    for cls in (ScavioClient, AsyncScavioClient):
+        for base in cls.__mro__:
+            assert "sparkfun" not in vars(base), base
+    keys = [ep.key for ep in ENDPOINTS.values() if ep.key.startswith("sparkfun_")]
+    assert len(keys) == len(SPARKFUN)
+    for ep in ENDPOINTS.values():
+        if ep.namespace != "sparkfun":
+            assert not ep.path.startswith("/api/v1/sparkfun/"), ep.key
+
+
+SPARKFUN_PRODUCT = "https://www.sparkfun.com/sparkfun-rtk-facet.html"
+SPARKFUN_CATEGORY_LINK = "https://www.sparkfun.com/gnss.html"
+SPARKFUN_WIRE = [
+    ("search", ("temperature sensor",), {}, {"query": "temperature sensor"}),
+    (
+        "search",
+        ("temperature sensor",),
+        {"page": 2, "per_page": 48, "sort": "price_asc"},
+        {"query": "temperature sensor", "page": 2, "per_page": 48, "sort": "price_asc"},
+    ),
+    (
+        "search",
+        ("qwiic oled",),
+        {"filters": ["sf_global_qwiic_connector=8262", "sf_our_brands=5815"], "country": "us"},
+        {
+            "query": "qwiic oled",
+            "filters": ["sf_global_qwiic_connector=8262", "sf_our_brands=5815"],
+            "country": "us",
+        },
+    ),
+    (
+        "search",
+        ("arduino",),
+        {"filters": "sf_original_product=1", "sort": "newest"},
+        {"query": "arduino", "filters": "sf_original_product=1", "sort": "newest"},
+    ),
+    ("category", ("gnss",), {}, {"category": "gnss"}),
+    (
+        "category",
+        ("sensors/environmental-sensors/temperature",),
+        {"sort": "position", "per_page": 12, "page": 3},
+        {
+            "category": "sensors/environmental-sensors/temperature",
+            "sort": "position",
+            "per_page": 12,
+            "page": 3,
+        },
+    ),
+    (
+        "category",
+        (SPARKFUN_CATEGORY_LINK,),
+        {"filters": ["sf_gnss_module=6053"], "sort": "price_desc"},
+        {
+            "category": SPARKFUN_CATEGORY_LINK,
+            "filters": ["sf_gnss_module=6053"],
+            "sort": "price_desc",
+        },
+    ),
+    (
+        "product",
+        ("temperature-sensor-high-temperature-waterproof-ds18b20",),
+        {},
+        {"slug": "temperature-sensor-high-temperature-waterproof-ds18b20"},
+    ),
+    ("product", (), {"url": SPARKFUN_PRODUCT}, {"url": SPARKFUN_PRODUCT}),
+    (
+        "product",
+        ("arduino-uno-r3",),
+        {"country": "us"},
+        {"slug": "arduino-uno-r3", "country": "us"},
+    ),
+]
+
+
+def test_sparkfun_every_endpoint_has_a_wire_case(monkeypatch):
+    _sparkfun_block_network(monkeypatch)
+    assert {row[0] for row in SPARKFUN_WIRE} == set(SPARKFUN)
+
+
+@pytest.mark.parametrize("own", [None, 10.0, 60.0, 300.0])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), SPARKFUN_WIRE)
+def test_sparkfun_wire(method, args, kwargs, body, own, monkeypatch):
+    """Body on the wire, sync and async; the floor raises a shorter timeout, never lowers one."""
+    import asyncio
+
+    seen = _sparkfun_record(monkeypatch)
+    config = {} if own is None else {"timeout": own}
+    sent = max(SPARKFUN_FLOOR, own) if own is not None else SPARKFUN_FLOOR
+    getattr(ScavioClient(api_key="sk_test", **config).sparkfun, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.sparkfun, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/sparkfun/{method}", body, sent)] * 2
+
+
+def test_sparkfun_unknown_keyword_is_sent_as_is(monkeypatch):
+    """An unknown keyword is a wire field: the transport is patched, nothing leaves the machine."""
+    seen = _sparkfun_record(monkeypatch)
+    ScavioClient(api_key="sk_test").sparkfun.product("arduino-uno-r3", variant="x")
+    assert seen == [
+        ("/api/v1/sparkfun/product", {"slug": "arduino-uno-r3", "variant": "x"}, SPARKFUN_FLOOR)
+    ]
+
+
+def test_sparkfun_signatures(monkeypatch):
+    import asyncio
+
+    _sparkfun_block_network(monkeypatch)
+    sf = ScavioClient(api_key="sk_test").sparkfun
+    with pytest.raises(TypeError):
+        sf.search()  # query is required
+    with pytest.raises(TypeError):
+        sf.search("arduino", 2)  # page is keyword-only
+    with pytest.raises(TypeError):
+        sf.category()  # category is required
+    with pytest.raises(TypeError):
+        sf.category("gnss", "newest")  # sort is keyword-only
+    with pytest.raises(TypeError):
+        sf.product("arduino-uno-r3", SPARKFUN_PRODUCT)  # url is keyword-only
+    with pytest.raises(ScavioError, match="slug or url"):
+        sf.product()
+    with pytest.raises(ScavioError, match="slug or url"):
+        sf.product(country="us")
+    asf = AsyncScavioClient(api_key="sk_test").sparkfun
+    with pytest.raises(ScavioError, match="slug or url"):
+        asyncio.run(asf.product())
+    names = lambda fn: [n for n in inspect.signature(fn).parameters if n != "extra"]  # noqa: E731
+    assert names(sf.search) == ["query", "page", "per_page", "sort", "filters", "country"]
+    assert names(sf.category) == ["category", "page", "per_page", "sort", "filters", "country"]
+    assert names(sf.product) == ["slug", "url", "country"]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_sparkfun_docstrings_state_the_credits(module, monkeypatch):
+    import importlib
+
+    _sparkfun_block_network(monkeypatch)
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_SparkfunNamespace", None) or mod._AsyncSparkfunNamespace
+    for method in SPARKFUN:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert SPARKFUN_TIME in doc, method

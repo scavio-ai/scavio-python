@@ -310,6 +310,7 @@ __all__ = [
     "_CorsairNamespace",
     "_CanadacomputersNamespace",
     "_UbiquitiNamespace",
+    "_SparkfunNamespace",
 ]
 
 class _GoogleNamespace:
@@ -54591,3 +54592,81 @@ class _UbiquitiNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("ubiquiti_product", {"slug": slug, "url": url, "country": country, "language": language}, extra)
+
+class _SparkfunNamespace:
+    """SparkFun (SparkFun Electronics' own online store: development boards, sensors, GNSS / RTK, kits, parts): search, category and product endpoints; one page of the store's own search or of a category by path or link, in its own sorts, page sizes and filters, with SparkFun's total and page count, every filter with its counts and, for a category, its path and subcategories; one product page by slug or link with its quantity price breaks, stock label, retired status, Features & Specs list, documents, images and videos. One US store, prices in USD; prices and stock labels as shown by SparkFun (no stock count). 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        page: Optional[int] = None,
+        per_page: Optional[Literal[12, 24, 36, 48]] = None,
+        sort: Optional[Literal["relevance", "name_asc", "name_desc", "price_asc", "price_desc", "newest", "oldest"]] = None,
+        filters: Optional[Union[str, list[str]]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One page of SparkFun's own store search for some words (development boards, sensors, GNSS / RTK, kits, parts), in its relevance order or by name, price or release date, narrowed by its own filters (form factor, Qwiic connector, brand, SparkFun original and more), with SparkFun's total and page count and every filter with its counts. One US store, prices in USD. Scavio fetches the public page on request. Returns store, country, currency, query, no_match, sort, filters, page, pages, per_page, total, count, items [{id, sku, name, slug, url, image, price, regular_price, as_low_as, stock, availability}], facets [{id, name, values [{id, name, count, selected}]}], sorts, notes. Prices are as shown by SparkFun: the price, the struck regular price next to a special price and the lowest quantity price it shows (As low as). Savings are never computed. stock is SparkFun's stock label as shown (In stock, Backorder, Discontinued). Words SparkFun matches nothing for answer no_match true with no items. Usually 2 to 10 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search words, as typed in SparkFun's own store search (e.g. arduino, temperature sensor, zed-f9p, qwiic oled, DEV-11021).
+            page: Page number (default 1, up to 200).
+            per_page: Items a page: 12, 24, 36, 48 (default 24), the sizes of SparkFun's own items-per-page menu.
+            sort: One of relevance, name_asc, name_desc, price_asc, price_desc, newest, oldest (default relevance): the sorts of SparkFun's own sort menu (newest / oldest by release date).
+            filters: Up to 8 filter ids as facets[].values[].id gives them (a list or comma-separated), e.g. sf_global_qwiic_connector=8262 (has a Qwiic connector), sf_original_product=1 (SparkFun original) or sf_our_brands=5815 (a brand). Several values of one facet match any of them.
+            country: Optional: us (SparkFun's online store is one US store, prices in USD).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("sparkfun_search", {"query": query, "page": page, "per_page": per_page, "sort": sort, "filters": filters, "country": country}, extra)
+
+    def category(
+        self,
+        category: str,
+        *,
+        page: Optional[int] = None,
+        per_page: Optional[Literal[12, 24, 36, 48]] = None,
+        sort: Optional[Literal["position", "name_asc", "name_desc", "price_asc", "price_desc", "newest", "oldest"]] = None,
+        filters: Optional[Union[str, list[str]]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One page of a SparkFun store category (e.g. gnss, sensors/environmental-sensors/temperature, development-boards/microcontrollers/arduino) by its path or link, in the same sorts, page sizes and filters as search, with SparkFun's total and page count, every filter with its counts, the category path and its subcategories with counts. One US store, prices in USD. Scavio fetches the public page on request. Returns store, country, currency, category, name, url, sort, filters, page, pages, per_page, total, count, items [{id, sku, name, slug, url, image, price, regular_price, as_low_as, stock, availability}], facets [{id, name, values [{id, name, count, selected}]}], sorts, breadcrumb [{name, path}], subcategories [{name, path, count}], notes. Prices are as shown by SparkFun: the price, the struck regular price next to a special price and the lowest quantity price it shows (As low as). Savings are never computed. An unknown category is a charged 404. Usually 2 to 10 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A category path as subcategories[].path or breadcrumb[].path gives it (e.g. gnss, development-boards/microcontrollers/arduino, sensors/environmental-sensors/temperature) or a SparkFun category link such as https://www.sparkfun.com/gnss.html.
+            page: Page number (default 1, up to 200).
+            per_page: Items a page: 12, 24, 36, 48 (default 24), the sizes of SparkFun's own items-per-page menu.
+            sort: One of position, name_asc, name_desc, price_asc, price_desc, newest, oldest (default position, SparkFun's own category order): the sorts of SparkFun's own sort menu.
+            filters: Up to 8 filter ids as facets[].values[].id gives them (a list or comma-separated), e.g. sf_global_qwiic_connector=8262 (has a Qwiic connector), sf_original_product=1 (SparkFun original) or sf_our_brands=5815 (a brand). Several values of one facet match any of them.
+            country: Optional: us (SparkFun's online store is one US store, prices in USD).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("sparkfun_category", {"category": category, "page": page, "per_page": per_page, "sort": sort, "filters": filters, "country": country}, extra)
+
+    def product(
+        self,
+        slug: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One SparkFun product page by its link or slug: name, SKU, product id, price, the struck regular price next to a special price, the quantity price breaks of its Stock/Discounts box, the stock label, retired status and the notices the page shows, a short overview, the Features & Specs list, documentation links (schematics, datasheets, hookup guides, libraries), images, videos and the category path. One US store, prices in USD. Scavio fetches the public page on request. Returns store, country, currency, id, sku, name, slug, url, summary, price, regular_price, quantity_breaks [{min_quantity, price}], quantity_increment, stock, availability, retired, notices, breadcrumb [{name, path}], features, documents [{name, url}], images, videos, notes. Prices are as shown by SparkFun on the product page; a retired product shows none and every price field is null. Savings are never computed. SparkFun shows no stock count. Review texts are not returned. An unknown product is a charged 404. Usually 2 to 10 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            slug: A SparkFun product page name as items[].slug gives it (the link without https://www.sparkfun.com/ and .html). Send slug or url.
+            url: A SparkFun product link as items[].url gives it, e.g. https://www.sparkfun.com/sparkfun-rtk-facet.html. Send slug or url.
+            country: Optional: us (SparkFun's online store is one US store, prices in USD).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("sparkfun_product", {"slug": slug, "url": url, "country": country}, extra)

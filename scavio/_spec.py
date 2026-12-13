@@ -81084,6 +81084,171 @@ _UBIQUITI_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-13: SparkFun (SparkFun Electronics' own online store; one US store, USD) ======
+# From backend src/routes/sparkfun.ts (each OpenAPI description is the summary and each schema field description the
+# param doc; the credit sentence is the generated one), the backend SparkFun input module (input rules and limits: one
+# US store, country us or left out; page 1 to 200 (SF_MAX_PAGE); per_page 12, 24, 36 or 48, 24 the default
+# (SF_PAGE_SIZES); search sorts relevance (default), name_asc, name_desc, price_asc, price_desc, newest, oldest
+# (SF_SEARCH_SORTS); category sorts position (default, SparkFun's own category order) and the same six
+# (SF_CATEGORY_SORTS); up to 8 filter ids (SF_MAX_FILTERS), a list or comma-separated, several values of one facet
+# match any of them; category takes a path or a category link; product takes url or slug), the service notes (prices
+# as shown, savings never computed; the stock label as shown, no stock count; a retired product shows no price) and
+# src/lib/credit-costs.ts: 1 credit per call on every endpoint. search needs query and category needs category (both
+# positional); product takes slug (positional) or url. One backend time const: TIME "Usually 2 to 10 s; allow 60 s."
+# (every endpoint: floor 60 s). The module prefix is _SPARKFUN_ (no other name in the spec starts with it).
+
+_SPARKFUN_SITE = "Scavio fetches the public page on request."
+_SPARKFUN_MARKET = "One US store, prices in USD."
+_SPARKFUN_CREDITS = "Failed calls and refused inputs are not charged; a not-found is charged."
+_SPARKFUN_TIME = "Usually 2 to 10 s; allow 60 s."
+_SPARKFUN_PRICES = (
+    "Prices are as shown by SparkFun: the price, the struck regular price next to a special price "
+    "and the lowest quantity price it shows (As low as). Savings are never computed."
+)
+_SPARKFUN_LISTING_FIELDS = (
+    "sort, filters, page, pages, per_page, total, count, items [{id, sku, name, slug, url, image, "
+    "price, regular_price, as_low_as, stock, availability}], facets [{id, name, values [{id, name, "
+    "count, selected}]}], sorts"
+)
+_SPARKFUN_SORT_ORDERS = ("name_asc", "name_desc", "price_asc", "price_desc", "newest", "oldest")
+_SPARKFUN_COUNTRY = _lit(
+    "country", ("us",), "Optional: us (SparkFun's online store is one US store, prices in USD)."
+)
+
+
+def _sparkfun_listing_params(sorts: Sequence[str], sort_doc: str) -> tuple[Param, ...]:
+    return (
+        _int("page", "Page number (default 1, up to 200)."),
+        _ilit(
+            "per_page",
+            (12, 24, 36, 48),
+            "Items a page: 12, 24, 36, 48 (default 24), the sizes of SparkFun's own items-per-page "
+            "menu.",
+        ),
+        _lit("sort", sorts, sort_doc),
+        _str_or_list(
+            "filters",
+            "Up to 8 filter ids as facets[].values[].id gives them (a list or comma-separated), e.g. "
+            "sf_global_qwiic_connector=8262 (has a Qwiic connector), sf_original_product=1 (SparkFun "
+            "original) or sf_our_brands=5815 (a brand). Several values of one facet match any of "
+            "them.",
+        ),
+        _SPARKFUN_COUNTRY,
+    )
+
+
+_SPARKFUN_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="sparkfun_search",
+        namespace="sparkfun",
+        method="search",
+        http="POST",
+        path="/api/v1/sparkfun/search",
+        summary=(
+            "One page of SparkFun's own store search for some words (development boards, sensors, "
+            "GNSS / RTK, kits, parts), in its relevance order or by name, price or release date, "
+            "narrowed by its own filters (form factor, Qwiic connector, brand, SparkFun original "
+            "and more), with SparkFun's total and page count and every filter with its counts. "
+            f"{_SPARKFUN_MARKET} {_SPARKFUN_SITE} Returns store, country, currency, query, "
+            f"no_match, {_SPARKFUN_LISTING_FIELDS}, notes. {_SPARKFUN_PRICES} stock is SparkFun's "
+            "stock label as shown (In stock, Backorder, Discontinued). Words SparkFun matches "
+            f"nothing for answer no_match true with no items. {_SPARKFUN_TIME} {_SPARKFUN_CREDITS}"
+        ),
+        params=(
+            _req(
+                "query",
+                "Search words, as typed in SparkFun's own store search (e.g. arduino, temperature "
+                "sensor, zed-f9p, qwiic oled, DEV-11021).",
+            ),
+            *_sparkfun_listing_params(
+                ("relevance", *_SPARKFUN_SORT_ORDERS),
+                "One of relevance, name_asc, name_desc, price_asc, price_desc, newest, oldest "
+                "(default relevance): the sorts of SparkFun's own sort menu (newest / oldest by "
+                "release date).",
+            ),
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="sparkfun_category",
+        namespace="sparkfun",
+        method="category",
+        http="POST",
+        path="/api/v1/sparkfun/category",
+        summary=(
+            "One page of a SparkFun store category (e.g. gnss, "
+            "sensors/environmental-sensors/temperature, development-boards/microcontrollers/arduino) "
+            "by its path or link, in the same sorts, page sizes and filters as search, with "
+            "SparkFun's total and page count, every filter with its counts, the category path and "
+            f"its subcategories with counts. {_SPARKFUN_MARKET} {_SPARKFUN_SITE} Returns store, "
+            f"country, currency, category, name, url, {_SPARKFUN_LISTING_FIELDS}, breadcrumb "
+            f"[{{name, path}}], subcategories [{{name, path, count}}], notes. {_SPARKFUN_PRICES} "
+            f"An unknown category is a charged 404. {_SPARKFUN_TIME} {_SPARKFUN_CREDITS}"
+        ),
+        params=(
+            _req(
+                "category",
+                "A category path as subcategories[].path or breadcrumb[].path gives it (e.g. gnss, "
+                "development-boards/microcontrollers/arduino, "
+                "sensors/environmental-sensors/temperature) or a SparkFun category link such as "
+                "https://www.sparkfun.com/gnss.html.",
+            ),
+            *_sparkfun_listing_params(
+                ("position", *_SPARKFUN_SORT_ORDERS),
+                "One of position, name_asc, name_desc, price_asc, price_desc, newest, oldest "
+                "(default position, SparkFun's own category order): the sorts of SparkFun's own "
+                "sort menu.",
+            ),
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="sparkfun_product",
+        namespace="sparkfun",
+        method="product",
+        http="POST",
+        path="/api/v1/sparkfun/product",
+        summary=(
+            "One SparkFun product page by its link or slug: name, SKU, product id, price, the "
+            "struck regular price next to a special price, the quantity price breaks of its "
+            "Stock/Discounts box, the stock label, retired status and the notices the page shows, "
+            "a short overview, the Features & Specs list, documentation links (schematics, "
+            "datasheets, hookup guides, libraries), images, videos and the category path. "
+            f"{_SPARKFUN_MARKET} {_SPARKFUN_SITE} Returns store, country, currency, id, sku, name, "
+            "slug, url, summary, price, regular_price, quantity_breaks [{min_quantity, price}], "
+            "quantity_increment, stock, availability, retired, notices, breadcrumb [{name, path}], "
+            "features, documents [{name, url}], images, videos, notes. Prices are as shown by "
+            "SparkFun on the product page; a retired product shows none and every price field is "
+            "null. Savings are never computed. SparkFun shows no stock count. Review texts are "
+            f"not returned. An unknown product is a charged 404. {_SPARKFUN_TIME} "
+            f"{_SPARKFUN_CREDITS}"
+        ),
+        params=(
+            Param(
+                "slug",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A SparkFun product page name as items[].slug gives it (the link without "
+                    "https://www.sparkfun.com/ and .html). Send slug or url."
+                ),
+            ),
+            _str(
+                "url",
+                "A SparkFun product link as items[].url gives it, e.g. "
+                "https://www.sparkfun.com/sparkfun-rtk-facet.html. Send slug or url.",
+            ),
+            _SPARKFUN_COUNTRY,
+        ),
+        one_of=(("slug", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -98834,6 +98999,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_CORSAIR_ENDPOINTS,
     *_CANADACOMPUTERS_ENDPOINTS,
     *_UBIQUITI_ENDPOINTS,
+    *_SPARKFUN_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -105949,6 +106115,7 @@ NAMESPACES: tuple[str, ...] = (
     "corsair",
     "canadacomputers",
     "ubiquiti",
+    "sparkfun",
 )
 
 

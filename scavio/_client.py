@@ -247,6 +247,7 @@ from ._namespaces_sync import (
     _ShopifyNamespace,
     _SkatewarehouseNamespace,
     _SpacenkNamespace,
+    _SparkfunNamespace,
     _SpecsNamespace,
     _SpencersNamespace,
     _SportchekNamespace,
@@ -671,6 +672,7 @@ class ScavioClient:
         self.corsair = _CorsairNamespace(self)
         self.canadacomputers = _CanadacomputersNamespace(self)
         self.ubiquiti = _UbiquitiNamespace(self)
+        self.sparkfun = _SparkfunNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

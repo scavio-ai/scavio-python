@@ -249,6 +249,7 @@ from ._namespaces_async import (
     _AsyncShopifyNamespace,
     _AsyncSkatewarehouseNamespace,
     _AsyncSpacenkNamespace,
+    _AsyncSparkfunNamespace,
     _AsyncSpecsNamespace,
     _AsyncSpencersNamespace,
     _AsyncSportchekNamespace,
@@ -666,6 +667,7 @@ class AsyncScavioClient:
         self.corsair = _AsyncCorsairNamespace(self)
         self.canadacomputers = _AsyncCanadacomputersNamespace(self)
         self.ubiquiti = _AsyncUbiquitiNamespace(self)
+        self.sparkfun = _AsyncSparkfunNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------
