@@ -326,6 +326,7 @@ __all__ = [
     "_AsyncVidaxlNamespace",
     "_AsyncHmvNamespace",
     "_AsyncCostwayNamespace",
+    "_AsyncOverstockNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -55693,3 +55694,42 @@ class _AsyncCostwayNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("costway_product", {"url": url, "path": path, "country": country}, extra)
+
+class _AsyncOverstockNamespace:
+    """Overstock (overstock.com, the online furniture, rugs and home store): category and product endpoints; page 1 of a category by link (up to 69 items in the site's own order, with the page count the site states) with each item's product id, name, link, price, rating, review count and image; one item by link with brand, sku, the price as shown, the reference price (e.g. MSRP) with the saving as printed, availability, rating, every option with its own price, status and units available, the specifications and the category path. Keyword search, later category pages and review texts are not available. One market: the United States, prices in USD. Savings are never computed. 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def category(
+        self,
+        url: Optional[str] = None,
+        *,
+        path: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Overstock category page (rugs, lighting, sofas, outdoor furniture ...) by link: the items on page 1 (up to 69) with its product id, name, link, price as shown, rating, review count and image, plus the category name, the page count the site states and the site's order. Overstock (overstock.com, the online furniture, rugs and home store): United States, prices in USD. Scavio fetches the public page on request. Returns store, country, currency, site, category, url, page, per_page, pages, sort, count, items [{product_id, item_id, name, url, price, rating, review_count, image}], notes. Keyword search and later pages are not available. A link without an item list is a charged 404. Usually 3 to 12 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: An Overstock category link (/c/<name>?t=<number>), as the site's menus and the product's categories[].url give it, e.g. https://www.overstock.com/c/rugs?t=17602. Send url or path.
+            path: The category link's path with its t number, e.g. /c/lighting?t=31087. Send url or path.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("overstock_category", {"url": url, "path": path}, extra)
+
+    async def product(
+        self,
+        url: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Overstock item by link: name, brand, sku, the price as shown, the reference price (e.g. MSRP) with the saving as printed, the sale flag, availability, rating and review count, every option (size, colour, set) with its own price, reference price, status and units available as the site gives them, the specifications, the category path and the images. Overstock (overstock.com, the online furniture, rugs and home store): United States, prices in USD. Scavio fetches the public page on request. Returns store, country, currency, site, product_id, name, url, brand, sku, price, reference_price {price, type, savings, savings_percent}, on_sale, availability, in_stock, rating, review_count, variations [{variation_id, sku, option, price, reference_price, on_sale, status, units_available, low_stock_warning}], specifications [{name, values}], categories [{name, url}], image, images, notes. Prices are as shown on Overstock: the price and, where the page prints one, the struck-through reference price with its type (e.g. MSRP) and the saving as printed. Savings are never computed. Review texts are not returned. An unknown item is a charged 404. Usually 3 to 12 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: An Overstock product link, as items[].url gives it (/<department>/<name>/<number>/product.html), e.g. https://www.overstock.com/Home-Garden/Alexander-Home-Charlotte-Modern-Ombre-Area-Rug/33416090/product.html.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("overstock_product", {"url": url}, extra)

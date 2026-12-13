@@ -212,6 +212,7 @@ from ._namespaces_async import (
     _AsyncOreillyNamespace,
     _AsyncOttoNamespace,
     _AsyncOverclockersNamespace,
+    _AsyncOverstockNamespace,
     _AsyncPacsunNamespace,
     _AsyncPartycityNamespace,
     _AsyncPcComponentesNamespace,
@@ -698,6 +699,7 @@ class AsyncScavioClient:
         self.vidaxl = _AsyncVidaxlNamespace(self)
         self.hmv = _AsyncHmvNamespace(self)
         self.costway = _AsyncCostwayNamespace(self)
+        self.overstock = _AsyncOverstockNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

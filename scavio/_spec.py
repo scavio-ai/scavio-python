@@ -83786,6 +83786,100 @@ _COSTWAY_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-13: Overstock (online furniture, rugs and home store) ======
+# From backend src/routes/overstock.ts (each OpenAPI description is the summary and each schema field description the
+# param doc; the credit sentence is the generated one), the backend Overstock input module (one market: the United
+# States, overstock.com, prices in USD; category takes exactly one of url (an Overstock category link,
+# /c/<name>?t=<number>) or path (that link's path with its t number) and answers page 1 only, up to 69 items in the
+# site's own order, with the page count the site states; page accepts only 1, so it is not a parameter here; product
+# takes url (an Overstock product link, /<department>/<name>/<number>/product.html)), the service notes (prices as
+# shown, the reference price with its type and the saving as printed, savings never computed; review texts are not
+# returned) and src/lib/credit-costs.ts: 1 credit per call on every endpoint. No keyword search, sort or country.
+# One backend time const: TIME "Usually 3 to 12 s; allow 60 s." (every endpoint: floor 60 s). The module prefix is
+# _OVERSTOCK_ (no other name in the spec starts with it).
+
+_OVERSTOCK_SITE = "Scavio fetches the public page on request."
+_OVERSTOCK_STORE = (
+    "Overstock (overstock.com, the online furniture, rugs and home store): United States, prices in USD."
+)
+_OVERSTOCK_CREDITS = "Failed calls and refused inputs are not charged; a not-found is charged."
+_OVERSTOCK_TIME = "Usually 3 to 12 s; allow 60 s."
+_OVERSTOCK_PRICES = (
+    "Prices are as shown on Overstock: the price and, where the page prints one, the struck-through "
+    "reference price with its type (e.g. MSRP) and the saving as printed. Savings are never computed."
+)
+
+_OVERSTOCK_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="overstock_category",
+        namespace="overstock",
+        method="category",
+        http="POST",
+        path="/api/v1/overstock/category",
+        summary=(
+            "One Overstock category page (rugs, lighting, sofas, outdoor furniture ...) by link: the "
+            "items on page 1 (up to 69) with its product id, name, link, price as shown, rating, "
+            "review count and image, plus the category name, the page count the site states and the "
+            f"site's order. {_OVERSTOCK_STORE} {_OVERSTOCK_SITE} Returns store, country, currency, "
+            "site, category, url, page, per_page, pages, sort, count, items [{product_id, item_id, "
+            "name, url, price, rating, review_count, image}], notes. Keyword search and later pages "
+            "are not available. A link without an item list is a charged 404. "
+            f"{_OVERSTOCK_TIME} {_OVERSTOCK_CREDITS}"
+        ),
+        params=(
+            Param(
+                "url",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "An Overstock category link (/c/<name>?t=<number>), as the site's menus and the "
+                    "product's categories[].url give it, e.g. "
+                    "https://www.overstock.com/c/rugs?t=17602. Send url or path."
+                ),
+            ),
+            _str(
+                "path",
+                "The category link's path with its t number, e.g. /c/lighting?t=31087. Send url or "
+                "path.",
+            ),
+        ),
+        one_of=(("url", "path"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="overstock_product",
+        namespace="overstock",
+        method="product",
+        http="POST",
+        path="/api/v1/overstock/product",
+        summary=(
+            "One Overstock item by link: name, brand, sku, the price as shown, the reference price "
+            "(e.g. MSRP) with the saving as printed, the sale flag, availability, rating and review "
+            "count, every option (size, colour, set) with its own price, reference price, status and "
+            "units available as the site gives them, the specifications, the category path and the "
+            f"images. {_OVERSTOCK_STORE} {_OVERSTOCK_SITE} Returns store, country, currency, site, "
+            "product_id, name, url, brand, sku, price, reference_price {price, type, savings, "
+            "savings_percent}, on_sale, availability, in_stock, rating, review_count, variations "
+            "[{variation_id, sku, option, price, reference_price, on_sale, status, units_available, "
+            "low_stock_warning}], specifications [{name, values}], categories [{name, url}], image, "
+            f"images, notes. {_OVERSTOCK_PRICES} Review texts are not returned. An unknown item is a "
+            f"charged 404. {_OVERSTOCK_TIME} {_OVERSTOCK_CREDITS}"
+        ),
+        params=(
+            _req(
+                "url",
+                "An Overstock product link, as items[].url gives it "
+                "(/<department>/<name>/<number>/product.html), e.g. https://www.overstock.com/"
+                "Home-Garden/Alexander-Home-Charlotte-Modern-Ombre-Area-Rug/33416090/product.html.",
+            ),
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -101552,6 +101646,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_VIDAXL_ENDPOINTS,
     *_HMV_ENDPOINTS,
     *_COSTWAY_ENDPOINTS,
+    *_OVERSTOCK_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -108683,6 +108778,7 @@ NAMESPACES: tuple[str, ...] = (
     "vidaxl",
     "hmv",
     "costway",
+    "overstock",
 )
 
 

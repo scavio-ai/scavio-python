@@ -41090,3 +41090,263 @@ def test_costway_docstrings_state_the_credits(module, monkeypatch):
     meta = " ".join(cls.__doc__.split())
     assert "online home, furniture, appliance, outdoor and baby store" in meta
     assert "Savings are never computed." in meta
+
+
+# --- 2026-12-13: overstock (Overstock; United States, overstock.com, USD) ---
+
+OVERSTOCK = ("category", "product")
+# The backend TIME const, one for every endpoint.
+OVERSTOCK_TIME = "Usually 3 to 12 s; allow 60 s."
+OVERSTOCK_FLOOR = 60.0
+
+
+def _overstock_block_network(monkeypatch):
+    """No Overstock test may reach the network: any request that is not expected fails."""
+
+    def no_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    async def no_async_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    monkeypatch.setattr("scavio._client.sync_request", no_network)
+    monkeypatch.setattr("scavio._async_client.async_request", no_async_network)
+
+
+def _overstock_record(monkeypatch):
+    """Record (path, body, timeout) of every request, sync and async, without sending it."""
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    return seen
+
+
+def test_overstock_paths_credits_timeouts(monkeypatch):
+    """Every endpoint: path, 1 credit, the 60 s timeout floor, normal retries, descriptive copy."""
+    _overstock_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "overstock"}
+    assert sorted(eps) == sorted(OVERSTOCK)
+    for method, ep in eps.items():
+        assert ep.key == f"overstock_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/overstock/{method}", ep.key
+        # OVERSTOCK_CREDIT_COST = 1 on every endpoint in the backend
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == OVERSTOCK_FLOOR, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        # descriptive copy (terms not read): the site's own prices and lines; no computed
+        # savings, no use cases, no fetching method.
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|watch|watching|watcher\w*|notif\w*|track\w*|"
+            r"monitor\w*|resale|resell\w*|flip\w*|browser|render\w*|prox(y|ies)|official|"
+            r"affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|upstream|mining|timeout|largest|"
+            r"restock\w*|drops?|lawsuits?|class action|blocked|robots?|bots?|crawl\w*|scrap\w*|"
+            r"extract\w*|savings? of|hidden|junk|unfair|benchmark\w*|comparisons?|hunt\w*|"
+            r"vendor|xhr|script|markup|conver\w*|exchange rate|automated|true price|real price|"
+            r"deep links?|filters?|facets?|uk|united kingdom|canada)\b"
+        )
+        assert not re.search(banned, text), (ep.key, re.search(banned, text))
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert (
+            "Failed calls and refused inputs are not charged; a not-found is charged."
+            in ep.summary
+        ), ep.key
+        # the generated credit sentence replaces the route's "Credits: 1 per request."
+        assert "Credits:" not in ep.summary, ep.key
+        # the backend TIME const, verbatim, once per endpoint
+        assert ep.summary.count(OVERSTOCK_TIME) == 1, method
+        # the route's STORE const, verbatim
+        assert (
+            "Overstock (overstock.com, the online furniture, rugs and home store): United States, "
+            "prices in USD." in ep.summary
+        ), method
+        params = {p.name: p for p in ep.params}
+        # no keyword search, page, sort, country, filters or reviews on either endpoint
+        for missing in (
+            "query",
+            "page",
+            "sort",
+            "country",
+            "language",
+            "filters",
+            "min_price",
+            "max_price",
+            "store_id",
+            "zip",
+            "per_page",
+            "reviews",
+        ):
+            assert missing not in params, (method, missing)
+        # parameter names are the wire keys
+        assert all(p.wire_field == p.name for p in ep.params), method
+    category = eps["category"].summary
+    assert category.startswith(
+        "One Overstock category page (rugs, lighting, sofas, outdoor furniture ...) by link: the "
+        "items on page 1 (up to 69) "
+    )
+    assert (
+        "Returns store, country, currency, site, category, url, page, per_page, pages, sort, "
+        "count, items [{product_id, item_id, name, url, price, rating, review_count, image}], "
+        "notes." in category
+    )
+    assert "Keyword search and later pages are not available." in category
+    assert "A link without an item list is a charged 404." in category
+    product = eps["product"].summary
+    assert product.startswith("One Overstock item by link: ")
+    assert (
+        "Returns store, country, currency, site, product_id, name, url, brand, sku, price, "
+        "reference_price {price, type, savings, savings_percent}, on_sale, availability, "
+        "in_stock, rating, review_count, variations [{variation_id, sku, option, price, "
+        "reference_price, on_sale, status, units_available, low_stock_warning}], specifications "
+        "[{name, values}], categories [{name, url}], image, images, notes." in product
+    )
+    # the route's PRICES const, verbatim (product only)
+    assert (
+        "Prices are as shown on Overstock: the price and, where the page prints one, the "
+        "struck-through reference price with its type (e.g. MSRP) and the saving as printed. "
+        "Savings are never computed." in product
+    )
+    assert "Review texts are not returned. An unknown item is a charged 404." in product
+    assert [tuple(g) for g in eps["category"].one_of] == [("url", "path")]
+    assert tuple(eps["product"].one_of) == ()
+
+
+def test_overstock_params(monkeypatch):
+    _overstock_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "overstock"}
+    want = {
+        "category": {"url": "Optional[str]", "path": "Optional[str]"},
+        "product": {"url": "str"},
+    }
+    required = {"product": ["url"]}
+    positional = {"category": ["url"]}
+    assert set(want) == set(OVERSTOCK)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert [p.name for p in ep.params] == list(params), method
+        assert [p.name for p in ep.required_params] == required.get(method, []), method
+        assert [p.name for p in ep.positional_optional_params] == positional.get(method, [])
+    docs = {(m, p.name): p.doc for m, ep in eps.items() for p in ep.params}
+    for name in ("url", "path"):
+        assert docs[("category", name)].endswith("Send url or path."), name
+    assert "(/c/<name>?t=<number>)" in docs[("category", "url")]
+    assert "categories[].url" in docs[("category", "url")]
+    assert "with its t number" in docs[("category", "path")]
+    assert "items[].url" in docs[("product", "url")]
+    assert "/<department>/<name>/<number>/product.html" in docs[("product", "url")]
+
+
+def test_overstock_has_its_own_namespace(monkeypatch):
+    _overstock_block_network(monkeypatch)
+    client = ScavioClient(api_key="sk_test")
+    aclient = AsyncScavioClient(api_key="sk_test")
+    assert type(client.overstock).__name__ == "_OverstockNamespace"
+    assert type(aclient.overstock).__name__ == "_AsyncOverstockNamespace"
+    for missing in ("search", "reviews", "stores", "stock", "suggestions", "deals", "filters"):
+        assert not hasattr(client.overstock, missing), missing
+        assert not hasattr(aclient.overstock, missing), missing
+    # `overstock` is a fresh attribute: no client method or other namespace uses the name
+    for cls in (ScavioClient, AsyncScavioClient):
+        for base in cls.__mro__:
+            assert "overstock" not in vars(base), base
+    keys = [ep.key for ep in ENDPOINTS.values() if ep.key.startswith("overstock_")]
+    assert len(keys) == len(OVERSTOCK)
+    for ep in ENDPOINTS.values():
+        if ep.namespace != "overstock":
+            assert not ep.path.startswith("/api/v1/overstock/"), ep.key
+
+
+OVERSTOCK_CATEGORY = "https://www.overstock.com/c/rugs?t=17602"
+OVERSTOCK_PATH = "/c/lighting?t=31087"
+OVERSTOCK_PRODUCT = (
+    "https://www.overstock.com/Home-Garden/Alexander-Home-Charlotte-Modern-Ombre-Area-Rug/"
+    "33416090/product.html"
+)
+OVERSTOCK_WIRE = [
+    ("category", (OVERSTOCK_CATEGORY,), {}, {"url": OVERSTOCK_CATEGORY}),
+    ("category", (), {"url": OVERSTOCK_CATEGORY}, {"url": OVERSTOCK_CATEGORY}),
+    ("category", (), {"path": OVERSTOCK_PATH}, {"path": OVERSTOCK_PATH}),
+    ("product", (OVERSTOCK_PRODUCT,), {}, {"url": OVERSTOCK_PRODUCT}),
+    ("product", (), {"url": OVERSTOCK_PRODUCT}, {"url": OVERSTOCK_PRODUCT}),
+]
+
+
+def test_overstock_every_endpoint_has_a_wire_case(monkeypatch):
+    _overstock_block_network(monkeypatch)
+    assert {row[0] for row in OVERSTOCK_WIRE} == set(OVERSTOCK)
+
+
+@pytest.mark.parametrize("own", [None, 10.0, 60.0, 300.0])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), OVERSTOCK_WIRE)
+def test_overstock_wire(method, args, kwargs, body, own, monkeypatch):
+    """Body on the wire, sync and async; the floor raises a shorter timeout, never lowers one."""
+    import asyncio
+
+    seen = _overstock_record(monkeypatch)
+    config = {} if own is None else {"timeout": own}
+    sent = max(OVERSTOCK_FLOOR, own) if own is not None else OVERSTOCK_FLOOR
+    getattr(ScavioClient(api_key="sk_test", **config).overstock, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.overstock, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/overstock/{method}", body, sent)] * 2
+
+
+def test_overstock_unknown_keyword_is_sent_as_is(monkeypatch):
+    """An unknown keyword is a wire field: the transport is patched, nothing leaves the machine."""
+    seen = _overstock_record(monkeypatch)
+    ScavioClient(api_key="sk_test").overstock.category(OVERSTOCK_CATEGORY, page=1)
+    assert seen == [
+        ("/api/v1/overstock/category", {"url": OVERSTOCK_CATEGORY, "page": 1}, OVERSTOCK_FLOOR)
+    ]
+
+
+def test_overstock_signatures(monkeypatch):
+    import asyncio
+
+    _overstock_block_network(monkeypatch)
+    ov = ScavioClient(api_key="sk_test").overstock
+    with pytest.raises(TypeError):
+        ov.product()  # url is required
+    with pytest.raises(TypeError):
+        ov.category(OVERSTOCK_CATEGORY, OVERSTOCK_PATH)  # path is keyword-only
+    with pytest.raises(ScavioError, match="url or path"):
+        ov.category()
+    aov = AsyncScavioClient(api_key="sk_test").overstock
+    with pytest.raises(ScavioError, match="url or path"):
+        asyncio.run(aov.category())
+    names = lambda fn: [n for n in inspect.signature(fn).parameters if n != "extra"]  # noqa: E731
+    assert names(ov.category) == ["url", "path"]
+    assert names(ov.product) == ["url"]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_overstock_docstrings_state_the_credits(module, monkeypatch):
+    import importlib
+
+    _overstock_block_network(monkeypatch)
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_OverstockNamespace", None) or mod._AsyncOverstockNamespace
+    for method in OVERSTOCK:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert OVERSTOCK_TIME in doc, method
+    meta = " ".join(cls.__doc__.split())
+    assert "online furniture, rugs and home store" in meta
+    assert "Savings are never computed." in meta
+    assert "One market: the United States, prices in USD." in meta

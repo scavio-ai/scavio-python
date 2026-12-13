@@ -210,6 +210,7 @@ from ._namespaces_sync import (
     _OreillyNamespace,
     _OttoNamespace,
     _OverclockersNamespace,
+    _OverstockNamespace,
     _PacsunNamespace,
     _PartycityNamespace,
     _PcComponentesNamespace,
@@ -703,6 +704,7 @@ class ScavioClient:
         self.vidaxl = _VidaxlNamespace(self)
         self.hmv = _HmvNamespace(self)
         self.costway = _CostwayNamespace(self)
+        self.overstock = _OverstockNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------
