@@ -81719,6 +81719,159 @@ _VERIZON_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-13: Canon USA Store (Canon U.S.A.'s own online store: cameras, lenses, printers, ink and paper, scanners, refurbished) ======
+# From backend src/routes/canon.ts (each OpenAPI description is the summary and each schema field description the
+# param doc; the credit sentence is the generated one), the backend Canon input module (input rules and limits: one
+# US store in USD, country us or left out, no language; page 1 to 100 (CN_MAX_PAGE); per_page 12, 24 or 36, 24 the
+# default (CN_PAGE_SIZES, CN_DEFAULT_PAGE_SIZE); sorts recommended (default), price_asc, price_desc, rating
+# (CN_SORTS); up to 8 filter ids (CN_MAX_FILTERS, every option id counts), a list or comma-separated, one price range,
+# at most 2 different filters of one facet_printer / facet_lens / facet_cameras family; in_stock_only true or false;
+# category takes a path or a category link whose page, per_page, sort, filters and in-stock choice are read from it
+# (the same field both in the link and as a parameter is refused); product takes url, slug or product_id, a
+# product_id with url or slug is refused), the service notes (prices as shown before tax and shipping with their own
+# label, savings never computed; sellable false for items listed without an online price; units_in_stock only where
+# an option shows in stock; review texts never returned) and src/lib/credit-costs.ts: 1 credit per call on every
+# endpoint. There is no keyword search. category needs category (positional); product takes slug (positional), url
+# or product_id. One backend time const: TIME "Usually 5 to 60 s; allow 180 s." (every endpoint: floor 180 s). The
+# module prefix is _CANON_ (no other name in the spec starts with it).
+
+_CANON_SITE = "Scavio fetches the public page on request."
+_CANON_MARKET = (
+    "The Canon USA Store (www.usa.canon.com, Canon U.S.A.'s own online store), prices in USD."
+)
+_CANON_CREDITS = "Failed calls and refused inputs are not charged; a not-found is charged."
+_CANON_TIME = "Usually 5 to 60 s; allow 180 s."
+_CANON_PRICES = (
+    "Prices are as shown on the Canon USA store, before tax and shipping: the price with its own "
+    'label ("Special Price", or "As low as" for items with options) and the struck regular '
+    "price where shown. Offers are the store's own offer lines as written. Savings are never "
+    "computed."
+)
+_CANON_SELLABLE = (
+    "sellable is false for items the store lists without an online price (no price is returned "
+    "for them)."
+)
+_CANON_ITEM_FIELDS = (
+    "items [{product_id, item_code, name, slug, url, price, regular_price, price_label, "
+    "sellable, in_stock, stock_label, offers}]"
+)
+_CANON_VARIANT_FIELDS = (
+    "variants [{variant_id, item_code, name, upc, options, price, regular_price, tier_prices "
+    "[{min_quantity, price}], in_stock, stock_label, units_in_stock, discontinued, "
+    "free_shipping, max_order_quantity, offers}]"
+)
+_CANON_COUNTRY = _lit(
+    "country",
+    ("us",),
+    "us (the default and the one market: the Canon USA Store, prices in USD).",
+)
+
+_CANON_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="canon_category",
+        namespace="canon",
+        method="category",
+        http="POST",
+        path="/api/v1/canon/category",
+        summary=(
+            "One page of a Canon USA Store category (cameras, lenses, printers, ink and toner, "
+            "paper, scanners, refurbished items, deals) by its path or link, in the store's "
+            "recommended order or sorted by price or rating, optionally narrowed by the store's "
+            "own filters (offers, product attributes, price range, in stock), with the store's "
+            "total and each product's price as shown, struck regular price, stock label and "
+            f"offer lines. {_CANON_MARKET} {_CANON_SITE} Returns store, country, currency, site, "
+            "category, name, url, page, pages, per_page, total, count, has_next_page, sort, "
+            f"applied_filters, in_stock_only, {_CANON_ITEM_FIELDS}, facets [{{id, name, "
+            "multi_select, values [{id, name, count, selected}]}], in_stock_count, breadcrumb "
+            f"[{{name, url}}], notes. {_CANON_PRICES} {_CANON_SELLABLE} A category with no "
+            "products (or none for the filters) answers total 0 with no items. An unknown "
+            "category or a page past the last is a charged 404. Keyword search is not "
+            f"available: use a category path. {_CANON_TIME} {_CANON_CREDITS}"
+        ),
+        params=(
+            _req(
+                "category",
+                "A category path as the store's links name it (e.g. "
+                "digital-cameras/mirrorless-cameras, camera-lenses/mirrorless-lenses, "
+                "printers/megatank-printers, ink-toner/ink, printer-paper/photo-paper, "
+                "office/scanners, digital-cameras/refurbished-cameras, deals/lens-deals or "
+                "printers) or a Canon USA Store category link such as "
+                "https://www.usa.canon.com/shop/printers/megatank-printers (its page, sort and "
+                "filters are read from the link).",
+            ),
+            _int("page", "Page number (default 1, up to 100)."),
+            _ilit("per_page", (12, 24, 36), "Products a page: 12, 24 (default) or 36."),
+            _lit(
+                "sort",
+                ("recommended", "price_asc", "price_desc", "rating"),
+                "One of recommended, price_asc, price_desc, rating (default recommended, the "
+                "store's own order).",
+            ),
+            _str_or_list(
+                "filters",
+                "Filter ids as facets[].values[].id gives them (e.g. facet_ink_color=924, "
+                "current_deals=1000 or a price range price=500-1000), as a list or one "
+                "comma-separated string; up to 8 ids. Several ids of one filter match any of them. "
+                "One price range at most, and at most 2 different filters of one facet_printer, "
+                "facet_lens or facet_cameras family.",
+            ),
+            _bool("in_stock_only", "true to list the items the store shows as in stock."),
+            _CANON_COUNTRY,
+        ),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="canon_product",
+        namespace="canon",
+        method="product",
+        http="POST",
+        path="/api/v1/canon/product",
+        summary=(
+            "One Canon USA Store product by its link, slug or product id: the price as shown with "
+            "its label, struck regular price, stock label, rating and review count, the store's "
+            "offer blocks with their terms, and every option of the item (merchandise type such "
+            "as new or refurbished, color) with its item code, UPC, price, tier prices, stock "
+            "flag and label, the store's stock quantity, discontinued and free-shipping flags and "
+            "per-order limit; plus overview, spec table, box contents and category path. "
+            f"{_CANON_MARKET} {_CANON_SITE} Returns store, country, currency, site, product_id, "
+            "sku, item_code, name, slug, url, has_options, price, regular_price, price_label, "
+            "sellable, in_stock, stock_label, rating, review_count, offers [{name, terms}], "
+            f"{_CANON_VARIANT_FIELDS}, overview, specs [{{group, name, value}}], in_the_box, "
+            f"breadcrumb [{{name, url}}], notes. {_CANON_PRICES} {_CANON_SELLABLE} "
+            "units_in_stock is the store's own stock quantity for the option where the store "
+            "shows it in stock (null otherwise and for items without options). Review texts are "
+            f"not returned. An unknown product is a charged 404. {_CANON_TIME} {_CANON_CREDITS}"
+        ),
+        params=(
+            Param(
+                "slug",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A product as items[].slug gives it (the name in its link, e.g. "
+                    "eos-r6-mark-iii). Send url, slug or product_id."
+                ),
+            ),
+            _str(
+                "url",
+                "A Canon USA Store product link as items[].url gives it, e.g. "
+                "https://www.usa.canon.com/shop/p/megatank-gx7120. Send url, slug or product_id.",
+            ),
+            _str_or_int(
+                "product_id",
+                "The store's product id as items[].product_id gives it, e.g. 201473. Send url, "
+                "slug or product_id.",
+            ),
+            _CANON_COUNTRY,
+        ),
+        one_of=(("slug", "url", "product_id"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -99473,6 +99626,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_PISHOP_ENDPOINTS,
     *_HPSTORE_ENDPOINTS,
     *_VERIZON_ENDPOINTS,
+    *_CANON_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -106592,6 +106746,7 @@ NAMESPACES: tuple[str, ...] = (
     "pishop",
     "hpstore",
     "verizon",
+    "canon",
 )
 
 

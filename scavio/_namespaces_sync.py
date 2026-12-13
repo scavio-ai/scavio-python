@@ -314,6 +314,7 @@ __all__ = [
     "_PishopNamespace",
     "_HpstoreNamespace",
     "_VerizonNamespace",
+    "_CanonNamespace",
 ]
 
 class _GoogleNamespace:
@@ -54837,3 +54838,59 @@ class _VerizonNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("verizon_product", {"slug": slug, "url": url}, extra)
+
+class _CanonNamespace:
+    """Canon USA Store (Canon U.S.A.'s own online store: cameras, lenses, printers, ink and paper, scanners, refurbished items): category and product endpoints; one page of a category by path or link, 12, 24 or 36 products a page in the store's recommended order or sorted by price or rating, narrowed by the store's own filters or to items in stock, with the store's total, the filters with their counts and each product's price as shown with its label, struck regular price, stock label and offer lines; one product by slug, link or product id with its rating and review count, offer blocks with their terms, every option (new or refurbished, color) with its item code, UPC, price, tier prices, stock flag and the store's stock quantity, plus overview, specs and box contents. No keyword search. One US store, prices in USD as shown on the store. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def category(
+        self,
+        category: str,
+        *,
+        page: Optional[int] = None,
+        per_page: Optional[Literal[12, 24, 36]] = None,
+        sort: Optional[Literal["recommended", "price_asc", "price_desc", "rating"]] = None,
+        filters: Optional[Union[str, list[str]]] = None,
+        in_stock_only: Optional[bool] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One page of a Canon USA Store category (cameras, lenses, printers, ink and toner, paper, scanners, refurbished items, deals) by its path or link, in the store's recommended order or sorted by price or rating, optionally narrowed by the store's own filters (offers, product attributes, price range, in stock), with the store's total and each product's price as shown, struck regular price, stock label and offer lines. The Canon USA Store (www.usa.canon.com, Canon U.S.A.'s own online store), prices in USD. Scavio fetches the public page on request. Returns store, country, currency, site, category, name, url, page, pages, per_page, total, count, has_next_page, sort, applied_filters, in_stock_only, items [{product_id, item_code, name, slug, url, price, regular_price, price_label, sellable, in_stock, stock_label, offers}], facets [{id, name, multi_select, values [{id, name, count, selected}]}], in_stock_count, breadcrumb [{name, url}], notes. Prices are as shown on the Canon USA store, before tax and shipping: the price with its own label ("Special Price", or "As low as" for items with options) and the struck regular price where shown. Offers are the store's own offer lines as written. Savings are never computed. sellable is false for items the store lists without an online price (no price is returned for them). A category with no products (or none for the filters) answers total 0 with no items. An unknown category or a page past the last is a charged 404. Keyword search is not available: use a category path. Usually 5 to 60 s; allow 180 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A category path as the store's links name it (e.g. digital-cameras/mirrorless-cameras, camera-lenses/mirrorless-lenses, printers/megatank-printers, ink-toner/ink, printer-paper/photo-paper, office/scanners, digital-cameras/refurbished-cameras, deals/lens-deals or printers) or a Canon USA Store category link such as https://www.usa.canon.com/shop/printers/megatank-printers (its page, sort and filters are read from the link).
+            page: Page number (default 1, up to 100).
+            per_page: Products a page: 12, 24 (default) or 36.
+            sort: One of recommended, price_asc, price_desc, rating (default recommended, the store's own order).
+            filters: Filter ids as facets[].values[].id gives them (e.g. facet_ink_color=924, current_deals=1000 or a price range price=500-1000), as a list or one comma-separated string; up to 8 ids. Several ids of one filter match any of them. One price range at most, and at most 2 different filters of one facet_printer, facet_lens or facet_cameras family.
+            in_stock_only: true to list the items the store shows as in stock.
+            country: us (the default and the one market: the Canon USA Store, prices in USD).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("canon_category", {"category": category, "page": page, "per_page": per_page, "sort": sort, "filters": filters, "in_stock_only": in_stock_only, "country": country}, extra)
+
+    def product(
+        self,
+        slug: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        product_id: Optional[Union[str, int]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Canon USA Store product by its link, slug or product id: the price as shown with its label, struck regular price, stock label, rating and review count, the store's offer blocks with their terms, and every option of the item (merchandise type such as new or refurbished, color) with its item code, UPC, price, tier prices, stock flag and label, the store's stock quantity, discontinued and free-shipping flags and per-order limit; plus overview, spec table, box contents and category path. The Canon USA Store (www.usa.canon.com, Canon U.S.A.'s own online store), prices in USD. Scavio fetches the public page on request. Returns store, country, currency, site, product_id, sku, item_code, name, slug, url, has_options, price, regular_price, price_label, sellable, in_stock, stock_label, rating, review_count, offers [{name, terms}], variants [{variant_id, item_code, name, upc, options, price, regular_price, tier_prices [{min_quantity, price}], in_stock, stock_label, units_in_stock, discontinued, free_shipping, max_order_quantity, offers}], overview, specs [{group, name, value}], in_the_box, breadcrumb [{name, url}], notes. Prices are as shown on the Canon USA store, before tax and shipping: the price with its own label ("Special Price", or "As low as" for items with options) and the struck regular price where shown. Offers are the store's own offer lines as written. Savings are never computed. sellable is false for items the store lists without an online price (no price is returned for them). units_in_stock is the store's own stock quantity for the option where the store shows it in stock (null otherwise and for items without options). Review texts are not returned. An unknown product is a charged 404. Usually 5 to 60 s; allow 180 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            slug: A product as items[].slug gives it (the name in its link, e.g. eos-r6-mark-iii). Send url, slug or product_id.
+            url: A Canon USA Store product link as items[].url gives it, e.g. https://www.usa.canon.com/shop/p/megatank-gx7120. Send url, slug or product_id.
+            product_id: The store's product id as items[].product_id gives it, e.g. 201473. Send url, slug or product_id.
+            country: us (the default and the one market: the Canon USA Store, prices in USD).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("canon_product", {"slug": slug, "url": url, "product_id": product_id, "country": country}, extra)
