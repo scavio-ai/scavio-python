@@ -323,6 +323,7 @@ __all__ = [
     "_AsyncOnbuyNamespace",
     "_AsyncWaterstonesNamespace",
     "_AsyncTheworksNamespace",
+    "_AsyncVidaxlNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -55490,3 +55491,89 @@ class _AsyncTheworksNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("theworks_stores", {"latitude": latitude, "longitude": longitude, "radius": radius}, extra)
+
+class _AsyncVidaxlNamespace:
+    """vidaXL (the online home, garden and furniture store, on its English storefronts): search, category and product endpoints; one page of 30 items (up to 400 pages) for keywords (a kind of item, a material, a colour, a size or an EAN) or a category by id or link, sorted by the site's own order, best sellers, price, newest or name and narrowed by category, price range or the site's own filters (colour, material, brand, type, quantity, shape), with each item's EAN, SKU, name, price and the 30-day lowest price as shown, the site's labels, variation chips, colour swatches with their own EAN and price, the category trail, the filters with their counts and the site's total; one item by EAN or link with SKU, brand, colour, price, the 30-day lowest price and "You save" line as shown, tax line, product status and labels, condition, the delivery time and return period the page states, the Specifications list, the category trail, images and every variant with its own EAN and stock status. Storefronts: gb (vidaxl.co.uk, GBP, the default), ie (vidaxl.ie, EUR), au (vidaxl.com.au, AUD) and ae (en.vidaxl.ae, AED), each with its own range and prices. Savings are never computed. 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: str,
+        *,
+        country: Optional[Literal["gb", "ie", "au", "ae"]] = None,
+        page: Optional[int] = None,
+        sort: Optional[Literal["recommended", "best_selling", "price_asc", "price_desc", "newest", "a_to_z", "z_to_a"]] = None,
+        category_id: Optional[str] = None,
+        filters: Optional[dict[str, Union[str, int, list[Union[str, int]]]]] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search vidaXL by keywords (a kind of item, a material, a colour, a size or an EAN): every item the results page lists with its EAN, SKU, name, price and the 30-day lowest price as shown, the site's labels (New lower price, Less than 3 left), the variation chips, each colour swatch with its own EAN and price, and the category trail, plus the site's filters with their counts, sorted by the site's order, best sellers, price, newest or name, and narrowed by category, price range or the site's other filters (colour, material, brand, type, quantity, shape). vidaXL (the online home, garden and furniture store) on its English storefronts: vidaxl.co.uk (gb, GBP, the default), vidaxl.ie (ie, EUR), vidaxl.com.au (au, AUD) and en.vidaxl.ae (ae, AED), each with its own range and prices. Scavio fetches the public page on request. Returns store, country, currency, site, query, page_type, name, category_id, url, page, per_page, sort, sort_label, filters, total, pages, count, has_next_page, items [{ean, sku, product_group_id, name, url, image, price, lowest_price_30_days, labels, unit_price_label, variation_options [{name, values}], colour_swatches [{colour, ean, name, url, price, selected}], categories [{name, category_id}]}], facets [{name, param, key, values [{name, value, count, selected, url}]}], price_range {min, max}, notes. Prices are as shown on vidaXL in the storefront's currency: the price, the struck "lowest price in the last 30 days" figure and the "You save" line where the site prints them. Savings are never computed. 30 items a page and up to 400 pages; total is the site's own count of matching items. An item the page lists twice is returned once. facets are the site's filter panel with its counts: a value with param "filters" goes in filters under its key (several values of one key match any of them), param "category_id" in category_id. price_range is the span of the site's price filter (min_price / max_price). Where the site opens one of its categories for a keyword (e.g. sofa), the answer is that category's list, with page_type category. A search that matches nothing is an empty answer (charged); a page past the last is a charged 404. Usually 3 to 15 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, as typed in the site's search box: a kind of item, a material, a colour, a size or an EAN (e.g. planter; up to 150 characters).
+            country: The storefront: gb (vidaxl.co.uk, GBP, the default), ie (vidaxl.ie, EUR), au (vidaxl.com.au, AUD) or ae (en.vidaxl.ae, AED). Each has its own range and prices.
+            page: 1 (the default) to 400; 30 items a page.
+            sort: recommended (the site's own order, the default), best_selling, price_asc, price_desc, newest, a_to_z or z_to_a.
+            category_id: A category id as the Categories filter gives it (facets[].values[].value, e.g. 721 Pots & Planters): the search within that category.
+            filters: Filter values by key as facets[] gives them (key and values[].value; e.g. colourText, materialText, brand, quantityText, shapeText, instrumentTypeText), e.g. {'colourText': 'Light Grey', 'materialText': ['Plastic', 'Polyester']}; several values of one key match any of them; up to 5 keys and 10 values a key.
+            min_price: Lowest price in the storefront's currency; at most 2 decimals, below max_price.
+            max_price: Highest price in the storefront's currency; at most 2 decimals, above min_price.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("vidaxl_search", {"query": query, "country": country, "page": page, "sort": sort, "category_id": category_id, "filters": filters, "min_price": min_price, "max_price": max_price}, extra)
+
+    async def category(
+        self,
+        category_id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["gb", "ie", "au", "ae"]] = None,
+        page: Optional[int] = None,
+        sort: Optional[Literal["recommended", "best_selling", "price_asc", "price_desc", "newest", "a_to_z", "z_to_a"]] = None,
+        filters: Optional[dict[str, Union[str, int, list[Union[str, int]]]]] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One vidaXL category (e.g. Sofas, Pots & Planters, Furniture) by its id or link: the items it lists with the same fields as search and the site's filters with their counts (sub-categories, colour, material, brand, type, quantity, style, price), sorted by the site's order, best sellers, price, newest or name. vidaXL (the online home, garden and furniture store) on its English storefronts: vidaxl.co.uk (gb, GBP, the default), vidaxl.ie (ie, EUR), vidaxl.com.au (au, AUD) and en.vidaxl.ae (ae, AED), each with its own range and prices. Scavio fetches the public page on request. Returns store, country, currency, site, page_type, name, category_id, url, page, per_page, sort, sort_label, filters, total, pages, count, has_next_page, items [{ean, sku, product_group_id, name, url, image, price, lowest_price_30_days, labels, unit_price_label, variation_options [{name, values}], colour_swatches [{colour, ean, name, url, price, selected}], categories [{name, category_id}]}], facets [{name, param, key, values [{name, value, count, selected, url}]}], price_range {min, max}, notes. Prices are as shown on vidaXL in the storefront's currency: the price, the struck "lowest price in the last 30 days" figure and the "You save" line where the site prints them. Savings are never computed. 30 items a page and up to 400 pages; total is the site's own count of matching items. An item the page lists twice is returned once. facets are the site's filter panel with its counts: a value with param "filters" goes in filters under its key (several values of one key match any of them), param "category_id" in category_id. price_range is the span of the site's price filter (min_price / max_price). An unknown category, or a page past the last, is a charged 404. Usually 3 to 15 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category_id: A category id as a /g/<id>/ link, a product's breadcrumb or the Categories filter gives it (e.g. 460 Sofas, 721 Pots & Planters, 436 Furniture). Send category_id or url.
+            url: A vidaXL category link on one of the four storefronts (its storefront is the country), e.g. https://www.vidaxl.co.uk/g/460/sofas. Send category_id or url.
+            country: The storefront: gb (vidaxl.co.uk, GBP, the default), ie (vidaxl.ie, EUR), au (vidaxl.com.au, AUD) or ae (en.vidaxl.ae, AED). Each has its own range and prices. A vidaXL link sets it by itself; a different country beside a link is refused.
+            page: 1 (the default) to 400; 30 items a page.
+            sort: recommended (the site's own order, the default), best_selling, price_asc, price_desc, newest, a_to_z or z_to_a.
+            filters: Filter values by key as facets[] gives them (key and values[].value; e.g. colourText, materialText, brand, quantityText, shapeText, instrumentTypeText), e.g. {'colourText': 'Light Grey', 'materialText': ['Plastic', 'Polyester']}; several values of one key match any of them; up to 5 keys and 10 values a key.
+            min_price: Lowest price in the storefront's currency; at most 2 decimals, below max_price.
+            max_price: Highest price in the storefront's currency; at most 2 decimals, above min_price.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("vidaxl_category", {"category_id": category_id, "url": url, "country": country, "page": page, "sort": sort, "filters": filters, "min_price": min_price, "max_price": max_price}, extra)
+
+    async def product(
+        self,
+        ean: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        country: Optional[Literal["gb", "ie", "au", "ae"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One vidaXL item by EAN or link: name, SKU, product group, brand, colour, the price, the 30-day lowest price and "You save" line as shown, the tax line, the site's product status and labels (e.g. Less than 3 left), condition, the delivery time and return period the page states, the Specifications list, the category trail, images, and every variant (colour, size, quantity in package) with its own EAN and the storefront's stock status per variant. vidaXL (the online home, garden and furniture store) on its English storefronts: vidaxl.co.uk (gb, GBP, the default), vidaxl.ie (ie, EUR), vidaxl.com.au (au, AUD) and en.vidaxl.ae (ae, AED), each with its own range and prices. Scavio fetches the public page on request. Returns store, country, currency, site, ean, sku, product_group_id, name, url, brand, colour, price, lowest_price_30_days, saving_label, tax_label, unit_price_label, availability, in_stock, labels, condition, delivery_days {min, max}, return_days, details [{name, value}], features, breadcrumb [{name, category_id, url}], categories, images, variant_attributes [{key, name, values}], variant_count, variants [{ean, attributes, selected, in_stock}], notes. Prices are as shown on vidaXL in the storefront's currency: the price, the struck "lowest price in the last 30 days" figure and the "You save" line where the site prints them. Savings are never computed. variant_count is the site's own count; up to 200 variants are listed, the one asked for always among them, and a variant's in_stock is null where the storefront does not give it. Send a variant's ean to product for its price. An EAN the storefront does not sell is a charged 404. Usually 3 to 15 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            ean: An EAN-13 as items[].ean or variants[].ean gives it (e.g. 8721364635661). Send ean or url.
+            url: A vidaXL product link as items[].url gives it (its storefront is the country), e.g. https://www.vidaxl.co.uk/e/vidaxl-2-seater-folding-sofa-bed-black-124-x-71-x-78-cm-fabric/8721364635661.html. Send ean or url.
+            country: The storefront: gb (vidaxl.co.uk, GBP, the default), ie (vidaxl.ie, EUR), au (vidaxl.com.au, AUD) or ae (en.vidaxl.ae, AED). Each has its own range and prices. A vidaXL link sets it by itself; a different country beside a link is refused.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("vidaxl_product", {"ean": ean, "url": url, "country": country}, extra)

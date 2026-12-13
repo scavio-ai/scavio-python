@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 331 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, SparkFun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 332 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, SparkFun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 331 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 332 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -258,6 +258,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | OnBuy Marketplace Search, Categories, Brands and Products, UK and Ireland (4 endpoints) | Yes | No | No | No |
 | Waterstones Books Search, Categories, Products and Bookshops, UK (5 endpoints) | Yes | No | No | No |
 | The Works Search, Categories, Products and Stores, UK (4 endpoints) | Yes | No | No | No |
+| vidaXL Home, Garden and Furniture Search, Categories and Products, UK, Ireland, Australia and UAE (3 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -18574,6 +18575,120 @@ may have this product in stock at your local store", 1000 pieces,
 each with its published phone number and the week's opening hours.
 Failed calls and refused inputs are not charged; a not-found is charged.
 
+### 286. Home, garden and furniture -- vidaXL search, categories and products
+
+vidaXL, the online home, garden and furniture store, on its English
+storefronts, each with its own range and prices (never a conversion):
+`country` `gb` (vidaxl.co.uk, GBP, the default), `ie` (vidaxl.ie, EUR),
+`au` (vidaxl.com.au, AUD) or `ae` (en.vidaxl.ae, AED); a vidaXL link
+sets it by itself and a different `country` beside a link is refused;
+no `language`. The same EAN can be sold on one storefront and not on
+another. Scavio fetches the public page on request. `search` takes
+`query` (keywords as typed in the site's search box: a kind of item, a
+material, a colour, a size or an EAN, e.g. `planter`; up to 150
+characters) and `category` takes exactly one of a `category_id` (as a
+`/g/<id>/` link, a product's `breadcrumb` or the Categories filter
+gives it, e.g. `460` Sofas, `721` Pots & Planters, `436` Furniture) or
+a category link. Both give one page of 30 items (`page` 1 to 400),
+`sort` `recommended` (the site's own order, the default),
+`best_selling`, `price_asc`, `price_desc`, `newest`, `a_to_z` or
+`z_to_a`, narrowed by the site's own filters as `facets` gives them: a
+value whose `param` is `filters` goes in `filters` under its `key`
+(e.g. `{"colourText": "Light Grey", "materialText": ["Plastic",
+"Polyester"]}`; several values of one key match any of them; up to 5
+keys and 10 values a key), a Categories value in `category_id`
+(search), and `min_price` / `max_price` in the storefront's currency
+(`price_range` gives the span of the site's price filter). The answer
+has `page_type`, the listing's name, category id and link, the sort
+and its label as shown, the applied filters, `total` (the site's own
+count), `pages`, `count` and `has_next_page`, the site's filter panel
+(`facets`, with counts) and each item's EAN, SKU, product group, name,
+link, image, the price and the 30-day lowest price
+(`lowest_price_30_days`) as shown, the site's labels (e.g. New lower
+price, Less than 3 left), the unit price line, the variation chips,
+the colour swatches (each colour's own EAN, link and the price the tile
+shows for it) and the category trail. Where the site opens one of its
+categories for a keyword (e.g. `sofa`), the answer is that category's
+list (`page_type` `category`); a search that matches nothing is an
+empty answer (charged); an unknown category, or a page past the last,
+is a charged 404. `product` takes an `ean` (an EAN-13 as `items[].ean`
+or `variants[].ean` gives it) or a `url` (`items[].url`) and gives the
+SKU, product group, name, brand, colour, the price, the 30-day lowest
+price and the "You save" line (`saving_label`) as shown, the tax line,
+the unit price line, the site's product status (`availability`,
+`in_stock`) and labels, condition, the delivery time in days
+(`delivery_days` min and max) and the return period the page states,
+the Specifications list (`details`, `features`), the category trail
+(`breadcrumb`), images, the item's options (`variant_attributes`) and
+every variant (`variants`, `variant_count`: up to 200, the one asked
+for always among them) with its own EAN and the storefront's stock
+status; send a variant's `ean` to `product` for its price. An EAN the
+storefront does not sell is a charged 404. Prices are as shown on
+vidaXL in the storefront's currency; the 30-day lowest price and the
+"You save" line appear only where the site prints them (listings carry
+the 30-day lowest price, not the "You save" line) and savings are
+never computed. Not offered: ratings and reviews, every variant's price
+in one call, the US store and the storefronts in other languages.
+Namespace `vidaxl`, 3 endpoints: `search`, `category`, `product`.
+Credits: 1 per call. Calls usually take 3 to 15 s (the request timeout
+is raised to at least 60s on every `vidaxl` endpoint); a longer timeout
+is never lowered. vidaXL is a trademark of its owner; Scavio is not
+affiliated with vidaXL. See the [vidaXL API
+page](https://scavio.dev/vidaxl-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/vidaxl-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+vidaxl = client.vidaxl
+found = vidaxl.search("planter")["data"]
+print(found["page_type"], found["total"], found["pages"], found["count"], found["has_next_page"], found["price_range"])
+print([(f["name"], f["param"], f["key"], [(v["name"], v["value"], v["count"]) for v in f["values"]][:3]) for f in found["facets"]])
+for item in found["items"]:
+    print(item["ean"], item["sku"], item["name"], item["price"], item["lowest_price_30_days"], item["labels"])
+    print([(s["colour"], s["ean"], s["price"]) for s in item["colour_swatches"]], [c["name"] for c in item["categories"]])
+narrowed = vidaxl.search(
+    "planter",
+    category_id="721",
+    filters={"colourText": "Black"},
+    min_price=10,
+    max_price=50,
+    sort="price_asc",
+)["data"]
+print(narrowed["filters"], [i["price"] for i in narrowed["items"]])
+sofas = vidaxl.category("460", sort="best_selling")["data"]
+print(sofas["name"], sofas["category_id"], sofas["total"], sofas["pages"], sofas["count"])
+item = vidaxl.product("8721364635661")["data"]
+print(item["name"], item["sku"], item["brand"], item["colour"], item["condition"])
+print(item["price"], item["lowest_price_30_days"], item["saving_label"], item["tax_label"])
+print(item["availability"], item["in_stock"], item["labels"], item["delivery_days"], item["return_days"])
+print(item["details"], item["features"], [step["name"] for step in item["breadcrumb"]])
+print(item["variant_attributes"], item["variant_count"])
+for variant in item["variants"]:
+    print(variant["ean"], variant["attributes"], variant["selected"], variant["in_stock"])
+ireland = vidaxl.search("planter", country="ie")["data"]
+print(ireland["currency"], [i["price"] for i in ireland["items"]][:3])
+```
+
+Captured on December 13, 2026 on the UK storefront: the search
+`planter` answered 30 of 535 items (18 pages), from £15.40 to £367.99,
+3 of them labelled New lower price with the 30-day lowest price as
+shown (e.g. £45.48 beside £47.71) and 16 with colour swatches, with 7
+filters (Categories with 24 values, Type, Colour, Material, Brand,
+Quantity and Shape). The category `460` (Sofas) in the site's own
+order answered all 26 items on one page, from £58.85 to £872.99, 8 of
+them labelled Less than 3 left, with 7 filters (Categories, Type,
+Colour, Material, Brand, Quantity and Interior Design Style). The
+product page of the vidaXL 2-Seater Folding Sofa Bed Black 124 x 71 x
+78 cm Fabric (`ean` `8721364635661`) showed £203.99 Incl. VAT, in
+stock, the label Less than 3 left, delivery in 3 to 7 days, a 30-day
+return period, 12 specifications, under Furniture > Sofas, with 3
+colour variants (Light grey, Dark grey and Black), each with its own
+EAN and in stock. Failed calls and refused inputs are not charged; a
+not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -18946,6 +19061,7 @@ Scavio works with popular AI/LLM frameworks:
 | OnBuy (`onbuy`) | `search`, `category`, `brand`, `product`; OnBuy, a UK online marketplace where business sellers list their products: two storefronts with their own listings, `country` `gb` (GBP, the default) or `ie` (EUR), an OnBuy `/gb/` or `/ie/` link sets it by itself, no `language`; prices as shown on onbuy.com, was price and saving label as the site shows them, savings never computed; `search` by `query` (up to 15 words), `category` by `slug~c<id>`, id or link, `brand` by brand page name or link: up to 60 products a page (`page` 1 to 10), `sort` `relevance` (default), `price_asc` or `price_desc`, filters sent back from `facets` (`brand_ids` up to 10, not on `brand`; `category_id`, not on `category`; `condition`, `min_price`, `max_price`, `min_rating` 2 to 5, `delivery_days` 1, 3 or 5, `hot`, `features` up to 10), with `total` and `total_label` (where the site shows "600+", `total` is null: the most the site lists for one request, not a count), `pages`, `has_next_page`, facets with counts and `price_range`; each item with product id, listing id, product code, name, brand, link, image, price, was price, saving label, condition, delivery label, stars, badges and category path; `product` by `url` or `product_id`, optional `condition` (`new` default, `refurbished`): GTIN, MPN, category path, the buy box (stock label, price, delivery, returns, cashback label, selling store with its orders figure), condition tabs with "from" figures, options, every seller the site lists for the condition (stars, reviews figure, dispatch country, warranty, returns, price, delivery, estimated delivery, total, Recommended tag) and the rating breakdown; store names that read like a person's name are withheld; empty search = charged empty page; unknown category, brand page or product = charged 404; 30 s timeout floor; no review texts, seller store pages or storefronts in other languages | 1 each |
 | Waterstones (`waterstones`) | `search`, `product`, `category`, `bookshops`, `bookshop`; Waterstones, the UK bookseller (books, stationery, games and gifts): one market, the United Kingdom, GBP, no `country` or `language`; prices as shown on waterstones.com, the RRP and "Save" line only where the site prints them, savings never computed; `search` by `query` (a title, author, subject or ISBN; up to 15 words), `category` by exactly one of a `category` path, a `collection` (e.g. `special-editions`) or a link: up to 24 items a page (`page` 1 to 100), `sort` `relevance` (search default), `bestselling` (category default), `price_asc`, `price_desc`, `rating`, `pub_date_asc` or `pub_date_desc`, filters sent back from `facets` (`format`, `category_id` and `publisher_id` on search and collections only, `facets` up to 5, `min_price` / `max_price` in whole pounds, `min_rating` 1 to 5), with `page_type`, `total` and `total_label` (where the site shows "2400 items", `total` is null: the most the site lists for one listing, not a count; a collection shows no total), `pages`, `has_next_page`, the filter panel and a category's `subcategories`; each item with ISBN, product id, title, authors, link, image, format, price, RRP, stock label and stars; an ISBN or exact title can open one item (`page_type` `product`); `product` by `isbn` (ISBN-13 / EAN-13 or ISBN-10) or `url`: title as shown, format, contributors with roles, publisher, publication date, pages, language, dimensions, weight, price, RRP, "Save" line, availability, `orderable`, stock and dispatch labels, stars and review count, subject categories, category paths, images and `other_formats_query`; `bookshops` by `location` (town, city or postcode: the 10 nearest with miles) or the A-Z directory by `page` (1 to 30): name, address, opening line and facilities; `bookshop` by `shop` or `url`: address, coordinates, facilities, opening times with special-day notes and the published phone; empty search = charged `no_results` answer; unknown ISBN, category, collection, shop or page past the last = charged 404; 60 s timeout floor; no stock per shop, author pages or review texts | 1 each |
 | The Works (`theworks`) | `search`, `category`, `product`, `stores`; The Works, the UK books, toys, games, jigsaws, stationery and crafts store, an in-store retailer with 500+ stores in the UK and Ireland (theworks.co.uk shows the range and its prices): one market, the United Kingdom, GBP, no `country` or `language`; prices as shown on theworks.co.uk, the RRP, was price and "Save" line only where the site prints them, savings never computed; `search` by `query` (a title, author, brand, kind of item or EAN / ISBN; up to 150 characters), `category` by exactly one of a `category` path, a `category_id` or a link: `per_page` 1 to 100 (default 20), `page` 1 to 500, `sort` `default` (the site's own order), `best_selling`, `new_arrivals`, `a_to_z`, `z_to_a`, `price_asc` or `price_desc`, filters sent back from `facets` (`filters` as a key to one value or a list, up to 5 keys and 10 values a key; `category_id` on search; `min_price` / `max_price` in pounds), with `page_type`, `total` (the site's own count), `pages`, `has_next_page` and the filter panel with counts; each item with EAN, name, link, image, price, RRP, was price, "Save" line, multi-buy badge, the site's in-stock flag, stars and review count; a keyword the site maps to a category answers that category (`page_type` `category`); `product` by `ean` (EAN-13 / ISBN-13, 8-digit EAN, ISBN-10 or `WKS_<EAN>`) or `url`: item number, format and authors for a book, brand, price, RRP, was price, "Save" line, named multi-buy offers, in-stock flag, product status and stock line, stars and review count, Product Information list, features, breadcrumb and images; `stores` by `latitude` and `longitude` (coordinates only) within a `radius` of 15, 30, 50, 100 or 300 miles: id, name, link, address, coordinates, distance shown, the published phone, the week's hours and holiday lines; empty search or no store in range = charged empty answer; unknown EAN, category or page past the last = charged 404; 45 s timeout floor; no stock per store, postcode store search or review texts | 1 each |
+| vidaXL (`vidaxl`) | `search`, `category`, `product`; vidaXL, the online home, garden and furniture store: four English storefronts, each with its own range and prices, `country` `gb` (vidaxl.co.uk, GBP, the default), `ie` (EUR), `au` (AUD) or `ae` (en.vidaxl.ae, AED), a vidaXL link sets it by itself, no `language`; prices as shown on vidaXL, the 30-day lowest price and "You save" line only where the site prints them, savings never computed; `search` by `query` (a kind of item, a material, a colour, a size or an EAN; up to 150 characters), `category` by exactly one of a `category_id` or a link: 30 items a page, `page` 1 to 400, `sort` `recommended` (the site's own order), `best_selling`, `price_asc`, `price_desc`, `newest`, `a_to_z` or `z_to_a`, filters sent back from `facets` (`filters` as a key to one value or a list, up to 5 keys and 10 values a key; `category_id` on search; `min_price` / `max_price` in the storefront's currency), with `page_type`, `total` (the site's own count), `pages`, `has_next_page`, the filter panel with counts and `price_range`; each item with EAN, SKU, product group, name, link, image, price, 30-day lowest price, labels, unit price line, variation chips, colour swatches with their own EAN and price, and category trail; a keyword the site maps to a category answers that category (`page_type` `category`); `product` by `ean` (EAN-13) or `url`: SKU, brand, colour, price, 30-day lowest price, "You save" line, tax line, product status, labels, condition, delivery days and return period as stated, Specifications list, features, breadcrumb, images and up to 200 variants with their own EAN and stock status; empty search = charged empty answer; unknown category, an EAN the storefront does not sell or page past the last = charged 404; 60 s timeout floor; no ratings or reviews, per-variant prices in one call, US store or storefronts in other languages | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -19250,6 +19366,27 @@ for field-level details.
   search and review texts are not returned. Prices as shown on
   theworks.co.uk; savings are never computed. The request timeout is
   raised to at least 45s on every `theworks` endpoint.
+- **New namespace** (sync and async), 3 endpoints: `vidaxl` (vidaXL:
+  search, category, product; 1 credit each). vidaXL, the online home,
+  garden and furniture store, on four English storefronts, each with
+  its own range and prices: `country` `gb` (GBP, the default), `ie`
+  (EUR), `au` (AUD) or `ae` (AED); a vidaXL link sets it by itself.
+  `search` by keywords (a kind of item, a material, a colour, a size or
+  an EAN) and `category` by category id or link each give one page of
+  30 items (pages 1 to 400) in the site's own order or sorted by best
+  sellers, price, newest or name, narrowed by category, price range or
+  the site's own filters (colour, material, brand, type, quantity,
+  shape) sent back from `facets`, with the site's total and each item's
+  EAN, SKU, name, price and the 30-day lowest price as shown, the
+  site's labels, colour swatches with their own EAN and price and the
+  category trail. `product` by EAN or link gives the brand, colour,
+  price, the 30-day lowest price and "You save" line as shown, the tax
+  line, product status and labels, condition, the delivery time and
+  return period the page states, the Specifications list, the category
+  trail and every variant with its own EAN and stock status. Ratings
+  and reviews are not returned. Prices as shown on vidaXL; savings are
+  never computed. The request timeout is raised to at least 60s on
+  every `vidaxl` endpoint.
 - No other method changed.
 
 ### Changed in 0.126.0

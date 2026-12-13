@@ -300,6 +300,7 @@ from ._namespaces_sync import (
     _VestiaireNamespace,
     _VevorNamespace,
     _VictoriassecretNamespace,
+    _VidaxlNamespace,
     _VintedNamespace,
     _VrboNamespace,
     _WalgreensNamespace,
@@ -697,6 +698,7 @@ class ScavioClient:
         self.onbuy = _OnbuyNamespace(self)
         self.waterstones = _WaterstonesNamespace(self)
         self.theworks = _TheworksNamespace(self)
+        self.vidaxl = _VidaxlNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

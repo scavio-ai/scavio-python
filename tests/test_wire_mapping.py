@@ -40064,3 +40064,413 @@ def test_theworks_docstrings_state_the_credits(module, monkeypatch):
         assert "Costs 1 credit. Returns" in doc, method
         assert THEWORKS_TIME in doc, method
     assert "in-store retailer with 500+ stores" in " ".join(cls.__doc__.split())
+
+
+# --- 2026-12-13: vidaxl (vidaXL, the online home, garden and furniture store; gb, ie, au, ae) ---
+
+VIDAXL = ("search", "category", "product")
+# The backend TIME const, one for every endpoint.
+VIDAXL_TIME = "Usually 3 to 15 s; allow 60 s."
+VIDAXL_FLOOR = 60.0
+
+
+def _vidaxl_block_network(monkeypatch):
+    """No vidaXL test may reach the network: any request that is not expected fails."""
+
+    def no_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    async def no_async_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    monkeypatch.setattr("scavio._client.sync_request", no_network)
+    monkeypatch.setattr("scavio._async_client.async_request", no_async_network)
+
+
+def _vidaxl_record(monkeypatch):
+    """Record (path, body, timeout) of every request, sync and async, without sending it."""
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    return seen
+
+
+def test_vidaxl_paths_credits_timeouts(monkeypatch):
+    """Every endpoint: path, 1 credit, the 60 s timeout floor, normal retries, descriptive copy."""
+    _vidaxl_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "vidaxl"}
+    assert sorted(eps) == sorted(VIDAXL)
+    for method, ep in eps.items():
+        assert ep.key == f"vidaxl_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/vidaxl/{method}", ep.key
+        # VIDAXL_CREDIT_COST = 1 on every endpoint and storefront in the backend
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == VIDAXL_FLOOR, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        # descriptive copy (the site's terms bar copying to another website and deep links without
+        # written permission): the site's own prices, labels and figures; no computed savings, no
+        # use cases, no fetching method, no partnership
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|track\w*|watch|watching|watcher\w*|notif\w*|"
+            r"monitor\w*|resale|resell\w*|flip\w*|browser|render\w*|prox(y|ies)|official|"
+            r"affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|upstream|mining|timeout|largest|"
+            r"restock\w*|drops?|lawsuits?|class action|blocked|robots?|bots?|crawl\w*|scrap\w*|"
+            r"extract\w*|savings? of|hidden|junk|unfair|benchmark\w*|comparisons?|compar\w*|"
+            r"hunt\w*|vendor|xhr|script|markup|conver\w*|exchange rate|automated|true price|"
+            r"real price|deep links?|demandware|stock index|us store|united states)\b"
+        )
+        assert not re.search(banned, text), (ep.key, re.search(banned, text))
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert (
+            "Failed calls and refused inputs are not charged; a not-found is charged."
+            in ep.summary
+        ), ep.key
+        # the generated credit sentence replaces the route's "Credits: 1 per request."
+        assert "Credits:" not in ep.summary, ep.key
+        # the backend TIME const, verbatim, once per endpoint
+        assert ep.summary.count(VIDAXL_TIME) == 1, method
+        # the route's STORE and PRICES consts, verbatim
+        assert (
+            "vidaXL (the online home, garden and furniture store) on its English storefronts: "
+            "vidaxl.co.uk (gb, GBP, the default), vidaxl.ie (ie, EUR), vidaxl.com.au (au, AUD) "
+            "and en.vidaxl.ae (ae, AED), each with its own range and prices." in ep.summary
+        ), method
+        assert (
+            "Prices are as shown on vidaXL in the storefront's currency: the price, the struck "
+            '"lowest price in the last 30 days" figure and the "You save" line where the site '
+            "prints them. Savings are never computed." in ep.summary
+        ), method
+        params = {p.name: p for p in ep.params}
+        # four storefronts: country on every endpoint; no language, store, postcode or review
+        assert "country" in params, method
+        for missing in ("language", "store_id", "postcode", "zip", "reviews", "per_page"):
+            assert missing not in params, (method, missing)
+        # parameter names are the wire keys
+        assert all(p.wire_field == p.name for p in ep.params), method
+    item = (
+        "items [{ean, sku, product_group_id, name, url, image, price, lowest_price_30_days, "
+        "labels, unit_price_label, variation_options [{name, values}], colour_swatches [{colour, "
+        "ean, name, url, price, selected}], categories [{name, category_id}]}]"
+    )
+    listing = (
+        "page_type, name, category_id, url, page, per_page, sort, sort_label, filters, total, "
+        f"pages, count, has_next_page, {item}, facets [{{name, param, key, values [{{name, value, "
+        "count, selected, url}]}], price_range {min, max}, notes."
+    )
+    for method in ("search", "category"):
+        summary = eps[method].summary
+        assert listing in summary, method
+        # listings carry the 30-day lowest price but no saving_label
+        assert "saving_label" not in item
+        # VX_PER_PAGE 30, VX_MAX_PAGE 400
+        assert (
+            "30 items a page and up to 400 pages; total is the site's own count of matching "
+            "items. An item the page lists twice is returned once." in summary
+        ), method
+        assert "price_range is the span of the site's price filter (min_price / max_price)." in (
+            summary
+        ), method
+    search = eps["search"].summary
+    assert search.startswith(
+        "Search vidaXL by keywords (a kind of item, a material, a colour, a size or an EAN): "
+    )
+    assert f"Returns store, country, currency, site, query, {listing}" in search
+    assert "the answer is that category's list, with page_type category." in search
+    assert (
+        "A search that matches nothing is an empty answer (charged); a page past the last is a "
+        "charged 404." in search
+    )
+    category = eps["category"].summary
+    assert category.startswith("One vidaXL category (e.g. Sofas, Pots & Planters, Furniture) ")
+    assert f"Returns store, country, currency, site, {listing}" in category
+    assert "An unknown category, or a page past the last, is a charged 404." in category
+    product = eps["product"].summary
+    assert product.startswith("One vidaXL item by EAN or link: ")
+    assert (
+        "Returns store, country, currency, site, ean, sku, product_group_id, name, url, brand, "
+        "colour, price, lowest_price_30_days, saving_label, tax_label, unit_price_label, "
+        "availability, in_stock, labels, condition, delivery_days {min, max}, return_days, "
+        "details [{name, value}], features, breadcrumb [{name, category_id, url}], categories, "
+        "images, variant_attributes [{key, name, values}], variant_count, variants [{ean, "
+        "attributes, selected, in_stock}], notes." in product
+    )
+    assert "up to 200 variants are listed" in product
+    assert "Send a variant's ean to product for its price." in product
+    assert "An EAN the storefront does not sell is a charged 404." in product
+    assert tuple(eps["search"].one_of) == ()
+    assert [tuple(g) for g in eps["category"].one_of] == [("category_id", "url")]
+    assert [tuple(g) for g in eps["product"].one_of] == [("ean", "url")]
+
+
+def test_vidaxl_params(monkeypatch):
+    _vidaxl_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "vidaxl"}
+    sorts = (
+        'Optional[Literal["recommended", "best_selling", "price_asc", "price_desc", "newest", '
+        '"a_to_z", "z_to_a"]]'
+    )
+    country = 'Optional[Literal["gb", "ie", "au", "ae"]]'
+    listing = {"page": "Optional[int]", "sort": sorts}
+    filters = {
+        "filters": "Optional[dict[str, Union[str, int, list[Union[str, int]]]]]",
+        "min_price": "Optional[float]",
+        "max_price": "Optional[float]",
+    }
+    want = {
+        "search": {
+            "query": "str",
+            "country": country,
+            **listing,
+            "category_id": "Optional[str]",
+            **filters,
+        },
+        "category": {
+            "category_id": "Optional[str]",
+            "url": "Optional[str]",
+            "country": country,
+            **listing,
+            **filters,
+        },
+        "product": {"ean": "Optional[Union[str, int]]", "url": "Optional[str]", "country": country},
+    }
+    required = {"search": ["query"]}
+    positional = {"category": ["category_id"], "product": ["ean"]}
+    assert set(want) == set(VIDAXL)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert [p.name for p in ep.params] == list(params), method
+        assert [p.name for p in ep.required_params] == required.get(method, []), method
+        assert [p.name for p in ep.positional_optional_params] == positional.get(method, [])
+    docs = {(m, p.name): p.doc for m, ep in eps.items() for p in ep.params}
+    # VX_MAX_PAGE 400, VX_PER_PAGE 30, VX_SORTS, VX_MAX_FILTERS 5, VX_MAX_VALUES 10, prices with
+    # 2 decimals, min below max
+    for method in ("search", "category"):
+        assert docs[(method, "page")] == "1 (the default) to 400; 30 items a page."
+        assert docs[(method, "sort")].startswith(
+            "recommended (the site's own order, the default), best_selling, "
+        )
+        assert docs[(method, "filters")].endswith("up to 5 keys and 10 values a key.")
+        assert "{'colourText': 'Light Grey', 'materialText': ['Plastic', 'Polyester']}" in docs[
+            (method, "filters")
+        ]
+        assert docs[(method, "min_price")].endswith("at most 2 decimals, below max_price.")
+        assert docs[(method, "max_price")].endswith("at most 2 decimals, above min_price.")
+    for method in VIDAXL:
+        assert docs[(method, "country")].startswith(
+            "The storefront: gb (vidaxl.co.uk, GBP, the default), ie (vidaxl.ie, EUR), au "
+            "(vidaxl.com.au, AUD) or ae (en.vidaxl.ae, AED). Each has its own range and prices."
+        ), method
+    for method in ("category", "product"):
+        assert docs[(method, "country")].endswith(
+            "A vidaXL link sets it by itself; a different country beside a link is refused."
+        ), method
+    assert docs[("search", "category_id")].endswith("the search within that category.")
+    assert "up to 150 characters" in docs[("search", "query")]
+    for name in ("category_id", "url"):
+        assert docs[("category", name)].endswith("Send category_id or url."), name
+    assert "https://www.vidaxl.co.uk/g/460/sofas" in docs[("category", "url")]
+    for name in ("ean", "url"):
+        assert docs[("product", name)].endswith("Send ean or url."), name
+    assert "items[].ean or variants[].ean" in docs[("product", "ean")]
+
+
+def test_vidaxl_has_its_own_namespace(monkeypatch):
+    _vidaxl_block_network(monkeypatch)
+    client = ScavioClient(api_key="sk_test")
+    aclient = AsyncScavioClient(api_key="sk_test")
+    assert type(client.vidaxl).__name__ == "_VidaxlNamespace"
+    assert type(aclient.vidaxl).__name__ == "_AsyncVidaxlNamespace"
+    for missing in ("reviews", "stores", "store_stock", "stock", "suggestions", "deals", "offers"):
+        assert not hasattr(client.vidaxl, missing), missing
+        assert not hasattr(aclient.vidaxl, missing), missing
+    # `vidaxl` is a fresh attribute: no client method or other namespace uses the name
+    for cls in (ScavioClient, AsyncScavioClient):
+        for base in cls.__mro__:
+            assert "vidaxl" not in vars(base), base
+    keys = [ep.key for ep in ENDPOINTS.values() if ep.key.startswith("vidaxl_")]
+    assert len(keys) == len(VIDAXL)
+    for ep in ENDPOINTS.values():
+        if ep.namespace != "vidaxl":
+            assert not ep.path.startswith("/api/v1/vidaxl/"), ep.key
+
+
+VIDAXL_PRODUCT = (
+    "https://www.vidaxl.co.uk/e/vidaxl-2-seater-folding-sofa-bed-black-124-x-71-x-78-cm-fabric/"
+    "8721364635661.html"
+)
+VIDAXL_CATEGORY = "https://www.vidaxl.co.uk/g/460/sofas"
+VIDAXL_WIRE = [
+    ("search", ("planter",), {}, {"query": "planter"}),
+    (
+        "search",
+        ("planter",),
+        {
+            "country": "ie",
+            "page": 2,
+            "sort": "price_asc",
+            "category_id": "721",
+            "filters": {"colourText": "Light Grey", "materialText": ["Plastic", "Polyester"]},
+            "min_price": 10,
+            "max_price": 49.99,
+        },
+        {
+            "query": "planter",
+            "country": "ie",
+            "page": 2,
+            "sort": "price_asc",
+            "category_id": "721",
+            "filters": {"colourText": "Light Grey", "materialText": ["Plastic", "Polyester"]},
+            "min_price": 10,
+            "max_price": 49.99,
+        },
+    ),
+    (
+        "search",
+        ("8721364635661",),
+        {"sort": "recommended", "country": "ae"},
+        {"query": "8721364635661", "sort": "recommended", "country": "ae"},
+    ),
+    ("category", ("460",), {}, {"category_id": "460"}),
+    (
+        "category",
+        ("460",),
+        {
+            "country": "au",
+            "sort": "best_selling",
+            "page": 3,
+            "filters": {"colourText": ["Grey", "Black"], "quantityText": 1},
+            "min_price": 100,
+            "max_price": 500,
+        },
+        {
+            "category_id": "460",
+            "country": "au",
+            "sort": "best_selling",
+            "page": 3,
+            "filters": {"colourText": ["Grey", "Black"], "quantityText": 1},
+            "min_price": 100,
+            "max_price": 500,
+        },
+    ),
+    (
+        "category",
+        (),
+        {"url": VIDAXL_CATEGORY, "sort": "newest"},
+        {"url": VIDAXL_CATEGORY, "sort": "newest"},
+    ),
+    (
+        "category",
+        (),
+        {"category_id": "721", "sort": "z_to_a"},
+        {"category_id": "721", "sort": "z_to_a"},
+    ),
+    ("product", ("8721364635661",), {}, {"ean": "8721364635661"}),
+    ("product", (8721364635647,), {"country": "ie"}, {"ean": 8721364635647, "country": "ie"}),
+    ("product", (), {"url": VIDAXL_PRODUCT}, {"url": VIDAXL_PRODUCT}),
+    (
+        "product",
+        (),
+        {"url": VIDAXL_PRODUCT, "country": "gb"},
+        {"url": VIDAXL_PRODUCT, "country": "gb"},
+    ),
+]
+
+
+def test_vidaxl_every_endpoint_has_a_wire_case(monkeypatch):
+    _vidaxl_block_network(monkeypatch)
+    assert {row[0] for row in VIDAXL_WIRE} == set(VIDAXL)
+
+
+@pytest.mark.parametrize("own", [None, 10.0, 60.0, 300.0])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), VIDAXL_WIRE)
+def test_vidaxl_wire(method, args, kwargs, body, own, monkeypatch):
+    """Body on the wire, sync and async; the floor raises a shorter timeout, never lowers one."""
+    import asyncio
+
+    seen = _vidaxl_record(monkeypatch)
+    config = {} if own is None else {"timeout": own}
+    sent = max(VIDAXL_FLOOR, own) if own is not None else VIDAXL_FLOOR
+    getattr(ScavioClient(api_key="sk_test", **config).vidaxl, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.vidaxl, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/vidaxl/{method}", body, sent)] * 2
+
+
+def test_vidaxl_unknown_keyword_is_sent_as_is(monkeypatch):
+    """An unknown keyword is a wire field: the transport is patched, nothing leaves the machine."""
+    seen = _vidaxl_record(monkeypatch)
+    ScavioClient(api_key="sk_test").vidaxl.product("8721364635661", language="en")
+    assert seen == [
+        (
+            "/api/v1/vidaxl/product",
+            {"ean": "8721364635661", "language": "en"},
+            VIDAXL_FLOOR,
+        )
+    ]
+
+
+def test_vidaxl_signatures(monkeypatch):
+    import asyncio
+
+    _vidaxl_block_network(monkeypatch)
+    vx = ScavioClient(api_key="sk_test").vidaxl
+    with pytest.raises(TypeError):
+        vx.search()  # query is required
+    with pytest.raises(TypeError):
+        vx.search("planter", "ie")  # country is keyword-only
+    with pytest.raises(TypeError):
+        vx.category("460", VIDAXL_CATEGORY)  # url is keyword-only
+    with pytest.raises(TypeError):
+        vx.product("8721364635661", VIDAXL_PRODUCT)  # url is keyword-only
+    with pytest.raises(ScavioError, match="category_id or url"):
+        vx.category()
+    with pytest.raises(ScavioError, match="category_id or url"):
+        vx.category(sort="price_asc", page=2, country="ie")
+    with pytest.raises(ScavioError, match="ean or url"):
+        vx.product()
+    with pytest.raises(ScavioError, match="ean or url"):
+        vx.product(country="au")
+    avx = AsyncScavioClient(api_key="sk_test").vidaxl
+    with pytest.raises(ScavioError, match="ean or url"):
+        asyncio.run(avx.product())
+    with pytest.raises(ScavioError, match="category_id or url"):
+        asyncio.run(avx.category())
+    names = lambda fn: [n for n in inspect.signature(fn).parameters if n != "extra"]  # noqa: E731
+    listing = ["page", "sort"]
+    filters = ["filters", "min_price", "max_price"]
+    assert names(vx.search) == ["query", "country", *listing, "category_id", *filters]
+    assert names(vx.category) == ["category_id", "url", "country", *listing, *filters]
+    assert names(vx.product) == ["ean", "url", "country"]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_vidaxl_docstrings_state_the_credits(module, monkeypatch):
+    import importlib
+
+    _vidaxl_block_network(monkeypatch)
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_VidaxlNamespace", None) or mod._AsyncVidaxlNamespace
+    for method in VIDAXL:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert VIDAXL_TIME in doc, method
+    meta = " ".join(cls.__doc__.split())
+    assert "home, garden and furniture store" in meta
+    assert "Savings are never computed." in meta

@@ -83284,6 +83284,237 @@ _THEWORKS_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-13: vidaXL (the online home, garden and furniture store) ======
+# From backend src/routes/vidaxl.ts (each OpenAPI description is the summary and each schema field description the
+# param doc; the credit sentence is the generated one), the backend vidaXL input module (four English storefronts,
+# country gb (vidaxl.co.uk, GBP, the default), ie (vidaxl.ie, EUR), au (vidaxl.com.au, AUD) or ae (en.vidaxl.ae,
+# AED), a storefront link sets it and a different country beside a link is refused; search takes query (up to 150
+# characters, a word or a number) and an optional category_id; category takes exactly one of category_id or url (a
+# /g/<id>/ link); page 1 to 400 (VX_MAX_PAGE) at 30 a page (VX_PER_PAGE); sorts VX_SORTS (default recommended = the
+# site's own order); filters is {key: value or [values]} as facets[] gives them, at most 5 keys (VX_MAX_FILTERS) and
+# 10 values a key (VX_MAX_VALUES); min_price / max_price in the storefront's currency, 0 to 1000000, at most 2
+# decimals, min below max; product takes ean (an EAN-13 with a valid check digit) or url (both together are
+# refused)), the service notes (prices as shown, the 30-day lowest price and the "You save" line only where the site
+# prints them, savings never computed; an item the page lists twice is returned once; up to 200 variants, each with
+# its own EAN and the storefront's stock status, a variant's price by its own product call) and
+# src/lib/credit-costs.ts: 1 credit per call on every endpoint. search needs query (positional); category takes
+# category_id (positional) or url; product takes ean (positional) or url. One backend time const: TIME "Usually 3 to
+# 15 s; allow 60 s." (every endpoint: floor 60 s). The module prefix is _VIDAXL_ (no other name in the spec starts
+# with it).
+
+_VIDAXL_SITE = "Scavio fetches the public page on request."
+_VIDAXL_STORE = (
+    "vidaXL (the online home, garden and furniture store) on its English storefronts: "
+    "vidaxl.co.uk (gb, GBP, the default), vidaxl.ie (ie, EUR), vidaxl.com.au (au, AUD) and "
+    "en.vidaxl.ae (ae, AED), each with its own range and prices."
+)
+_VIDAXL_CREDITS = "Failed calls and refused inputs are not charged; a not-found is charged."
+_VIDAXL_TIME = "Usually 3 to 15 s; allow 60 s."
+_VIDAXL_PRICES = (
+    "Prices are as shown on vidaXL in the storefront's currency: the price, the struck "
+    '"lowest price in the last 30 days" figure and the "You save" line where the site prints '
+    "them. Savings are never computed."
+)
+_VIDAXL_ITEM_FIELDS = (
+    "items [{ean, sku, product_group_id, name, url, image, price, lowest_price_30_days, labels, "
+    "unit_price_label, variation_options [{name, values}], colour_swatches [{colour, ean, name, "
+    "url, price, selected}], categories [{name, category_id}]}]"
+)
+_VIDAXL_LISTING_FIELDS = (
+    "page_type, name, category_id, url, page, per_page, sort, sort_label, filters, total, pages, "
+    f"count, has_next_page, {_VIDAXL_ITEM_FIELDS}, facets [{{name, param, key, values [{{name, "
+    "value, count, selected, url}]}], price_range {min, max}, notes"
+)
+_VIDAXL_LISTING_LIMITS = (
+    "30 items a page and up to 400 pages; total is the site's own count of matching items. An "
+    "item the page lists twice is returned once."
+)
+_VIDAXL_FACETS_NOTE = (
+    "facets are the site's filter panel with its counts: a value with param \"filters\" goes in "
+    "filters under its key (several values of one key match any of them), param "
+    "\"category_id\" in category_id. price_range is the span of the site's price filter "
+    "(min_price / max_price)."
+)
+_VIDAXL_COUNTRY_DOC = (
+    "The storefront: gb (vidaxl.co.uk, GBP, the default), ie (vidaxl.ie, EUR), au "
+    "(vidaxl.com.au, AUD) or ae (en.vidaxl.ae, AED). Each has its own range and prices."
+)
+_VIDAXL_COUNTRIES = ("gb", "ie", "au", "ae")
+_VIDAXL_COUNTRY = _lit("country", _VIDAXL_COUNTRIES, _VIDAXL_COUNTRY_DOC)
+_VIDAXL_LINK_COUNTRY = _lit(
+    "country",
+    _VIDAXL_COUNTRIES,
+    f"{_VIDAXL_COUNTRY_DOC} A vidaXL link sets it by itself; a different country beside a link "
+    "is refused.",
+)
+_VIDAXL_SORTS = (
+    "recommended",
+    "best_selling",
+    "price_asc",
+    "price_desc",
+    "newest",
+    "a_to_z",
+    "z_to_a",
+)
+_VIDAXL_LISTING: tuple[Param, ...] = (
+    _int("page", "1 (the default) to 400; 30 items a page."),
+    _lit(
+        "sort",
+        _VIDAXL_SORTS,
+        "recommended (the site's own order, the default), best_selling, price_asc, price_desc, "
+        "newest, a_to_z or z_to_a.",
+    ),
+)
+_VIDAXL_FILTERS: tuple[Param, ...] = (
+    Param(
+        "filters",
+        "Optional[dict[str, Union[str, int, list[Union[str, int]]]]]",
+        doc=(
+            "Filter values by key as facets[] gives them (key and values[].value; e.g. "
+            "colourText, materialText, brand, quantityText, shapeText, instrumentTypeText), e.g. "
+            "{'colourText': 'Light Grey', 'materialText': ['Plastic', 'Polyester']}; several "
+            "values of one key match any of them; up to 5 keys and 10 values a key."
+        ),
+    ),
+    _float(
+        "min_price",
+        "Lowest price in the storefront's currency; at most 2 decimals, below max_price.",
+    ),
+    _float(
+        "max_price",
+        "Highest price in the storefront's currency; at most 2 decimals, above min_price.",
+    ),
+)
+
+_VIDAXL_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="vidaxl_search",
+        namespace="vidaxl",
+        method="search",
+        http="POST",
+        path="/api/v1/vidaxl/search",
+        summary=(
+            "Search vidaXL by keywords (a kind of item, a material, a colour, a size or an EAN): "
+            "every item the results page lists with its EAN, SKU, name, price and the 30-day "
+            "lowest price as shown, the site's labels (New lower price, Less than 3 left), the "
+            "variation chips, each colour swatch with its own EAN and price, and the category "
+            "trail, plus the site's filters with their counts, sorted by the site's order, best "
+            "sellers, price, newest or name, and narrowed by category, price range or the site's "
+            "other filters (colour, material, brand, type, quantity, shape). "
+            f"{_VIDAXL_STORE} {_VIDAXL_SITE} Returns store, country, currency, site, query, "
+            f"{_VIDAXL_LISTING_FIELDS}. {_VIDAXL_PRICES} {_VIDAXL_LISTING_LIMITS} "
+            f"{_VIDAXL_FACETS_NOTE} Where the site opens one of its categories for a keyword "
+            "(e.g. sofa), the answer is that category's list, with page_type category. A search "
+            "that matches nothing is an empty answer (charged); a page past the last is a "
+            f"charged 404. {_VIDAXL_TIME} {_VIDAXL_CREDITS}"
+        ),
+        params=(
+            _req(
+                "query",
+                "Keywords, as typed in the site's search box: a kind of item, a material, a "
+                "colour, a size or an EAN (e.g. planter; up to 150 characters).",
+            ),
+            _VIDAXL_COUNTRY,
+            *_VIDAXL_LISTING,
+            _str(
+                "category_id",
+                "A category id as the Categories filter gives it (facets[].values[].value, e.g. "
+                "721 Pots & Planters): the search within that category.",
+            ),
+            *_VIDAXL_FILTERS,
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="vidaxl_category",
+        namespace="vidaxl",
+        method="category",
+        http="POST",
+        path="/api/v1/vidaxl/category",
+        summary=(
+            "One vidaXL category (e.g. Sofas, Pots & Planters, Furniture) by its id or link: the "
+            "items it lists with the same fields as search and the site's filters with their "
+            "counts (sub-categories, colour, material, brand, type, quantity, style, price), "
+            "sorted by the site's order, best sellers, price, newest or name. "
+            f"{_VIDAXL_STORE} {_VIDAXL_SITE} Returns store, country, currency, site, "
+            f"{_VIDAXL_LISTING_FIELDS}. {_VIDAXL_PRICES} {_VIDAXL_LISTING_LIMITS} "
+            f"{_VIDAXL_FACETS_NOTE} An unknown category, or a page past the last, is a charged "
+            f"404. {_VIDAXL_TIME} {_VIDAXL_CREDITS}"
+        ),
+        params=(
+            Param(
+                "category_id",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A category id as a /g/<id>/ link, a product's breadcrumb or the Categories "
+                    "filter gives it (e.g. 460 Sofas, 721 Pots & Planters, 436 Furniture). Send "
+                    "category_id or url."
+                ),
+            ),
+            _str(
+                "url",
+                "A vidaXL category link on one of the four storefronts (its storefront is the "
+                "country), e.g. https://www.vidaxl.co.uk/g/460/sofas. Send category_id or url.",
+            ),
+            _VIDAXL_LINK_COUNTRY,
+            *_VIDAXL_LISTING,
+            *_VIDAXL_FILTERS,
+        ),
+        one_of=(("category_id", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="vidaxl_product",
+        namespace="vidaxl",
+        method="product",
+        http="POST",
+        path="/api/v1/vidaxl/product",
+        summary=(
+            "One vidaXL item by EAN or link: name, SKU, product group, brand, colour, the price, "
+            'the 30-day lowest price and "You save" line as shown, the tax line, the site\'s '
+            "product status and labels (e.g. Less than 3 left), condition, the delivery time and "
+            "return period the page states, the Specifications list, the category trail, images, "
+            "and every variant (colour, size, quantity in package) with its own EAN and the "
+            f"storefront's stock status per variant. {_VIDAXL_STORE} {_VIDAXL_SITE} Returns "
+            "store, country, currency, site, ean, sku, product_group_id, name, url, brand, "
+            "colour, price, lowest_price_30_days, saving_label, tax_label, unit_price_label, "
+            "availability, in_stock, labels, condition, delivery_days {min, max}, return_days, "
+            "details [{name, value}], features, breadcrumb [{name, category_id, url}], "
+            "categories, images, variant_attributes [{key, name, values}], variant_count, "
+            f"variants [{{ean, attributes, selected, in_stock}}], notes. {_VIDAXL_PRICES} "
+            "variant_count is the site's own count; up to 200 variants are listed, the one asked "
+            "for always among them, and a variant's in_stock is null where the storefront does "
+            "not give it. Send a variant's ean to product for its price. An EAN the storefront "
+            f"does not sell is a charged 404. {_VIDAXL_TIME} {_VIDAXL_CREDITS}"
+        ),
+        params=(
+            Param(
+                "ean",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc=(
+                    "An EAN-13 as items[].ean or variants[].ean gives it (e.g. 8721364635661). "
+                    "Send ean or url."
+                ),
+            ),
+            _str(
+                "url",
+                "A vidaXL product link as items[].url gives it (its storefront is the country), "
+                "e.g. https://www.vidaxl.co.uk/e/vidaxl-2-seater-folding-sofa-bed-black-124-x-71-"
+                "x-78-cm-fabric/8721364635661.html. Send ean or url.",
+            ),
+            _VIDAXL_LINK_COUNTRY,
+        ),
+        one_of=(("ean", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -101047,6 +101278,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_ONBUY_ENDPOINTS,
     *_WATERSTONES_ENDPOINTS,
     *_THEWORKS_ENDPOINTS,
+    *_VIDAXL_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -108175,6 +108407,7 @@ NAMESPACES: tuple[str, ...] = (
     "onbuy",
     "waterstones",
     "theworks",
+    "vidaxl",
 )
 
 
