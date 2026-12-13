@@ -80521,6 +80521,180 @@ _DELL_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-13: Corsair (Corsair's own online store; us, ca en/fr, gb, de, fr, es, it, pl, se, jp) ======
+# From backend src/routes/corsair.ts (each OpenAPI description is the summary and each schema field description the
+# param doc; the credit sentence is the generated one), the backend Corsair input module (input rules and limits:
+# CORSAIR_COUNTRIES us / ca / gb / de / fr / es / it / pl / se / jp, us the default, uk accepted for gb; language en
+# (default) or fr for ca, every other store in its own language; CORSAIR_SEARCH_SIZE 36, one search page, no sorts
+# or filters; CORSAIR_CATEGORY_SIZE 24, page 1 only; CORSAIR_SORTS featured / newest / popular / price_asc /
+# price_desc, featured the default; CORSAIR_MAX_FILTERS 6 filter ids, a list or comma-separated; a category or
+# product link carries its store, and a country or language that differs from the link's is refused; product needs
+# url or sku), the service notes (inventory as Corsair's own data gives it, 0 or below on backorder; every price
+# field null when Corsair shows no price) and src/lib/credit-costs.ts: 1 credit per call on every endpoint. search
+# needs query and category needs category (both positional); product takes url (positional) or sku. One backend
+# time const: TIME "Usually 3 to 12 s; allow 60 s." (every endpoint: floor 60 s). The module prefix is _CORSAIR_
+# (no other name in the spec starts with it).
+
+_CORSAIR_SITE = "Scavio fetches the public page on request."
+_CORSAIR_MARKETS = (
+    "Markets: us (USD), ca (CAD, English or French), gb (GBP), de, fr, es and it (EUR, each in "
+    "its own language), pl (PLN), se (SEK) and jp (JPY), each in its own currency and language."
+)
+_CORSAIR_CREDITS = "Failed calls and refused inputs are not charged; a not-found is charged."
+_CORSAIR_TIME = "Usually 3 to 12 s; allow 60 s."
+_CORSAIR_PRICES = (
+    "Prices are as shown by Corsair: the current price, the original price Corsair shows next "
+    "to it and the discount it shows. Savings are never computed. Every price field is null when "
+    "Corsair shows no price."
+)
+_CORSAIR_STOCK = (
+    "stock_status is Corsair's own stock state; inventory is the unit figure in Corsair's own "
+    "data, as given (0 or below for an item sold on backorder; backorder carries the ship dates "
+    "Corsair shows); the gb, de, fr, es, it and se stores share one figure, as do us and ca."
+)
+_CORSAIR_ITEM_FIELDS = (
+    "items [{sku, name, url, brand, kind, price, regular_price, discount, price_max, "
+    "stock_status, inventory, backorder {ships_from, ships_by}, not_sellable, badge, label, "
+    "free_shipping, delivery_days, variant_count, categories [{name, slug}], bundle_items [{sku, "
+    "name, quantity, msrp, bundle_price, final_bundle_price}], image}]"
+)
+_CORSAIR_COUNTRY = _lit(
+    "country",
+    ("us", "ca", "gb", "uk", "de", "fr", "es", "it", "pl", "se", "jp"),
+    "One of us, ca, gb, de, fr, es, it, pl, se, jp (default us). uk is accepted for gb.",
+)
+_CORSAIR_LANGUAGE = _lit(
+    "language",
+    ("en", "fr"),
+    "The store's language: en (default) or fr for ca. Every other store answers in its own "
+    "language.",
+)
+
+_CORSAIR_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="corsair_search",
+        namespace="corsair",
+        method="search",
+        http="POST",
+        path="/api/v1/corsair/search",
+        summary=(
+            "Up to 36 items of Corsair's own store search for some words (one page), in "
+            "Corsair's relevance order, with Corsair's total: Corsair keyboards, mice, headsets, "
+            "PC components, its Elgato and SCUF items, bundles and refurbished items. "
+            f"{_CORSAIR_MARKETS} {_CORSAIR_SITE} Returns store, country, language, currency, "
+            f"query, total, count, no_match, {_CORSAIR_ITEM_FIELDS}, notes. {_CORSAIR_PRICES} "
+            f"{_CORSAIR_STOCK} Corsair's search offers no further pages, sorts or filters; use "
+            "category for sorted and filtered listings. Words Corsair matches nothing for answer "
+            "no_match true with no items. Names are in the store's language; image is null on "
+            f"some rows. {_CORSAIR_TIME} {_CORSAIR_CREDITS}"
+        ),
+        params=(
+            _req(
+                "query",
+                "Search words, as typed in Corsair's own store search (e.g. keyboard, headset, "
+                "power supply, K70).",
+            ),
+            _CORSAIR_COUNTRY,
+            _CORSAIR_LANGUAGE,
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="corsair_category",
+        namespace="corsair",
+        method="category",
+        http="POST",
+        path="/api/v1/corsair/category",
+        summary=(
+            "Up to 24 items of one Corsair store category (one page) (e.g. keyboards, "
+            "gaming-headsets, gaming-mouse, psu) in Corsair's featured order, newest, popular or "
+            "by price, narrowed by Corsair's own filters, with Corsair's total, every filter of "
+            f"the category with its count and the sorts of the page. {_CORSAIR_MARKETS} "
+            f"{_CORSAIR_SITE} Returns store, country, language, currency, category, title, sort, "
+            f"filters, filters_ignored, total, count, {_CORSAIR_ITEM_FIELDS}, facets [{{id, name, "
+            f"values [{{id, name, count, selected}}]}}], sorts, notes. {_CORSAIR_PRICES} "
+            f"{_CORSAIR_STOCK} Corsair answers the first page of a category only: narrow it with "
+            "filters or change the sort to see other items. Filters Corsair does not apply to the "
+            "category come back in filters_ignored. A category link carries its store; a country "
+            "or language that differs from the link's is refused. An unknown category is a "
+            f"charged 404. {_CORSAIR_TIME} {_CORSAIR_CREDITS}"
+        ),
+        params=(
+            _req(
+                "category",
+                "A category slug as items[].categories[].slug gives it (e.g. keyboards, "
+                "gaming-headsets, gaming-mouse, psu, keyboards/tkl-keyboards) or a Corsair "
+                "category link such as https://www.corsair.com/us/en/c/keyboards (the store is "
+                "read from the link).",
+            ),
+            _lit(
+                "sort",
+                ("featured", "newest", "popular", "price_asc", "price_desc"),
+                "One of featured, newest, popular, price_asc, price_desc (default featured): the "
+                "sorts of Corsair's own Sort By menu.",
+            ),
+            _str_or_list(
+                "filters",
+                "Up to 6 filter ids as facets[].values[].id lists them (a list or "
+                "comma-separated), e.g. key-switches=corsair-mlx-red or stock_status=true. The "
+                "value can be sent as shown (Key Switches=CORSAIR MLX Red).",
+            ),
+            _CORSAIR_COUNTRY,
+            _CORSAIR_LANGUAGE,
+        ),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="corsair_product",
+        namespace="corsair",
+        method="product",
+        http="POST",
+        path="/api/v1/corsair/product",
+        summary=(
+            "One Corsair product page by its link or SKU: name in the store's language, price, "
+            "original price and discount as shown, stock state, units in Corsair's own data, "
+            "backorder ship dates, options (colour, layout, wattage) with each variant's SKU, "
+            "link, price and stock state, bundle contents, tech specs and images. "
+            f"{_CORSAIR_MARKETS} {_CORSAIR_SITE} Returns store, country, language, currency, "
+            "sku, name, url, brand, kind, price, regular_price, discount, price_max, "
+            "stock_status, availability, inventory, backorder {ships_from, ships_by}, "
+            "not_sellable, badge, label, free_shipping, delivery_days, categories, options "
+            "[{name, values}], variants [{sku, options, url, price, regular_price, discount, "
+            "stock_status, selected}], bundle_items, tech_specs [{name, value}], images, notes. "
+            f"{_CORSAIR_PRICES} {_CORSAIR_STOCK} tech_specs labels are in English in every "
+            "store. A link carries its store; a country or language that differs from the "
+            "link's is refused. A SKU the store does not list is a charged 404. "
+            f"{_CORSAIR_TIME} {_CORSAIR_CREDITS}"
+        ),
+        params=(
+            Param(
+                "url",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A Corsair product link as items[].url gives it (the store is read from the "
+                    "link), e.g. https://www.corsair.com/us/en/p/keyboards/ch-91d401m-na/"
+                    "k65-plus-wireless-75-rgb-mechanical-gaming-keyboard-cyberpunk-2077-arasaka-"
+                    "white-edition-ch-91d401m-na. Send url or sku."
+                ),
+            ),
+            _str(
+                "sku",
+                "A Corsair SKU as items[].sku gives it, looked up in the store of country and "
+                "language (e.g. CH-91D401M-NA).",
+            ),
+            _CORSAIR_COUNTRY,
+            _CORSAIR_LANGUAGE,
+        ),
+        one_of=(("url", "sku"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -98268,6 +98442,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_REVOLVE_ENDPOINTS,
     *_ASUS_ENDPOINTS,
     *_DELL_ENDPOINTS,
+    *_CORSAIR_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -105380,6 +105555,7 @@ NAMESPACES: tuple[str, ...] = (
     "revolve",
     "asus",
     "dell",
+    "corsair",
 )
 
 

@@ -76,6 +76,7 @@ from ._namespaces_async import (
     _AsyncCompaniesHouseNamespace,
     _AsyncCompanyNamespace,
     _AsyncCompassNamespace,
+    _AsyncCorsairNamespace,
     _AsyncCostcoNamespace,
     _AsyncCrocsNamespace,
     _AsyncCultbeautyNamespace,
@@ -660,6 +661,7 @@ class AsyncScavioClient:
         self.revolve = _AsyncRevolveNamespace(self)
         self.asus = _AsyncAsusNamespace(self)
         self.dell = _AsyncDellNamespace(self)
+        self.corsair = _AsyncCorsairNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

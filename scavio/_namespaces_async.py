@@ -307,6 +307,7 @@ __all__ = [
     "_AsyncRevolveNamespace",
     "_AsyncAsusNamespace",
     "_AsyncDellNamespace",
+    "_AsyncCorsairNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -54353,3 +54354,75 @@ class _AsyncDellNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("dell_deals", {"category": category, "country": country}, extra)
+
+class _AsyncCorsairNamespace:
+    """Corsair (Corsair's own online store: keyboards, mice, headsets, PC components and cases, power supplies, cooling, memory, streaming gear and the Elgato and SCUF items it sells): search, category and product endpoints; store search, up to 36 items in Corsair's relevance order with Corsair's total (one page, no sorts or filters); one store category, up to 24 items (first page only) in Corsair's featured order, newest, popular or by price, narrowed by Corsair's own filters, with every filter and its count; one product page by link or SKU with options and variants, bundle contents, tech specs and images. Each item with its price, original price and discount as shown, stock state, units in Corsair's own data and backorder ship dates. Markets us, ca (English or French), gb, de, fr, es, it, pl, se and jp, each in its own currency and language; prices as shown by Corsair. 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: str,
+        *,
+        country: Optional[Literal["us", "ca", "gb", "uk", "de", "fr", "es", "it", "pl", "se", "jp"]] = None,
+        language: Optional[Literal["en", "fr"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Up to 36 items of Corsair's own store search for some words (one page), in Corsair's relevance order, with Corsair's total: Corsair keyboards, mice, headsets, PC components, its Elgato and SCUF items, bundles and refurbished items. Markets: us (USD), ca (CAD, English or French), gb (GBP), de, fr, es and it (EUR, each in its own language), pl (PLN), se (SEK) and jp (JPY), each in its own currency and language. Scavio fetches the public page on request. Returns store, country, language, currency, query, total, count, no_match, items [{sku, name, url, brand, kind, price, regular_price, discount, price_max, stock_status, inventory, backorder {ships_from, ships_by}, not_sellable, badge, label, free_shipping, delivery_days, variant_count, categories [{name, slug}], bundle_items [{sku, name, quantity, msrp, bundle_price, final_bundle_price}], image}], notes. Prices are as shown by Corsair: the current price, the original price Corsair shows next to it and the discount it shows. Savings are never computed. Every price field is null when Corsair shows no price. stock_status is Corsair's own stock state; inventory is the unit figure in Corsair's own data, as given (0 or below for an item sold on backorder; backorder carries the ship dates Corsair shows); the gb, de, fr, es, it and se stores share one figure, as do us and ca. Corsair's search offers no further pages, sorts or filters; use category for sorted and filtered listings. Words Corsair matches nothing for answer no_match true with no items. Names are in the store's language; image is null on some rows. Usually 3 to 12 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search words, as typed in Corsair's own store search (e.g. keyboard, headset, power supply, K70).
+            country: One of us, ca, gb, de, fr, es, it, pl, se, jp (default us). uk is accepted for gb.
+            language: The store's language: en (default) or fr for ca. Every other store answers in its own language.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("corsair_search", {"query": query, "country": country, "language": language}, extra)
+
+    async def category(
+        self,
+        category: str,
+        *,
+        sort: Optional[Literal["featured", "newest", "popular", "price_asc", "price_desc"]] = None,
+        filters: Optional[Union[str, list[str]]] = None,
+        country: Optional[Literal["us", "ca", "gb", "uk", "de", "fr", "es", "it", "pl", "se", "jp"]] = None,
+        language: Optional[Literal["en", "fr"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Up to 24 items of one Corsair store category (one page) (e.g. keyboards, gaming-headsets, gaming-mouse, psu) in Corsair's featured order, newest, popular or by price, narrowed by Corsair's own filters, with Corsair's total, every filter of the category with its count and the sorts of the page. Markets: us (USD), ca (CAD, English or French), gb (GBP), de, fr, es and it (EUR, each in its own language), pl (PLN), se (SEK) and jp (JPY), each in its own currency and language. Scavio fetches the public page on request. Returns store, country, language, currency, category, title, sort, filters, filters_ignored, total, count, items [{sku, name, url, brand, kind, price, regular_price, discount, price_max, stock_status, inventory, backorder {ships_from, ships_by}, not_sellable, badge, label, free_shipping, delivery_days, variant_count, categories [{name, slug}], bundle_items [{sku, name, quantity, msrp, bundle_price, final_bundle_price}], image}], facets [{id, name, values [{id, name, count, selected}]}], sorts, notes. Prices are as shown by Corsair: the current price, the original price Corsair shows next to it and the discount it shows. Savings are never computed. Every price field is null when Corsair shows no price. stock_status is Corsair's own stock state; inventory is the unit figure in Corsair's own data, as given (0 or below for an item sold on backorder; backorder carries the ship dates Corsair shows); the gb, de, fr, es, it and se stores share one figure, as do us and ca. Corsair answers the first page of a category only: narrow it with filters or change the sort to see other items. Filters Corsair does not apply to the category come back in filters_ignored. A category link carries its store; a country or language that differs from the link's is refused. An unknown category is a charged 404. Usually 3 to 12 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A category slug as items[].categories[].slug gives it (e.g. keyboards, gaming-headsets, gaming-mouse, psu, keyboards/tkl-keyboards) or a Corsair category link such as https://www.corsair.com/us/en/c/keyboards (the store is read from the link).
+            sort: One of featured, newest, popular, price_asc, price_desc (default featured): the sorts of Corsair's own Sort By menu.
+            filters: Up to 6 filter ids as facets[].values[].id lists them (a list or comma-separated), e.g. key-switches=corsair-mlx-red or stock_status=true. The value can be sent as shown (Key Switches=CORSAIR MLX Red).
+            country: One of us, ca, gb, de, fr, es, it, pl, se, jp (default us). uk is accepted for gb.
+            language: The store's language: en (default) or fr for ca. Every other store answers in its own language.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("corsair_category", {"category": category, "sort": sort, "filters": filters, "country": country, "language": language}, extra)
+
+    async def product(
+        self,
+        url: Optional[str] = None,
+        *,
+        sku: Optional[str] = None,
+        country: Optional[Literal["us", "ca", "gb", "uk", "de", "fr", "es", "it", "pl", "se", "jp"]] = None,
+        language: Optional[Literal["en", "fr"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Corsair product page by its link or SKU: name in the store's language, price, original price and discount as shown, stock state, units in Corsair's own data, backorder ship dates, options (colour, layout, wattage) with each variant's SKU, link, price and stock state, bundle contents, tech specs and images. Markets: us (USD), ca (CAD, English or French), gb (GBP), de, fr, es and it (EUR, each in its own language), pl (PLN), se (SEK) and jp (JPY), each in its own currency and language. Scavio fetches the public page on request. Returns store, country, language, currency, sku, name, url, brand, kind, price, regular_price, discount, price_max, stock_status, availability, inventory, backorder {ships_from, ships_by}, not_sellable, badge, label, free_shipping, delivery_days, categories, options [{name, values}], variants [{sku, options, url, price, regular_price, discount, stock_status, selected}], bundle_items, tech_specs [{name, value}], images, notes. Prices are as shown by Corsair: the current price, the original price Corsair shows next to it and the discount it shows. Savings are never computed. Every price field is null when Corsair shows no price. stock_status is Corsair's own stock state; inventory is the unit figure in Corsair's own data, as given (0 or below for an item sold on backorder; backorder carries the ship dates Corsair shows); the gb, de, fr, es, it and se stores share one figure, as do us and ca. tech_specs labels are in English in every store. A link carries its store; a country or language that differs from the link's is refused. A SKU the store does not list is a charged 404. Usually 3 to 12 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A Corsair product link as items[].url gives it (the store is read from the link), e.g. https://www.corsair.com/us/en/p/keyboards/ch-91d401m-na/k65-plus-wireless-75-rgb-mechanical-gaming-keyboard-cyberpunk-2077-arasaka-white-edition-ch-91d401m-na. Send url or sku.
+            sku: A Corsair SKU as items[].sku gives it, looked up in the store of country and language (e.g. CH-91D401M-NA).
+            country: One of us, ca, gb, de, fr, es, it, pl, se, jp (default us). uk is accepted for gb.
+            language: The store's language: en (default) or fr for ca. Every other store answers in its own language.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("corsair_product", {"url": url, "sku": sku, "country": country, "language": language}, extra)

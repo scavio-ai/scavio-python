@@ -74,6 +74,7 @@ from ._namespaces_sync import (
     _CompaniesHouseNamespace,
     _CompanyNamespace,
     _CompassNamespace,
+    _CorsairNamespace,
     _CostcoNamespace,
     _CrocsNamespace,
     _CultbeautyNamespace,
@@ -665,6 +666,7 @@ class ScavioClient:
         self.revolve = _RevolveNamespace(self)
         self.asus = _AsusNamespace(self)
         self.dell = _DellNamespace(self)
+        self.corsair = _CorsairNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

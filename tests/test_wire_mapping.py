@@ -34538,3 +34538,338 @@ def test_dell_docstrings_state_the_credits(module, monkeypatch):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
         assert DELL_TIME in doc, method
+
+
+# --- 2026-12-13: corsair (Corsair's own store; us, ca en/fr, gb, de, fr, es, it, pl, se, jp) ---
+
+CORSAIR = ("search", "category", "product")
+# The backend TIME const, one for every endpoint.
+CORSAIR_TIME = "Usually 3 to 12 s; allow 60 s."
+CORSAIR_FLOOR = 60.0
+CORSAIR_COUNTRY = (
+    'Optional[Literal["us", "ca", "gb", "uk", "de", "fr", "es", "it", "pl", "se", "jp"]]'
+)
+CORSAIR_LANGUAGE = 'Optional[Literal["en", "fr"]]'
+
+
+def _corsair_block_network(monkeypatch):
+    """No Corsair test may reach the network: any request that is not expected fails the test."""
+
+    def no_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    async def no_async_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    monkeypatch.setattr("scavio._client.sync_request", no_network)
+    monkeypatch.setattr("scavio._async_client.async_request", no_async_network)
+
+
+def _corsair_record(monkeypatch):
+    """Record (path, body, timeout) of every request, sync and async, without sending it."""
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    return seen
+
+
+def test_corsair_paths_credits_timeouts(monkeypatch):
+    """Every endpoint: path, 1 credit, the 60 s timeout floor, normal retries, descriptive copy."""
+    _corsair_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "corsair"}
+    assert sorted(eps) == sorted(CORSAIR)
+    for method, ep in eps.items():
+        assert ep.key == f"corsair_{method}", ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/corsair/{method}", ep.key
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == CORSAIR_FLOOR, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|track\w*|monitoring|resale|resell\w*|flip\w*|"
+            r"browser|render\w*|prox(y|ies)|official|affiliat\w*|partner\w*|cheap\w*|"
+            r"real[- ]time|live|upstream|mining|timeout|largest|restock\w*|drops?|third-party|"
+            r"suggestions?|breach\w*|lawsuits?|protection|blocked|robots?|bots?|crawl\w*|"
+            r"scrap\w*|extract\w*|press\w*|clicks?|savings? of|you save|benchmark\w*|"
+            r"comparisons?|compare prices|ratings?|reviews?|pages? 2)\b"
+        )
+        assert not re.search(banned, text), ep.key
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert "failed calls and refused inputs are not charged; a not-found is charged" in text
+        # the backend TIME const, verbatim, once per endpoint
+        assert ep.summary.count(CORSAIR_TIME) == 1, method
+        assert (
+            "Markets: us (USD), ca (CAD, English or French), gb (GBP), de, fr, es and it (EUR, "
+            "each in its own language), pl (PLN), se (SEK) and jp (JPY), each in its own currency "
+            "and language." in ep.summary
+        ), method
+        assert (
+            "Prices are as shown by Corsair: the current price, the original price Corsair shows "
+            "next to it and the discount it shows. Savings are never computed. Every price field "
+            "is null when Corsair shows no price." in ep.summary
+        ), method
+        # inventory as given, shared pools named
+        assert "0 or below for an item sold on backorder" in ep.summary, method
+        assert "the gb, de, fr, es, it and se stores share one figure, as do us and ca." in (
+            ep.summary
+        ), method
+        params = {p.name: p for p in ep.params}
+        # country: the ten CORSAIR_COUNTRIES, uk accepted for gb; language en / fr for ca
+        assert params["country"].annotation == CORSAIR_COUNTRY
+        assert params["country"].doc == (
+            "One of us, ca, gb, de, fr, es, it, pl, se, jp (default us). uk is accepted for gb."
+        )
+        assert params["language"].annotation == CORSAIR_LANGUAGE
+        assert params["language"].doc == (
+            "The store's language: en (default) or fr for ca. Every other store answers in its "
+            "own language."
+        )
+    item_fields = (
+        "items [{sku, name, url, brand, kind, price, regular_price, discount, price_max, "
+        "stock_status, inventory, backorder {ships_from, ships_by}, not_sellable, badge, label, "
+        "free_shipping, delivery_days, variant_count, categories [{name, slug}], bundle_items "
+        "[{sku, name, quantity, msrp, bundle_price, final_bundle_price}], image}]"
+    )
+    search = eps["search"].summary
+    # CORSAIR_SEARCH_SIZE 36 in the backend, one page
+    assert search.startswith(
+        "Up to 36 items of Corsair's own store search for some words (one page), in Corsair's "
+        "relevance order, with Corsair's total: "
+    )
+    assert (
+        "Returns store, country, language, currency, query, total, count, no_match, "
+        f"{item_fields}, notes." in search
+    )
+    assert (
+        "Corsair's search offers no further pages, sorts or filters; use category for sorted and "
+        "filtered listings." in search
+    )
+    assert "Words Corsair matches nothing for answer no_match true with no items." in search
+    assert "image is null on some rows." in search
+    category = eps["category"].summary
+    # CORSAIR_CATEGORY_SIZE 24 in the backend, page 1 only
+    assert category.startswith("Up to 24 items of one Corsair store category (one page)")
+    assert (
+        "Returns store, country, language, currency, category, title, sort, filters, "
+        f"filters_ignored, total, count, {item_fields}, facets [{{id, name, values [{{id, name, "
+        "count, selected}]}], sorts, notes." in category
+    )
+    assert "Corsair answers the first page of a category only" in category
+    assert "come back in filters_ignored." in category
+    assert "An unknown category is a charged 404." in category
+    product = eps["product"].summary
+    assert product.startswith("One Corsair product page by its link or SKU: ")
+    assert (
+        "Returns store, country, language, currency, sku, name, url, brand, kind, price, "
+        "regular_price, discount, price_max, stock_status, availability, inventory, backorder "
+        "{ships_from, ships_by}, not_sellable, badge, label, free_shipping, delivery_days, "
+        "categories, options [{name, values}], variants [{sku, options, url, price, "
+        "regular_price, discount, stock_status, selected}], bundle_items, tech_specs [{name, "
+        "value}], images, notes." in product
+    )
+    assert "tech_specs labels are in English in every store." in product
+    assert "a country or language that differs from the link's is refused." in product
+    assert "A SKU the store does not list is a charged 404." in product
+    assert tuple(eps["search"].one_of) == ()
+    assert tuple(eps["category"].one_of) == ()
+    assert [tuple(g) for g in eps["product"].one_of] == [("url", "sku")]
+
+
+def test_corsair_params(monkeypatch):
+    _corsair_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "corsair"}
+    want = {
+        "search": {"query": "str", "country": CORSAIR_COUNTRY, "language": CORSAIR_LANGUAGE},
+        "category": {
+            "category": "str",
+            "sort": 'Optional[Literal["featured", "newest", "popular", "price_asc", "price_desc"]]',
+            "filters": "Optional[Union[str, list[str]]]",
+            "country": CORSAIR_COUNTRY,
+            "language": CORSAIR_LANGUAGE,
+        },
+        "product": {
+            "url": "Optional[str]",
+            "sku": "Optional[str]",
+            "country": CORSAIR_COUNTRY,
+            "language": CORSAIR_LANGUAGE,
+        },
+    }
+    required = {"search": ["query"], "category": ["category"]}
+    positional = {"product": ["url"]}
+    assert set(want) == set(CORSAIR)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert all(p.wire_field == p.name for p in ep.params), method
+        assert [p.name for p in ep.required_params] == required.get(method, []), method
+        assert [p.name for p in ep.positional_optional_params] == positional.get(method, [])
+    docs = {(m, p.name): p.doc for m, ep in eps.items() for p in ep.params}
+    # CORSAIR_SORTS and CORSAIR_MAX_FILTERS 6 in the backend
+    assert docs[("category", "sort")] == (
+        "One of featured, newest, popular, price_asc, price_desc (default featured): the sorts "
+        "of Corsair's own Sort By menu."
+    )
+    assert docs[("category", "filters")].startswith(
+        "Up to 6 filter ids as facets[].values[].id lists them (a list or comma-separated)"
+    )
+    assert "keyboards/tkl-keyboards" in docs[("category", "category")]
+    assert "(the store is read from the link)" in docs[("category", "category")]
+    assert docs[("search", "query")].startswith(
+        "Search words, as typed in Corsair's own store search"
+    )
+    assert "Send url or sku." in docs[("product", "url")]
+    assert "items[].url" in docs[("product", "url")]
+    assert docs[("product", "sku")].startswith("A Corsair SKU as items[].sku gives it")
+
+
+def test_corsair_has_its_own_namespace(monkeypatch):
+    _corsair_block_network(monkeypatch)
+    client = ScavioClient(api_key="sk_test")
+    aclient = AsyncScavioClient(api_key="sk_test")
+    assert type(client.corsair).__name__ == "_CorsairNamespace"
+    assert type(aclient.corsair).__name__ == "_AsyncCorsairNamespace"
+    for missing in ("reviews", "suggestions", "stores", "deals"):
+        assert not hasattr(client.corsair, missing), missing
+    # `corsair` is a fresh attribute: no client method or other namespace uses the name
+    for cls in (ScavioClient, AsyncScavioClient):
+        for base in cls.__mro__:
+            assert "corsair" not in vars(base), base
+    assert sum(1 for ep in ENDPOINTS.values() if ep.key.startswith("corsair_")) == len(CORSAIR)
+    for ep in ENDPOINTS.values():
+        if ep.namespace != "corsair":
+            assert not ep.path.startswith("/api/v1/corsair/"), ep.key
+
+
+CORSAIR_PRODUCT = (
+    "https://www.corsair.com/us/en/p/keyboards/ch-91d401m-na/k65-plus-wireless-75-rgb-mechanical-"
+    "gaming-keyboard-cyberpunk-2077-arasaka-white-edition-ch-91d401m-na"
+)
+CORSAIR_CATEGORY_LINK = "https://www.corsair.com/de/de/c/keyboards"
+CORSAIR_WIRE = [
+    ("search", ("keyboard",), {}, {"query": "keyboard"}),
+    (
+        "search",
+        ("headset",),
+        {"country": "ca", "language": "fr"},
+        {"query": "headset", "country": "ca", "language": "fr"},
+    ),
+    ("search", ("power supply",), {"country": "uk"}, {"query": "power supply", "country": "uk"}),
+    ("category", ("keyboards",), {}, {"category": "keyboards"}),
+    (
+        "category",
+        ("gaming-headsets",),
+        {
+            "sort": "price_asc",
+            "filters": ["headphone-type=wireless", "stock_status=true"],
+            "country": "us",
+        },
+        {
+            "category": "gaming-headsets",
+            "sort": "price_asc",
+            "filters": ["headphone-type=wireless", "stock_status=true"],
+            "country": "us",
+        },
+    ),
+    (
+        "category",
+        ("keyboards/tkl-keyboards",),
+        {"filters": "key-switches=corsair-mlx-red", "country": "jp"},
+        {
+            "category": "keyboards/tkl-keyboards",
+            "filters": "key-switches=corsair-mlx-red",
+            "country": "jp",
+        },
+    ),
+    ("category", (CORSAIR_CATEGORY_LINK,), {}, {"category": CORSAIR_CATEGORY_LINK}),
+    ("product", (CORSAIR_PRODUCT,), {}, {"url": CORSAIR_PRODUCT}),
+    ("product", (), {"sku": "CH-91D401M-NA"}, {"sku": "CH-91D401M-NA"}),
+    (
+        "product",
+        (),
+        {"sku": "CH-91D401M-NA", "country": "ca", "language": "fr"},
+        {"sku": "CH-91D401M-NA", "country": "ca", "language": "fr"},
+    ),
+]
+
+
+def test_corsair_every_endpoint_has_a_wire_case(monkeypatch):
+    _corsair_block_network(monkeypatch)
+    assert {row[0] for row in CORSAIR_WIRE} == set(CORSAIR)
+
+
+@pytest.mark.parametrize("own", [None, 10.0, 100.0, 300.0])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), CORSAIR_WIRE)
+def test_corsair_wire(method, args, kwargs, body, own, monkeypatch):
+    """Body on the wire, sync and async; the floor raises a shorter timeout, never lowers one."""
+    import asyncio
+
+    seen = _corsair_record(monkeypatch)
+    config = {} if own is None else {"timeout": own}
+    sent = max(CORSAIR_FLOOR, own) if own is not None else CORSAIR_FLOOR
+    getattr(ScavioClient(api_key="sk_test", **config).corsair, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.corsair, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/corsair/{method}", body, sent)] * 2
+
+
+def test_corsair_unknown_keyword_is_sent_as_is(monkeypatch):
+    """An unknown keyword is a wire field: the transport is patched, nothing leaves the machine."""
+    seen = _corsair_record(monkeypatch)
+    ScavioClient(api_key="sk_test").corsair.product(CORSAIR_PRODUCT, variant="x")
+    assert seen == [("/api/v1/corsair/product", {"url": CORSAIR_PRODUCT, "variant": "x"}, 60.0)]
+
+
+def test_corsair_signatures(monkeypatch):
+    import asyncio
+
+    _corsair_block_network(monkeypatch)
+    corsair = ScavioClient(api_key="sk_test").corsair
+    with pytest.raises(TypeError):
+        corsair.search()  # query is required
+    with pytest.raises(TypeError):
+        corsair.search("keyboard", "us")  # country is keyword-only
+    with pytest.raises(TypeError):
+        corsair.category()  # category is required
+    with pytest.raises(TypeError):
+        corsair.category("keyboards", "price_asc")  # sort is keyword-only
+    with pytest.raises(TypeError):
+        corsair.product(CORSAIR_PRODUCT, "CH-91D401M-NA")  # sku is keyword-only
+    with pytest.raises(ScavioError, match="url or sku"):
+        corsair.product()
+    with pytest.raises(ScavioError, match="url or sku"):
+        corsair.product(country="de")
+    acorsair = AsyncScavioClient(api_key="sk_test").corsair
+    with pytest.raises(ScavioError, match="url or sku"):
+        asyncio.run(acorsair.product())
+    names = lambda fn: [n for n in inspect.signature(fn).parameters if n != "extra"]  # noqa: E731
+    assert names(corsair.search) == ["query", "country", "language"]
+    assert names(corsair.category) == ["category", "sort", "filters", "country", "language"]
+    assert names(corsair.product) == ["url", "sku", "country", "language"]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_corsair_docstrings_state_the_credits(module, monkeypatch):
+    import importlib
+
+    _corsair_block_network(monkeypatch)
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_CorsairNamespace", None) or mod._AsyncCorsairNamespace
+    for method in CORSAIR:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert CORSAIR_TIME in doc, method
