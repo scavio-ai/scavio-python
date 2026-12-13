@@ -37613,3 +37613,359 @@ def test_brother_docstrings_state_the_credits(module, monkeypatch):
         doc = " ".join(getattr(cls, method).__doc__.split())
         assert "Costs 1 credit. Returns" in doc, method
         assert BROTHER_TIME in doc, method
+
+
+# --- 2026-12-13: antonline (ANTOnline, a US online electronics store; USD) ---
+
+ANTONLINE = ("search", "product")
+# The backend time consts: TIME (search) and PRODUCT_TIME (product).
+ANTONLINE_TIME = {
+    "search": "Usually 3 to 35 s; allow 180 s.",
+    "product": "Usually 3 to 10 s; allow 60 s.",
+}
+ANTONLINE_FLOOR = {"search": 180.0, "product": 60.0}
+
+
+def _antonline_block_network(monkeypatch):
+    """No ANTOnline test may reach the network: any request that is not expected fails."""
+
+    def no_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    async def no_async_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    monkeypatch.setattr("scavio._client.sync_request", no_network)
+    monkeypatch.setattr("scavio._async_client.async_request", no_async_network)
+
+
+def _antonline_record(monkeypatch):
+    """Record (path, body, timeout) of every request, sync and async, without sending it."""
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    return seen
+
+
+def test_antonline_paths_credits_timeouts(monkeypatch):
+    """Every endpoint: path, 1 credit, its own timeout floor, normal retries, descriptive copy."""
+    _antonline_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "antonline"}
+    assert sorted(eps) == sorted(ANTONLINE)
+    for method, ep in eps.items():
+        assert ep.key == f"antonline_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/antonline/{method}", ep.key
+        # ANTONLINE_CREDIT_COST = 1 on every endpoint in the backend
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == ANTONLINE_FLOOR[method], ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        # descriptive copy: the store's own prices, labels and pages; no computed savings, no use
+        # cases, no release-day or stock-watching pitch, no fetching method, no partnership
+        # (monitors are a product category here, so only the verb forms are refused)
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|track\w*|watch|watching|watcher\w*|notif\w*|"
+            r"monitoring|monitored|resale|resell\w*|flip\w*|browser|render\w*|prox(y|ies)|official|"
+            r"affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|upstream|mining|timeout|largest|"
+            r"restock\w*|drops?|launch\w*|release day|in stock alerts?|buy\w* fast|faster|"
+            r"lawsuits?|class action|blocked|robots?|bots?|crawl\w*|scrap\w*|extract\w*|"
+            r"savings? of|you save|hidden|junk|unfair|benchmark\w*|comparisons?|compar\w*|"
+            r"hunt\w*|vendor|xhr|script|json-ld|jquery|session|automated|true price|real price|"
+            r"reviewer names?|member prices?)\b"
+        )
+        assert not re.search(banned, text), (ep.key, re.search(banned, text))
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert (
+            "Failed calls and refused inputs are not charged; a not-found is charged."
+            in ep.summary
+        ), ep.key
+        # the generated credit sentence replaces the route's "Credits: 1 per request."
+        assert "Credits:" not in ep.summary, ep.key
+        # the endpoint's own backend time const, verbatim, once; never the other one
+        assert ep.summary.count(ANTONLINE_TIME[method]) == 1, method
+        for other, const in ANTONLINE_TIME.items():
+            if other != method:
+                assert const not in ep.summary, method
+        # the route's MARKET const, verbatim
+        assert (
+            "ANTOnline (www.antonline.com, a US online electronics store), prices in USD."
+            in ep.summary
+        ), method
+        # the route's PRICES const, verbatim
+        assert (
+            "Prices are as shown on ANTOnline, before tax and shipping: the price, the struck "
+            'MSRP and the "Save" amount where the store prints them. Savings are never computed.'
+            in ep.summary
+        ), method
+        params = {p.name: p for p in ep.params}
+        # one US store: country optional and us only; no language, store or zip
+        assert params["country"].annotation == 'Optional[Literal["us"]]', method
+        assert params["country"].doc == (
+            "us (the default and the one market: ANTOnline, prices in USD)."
+        ), method
+        for missing in ("language", "store_id", "zip", "slug", "sku", "min_price", "max_price"):
+            assert missing not in params, (method, missing)
+    search = eps["search"].summary
+    assert search.startswith("One page of ANTOnline products for keywords, a category path or ")
+    assert (
+        "Returns store, country, currency, site, query, category, brand, filters, page_type, "
+        "name, url, redirected, page, pages, per_page, sort, total, count, has_next_page, items "
+        "[{product_id, name, brand, url, image, price, msrp, save_amount, available, "
+        "availability_label, highlights, badges}], facets [{name, param, values [{name, value, "
+        "count, url}]}], subcategories [{name, url}], breadcrumb [{name, url}], notes." in search
+    )
+    assert (
+        "page_type says what came back (results; landing_page, a curated page with its products "
+        "but no total, sort or further pages; product; no_results) and name, url and redirected "
+        "say where the listing landed." in search
+    )
+    assert "A page past the last, or an unknown category or link, is a charged 404." in search
+    product = eps["product"].summary
+    assert product.startswith(
+        "One ANTOnline product by its link, or by its inventory id with its brand: "
+    )
+    assert (
+        "Returns store, country, currency, site, product_id, name, full_name, brand, mpn, gtin, "
+        "upc, url, condition, availability, available, availability_label, stock_label, "
+        "shipping_label, price, msrp, save_amount, price_valid_until, max_order_quantity, "
+        "purchase_limit, badges, highlights, specs [{group, name, value}], images, breadcrumb "
+        "[{name, url}], notes." in product
+    )
+    assert "An item the store shows as not available has no price fields." in product
+    assert "Ratings and reviews are not shown on ANTOnline product pages." in product
+    assert "An unknown product is a charged 404." in product
+    assert [tuple(g) for g in eps["search"].one_of] == [("query", "category", "url")]
+    assert [tuple(g) for g in eps["product"].one_of] == [("url", "product_id")]
+
+
+def test_antonline_params(monkeypatch):
+    _antonline_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "antonline"}
+    country = 'Optional[Literal["us"]]'
+    want = {
+        "search": {
+            "query": "Optional[str]",
+            "category": "Optional[str]",
+            "url": "Optional[str]",
+            "brand": "Optional[str]",
+            # sent as a list: a category filter value has no "=", so a comma-joined string
+            # would not split before it
+            "filters": "Optional[list[str]]",
+            "page": "Optional[int]",
+            "per_page": "Optional[Literal[20, 40, 60, 80]]",
+            "sort": 'Optional[Literal["relevance", "price_asc", "price_desc"]]',
+            "country": country,
+        },
+        "product": {
+            "url": "Optional[str]",
+            "product_id": "Optional[Union[str, int]]",
+            "brand": "Optional[str]",
+            "country": country,
+        },
+    }
+    positional = {"search": ["query"], "product": ["url"]}
+    assert set(want) == set(ANTONLINE)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert [p.name for p in ep.params] == list(params), method
+        # parameter names are the wire keys
+        assert all(p.wire_field == p.name for p in ep.params), method
+        assert ep.required_params == [], method
+        assert [p.name for p in ep.positional_optional_params] == positional[method], method
+    docs = {(m, p.name): p.doc for m, ep in eps.items() for p in ep.params}
+    # AO_MAX_PAGE 100, AO_PER_PAGE 20 / 40 / 60 / 80, AO_SORTS, AO_MAX_FILTERS 6, 8 words
+    assert docs[("search", "page")] == "Page number (default 1, up to 100)."
+    assert docs[("search", "per_page")] == "Products a page: 20, 40, 60, 80 (default 20)."
+    assert docs[("search", "sort")] == (
+        "One of relevance, price_asc, price_desc (default relevance, the store's own order)."
+    )
+    filters = docs[("search", "filters")]
+    assert filters.startswith("Filter values as facets[].values[].value gives them")
+    assert "Product Type=Notebook" in filters
+    assert "a category value such as Computer Systems" in filters
+    assert "as a list; up to 6. Several filters narrow the list together." in filters
+    assert "up to 8 words" in docs[("search", "query")]
+    for name in ("query", "category", "url"):
+        assert docs[("search", name)].endswith("Send one of query, category or url."), name
+    assert "Computers/Computer_Displays/Monitors" in docs[("search", "category")]
+    assert "without ?parameters" in docs[("search", "url")]
+    assert docs[("search", "brand")].startswith("A brand as the Brand filter's")
+    for name in ("url", "product_id"):
+        assert docs[("product", name)].endswith("Send url, or product_id with brand."), name
+    assert "items[].url" in docs[("product", "url")]
+    assert "items[].product_id" in docs[("product", "product_id")]
+    assert docs[("product", "brand")].endswith("required with product_id.")
+
+
+def test_antonline_has_its_own_namespace(monkeypatch):
+    _antonline_block_network(monkeypatch)
+    client = ScavioClient(api_key="sk_test")
+    aclient = AsyncScavioClient(api_key="sk_test")
+    assert type(client.antonline).__name__ == "_AntonlineNamespace"
+    assert type(aclient.antonline).__name__ == "_AsyncAntonlineNamespace"
+    for missing in ("category", "reviews", "stores", "suggestions", "deals", "offers", "bundles"):
+        assert not hasattr(client.antonline, missing), missing
+        assert not hasattr(aclient.antonline, missing), missing
+    # `antonline` is a fresh attribute: no client method or other namespace uses the name
+    for cls in (ScavioClient, AsyncScavioClient):
+        for base in cls.__mro__:
+            assert "antonline" not in vars(base), base
+    keys = [ep.key for ep in ENDPOINTS.values() if ep.key.startswith("antonline_")]
+    assert len(keys) == len(ANTONLINE)
+    for ep in ENDPOINTS.values():
+        if ep.namespace != "antonline":
+            assert not ep.path.startswith("/api/v1/antonline/"), ep.key
+
+
+ANTONLINE_PRODUCT = "https://www.antonline.com/HP/Computers/Computer_Systems/Notebooks/1578372"
+ANTONLINE_LISTING = "https://www.antonline.com/rtx/5070/Product_Type=Notebook"
+ANTONLINE_WIRE = [
+    ("search", ("rtx 5070",), {}, {"query": "rtx 5070"}),
+    (
+        "search",
+        ("rtx 5070",),
+        {
+            "brand": "HP",
+            "filters": ["Product Type=Notebook", "Computer Systems"],
+            "page": 2,
+            "per_page": 40,
+            "sort": "price_asc",
+            "country": "us",
+        },
+        {
+            "query": "rtx 5070",
+            "brand": "HP",
+            "filters": ["Product Type=Notebook", "Computer Systems"],
+            "page": 2,
+            "per_page": 40,
+            "sort": "price_asc",
+            "country": "us",
+        },
+    ),
+    (
+        "search",
+        (),
+        {"category": "Computers/Computer_Displays/Monitors", "sort": "price_desc", "page": 100},
+        {"category": "Computers/Computer_Displays/Monitors", "sort": "price_desc", "page": 100},
+    ),
+    (
+        "search",
+        (),
+        {"url": ANTONLINE_LISTING, "per_page": 80},
+        {"url": ANTONLINE_LISTING, "per_page": 80},
+    ),
+    ("product", (ANTONLINE_PRODUCT,), {}, {"url": ANTONLINE_PRODUCT}),
+    (
+        "product",
+        (),
+        {"product_id": "1578372", "brand": "HP"},
+        {"product_id": "1578372", "brand": "HP"},
+    ),
+    (
+        "product",
+        (),
+        {"product_id": 1584969, "brand": "Asus", "country": "us"},
+        {"product_id": 1584969, "brand": "Asus", "country": "us"},
+    ),
+]
+
+
+def test_antonline_every_endpoint_has_a_wire_case(monkeypatch):
+    _antonline_block_network(monkeypatch)
+    assert {row[0] for row in ANTONLINE_WIRE} == set(ANTONLINE)
+
+
+@pytest.mark.parametrize("own", [None, 10.0, 60.0, 120.0, 300.0])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), ANTONLINE_WIRE)
+def test_antonline_wire(method, args, kwargs, body, own, monkeypatch):
+    """Body on the wire, sync and async; each floor raises a shorter timeout, never lowers one."""
+    import asyncio
+
+    seen = _antonline_record(monkeypatch)
+    floor = ANTONLINE_FLOOR[method]
+    config = {} if own is None else {"timeout": own}
+    sent = max(floor, own) if own is not None else floor
+    getattr(ScavioClient(api_key="sk_test", **config).antonline, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.antonline, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/antonline/{method}", body, sent)] * 2
+
+
+def test_antonline_unknown_keyword_is_sent_as_is(monkeypatch):
+    """An unknown keyword is a wire field: the transport is patched, nothing leaves the machine."""
+    seen = _antonline_record(monkeypatch)
+    ScavioClient(api_key="sk_test").antonline.product(ANTONLINE_PRODUCT, color="x")
+    assert seen == [
+        (
+            "/api/v1/antonline/product",
+            {"url": ANTONLINE_PRODUCT, "color": "x"},
+            ANTONLINE_FLOOR["product"],
+        )
+    ]
+
+
+def test_antonline_signatures(monkeypatch):
+    import asyncio
+
+    _antonline_block_network(monkeypatch)
+    ao = ScavioClient(api_key="sk_test").antonline
+    with pytest.raises(TypeError):
+        ao.search("rtx 5070", "Computers/Computer_Displays/Monitors")  # category is keyword-only
+    with pytest.raises(TypeError):
+        ao.product(ANTONLINE_PRODUCT, "1578372")  # product_id is keyword-only
+    with pytest.raises(ScavioError, match="query or category or url"):
+        ao.search()
+    with pytest.raises(ScavioError, match="query or category or url"):
+        # a narrowing alone is not a listing
+        ao.search(brand="HP", filters=["Product Type=Notebook"])
+    with pytest.raises(ScavioError, match="url or product_id"):
+        ao.product()
+    with pytest.raises(ScavioError, match="url or product_id"):
+        ao.product(brand="HP")
+    aao = AsyncScavioClient(api_key="sk_test").antonline
+    with pytest.raises(ScavioError, match="query or category or url"):
+        asyncio.run(aao.search())
+    with pytest.raises(ScavioError, match="url or product_id"):
+        asyncio.run(aao.product())
+    names = lambda fn: [n for n in inspect.signature(fn).parameters if n != "extra"]  # noqa: E731
+    assert names(ao.search) == [
+        "query",
+        "category",
+        "url",
+        "brand",
+        "filters",
+        "page",
+        "per_page",
+        "sort",
+        "country",
+    ]
+    assert names(ao.product) == ["url", "product_id", "brand", "country"]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_antonline_docstrings_state_the_credits(module, monkeypatch):
+    import importlib
+
+    _antonline_block_network(monkeypatch)
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_AntonlineNamespace", None) or mod._AsyncAntonlineNamespace
+    for method in ANTONLINE:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert ANTONLINE_TIME[method] in doc, method

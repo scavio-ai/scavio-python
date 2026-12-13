@@ -24,6 +24,7 @@ from ._namespaces_sync import (
     _AmazonNamespace,
     _AmericaneagleNamespace,
     _AnkorstoreNamespace,
+    _AntonlineNamespace,
     _ApartmentlistNamespace,
     _AppStoreNamespace,
     _ArgosNamespace,
@@ -683,6 +684,7 @@ class ScavioClient:
         self.verizon = _VerizonNamespace(self)
         self.canon = _CanonNamespace(self)
         self.brother = _BrotherNamespace(self)
+        self.antonline = _AntonlineNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

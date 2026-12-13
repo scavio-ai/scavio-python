@@ -316,6 +316,7 @@ __all__ = [
     "_AsyncVerizonNamespace",
     "_AsyncCanonNamespace",
     "_AsyncBrotherNamespace",
+    "_AsyncAntonlineNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -54945,3 +54946,63 @@ class _AsyncBrotherNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("brother_product", {"product_id": product_id, "url": url, "country": country}, extra)
+
+class _AsyncAntonlineNamespace:
+    """ANTOnline (a US online electronics store: graphics cards, consoles, computers, monitors, networking): search and product endpoints; one page of products for keywords, a category path or a listing link, 20, 40, 60 or 80 a page in the store's own order or sorted by price, narrowed by brand and the store's own filters, with the store's total, the filter panel with its counts, subcategories and each product's price, MSRP and "Save" amount as shown, availability, bullet points and badges; page_type says whether the store answered results, one of its own curated pages, a product or no results; one product by link, or by inventory id with its brand, with its price date, condition, stock and shipping labels, the most one order can hold, MPN, GTIN, UPC, the spec table by group and images. One US store, prices in USD as shown on the store. 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: Optional[str] = None,
+        *,
+        category: Optional[str] = None,
+        url: Optional[str] = None,
+        brand: Optional[str] = None,
+        filters: Optional[list[str]] = None,
+        page: Optional[int] = None,
+        per_page: Optional[Literal[20, 40, 60, 80]] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc"]] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One page of ANTOnline products for keywords, a category path or a listing link, in the store's own order or sorted by price, optionally narrowed by brand and the store's own filters, with the store's total and each product's price, MSRP and "Save" amount as shown, availability, bullet points and badges. ANTOnline (www.antonline.com, a US online electronics store), prices in USD. Scavio fetches the public page on request. Returns store, country, currency, site, query, category, brand, filters, page_type, name, url, redirected, page, pages, per_page, sort, total, count, has_next_page, items [{product_id, name, brand, url, image, price, msrp, save_amount, available, availability_label, highlights, badges}], facets [{name, param, values [{name, value, count, url}]}], subcategories [{name, url}], breadcrumb [{name, url}], notes. Prices are as shown on ANTOnline, before tax and shipping: the price, the struck MSRP and the "Save" amount where the store prints them. Savings are never computed. The store sends some keywords on to one of its own pages: page_type says what came back (results; landing_page, a curated page with its products but no total, sort or further pages; product; no_results) and name, url and redirected say where the listing landed. A page past the last, or an unknown category or link, is a charged 404. Usually 3 to 35 s; allow 180 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, as typed in the store's search box (e.g. rtx 5070, nintendo switch 2, laptop; up to 8 words). Send one of query, category or url.
+            category: A category path as the store's links name it (e.g. Computers/Computer_Displays/Monitors, Computers/Computer_Systems/Notebooks, Electronics/Gaming_Devices, Audio_Electronics/Headphones+Earphones). Send one of query, category or url.
+            url: An ANTOnline listing link, such as facets[].values[].url, subcategories[].url or breadcrumb[].url give it, e.g. https://www.antonline.com/rtx/5070/Product_Type=Notebook (without ?parameters: use page, sort and per_page). Send one of query, category or url.
+            brand: A brand as the Brand filter's facets[].values[].value gives it (e.g. Lenovo).
+            filters: Filter values as facets[].values[].value gives them for every filter except Brand (e.g. Product Type=Notebook, Operating System=Windows 11 Pro, or a category value such as Computer Systems), as a list; up to 6. Several filters narrow the list together.
+            page: Page number (default 1, up to 100).
+            per_page: Products a page: 20, 40, 60, 80 (default 20).
+            sort: One of relevance, price_asc, price_desc (default relevance, the store's own order).
+            country: us (the default and the one market: ANTOnline, prices in USD).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("antonline_search", {"query": query, "category": category, "url": url, "brand": brand, "filters": filters, "page": page, "per_page": per_page, "sort": sort, "country": country}, extra)
+
+    async def product(
+        self,
+        url: Optional[str] = None,
+        *,
+        product_id: Optional[Union[str, int]] = None,
+        brand: Optional[str] = None,
+        country: Optional[Literal["us"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One ANTOnline product by its link, or by its inventory id with its brand: the price, MSRP and "Save" amount as shown, the page's price date, availability and condition, stock and shipping labels, the most one order can hold and the store's limit line, badges, bullet points, MPN, GTIN, UPC, the spec table by group, images and category path. ANTOnline (www.antonline.com, a US online electronics store), prices in USD. Scavio fetches the public page on request. Returns store, country, currency, site, product_id, name, full_name, brand, mpn, gtin, upc, url, condition, availability, available, availability_label, stock_label, shipping_label, price, msrp, save_amount, price_valid_until, max_order_quantity, purchase_limit, badges, highlights, specs [{group, name, value}], images, breadcrumb [{name, url}], notes. Prices are as shown on ANTOnline, before tax and shipping: the price, the struck MSRP and the "Save" amount where the store prints them. Savings are never computed. An item the store shows as not available has no price fields. Ratings and reviews are not shown on ANTOnline product pages. An unknown product is a charged 404. Usually 3 to 10 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: An ANTOnline product link as items[].url gives it, e.g. https://www.antonline.com/Asus/Miscellaneous/1584969. Send url, or product_id with brand.
+            product_id: The store's inventory id as items[].product_id gives it (1584969 in /Asus/Miscellaneous/1584969). Send url, or product_id with brand.
+            brand: The brand the store files the product under, as items[].brand gives it (Asus in /Asus/Miscellaneous/1584969); required with product_id.
+            country: us (the default and the one market: ANTOnline, prices in USD).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("antonline_product", {"url": url, "product_id": product_id, "brand": brand, "country": country}, extra)

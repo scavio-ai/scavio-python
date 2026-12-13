@@ -82015,6 +82015,167 @@ _BROTHER_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-13: ANTOnline (a US online electronics store: graphics cards, consoles, computers, monitors, networking) ======
+# From backend src/routes/antonline.ts (each OpenAPI description is the summary and each schema field description the
+# param doc; the credit sentence is the generated one), the backend ANTOnline input module (input rules and limits: one
+# US store in USD, country us or left out, no language; search takes exactly one of query (up to 8 words), category (a
+# path, never a link) or url (a listing link without ?parameters); brand is one leading segment; filters up to 6
+# (AO_MAX_FILTERS) as facets[].values[].value gives them: name=value pairs and plain category values (no "="), so the
+# SDK sends them as a list (a comma-separated string only splits before a name=value pair); page 1 to 100
+# (AO_MAX_PAGE); per_page 20, 40, 60, 80 (AO_PER_PAGE, default 20); sorts relevance (default), price_asc, price_desc
+# (AO_SORTS); product takes url, or product_id with brand (both forms together are refused, product_id without brand
+# is refused)), the service notes (prices as shown before tax and shipping, savings never computed; an item shown as
+# not available has no price fields; ratings and reviews are not shown on the store's product pages) and
+# src/lib/credit-costs.ts: 1 credit per call on every endpoint. search takes query (positional), category or url;
+# product takes url (positional) or product_id with brand. Two backend time consts: TIME "Usually 3 to 35 s; allow
+# 180 s." (search: floor 180 s) and PRODUCT_TIME "Usually 3 to 10 s; allow 60 s." (product: floor 60 s). The module
+# prefix is _ANTONLINE_ (no other name in the spec starts with it).
+
+_ANTONLINE_SITE = "Scavio fetches the public page on request."
+_ANTONLINE_MARKET = (
+    "ANTOnline (www.antonline.com, a US online electronics store), prices in USD."
+)
+_ANTONLINE_CREDITS = "Failed calls and refused inputs are not charged; a not-found is charged."
+_ANTONLINE_TIME = "Usually 3 to 35 s; allow 180 s."
+_ANTONLINE_PRODUCT_TIME = "Usually 3 to 10 s; allow 60 s."
+_ANTONLINE_PRICES = (
+    "Prices are as shown on ANTOnline, before tax and shipping: the price, the struck MSRP and "
+    'the "Save" amount where the store prints them. Savings are never computed.'
+)
+_ANTONLINE_ITEM_FIELDS = (
+    "items [{product_id, name, brand, url, image, price, msrp, save_amount, available, "
+    "availability_label, highlights, badges}]"
+)
+_ANTONLINE_COUNTRY = _lit(
+    "country",
+    ("us",),
+    "us (the default and the one market: ANTOnline, prices in USD).",
+)
+_ANTONLINE_ONE_OF = "Send one of query, category or url."
+
+_ANTONLINE_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="antonline_search",
+        namespace="antonline",
+        method="search",
+        http="POST",
+        path="/api/v1/antonline/search",
+        summary=(
+            "One page of ANTOnline products for keywords, a category path or a listing link, in "
+            "the store's own order or sorted by price, optionally narrowed by brand and the "
+            "store's own filters, with the store's total and each product's price, MSRP and "
+            '"Save" amount as shown, availability, bullet points and badges. '
+            f"{_ANTONLINE_MARKET} {_ANTONLINE_SITE} Returns store, country, currency, site, "
+            "query, category, brand, filters, page_type, name, url, redirected, page, pages, "
+            "per_page, sort, total, count, has_next_page, "
+            f"{_ANTONLINE_ITEM_FIELDS}, facets [{{name, param, values [{{name, value, count, "
+            "url}]}], subcategories [{name, url}], breadcrumb [{name, url}], notes. "
+            f"{_ANTONLINE_PRICES} The store sends some keywords on to one of its own pages: "
+            "page_type says what came back (results; landing_page, a curated page with its "
+            "products but no total, sort or further pages; product; no_results) and name, url "
+            "and redirected say where the listing landed. A page past the last, or an unknown "
+            f"category or link, is a charged 404. {_ANTONLINE_TIME} {_ANTONLINE_CREDITS}"
+        ),
+        params=(
+            Param(
+                "query",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "Keywords, as typed in the store's search box (e.g. rtx 5070, nintendo "
+                    f"switch 2, laptop; up to 8 words). {_ANTONLINE_ONE_OF}"
+                ),
+            ),
+            _str(
+                "category",
+                "A category path as the store's links name it (e.g. "
+                "Computers/Computer_Displays/Monitors, Computers/Computer_Systems/Notebooks, "
+                "Electronics/Gaming_Devices, Audio_Electronics/Headphones+Earphones). "
+                f"{_ANTONLINE_ONE_OF}",
+            ),
+            _str(
+                "url",
+                "An ANTOnline listing link, such as facets[].values[].url, subcategories[].url "
+                "or breadcrumb[].url give it, e.g. "
+                "https://www.antonline.com/rtx/5070/Product_Type=Notebook (without ?parameters: "
+                f"use page, sort and per_page). {_ANTONLINE_ONE_OF}",
+            ),
+            _str(
+                "brand",
+                "A brand as the Brand filter's facets[].values[].value gives it (e.g. Lenovo).",
+            ),
+            _str_list(
+                "filters",
+                "Filter values as facets[].values[].value gives them for every filter except "
+                "Brand (e.g. Product Type=Notebook, Operating System=Windows 11 Pro, or a "
+                "category value such as Computer Systems), as a list; up to 6. Several filters "
+                "narrow the list together.",
+            ),
+            _int("page", "Page number (default 1, up to 100)."),
+            _ilit("per_page", (20, 40, 60, 80), "Products a page: 20, 40, 60, 80 (default 20)."),
+            _lit(
+                "sort",
+                ("relevance", "price_asc", "price_desc"),
+                "One of relevance, price_asc, price_desc (default relevance, the store's own "
+                "order).",
+            ),
+            _ANTONLINE_COUNTRY,
+        ),
+        one_of=(("query", "category", "url"),),
+        credits=1,
+        min_timeout=180.0,
+    ),
+    Endpoint(
+        key="antonline_product",
+        namespace="antonline",
+        method="product",
+        http="POST",
+        path="/api/v1/antonline/product",
+        summary=(
+            "One ANTOnline product by its link, or by its inventory id with its brand: the "
+            'price, MSRP and "Save" amount as shown, the page\'s price date, availability and '
+            "condition, stock and shipping labels, the most one order can hold and the store's "
+            "limit line, badges, bullet points, MPN, GTIN, UPC, the spec table by group, images "
+            f"and category path. {_ANTONLINE_MARKET} {_ANTONLINE_SITE} Returns store, country, "
+            "currency, site, product_id, name, full_name, brand, mpn, gtin, upc, url, "
+            "condition, availability, available, availability_label, stock_label, "
+            "shipping_label, price, msrp, save_amount, price_valid_until, max_order_quantity, "
+            "purchase_limit, badges, highlights, specs [{group, name, value}], images, "
+            f"breadcrumb [{{name, url}}], notes. {_ANTONLINE_PRICES} An item the store shows as "
+            "not available has no price fields. Ratings and reviews are not shown on ANTOnline "
+            "product pages. An unknown product is a charged 404. "
+            f"{_ANTONLINE_PRODUCT_TIME} {_ANTONLINE_CREDITS}"
+        ),
+        params=(
+            Param(
+                "url",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "An ANTOnline product link as items[].url gives it, e.g. "
+                    "https://www.antonline.com/Asus/Miscellaneous/1584969. Send url, or "
+                    "product_id with brand."
+                ),
+            ),
+            _str_or_int(
+                "product_id",
+                "The store's inventory id as items[].product_id gives it (1584969 in "
+                "/Asus/Miscellaneous/1584969). Send url, or product_id with brand.",
+            ),
+            _str(
+                "brand",
+                "The brand the store files the product under, as items[].brand gives it (Asus in "
+                "/Asus/Miscellaneous/1584969); required with product_id.",
+            ),
+            _ANTONLINE_COUNTRY,
+        ),
+        one_of=(("url", "product_id"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -99771,6 +99932,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_VERIZON_ENDPOINTS,
     *_CANON_ENDPOINTS,
     *_BROTHER_ENDPOINTS,
+    *_ANTONLINE_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -106892,6 +107054,7 @@ NAMESPACES: tuple[str, ...] = (
     "verizon",
     "canon",
     "brother",
+    "antonline",
 )
 
 
