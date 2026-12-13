@@ -277,6 +277,7 @@ from ._namespaces_async import (
     _AsyncTcgplayerNamespace,
     _AsyncTerabyteNamespace,
     _AsyncTescoNamespace,
+    _AsyncTheworksNamespace,
     _AsyncThreadsNamespace,
     _AsyncThredupNamespace,
     _AsyncThriftbooksNamespace,
@@ -690,6 +691,7 @@ class AsyncScavioClient:
         self.razer = _AsyncRazerNamespace(self)
         self.onbuy = _AsyncOnbuyNamespace(self)
         self.waterstones = _AsyncWaterstonesNamespace(self)
+        self.theworks = _AsyncTheworksNamespace(self)
         self._extract = AsyncExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

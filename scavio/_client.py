@@ -275,6 +275,7 @@ from ._namespaces_sync import (
     _TcgplayerNamespace,
     _TerabyteNamespace,
     _TescoNamespace,
+    _TheworksNamespace,
     _ThreadsNamespace,
     _ThredupNamespace,
     _ThriftbooksNamespace,
@@ -695,6 +696,7 @@ class ScavioClient:
         self.razer = _RazerNamespace(self)
         self.onbuy = _OnbuyNamespace(self)
         self.waterstones = _WaterstonesNamespace(self)
+        self.theworks = _TheworksNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

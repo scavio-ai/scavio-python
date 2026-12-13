@@ -322,6 +322,7 @@ __all__ = [
     "_RazerNamespace",
     "_OnbuyNamespace",
     "_WaterstonesNamespace",
+    "_TheworksNamespace",
 ]
 
 class _GoogleNamespace:
@@ -55383,3 +55384,109 @@ class _WaterstonesNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("waterstones_bookshop", {"shop": shop, "url": url}, extra)
+
+class _TheworksNamespace:
+    """The Works (the UK books, toys, games, jigsaws, stationery and crafts store, an in-store retailer with 500+ stores in the UK and Ireland): search, category, product and stores endpoints; one page of up to 100 items (20 by default) for keywords (a title, author, brand, kind of item or EAN / ISBN) or a category, sorted by the site's own order, best selling, new arrivals, name or price and narrowed by category, price range or the site's own filters (brand, multi-buy offer, format, genre, age, pieces), with each item's EAN, name, price and the RRP or was price and "Save" line as shown, multi-buy badge, the site's in-stock flag, stars and review count, the filters with their counts and the site's total; one item by EAN / ISBN or link with its item number, format and authors for a book, brand, price, RRP or was price as shown, named multi-buy offers, in-stock flag and stock line, the Product Information list and the category trail; the stores near a point (latitude and longitude, 15 to 300 miles) with address, coordinates, distance, published phone and opening hours. Review texts and stock per store are not returned. One market: the United Kingdom, prices in GBP. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        page: Optional[int] = None,
+        per_page: Optional[int] = None,
+        sort: Optional[Literal["default", "best_selling", "new_arrivals", "a_to_z", "z_to_a", "price_asc", "price_desc"]] = None,
+        category_id: Optional[str] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search The Works by keywords (a title, author, brand, kind of item or EAN / ISBN): every item the results page lists with its EAN, name, price and the RRP or was price as shown, the site's in-stock flag, stars and review count, plus the site's filters with their counts, sorted by best selling, new arrivals, name or price, and narrowed by category, price range or the site's other filters (brand, offer, format, age, pieces). The Works (www.theworks.co.uk, the UK books, toys, games, stationery and crafts store), prices in GBP. Scavio fetches the public page on request. Returns store, country, currency, site, query, page_type, name, category, category_id, url, page, per_page, sort, filters, total, pages, count, has_next_page, items [{ean, name, url, image, price, rrp, was_price, saving_label, has_offer, in_stock, rating, rating_count}], facets [{name, param, key, values [{name, value, min_price, max_price, count, selected}]}], notes. Prices are as shown on theworks.co.uk: the price and, where the site prints them, the RRP or the "Was" price and its "Save" line. Savings are never computed. Up to 100 items a page (20 by default) and 500 pages; total is the site's own count of matching items. facets are the site's filter panel with its counts: a value whose param is filters goes in filters under its key (several values of one key match any of them), one whose param is category_id in category_id, a Price range as min_price and max_price. Multi-buy deals are the Offer filter (key offer). Where the site opens one of its categories for a keyword (e.g. jigsaw), the answer is that category's list, with page_type category. A search that matches nothing is an empty answer (charged); a page past the last is a charged 404. The Works describes itself as an in-store retailer with 500+ stores in the UK and Ireland: theworks.co.uk shows the range and its prices, and its product pages ask shoppers to check stock with their local store. One market: the United Kingdom, prices in GBP. Usually 1 to 8 s; allow 45 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, as typed in the site's search box: a title, an author, a brand, a kind of item or an EAN / ISBN (e.g. notebook; up to 150 characters).
+            page: 1 (the default) to 500.
+            per_page: Items a page, 1 to 100 (default 20).
+            sort: default (the site's own order, the default), best_selling, new_arrivals, a_to_z, z_to_a, price_asc or price_desc.
+            category_id: A category id as the Categories filter gives it (facets[].values[].value, e.g. art-paper, fiction-books): the search within that category.
+            filters: The site's own filters: a facets[].key (e.g. brand, numOfPieces, offer, format, genre, interestAge) to one facets[].values[].value or a list of them, e.g. {'brand': 'Corner Piece', 'numOfPieces': ['1000', '500']} or {'offer': '2 for £16 Jigsaw Puzzles'}; several values of one key match any of them; up to 5 keys and 10 values a key.
+            min_price: Lowest price in pounds (GBP), as a Price filter range gives it (facets[].values[].min_price); 0 to 10000, at most 2 decimals, below max_price.
+            max_price: Highest price in pounds (GBP), as a Price filter range gives it (facets[].values[].max_price); 0 to 10000, at most 2 decimals, above min_price.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("theworks_search", {"query": query, "page": page, "per_page": per_page, "sort": sort, "category_id": category_id, "filters": filters, "min_price": min_price, "max_price": max_price}, extra)
+
+    def category(
+        self,
+        category: Optional[str] = None,
+        *,
+        category_id: Optional[str] = None,
+        url: Optional[str] = None,
+        page: Optional[int] = None,
+        per_page: Optional[int] = None,
+        sort: Optional[Literal["default", "best_selling", "new_arrivals", "a_to_z", "z_to_a", "price_asc", "price_desc"]] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One The Works category (e.g. Books, Fiction Books, Jigsaw Puzzles, Art Paper) by its path, id or link: the items it lists with the same fields as search and the site's filters with their counts (sub-categories, brand, multi-buy offer, format, genre, age, pieces, price), sorted by best selling, new arrivals, name or price. The Works (www.theworks.co.uk, the UK books, toys, games, stationery and crafts store), prices in GBP. Scavio fetches the public page on request. Returns store, country, currency, site, page_type, name, category, category_id, url, page, per_page, sort, filters, total, pages, count, has_next_page, items [{ean, name, url, image, price, rrp, was_price, saving_label, has_offer, in_stock, rating, rating_count}], facets [{name, param, key, values [{name, value, min_price, max_price, count, selected}]}], notes. Prices are as shown on theworks.co.uk: the price and, where the site prints them, the RRP or the "Was" price and its "Save" line. Savings are never computed. Up to 100 items a page (20 by default) and 500 pages; total is the site's own count of matching items. facets are the site's filter panel with its counts: a value whose param is filters goes in filters under its key (several values of one key match any of them), one whose param is category_id in category_id, a Price range as min_price and max_price. Multi-buy deals are the Offer filter (key offer). An unknown category, or a page past the last, is a charged 404. The Works describes itself as an in-store retailer with 500+ stores in the UK and Ireland: theworks.co.uk shows the range and its prices, and its product pages ask shoppers to check stock with their local store. One market: the United Kingdom, prices in GBP. Usually 1 to 8 s; allow 45 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A category path as the site's links name it (e.g. books, books/fiction-books, toys-and-games/jigsaws, art-and-craft/art-supplies/art-paper); a product's breadcrumb gives them. Send one of category, category_id or url.
+            category_id: A category id as the Categories filter gives it (facets[].values[].value, e.g. fiction-books, jigsaws). Send one of category, category_id or url.
+            url: A The Works category link, e.g. https://www.theworks.co.uk/c/toys-and-games/jigsaws. Send one of category, category_id or url.
+            page: 1 (the default) to 500.
+            per_page: Items a page, 1 to 100 (default 20).
+            sort: default (the site's own order, the default), best_selling, new_arrivals, a_to_z, z_to_a, price_asc or price_desc.
+            filters: The site's own filters: a facets[].key (e.g. brand, numOfPieces, offer, format, genre, interestAge) to one facets[].values[].value or a list of them, e.g. {'brand': 'Corner Piece', 'numOfPieces': ['1000', '500']} or {'offer': '2 for £16 Jigsaw Puzzles'}; several values of one key match any of them; up to 5 keys and 10 values a key.
+            min_price: Lowest price in pounds (GBP), as a Price filter range gives it (facets[].values[].min_price); 0 to 10000, at most 2 decimals, below max_price.
+            max_price: Highest price in pounds (GBP), as a Price filter range gives it (facets[].values[].max_price); 0 to 10000, at most 2 decimals, above min_price.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("theworks_category", {"category": category, "category_id": category_id, "url": url, "page": page, "per_page": per_page, "sort": sort, "filters": filters, "min_price": min_price, "max_price": max_price}, extra)
+
+    def product(
+        self,
+        ean: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One The Works item by EAN / ISBN or link: name, item number, format and authors for a book, brand, the price, RRP or was price and "Save" line as shown, the multi-buy offers the page names, the site's in-stock flag and stock line, stars and review count, the Product Information list (ISBN, publisher, format, pieces, sizes), the category trail and images. The Works (www.theworks.co.uk, the UK books, toys, games, stationery and crafts store), prices in GBP. Scavio fetches the public page on request. Returns store, country, currency, site, ean, item_number, name, url, format, authors, brand, price, rrp, was_price, saving_label, offers, in_stock, availability, stock_label, rating, rating_count, details [{name, value}], features, breadcrumb [{name, category, url}], category, images, notes. Prices are as shown on theworks.co.uk: the price and, where the site prints them, the RRP or the "Was" price and its "Save" line. Savings are never computed. offers are the multi-buy deals the page names for the item (e.g. 2 for £16 Jigsaw Puzzles), as shown. in_stock is the site's own in-stock flag and availability the page's product status; stock_label is the line the page shows beside it, as shown. Send a breadcrumb category to category. Review texts and stock per store are not returned. An unknown EAN is a charged 404. The Works describes itself as an in-store retailer with 500+ stores in the UK and Ireland: theworks.co.uk shows the range and its prices, and its product pages ask shoppers to check stock with their local store. One market: the United Kingdom, prices in GBP. Usually 1 to 8 s; allow 45 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            ean: An EAN-13 or ISBN-13 as items[].ean gives it (e.g. 5052089426665 or 9780241810309), an 8-digit EAN, an ISBN-10 (hyphens and spaces allowed) or the item number WKS_<EAN>. Send ean or url.
+            url: A The Works product link as items[].url gives it, e.g. https://www.theworks.co.uk/p/jigsaws/teatime-trouble-1000-piece-jigsaw-puzzle/5052089426665.html. Send ean or url.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("theworks_product", {"ean": ean, "url": url}, extra)
+
+    def stores(
+        self,
+        latitude: float,
+        longitude: float,
+        *,
+        radius: Optional[Literal[15, 30, 50, 100, 300]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The Works stores near a point (latitude and longitude, within 15 to 300 miles), in order of distance: each store's id, name, address, coordinates, the distance the store finder shows, its published phone number and the week's opening hours. Scavio fetches the public page on request. Returns store, country, site, latitude, longitude, radius_miles, count, stores [{store_id, name, url, address {line1, line2, city, county, postcode, country}, latitude, longitude, distance_label, distance_miles, phone, opening_hours [{day, hours}], special_hours}], notes. distance_label is the distance as shown and distance_miles the figure where it is one; special_hours are the site's lines for holiday dates where it shows any. Coordinates only: a postcode is not accepted. Stock per store is not returned. A point with no store in range is an empty answer (charged). Usually 1 to 8 s; allow 45 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            latitude: Latitude of the point to search from, 49 to 61 (the UK and Ireland), e.g. 53.7997 for Leeds.
+            longitude: Longitude of the point to search from, -11 to 2.5, e.g. -1.5492 for Leeds.
+            radius: Miles: 15 (the default), 30, 50, 100 or 300, as the site's store finder offers.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("theworks_stores", {"latitude": latitude, "longitude": longitude, "radius": radius}, extra)

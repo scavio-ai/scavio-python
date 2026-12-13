@@ -39634,3 +39634,433 @@ def test_waterstones_docstrings_state_the_credits(module, monkeypatch):
         assert "Costs 1 credit. Returns" in doc, method
         assert WATERSTONES_TIME in doc, method
     assert "2400" in " ".join(cls.__doc__.split())
+
+
+# --- 2026-12-13: theworks (The Works, the UK books, toys and crafts store; one market, gb, GBP) ---
+
+THEWORKS = ("search", "category", "product", "stores")
+# The backend TIME const, one for every endpoint.
+THEWORKS_TIME = "Usually 1 to 8 s; allow 45 s."
+THEWORKS_FLOOR = 45.0
+
+
+def _theworks_block_network(monkeypatch):
+    """No The Works test may reach the network: any request that is not expected fails."""
+
+    def no_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    async def no_async_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    monkeypatch.setattr("scavio._client.sync_request", no_network)
+    monkeypatch.setattr("scavio._async_client.async_request", no_async_network)
+
+
+def _theworks_record(monkeypatch):
+    """Record (path, body, timeout) of every request, sync and async, without sending it."""
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    return seen
+
+
+def test_theworks_paths_credits_timeouts(monkeypatch):
+    """Every endpoint: path, 1 credit, the 45 s timeout floor, normal retries, descriptive copy."""
+    _theworks_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "theworks"}
+    assert sorted(eps) == sorted(THEWORKS)
+    for method, ep in eps.items():
+        assert ep.key == f"theworks_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/theworks/{method}", ep.key
+        # THEWORKS_CREDIT_COST = 1 on every endpoint in the backend
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == THEWORKS_FLOOR, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        # descriptive copy (the site's terms need written consent for copying and commercial
+        # reuse): the site's own prices, labels and figures; no computed savings, no use cases,
+        # no fetching method, no partnership; an in-store retailer: nothing reads as ordering
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|track\w*|watch|watching|watcher\w*|notif\w*|"
+            r"monitor\w*|resale|resell\w*|flip\w*|browser|render\w*|prox(y|ies)|official|"
+            r"affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|upstream|mining|timeout|largest|"
+            r"restock\w*|drops?|lawsuits?|class action|blocked|robots?|bots?|crawl\w*|scrap\w*|"
+            r"extract\w*|savings? of|you save|hidden|junk|unfair|benchmark\w*|comparisons?|"
+            r"compar\w*|hunt\w*|vendor|xhr|script|markup|conver\w*|exchange rate|automated|"
+            r"true price|real price|ordering|orderable|order online|buy online|online shop\w*|"
+            r"basket|cart|checkout|deliver\w*|dispatch\w*|shipping|click and collect|"
+            r"store stock|stock levels?|units)\b"
+        )
+        assert not re.search(banned, text), (ep.key, re.search(banned, text))
+        # a published store phone is described, never printed
+        assert not re.search(r"\b0\d{3,4} ?\d{3} ?\d{3,4}\b", text), ep.key
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert (
+            "Failed calls and refused inputs are not charged; a not-found is charged."
+            in ep.summary
+        ), ep.key
+        # the generated credit sentence replaces the route's "Credits: 1 per request."
+        assert "Credits:" not in ep.summary, ep.key
+        # the backend TIME const, verbatim, once per endpoint
+        assert ep.summary.count(THEWORKS_TIME) == 1, method
+        params = {p.name: p for p in ep.params}
+        # one market (gb only): no country, language, store, postcode or stock parameter
+        for missing in ("country", "language", "store_id", "postcode", "zip", "reviews", "stock"):
+            assert missing not in params, (method, missing)
+        # parameter names are the wire keys
+        assert all(p.wire_field == p.name for p in ep.params), method
+    in_store = (
+        "The Works describes itself as an in-store retailer with 500+ stores in the UK and "
+        "Ireland: theworks.co.uk shows the range and its prices, and its product pages ask "
+        "shoppers to check stock with their local store."
+    )
+    for method in ("search", "category", "product"):
+        summary = eps[method].summary
+        # the route's STORE and PRICES consts, verbatim
+        assert (
+            "The Works (www.theworks.co.uk, the UK books, toys, games, stationery and crafts "
+            "store), prices in GBP." in summary
+        ), method
+        assert (
+            "Prices are as shown on theworks.co.uk: the price and, where the site prints them, "
+            'the RRP or the "Was" price and its "Save" line. Savings are never computed.'
+            in summary
+        ), method
+        assert "One market: the United Kingdom, prices in GBP." in summary, method
+        # the service's in-store note, verbatim
+        assert in_store in summary, method
+    item = (
+        "items [{ean, name, url, image, price, rrp, was_price, saving_label, has_offer, in_stock, "
+        "rating, rating_count}]"
+    )
+    listing = (
+        "page_type, name, category, category_id, url, page, per_page, sort, filters, total, "
+        f"pages, count, has_next_page, {item}, facets [{{name, param, key, values [{{name, value, "
+        "min_price, max_price, count, selected}]}], notes."
+    )
+    for method in ("search", "category"):
+        summary = eps[method].summary
+        assert listing in summary, method
+        # TW_MAX_PER_PAGE 100 (default 20), TW_MAX_PAGE 500
+        assert (
+            "Up to 100 items a page (20 by default) and 500 pages; total is the site's own count "
+            "of matching items." in summary
+        ), method
+        assert "Multi-buy deals are the Offer filter (key offer)." in summary, method
+    search = eps["search"].summary
+    assert search.startswith(
+        "Search The Works by keywords (a title, author, brand, kind of item or EAN / ISBN): "
+    )
+    assert f"Returns store, country, currency, site, query, {listing}" in search
+    assert "the answer is that category's list, with page_type category." in search
+    assert (
+        "A search that matches nothing is an empty answer (charged); a page past the last is a "
+        "charged 404." in search
+    )
+    category = eps["category"].summary
+    assert category.startswith("One The Works category (e.g. Books, Fiction Books, Jigsaw ")
+    assert f"Returns store, country, currency, site, {listing}" in category
+    assert "An unknown category, or a page past the last, is a charged 404." in category
+    product = eps["product"].summary
+    assert product.startswith("One The Works item by EAN / ISBN or link: ")
+    assert (
+        "Returns store, country, currency, site, ean, item_number, name, url, format, authors, "
+        "brand, price, rrp, was_price, saving_label, offers, in_stock, availability, "
+        "stock_label, rating, rating_count, details [{name, value}], features, breadcrumb "
+        "[{name, category, url}], category, images, notes." in product
+    )
+    assert "(e.g. 2 for £16 Jigsaw Puzzles), as shown." in product
+    assert "Review texts and stock per store are not returned." in product
+    assert "An unknown EAN is a charged 404." in product
+    stores = eps["stores"].summary
+    assert stores.startswith("The Works stores near a point (latitude and longitude, within ")
+    assert (
+        "Returns store, country, site, latitude, longitude, radius_miles, count, stores "
+        "[{store_id, name, url, address {line1, line2, city, county, postcode, country}, "
+        "latitude, longitude, distance_label, distance_miles, phone, opening_hours [{day, "
+        "hours}], special_hours}], notes." in stores
+    )
+    assert "its published phone number" in stores
+    assert "Coordinates only: a postcode is not accepted." in stores
+    assert "Stock per store is not returned." in stores
+    assert "A point with no store in range is an empty answer (charged)." in stores
+    assert tuple(eps["search"].one_of) == ()
+    assert tuple(eps["stores"].one_of) == ()
+    assert [tuple(g) for g in eps["category"].one_of] == [("category", "category_id", "url")]
+    assert [tuple(g) for g in eps["product"].one_of] == [("ean", "url")]
+
+
+def test_theworks_params(monkeypatch):
+    _theworks_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "theworks"}
+    sorts = (
+        'Optional[Literal["default", "best_selling", "new_arrivals", "a_to_z", "z_to_a", '
+        '"price_asc", "price_desc"]]'
+    )
+    listing = {"page": "Optional[int]", "per_page": "Optional[int]", "sort": sorts}
+    filters = {
+        "filters": "Optional[dict[str, Union[str, list[str]]]]",
+        "min_price": "Optional[float]",
+        "max_price": "Optional[float]",
+    }
+    want = {
+        "search": {"query": "str", **listing, "category_id": "Optional[str]", **filters},
+        "category": {
+            "category": "Optional[str]",
+            "category_id": "Optional[str]",
+            "url": "Optional[str]",
+            **listing,
+            **filters,
+        },
+        "product": {"ean": "Optional[Union[str, int]]", "url": "Optional[str]"},
+        "stores": {
+            "latitude": "float",
+            "longitude": "float",
+            "radius": "Optional[Literal[15, 30, 50, 100, 300]]",
+        },
+    }
+    required = {"search": ["query"], "stores": ["latitude", "longitude"]}
+    positional = {"category": ["category"], "product": ["ean"]}
+    assert set(want) == set(THEWORKS)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert [p.name for p in ep.params] == list(params), method
+        assert [p.name for p in ep.required_params] == required.get(method, []), method
+        assert [p.name for p in ep.positional_optional_params] == positional.get(method, [])
+    docs = {(m, p.name): p.doc for m, ep in eps.items() for p in ep.params}
+    # TW_MAX_PAGE 500, TW_MAX_PER_PAGE 100 (default 20), TW_SORTS, TW_MAX_FILTERS 5,
+    # TW_MAX_VALUES 10, prices 0 to 10000 with 2 decimals, min below max
+    for method in ("search", "category"):
+        assert docs[(method, "page")] == "1 (the default) to 500."
+        assert docs[(method, "per_page")] == "Items a page, 1 to 100 (default 20)."
+        assert docs[(method, "sort")].startswith("default (the site's own order, the default), ")
+        assert docs[(method, "filters")].endswith("up to 5 keys and 10 values a key.")
+        assert "{'brand': 'Corner Piece', 'numOfPieces': ['1000', '500']}" in docs[
+            (method, "filters")
+        ]
+        assert "0 to 10000, at most 2 decimals, below max_price." in docs[(method, "min_price")]
+        assert "0 to 10000, at most 2 decimals, above min_price." in docs[(method, "max_price")]
+    assert docs[("search", "category_id")].endswith("the search within that category.")
+    assert "up to 150 characters" in docs[("search", "query")]
+    for name in ("category", "category_id", "url"):
+        assert docs[("category", name)].endswith(
+            "Send one of category, category_id or url."
+        ), name
+    assert "toys-and-games/jigsaws" in docs[("category", "category")]
+    for name in ("ean", "url"):
+        assert docs[("product", name)].endswith("Send ean or url."), name
+    assert "items[].ean" in docs[("product", "ean")]
+    for form in ("8-digit EAN", "ISBN-10", "WKS_<EAN>"):
+        assert form in docs[("product", "ean")], form
+    assert "49 to 61" in docs[("stores", "latitude")]
+    assert "-11 to 2.5" in docs[("stores", "longitude")]
+    assert docs[("stores", "radius")].startswith("Miles: 15 (the default), 30, 50, 100 or 300")
+
+
+def test_theworks_has_its_own_namespace(monkeypatch):
+    _theworks_block_network(monkeypatch)
+    client = ScavioClient(api_key="sk_test")
+    aclient = AsyncScavioClient(api_key="sk_test")
+    assert type(client.theworks).__name__ == "_TheworksNamespace"
+    assert type(aclient.theworks).__name__ == "_AsyncTheworksNamespace"
+    for missing in ("reviews", "store", "store_stock", "stock", "suggestions", "deals", "brand"):
+        assert not hasattr(client.theworks, missing), missing
+        assert not hasattr(aclient.theworks, missing), missing
+    # `theworks` is a fresh attribute: no client method or other namespace uses the name
+    for cls in (ScavioClient, AsyncScavioClient):
+        for base in cls.__mro__:
+            assert "theworks" not in vars(base), base
+    keys = [ep.key for ep in ENDPOINTS.values() if ep.key.startswith("theworks_")]
+    assert len(keys) == len(THEWORKS)
+    for ep in ENDPOINTS.values():
+        if ep.namespace != "theworks":
+            assert not ep.path.startswith("/api/v1/theworks/"), ep.key
+
+
+THEWORKS_PRODUCT = (
+    "https://www.theworks.co.uk/p/jigsaws/teatime-trouble-1000-piece-jigsaw-puzzle/"
+    "5052089426665.html"
+)
+THEWORKS_CATEGORY = "https://www.theworks.co.uk/c/toys-and-games/jigsaws"
+THEWORKS_WIRE = [
+    ("search", ("notebook",), {}, {"query": "notebook"}),
+    (
+        "search",
+        ("notebook",),
+        {
+            "page": 2,
+            "per_page": 100,
+            "sort": "price_asc",
+            "category_id": "art-paper",
+            "filters": {"brand": "Jotz!"},
+            "min_price": 5,
+            "max_price": 9.99,
+        },
+        {
+            "query": "notebook",
+            "page": 2,
+            "per_page": 100,
+            "sort": "price_asc",
+            "category_id": "art-paper",
+            "filters": {"brand": "Jotz!"},
+            "min_price": 5,
+            "max_price": 9.99,
+        },
+    ),
+    (
+        "search",
+        ("9780241810309",),
+        {"sort": "default"},
+        {"query": "9780241810309", "sort": "default"},
+    ),
+    ("category", ("toys-and-games/jigsaws",), {}, {"category": "toys-and-games/jigsaws"}),
+    (
+        "category",
+        ("toys-and-games/jigsaws",),
+        {
+            "sort": "best_selling",
+            "page": 3,
+            "per_page": 50,
+            "filters": {
+                "brand": "Corner Piece",
+                "numOfPieces": ["1000", "500"],
+                "offer": "2 for £16 Jigsaw Puzzles",
+            },
+            "min_price": 5,
+            "max_price": 10,
+        },
+        {
+            "category": "toys-and-games/jigsaws",
+            "sort": "best_selling",
+            "page": 3,
+            "per_page": 50,
+            "filters": {
+                "brand": "Corner Piece",
+                "numOfPieces": ["1000", "500"],
+                "offer": "2 for £16 Jigsaw Puzzles",
+            },
+            "min_price": 5,
+            "max_price": 10,
+        },
+    ),
+    ("category", (), {"category_id": "fiction-books"}, {"category_id": "fiction-books"}),
+    (
+        "category",
+        (),
+        {"url": THEWORKS_CATEGORY, "sort": "new_arrivals"},
+        {"url": THEWORKS_CATEGORY, "sort": "new_arrivals"},
+    ),
+    ("product", ("5052089426665",), {}, {"ean": "5052089426665"}),
+    ("product", (9780241810309,), {}, {"ean": 9780241810309}),
+    ("product", ("12345670",), {}, {"ean": "12345670"}),
+    ("product", ("WKS_5052089426665",), {}, {"ean": "WKS_5052089426665"}),
+    ("product", (), {"url": THEWORKS_PRODUCT}, {"url": THEWORKS_PRODUCT}),
+    ("stores", (53.7997, -1.5492), {}, {"latitude": 53.7997, "longitude": -1.5492}),
+    (
+        "stores",
+        (51.5072, -0.1276),
+        {"radius": 300},
+        {"latitude": 51.5072, "longitude": -0.1276, "radius": 300},
+    ),
+]
+
+
+def test_theworks_every_endpoint_has_a_wire_case(monkeypatch):
+    _theworks_block_network(monkeypatch)
+    assert {row[0] for row in THEWORKS_WIRE} == set(THEWORKS)
+
+
+@pytest.mark.parametrize("own", [None, 10.0, 45.0, 300.0])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), THEWORKS_WIRE)
+def test_theworks_wire(method, args, kwargs, body, own, monkeypatch):
+    """Body on the wire, sync and async; the floor raises a shorter timeout, never lowers one."""
+    import asyncio
+
+    seen = _theworks_record(monkeypatch)
+    config = {} if own is None else {"timeout": own}
+    sent = max(THEWORKS_FLOOR, own) if own is not None else THEWORKS_FLOOR
+    getattr(ScavioClient(api_key="sk_test", **config).theworks, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.theworks, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/theworks/{method}", body, sent)] * 2
+
+
+def test_theworks_unknown_keyword_is_sent_as_is(monkeypatch):
+    """An unknown keyword is a wire field: the transport is patched, nothing leaves the machine."""
+    seen = _theworks_record(monkeypatch)
+    ScavioClient(api_key="sk_test").theworks.product("5052089426665", country="gb")
+    assert seen == [
+        (
+            "/api/v1/theworks/product",
+            {"ean": "5052089426665", "country": "gb"},
+            THEWORKS_FLOOR,
+        )
+    ]
+
+
+def test_theworks_signatures(monkeypatch):
+    import asyncio
+
+    _theworks_block_network(monkeypatch)
+    tw = ScavioClient(api_key="sk_test").theworks
+    with pytest.raises(TypeError):
+        tw.search()  # query is required
+    with pytest.raises(TypeError):
+        tw.search("notebook", 2)  # page is keyword-only
+    with pytest.raises(TypeError):
+        tw.category("books", "fiction-books")  # category_id is keyword-only
+    with pytest.raises(TypeError):
+        tw.product("5052089426665", THEWORKS_PRODUCT)  # url is keyword-only
+    with pytest.raises(TypeError):
+        tw.stores(53.7997)  # longitude is required
+    with pytest.raises(TypeError):
+        tw.stores(53.7997, -1.5492, 30)  # radius is keyword-only
+    with pytest.raises(ScavioError, match="category or category_id or url"):
+        tw.category()
+    with pytest.raises(ScavioError, match="category or category_id or url"):
+        tw.category(sort="price_asc", page=2)
+    with pytest.raises(ScavioError, match="ean or url"):
+        tw.product()
+    atw = AsyncScavioClient(api_key="sk_test").theworks
+    with pytest.raises(ScavioError, match="ean or url"):
+        asyncio.run(atw.product())
+    with pytest.raises(ScavioError, match="category or category_id or url"):
+        asyncio.run(atw.category())
+    names = lambda fn: [n for n in inspect.signature(fn).parameters if n != "extra"]  # noqa: E731
+    listing = ["page", "per_page", "sort"]
+    filters = ["filters", "min_price", "max_price"]
+    assert names(tw.search) == ["query", *listing, "category_id", *filters]
+    assert names(tw.category) == ["category", "category_id", "url", *listing, *filters]
+    assert names(tw.product) == ["ean", "url"]
+    assert names(tw.stores) == ["latitude", "longitude", "radius"]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_theworks_docstrings_state_the_credits(module, monkeypatch):
+    import importlib
+
+    _theworks_block_network(monkeypatch)
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_TheworksNamespace", None) or mod._AsyncTheworksNamespace
+    for method in THEWORKS:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert THEWORKS_TIME in doc, method
+    assert "in-store retailer with 500+ stores" in " ".join(cls.__doc__.split())

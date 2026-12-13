@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 330 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, SparkFun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 331 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, SparkFun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 330 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 331 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -257,6 +257,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Razer Store Products, 8 Storefronts (1 endpoint) | Yes | No | No | No |
 | OnBuy Marketplace Search, Categories, Brands and Products, UK and Ireland (4 endpoints) | Yes | No | No | No |
 | Waterstones Books Search, Categories, Products and Bookshops, UK (5 endpoints) | Yes | No | No | No |
+| The Works Search, Categories, Products and Stores, UK (4 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -18459,6 +18460,120 @@ Eve, Christmas Day (closed) and Boxing Day, with its published phone
 number. Failed calls and refused inputs are not charged; a not-found is
 charged.
 
+### 285. UK books, toys and crafts store -- The Works search, categories, products and stores
+
+The Works, the UK books, toys, games, jigsaws, stationery and crafts
+store, an in-store retailer with 500+ stores in the UK and Ireland:
+theworks.co.uk shows the range and its prices, and its product pages ask
+shoppers to check stock with their local store. Scavio fetches the
+public page on request. One market, the United Kingdom, prices in GBP,
+so the namespace takes no `country` and no `language`. `search` takes
+`query` (keywords as typed in the site's search box: a title, an author,
+a brand, a kind of item or an EAN / ISBN, e.g. `notebook`; up to 150
+characters) and `category` takes exactly one of a `category` path as the
+site's links name it (e.g. `books/fiction-books`,
+`toys-and-games/jigsaws`, `art-and-craft/art-supplies/art-paper`; a
+product's `breadcrumb` gives them), a `category_id` (e.g. `jigsaws`) or a
+category link. Both give one page of `per_page` items (1 to 100, 20 by
+default; `page` 1 to 500), `sort` `default` (the site's own order),
+`best_selling`, `new_arrivals`, `a_to_z`, `z_to_a`, `price_asc` or
+`price_desc`, narrowed by the site's own filters as `facets` gives them:
+a value whose `param` is `filters` goes in `filters` under its `key`
+(e.g. `{"brand": "Corner Piece", "numOfPieces": ["1000", "500"]}` or
+`{"offer": "2 for £16 Jigsaw Puzzles"}`; several values of one key match
+any of them; up to 5 keys and 10 values a key), a Categories value in
+`category_id` (search), a Price range as `min_price` and `max_price` in
+pounds. The answer has `page_type`, the listing's name, category path,
+id and link, the applied filters, `total` (the site's own count),
+`pages`, `count` and `has_next_page`, the site's filter panel (`facets`,
+with counts) and each item's EAN or ISBN, name, link, image, the price,
+RRP or was price and "Save" line as shown, `has_offer` (a multi-buy
+badge on the tile), the site's own in-stock flag, stars and review
+count. Where the site opens one of its categories for a keyword (e.g.
+`jigsaw`), the answer is that category's list (`page_type`
+`category`); a search that matches nothing is an empty answer (charged);
+an unknown category, or a page past the last, is a charged 404.
+`product` takes an `ean` (an EAN-13 or ISBN-13 as `items[].ean` gives
+it, an 8-digit EAN, an ISBN-10 or the item number `WKS_<EAN>`) or a
+`url` (`items[].url`) and gives the name, item number, format and
+authors for a book, brand, the price, RRP or was price and "Save" line
+as shown, the multi-buy offers the page names (e.g. 2 for £16 Jigsaw
+Puzzles), the site's in-stock flag, product status and the stock line
+shown beside it, stars and review count, the Product Information list
+(`details`: ISBN, publisher, format, pieces, sizes), `features`, the
+category trail (`breadcrumb`) and images; an unknown EAN is a charged
+404. `stores` takes a `latitude` and `longitude` (coordinates only, no
+postcode) and a `radius` of 15 (the default), 30, 50, 100 or 300 miles
+and gives the stores in order of distance as the site's store finder
+lists them: each store's id, name, link, address with postcode,
+coordinates, the distance shown (`distance_label`, and
+`distance_miles` where it is a figure), the store's own published phone
+number (`phone`), the week's opening hours and the site's lines for
+holiday dates. Prices are as shown on theworks.co.uk; the RRP, was price
+and "Save" line appear only where the site prints them and savings are
+never computed. Not offered: stock per store, a postcode store search
+and review texts. Namespace `theworks`, 4 endpoints: `search`,
+`category`, `product`, `stores`. Credits: 1 per call. Calls usually take
+1 to 8 s (the request timeout is raised to at least 45s on every
+`theworks` endpoint); a longer timeout is never lowered. The Works is a
+trademark of its owner; Scavio is not affiliated with The Works. See the
+[The Works API
+page](https://scavio.dev/theworks-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/theworks-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+theworks = client.theworks
+found = theworks.search("notebook")["data"]
+print(found["page_type"], found["total"], found["pages"], found["count"], found["has_next_page"])
+print([(f["name"], f["param"], f["key"], [(v["name"], v.get("value"), v["count"]) for v in f["values"]]) for f in found["facets"]])
+for item in found["items"]:
+    print(item["ean"], item["name"], item["price"], item["rrp"], item["was_price"], item["saving_label"])
+    print(item["has_offer"], item["in_stock"], item["rating"], item["rating_count"])
+narrowed = theworks.search("notebook", category_id="art-paper", min_price=5, max_price=10, sort="price_asc")["data"]
+print(narrowed["filters"], [i["price"] for i in narrowed["items"]])
+jigsaws = theworks.category(
+    "toys-and-games/jigsaws",
+    filters={"brand": "Corner Piece", "numOfPieces": ["1000", "500"]},
+    sort="best_selling",
+    per_page=100,
+)["data"]
+print(jigsaws["name"], jigsaws["category_id"], jigsaws["total"], jigsaws["pages"], jigsaws["count"])
+item = theworks.product("5052089426665")["data"]
+print(item["name"], item["item_number"], item["brand"], item["format"], item["authors"])
+print(item["price"], item["rrp"], item["was_price"], item["saving_label"], item["offers"])
+print(item["in_stock"], item["availability"], item["stock_label"], item["rating"], item["rating_count"])
+print(item["details"], item["features"], [step["name"] for step in item["breadcrumb"]], item["category"])
+near = theworks.stores(53.7997, -1.5492, radius=15)["data"]
+print(near["radius_miles"], near["count"])
+for store in near["stores"]:
+    print(store["store_id"], store["name"], store["address"]["postcode"], store["distance_label"], store["distance_miles"])
+    print(store["opening_hours"], store["special_hours"])
+```
+
+Captured on December 13, 2026: the search `notebook` answered 20 of
+104 items (6 pages), from £1.50 to £10.00, all 20 flagged in stock by
+the site, 2 with a was price and none with an RRP, with 2 filters
+(Categories with 16 values, e.g. Art Paper and Diaries, and Price with
+3 ranges). The category `toys-and-games/jigsaws` (Jigsaw Puzzles, id
+`jigsaws`) in the site's own order answered 20 of 243 items (13 pages),
+from £2.50 to £25.00, 13 of them with a multi-buy badge, 5 with a was
+price and one with an RRP and its "Save" line as shown, with 5 filters
+(Product Type, Number of Pieces, Offer, Brand and Price); the Offer
+filter listed 2 for £12 Jigsaw Puzzles (85) and 2 for £16 Jigsaw Puzzles
+(76). The product page of the Teatime Trouble 1000 Piece Jigsaw Puzzle
+(`ean` `5052089426665`, brand Corner Piece) showed £9.00 with a was
+price of £12.00, the offer 2 for £16 Jigsaw Puzzles, the stock line "We
+may have this product in stock at your local store", 1000 pieces,
+68 x 48cm when complete, under Toys & Games > Jigsaw Puzzles. The point
+53.7997, -1.5492 (Leeds) with `radius` 15 answered 14 stores, from
+"less than a mile" (Leeds, Merrion Centre) to 14.4 miles (Huddersfield),
+each with its published phone number and the week's opening hours.
+Failed calls and refused inputs are not charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -18830,6 +18945,7 @@ Scavio works with popular AI/LLM frameworks:
 | Razer Store (`razer`) | `product`; the Razer Store, Razer's own online store (gaming mice, keyboards, headsets, laptops, chairs and accessories): eight English storefronts, each with its own prices, currency and SKUs, `country` `us` (USD, the default), `ca` (CAD), `gb` (GBP), `eu` (EUR), `au` (AUD), `sg` (SGD), `ap` (Asia-Pacific, NZD) or `hk` (HKD), a storefront link sets it by itself, no `language`; no keyword search or category listings: look up a product by its link; prices as shown on razer.com, savings never computed; `product` by `url` (a razer.com product link, a variant's own link ending in its SKU, or its path) with an optional `sku` (`variants[].sku`) to pick another variant the page lists: `storefront`, `currency`, `requested_url`, `url`, `redirected`, product code, name, the variant's `sku`, `variant_name`, `variant_url`, `price` as shown, `was_price` (the store's regular price beside a sale price), the store's `price_range`, `in_stock`, `stock_status` (in stock, low stock, out of stock or pre-order with `preorder_ship_date` as shown), `badge` and `offer_text` as shown, selected options, category, summary, image, key features, `specs`, `delivery` options with their cost, `free_shipping`, `rating` (average only), the store's `early_access` and `vip_only` flags (member prices never returned), `options` and every variant the page lists (`variants`, `variant_count`) with its SKU, link, options, price, regular price, stock status and rating; unknown product or unlisted `sku` = charged 404; 45 s timeout floor; no keyword search, category listings, review counts or texts, stock units, member-only prices or storefronts in other languages | 1 |
 | OnBuy (`onbuy`) | `search`, `category`, `brand`, `product`; OnBuy, a UK online marketplace where business sellers list their products: two storefronts with their own listings, `country` `gb` (GBP, the default) or `ie` (EUR), an OnBuy `/gb/` or `/ie/` link sets it by itself, no `language`; prices as shown on onbuy.com, was price and saving label as the site shows them, savings never computed; `search` by `query` (up to 15 words), `category` by `slug~c<id>`, id or link, `brand` by brand page name or link: up to 60 products a page (`page` 1 to 10), `sort` `relevance` (default), `price_asc` or `price_desc`, filters sent back from `facets` (`brand_ids` up to 10, not on `brand`; `category_id`, not on `category`; `condition`, `min_price`, `max_price`, `min_rating` 2 to 5, `delivery_days` 1, 3 or 5, `hot`, `features` up to 10), with `total` and `total_label` (where the site shows "600+", `total` is null: the most the site lists for one request, not a count), `pages`, `has_next_page`, facets with counts and `price_range`; each item with product id, listing id, product code, name, brand, link, image, price, was price, saving label, condition, delivery label, stars, badges and category path; `product` by `url` or `product_id`, optional `condition` (`new` default, `refurbished`): GTIN, MPN, category path, the buy box (stock label, price, delivery, returns, cashback label, selling store with its orders figure), condition tabs with "from" figures, options, every seller the site lists for the condition (stars, reviews figure, dispatch country, warranty, returns, price, delivery, estimated delivery, total, Recommended tag) and the rating breakdown; store names that read like a person's name are withheld; empty search = charged empty page; unknown category, brand page or product = charged 404; 30 s timeout floor; no review texts, seller store pages or storefronts in other languages | 1 each |
 | Waterstones (`waterstones`) | `search`, `product`, `category`, `bookshops`, `bookshop`; Waterstones, the UK bookseller (books, stationery, games and gifts): one market, the United Kingdom, GBP, no `country` or `language`; prices as shown on waterstones.com, the RRP and "Save" line only where the site prints them, savings never computed; `search` by `query` (a title, author, subject or ISBN; up to 15 words), `category` by exactly one of a `category` path, a `collection` (e.g. `special-editions`) or a link: up to 24 items a page (`page` 1 to 100), `sort` `relevance` (search default), `bestselling` (category default), `price_asc`, `price_desc`, `rating`, `pub_date_asc` or `pub_date_desc`, filters sent back from `facets` (`format`, `category_id` and `publisher_id` on search and collections only, `facets` up to 5, `min_price` / `max_price` in whole pounds, `min_rating` 1 to 5), with `page_type`, `total` and `total_label` (where the site shows "2400 items", `total` is null: the most the site lists for one listing, not a count; a collection shows no total), `pages`, `has_next_page`, the filter panel and a category's `subcategories`; each item with ISBN, product id, title, authors, link, image, format, price, RRP, stock label and stars; an ISBN or exact title can open one item (`page_type` `product`); `product` by `isbn` (ISBN-13 / EAN-13 or ISBN-10) or `url`: title as shown, format, contributors with roles, publisher, publication date, pages, language, dimensions, weight, price, RRP, "Save" line, availability, `orderable`, stock and dispatch labels, stars and review count, subject categories, category paths, images and `other_formats_query`; `bookshops` by `location` (town, city or postcode: the 10 nearest with miles) or the A-Z directory by `page` (1 to 30): name, address, opening line and facilities; `bookshop` by `shop` or `url`: address, coordinates, facilities, opening times with special-day notes and the published phone; empty search = charged `no_results` answer; unknown ISBN, category, collection, shop or page past the last = charged 404; 60 s timeout floor; no stock per shop, author pages or review texts | 1 each |
+| The Works (`theworks`) | `search`, `category`, `product`, `stores`; The Works, the UK books, toys, games, jigsaws, stationery and crafts store, an in-store retailer with 500+ stores in the UK and Ireland (theworks.co.uk shows the range and its prices): one market, the United Kingdom, GBP, no `country` or `language`; prices as shown on theworks.co.uk, the RRP, was price and "Save" line only where the site prints them, savings never computed; `search` by `query` (a title, author, brand, kind of item or EAN / ISBN; up to 150 characters), `category` by exactly one of a `category` path, a `category_id` or a link: `per_page` 1 to 100 (default 20), `page` 1 to 500, `sort` `default` (the site's own order), `best_selling`, `new_arrivals`, `a_to_z`, `z_to_a`, `price_asc` or `price_desc`, filters sent back from `facets` (`filters` as a key to one value or a list, up to 5 keys and 10 values a key; `category_id` on search; `min_price` / `max_price` in pounds), with `page_type`, `total` (the site's own count), `pages`, `has_next_page` and the filter panel with counts; each item with EAN, name, link, image, price, RRP, was price, "Save" line, multi-buy badge, the site's in-stock flag, stars and review count; a keyword the site maps to a category answers that category (`page_type` `category`); `product` by `ean` (EAN-13 / ISBN-13, 8-digit EAN, ISBN-10 or `WKS_<EAN>`) or `url`: item number, format and authors for a book, brand, price, RRP, was price, "Save" line, named multi-buy offers, in-stock flag, product status and stock line, stars and review count, Product Information list, features, breadcrumb and images; `stores` by `latitude` and `longitude` (coordinates only) within a `radius` of 15, 30, 50, 100 or 300 miles: id, name, link, address, coordinates, distance shown, the published phone, the week's hours and holiday lines; empty search or no store in range = charged empty answer; unknown EAN, category or page past the last = charged 404; 45 s timeout floor; no stock per store, postcode store search or review texts | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -19111,6 +19227,29 @@ for field-level details.
   Prices as shown on waterstones.com; savings are never computed. The
   request timeout is raised to at least 60s on every `waterstones`
   endpoint.
+- **New namespace** (sync and async), 4 endpoints: `theworks` (The
+  Works: search, category, product, stores; 1 credit each). The Works,
+  the UK books, toys, games, jigsaws, stationery and crafts store, an
+  in-store retailer with 500+ stores in the UK and Ireland, in its one
+  market, the United Kingdom (GBP), so no `country`. `search` by
+  keywords (a title, author, brand, kind of item or EAN / ISBN) and
+  `category` by category path, id or link each give one page of up to
+  100 items (20 by default, pages 1 to 500) in the site's own order or
+  sorted by best selling, new arrivals, name or price, narrowed by
+  category, price range or the site's own filters (brand, multi-buy
+  offer, format, genre, age, pieces) sent back from `facets`, with the
+  site's total and each item's EAN, name, price and the RRP or was price
+  and "Save" line as shown, multi-buy badge, the site's in-stock flag,
+  stars and review count. `product` by EAN / ISBN, item number or link
+  gives the format and authors for a book, brand, the price, RRP or was
+  price as shown, the named multi-buy offers, the in-stock flag and
+  stock line shown, the Product Information list and the category
+  trail. `stores` gives the stores near a latitude and longitude within
+  15 to 300 miles with address, coordinates, distance shown, published
+  phone and the week's opening hours. Stock per store, a postcode store
+  search and review texts are not returned. Prices as shown on
+  theworks.co.uk; savings are never computed. The request timeout is
+  raised to at least 45s on every `theworks` endpoint.
 - No other method changed.
 
 ### Changed in 0.126.0

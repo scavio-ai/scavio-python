@@ -83014,6 +83014,276 @@ _WATERSTONES_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-13: The Works (the UK books, toys, games, jigsaws, stationery and crafts store) ======
+# From backend src/routes/theworks.ts (each OpenAPI description is the summary and each schema field description
+# the param doc; the credit sentence is the generated one), the backend The Works input module (one market: the
+# United Kingdom in GBP, country gb only, so it is left out here; search takes query (up to 150 characters, a word or a
+# number); category takes exactly one of category (a path, up to 5 segments), category_id or url (a /c/ link); page 1
+# to 500 (TW_MAX_PAGE), per_page 1 to 100 (TW_MAX_PER_PAGE, default 20); sorts TW_SORTS (default = the site's own
+# order); filters is {key: value or [values]} as facets[] gives them, at most 5 keys (TW_MAX_FILTERS) and 10 values a
+# key (TW_MAX_VALUES); min_price / max_price in pounds, 0 to 10000, at most 2 decimals, min below max; category_id
+# (a filter on search, the listing itself on category); product takes ean (EAN-13 / ISBN-13, an 8-digit EAN, an
+# ISBN-10 or the item number WKS_<EAN>) or url (both together are refused); stores takes latitude 49 to 61 and
+# longitude -11 to 2.5 (both required) and radius one of TW_RADII 15, 30, 50, 100, 300 (default 15)), the service
+# notes (prices as shown, the RRP or "Was" price and the "Save" line only where the site prints them, savings never
+# computed; The Works is an in-store retailer: the site shows the range and its prices and asks shoppers to check
+# stock with their local store; review texts and stock per store are not returned) and src/lib/credit-costs.ts: 1
+# credit per call on every endpoint. search needs query (positional); category takes category (positional),
+# category_id or url; product takes ean (positional) or url; stores needs latitude and longitude (positional). One
+# backend time const: TIME "Usually 1 to 8 s; allow 45 s." (every endpoint: floor 45 s). The module prefix is
+# _THEWORKS_ (no other name in the spec starts with it).
+
+_THEWORKS_SITE = "Scavio fetches the public page on request."
+_THEWORKS_STORE = (
+    "The Works (www.theworks.co.uk, the UK books, toys, games, stationery and crafts store), "
+    "prices in GBP."
+)
+_THEWORKS_CREDITS = "Failed calls and refused inputs are not charged; a not-found is charged."
+_THEWORKS_TIME = "Usually 1 to 8 s; allow 45 s."
+_THEWORKS_PRICES = (
+    "Prices are as shown on theworks.co.uk: the price and, where the site prints them, the RRP "
+    'or the "Was" price and its "Save" line. Savings are never computed.'
+)
+_THEWORKS_MARKET = "One market: the United Kingdom, prices in GBP."
+_THEWORKS_IN_STORE = (
+    "The Works describes itself as an in-store retailer with 500+ stores in the UK and Ireland: "
+    "theworks.co.uk shows the range and its prices, and its product pages ask shoppers to check "
+    "stock with their local store."
+)
+_THEWORKS_ITEM_FIELDS = (
+    "items [{ean, name, url, image, price, rrp, was_price, saving_label, has_offer, in_stock, "
+    "rating, rating_count}]"
+)
+_THEWORKS_LISTING_FIELDS = (
+    "page_type, name, category, category_id, url, page, per_page, sort, filters, total, pages, "
+    f"count, has_next_page, {_THEWORKS_ITEM_FIELDS}, facets [{{name, param, key, values [{{name, "
+    "value, min_price, max_price, count, selected}]}], notes"
+)
+_THEWORKS_LISTING_LIMITS = (
+    "Up to 100 items a page (20 by default) and 500 pages; total is the site's own count of "
+    "matching items."
+)
+_THEWORKS_FACETS_NOTE = (
+    "facets are the site's filter panel with its counts: a value whose param is filters goes in "
+    "filters under its key (several values of one key match any of them), one whose param is "
+    "category_id in category_id, a Price range as min_price and max_price. Multi-buy deals are "
+    "the Offer filter (key offer)."
+)
+_THEWORKS_SORTS = (
+    "default",
+    "best_selling",
+    "new_arrivals",
+    "a_to_z",
+    "z_to_a",
+    "price_asc",
+    "price_desc",
+)
+_THEWORKS_LISTING: tuple[Param, ...] = (
+    _int("page", "1 (the default) to 500."),
+    _int("per_page", "Items a page, 1 to 100 (default 20)."),
+    _lit(
+        "sort",
+        _THEWORKS_SORTS,
+        "default (the site's own order, the default), best_selling, new_arrivals, a_to_z, z_to_a, "
+        "price_asc or price_desc.",
+    ),
+)
+_THEWORKS_FILTERS: tuple[Param, ...] = (
+    Param(
+        "filters",
+        "Optional[dict[str, Union[str, list[str]]]]",
+        doc=(
+            "The site's own filters: a facets[].key (e.g. brand, numOfPieces, offer, format, "
+            "genre, interestAge) to one facets[].values[].value or a list of them, e.g. "
+            "{'brand': 'Corner Piece', 'numOfPieces': ['1000', '500']} or "
+            "{'offer': '2 for £16 Jigsaw Puzzles'}; several values of one key match any of them; "
+            "up to 5 keys and 10 values a key."
+        ),
+    ),
+    _float(
+        "min_price",
+        "Lowest price in pounds (GBP), as a Price filter range gives it "
+        "(facets[].values[].min_price); 0 to 10000, at most 2 decimals, below max_price.",
+    ),
+    _float(
+        "max_price",
+        "Highest price in pounds (GBP), as a Price filter range gives it "
+        "(facets[].values[].max_price); 0 to 10000, at most 2 decimals, above min_price.",
+    ),
+)
+
+_THEWORKS_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="theworks_search",
+        namespace="theworks",
+        method="search",
+        http="POST",
+        path="/api/v1/theworks/search",
+        summary=(
+            "Search The Works by keywords (a title, author, brand, kind of item or EAN / ISBN): "
+            "every item the results page lists with its EAN, name, price and the RRP or was price "
+            "as shown, the site's in-stock flag, stars and review count, plus the site's filters "
+            "with their counts, sorted by best selling, new arrivals, name or price, and narrowed "
+            "by category, price range or the site's other filters (brand, offer, format, age, "
+            f"pieces). {_THEWORKS_STORE} {_THEWORKS_SITE} Returns store, country, currency, site, "
+            f"query, {_THEWORKS_LISTING_FIELDS}. {_THEWORKS_PRICES} {_THEWORKS_LISTING_LIMITS} "
+            f"{_THEWORKS_FACETS_NOTE} Where the site opens one of its categories for a keyword "
+            "(e.g. jigsaw), the answer is that category's list, with page_type category. A search "
+            "that matches nothing is an empty answer (charged); a page past the last is a charged "
+            f"404. {_THEWORKS_IN_STORE} {_THEWORKS_MARKET} {_THEWORKS_TIME} {_THEWORKS_CREDITS}"
+        ),
+        params=(
+            _req(
+                "query",
+                "Keywords, as typed in the site's search box: a title, an author, a brand, a kind "
+                "of item or an EAN / ISBN (e.g. notebook; up to 150 characters).",
+            ),
+            *_THEWORKS_LISTING,
+            _str(
+                "category_id",
+                "A category id as the Categories filter gives it (facets[].values[].value, e.g. "
+                "art-paper, fiction-books): the search within that category.",
+            ),
+            *_THEWORKS_FILTERS,
+        ),
+        credits=1,
+        min_timeout=45.0,
+    ),
+    Endpoint(
+        key="theworks_category",
+        namespace="theworks",
+        method="category",
+        http="POST",
+        path="/api/v1/theworks/category",
+        summary=(
+            "One The Works category (e.g. Books, Fiction Books, Jigsaw Puzzles, Art Paper) by its "
+            "path, id or link: the items it lists with the same fields as search and the site's "
+            "filters with their counts (sub-categories, brand, multi-buy offer, format, genre, "
+            f"age, pieces, price), sorted by best selling, new arrivals, name or price. "
+            f"{_THEWORKS_STORE} {_THEWORKS_SITE} Returns store, country, currency, site, "
+            f"{_THEWORKS_LISTING_FIELDS}. {_THEWORKS_PRICES} {_THEWORKS_LISTING_LIMITS} "
+            f"{_THEWORKS_FACETS_NOTE} An unknown category, or a page past the last, is a charged "
+            f"404. {_THEWORKS_IN_STORE} {_THEWORKS_MARKET} {_THEWORKS_TIME} {_THEWORKS_CREDITS}"
+        ),
+        params=(
+            Param(
+                "category",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "A category path as the site's links name it (e.g. books, books/fiction-books, "
+                    "toys-and-games/jigsaws, art-and-craft/art-supplies/art-paper); a product's "
+                    "breadcrumb gives them. Send one of category, category_id or url."
+                ),
+            ),
+            _str(
+                "category_id",
+                "A category id as the Categories filter gives it (facets[].values[].value, e.g. "
+                "fiction-books, jigsaws). Send one of category, category_id or url.",
+            ),
+            _str(
+                "url",
+                "A The Works category link, e.g. https://www.theworks.co.uk/c/toys-and-games/jigsaws. "
+                "Send one of category, category_id or url.",
+            ),
+            *_THEWORKS_LISTING,
+            *_THEWORKS_FILTERS,
+        ),
+        one_of=(("category", "category_id", "url"),),
+        credits=1,
+        min_timeout=45.0,
+    ),
+    Endpoint(
+        key="theworks_product",
+        namespace="theworks",
+        method="product",
+        http="POST",
+        path="/api/v1/theworks/product",
+        summary=(
+            "One The Works item by EAN / ISBN or link: name, item number, format and authors for "
+            'a book, brand, the price, RRP or was price and "Save" line as shown, the multi-buy '
+            "offers the page names, the site's in-stock flag and stock line, stars and review "
+            "count, the Product Information list (ISBN, publisher, format, pieces, sizes), the "
+            f"category trail and images. {_THEWORKS_STORE} {_THEWORKS_SITE} Returns store, "
+            "country, currency, site, ean, item_number, name, url, format, authors, brand, price, "
+            "rrp, was_price, saving_label, offers, in_stock, availability, stock_label, rating, "
+            "rating_count, details [{name, value}], features, breadcrumb [{name, category, url}], "
+            f"category, images, notes. {_THEWORKS_PRICES} offers are the multi-buy deals the page "
+            "names for the item (e.g. 2 for £16 Jigsaw Puzzles), as shown. in_stock is the site's "
+            "own in-stock flag and availability the page's product status; stock_label is the line "
+            "the page shows beside it, as shown. Send a breadcrumb category to category. Review "
+            "texts and stock per store are not returned. An unknown EAN is a charged 404. "
+            f"{_THEWORKS_IN_STORE} {_THEWORKS_MARKET} {_THEWORKS_TIME} {_THEWORKS_CREDITS}"
+        ),
+        params=(
+            Param(
+                "ean",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc=(
+                    "An EAN-13 or ISBN-13 as items[].ean gives it (e.g. 5052089426665 or "
+                    "9780241810309), an 8-digit EAN, an ISBN-10 (hyphens and spaces allowed) or "
+                    "the item number WKS_<EAN>. Send ean or url."
+                ),
+            ),
+            _str(
+                "url",
+                "A The Works product link as items[].url gives it, e.g. https://www.theworks.co.uk"
+                "/p/jigsaws/teatime-trouble-1000-piece-jigsaw-puzzle/5052089426665.html. Send ean "
+                "or url.",
+            ),
+        ),
+        one_of=(("ean", "url"),),
+        credits=1,
+        min_timeout=45.0,
+    ),
+    Endpoint(
+        key="theworks_stores",
+        namespace="theworks",
+        method="stores",
+        http="POST",
+        path="/api/v1/theworks/stores",
+        summary=(
+            "The Works stores near a point (latitude and longitude, within 15 to 300 miles), in "
+            "order of distance: each store's id, name, address, coordinates, the distance the "
+            "store finder shows, its published phone number and the week's opening hours. "
+            f"{_THEWORKS_SITE} Returns store, country, site, latitude, longitude, radius_miles, "
+            "count, stores [{store_id, name, url, address {line1, line2, city, county, postcode, "
+            "country}, latitude, longitude, distance_label, distance_miles, phone, opening_hours "
+            "[{day, hours}], special_hours}], notes. distance_label is the distance as shown and "
+            "distance_miles the figure where it is one; special_hours are the site's lines for "
+            "holiday dates where it shows any. Coordinates only: a postcode is not accepted. "
+            "Stock per store is not returned. A point with no store in range is an empty answer "
+            f"(charged). {_THEWORKS_TIME} {_THEWORKS_CREDITS}"
+        ),
+        params=(
+            Param(
+                "latitude",
+                "float",
+                required=True,
+                doc=(
+                    "Latitude of the point to search from, 49 to 61 (the UK and Ireland), e.g. "
+                    "53.7997 for Leeds."
+                ),
+            ),
+            Param(
+                "longitude",
+                "float",
+                required=True,
+                doc="Longitude of the point to search from, -11 to 2.5, e.g. -1.5492 for Leeds.",
+            ),
+            _ilit(
+                "radius",
+                (15, 30, 50, 100, 300),
+                "Miles: 15 (the default), 30, 50, 100 or 300, as the site's store finder offers.",
+            ),
+        ),
+        credits=1,
+        min_timeout=45.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -100776,6 +101046,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_RAZER_ENDPOINTS,
     *_ONBUY_ENDPOINTS,
     *_WATERSTONES_ENDPOINTS,
+    *_THEWORKS_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -107903,6 +108174,7 @@ NAMESPACES: tuple[str, ...] = (
     "razer",
     "onbuy",
     "waterstones",
+    "theworks",
 )
 
 
