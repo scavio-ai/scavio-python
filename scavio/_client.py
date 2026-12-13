@@ -203,6 +203,7 @@ from ._namespaces_sync import (
     _OfferupNamespace,
     _OfficedepotNamespace,
     _OlxNamespace,
+    _OnbuyNamespace,
     _OnrunningNamespace,
     _OreillyNamespace,
     _OttoNamespace,
@@ -691,6 +692,7 @@ class ScavioClient:
         self.canakit = _CanakitNamespace(self)
         self.samsung = _SamsungNamespace(self)
         self.razer = _RazerNamespace(self)
+        self.onbuy = _OnbuyNamespace(self)
         self._extract = ExtractNamespace(self)
 
     # -- transport ---------------------------------------------------------

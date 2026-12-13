@@ -82455,6 +82455,248 @@ _RAZER_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-13: OnBuy (a UK online marketplace where business sellers list their products) ======
+# From backend src/routes/onbuy.ts (each OpenAPI description is the summary and each schema field description the
+# param doc; the credit sentence is the generated one), the backend OnBuy input module (input rules and limits: two
+# storefronts, country gb (default, GBP) or ie (EUR, its own listings), a /gb/ or /ie/ link sets it and a different
+# country beside a link is refused; search takes query (up to 150 characters and 15 words, plain words, no link);
+# category takes slug~c<id>, the id alone or a category link, never a bare department; brand takes a brand page name
+# or a brand link; page 1 to 10 (OB_MAX_PAGE) at 60 a page (OB_PER_PAGE); sorts relevance (default), price_asc,
+# price_desc (OB_SORTS); filters brand_ids (up to 10, OB_MAX_BRANDS; refused on brand), category_id (refused on
+# category), condition new or refurbished, min_price / max_price (0 to 1000000, min not above max), min_rating 2 to
+# 5, delivery_days 1, 3 or 5 (OB_DELIVERY_DAYS), hot, features (up to 10, OB_MAX_FEATURES); product takes url or
+# product_id (both together are refused) and condition new (default) or refurbished), the service notes (prices as
+# shown, was price and saving label as the site shows them, savings never computed; where the site shows "600+",
+# total is null and total_label is the text as shown, the most the site lists for one request, not a count; store
+# names that read like a person's name are withheld; review texts are not returned) and src/lib/credit-costs.ts: 1
+# credit per call on every endpoint. search needs query, category needs category, brand needs brand (each
+# positional); product takes url (positional) or product_id. One backend time const: TIME "Usually 1 to 5 s; allow
+# 30 s." (every endpoint: floor 30 s). The module prefix is _ONBUY_ (no other name in the spec starts with it).
+
+_ONBUY_SITE = "Scavio fetches the public page on request."
+_ONBUY_STORE = (
+    "OnBuy (www.onbuy.com, a UK online marketplace where business sellers list their products)."
+)
+_ONBUY_CREDITS = "Failed calls and refused inputs are not charged; a not-found is charged."
+_ONBUY_TIME = "Usually 1 to 5 s; allow 30 s."
+_ONBUY_PRICES = (
+    "Prices are as shown on onbuy.com, in GBP (or EUR with country ie). Was prices and saving "
+    "labels are returned as the site shows them; savings are never computed."
+)
+_ONBUY_MARKETS = "Storefronts: gb (the default) and ie."
+_ONBUY_LISTING_FIELDS = (
+    "Returns store, country, currency, site, query, category, category_id, brand, brand_id, "
+    "name, breadcrumb, url, page, per_page, sort, filters, total, total_label, pages, count, "
+    "has_next_page, items [{product_id, listing_id, sku, name, brand, url, image, price, "
+    "was_price, saving_label, condition, condition_label, delivery_label, free_delivery, "
+    "delivery_price, rating, badges, has_options, category_path, category_ids}], facets [{name, "
+    "param, values [{name, value, count, selected}]}], price_range, notes."
+)
+_ONBUY_LISTING_LIMITS = (
+    'Up to 60 items a page and 10 pages: where the site shows "600+" results, total is null and '
+    "total_label carries the text as shown (the most the site lists for one request, not a "
+    "count). Filters are the site's own: condition, price, stars, delivery time, Hot, brand, "
+    "category and features, each sent back from facets."
+)
+_ONBUY_COUNTRY_DOC = (
+    "gb (the United Kingdom storefront, prices in GBP, the default) or ie (the Ireland "
+    "storefront, prices in EUR, with its own listings)."
+)
+_ONBUY_COUNTRY = _lit("country", ("gb", "ie"), _ONBUY_COUNTRY_DOC)
+_ONBUY_LINK_COUNTRY = _lit(
+    "country",
+    ("gb", "ie"),
+    f"{_ONBUY_COUNTRY_DOC} An OnBuy link sets it by itself (/gb/ or /ie/).",
+)
+_ONBUY_PAGE = _int("page", "1 (the default) to 10: 60 items a page, at most 600 results.")
+_ONBUY_SORT = _lit(
+    "sort",
+    ("relevance", "price_asc", "price_desc"),
+    "relevance (the default), price_asc or price_desc.",
+)
+_ONBUY_BRAND_IDS = _str_list(
+    "brand_ids",
+    "Brand ids as the Brand facet gives them (facets[].values[].value, e.g. 4032 for Tefal), "
+    "as a list; up to 10.",
+)
+_ONBUY_CATEGORY_ID = _str_or_int(
+    "category_id",
+    "A category id as the Category facet gives it (facets[].values[].value, e.g. 2584 for "
+    "Kettles).",
+)
+_ONBUY_FILTERS: tuple[Param, ...] = (
+    _lit("condition", ("new", "refurbished"), "new or refurbished."),
+    _float("min_price", "Lowest price in the storefront's currency."),
+    _float("max_price", "Highest price in the storefront's currency."),
+    _ilit("min_rating", (2, 3, 4, 5), "2 to 5: products rated that many stars and up."),
+    _ilit(
+        "delivery_days",
+        (1, 3, 5),
+        "1 (next day), 3 (within 3 days) or 5 (within 5 days).",
+    ),
+    _bool("hot", "true: products the site tags Hot."),
+    _str_list(
+        "features",
+        "Feature values as a feature facet gives them (facets[].values[].value, e.g. 1-122 for "
+        "the colour Black), as a list; up to 10. Several are combined.",
+    ),
+)
+
+_ONBUY_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="onbuy_search",
+        namespace="onbuy",
+        method="search",
+        http="POST",
+        path="/api/v1/onbuy/search",
+        summary=(
+            "Search OnBuy by keywords: every product the results page shows with its id, OnBuy "
+            "product code, name, brand, link, image, the price, was price and saving label as "
+            "shown, condition, delivery label, stars and badges, plus the site's filters with "
+            f"their counts, sorted by relevance or price. {_ONBUY_STORE} {_ONBUY_SITE} "
+            f"{_ONBUY_LISTING_FIELDS} {_ONBUY_PRICES} {_ONBUY_LISTING_LIMITS} {_ONBUY_MARKETS} "
+            "A search that matches nothing with the chosen filters is an empty page (charged). "
+            f"{_ONBUY_TIME} {_ONBUY_CREDITS}"
+        ),
+        params=(
+            _req(
+                "query",
+                "Keywords, as typed in the site's search box (e.g. kettle; up to 150 characters "
+                "and 15 words).",
+            ),
+            _ONBUY_COUNTRY,
+            _ONBUY_PAGE,
+            _ONBUY_SORT,
+            _ONBUY_BRAND_IDS,
+            _ONBUY_CATEGORY_ID,
+            *_ONBUY_FILTERS,
+        ),
+        credits=1,
+        min_timeout=30.0,
+    ),
+    Endpoint(
+        key="onbuy_category",
+        namespace="onbuy",
+        method="category",
+        http="POST",
+        path="/api/v1/onbuy/category",
+        summary=(
+            "One OnBuy category (e.g. Kettles, Headphones, Toy Building Sets) by its id, name or "
+            "link: the products the category page shows with the same fields as search, the "
+            "site's filters with counts, sorted by relevance or price. "
+            f"{_ONBUY_STORE} {_ONBUY_SITE} {_ONBUY_LISTING_FIELDS} {_ONBUY_PRICES} "
+            f"{_ONBUY_LISTING_LIMITS} {_ONBUY_MARKETS} An unknown category is a charged 404. "
+            f"{_ONBUY_TIME} {_ONBUY_CREDITS}"
+        ),
+        params=(
+            Param(
+                "category",
+                "Union[str, int]",
+                required=True,
+                doc=(
+                    "A category as the site names it (slug~c<id>, e.g. kettles~c2584 or "
+                    "headphones~c3241), its id (e.g. 2584), or an OnBuy category link such as "
+                    "https://www.onbuy.com/gb/kettles~c2584/. A product's breadcrumb gives them."
+                ),
+            ),
+            _ONBUY_LINK_COUNTRY,
+            _ONBUY_PAGE,
+            _ONBUY_SORT,
+            _ONBUY_BRAND_IDS,
+            *_ONBUY_FILTERS,
+        ),
+        credits=1,
+        min_timeout=30.0,
+    ),
+    Endpoint(
+        key="onbuy_brand",
+        namespace="onbuy",
+        method="brand",
+        http="POST",
+        path="/api/v1/onbuy/brand",
+        summary=(
+            "One brand's page on OnBuy (e.g. Sony, LEGO, Russell Hobbs) by its name or link: the "
+            "products the brand page shows with the same fields as search, the site's filters "
+            f"with counts, sorted by relevance or price. {_ONBUY_STORE} {_ONBUY_SITE} "
+            f"{_ONBUY_LISTING_FIELDS} {_ONBUY_PRICES} {_ONBUY_LISTING_LIMITS} {_ONBUY_MARKETS} "
+            f"An unknown brand page is a charged 404. {_ONBUY_TIME} {_ONBUY_CREDITS}"
+        ),
+        params=(
+            _req(
+                "brand",
+                "A brand page name as the site's brand links give it (e.g. sony, russell-hobbs, "
+                "lego) or an OnBuy brand link such as https://www.onbuy.com/gb/brands/sony/. A "
+                "product's brand_page gives it.",
+            ),
+            _ONBUY_LINK_COUNTRY,
+            _ONBUY_PAGE,
+            _ONBUY_SORT,
+            _ONBUY_CATEGORY_ID,
+            *_ONBUY_FILTERS,
+        ),
+        credits=1,
+        min_timeout=30.0,
+    ),
+    Endpoint(
+        key="onbuy_product",
+        namespace="onbuy",
+        method="product",
+        http="POST",
+        path="/api/v1/onbuy/product",
+        summary=(
+            "One OnBuy product by its id or link: name, OnBuy product code, brand, GTIN, category "
+            "path, the buy box (condition, stock label, price, was price and saving label as "
+            "shown, delivery, cashback label, the selling store with its orders figure), the "
+            'option selectors, the condition tabs with their "from" figures, every seller the '
+            "site lists for the condition with price, delivery, estimated delivery, total, "
+            "returns, warranty, dispatch country and the store's stars, the rating breakdown, "
+            f"features and details. {_ONBUY_STORE} {_ONBUY_SITE} Returns store, country, "
+            "currency, site, product_id, sku, name, url, brand, brand_page, image, gtin, mpn, "
+            "category_path, breadcrumb [{name, url, category, category_id}], condition, "
+            "conditions [{condition, label, from_price, from_label, selected, url}], price, "
+            "was_price, saving_label, price_valid_until, stock_label, availability, "
+            "delivery_label, free_delivery, delivery_price, delivery_line, returns, "
+            "cashback_label, seller {name, store_url, name_withheld, orders_label, "
+            "professional_seller, rating}, sellers_count, offers [{listing_id, seller, "
+            "seller_rating, seller_reviews_label, professional_seller, dispatched_from, "
+            "condition, condition_notes, warranty, returns, free_returns, price, delivery_label, "
+            "free_delivery, delivery_price, delivery_estimate, total, recommended}], options "
+            "[{name, values [{value, selected, available}]}], rating {average, count, "
+            f"breakdown}}, features, details, tags, notes. {_ONBUY_PRICES} Sellers are business "
+            "stores; a store name that reads like a private person's name is not returned. "
+            f"Review texts are not returned. {_ONBUY_MARKETS} An unknown product is a charged "
+            f"404. {_ONBUY_TIME} {_ONBUY_CREDITS}"
+        ),
+        params=(
+            Param(
+                "url",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "An OnBuy product link as items[].url gives it; the link's storefront (/gb/ "
+                    "or /ie/) is used. E.g. https://www.onbuy.com/gb/p/sony-dualsense-midnight-"
+                    "black-wireless-controller-ps5~p42511267/. Send url or product_id."
+                ),
+            ),
+            _str_or_int(
+                "product_id",
+                "The product id as items[].product_id gives it (e.g. 42511267). Send url or "
+                "product_id.",
+            ),
+            _lit(
+                "condition",
+                ("new", "refurbished"),
+                "new (the default) or refurbished: the sellers of that condition.",
+            ),
+            _ONBUY_LINK_COUNTRY,
+        ),
+        one_of=(("url", "product_id"),),
+        credits=1,
+        min_timeout=30.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -100215,6 +100457,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_CANAKIT_ENDPOINTS,
     *_SAMSUNG_ENDPOINTS,
     *_RAZER_ENDPOINTS,
+    *_ONBUY_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -107340,6 +107583,7 @@ NAMESPACES: tuple[str, ...] = (
     "canakit",
     "samsung",
     "razer",
+    "onbuy",
 )
 
 

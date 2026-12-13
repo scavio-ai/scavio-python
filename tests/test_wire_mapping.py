@@ -38794,3 +38794,418 @@ def test_razer_docstrings_state_the_credits(module, monkeypatch):
     assert RAZER_TIME in doc
     assert "ProSettings" not in doc
     assert "Faker" not in doc
+
+
+# --- 2026-12-13: onbuy (OnBuy, a UK online marketplace; gb GBP or ie EUR) ---
+
+ONBUY = ("search", "category", "brand", "product")
+# The backend TIME const, one for every endpoint.
+ONBUY_TIME = "Usually 1 to 5 s; allow 30 s."
+ONBUY_FLOOR = 30.0
+
+
+def _onbuy_block_network(monkeypatch):
+    """No OnBuy test may reach the network: any request that is not expected fails."""
+
+    def no_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    async def no_async_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    monkeypatch.setattr("scavio._client.sync_request", no_network)
+    monkeypatch.setattr("scavio._async_client.async_request", no_async_network)
+
+
+def _onbuy_record(monkeypatch):
+    """Record (path, body, timeout) of every request, sync and async, without sending it."""
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    return seen
+
+
+def test_onbuy_paths_credits_timeouts(monkeypatch):
+    """Every endpoint: path, 1 credit, the 30 s timeout floor, normal retries, descriptive copy."""
+    _onbuy_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "onbuy"}
+    assert sorted(eps) == sorted(ONBUY)
+    for method, ep in eps.items():
+        assert ep.key == f"onbuy_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/onbuy/{method}", ep.key
+        # ONBUY_CREDIT_COST = 1 on every endpoint in the backend
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == ONBUY_FLOOR, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        # descriptive copy (the site's terms bar data mining): the site's own prices, labels and
+        # figures; no computed savings, no use cases, no fetching method, no partnership
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|track\w*|watch|watching|watcher\w*|notif\w*|"
+            r"monitor\w*|resale|resell\w*|flip\w*|browser|render\w*|prox(y|ies)|official|"
+            r"affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|upstream|mining|timeout|largest|"
+            r"restock\w*|drops?|lawsuits?|class action|blocked|robots?|bots?|crawl\w*|scrap\w*|"
+            r"extract\w*|savings? of|you save|hidden|junk|unfair|benchmark\w*|comparisons?|"
+            r"compar\w*|hunt\w*|vendor|xhr|script|markup|conver\w*|exchange rate|automated|"
+            r"true price|real price|reviewer names?|review text bodies|total of 600|600 results "
+            r"match\w*)\b"
+        )
+        assert not re.search(banned, text), (ep.key, re.search(banned, text))
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert (
+            "Failed calls and refused inputs are not charged; a not-found is charged."
+            in ep.summary
+        ), ep.key
+        # the generated credit sentence replaces the route's "Credits: 1 per request."
+        assert "Credits:" not in ep.summary, ep.key
+        # the backend TIME const, verbatim, once per endpoint
+        assert ep.summary.count(ONBUY_TIME) == 1, method
+        # the route's STORE, PRICES and MARKETS consts, verbatim
+        assert (
+            "OnBuy (www.onbuy.com, a UK online marketplace where business sellers list their "
+            "products)." in ep.summary
+        ), method
+        assert (
+            "Prices are as shown on onbuy.com, in GBP (or EUR with country ie). Was prices and "
+            "saving labels are returned as the site shows them; savings are never computed."
+            in ep.summary
+        ), method
+        assert "Storefronts: gb (the default) and ie." in ep.summary, method
+        params = {p.name: p for p in ep.params}
+        assert params["country"].annotation == 'Optional[Literal["gb", "ie"]]', method
+        assert params["country"].doc.startswith(
+            "gb (the United Kingdom storefront, prices in GBP, the default) or ie (the Ireland "
+            "storefront, prices in EUR, with its own listings)."
+        ), method
+        for missing in ("language", "per_page", "store_id", "zip", "seller", "reviews"):
+            assert missing not in params, (method, missing)
+    for method in ("search", "category", "brand"):
+        summary = eps[method].summary
+        assert (
+            "Returns store, country, currency, site, query, category, category_id, brand, "
+            "brand_id, name, breadcrumb, url, page, per_page, sort, filters, total, total_label, "
+            "pages, count, has_next_page, items [{product_id, listing_id, sku, name, brand, url, "
+            "image, price, was_price, saving_label, condition, condition_label, delivery_label, "
+            "free_delivery, delivery_price, rating, badges, has_options, category_path, "
+            "category_ids}], facets [{name, param, values [{name, value, count, selected}]}], "
+            "price_range, notes." in summary
+        ), method
+        # 600+ is the most the site lists for one request, never a total
+        assert (
+            'where the site shows "600+" results, total is null and total_label carries the '
+            "text as shown (the most the site lists for one request, not a count)." in summary
+        ), method
+    assert eps["search"].summary.startswith("Search OnBuy by keywords: ")
+    assert (
+        "A search that matches nothing with the chosen filters is an empty page (charged)."
+        in eps["search"].summary
+    )
+    assert eps["category"].summary.startswith("One OnBuy category (e.g. Kettles, Headphones, ")
+    assert "An unknown category is a charged 404." in eps["category"].summary
+    assert eps["brand"].summary.startswith("One brand's page on OnBuy (e.g. Sony, LEGO, ")
+    assert "An unknown brand page is a charged 404." in eps["brand"].summary
+    product = eps["product"].summary
+    assert product.startswith("One OnBuy product by its id or link: ")
+    assert (
+        "Returns store, country, currency, site, product_id, sku, name, url, brand, brand_page, "
+        "image, gtin, mpn, category_path, breadcrumb [{name, url, category, category_id}], "
+        "condition, conditions [{condition, label, from_price, from_label, selected, url}], "
+        "price, was_price, saving_label, price_valid_until, stock_label, availability, "
+        "delivery_label, free_delivery, delivery_price, delivery_line, returns, cashback_label, "
+        "seller {name, store_url, name_withheld, orders_label, professional_seller, rating}, "
+        "sellers_count, offers [{listing_id, seller, seller_rating, seller_reviews_label, "
+        "professional_seller, dispatched_from, condition, condition_notes, warranty, returns, "
+        "free_returns, price, delivery_label, free_delivery, delivery_price, delivery_estimate, "
+        "total, recommended}], options [{name, values [{value, selected, available}]}], rating "
+        "{average, count, breakdown}, features, details, tags, notes." in product
+    )
+    assert (
+        "Sellers are business stores; a store name that reads like a private person's name is "
+        "not returned." in product
+    )
+    assert "Review texts are not returned." in product
+    assert "An unknown product is a charged 404." in product
+    for method in ("search", "category", "brand"):
+        assert tuple(eps[method].one_of) == (), method
+    assert [tuple(g) for g in eps["product"].one_of] == [("url", "product_id")]
+
+
+def test_onbuy_params(monkeypatch):
+    _onbuy_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "onbuy"}
+    country = 'Optional[Literal["gb", "ie"]]'
+    listing = {
+        "country": country,
+        "page": "Optional[int]",
+        "sort": 'Optional[Literal["relevance", "price_asc", "price_desc"]]',
+    }
+    filters = {
+        "condition": 'Optional[Literal["new", "refurbished"]]',
+        "min_price": "Optional[float]",
+        "max_price": "Optional[float]",
+        "min_rating": "Optional[Literal[2, 3, 4, 5]]",
+        "delivery_days": "Optional[Literal[1, 3, 5]]",
+        "hot": "Optional[bool]",
+        "features": "Optional[list[str]]",
+    }
+    want = {
+        "search": {
+            "query": "str",
+            **listing,
+            "brand_ids": "Optional[list[str]]",
+            "category_id": "Optional[Union[str, int]]",
+            **filters,
+        },
+        # category_id is refused on category, brand_ids on brand (backend obFilters)
+        "category": {
+            "category": "Union[str, int]",
+            **listing,
+            "brand_ids": "Optional[list[str]]",
+            **filters,
+        },
+        "brand": {
+            "brand": "str",
+            **listing,
+            "category_id": "Optional[Union[str, int]]",
+            **filters,
+        },
+        "product": {
+            "url": "Optional[str]",
+            "product_id": "Optional[Union[str, int]]",
+            "condition": 'Optional[Literal["new", "refurbished"]]',
+            "country": country,
+        },
+    }
+    required = {"search": ["query"], "category": ["category"], "brand": ["brand"]}
+    positional = {"product": ["url"]}
+    assert set(want) == set(ONBUY)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert [p.name for p in ep.params] == list(params), method
+        # parameter names are the wire keys
+        assert all(p.wire_field == p.name for p in ep.params), method
+        assert [p.name for p in ep.required_params] == required.get(method, []), method
+        assert [p.name for p in ep.positional_optional_params] == positional.get(method, [])
+    docs = {(m, p.name): p.doc for m, ep in eps.items() for p in ep.params}
+    # OB_MAX_PAGE 10 at OB_PER_PAGE 60, OB_SORTS, OB_MAX_BRANDS 10, OB_MAX_FEATURES 10
+    for method in ("search", "category", "brand"):
+        assert docs[(method, "page")] == (
+            "1 (the default) to 10: 60 items a page, at most 600 results."
+        )
+        assert docs[(method, "sort")] == "relevance (the default), price_asc or price_desc."
+        assert docs[(method, "min_rating")] == "2 to 5: products rated that many stars and up."
+        assert docs[(method, "delivery_days")] == (
+            "1 (next day), 3 (within 3 days) or 5 (within 5 days)."
+        )
+        assert docs[(method, "features")].endswith("as a list; up to 10. Several are combined.")
+        assert "e.g. 1-122 for the colour Black" in docs[(method, "features")]
+    for method in ("search", "category"):
+        assert docs[(method, "brand_ids")].endswith("as a list; up to 10.")
+        assert "e.g. 4032 for Tefal" in docs[(method, "brand_ids")]
+    for method in ("search", "brand"):
+        assert "e.g. 2584 for Kettles" in docs[(method, "category_id")]
+    assert "up to 150 characters and 15 words" in docs[("search", "query")]
+    assert "kettles~c2584" in docs[("category", "category")]
+    assert "https://www.onbuy.com/gb/kettles~c2584/" in docs[("category", "category")]
+    assert "https://www.onbuy.com/gb/brands/sony/" in docs[("brand", "brand")]
+    for method in ("category", "brand", "product"):
+        assert docs[(method, "country")].endswith(
+            "An OnBuy link sets it by itself (/gb/ or /ie/)."
+        ), method
+    for name in ("url", "product_id"):
+        assert docs[("product", name)].endswith("Send url or product_id."), name
+    assert "items[].url" in docs[("product", "url")]
+    assert "items[].product_id" in docs[("product", "product_id")]
+    assert docs[("product", "condition")] == (
+        "new (the default) or refurbished: the sellers of that condition."
+    )
+
+
+def test_onbuy_has_its_own_namespace(monkeypatch):
+    _onbuy_block_network(monkeypatch)
+    client = ScavioClient(api_key="sk_test")
+    aclient = AsyncScavioClient(api_key="sk_test")
+    assert type(client.onbuy).__name__ == "_OnbuyNamespace"
+    assert type(aclient.onbuy).__name__ == "_AsyncOnbuyNamespace"
+    for missing in ("reviews", "seller", "sellers", "stores", "suggestions", "deals", "offers"):
+        assert not hasattr(client.onbuy, missing), missing
+        assert not hasattr(aclient.onbuy, missing), missing
+    # `onbuy` is a fresh attribute: no client method or other namespace uses the name
+    for cls in (ScavioClient, AsyncScavioClient):
+        for base in cls.__mro__:
+            assert "onbuy" not in vars(base), base
+    keys = [ep.key for ep in ENDPOINTS.values() if ep.key.startswith("onbuy_")]
+    assert len(keys) == len(ONBUY)
+    for ep in ENDPOINTS.values():
+        if ep.namespace != "onbuy":
+            assert not ep.path.startswith("/api/v1/onbuy/"), ep.key
+
+
+ONBUY_PRODUCT = (
+    "https://www.onbuy.com/gb/p/sony-dualsense-midnight-black-wireless-controller-ps5~p42511267/"
+)
+ONBUY_IE_CATEGORY = "https://www.onbuy.com/ie/kettles~c2584/"
+ONBUY_WIRE = [
+    ("search", ("kettle",), {}, {"query": "kettle"}),
+    (
+        "search",
+        ("kettle",),
+        {
+            "country": "gb",
+            "page": 2,
+            "sort": "price_asc",
+            "brand_ids": ["4032", "8059"],
+            "category_id": "2584",
+            "condition": "new",
+            "min_price": 20,
+            "max_price": 39.99,
+            "min_rating": 4,
+            "delivery_days": 1,
+            "hot": True,
+            "features": ["1-122"],
+        },
+        {
+            "query": "kettle",
+            "country": "gb",
+            "page": 2,
+            "sort": "price_asc",
+            "brand_ids": ["4032", "8059"],
+            "category_id": "2584",
+            "condition": "new",
+            "min_price": 20,
+            "max_price": 39.99,
+            "min_rating": 4,
+            "delivery_days": 1,
+            "hot": True,
+            "features": ["1-122"],
+        },
+    ),
+    ("search", ("kettle",), {"country": "ie"}, {"query": "kettle", "country": "ie"}),
+    ("category", ("headphones~c3241",), {}, {"category": "headphones~c3241"}),
+    (
+        "category",
+        (2584,),
+        {"sort": "price_desc", "page": 10, "brand_ids": ["871"], "condition": "refurbished"},
+        {
+            "category": 2584,
+            "sort": "price_desc",
+            "page": 10,
+            "brand_ids": ["871"],
+            "condition": "refurbished",
+        },
+    ),
+    ("category", (ONBUY_IE_CATEGORY,), {}, {"category": ONBUY_IE_CATEGORY}),
+    ("brand", ("lego",), {}, {"brand": "lego"}),
+    (
+        "brand",
+        ("russell-hobbs",),
+        {"country": "ie", "category_id": 2584, "hot": False, "min_rating": 5},
+        {
+            "brand": "russell-hobbs",
+            "country": "ie",
+            "category_id": 2584,
+            "hot": False,
+            "min_rating": 5,
+        },
+    ),
+    ("product", (ONBUY_PRODUCT,), {}, {"url": ONBUY_PRODUCT}),
+    ("product", (), {"product_id": "42511267"}, {"product_id": "42511267"}),
+    (
+        "product",
+        (),
+        {"product_id": 42511267, "condition": "refurbished", "country": "ie"},
+        {"product_id": 42511267, "condition": "refurbished", "country": "ie"},
+    ),
+]
+
+
+def test_onbuy_every_endpoint_has_a_wire_case(monkeypatch):
+    _onbuy_block_network(monkeypatch)
+    assert {row[0] for row in ONBUY_WIRE} == set(ONBUY)
+
+
+@pytest.mark.parametrize("own", [None, 10.0, 30.0, 300.0])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), ONBUY_WIRE)
+def test_onbuy_wire(method, args, kwargs, body, own, monkeypatch):
+    """Body on the wire, sync and async; the floor raises a shorter timeout, never lowers one."""
+    import asyncio
+
+    seen = _onbuy_record(monkeypatch)
+    config = {} if own is None else {"timeout": own}
+    sent = max(ONBUY_FLOOR, own) if own is not None else ONBUY_FLOOR
+    getattr(ScavioClient(api_key="sk_test", **config).onbuy, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.onbuy, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/onbuy/{method}", body, sent)] * 2
+
+
+def test_onbuy_unknown_keyword_is_sent_as_is(monkeypatch):
+    """An unknown keyword is a wire field: the transport is patched, nothing leaves the machine."""
+    seen = _onbuy_record(monkeypatch)
+    ScavioClient(api_key="sk_test").onbuy.product(ONBUY_PRODUCT, color="x")
+    assert seen == [
+        ("/api/v1/onbuy/product", {"url": ONBUY_PRODUCT, "color": "x"}, ONBUY_FLOOR)
+    ]
+
+
+def test_onbuy_signatures(monkeypatch):
+    import asyncio
+
+    _onbuy_block_network(monkeypatch)
+    ob = ScavioClient(api_key="sk_test").onbuy
+    with pytest.raises(TypeError):
+        ob.search()  # query is required
+    with pytest.raises(TypeError):
+        ob.search("kettle", "ie")  # country is keyword-only
+    with pytest.raises(TypeError):
+        ob.category()  # category is required
+    with pytest.raises(TypeError):
+        ob.brand()  # brand is required
+    with pytest.raises(TypeError):
+        ob.product(ONBUY_PRODUCT, "42511267")  # product_id is keyword-only
+    with pytest.raises(ScavioError, match="url or product_id"):
+        ob.product()
+    with pytest.raises(ScavioError, match="url or product_id"):
+        ob.product(condition="refurbished")
+    aob = AsyncScavioClient(api_key="sk_test").onbuy
+    with pytest.raises(ScavioError, match="url or product_id"):
+        asyncio.run(aob.product())
+    names = lambda fn: [n for n in inspect.signature(fn).parameters if n != "extra"]  # noqa: E731
+    tail = [
+        "condition", "min_price", "max_price", "min_rating", "delivery_days", "hot", "features"
+    ]
+    assert names(ob.search) == [
+        "query", "country", "page", "sort", "brand_ids", "category_id", *tail
+    ]
+    assert names(ob.category) == ["category", "country", "page", "sort", "brand_ids", *tail]
+    assert names(ob.brand) == ["brand", "country", "page", "sort", "category_id", *tail]
+    assert names(ob.product) == ["url", "product_id", "condition", "country"]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_onbuy_docstrings_state_the_credits(module, monkeypatch):
+    import importlib
+
+    _onbuy_block_network(monkeypatch)
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_OnbuyNamespace", None) or mod._AsyncOnbuyNamespace
+    for method in ONBUY:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert ONBUY_TIME in doc, method

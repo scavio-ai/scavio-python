@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 328 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, SparkFun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 329 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, SparkFun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 328 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 329 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -255,6 +255,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | CanaKit Categories and Products, US and Canada (2 endpoints) | Yes | No | No | No |
 | Samsung US Store Products, US (1 endpoint) | Yes | No | No | No |
 | Razer Store Products, 8 Storefronts (1 endpoint) | Yes | No | No | No |
+| OnBuy Marketplace Search, Categories, Brands and Products, UK and Ireland (4 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -18223,6 +18224,116 @@ values, Model with 2) and 7 variants (colours, editions and a mouse
 and mouse mat bundle), 6 of them in stock. Failed calls and refused
 inputs are not charged; a not-found is charged.
 
+### 283. UK marketplace -- OnBuy search, categories, brands and products
+
+OnBuy, a UK online marketplace where business sellers list their
+products. Scavio fetches the public page on request. Two storefronts,
+each with its own listings and prices: `country` `gb` (the United
+Kingdom, GBP, the default) or `ie` (Ireland, EUR); an OnBuy link from
+one of them (`/gb/` or `/ie/`) sets it by itself; no `language`.
+`search` takes `query` (keywords as typed in the site's search box,
+e.g. `kettle`; up to 150 characters and 15 words), `category` takes a
+category as the site names it (`slug~c<id>`, e.g. `kettles~c2584` or
+`headphones~c3241`), its id alone (e.g. `2584`) or a category link (a
+product's `breadcrumb` gives them), and `brand` takes a brand page name
+(e.g. `sony`, `russell-hobbs`, `lego`) or a brand link (a product's
+`brand_page` gives it). All three give one page of up to 60 products
+(`page` 1 to 10) in the site's relevance order (`sort` `relevance`, the
+default) or by `price_asc` or `price_desc`, narrowed by the site's own
+filters, each sent back from `facets[].values[].value` in the field
+named by `facets[].param`: `brand_ids` (up to 10; not on `brand`),
+`category_id` (not on `category`), `condition` (`new` or
+`refurbished`), `min_price` and `max_price` in the storefront's
+currency, `min_rating` (2 to 5 stars and up), `delivery_days` (1, 3 or
+5), `hot` (products the site tags Hot) and `features` (up to 10, e.g.
+`1-122` for the colour Black). The answer has the listing's name and
+breadcrumb, the applied `filters`, `total`, `total_label`, `pages`,
+`count` and `has_next_page`, the site's filters with their counts
+(`facets`) and its own price span (`price_range`). Where the site shows
+an exact figure, `total` is that figure; where it shows "600+", `total`
+is null and `total_label` carries the text as shown: that is the most
+the site lists for one request (10 pages of 60), not a count of
+matching products. Each item has its product id, listing id, OnBuy
+product code (`sku`), name, brand, link, image, the price, was price
+and saving label as the site shows them, condition, delivery label
+(`free_delivery`, or `delivery_price` where the site shows a charge),
+stars (`rating`; results show no review count), badges, whether it
+has options and its category path with ids. A search that matches
+nothing with the chosen filters is an empty page (charged); an unknown
+category or brand page is a charged 404. `product` takes a `url`
+(`items[].url`) or a `product_id` (`items[].product_id`), with an
+optional `condition` (`new`, the default, or `refurbished`: the
+sellers of that condition), and gives the name, product code, brand
+and brand page, GTIN, MPN, category path and breadcrumb, the buy box
+(condition, stock label, price, was price and saving label as shown,
+delivery label and line, returns, cashback label, and the selling
+store with its orders figure as shown), the condition tabs with their
+"from" figures, `options`, every seller the site lists for the
+condition (`offers`, `sellers_count`): store, the store's stars and
+reviews figure as shown, dispatch country, warranty, returns, price,
+delivery, estimated delivery, total and the site's Recommended tag,
+plus the rating average, count and breakdown by stars, features,
+details and tags. Sellers are business stores; store names that read
+like a person's name are withheld (`name_withheld`). An unknown product
+is a charged 404. Prices are as shown on onbuy.com; savings are never
+computed. Not offered: review texts, seller store pages and
+storefronts in other languages. Namespace `onbuy`, 4 endpoints:
+`search`, `category`, `brand`, `product`. Credits: 1 per call. Calls
+usually take 1 to 5 s (the request timeout is raised to at least 30s
+on every `onbuy` endpoint); a longer timeout is never lowered. OnBuy is
+a trademark of its owner; Scavio is not affiliated with OnBuy. See the
+[OnBuy API
+page](https://scavio.dev/onbuy-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/onbuy-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+onbuy = client.onbuy
+found = onbuy.search("kettle")["data"]
+print(found["total"], found["total_label"], found["pages"], found["count"], found["has_next_page"])
+print([(f["name"], f["param"], [(v["name"], v["value"], v["count"]) for v in f["values"]]) for f in found["facets"]])
+for item in found["items"]:
+    print(item["product_id"], item["sku"], item["brand"], item["name"], item["price"], item["was_price"], item["saving_label"])
+    print(item["condition"], item["delivery_label"], item["free_delivery"], item["rating"], item["badges"])
+narrowed = onbuy.search("kettle", brand_ids=["4032"], min_rating=4, delivery_days=1, sort="price_asc")["data"]
+print(narrowed["filters"], narrowed["sort"], [i["price"] for i in narrowed["items"]])
+headphones = onbuy.category("headphones~c3241", sort="price_desc", page=2)["data"]
+print(headphones["name"], headphones["breadcrumb"], headphones["price_range"], headphones["count"])
+lego = onbuy.brand("lego", category_id=2164)["data"]
+print(lego["name"], lego["brand_id"], lego["total_label"], [i["name"] for i in lego["items"]][:3])
+body = onbuy.product(product_id="42511267")["data"]
+print(body["name"], body["sku"], body["brand"], body["gtin"], body["category_path"])
+print(body["price"], body["was_price"], body["saving_label"], body["stock_label"], body["delivery_line"])
+print(body["returns"], body["cashback_label"], body["conditions"], body["sellers_count"])
+for offer in body["offers"]:
+    print(offer["seller"]["name_withheld"], offer["seller_rating"], offer["seller_reviews_label"])
+    print(offer["price"], offer["delivery_label"], offer["delivery_estimate"], offer["total"], offer["recommended"])
+print(body["rating"]["average"], body["rating"]["count"], body["rating"]["breakdown"])
+ireland = onbuy.search("kettle", country="ie")["data"]
+print(ireland["currency"], [i["price"] for i in ireland["items"]][:3])
+```
+
+Captured on December 13, 2026 on the UK storefront: the search `kettle`
+showed "600+" (`total_label`, so `total` was null and `pages` 10: the
+most the site lists for one request, not a count) and answered 60
+products from £3.36 to £162.95, 15 of them with a was price and a
+saving label, 58 with free delivery and 8 tagged Hot, with 10 filters
+(Category, Brand, Colour, Features, Material, Type, Product Rating,
+Condition, Delivery Time and Product Tags). The category
+`headphones~c3241` sorted by `price_desc` answered 60 products from
+£4,787.20 down to £499.00 with a 4-level breadcrumb and 9 filters; the
+brand page `lego` answered 60 LEGO products from £12.99 to £239.24.
+The product page of the Sony DualSense Midnight Black Wireless
+Controller PS5 (`product_id` `42511267`) showed £74.48, In stock, FREE
+Delivery, 30 days returns, a 1% cashback label, one condition tab (New
+from £74.48), 3 sellers with totals of £74.48, £74.67 and £77.62 (one
+tagged Recommended) and a rating of 5 from 24 ratings (23 five-star, 1
+four-star). Failed calls and refused inputs are not charged; a
+not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -18592,6 +18703,7 @@ Scavio works with popular AI/LLM frameworks:
 | CanaKit (`canakit`) | `category`, `product`; CanaKit's own online store (Raspberry Pi kits and boards, Arduino, electronic kits and parts): one store, www.canakit.com, no `language`; no keyword search: browse with `category`; prices as shown on canakit.com, before tax and shipping, savings never computed; `category` by path (e.g. `raspberry-pi-5`, `raspberry-pi/pi-pico`, `arduino/boards`, `accessories/cables`) or category link without a query, `country` optional (`us` only, USD): the whole category in one answer (no pages, sorting, filters or stock) with its name, `count` and category path; each item with page name (`slug`), name, link, price as shown, `price_is_from` (a "From" price), `price` null where the tile shows none, and the store's badge; a parent category (`raspberry-pi`, `arduino`, `electronic-kits`, `accessories`, `categories`) lists `subcategories` instead of products; `product` by `slug` (`items[].slug`) or `url`, `country` `us` (default, USD) or `ca` (CAD, the store's own Canadian prices): brand, SKU, price, the store's stock label where shown, `orderable`, option selector linking sibling pages, every option with name, SKU, own page where linked, price, `orderable` and the store's label (e.g. Sold Out), bullet features, category path and related items; unknown category or product = charged 404; 30 s timeout floor; no keyword search, stock units, was or sale prices, ratings and reviews, descriptions, images, Canadian prices on `category`, other countries or ordering | 1 each |
 | Samsung US Store (`samsung`) | `product`; the Samsung US Store, Samsung's own US online store (phones, tablets, watches, TVs, monitors, appliances, storage): one store, www.samsung.com/us, USD, `country` optional (`us` only), no `language`; no keyword search or category listings: look up a product by its link; prices as shown on samsung.com/us, before tax and trade-in, savings never computed; `product` by `url` (a samsung.com/us buy page or model page, or its path after `/us/`) with an optional `model_code` (`variants[].model_code`) to pick another model the page lists: `requested_url`, model `url`, `page_url`, `redirected` (an older model's link Samsung now sends to the current model answers that model), model code, name, family, `price`, `msrp`, `in_stock` (the store's flag), availability, `price_valid_until`, `badge` while shown, `delivery_estimate` text, selected options, image, key features, `rating` (value and review count), `banners` (the store's public sales banners with their dates, its own offer text, never the device price), breadcrumb, `options` and every model the page lists (`variants`, `variant_count`) with its code, link, options, price, MSRP, stock flag, badge and delivery text; unknown product or unlisted `model_code` = charged 404; 45 s timeout floor; no keyword search, category listings, review texts, stock units, trade-in values, financing figures, other countries or the business store | 1 |
 | Razer Store (`razer`) | `product`; the Razer Store, Razer's own online store (gaming mice, keyboards, headsets, laptops, chairs and accessories): eight English storefronts, each with its own prices, currency and SKUs, `country` `us` (USD, the default), `ca` (CAD), `gb` (GBP), `eu` (EUR), `au` (AUD), `sg` (SGD), `ap` (Asia-Pacific, NZD) or `hk` (HKD), a storefront link sets it by itself, no `language`; no keyword search or category listings: look up a product by its link; prices as shown on razer.com, savings never computed; `product` by `url` (a razer.com product link, a variant's own link ending in its SKU, or its path) with an optional `sku` (`variants[].sku`) to pick another variant the page lists: `storefront`, `currency`, `requested_url`, `url`, `redirected`, product code, name, the variant's `sku`, `variant_name`, `variant_url`, `price` as shown, `was_price` (the store's regular price beside a sale price), the store's `price_range`, `in_stock`, `stock_status` (in stock, low stock, out of stock or pre-order with `preorder_ship_date` as shown), `badge` and `offer_text` as shown, selected options, category, summary, image, key features, `specs`, `delivery` options with their cost, `free_shipping`, `rating` (average only), the store's `early_access` and `vip_only` flags (member prices never returned), `options` and every variant the page lists (`variants`, `variant_count`) with its SKU, link, options, price, regular price, stock status and rating; unknown product or unlisted `sku` = charged 404; 45 s timeout floor; no keyword search, category listings, review counts or texts, stock units, member-only prices or storefronts in other languages | 1 |
+| OnBuy (`onbuy`) | `search`, `category`, `brand`, `product`; OnBuy, a UK online marketplace where business sellers list their products: two storefronts with their own listings, `country` `gb` (GBP, the default) or `ie` (EUR), an OnBuy `/gb/` or `/ie/` link sets it by itself, no `language`; prices as shown on onbuy.com, was price and saving label as the site shows them, savings never computed; `search` by `query` (up to 15 words), `category` by `slug~c<id>`, id or link, `brand` by brand page name or link: up to 60 products a page (`page` 1 to 10), `sort` `relevance` (default), `price_asc` or `price_desc`, filters sent back from `facets` (`brand_ids` up to 10, not on `brand`; `category_id`, not on `category`; `condition`, `min_price`, `max_price`, `min_rating` 2 to 5, `delivery_days` 1, 3 or 5, `hot`, `features` up to 10), with `total` and `total_label` (where the site shows "600+", `total` is null: the most the site lists for one request, not a count), `pages`, `has_next_page`, facets with counts and `price_range`; each item with product id, listing id, product code, name, brand, link, image, price, was price, saving label, condition, delivery label, stars, badges and category path; `product` by `url` or `product_id`, optional `condition` (`new` default, `refurbished`): GTIN, MPN, category path, the buy box (stock label, price, delivery, returns, cashback label, selling store with its orders figure), condition tabs with "from" figures, options, every seller the site lists for the condition (stars, reviews figure, dispatch country, warranty, returns, price, delivery, estimated delivery, total, Recommended tag) and the rating breakdown; store names that read like a person's name are withheld; empty search = charged empty page; unknown category, brand page or product = charged 404; 30 s timeout floor; no review texts, seller store pages or storefronts in other languages | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -18828,6 +18940,28 @@ for field-level details.
   SKU, link, price, regular price and stock status. Prices as shown on
   razer.com; savings are never computed. The request timeout is raised
   to at least 45s on `product`.
+- **New namespace** (sync and async), 4 endpoints: `onbuy` (OnBuy:
+  search, category, brand, product; 1 credit each). OnBuy, a UK online
+  marketplace where business sellers list their products, in two
+  storefronts with their own listings: `country` `gb` (GBP, the
+  default) or `ie` (EUR); an OnBuy link from one of them sets it by
+  itself. `search` by keywords, `category` by name, id or link and
+  `brand` by brand page name or link each give one page of up to 60
+  products (pages 1 to 10) in the site's relevance order or by price,
+  narrowed by the site's own filters (brand, category, condition,
+  price, stars, delivery time, Hot and features) sent back from
+  `facets`, with the site's total, or its "600+" label as shown (the
+  most the site lists for one request, not a count), and each
+  product's price, was price and saving label as shown, condition,
+  delivery label, stars and badges. `product` by link or id, optionally
+  for the refurbished condition, gives the GTIN, category path, the buy
+  box with the selling store, the condition tabs, options, every seller
+  the site lists for the condition with price, delivery, total,
+  returns, warranty and the store's stars, and the rating breakdown.
+  Store names that read like a person's name are withheld; review texts
+  are not returned. Prices as shown on onbuy.com; savings are never
+  computed. The request timeout is raised to at least 30s on every
+  `onbuy` endpoint.
 - No other method changed.
 
 ### Changed in 0.126.0

@@ -320,6 +320,7 @@ __all__ = [
     "_AsyncCanakitNamespace",
     "_AsyncSamsungNamespace",
     "_AsyncRazerNamespace",
+    "_AsyncOnbuyNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -55105,3 +55106,147 @@ class _AsyncRazerNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("razer_product", {"url": url, "sku": sku, "country": country}, extra)
+
+class _AsyncOnbuyNamespace:
+    """OnBuy (a UK online marketplace where business sellers list their products): search, category, brand and product endpoints; one page of up to 60 products for keywords, a category or a brand page, in the site's relevance order or sorted by price, narrowed by the site's own filters (condition, price, stars, delivery time, Hot, brand, category and features), with each product's id, OnBuy product code, name, brand, link, image, price, was price and saving label as shown, condition, delivery label, stars and badges, the filters with their counts and the site's total or its "600+" label as shown (the most the site lists for one request, not a count); one product by id or link with its GTIN, category path, buy box, condition tabs, every seller the site lists for the condition with price, delivery, total, returns, warranty and the store's stars, options and the rating breakdown. Store names that read like a person's name are withheld; review texts are not returned. Storefronts gb (GBP, the default) and ie (EUR). 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: str,
+        *,
+        country: Optional[Literal["gb", "ie"]] = None,
+        page: Optional[int] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc"]] = None,
+        brand_ids: Optional[list[str]] = None,
+        category_id: Optional[Union[str, int]] = None,
+        condition: Optional[Literal["new", "refurbished"]] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        min_rating: Optional[Literal[2, 3, 4, 5]] = None,
+        delivery_days: Optional[Literal[1, 3, 5]] = None,
+        hot: Optional[bool] = None,
+        features: Optional[list[str]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search OnBuy by keywords: every product the results page shows with its id, OnBuy product code, name, brand, link, image, the price, was price and saving label as shown, condition, delivery label, stars and badges, plus the site's filters with their counts, sorted by relevance or price. OnBuy (www.onbuy.com, a UK online marketplace where business sellers list their products). Scavio fetches the public page on request. Returns store, country, currency, site, query, category, category_id, brand, brand_id, name, breadcrumb, url, page, per_page, sort, filters, total, total_label, pages, count, has_next_page, items [{product_id, listing_id, sku, name, brand, url, image, price, was_price, saving_label, condition, condition_label, delivery_label, free_delivery, delivery_price, rating, badges, has_options, category_path, category_ids}], facets [{name, param, values [{name, value, count, selected}]}], price_range, notes. Prices are as shown on onbuy.com, in GBP (or EUR with country ie). Was prices and saving labels are returned as the site shows them; savings are never computed. Up to 60 items a page and 10 pages: where the site shows "600+" results, total is null and total_label carries the text as shown (the most the site lists for one request, not a count). Filters are the site's own: condition, price, stars, delivery time, Hot, brand, category and features, each sent back from facets. Storefronts: gb (the default) and ie. A search that matches nothing with the chosen filters is an empty page (charged). Usually 1 to 5 s; allow 30 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Keywords, as typed in the site's search box (e.g. kettle; up to 150 characters and 15 words).
+            country: gb (the United Kingdom storefront, prices in GBP, the default) or ie (the Ireland storefront, prices in EUR, with its own listings).
+            page: 1 (the default) to 10: 60 items a page, at most 600 results.
+            sort: relevance (the default), price_asc or price_desc.
+            brand_ids: Brand ids as the Brand facet gives them (facets[].values[].value, e.g. 4032 for Tefal), as a list; up to 10.
+            category_id: A category id as the Category facet gives it (facets[].values[].value, e.g. 2584 for Kettles).
+            condition: new or refurbished.
+            min_price: Lowest price in the storefront's currency.
+            max_price: Highest price in the storefront's currency.
+            min_rating: 2 to 5: products rated that many stars and up.
+            delivery_days: 1 (next day), 3 (within 3 days) or 5 (within 5 days).
+            hot: true: products the site tags Hot.
+            features: Feature values as a feature facet gives them (facets[].values[].value, e.g. 1-122 for the colour Black), as a list; up to 10. Several are combined.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("onbuy_search", {"query": query, "country": country, "page": page, "sort": sort, "brand_ids": brand_ids, "category_id": category_id, "condition": condition, "min_price": min_price, "max_price": max_price, "min_rating": min_rating, "delivery_days": delivery_days, "hot": hot, "features": features}, extra)
+
+    async def category(
+        self,
+        category: Union[str, int],
+        *,
+        country: Optional[Literal["gb", "ie"]] = None,
+        page: Optional[int] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc"]] = None,
+        brand_ids: Optional[list[str]] = None,
+        condition: Optional[Literal["new", "refurbished"]] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        min_rating: Optional[Literal[2, 3, 4, 5]] = None,
+        delivery_days: Optional[Literal[1, 3, 5]] = None,
+        hot: Optional[bool] = None,
+        features: Optional[list[str]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One OnBuy category (e.g. Kettles, Headphones, Toy Building Sets) by its id, name or link: the products the category page shows with the same fields as search, the site's filters with counts, sorted by relevance or price. OnBuy (www.onbuy.com, a UK online marketplace where business sellers list their products). Scavio fetches the public page on request. Returns store, country, currency, site, query, category, category_id, brand, brand_id, name, breadcrumb, url, page, per_page, sort, filters, total, total_label, pages, count, has_next_page, items [{product_id, listing_id, sku, name, brand, url, image, price, was_price, saving_label, condition, condition_label, delivery_label, free_delivery, delivery_price, rating, badges, has_options, category_path, category_ids}], facets [{name, param, values [{name, value, count, selected}]}], price_range, notes. Prices are as shown on onbuy.com, in GBP (or EUR with country ie). Was prices and saving labels are returned as the site shows them; savings are never computed. Up to 60 items a page and 10 pages: where the site shows "600+" results, total is null and total_label carries the text as shown (the most the site lists for one request, not a count). Filters are the site's own: condition, price, stars, delivery time, Hot, brand, category and features, each sent back from facets. Storefronts: gb (the default) and ie. An unknown category is a charged 404. Usually 1 to 5 s; allow 30 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A category as the site names it (slug~c<id>, e.g. kettles~c2584 or headphones~c3241), its id (e.g. 2584), or an OnBuy category link such as https://www.onbuy.com/gb/kettles~c2584/. A product's breadcrumb gives them.
+            country: gb (the United Kingdom storefront, prices in GBP, the default) or ie (the Ireland storefront, prices in EUR, with its own listings). An OnBuy link sets it by itself (/gb/ or /ie/).
+            page: 1 (the default) to 10: 60 items a page, at most 600 results.
+            sort: relevance (the default), price_asc or price_desc.
+            brand_ids: Brand ids as the Brand facet gives them (facets[].values[].value, e.g. 4032 for Tefal), as a list; up to 10.
+            condition: new or refurbished.
+            min_price: Lowest price in the storefront's currency.
+            max_price: Highest price in the storefront's currency.
+            min_rating: 2 to 5: products rated that many stars and up.
+            delivery_days: 1 (next day), 3 (within 3 days) or 5 (within 5 days).
+            hot: true: products the site tags Hot.
+            features: Feature values as a feature facet gives them (facets[].values[].value, e.g. 1-122 for the colour Black), as a list; up to 10. Several are combined.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("onbuy_category", {"category": category, "country": country, "page": page, "sort": sort, "brand_ids": brand_ids, "condition": condition, "min_price": min_price, "max_price": max_price, "min_rating": min_rating, "delivery_days": delivery_days, "hot": hot, "features": features}, extra)
+
+    async def brand(
+        self,
+        brand: str,
+        *,
+        country: Optional[Literal["gb", "ie"]] = None,
+        page: Optional[int] = None,
+        sort: Optional[Literal["relevance", "price_asc", "price_desc"]] = None,
+        category_id: Optional[Union[str, int]] = None,
+        condition: Optional[Literal["new", "refurbished"]] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        min_rating: Optional[Literal[2, 3, 4, 5]] = None,
+        delivery_days: Optional[Literal[1, 3, 5]] = None,
+        hot: Optional[bool] = None,
+        features: Optional[list[str]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One brand's page on OnBuy (e.g. Sony, LEGO, Russell Hobbs) by its name or link: the products the brand page shows with the same fields as search, the site's filters with counts, sorted by relevance or price. OnBuy (www.onbuy.com, a UK online marketplace where business sellers list their products). Scavio fetches the public page on request. Returns store, country, currency, site, query, category, category_id, brand, brand_id, name, breadcrumb, url, page, per_page, sort, filters, total, total_label, pages, count, has_next_page, items [{product_id, listing_id, sku, name, brand, url, image, price, was_price, saving_label, condition, condition_label, delivery_label, free_delivery, delivery_price, rating, badges, has_options, category_path, category_ids}], facets [{name, param, values [{name, value, count, selected}]}], price_range, notes. Prices are as shown on onbuy.com, in GBP (or EUR with country ie). Was prices and saving labels are returned as the site shows them; savings are never computed. Up to 60 items a page and 10 pages: where the site shows "600+" results, total is null and total_label carries the text as shown (the most the site lists for one request, not a count). Filters are the site's own: condition, price, stars, delivery time, Hot, brand, category and features, each sent back from facets. Storefronts: gb (the default) and ie. An unknown brand page is a charged 404. Usually 1 to 5 s; allow 30 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            brand: A brand page name as the site's brand links give it (e.g. sony, russell-hobbs, lego) or an OnBuy brand link such as https://www.onbuy.com/gb/brands/sony/. A product's brand_page gives it.
+            country: gb (the United Kingdom storefront, prices in GBP, the default) or ie (the Ireland storefront, prices in EUR, with its own listings). An OnBuy link sets it by itself (/gb/ or /ie/).
+            page: 1 (the default) to 10: 60 items a page, at most 600 results.
+            sort: relevance (the default), price_asc or price_desc.
+            category_id: A category id as the Category facet gives it (facets[].values[].value, e.g. 2584 for Kettles).
+            condition: new or refurbished.
+            min_price: Lowest price in the storefront's currency.
+            max_price: Highest price in the storefront's currency.
+            min_rating: 2 to 5: products rated that many stars and up.
+            delivery_days: 1 (next day), 3 (within 3 days) or 5 (within 5 days).
+            hot: true: products the site tags Hot.
+            features: Feature values as a feature facet gives them (facets[].values[].value, e.g. 1-122 for the colour Black), as a list; up to 10. Several are combined.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("onbuy_brand", {"brand": brand, "country": country, "page": page, "sort": sort, "category_id": category_id, "condition": condition, "min_price": min_price, "max_price": max_price, "min_rating": min_rating, "delivery_days": delivery_days, "hot": hot, "features": features}, extra)
+
+    async def product(
+        self,
+        url: Optional[str] = None,
+        *,
+        product_id: Optional[Union[str, int]] = None,
+        condition: Optional[Literal["new", "refurbished"]] = None,
+        country: Optional[Literal["gb", "ie"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One OnBuy product by its id or link: name, OnBuy product code, brand, GTIN, category path, the buy box (condition, stock label, price, was price and saving label as shown, delivery, cashback label, the selling store with its orders figure), the option selectors, the condition tabs with their "from" figures, every seller the site lists for the condition with price, delivery, estimated delivery, total, returns, warranty, dispatch country and the store's stars, the rating breakdown, features and details. OnBuy (www.onbuy.com, a UK online marketplace where business sellers list their products). Scavio fetches the public page on request. Returns store, country, currency, site, product_id, sku, name, url, brand, brand_page, image, gtin, mpn, category_path, breadcrumb [{name, url, category, category_id}], condition, conditions [{condition, label, from_price, from_label, selected, url}], price, was_price, saving_label, price_valid_until, stock_label, availability, delivery_label, free_delivery, delivery_price, delivery_line, returns, cashback_label, seller {name, store_url, name_withheld, orders_label, professional_seller, rating}, sellers_count, offers [{listing_id, seller, seller_rating, seller_reviews_label, professional_seller, dispatched_from, condition, condition_notes, warranty, returns, free_returns, price, delivery_label, free_delivery, delivery_price, delivery_estimate, total, recommended}], options [{name, values [{value, selected, available}]}], rating {average, count, breakdown}, features, details, tags, notes. Prices are as shown on onbuy.com, in GBP (or EUR with country ie). Was prices and saving labels are returned as the site shows them; savings are never computed. Sellers are business stores; a store name that reads like a private person's name is not returned. Review texts are not returned. Storefronts: gb (the default) and ie. An unknown product is a charged 404. Usually 1 to 5 s; allow 30 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: An OnBuy product link as items[].url gives it; the link's storefront (/gb/ or /ie/) is used. E.g. https://www.onbuy.com/gb/p/sony-dualsense-midnight-black-wireless-controller-ps5~p42511267/. Send url or product_id.
+            product_id: The product id as items[].product_id gives it (e.g. 42511267). Send url or product_id.
+            condition: new (the default) or refurbished: the sellers of that condition.
+            country: gb (the United Kingdom storefront, prices in GBP, the default) or ie (the Ireland storefront, prices in EUR, with its own listings). An OnBuy link sets it by itself (/gb/ or /ie/).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("onbuy_product", {"url": url, "product_id": product_id, "condition": condition, "country": country}, extra)
