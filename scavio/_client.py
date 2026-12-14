@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from typing import Any, Optional, Sequence
 
+from ._batch import BatchNamespace
 from ._exceptions import ScavioError
 from ._extract import ExtractNamespace
 from ._http import BASE_URL, DEFAULT_TIMEOUT, _resolve_api_key, sync_request
@@ -706,6 +707,8 @@ class ScavioClient:
         self.costway = _CostwayNamespace(self)
         self.overstock = _OverstockNamespace(self)
         self._extract = ExtractNamespace(self)
+        # Batch API: any data endpoint as one background job (_batch.py).
+        self._batch = BatchNamespace(self)
 
     # -- transport ---------------------------------------------------------
 
@@ -779,6 +782,16 @@ class ScavioClient:
     def search(self, query: str, **extra: Any) -> dict[str, Any]:
         """Shortcut for :meth:`google.search` (Google SERP via /api/v2/google)."""
         return self.google.search(query, **extra)
+
+    @property
+    def batch(self) -> BatchNamespace:
+        """The Batch API: many calls to any data endpoint as one background job.
+
+        ``create`` (requests and/or a matrix), ``get`` (progress + paged items),
+        ``wait``, ``results`` (streamed JSON lines), ``cancel`` and ``list``.
+        Each item is billed like the single call; failed items are free.
+        """
+        return self._batch
 
     @property
     def extract(self) -> ExtractNamespace:

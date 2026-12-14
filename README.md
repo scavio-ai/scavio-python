@@ -933,6 +933,52 @@ def scavio_webhook():
 missing, malformed, tampered or stale (older than `tolerance` seconds)
 signature, and compares in constant time.
 
+### 17c. Batch Any Endpoint -- `batch.create / wait / results / get / cancel / list`
+
+Run thousands of calls to any data endpoint as one background job instead of
+looping requests yourself: a list of `requests`, a `matrix` (one item per
+combination of values, e.g. every product at every store), or both. Each item
+is billed exactly like the single call when it runs; failed and skipped items,
+creating, polling, downloading and cancelling are free. Results are kept 7 days.
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+
+# 3 products x 2 stores = 6 items, one job
+batch = client.batch.create(
+    matrix={
+        "endpoint": "/api/v1/walmart/product",
+        "body": {"delivery_zip": "72712"},
+        "expand": {
+            "product_id": ["13544111159", "15714556693", "19974261469"],
+            "store_id": ["100", "5260"],
+        },
+    },
+    webhook_url="https://example.com/scavio-webhook",  # optional
+)
+batch_id = batch["data"]["id"]
+print(batch["data"]["items"], batch["data"]["estimated_credits"])
+
+client.batch.wait(batch_id)                      # polls until nothing is queued or running
+for item in client.batch.results(batch_id):      # streamed JSON lines, input order
+    print(item["index"], item["status"], item["credits_used"], item["response"])
+
+# Or page yourself, and filter by item status
+page = client.batch.get(batch_id, status="failed", include_response=False, limit=100)
+client.batch.cancel(batch_id)                    # 409 once finished
+client.batch.list()                              # your 50 most recent batches
+```
+
+Items per batch: Free 25, PAYG 2,000, Hobby 1,000, Project 2,000, Bootstrap
+5,000, Startup and above 10,000. A batch runs at your plan's concurrency minus
+one, so your live calls keep a slot. Mix endpoints freely in `requests`; Extract,
+crawl, company enrich and the geo-grid cannot be batched. Every create carries an
+`Idempotency-Key` (pass `idempotency_key=` or one is generated per call), and
+the completion webhook uses the same signed envelope as crawl jobs
+(`scavio.verify_webhook`). Docs: https://scavio.dev/docs/batch
+
 ### 18. eBay Price Research -- Sold Listings, Not Asking Prices
 
 Live listings tell you what sellers *want*. `sold=True` searches completed
