@@ -968,6 +968,7 @@ class _AsyncWalmartNamespace:
         max_price: Optional[float] = None,
         fulfillment_speed: Optional[Literal["today", "tomorrow"]] = None,
         fulfillment_type: Optional[Literal["in_store"]] = None,
+        sold_by_walmart: Optional[bool] = None,
         delivery_zip: Optional[str] = None,
         store_id: Optional[Union[str, int]] = None,
         **extra: Any,
@@ -989,11 +990,12 @@ class _AsyncWalmartNamespace:
             max_price: Maximum price filter in the marketplace's own currency; decimals allowed (e.g. 199.5).
             fulfillment_speed: Only items deliverable today, or by tomorrow. '2_days' and 'anytime' are not accepted - for anytime, omit this parameter.
             fulfillment_type: Set to 'in_store' to return only items available for in-store pickup.
+            sold_by_walmart: True: only items sold by Walmart itself, no marketplace sellers (Walmart's own 'Retailer: Walmart' filter). walmart.com and walmart.ca only; 'com.mx' answers 400.
             delivery_zip: Shopper's postal code for store targeting: a 5-digit US ZIP, or a Canadian postal code (e.g. 'M5V 2T6') with domain 'ca'. Must be passed together with store_id.
             store_id: Walmart store to price and stock against, from walmart.stores() on the same domain (e.g. '1389'). Must be passed together with delivery_zip; the store used is echoed in data.location. Store-targeted calls cost 2 credits and take 10-60 seconds.
             extra: Additional wire parameters passed through verbatim.
         """
-        return await self._client._call("walmart_search", {"query": query, "domain": domain, "page": page, "start_page": start_page, "sort_by": sort_by, "min_price": min_price, "max_price": max_price, "fulfillment_speed": fulfillment_speed, "fulfillment_type": fulfillment_type, "delivery_zip": delivery_zip, "store_id": store_id}, extra)
+        return await self._client._call("walmart_search", {"query": query, "domain": domain, "page": page, "start_page": start_page, "sort_by": sort_by, "min_price": min_price, "max_price": max_price, "fulfillment_speed": fulfillment_speed, "fulfillment_type": fulfillment_type, "sold_by_walmart": sold_by_walmart, "delivery_zip": delivery_zip, "store_id": store_id}, extra)
 
     async def product(
         self,
@@ -1068,6 +1070,7 @@ class _AsyncWalmartNamespace:
         min_price: Optional[float] = None,
         max_price: Optional[float] = None,
         fulfillment_speed: Optional[Literal["today", "tomorrow"]] = None,
+        sold_by_walmart: Optional[bool] = None,
         **extra: Any,
     ) -> dict[str, Any]:
         """Products within a Walmart category, in the same product shape as search. Costs 1 credit on domain 'com' or 'ca' and 2 credits on 'com.mx'; `limit` trims the response after fetching and never reduces the cost.
@@ -1085,9 +1088,10 @@ class _AsyncWalmartNamespace:
             min_price: Minimum price filter in the marketplace's own currency; decimals allowed (e.g. 19.99).
             max_price: Maximum price filter in the marketplace's own currency; decimals allowed (e.g. 199.5).
             fulfillment_speed: Only items deliverable today, or by tomorrow. '2_days' and 'anytime' are not accepted - for anytime, omit this parameter.
+            sold_by_walmart: True: only items sold by Walmart itself, no marketplace sellers (Walmart's own 'Retailer: Walmart' filter). walmart.com and walmart.ca only; 'com.mx' answers 400.
             extra: Additional wire parameters passed through verbatim.
         """
-        return await self._client._call("walmart_category", {"category_id": category_id, "domain": domain, "page": page, "limit": limit, "sort_by": sort_by, "min_price": min_price, "max_price": max_price, "fulfillment_speed": fulfillment_speed}, extra)
+        return await self._client._call("walmart_category", {"category_id": category_id, "domain": domain, "page": page, "limit": limit, "sort_by": sort_by, "min_price": min_price, "max_price": max_price, "fulfillment_speed": fulfillment_speed, "sold_by_walmart": sold_by_walmart}, extra)
 
     async def offers(
         self,
@@ -5767,8 +5771,8 @@ class _AsyncCostcoNamespace:
         included and does not count toward the 10). Returns the API response as a dict.
 
         Args:
-            item_id: Costco item number or product id, or a costco.com product URL.
-            item_ids: Up to 20 item numbers / product ids in one call.
+            item_id: Costco item number, product id or product URL (costco.com / costco.ca). A product id or URL is priced per variant item number; each row then carries product_id.
+            item_ids: Up to 20 item numbers / product ids / product URLs in one call.
             warehouse_ids: Required. Costco warehouse numbers to price (1-10, e.g. ['1062', '1107']), from warehouses(). The online price is always included.
             country: costco.com ('us', default) or costco.ca ('ca').
             extra: Additional wire parameters passed through verbatim.

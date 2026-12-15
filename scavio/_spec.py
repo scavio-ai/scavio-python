@@ -86150,6 +86150,11 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
                 ("in_store",),
                 "Set to 'in_store' to return only items available for in-store pickup.",
             ),
+            _bool(
+                "sold_by_walmart",
+                "True: only items sold by Walmart itself, no marketplace sellers (Walmart's own "
+                "'Retailer: Walmart' filter). walmart.com and walmart.ca only; 'com.mx' answers 400.",
+            ),
             _str(
                 "delivery_zip",
                 "Shopper's postal code for store targeting: a 5-digit US ZIP, or a Canadian "
@@ -86325,6 +86330,11 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
                 ("today", "tomorrow"),
                 "Only items deliverable today, or by tomorrow. '2_days' and 'anytime' are not "
                 "accepted - for anytime, omit this parameter.",
+            ),
+            _bool(
+                "sold_by_walmart",
+                "True: only items sold by Walmart itself, no marketplace sellers (Walmart's own "
+                "'Retailer: Walmart' filter). walmart.com and walmart.ca only; 'com.mx' answers 400.",
             ),
         ),
         credits=1,
@@ -89665,8 +89675,12 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
             "code. Pass item_id or item_ids."
         ),
         params=(
-            _str("item_id", "Costco item number or product id, or a costco.com product URL."),
-            _str_list("item_ids", "Up to 20 item numbers / product ids in one call."),
+            _str(
+                "item_id",
+                "Costco item number, product id or product URL (costco.com / costco.ca). A product "
+                "id or URL is priced per variant item number; each row then carries product_id.",
+            ),
+            _str_list("item_ids", "Up to 20 item numbers / product ids / product URLs in one call."),
             # Required, but keyword-only: a positional list here would let
             # prices("1492456") silently send an item number as warehouse_ids.
             # The one-member one_of group enforces it client-side.
