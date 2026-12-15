@@ -230,8 +230,9 @@ _HDCA_LISTING = (
     ),
     _str_or_list(
         "deals",
-        "Home Depot Canada only: 'special_buy', 'new_lower_price', 'savings' (one or a list): "
-        "the site's Special Offers filter. With no query, every product with that offer.",
+        "Home Depot Canada only: 'special_buy', 'new_lower_price', 'savings', 'clearance' (one or a "
+        "list): the site's Special Offers filter. With no query, every product with that offer, "
+        "priced at store_id.",
     ),
     _bool("include_facets", "Home Depot Canada only: also return facets to filter on."),
     _HDCA_LANGUAGE,
@@ -84534,6 +84535,8 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
             _AMAZON_DOMAIN,
             _int("page", "Results page, 1-based. One page per call, 1 credit each."),
             _int("start_page", "Deprecated alias for page."),
+            _float("min_price", "Keep products priced at or above this, in the marketplace currency. Filters the returned page: same credit, the page can come back shorter."),
+            _float("max_price", "Keep products priced at or below this, in the marketplace currency. Filters the returned page."),
         ),
     ),
     Endpoint(
@@ -84563,6 +84566,9 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
             _req("asin", "Amazon ASIN (e.g. 'B09XS7JWHH').", wire="query"),
             _AMAZON_COUNTRY,
             _AMAZON_DOMAIN,
+            _str("seller", "'amazon' keeps offers sold by Amazon itself (not Amazon Resale); any other value keeps the seller with that exact name or seller_id, case ignored."),
+            _float("min_price", "Keep offers priced at or above this, in the marketplace currency. Filters the returned offers: same credit."),
+            _float("max_price", "Keep offers priced at or below this, in the marketplace currency. Filters the returned offers: same credit."),
         ),
     ),
     Endpoint(
@@ -89687,7 +89693,8 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
             _str_list(
                 "warehouse_ids",
                 "Required. Costco warehouse numbers to price (1-10, e.g. ['1062', '1107']), "
-                "from warehouses(). The online price is always included.",
+                "from warehouses(). Canadian Business Centres (e.g. '595', '1740') price at their own "
+                "shelf price. The online price is always included.",
             ),
             _COSTCO_NA_COUNTRY,
         ),

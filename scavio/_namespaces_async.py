@@ -885,6 +885,8 @@ class _AsyncAmazonNamespace:
         domain: Optional[str] = None,
         page: Optional[int] = None,
         start_page: Optional[int] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
         **extra: Any,
     ) -> dict[str, Any]:
         """Search Amazon product listings.
@@ -897,9 +899,11 @@ class _AsyncAmazonNamespace:
             domain: Deprecated: Amazon domain suffix ('com', 'co.uk'). Use country instead.
             page: Results page, 1-based. One page per call, 1 credit each.
             start_page: Deprecated alias for page.
+            min_price: Keep products priced at or above this, in the marketplace currency. Filters the returned page: same credit, the page can come back shorter.
+            max_price: Keep products priced at or below this, in the marketplace currency. Filters the returned page.
             extra: Additional wire parameters passed through verbatim.
         """
-        return await self._client._call("amazon_search", {"query": query, "country": country, "domain": domain, "page": page, "start_page": start_page}, extra)
+        return await self._client._call("amazon_search", {"query": query, "country": country, "domain": domain, "page": page, "start_page": start_page, "min_price": min_price, "max_price": max_price}, extra)
 
     async def product(
         self,
@@ -927,6 +931,9 @@ class _AsyncAmazonNamespace:
         *,
         country: Optional[str] = None,
         domain: Optional[str] = None,
+        seller: Optional[str] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
         **extra: Any,
     ) -> dict[str, Any]:
         """Every seller offer for an Amazon ASIN: price, seller, condition, shipping, and which offer holds the buy box. Page 1 only.
@@ -937,9 +944,12 @@ class _AsyncAmazonNamespace:
             asin: Amazon ASIN (e.g. 'B09XS7JWHH').
             country: Marketplace country code (ISO 3166-1 alpha-2, e.g. 'us', 'gb', 'de'). Defaults to 'us'.
             domain: Deprecated: Amazon domain suffix ('com', 'co.uk'). Use country instead.
+            seller: 'amazon' keeps offers sold by Amazon itself (not Amazon Resale); any other value keeps the seller with that exact name or seller_id, case ignored.
+            min_price: Keep offers priced at or above this, in the marketplace currency. Filters the returned offers: same credit.
+            max_price: Keep offers priced at or below this, in the marketplace currency. Filters the returned offers: same credit.
             extra: Additional wire parameters passed through verbatim.
         """
-        return await self._client._call("amazon_offers", {"asin": asin, "country": country, "domain": domain}, extra)
+        return await self._client._call("amazon_offers", {"asin": asin, "country": country, "domain": domain, "seller": seller, "min_price": min_price, "max_price": max_price}, extra)
 
     async def options(
         self,
@@ -3915,7 +3925,7 @@ class _AsyncHomeDepotNamespace:
             store_id: Home Depot Canada only: the store number whose price and units to read (e.g. '7080'). Without it the site prices at its default store 7274; data.store says which.
             page_size: Home Depot Canada only: products per page, 1-40 (default 40).
             filters: Home Depot Canada only: up to 10 facet filters [{'facet': ..., 'value': ...}], value = facets[].values[].value from a call with include_facets, e.g. [{'facet': 'manufacturerName', 'value': '9wh'}].
-            deals: Home Depot Canada only: 'special_buy', 'new_lower_price', 'savings' (one or a list): the site's Special Offers filter. With no query, every product with that offer.
+            deals: Home Depot Canada only: 'special_buy', 'new_lower_price', 'savings', 'clearance' (one or a list): the site's Special Offers filter. With no query, every product with that offer, priced at store_id.
             include_facets: Home Depot Canada only: also return facets to filter on.
             language: Home Depot Canada only: 'en' (default) or 'fr'. Ids and CAD prices are the same; names, links and facets are in that language.
             extra: Additional wire parameters passed through verbatim.
@@ -4075,7 +4085,7 @@ class _AsyncHomeDepotNamespace:
             store_id: Home Depot Canada only: the store number whose price and units to read (e.g. '7080'). Without it the site prices at its default store 7274; data.store says which.
             page_size: Home Depot Canada only: products per page, 1-40 (default 40).
             filters: Home Depot Canada only: up to 10 facet filters [{'facet': ..., 'value': ...}], value = facets[].values[].value from a call with include_facets, e.g. [{'facet': 'manufacturerName', 'value': '9wh'}].
-            deals: Home Depot Canada only: 'special_buy', 'new_lower_price', 'savings' (one or a list): the site's Special Offers filter. With no query, every product with that offer.
+            deals: Home Depot Canada only: 'special_buy', 'new_lower_price', 'savings', 'clearance' (one or a list): the site's Special Offers filter. With no query, every product with that offer, priced at store_id.
             include_facets: Home Depot Canada only: also return facets to filter on.
             language: Home Depot Canada only: 'en' (default) or 'fr'. Ids and CAD prices are the same; names, links and facets are in that language.
             extra: Additional wire parameters passed through verbatim.
@@ -5773,7 +5783,7 @@ class _AsyncCostcoNamespace:
         Args:
             item_id: Costco item number, product id or product URL (costco.com / costco.ca). A product id or URL is priced per variant item number; each row then carries product_id.
             item_ids: Up to 20 item numbers / product ids / product URLs in one call.
-            warehouse_ids: Required. Costco warehouse numbers to price (1-10, e.g. ['1062', '1107']), from warehouses(). The online price is always included.
+            warehouse_ids: Required. Costco warehouse numbers to price (1-10, e.g. ['1062', '1107']), from warehouses(). Canadian Business Centres (e.g. '595', '1740') price at their own shelf price. The online price is always included.
             country: costco.com ('us', default) or costco.ca ('ca').
             extra: Additional wire parameters passed through verbatim.
         """
