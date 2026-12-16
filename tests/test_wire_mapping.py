@@ -614,6 +614,7 @@ BODY_PRICED = {"walmart", "threads", "kuaishou", "instagram", "zara", "_core"}
 # Namespaces priced per endpoint: only these keys scale with the body
 # (warehouse count, or country "ca"); the rest of the namespace is flat.
 BODY_PRICED_KEYS = {
+    "alibaba1688_product",
     "costco_product",
     "costco_prices",
     "costco_availability",
@@ -12968,7 +12969,9 @@ def test_batch11_1202_paths_credits_timeouts(namespace):
         assert ep.key == f"{namespace}_{method}", ep.key
         assert ep.http == "POST", ep.key
         assert ep.path == f"/api/v1/{base}/{segment}", ep.key
-        assert ep.credits == 1 and ep.credits_note is None, ep.key
+        assert ep.credits == 1, ep.key
+        note = "2 credits with premium=True." if ep.key == "alibaba1688_product" else None
+        assert ep.credits_note == note, ep.key
         assert ep.min_timeout == floor, ep.key
         assert tuple(tuple(g) for g in ep.one_of) == BATCH11_1202_ONE_OF.get(ep.key, ()), ep.key
         assert all(p.doc for p in ep.params), ep.key
@@ -12999,6 +13002,7 @@ def test_batch11_1202_required_params_and_notes():
     assert [p.name for p in cn["search"].required_params] == ["query"]
     for ep in cn.values():
         assert "verification step" in ep.summary and "not charged" in ep.summary, ep.key
+        assert ("premium" in {p.name for p in ep.params}) == (ep.method == "product"), ep.key
     assert "no star per review" in cn["product_reviews"].summary
     assert "Taobao" in cn["search"].summary
     mc = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "mercato"}

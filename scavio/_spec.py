@@ -49787,11 +49787,21 @@ _CN1688_ENDPOINTS: tuple[Endpoint, ...] = (
             "delivery_promise, delivery_days, free_shipping, fee_rule}, services [{name, "
             "description}], promotions, images, video, supplier {company_name, type (factory or "
             "default), factory, service_score, repeat_rate_3m}. An offer id 1688.com does not "
-            "have is a charged 404. " + _CN1688_CREDITS
+            "have is a charged 404. " + _CN1688_CREDITS + " After a 502 the request can be resent "
+            "with premium=True, which is more reliable and costs 2 credits."
         ),
-        params=(_CN1688_OFFER_ID, _CN1688_URL),
+        params=(
+            _CN1688_OFFER_ID,
+            _CN1688_URL,
+            _bool(
+                "premium",
+                "True: fetch the offer with higher reliability for 2 credits instead of 1 (default "
+                "False). Use it to resend a request that failed with a 502.",
+            ),
+        ),
         one_of=(("offer_id", "url"),),
         credits=1,
+        credits_note="2 credits with premium=True.",
         min_timeout=180.0,
     ),
     Endpoint(

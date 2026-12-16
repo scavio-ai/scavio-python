@@ -9653,8 +9653,10 @@ verification step, the call fails with a 502 and is not charged. Not covered:
 shop pages, full review history, Taobao and Tmall, search suggestions and the
 category tree. Namespace `alibaba1688` (a Python name cannot start with a
 digit; the API path stays `/api/v1/1688/...`), 3 endpoints: `search`,
-`product`, `product_reviews`. Credits: 1 per call. The request timeout is
-raised to at least 180s. See the [1688.com API
+`product`, `product_reviews`. Credits: 1 per call. If a product request fails
+with a 502, you can resend it with `premium=True`, which is more reliable and
+costs 2 credits (0.128.2). The request timeout is raised to at least 180s. See
+the [1688.com API
 page](https://scavio.dev/1688-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
 and the
 [docs](https://scavio.dev/docs/1688-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).

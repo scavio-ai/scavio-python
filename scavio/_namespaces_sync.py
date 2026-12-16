@@ -39775,18 +39775,20 @@ class _Alibaba1688Namespace:
         offer_id: Optional[Union[str, int]] = None,
         *,
         url: Optional[str] = None,
+        premium: Optional[bool] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """One 1688.com offer by id or link, in Chinese with prices in CNY. 1688.com, Alibaba's China domestic wholesale marketplace, where factories sell in bulk in CNY. Scavio fetches the public page on request. Returns offer_id, url, title, category_id, currency, unit, price_visible, price_hidden_reason (private_price when the supplier shows prices to approved buyers; every price is then null), price_type (quantity_breaks or per_sku), price_min, price_max, price_breaks [{min_quantity, max_quantity, price}] (the unit price per order-quantity band), moq, total_stock, sold {text, period, count}, rating {good_rate, goods_grade, tags [{name, count}], impressions [{name, count}]}, sku_dimensions [{name, values [{name, image}]}], sku_count, skus [{sku_id, spec [{name, value}], spec_text, price, discount_price (null where the offer prices by quantity breaks), stock, sold}], specs [{name, value}], pack {unit_weight_kg, per_sku [{sku_id, spec_values, weight_g, length_cm, width_cm, height_cm, volume_cm3}]}, shipping {ships_from, ships_from_division_code, delivery_promise, delivery_days, free_shipping, fee_rule}, services [{name, description}], promotions, images, video, supplier {company_name, type (factory or default), factory, service_score, repeat_rate_3m}. An offer id 1688.com does not have is a charged 404. 1 credit. When 1688.com asks for a verification step the call fails with a 502 and is not charged (try again later); failed calls and refused inputs are not charged either; a not-found is charged.
+        """One 1688.com offer by id or link, in Chinese with prices in CNY. 1688.com, Alibaba's China domestic wholesale marketplace, where factories sell in bulk in CNY. Scavio fetches the public page on request. Returns offer_id, url, title, category_id, currency, unit, price_visible, price_hidden_reason (private_price when the supplier shows prices to approved buyers; every price is then null), price_type (quantity_breaks or per_sku), price_min, price_max, price_breaks [{min_quantity, max_quantity, price}] (the unit price per order-quantity band), moq, total_stock, sold {text, period, count}, rating {good_rate, goods_grade, tags [{name, count}], impressions [{name, count}]}, sku_dimensions [{name, values [{name, image}]}], sku_count, skus [{sku_id, spec [{name, value}], spec_text, price, discount_price (null where the offer prices by quantity breaks), stock, sold}], specs [{name, value}], pack {unit_weight_kg, per_sku [{sku_id, spec_values, weight_g, length_cm, width_cm, height_cm, volume_cm3}]}, shipping {ships_from, ships_from_division_code, delivery_promise, delivery_days, free_shipping, fee_rule}, services [{name, description}], promotions, images, video, supplier {company_name, type (factory or default), factory, service_score, repeat_rate_3m}. An offer id 1688.com does not have is a charged 404. 1 credit. When 1688.com asks for a verification step the call fails with a 502 and is not charged (try again later); failed calls and refused inputs are not charged either; a not-found is charged. After a 502 the request can be resent with premium=True, which is more reliable and costs 2 credits.
 
-        Costs 1 credit. Returns the API response as a dict.
+        2 credits with premium=True. Returns the API response as a dict.
 
         Args:
             offer_id: 1688.com offer id (items[].product_id from search, 6 to 15 digits, e.g. 844959449618). Send offer_id or url.
             url: Or a 1688.com offer link (https://detail.1688.com/offer/<id>.html).
+            premium: True: fetch the offer with higher reliability for 2 credits instead of 1 (default False). Use it to resend a request that failed with a 502.
             extra: Additional wire parameters passed through verbatim.
         """
-        return self._client._call("alibaba1688_product", {"offer_id": offer_id, "url": url}, extra)
+        return self._client._call("alibaba1688_product", {"offer_id": offer_id, "url": url, "premium": premium}, extra)
 
     def product_reviews(
         self,
