@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 335 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, SparkFun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 336 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, SparkFun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Kleinanzeigen, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 335 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 336 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -262,6 +262,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | HMV Music, Film and Pop Culture Search, Listings and Products, UK (3 endpoints) | Yes | No | No | No |
 | Costway Home and Furniture Search and Products, US and Canada (2 endpoints) | Yes | No | No | No |
 | Overstock Furniture, Rugs and Home Categories and Products, US (2 endpoints) | Yes | No | No | No |
+| Kleinanzeigen Classifieds Search, Ads, Categories and Locations, Germany (4 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -18982,6 +18983,102 @@ units available), 16 rows of specifications and the category path Rugs
 > Area Rugs. Failed calls and refused inputs are not charged; a
 not-found is charged.
 
+### 290. German classifieds -- Kleinanzeigen search, ads, categories and locations
+
+Kleinanzeigen (kleinanzeigen.de), Germany's classifieds marketplace,
+formerly eBay Kleinanzeigen: goods, cars, homes and jobs. Scavio fetches
+the public page on request. Germany only: prices in EUR, and values
+(titles, categories, places, attributes) in German as Kleinanzeigen
+gives them; there is no country or language parameter. `search` takes
+the words typed into Kleinanzeigen's search box (`query`), a
+`category_id` from `categories`, or both, and a place: a `location_id`
+from `locations`, with `radius_km` (5, 10, 20, 30, 50, 100, 150 or 200;
+it needs `location_id`). Its filters are `ad_type` (`offered` or
+`wanted`, Kleinanzeigen's Gesuche), `seller_type` (`private` or
+`commercial`), `shipping` (`yes`, shipping possible, or `no`, pickup),
+`buy_now_only` (Direkt kaufen) and `min_price` / `max_price` in whole
+euros; its sorts are `relevance` (the default, Kleinanzeigen's own
+order), `newest`, `price_asc` and `price_desc`. It gives about 25 ads a
+page (`page` 1 to 50: Kleinanzeigen shows at most 50 pages per search,
+and a higher page is refused with a 400) with the result count the page
+states (`total`) and `has_more`. Each ad comes with its id, link, title,
+the short description the list shows, `price` with `price_type`
+(`negotiable` for VB, Verhandlungsbasis; `fixed`; `give_away` for Zu
+verschenken) and `price_text` as shown (VB alone means the seller names
+no amount, and `price` is null), `earlier_price` as shown, postcode and
+town, `distance_km` from the chosen place, the date as shown (Heute /
+Gestern with a time, else a date), the `top_ad`, `shipping_possible`
+and `buy_now` flags, attributes, images and the seller. `ad` by `id` or
+`url` gives the title, the price, price type and earlier price as
+shown, offered or wanted, the condition and every attribute of the ad's
+detail list (cars, homes and jobs included), the ticked features, the
+category path with ids, the place (postcode, town, district, state and
+`location_id`), the date shown, the description, the photos, the
+shipping line as shown with the cost it names, `buy_now` and the
+seller; an ad that was removed or expired is a charged 404.
+`categories` is Kleinanzeigen's own category list: every top category
+with its sub-categories, each with the id to send to `search` and the
+ad count the page shows. `locations` takes a town, district or postcode
+(`query`, at least 2 characters) and gives the places Kleinanzeigen
+suggests, each with the `id` to send to `search` as `location_id`.
+Prices are as shown on Kleinanzeigen; the earlier price is the seller's
+own earlier price as the page shows it, never a discount claim, and
+savings are never computed. Privacy: private sellers' names are never
+returned. A private seller comes back as a Kleinanzeigen user id and
+seller type only; a commercial seller adds its Kleinanzeigen shop name
+and link where the page shows a shop (null otherwise); phone numbers,
+email addresses and IBANs written into titles and descriptions are
+replaced with `[phone removed]` / `[email removed]` / `[iban removed]`.
+Not offered: a seller's other ads, shop pages, saved searches,
+messages, view counts, a sold or reserved state, facet counts, distance
+sort, carrier and per-category attribute filters, and other countries.
+Namespace `kleinanzeigen`, 4 endpoints: `search`, `ad`, `categories`,
+`locations`. Credits: 1 per call. Calls usually take 15 to 25 s (the
+request timeout is raised to at least 90s on every `kleinanzeigen`
+endpoint); a longer timeout is never lowered. Kleinanzeigen is a
+trademark of its owner; Scavio is not affiliated with Kleinanzeigen or
+eBay. See the [Kleinanzeigen API
+page](https://scavio.dev/kleinanzeigen-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/kleinanzeigen-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+ka = client.kleinanzeigen
+places = ka.locations("München")["data"]
+print([(place["id"], place["name"]) for place in places["locations"]][:3])
+found = ka.search("fahrrad", location_id=3331, radius_km=10, sort="newest")["data"]
+print(found["total"], found["count"], found["has_more"])
+for item in found["items"]:
+    print(item["id"], item["title"], item["price"], item["price_type"], item["price_text"])
+    print(item["postcode"], item["town"], item["distance_km"], item["date"], item["seller"]["type"])
+menu = ka.categories()["data"]["categories"]
+print([(c["id"], c["name"], c["count"]) for c in menu])
+ad = ka.ad("3226354265")["data"]
+print(ad["title"], ad["price"], ad["price_type"], ad["condition"], ad["category"]["name"])
+print([(a["name"], a["value"]) for a in ad["attributes"]], ad["shipping"]["text"])
+print(ad["location"]["town"], ad["location"]["state"], ad["seller"]["type"])
+```
+
+Captured on December 17, 2026 (kleinanzeigen.de, EUR): "fahrrad"
+within 10 km of Berlin (`location_id` 3331), newest first, stated
+21,106 results; the first page held 27 ads from 7 EUR to 4,999 EUR, two
+of them top ads, 24 from private sellers (each returned as a user id
+and seller type only) and 3 from commercial sellers; 24 prices were
+fixed and 3 VB (negotiable), one of them VB alone with no amount. Ad
+3226354265, a Winora Sinus R5 e-bike, read 3,199 EUR (fixed), condition
+Neu, in Fahrräder & Zubehör under Auto, Rad & Boot, with the attributes
+Art Damen, Typ Elektrofahrräder and Zustand Neu, 8 photos and the
+shipping line "Versand möglich", placed in Klein Gladebrügge,
+Schleswig-Holstein, by a commercial seller with its Kleinanzeigen shop
+(E-Bike Outlet Bad Segeberg). The category list had 15 top categories
+with 149 sub-categories, from Auto, Rad & Boot to Verschenken &
+Tauschen, and "München" gave 15 places, led by München - Bayern (6411).
+Failed calls and refused inputs are not charged; a not-found is
+charged.
+
 ## Error Handling
 
 ```python
@@ -19355,6 +19452,7 @@ Scavio works with popular AI/LLM frameworks:
 | Waterstones (`waterstones`) | `search`, `product`, `category`, `bookshops`, `bookshop`; Waterstones, the UK bookseller (books, stationery, games and gifts): one market, the United Kingdom, GBP, no `country` or `language`; prices as shown on waterstones.com, the RRP and "Save" line only where the site prints them, savings never computed; `search` by `query` (a title, author, subject or ISBN; up to 15 words), `category` by exactly one of a `category` path, a `collection` (e.g. `special-editions`) or a link: up to 24 items a page (`page` 1 to 100), `sort` `relevance` (search default), `bestselling` (category default), `price_asc`, `price_desc`, `rating`, `pub_date_asc` or `pub_date_desc`, filters sent back from `facets` (`format`, `category_id` and `publisher_id` on search and collections only, `facets` up to 5, `min_price` / `max_price` in whole pounds, `min_rating` 1 to 5), with `page_type`, `total` and `total_label` (where the site shows "2400 items", `total` is null: the most the site lists for one listing, not a count; a collection shows no total), `pages`, `has_next_page`, the filter panel and a category's `subcategories`; each item with ISBN, product id, title, authors, link, image, format, price, RRP, stock label and stars; an ISBN or exact title can open one item (`page_type` `product`); `product` by `isbn` (ISBN-13 / EAN-13 or ISBN-10) or `url`: title as shown, format, contributors with roles, publisher, publication date, pages, language, dimensions, weight, price, RRP, "Save" line, availability, `orderable`, stock and dispatch labels, stars and review count, subject categories, category paths, images and `other_formats_query`; `bookshops` by `location` (town, city or postcode: the 10 nearest with miles) or the A-Z directory by `page` (1 to 30): name, address, opening line and facilities; `bookshop` by `shop` or `url`: address, coordinates, facilities, opening times with special-day notes and the published phone; empty search = charged `no_results` answer; unknown ISBN, category, collection, shop or page past the last = charged 404; 60 s timeout floor; no stock per shop, author pages or review texts | 1 each |
 | The Works (`theworks`) | `search`, `category`, `product`, `stores`; The Works, the UK books, toys, games, jigsaws, stationery and crafts store, an in-store retailer with 500+ stores in the UK and Ireland (theworks.co.uk shows the range and its prices): one market, the United Kingdom, GBP, no `country` or `language`; prices as shown on theworks.co.uk, the RRP, was price and "Save" line only where the site prints them, savings never computed; `search` by `query` (a title, author, brand, kind of item or EAN / ISBN; up to 150 characters), `category` by exactly one of a `category` path, a `category_id` or a link: `per_page` 1 to 100 (default 20), `page` 1 to 500, `sort` `default` (the site's own order), `best_selling`, `new_arrivals`, `a_to_z`, `z_to_a`, `price_asc` or `price_desc`, filters sent back from `facets` (`filters` as a key to one value or a list, up to 5 keys and 10 values a key; `category_id` on search; `min_price` / `max_price` in pounds), with `page_type`, `total` (the site's own count), `pages`, `has_next_page` and the filter panel with counts; each item with EAN, name, link, image, price, RRP, was price, "Save" line, multi-buy badge, the site's in-stock flag, stars and review count; a keyword the site maps to a category answers that category (`page_type` `category`); `product` by `ean` (EAN-13 / ISBN-13, 8-digit EAN, ISBN-10 or `WKS_<EAN>`) or `url`: item number, format and authors for a book, brand, price, RRP, was price, "Save" line, named multi-buy offers, in-stock flag, product status and stock line, stars and review count, Product Information list, features, breadcrumb and images; `stores` by `latitude` and `longitude` (coordinates only) within a `radius` of 15, 30, 50, 100 or 300 miles: id, name, link, address, coordinates, distance shown, the published phone, the week's hours and holiday lines; empty search or no store in range = charged empty answer; unknown EAN, category or page past the last = charged 404; 45 s timeout floor; no stock per store, postcode store search or review texts | 1 each |
 | vidaXL (`vidaxl`) | `search`, `category`, `product`; vidaXL, the online home, garden and furniture store: four English storefronts, each with its own range and prices, `country` `gb` (vidaxl.co.uk, GBP, the default), `ie` (EUR), `au` (AUD) or `ae` (en.vidaxl.ae, AED), a vidaXL link sets it by itself, no `language`; prices as shown on vidaXL, the 30-day lowest price and "You save" line only where the site prints them, savings never computed; `search` by `query` (a kind of item, a material, a colour, a size or an EAN; up to 150 characters), `category` by exactly one of a `category_id` or a link: 30 items a page, `page` 1 to 400, `sort` `recommended` (the site's own order), `best_selling`, `price_asc`, `price_desc`, `newest`, `a_to_z` or `z_to_a`, filters sent back from `facets` (`filters` as a key to one value or a list, up to 5 keys and 10 values a key; `category_id` on search; `min_price` / `max_price` in the storefront's currency), with `page_type`, `total` (the site's own count), `pages`, `has_next_page`, the filter panel with counts and `price_range`; each item with EAN, SKU, product group, name, link, image, price, 30-day lowest price, labels, unit price line, variation chips, colour swatches with their own EAN and price, and category trail; a keyword the site maps to a category answers that category (`page_type` `category`); `product` by `ean` (EAN-13) or `url`: SKU, brand, colour, price, 30-day lowest price, "You save" line, tax line, product status, labels, condition, delivery days and return period as stated, Specifications list, features, breadcrumb, images and up to 200 variants with their own EAN and stock status; empty search = charged empty answer; unknown category, an EAN the storefront does not sell or page past the last = charged 404; 60 s timeout floor; no ratings or reviews, per-variant prices in one call, US store or storefronts in other languages | 1 each |
+| Kleinanzeigen (`kleinanzeigen`) | `search`, `ad`, `categories`, `locations`; Kleinanzeigen (kleinanzeigen.de), Germany's classifieds marketplace: Germany only, EUR, values in German; prices as shown by Kleinanzeigen (`price_type` `negotiable` for VB, `fixed` or `give_away`; the seller's own earlier price as shown), savings never computed; `search` by `query`, `category_id` or both, a `location_id` with `radius_km` (5, 10, 20, 30, 50, 100, 150 or 200), `ad_type` `offered` or `wanted`, `seller_type` `private` or `commercial`, `shipping` `yes` or `no`, `buy_now_only`, `min_price` / `max_price`, sorts `relevance` (default), `newest`, `price_asc`, `price_desc`, about 25 a page, `page` 1 to 50 (a higher page is refused with a 400); `ad` by `id` or `url` with every attribute of its detail list, the ticked features, the category path, the place and the shipping line as shown; a removed or expired ad = charged 404; `categories` the category list with ids and ad counts; `locations` the places Kleinanzeigen suggests for a town, district or postcode; private sellers' names are never returned (user id and seller type only), commercial sellers add their Kleinanzeigen shop name and link; phones, emails and IBANs in ad text replaced; 90 s timeout floor; no seller's other ads, saved searches, messages, view counts, sold state, facet counts or other countries | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -19363,6 +19461,26 @@ Scavio works with popular AI/LLM frameworks:
 Every method's full parameter list is available inline in your editor (typed
 keyword arguments with docstrings). See the [API docs](https://scavio.dev/docs?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
 for field-level details.
+
+### Changed in 0.129.0
+
+- **New namespace** (sync and async), 4 endpoints: `kleinanzeigen`
+  (Kleinanzeigen: search, ad, categories, locations; 1 credit each).
+  Kleinanzeigen (kleinanzeigen.de), Germany's classifieds marketplace;
+  one market: Germany, prices in EUR, values in German. `search` by
+  words, a category or both, a place with a radius, Kleinanzeigen's
+  filters (offered or wanted ads, private or commercial sellers,
+  shipping or pickup, Direkt kaufen, a price range) and its sorts:
+  about 25 ads a page, pages 1 to 50, with the result count the page
+  states. `ad` by id or link gives every attribute of the ad's detail
+  list, the category path, the place, the description, the photos and
+  the shipping line as shown. `categories` gives every category with
+  its id and ad count; `locations` gives the place ids Kleinanzeigen
+  suggests for a town, district or postcode. Private sellers' names
+  are never returned. Prices as shown on Kleinanzeigen; savings are
+  never computed. The request timeout is raised to at least 90s on
+  every `kleinanzeigen` endpoint.
+- No other method changed.
 
 ### Changed in 0.127.0
 

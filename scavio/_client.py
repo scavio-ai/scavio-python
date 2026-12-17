@@ -157,6 +157,7 @@ from ._namespaces_sync import (
     _JumboNamespace,
     _KabumNamespace,
     _KbbNamespace,
+    _KleinanzeigenNamespace,
     _KohlsNamespace,
     _KrogerNamespace,
     _KuaishouNamespace,
@@ -706,6 +707,7 @@ class ScavioClient:
         self.hmv = _HmvNamespace(self)
         self.costway = _CostwayNamespace(self)
         self.overstock = _OverstockNamespace(self)
+        self.kleinanzeigen = _KleinanzeigenNamespace(self)
         self._extract = ExtractNamespace(self)
         # Batch API: any data endpoint as one background job (_batch.py).
         self._batch = BatchNamespace(self)

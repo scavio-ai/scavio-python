@@ -83891,6 +83891,212 @@ _OVERSTOCK_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-17: Kleinanzeigen (kleinanzeigen.de, Germany's classifieds marketplace) ======
+# From backend src/routes/kleinanzeigen.ts (each OpenAPI description is the summary and each schema field description
+# the param doc; the credit sentence is the generated one), the backend Kleinanzeigen input module (one market:
+# Germany, kleinanzeigen.de, prices in EUR, values in German; search takes query, category_id or both (one_of: at
+# least one), radius_km one of 5 / 10 / 20 / 30 / 50 / 100 / 150 / 200 and only with location_id, ad_type offered /
+# wanted, seller_type private / commercial, shipping yes / no, sort relevance / newest / price_asc / price_desc,
+# page 1 to 50 (51+ is a refused 400 naming the cap); ad takes exactly one of id or url; locations takes query, 2+
+# characters), the service notes (prices as shown, earlier price the seller's own, savings never computed; private
+# sellers as a user id and seller type only; phones, emails and IBANs in ad text replaced) and
+# src/lib/credit-costs.ts: 1 credit per call on every endpoint. No country or language param. One backend time
+# const: TIME "Usually 15 to 25 s; allow 90 s." (every endpoint: floor 90 s). The module prefix is _KLEINANZEIGEN_
+# (no other name in the spec starts with it).
+
+_KLEINANZEIGEN_SITE = "Scavio fetches the public page on request."
+_KLEINANZEIGEN_MARKET = (
+    "Kleinanzeigen (kleinanzeigen.de, Germany's classifieds marketplace, formerly eBay "
+    "Kleinanzeigen): Germany, prices in EUR, values in German as Kleinanzeigen gives them."
+)
+_KLEINANZEIGEN_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_KLEINANZEIGEN_TIME = "Usually 15 to 25 s; allow 90 s."
+_KLEINANZEIGEN_PRICES = (
+    "Prices are as shown on Kleinanzeigen: VB means negotiable (Verhandlungsbasis), Zu "
+    "verschenken means given away. The earlier price is the seller's own earlier price as the "
+    "page shows it. Savings are never computed."
+)
+_KLEINANZEIGEN_SELLERS = (
+    "Private sellers' names are never returned: a private seller is returned as a Kleinanzeigen "
+    "user id and seller type only; a commercial seller adds its Kleinanzeigen shop name and link "
+    "where the page shows one (null otherwise). Phone numbers, email addresses and IBANs written "
+    "into titles and descriptions are replaced with [phone removed] / [email removed] / [iban "
+    "removed]."
+)
+_KLEINANZEIGEN_ROW = (
+    "id, url, title, description, price, price_type, price_text, earlier_price, "
+    "earlier_price_text, currency, wanted, postcode, town, distance_km, date, top_ad, "
+    "shipping_possible, buy_now, attributes, images, seller {type, user_id, shop_name, shop_url}"
+)
+_KLEINANZEIGEN_ONE_OF = "Send query, category_id or both."
+
+_KLEINANZEIGEN_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="kleinanzeigen_search",
+        namespace="kleinanzeigen",
+        method="search",
+        http="POST",
+        path="/api/v1/kleinanzeigen/search",
+        summary=(
+            "Ads on Kleinanzeigen for the words typed and the category, place and radius chosen, "
+            "with its filters (offered or wanted ads, private or commercial sellers, shipping "
+            "possible or pickup, Direkt kaufen, price range) and its sorts (relevance, newest, "
+            "lowest price, highest price): about 25 ads per page, up to page 50, with the result "
+            "count the page states. Cars, homes and jobs come with their short attributes as the "
+            f"result list shows them. {_KLEINANZEIGEN_MARKET} {_KLEINANZEIGEN_SITE} Returns site, "
+            "country, language, currency, query, category_id, location_id, radius_km, ad_type, "
+            "seller_type, shipping, buy_now_only, min_price, max_price, sort, page, total, "
+            f"has_more, url, count, items [{{{_KLEINANZEIGEN_ROW}}}], notes. "
+            f"{_KLEINANZEIGEN_PRICES} {_KLEINANZEIGEN_SELLERS} Kleinanzeigen shows at most 50 "
+            "pages per search: a page above 50 is refused with a 400. "
+            f"{_KLEINANZEIGEN_TIME} {_KLEINANZEIGEN_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "Words typed into Kleinanzeigen's search box, e.g. fahrrad. "
+                    f"{_KLEINANZEIGEN_ONE_OF}"
+                ),
+            ),
+            _str_or_int(
+                "category_id",
+                "A category id as categories lists it (e.g. 216 Autos, 217 Fahrräder & Zubehör, "
+                f"173 Smartphones). Default: all categories. {_KLEINANZEIGEN_ONE_OF}",
+            ),
+            _str_or_int(
+                "location_id",
+                "A place id as locations gives it (e.g. 3331 Berlin, 6411 München). Default: all "
+                "of Germany.",
+            ),
+            _ilit(
+                "radius_km",
+                (5, 10, 20, 30, 50, 100, 150, 200),
+                "Radius around location_id in km: one of 5, 10, 20, 30, 50, 100, 150, 200. Needs "
+                "location_id; without it the place itself is searched.",
+            ),
+            _lit("ad_type", ("offered", "wanted"), "offered or wanted (Gesuche). Default: both."),
+            _lit(
+                "seller_type",
+                ("private", "commercial"),
+                "private or commercial. Default: both.",
+            ),
+            _lit(
+                "shipping",
+                ("yes", "no"),
+                "yes (shipping possible) or no (pickup). Default: both.",
+            ),
+            _bool(
+                "buy_now_only",
+                "True: ads with Kleinanzeigen's Direkt kaufen (buy now) option.",
+            ),
+            _int("min_price", "Lowest price in EUR (whole euros)."),
+            _int("max_price", "Highest price in EUR (whole euros)."),
+            _lit(
+                "sort",
+                ("relevance", "newest", "price_asc", "price_desc"),
+                "One of relevance, newest, price_asc, price_desc (default relevance, "
+                "Kleinanzeigen's own order).",
+            ),
+            _int(
+                "page",
+                "Page number, about 25 ads per page, 1 to 50 (Kleinanzeigen shows at most 50 "
+                "pages per search). Default 1.",
+            ),
+        ),
+        one_of=(("query", "category_id"),),
+        credits=1,
+        min_timeout=90.0,
+    ),
+    Endpoint(
+        key="kleinanzeigen_ad",
+        namespace="kleinanzeigen",
+        method="ad",
+        http="POST",
+        path="/api/v1/kleinanzeigen/ad",
+        summary=(
+            "One ad on Kleinanzeigen by its id or link: title, price and price type, the earlier "
+            "price as shown, offered or wanted, condition and every attribute in the ad's detail "
+            "list (cars, homes and jobs included), the ticked features, the category path with "
+            "ids, the place (postcode, town, district, state), the date shown, the description, "
+            "the photos, the shipping line as shown, whether the ad offers Direkt kaufen (buy "
+            f"now) and the seller. {_KLEINANZEIGEN_MARKET} {_KLEINANZEIGEN_SITE} Returns site, "
+            "country, language, currency, requested, id, url, title, price, price_type, "
+            "price_text, earlier_price, earlier_price_text, ad_type, condition, attributes "
+            "[{name, value}], features, category {id, name, parent_id, path [{id, name, url}]}, "
+            "location {postcode, town, district, state, location_id}, date, description, images, "
+            "shipping {possible, text, cost_from}, buy_now, seller {type, user_id, business_name, "
+            f"shop_url}}, notes. {_KLEINANZEIGEN_PRICES} {_KLEINANZEIGEN_SELLERS} View counts are "
+            "not returned. A sold or reserved state is not returned. An ad that was removed or "
+            f"expired is a charged 404. {_KLEINANZEIGEN_TIME} {_KLEINANZEIGEN_BILL}"
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc=(
+                    "items[].id of search: the number in an ad link, e.g. '3226354265'. Send id "
+                    "or url, not both."
+                ),
+            ),
+            _str(
+                "url",
+                "An ad link, e.g. https://www.kleinanzeigen.de/s-anzeige/woom-4-explorer-20-zoll-"
+                "kinderfahrrad-magnetic-blue/3591749951-217-1146 (items[].url of search). Send id "
+                "or url, not both.",
+            ),
+        ),
+        one_of=(("id", "url"),),
+        credits=1,
+        min_timeout=90.0,
+    ),
+    Endpoint(
+        key="kleinanzeigen_categories",
+        namespace="kleinanzeigen",
+        method="categories",
+        http="POST",
+        path="/api/v1/kleinanzeigen/categories",
+        summary=(
+            "Kleinanzeigen's own category list: every top category (Auto, Rad & Boot, "
+            "Immobilien, Elektronik, Jobs and more) with its sub-categories, each with the id to "
+            f"send to search and the ad count the page shows. {_KLEINANZEIGEN_MARKET} "
+            f"{_KLEINANZEIGEN_SITE} Returns site, country, language, currency, count, categories "
+            "[{id, name, url, count, children [{id, name, url, count}]}], notes. "
+            f"{_KLEINANZEIGEN_TIME} {_KLEINANZEIGEN_BILL}"
+        ),
+        params=(),
+        credits=1,
+        min_timeout=90.0,
+    ),
+    Endpoint(
+        key="kleinanzeigen_locations",
+        namespace="kleinanzeigen",
+        method="locations",
+        http="POST",
+        path="/api/v1/kleinanzeigen/locations",
+        summary=(
+            "The places Kleinanzeigen suggests for a town, district or postcode, each with the id "
+            f"to send to search as location_id. {_KLEINANZEIGEN_MARKET} {_KLEINANZEIGEN_SITE} "
+            "Returns site, country, language, currency, query, count, locations [{id, name}], "
+            "notes. A text Kleinanzeigen suggests no place for answers with count 0. "
+            f"{_KLEINANZEIGEN_TIME} {_KLEINANZEIGEN_BILL}"
+        ),
+        params=(
+            _req(
+                "query",
+                "A town, district or postcode as typed into Kleinanzeigen's place box (at least 2 "
+                "characters), e.g. München or 80331.",
+            ),
+        ),
+        credits=1,
+        min_timeout=90.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -101678,6 +101884,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_HMV_ENDPOINTS,
     *_COSTWAY_ENDPOINTS,
     *_OVERSTOCK_ENDPOINTS,
+    *_KLEINANZEIGEN_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -108810,6 +109017,7 @@ NAMESPACES: tuple[str, ...] = (
     "hmv",
     "costway",
     "overstock",
+    "kleinanzeigen",
 )
 
 

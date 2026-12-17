@@ -159,6 +159,7 @@ from ._namespaces_async import (
     _AsyncJumboNamespace,
     _AsyncKabumNamespace,
     _AsyncKbbNamespace,
+    _AsyncKleinanzeigenNamespace,
     _AsyncKohlsNamespace,
     _AsyncKrogerNamespace,
     _AsyncKuaishouNamespace,
@@ -701,6 +702,7 @@ class AsyncScavioClient:
         self.hmv = _AsyncHmvNamespace(self)
         self.costway = _AsyncCostwayNamespace(self)
         self.overstock = _AsyncOverstockNamespace(self)
+        self.kleinanzeigen = _AsyncKleinanzeigenNamespace(self)
         self._extract = AsyncExtractNamespace(self)
         # Batch API: any data endpoint as one background job (_batch.py).
         self._batch = AsyncBatchNamespace(self)

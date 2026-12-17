@@ -41354,3 +41354,357 @@ def test_overstock_docstrings_state_the_credits(module, monkeypatch):
     assert "online furniture, rugs and home store" in meta
     assert "Savings are never computed." in meta
     assert "One market: the United States, prices in USD." in meta
+
+
+# --- 2026-12-17: kleinanzeigen (Kleinanzeigen; Germany, kleinanzeigen.de, EUR) ---
+
+KLEINANZEIGEN = ("search", "ad", "categories", "locations")
+# The backend TIME const, one for every endpoint.
+KLEINANZEIGEN_TIME = "Usually 15 to 25 s; allow 90 s."
+KLEINANZEIGEN_FLOOR = 90.0
+
+
+def _kleinanzeigen_block_network(monkeypatch):
+    """No Kleinanzeigen test may reach the network: any request that is not expected fails."""
+
+    def no_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    async def no_async_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    monkeypatch.setattr("scavio._client.sync_request", no_network)
+    monkeypatch.setattr("scavio._async_client.async_request", no_async_network)
+
+
+def _kleinanzeigen_record(monkeypatch):
+    """Record (path, body, timeout) of every request, sync and async, without sending it."""
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    return seen
+
+
+def test_kleinanzeigen_paths_credits_timeouts(monkeypatch):
+    """Every endpoint: path, 1 credit, 90 s floor, normal retries, privacy, descriptive copy."""
+    _kleinanzeigen_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "kleinanzeigen"}
+    assert sorted(eps) == sorted(KLEINANZEIGEN)
+    for method, ep in eps.items():
+        assert ep.key == f"kleinanzeigen_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/kleinanzeigen/{method}", ep.key
+        # KLEINANZEIGEN_CREDIT_COST = 1 on every endpoint in the backend
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == KLEINANZEIGEN_FLOOR, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        one_of = {"search": (("query", "category_id"),), "ad": (("id", "url"),)}.get(method, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        # descriptive copy (terms ban automated collection): the site's own prices and lines; no
+        # computed savings, no use cases, no fetching method, no partnership.
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|watch|watching|watcher\w*|notif\w*|track\w*|"
+            r"monitor\w*|resale|resell\w*|flip\w*|browser|render\w*|prox(y|ies)|official|"
+            r"affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|upstream|mining|timeout|largest|"
+            r"restock\w*|drops?|lawsuits?|class action|blocked|robots?|bots?|crawl\w*|scrap\w*|"
+            r"extract\w*|savings? of|hidden|junk|unfair|benchmark\w*|comparisons?|hunt\w*|"
+            r"vendor|xhr|script|markup|conver\w*|exchange rate|automated|true price|real price|"
+            r"deep links?|discount\w*|deals?|bargains?|sold|first names?|avatars?|street)\b"
+        )
+        assert not re.search(banned, text.replace("sold or reserved state is not returned", "")), (
+            ep.key,
+            re.search(banned, text),
+        )
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert (
+            "Failed calls and refused inputs are not charged; a not-found is charged."
+            in ep.summary
+        ), ep.key
+        # the generated credit sentence replaces the route's "Credits: 1 per request."
+        assert "Credits:" not in ep.summary, ep.key
+        # the backend TIME const, verbatim, once per endpoint
+        assert ep.summary.count(KLEINANZEIGEN_TIME) == 1, method
+        # the route's MARKET const, verbatim
+        assert (
+            "Kleinanzeigen (kleinanzeigen.de, Germany's classifieds marketplace, formerly eBay "
+            "Kleinanzeigen): Germany, prices in EUR, values in German as Kleinanzeigen gives them."
+            in ep.summary
+        ), method
+        params = {p.name: p for p in ep.params}
+        # one market: no country, language, store, zip or per-page option on any endpoint
+        for missing in (
+            "country",
+            "language",
+            "store_id",
+            "zip",
+            "postcode",
+            "per_page",
+            "seller_id",
+        ):
+            assert missing not in params, (method, missing)
+        # parameter names are the wire keys
+        assert all(p.wire_field == p.name for p in ep.params), method
+    for method in ("search", "ad"):
+        summary = eps[method].summary
+        # the route's PRICES const, verbatim
+        assert (
+            "Prices are as shown on Kleinanzeigen: VB means negotiable (Verhandlungsbasis), Zu "
+            "verschenken means given away. The earlier price is the seller's own earlier price as "
+            "the page shows it. Savings are never computed." in summary
+        ), method
+        assert "Private sellers' names are never returned: a private seller is returned as a " in (
+            summary
+        ), method
+        assert "Kleinanzeigen user id and seller type only;" in summary, method
+        assert "[phone removed] / [email removed] / [iban removed]" in summary, method
+    search = eps["search"].summary
+    assert search.startswith(
+        "Ads on Kleinanzeigen for the words typed and the category, place and radius chosen, "
+    )
+    assert (
+        "Returns site, country, language, currency, query, category_id, location_id, radius_km, "
+        "ad_type, seller_type, shipping, buy_now_only, min_price, max_price, sort, page, total, "
+        "has_more, url, count, items [{id, url, title, description, price, price_type, "
+        "price_text, earlier_price, earlier_price_text, currency, wanted, postcode, town, "
+        "distance_km, date, top_ad, shipping_possible, buy_now, attributes, images, seller "
+        "{type, user_id, shop_name, shop_url}}], notes." in search
+    )
+    assert "about 25 ads per page, up to page 50" in search
+    assert "a page above 50 is refused with a 400." in search
+    ad = eps["ad"].summary
+    assert ad.startswith("One ad on Kleinanzeigen by its id or link: ")
+    assert (
+        "Returns site, country, language, currency, requested, id, url, title, price, "
+        "price_type, price_text, earlier_price, earlier_price_text, ad_type, condition, "
+        "attributes [{name, value}], features, category {id, name, parent_id, path [{id, name, "
+        "url}]}, location {postcode, town, district, state, location_id}, date, description, "
+        "images, shipping {possible, text, cost_from}, buy_now, seller {type, user_id, "
+        "business_name, shop_url}, notes." in ad
+    )
+    assert "View counts are not returned. A sold or reserved state is not returned." in ad
+    assert "An ad that was removed or expired is a charged 404." in ad
+    assert (
+        "categories [{id, name, url, count, children [{id, name, url, count}]}], notes."
+        in eps["categories"].summary
+    )
+    locations = eps["locations"].summary
+    assert locations.startswith(
+        "The places Kleinanzeigen suggests for a town, district or postcode"
+    )
+    assert "locations [{id, name}], notes." in locations
+
+
+def test_kleinanzeigen_params(monkeypatch):
+    _kleinanzeigen_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "kleinanzeigen"}
+    want = {
+        "search": {
+            "query": "Optional[str]",
+            "category_id": "Optional[Union[str, int]]",
+            "location_id": "Optional[Union[str, int]]",
+            "radius_km": "Optional[Literal[5, 10, 20, 30, 50, 100, 150, 200]]",
+            "ad_type": 'Optional[Literal["offered", "wanted"]]',
+            "seller_type": 'Optional[Literal["private", "commercial"]]',
+            "shipping": 'Optional[Literal["yes", "no"]]',
+            "buy_now_only": "Optional[bool]",
+            "min_price": "Optional[int]",
+            "max_price": "Optional[int]",
+            "sort": 'Optional[Literal["relevance", "newest", "price_asc", "price_desc"]]',
+            "page": "Optional[int]",
+        },
+        "ad": {"id": "Optional[Union[str, int]]", "url": "Optional[str]"},
+        "categories": {},
+        "locations": {"query": "str"},
+    }
+    required = {"locations": ["query"]}
+    positional = {"search": ["query"], "ad": ["id"]}
+    assert set(want) == set(KLEINANZEIGEN)
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert [p.name for p in ep.params] == list(params), method
+        assert [p.name for p in ep.required_params] == required.get(method, []), method
+        assert [p.name for p in ep.positional_optional_params] == positional.get(method, [])
+    docs = {(m, p.name): p.doc for m, ep in eps.items() for p in ep.params}
+    for name in ("query", "category_id"):
+        assert docs[("search", name)].endswith("Send query, category_id or both."), name
+    for name in ("id", "url"):
+        assert docs[("ad", name)].endswith("Send id or url, not both."), name
+    assert "Needs location_id" in docs[("search", "radius_km")]
+    assert "1 to 50 (Kleinanzeigen shows at most 50 pages per search)" in docs[("search", "page")]
+    assert "Default: all of Germany." in docs[("search", "location_id")]
+    assert "(Gesuche)" in docs[("search", "ad_type")]
+    assert "Direkt kaufen" in docs[("search", "buy_now_only")]
+    assert "items[].id of search" in docs[("ad", "id")]
+    assert "items[].url of search" in docs[("ad", "url")]
+    assert "(at least 2 characters)" in docs[("locations", "query")]
+
+
+def test_kleinanzeigen_has_its_own_namespace(monkeypatch):
+    _kleinanzeigen_block_network(monkeypatch)
+    client = ScavioClient(api_key="sk_test")
+    aclient = AsyncScavioClient(api_key="sk_test")
+    assert type(client.kleinanzeigen).__name__ == "_KleinanzeigenNamespace"
+    assert type(aclient.kleinanzeigen).__name__ == "_AsyncKleinanzeigenNamespace"
+    for missing in ("shop", "seller", "seller_items", "reviews", "suggestions", "product", "item"):
+        assert not hasattr(client.kleinanzeigen, missing), missing
+        assert not hasattr(aclient.kleinanzeigen, missing), missing
+    # `kleinanzeigen` is a fresh attribute: no client method or other namespace uses the name
+    for cls in (ScavioClient, AsyncScavioClient):
+        for base in cls.__mro__:
+            assert "kleinanzeigen" not in vars(base), base
+    keys = [ep.key for ep in ENDPOINTS.values() if ep.key.startswith("kleinanzeigen_")]
+    assert len(keys) == len(KLEINANZEIGEN)
+    for ep in ENDPOINTS.values():
+        if ep.namespace != "kleinanzeigen":
+            assert not ep.path.startswith("/api/v1/kleinanzeigen/"), ep.key
+
+
+KLEINANZEIGEN_AD = (
+    "https://www.kleinanzeigen.de/s-anzeige/woom-4-explorer-20-zoll-kinderfahrrad-magnetic-blue/"
+    "3591749951-217-1146"
+)
+KLEINANZEIGEN_WIRE = [
+    ("search", ("fahrrad",), {}, {"query": "fahrrad"}),
+    (
+        "search",
+        ("fahrrad",),
+        {"location_id": 3331, "radius_km": 10, "sort": "newest"},
+        {"query": "fahrrad", "location_id": 3331, "radius_km": 10, "sort": "newest"},
+    ),
+    (
+        "search",
+        (),
+        {
+            "category_id": 217,
+            "ad_type": "offered",
+            "seller_type": "private",
+            "shipping": "yes",
+            "buy_now_only": True,
+            "min_price": 100,
+            "max_price": 500,
+            "sort": "price_asc",
+            "page": 2,
+        },
+        {
+            "category_id": 217,
+            "ad_type": "offered",
+            "seller_type": "private",
+            "shipping": "yes",
+            "buy_now_only": True,
+            "min_price": 100,
+            "max_price": 500,
+            "sort": "price_asc",
+            "page": 2,
+        },
+    ),
+    (
+        "search",
+        ("iphone",),
+        {"category_id": "173", "location_id": "6411", "ad_type": "wanted", "shipping": "no"},
+        {
+            "query": "iphone",
+            "category_id": "173",
+            "location_id": "6411",
+            "ad_type": "wanted",
+            "shipping": "no",
+        },
+    ),
+    ("ad", ("3226354265",), {}, {"id": "3226354265"}),
+    ("ad", (3226354265,), {}, {"id": 3226354265}),
+    ("ad", (), {"url": KLEINANZEIGEN_AD}, {"url": KLEINANZEIGEN_AD}),
+    ("categories", (), {}, {}),
+    ("locations", ("München",), {}, {"query": "München"}),
+    ("locations", (), {"query": "80331"}, {"query": "80331"}),
+]
+
+
+def test_kleinanzeigen_every_endpoint_has_a_wire_case(monkeypatch):
+    _kleinanzeigen_block_network(monkeypatch)
+    assert {row[0] for row in KLEINANZEIGEN_WIRE} == set(KLEINANZEIGEN)
+
+
+@pytest.mark.parametrize("own", [None, 10.0, 90.0, 300.0])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), KLEINANZEIGEN_WIRE)
+def test_kleinanzeigen_wire(method, args, kwargs, body, own, monkeypatch):
+    """Body on the wire, sync and async; the 90 s floor raises a shorter timeout, never a longer."""
+    import asyncio
+
+    seen = _kleinanzeigen_record(monkeypatch)
+    config = {} if own is None else {"timeout": own}
+    sent = max(KLEINANZEIGEN_FLOOR, own) if own is not None else KLEINANZEIGEN_FLOOR
+    getattr(ScavioClient(api_key="sk_test", **config).kleinanzeigen, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.kleinanzeigen, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/kleinanzeigen/{method}", body, sent)] * 2
+
+
+def test_kleinanzeigen_unknown_keyword_is_sent_as_is(monkeypatch):
+    """An unknown keyword is a wire field: the transport is patched, nothing leaves the machine."""
+    seen = _kleinanzeigen_record(monkeypatch)
+    ScavioClient(api_key="sk_test").kleinanzeigen.categories(page=1)
+    assert seen == [("/api/v1/kleinanzeigen/categories", {"page": 1}, KLEINANZEIGEN_FLOOR)]
+
+
+def test_kleinanzeigen_signatures(monkeypatch):
+    import asyncio
+
+    _kleinanzeigen_block_network(monkeypatch)
+    ka = ScavioClient(api_key="sk_test").kleinanzeigen
+    with pytest.raises(TypeError):
+        ka.locations()  # query is required
+    with pytest.raises(TypeError):
+        ka.search("fahrrad", 217)  # category_id is keyword-only
+    with pytest.raises(TypeError):
+        ka.ad("3226354265", KLEINANZEIGEN_AD)  # url is keyword-only
+    with pytest.raises(TypeError):
+        ka.categories("auto")  # categories takes no arguments
+    with pytest.raises(ScavioError, match="query or category_id"):
+        ka.search()
+    with pytest.raises(ScavioError, match="query or category_id"):
+        ka.search(location_id=3331, radius_km=10)
+    with pytest.raises(ScavioError, match="id or url"):
+        ka.ad()
+    aka = AsyncScavioClient(api_key="sk_test").kleinanzeigen
+    with pytest.raises(ScavioError, match="query or category_id"):
+        asyncio.run(aka.search())
+    with pytest.raises(ScavioError, match="id or url"):
+        asyncio.run(aka.ad())
+    names = lambda fn: [n for n in inspect.signature(fn).parameters if n != "extra"]  # noqa: E731
+    assert names(ka.search)[:2] == ["query", "category_id"]
+    assert names(ka.ad) == ["id", "url"]
+    assert names(ka.categories) == []
+    assert names(ka.locations) == ["query"]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_kleinanzeigen_docstrings_state_the_credits(module, monkeypatch):
+    import importlib
+
+    _kleinanzeigen_block_network(monkeypatch)
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_KleinanzeigenNamespace", None) or mod._AsyncKleinanzeigenNamespace
+    for method in KLEINANZEIGEN:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert KLEINANZEIGEN_TIME in doc, method
+    meta = " ".join(cls.__doc__.split())
+    assert "Germany's classifieds marketplace, formerly eBay Kleinanzeigen" in meta
+    assert "Private sellers' names are never returned" in meta
+    assert "Savings are never computed." in meta
+    assert "Germany only, EUR, values in German." in meta

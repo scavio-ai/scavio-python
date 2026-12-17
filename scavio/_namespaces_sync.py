@@ -327,6 +327,7 @@ __all__ = [
     "_HmvNamespace",
     "_CostwayNamespace",
     "_OverstockNamespace",
+    "_KleinanzeigenNamespace",
 ]
 
 class _GoogleNamespace:
@@ -55749,3 +55750,93 @@ class _OverstockNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("overstock_product", {"url": url}, extra)
+
+class _KleinanzeigenNamespace:
+    """Kleinanzeigen (kleinanzeigen.de, Germany's classifieds marketplace, formerly eBay Kleinanzeigen): search, ad, categories and locations endpoints; ads by words, category, place and radius with Kleinanzeigen's filters and sorts (about 25 a page, up to page 50), one ad with every attribute of its detail list, the category path, the place and the shipping line as shown, the category list with ids and ad counts, and the places Kleinanzeigen suggests for a town, district or postcode. Germany only, EUR, values in German. Private sellers' names are never returned: a private seller comes as a user id and seller type only. Savings are never computed. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: Optional[str] = None,
+        *,
+        category_id: Optional[Union[str, int]] = None,
+        location_id: Optional[Union[str, int]] = None,
+        radius_km: Optional[Literal[5, 10, 20, 30, 50, 100, 150, 200]] = None,
+        ad_type: Optional[Literal["offered", "wanted"]] = None,
+        seller_type: Optional[Literal["private", "commercial"]] = None,
+        shipping: Optional[Literal["yes", "no"]] = None,
+        buy_now_only: Optional[bool] = None,
+        min_price: Optional[int] = None,
+        max_price: Optional[int] = None,
+        sort: Optional[Literal["relevance", "newest", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Ads on Kleinanzeigen for the words typed and the category, place and radius chosen, with its filters (offered or wanted ads, private or commercial sellers, shipping possible or pickup, Direkt kaufen, price range) and its sorts (relevance, newest, lowest price, highest price): about 25 ads per page, up to page 50, with the result count the page states. Cars, homes and jobs come with their short attributes as the result list shows them. Kleinanzeigen (kleinanzeigen.de, Germany's classifieds marketplace, formerly eBay Kleinanzeigen): Germany, prices in EUR, values in German as Kleinanzeigen gives them. Scavio fetches the public page on request. Returns site, country, language, currency, query, category_id, location_id, radius_km, ad_type, seller_type, shipping, buy_now_only, min_price, max_price, sort, page, total, has_more, url, count, items [{id, url, title, description, price, price_type, price_text, earlier_price, earlier_price_text, currency, wanted, postcode, town, distance_km, date, top_ad, shipping_possible, buy_now, attributes, images, seller {type, user_id, shop_name, shop_url}}], notes. Prices are as shown on Kleinanzeigen: VB means negotiable (Verhandlungsbasis), Zu verschenken means given away. The earlier price is the seller's own earlier price as the page shows it. Savings are never computed. Private sellers' names are never returned: a private seller is returned as a Kleinanzeigen user id and seller type only; a commercial seller adds its Kleinanzeigen shop name and link where the page shows one (null otherwise). Phone numbers, email addresses and IBANs written into titles and descriptions are replaced with [phone removed] / [email removed] / [iban removed]. Kleinanzeigen shows at most 50 pages per search: a page above 50 is refused with a 400. Usually 15 to 25 s; allow 90 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Words typed into Kleinanzeigen's search box, e.g. fahrrad. Send query, category_id or both.
+            category_id: A category id as categories lists it (e.g. 216 Autos, 217 Fahrräder & Zubehör, 173 Smartphones). Default: all categories. Send query, category_id or both.
+            location_id: A place id as locations gives it (e.g. 3331 Berlin, 6411 München). Default: all of Germany.
+            radius_km: Radius around location_id in km: one of 5, 10, 20, 30, 50, 100, 150, 200. Needs location_id; without it the place itself is searched.
+            ad_type: offered or wanted (Gesuche). Default: both.
+            seller_type: private or commercial. Default: both.
+            shipping: yes (shipping possible) or no (pickup). Default: both.
+            buy_now_only: True: ads with Kleinanzeigen's Direkt kaufen (buy now) option.
+            min_price: Lowest price in EUR (whole euros).
+            max_price: Highest price in EUR (whole euros).
+            sort: One of relevance, newest, price_asc, price_desc (default relevance, Kleinanzeigen's own order).
+            page: Page number, about 25 ads per page, 1 to 50 (Kleinanzeigen shows at most 50 pages per search). Default 1.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("kleinanzeigen_search", {"query": query, "category_id": category_id, "location_id": location_id, "radius_km": radius_km, "ad_type": ad_type, "seller_type": seller_type, "shipping": shipping, "buy_now_only": buy_now_only, "min_price": min_price, "max_price": max_price, "sort": sort, "page": page}, extra)
+
+    def ad(
+        self,
+        id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One ad on Kleinanzeigen by its id or link: title, price and price type, the earlier price as shown, offered or wanted, condition and every attribute in the ad's detail list (cars, homes and jobs included), the ticked features, the category path with ids, the place (postcode, town, district, state), the date shown, the description, the photos, the shipping line as shown, whether the ad offers Direkt kaufen (buy now) and the seller. Kleinanzeigen (kleinanzeigen.de, Germany's classifieds marketplace, formerly eBay Kleinanzeigen): Germany, prices in EUR, values in German as Kleinanzeigen gives them. Scavio fetches the public page on request. Returns site, country, language, currency, requested, id, url, title, price, price_type, price_text, earlier_price, earlier_price_text, ad_type, condition, attributes [{name, value}], features, category {id, name, parent_id, path [{id, name, url}]}, location {postcode, town, district, state, location_id}, date, description, images, shipping {possible, text, cost_from}, buy_now, seller {type, user_id, business_name, shop_url}, notes. Prices are as shown on Kleinanzeigen: VB means negotiable (Verhandlungsbasis), Zu verschenken means given away. The earlier price is the seller's own earlier price as the page shows it. Savings are never computed. Private sellers' names are never returned: a private seller is returned as a Kleinanzeigen user id and seller type only; a commercial seller adds its Kleinanzeigen shop name and link where the page shows one (null otherwise). Phone numbers, email addresses and IBANs written into titles and descriptions are replaced with [phone removed] / [email removed] / [iban removed]. View counts are not returned. A sold or reserved state is not returned. An ad that was removed or expired is a charged 404. Usually 15 to 25 s; allow 90 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: items[].id of search: the number in an ad link, e.g. '3226354265'. Send id or url, not both.
+            url: An ad link, e.g. https://www.kleinanzeigen.de/s-anzeige/woom-4-explorer-20-zoll-kinderfahrrad-magnetic-blue/3591749951-217-1146 (items[].url of search). Send id or url, not both.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("kleinanzeigen_ad", {"id": id, "url": url}, extra)
+
+    def categories(
+        self,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Kleinanzeigen's own category list: every top category (Auto, Rad & Boot, Immobilien, Elektronik, Jobs and more) with its sub-categories, each with the id to send to search and the ad count the page shows. Kleinanzeigen (kleinanzeigen.de, Germany's classifieds marketplace, formerly eBay Kleinanzeigen): Germany, prices in EUR, values in German as Kleinanzeigen gives them. Scavio fetches the public page on request. Returns site, country, language, currency, count, categories [{id, name, url, count, children [{id, name, url, count}]}], notes. Usually 15 to 25 s; allow 90 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("kleinanzeigen_categories", {}, extra)
+
+    def locations(
+        self,
+        query: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The places Kleinanzeigen suggests for a town, district or postcode, each with the id to send to search as location_id. Kleinanzeigen (kleinanzeigen.de, Germany's classifieds marketplace, formerly eBay Kleinanzeigen): Germany, prices in EUR, values in German as Kleinanzeigen gives them. Scavio fetches the public page on request. Returns site, country, language, currency, query, count, locations [{id, name}], notes. A text Kleinanzeigen suggests no place for answers with count 0. Usually 15 to 25 s; allow 90 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: A town, district or postcode as typed into Kleinanzeigen's place box (at least 2 characters), e.g. München or 80331.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("kleinanzeigen_locations", {"query": query}, extra)
