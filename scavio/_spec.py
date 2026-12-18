@@ -85407,6 +85407,115 @@ _SHOPPERSDRUGMART_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-18: Similarweb (similarweb.com, the website traffic and digital market intelligence platform) ======
+# From backend src/routes/similarweb.ts (the OpenAPI description is the summary and the schema field description the
+# param doc, with the captured examples; the credit sentence is the generated one), the backend Similarweb input
+# module (domain, required: a bare domain, a subdomain or a link to the site, at most 1,000 characters, looked up as the
+# hostname, lower case, without the scheme, www., port, path or query, an international domain in its xn-- form;
+# anything that is not a public hostname is a 400), the service notes (every figure Similarweb's own estimate for
+# snapshot_month, not a measured count; shares, rates and changes as fractions; the free page shows the leading
+# traffic channel's share only; rows the free page hides left out, totals kept; recent display ads by size and active
+# days, no images; sections with no data null and named in no_data) and src/lib/credit-costs.ts: 2 credits per call,
+# a not-found included. ONE endpoint, website. One backend time const: TIME "Usually 2 to 8 s; allow 90 s." (floor
+# 90 s). The examples are the captured walmart.com and rei.com link answers. The module prefix is _SIMILARWEB_ (no
+# other name in the spec starts with it).
+
+_SIMILARWEB_SITE = "Scavio fetches the public page on request."
+_SIMILARWEB_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_SIMILARWEB_TIME = "Usually 2 to 8 s; allow 90 s."
+_SIMILARWEB_ESTIMATES = (
+    "Every figure is Similarweb's own estimate for the latest month it shows, as its public page "
+    "for the domain gives it, not a measured count of the site's traffic."
+)
+_SIMILARWEB_RETURNS = (
+    "site, requested, domain, snapshot_month, description, icon, category {id, name, parent}, "
+    "company {name, year_founded, employees_min, employees_max, annual_revenue_min, "
+    "annual_revenue_max, revenue_currency, headquarters {city, state, country_code, country}, "
+    "industry, main_domain}, ranks {global, country {country_code, country}, category "
+    "{category}: each {rank, previous_rank, change, history [{month, rank}], neighbours [{rank, "
+    "domain, icon}]}}, traffic {visits, visits_change, bounce_rate, pages_per_visit, "
+    "average_visit_duration, average_visit_duration_seconds, chart_scale, history [{month, "
+    "visits_change, chart_height}]}, traffic_sources [{source, name, rank, share}], "
+    "top_countries {total, countries [{country_code, country, share, change}]}, demographics "
+    "{age [{min_age, max_age, share}], gender {male, female}}, similar_sites [{domain, icon, "
+    "category, category_rank, affinity}], search {organic_share, paid_share, keywords_total, "
+    "top_keywords [{keyword, volume, cpc, estimated_value}]}, social_networks {networks_total, "
+    "networks [{name, share, icon}]}, interests {websites_total, websites [{domain, icon}], "
+    "topics, categories}, technologies {categories_total, technologies_total, categories "
+    "[{category {id, name}, top_technology, top_technology_icon, technologies_total}]}, "
+    "referrals and outgoing_links {sites_total, top_sites [{domain, icon, share}], "
+    "top_categories [{category, share}]}, display_ads {publishers_total, ad_networks_total, "
+    "top_publishers [{domain, icon, share}], recent_ads [{width, height, active_days}], "
+    "more_recent_ads}, no_data, notes"
+)
+_SIMILARWEB_FIELDS = (
+    "Shares, rates and changes are fractions (0.25 = 25%). traffic.visits is the estimated "
+    "visits in snapshot_month and visits_change its change on the month before; history lists "
+    "the months the page charts, each with its change on the month before; chart_height is the "
+    "height of that month's bar in Similarweb's chart as a fraction of chart_scale, not a visit "
+    "count. ranks: rank and previous_rank are Similarweb's ranks for this month and the month "
+    "before; change is previous_rank minus rank (a positive change is a move up); neighbours are "
+    "the sites ranked next to it. traffic_sources lists the channels in Similarweb's order with "
+    "the place it gives each (top 3 at most); the free page shows the share of the leading "
+    "channel only, so every other share is null. company is Similarweb's company profile for "
+    "the domain: employee and annual revenue figures are its ranges (a null maximum is an open "
+    "range, e.g. 10,001+), and revenue_currency is as given (null where the page names none). "
+    "similar_sites carry their affinity (1 is the closest)."
+)
+_SIMILARWEB_INPUT = (
+    "requested is the domain looked up, and a note says so when the input carried more than the "
+    "hostname; where Similarweb's page for it leads to another domain, domain is that one, with "
+    "a note."
+)
+_SIMILARWEB_HIDDEN = (
+    "Sections Similarweb shows no data for are null and named in no_data. Rows Similarweb hides "
+    "on its free page (some referring, outgoing and publisher sites) are left out; the totals "
+    "are as the page gives them. Recent display ads list size and active days; their images "
+    "are not returned."
+)
+
+_SIMILARWEB_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="similarweb_website",
+        namespace="similarweb",
+        method="website",
+        http="POST",
+        path="/api/v1/similarweb/website",
+        summary=(
+            "One website's traffic overview as Similarweb estimates it on its public page for the "
+            "domain: estimated monthly visits with the change on the month before and the months "
+            "it charts, bounce rate, pages per visit and average visit duration; global, country "
+            "and category rank, each with its change, history and the sites ranked next to it; "
+            "the site's category and description; the company profile Similarweb shows (name, "
+            "year founded, employee and revenue ranges, headquarters, industry); the traffic "
+            "channels in its order with the leading channel's share; top countries by share of "
+            "visits; audience age and gender; similar sites with their affinity; organic and "
+            "paid search shares, the keyword count and top keywords; social networks, audience "
+            "interests, technologies in use, referring and outgoing sites and display "
+            "advertising publishers, each with the totals the page gives. "
+            f"{_SIMILARWEB_ESTIMATES} {_SIMILARWEB_SITE} Returns {_SIMILARWEB_RETURNS}. "
+            f"{_SIMILARWEB_FIELDS} {_SIMILARWEB_INPUT} {_SIMILARWEB_HIDDEN} A domain Similarweb "
+            "shows no estimate for (unknown to it, or with too little traffic) is a charged 404. "
+            "Not offered: the shares of channels other than the leading one, months before the "
+            "ones the page charts, ad images, anything behind a Similarweb sign-in, more than one "
+            f"domain per call. {_SIMILARWEB_TIME} {_SIMILARWEB_BILL}"
+        ),
+        params=(
+            _req(
+                "domain",
+                "The site to look up: a domain (e.g. walmart.com, careers.walmart.com) or a link "
+                "to it (e.g. https://www.rei.com/c/camping-and-hiking). The scheme, www., port, "
+                "path and query are dropped; a subdomain is kept, since Similarweb gives some "
+                "subdomains their own estimate. Up to 1,000 characters; an IP address, localhost "
+                "or anything that is not a public hostname is refused.",
+            ),
+        ),
+        credits=2,
+        min_timeout=90.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -103200,6 +103309,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_LONDONDRUGS_ENDPOINTS,
     *_TRADEME_ENDPOINTS,
     *_SHOPPERSDRUGMART_ENDPOINTS,
+    *_SIMILARWEB_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -110338,6 +110448,7 @@ NAMESPACES: tuple[str, ...] = (
     "londondrugs",
     "trademe",
     "shoppersdrugmart",
+    "similarweb",
 )
 
 

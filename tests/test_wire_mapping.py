@@ -43806,3 +43806,275 @@ def test_shoppersdrugmart_docstrings_state_the_credits(module, monkeypatch):
     assert not SHOPPERSDRUGMART_BANNED.search(meta.lower()), SHOPPERSDRUGMART_BANNED.search(
         meta.lower()
     )
+
+
+# --- 2026-12-18: similarweb (Similarweb; one website's traffic estimates, any public domain) ---
+
+SIMILARWEB = ("website",)
+# The backend TIME const.
+SIMILARWEB_TIME = "Usually 2 to 8 s; allow 90 s."
+SIMILARWEB_FLOOR = 90.0
+# descriptive copy: every figure is Similarweb's own estimate, never a measured count; the free page
+# shows the leading channel's share only; no other analytics or SEO vendor, no fetching method, no
+# ownership, partnership or official claim, nothing about terms, robots or court cases.
+SIMILARWEB_BANNED = re.compile(
+    r"\b(real traffic|actual (visits|traffic)|true traffic|measured (visits|traffic)|exact\w*|"
+    r"accura\w*|precise\w*|guarantee\w*|official|affiliat\w*|partner\w*|owned|owners?|"
+    r"subsidiar\w*|terms|robots?|bots?|lawsuits?|courts?|class actions?|scrap\w*|crawl\w*|"
+    r"harvest\w*|extract\w*|browser|render\w*|prox(y|ies)|protection|captcha|cloudflare|"
+    r"scrape\.do|upstream|vendors?|cdn|semrush|ahrefs|moz|spyfu|serpstat|ubersuggest|sistrix|"
+    r"comscore|alexa|quantcast|sensor ?tower|data\.ai|builtwith|wappalyzer|google analytics|"
+    r"adobe analytics|hotjar|bazaarvoice|resale|resell\w*|training|datasets?|rag|grounding|"
+    r"real[- ]time|live|cheap\w*|monitor\w*|track\w*|alerts?|timeout)\b"
+)
+
+
+def _similarweb_block_network(monkeypatch):
+    """No Similarweb test may reach the network: any request that is not expected fails."""
+
+    def no_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    async def no_async_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    monkeypatch.setattr("scavio._client.sync_request", no_network)
+    monkeypatch.setattr("scavio._async_client.async_request", no_async_network)
+
+
+def _similarweb_record(monkeypatch):
+    """Record (path, body, timeout) of every request, sync and async, without sending it."""
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    return seen
+
+
+def test_similarweb_paths_credits_timeouts(monkeypatch):
+    """The endpoint: path, 2 credits, 90 s floor, normal retries, data rules, descriptive copy."""
+    _similarweb_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "similarweb"}
+    assert sorted(eps) == sorted(SIMILARWEB)
+    ep = eps["website"]
+    assert ep.key == "similarweb_website"
+    assert ep.http == "POST"
+    assert ep.path == "/api/v1/similarweb/website"
+    # SIMILARWEB_CREDIT_COST = 2 in the backend, a not-found included
+    assert ep.credits == 2
+    assert ep.credits_note is None
+    assert ep.key not in BODY_PRICED_KEYS
+    assert ep.slow_params == ()
+    assert ep.min_timeout == SIMILARWEB_FLOOR
+    assert tuple(ep.no_retry) == ()
+    assert tuple(ep.one_of) == ()
+    assert all(p.doc for p in ep.params)
+    text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+    assert not BATCH7_1127_BANNED.search(text), BATCH7_1127_BANNED.search(text)
+    assert not SIMILARWEB_BANNED.search(text), SIMILARWEB_BANNED.search(text)
+    assert "scavio fetches the public page on request." in text
+    assert "Failed calls and refused inputs are not charged; a not-found is charged." in ep.summary
+    # the generated credit sentence replaces the route's "Credits: 2 per request."
+    assert "Credits:" not in ep.summary
+    # the backend TIME const, verbatim, once
+    assert ep.summary.count(SIMILARWEB_TIME) == 1
+    assert ep.summary.endswith(
+        f"{SIMILARWEB_TIME} Failed calls and refused inputs are not charged; "
+        "a not-found is charged."
+    )
+    summary = ep.summary
+    assert summary.startswith(
+        "One website's traffic overview as Similarweb estimates it on its public page for the "
+        "domain: estimated monthly visits"
+    )
+    # the route's ESTIMATES const, verbatim
+    assert (
+        "Every figure is Similarweb's own estimate for the latest month it shows, as its public "
+        "page for the domain gives it, not a measured count of the site's traffic." in summary
+    )
+    # the route's RETURNS const, verbatim
+    assert (
+        "Returns site, requested, domain, snapshot_month, description, icon, category {id, name, "
+        "parent}, company {name, year_founded, employees_min, employees_max, annual_revenue_min, "
+        "annual_revenue_max, revenue_currency, headquarters {city, state, country_code, country}, "
+        "industry, main_domain}, ranks {global, country {country_code, country}, category "
+        "{category}: each {rank, previous_rank, change, history [{month, rank}], neighbours "
+        "[{rank, domain, icon}]}}, traffic {visits, visits_change, bounce_rate, pages_per_visit, "
+        "average_visit_duration, average_visit_duration_seconds, chart_scale, history [{month, "
+        "visits_change, chart_height}]}, traffic_sources [{source, name, rank, share}], "
+        "top_countries {total, countries [{country_code, country, share, change}]}, demographics "
+        "{age [{min_age, max_age, share}], gender {male, female}}, similar_sites [{domain, icon, "
+        "category, category_rank, affinity}], search {organic_share, paid_share, keywords_total, "
+        "top_keywords [{keyword, volume, cpc, estimated_value}]}, social_networks "
+        "{networks_total, networks [{name, share, icon}]}, interests {websites_total, websites "
+        "[{domain, icon}], topics, categories}, technologies {categories_total, "
+        "technologies_total, categories [{category {id, name}, top_technology, "
+        "top_technology_icon, technologies_total}]}, referrals and outgoing_links {sites_total, "
+        "top_sites [{domain, icon, share}], top_categories [{category, share}]}, display_ads "
+        "{publishers_total, ad_networks_total, top_publishers [{domain, icon, share}], "
+        "recent_ads [{width, height, active_days}], more_recent_ads}, no_data, notes." in summary
+    )
+    # the free page shows the leading channel's share only
+    assert (
+        "the free page shows the share of the leading channel only, so every other share is null."
+        in summary
+    )
+    assert "Shares, rates and changes are fractions (0.25 = 25%)." in summary
+    assert "chart_scale, not a visit count." in summary
+    assert "change is previous_rank minus rank (a positive change is a move up)" in summary
+    assert "a null maximum is an open range, e.g. 10,001+" in summary
+    assert "revenue_currency is as given (null where the page names none)" in summary
+    # rows the free page hides are left out, totals kept; ads without images
+    assert (
+        "Rows Similarweb hides on its free page (some referring, outgoing and publisher sites) "
+        "are left out; the totals are as the page gives them." in summary
+    )
+    assert "Recent display ads list size and active days; their images are not returned." in (
+        summary
+    )
+    assert "Sections Similarweb shows no data for are null and named in no_data." in summary
+    # one charged 404 for an unknown domain and a site too small for an estimate
+    assert (
+        "A domain Similarweb shows no estimate for (unknown to it, or with too little traffic) is "
+        "a charged 404." in summary
+    )
+    assert "Not offered: the shares of channels other than the leading one" in summary
+    params = {p.name: p for p in ep.params}
+    # any public domain: no country, language, page or date option
+    for missing in ("country", "language", "page", "month", "start_date", "end_date", "url"):
+        assert missing not in params, missing
+    assert all(p.wire_field == p.name for p in ep.params)
+
+
+def test_similarweb_params(monkeypatch):
+    _similarweb_block_network(monkeypatch)
+    ep = next(ep for ep in ENDPOINTS.values() if ep.key == "similarweb_website")
+    assert {p.name: p.annotation for p in ep.params} == {"domain": "str"}
+    assert [p.name for p in ep.required_params] == ["domain"]
+    assert ep.positional_optional_params == []
+    doc = ep.params[0].doc
+    assert doc.startswith("The site to look up: a domain (e.g. walmart.com, careers.walmart.com)")
+    assert "or a link to it (e.g. https://www.rei.com/c/camping-and-hiking)" in doc
+    assert "The scheme, www., port, path and query are dropped; a subdomain is kept" in doc
+    assert "Up to 1,000 characters" in doc
+    assert "is refused." in doc
+
+
+def test_similarweb_has_its_own_namespace(monkeypatch):
+    _similarweb_block_network(monkeypatch)
+    client = ScavioClient(api_key="sk_test")
+    aclient = AsyncScavioClient(api_key="sk_test")
+    assert type(client.similarweb).__name__ == "_SimilarwebNamespace"
+    assert type(aclient.similarweb).__name__ == "_AsyncSimilarwebNamespace"
+    for missing in (
+        "search",
+        "websites",
+        "compare",
+        "keywords",
+        "rank",
+        "ranking",
+        "top_websites",
+        "apps",
+        "traffic",
+        "history",
+    ):
+        assert not hasattr(client.similarweb, missing), missing
+        assert not hasattr(aclient.similarweb, missing), missing
+    # `similarweb` is a fresh attribute: no client method or other namespace uses the name
+    for cls in (ScavioClient, AsyncScavioClient):
+        for base in cls.__mro__:
+            assert "similarweb" not in vars(base), base
+    keys = [ep.key for ep in ENDPOINTS.values() if ep.key.startswith("similarweb_")]
+    assert keys == ["similarweb_website"]
+    for ep in ENDPOINTS.values():
+        if ep.namespace != "similarweb":
+            assert not ep.path.startswith("/api/v1/similarweb/"), ep.key
+
+
+SIMILARWEB_LINK = "https://www.rei.com/c/camping-and-hiking"
+SIMILARWEB_WIRE = [
+    ("website", ("walmart.com",), {}, {"domain": "walmart.com"}),
+    ("website", (), {"domain": "walmart.com"}, {"domain": "walmart.com"}),
+    ("website", (), {"domain": SIMILARWEB_LINK}, {"domain": SIMILARWEB_LINK}),
+    ("website", ("careers.walmart.com",), {}, {"domain": "careers.walmart.com"}),
+]
+
+
+def test_similarweb_every_endpoint_has_a_wire_case(monkeypatch):
+    _similarweb_block_network(monkeypatch)
+    assert {row[0] for row in SIMILARWEB_WIRE} == set(SIMILARWEB)
+
+
+@pytest.mark.parametrize("own", [None, 10.0, 90.0, 300.0])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), SIMILARWEB_WIRE)
+def test_similarweb_wire(method, args, kwargs, body, own, monkeypatch):
+    """Body on the wire, sync and async; the 90 s floor raises a shorter timeout, never a longer."""
+    import asyncio
+
+    seen = _similarweb_record(monkeypatch)
+    config = {} if own is None else {"timeout": own}
+    sent = max(SIMILARWEB_FLOOR, own) if own is not None else SIMILARWEB_FLOOR
+    getattr(ScavioClient(api_key="sk_test", **config).similarweb, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.similarweb, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/similarweb/{method}", body, sent)] * 2
+
+
+def test_similarweb_unknown_keyword_is_sent_as_is(monkeypatch):
+    """An unknown keyword is a wire field: the transport is patched, nothing leaves the machine."""
+    seen = _similarweb_record(monkeypatch)
+    ScavioClient(api_key="sk_test").similarweb.website("walmart.com", sections=["traffic"])
+    assert seen == [
+        (
+            "/api/v1/similarweb/website",
+            {"domain": "walmart.com", "sections": ["traffic"]},
+            SIMILARWEB_FLOOR,
+        )
+    ]
+
+
+def test_similarweb_signatures(monkeypatch):
+    import asyncio
+
+    _similarweb_block_network(monkeypatch)
+    sw = ScavioClient(api_key="sk_test").similarweb
+    with pytest.raises(TypeError):
+        sw.website()  # domain is required
+    with pytest.raises(TypeError):
+        sw.website("walmart.com", "rei.com")  # one domain per call
+    asw = AsyncScavioClient(api_key="sk_test").similarweb
+    with pytest.raises(TypeError):
+        asyncio.run(asw.website())  # domain is required
+    names = lambda fn: [n for n in inspect.signature(fn).parameters if n != "extra"]  # noqa: E731
+    assert names(sw.website) == ["domain"]
+    assert names(asw.website) == ["domain"]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_similarweb_docstrings_state_the_credits(module, monkeypatch):
+    import importlib
+
+    _similarweb_block_network(monkeypatch)
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_SimilarwebNamespace", None) or mod._AsyncSimilarwebNamespace
+    doc = " ".join(cls.website.__doc__.split())
+    assert "Costs 2 credits. Returns" in doc
+    assert SIMILARWEB_TIME in doc
+    meta = " ".join(cls.__doc__.split())
+    assert (
+        "Similarweb (similarweb.com, the website traffic and digital market intelligence "
+        "platform): one website endpoint;" in meta
+    )
+    assert "Every figure is Similarweb's own estimate, not a measured count;" in meta
+    assert "the free page shows the share of the leading traffic channel only." in meta
+    assert "Any public domain; no country or language choice." in meta
+    assert meta.endswith("2 credits.")
+    assert not SIMILARWEB_BANNED.search(meta.lower()), SIMILARWEB_BANNED.search(meta.lower())
+    assert not BATCH7_1127_BANNED.search(meta.lower()), BATCH7_1127_BANNED.search(meta.lower())

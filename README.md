@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 341 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, London Drugs, Shoppers Drug Mart, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, DHgate, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, SparkFun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Kleinanzeigen, Tradera, Trade Me, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 342 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, London Drugs, Shoppers Drug Mart, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, DHgate, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, SparkFun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Kleinanzeigen, Tradera, Trade Me, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Similarweb, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 341 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 342 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -268,6 +268,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | London Drugs Product Search, Prices, Online Stock, Categories and Stores, Canada (4 endpoints) | Yes | No | No | No |
 | Trade Me Marketplace Search and Listings, New Zealand (2 endpoints) | Yes | No | No | No |
 | Shoppers Drug Mart Product Search, Categories, Prices and PC Optimum Offers, Canada (3 endpoints) | Yes | No | No | No |
+| Similarweb Website Traffic Estimates: Visits, Ranks, Traffic Channels, Top Countries, Audience, Similar Sites and Keywords (1 endpoint) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -19662,6 +19663,108 @@ online stock level of 98 and 195 base points, rated 4.7 from 27
 reviews. Failed calls and refused inputs are not charged; a not-found
 is charged.
 
+### 296. Website traffic estimates -- Similarweb website traffic overview
+
+Similarweb (similarweb.com), the website traffic and digital market
+intelligence platform. Scavio fetches the public page on request.
+`website` takes one site as `domain` (required): a domain (e.g.
+`walmart.com`), a subdomain (e.g. `careers.walmart.com`, since
+Similarweb gives some subdomains their own estimate) or any link to
+the site (e.g. `https://www.rei.com/c/camping-and-hiking`), looked up
+as the hostname, lower case, without the scheme, www., port, path or
+query; `requested` is the domain looked up, with a note when the input
+carried more. An IP address, localhost or anything that is not a
+public hostname is a 400 that is not charged. The answer is the site's
+traffic overview as Similarweb estimates it on its free public page
+for the domain, for the month in `snapshot_month`: `traffic` with the
+estimated `visits`, `visits_change` on the month before, the months
+the page charts (`history`), bounce rate, pages per visit and average
+visit duration; `ranks` (global, country and category, each with the
+month before, its `change`, `history` and the sites ranked next to it
+in `neighbours`); the site's `category`, `description` and the
+`company` profile Similarweb shows (name, year founded, employee and
+annual revenue ranges, `revenue_currency` as given, headquarters,
+industry); `traffic_sources`, the channels in Similarweb's order with
+the place it gives each; `top_countries` by share of visits;
+`demographics` (age bands and gender); `similar_sites` with their
+affinity; `search` (organic and paid shares, the keyword count and the
+top keywords); `social_networks`, `interests`, `technologies`,
+`referrals`, `outgoing_links` and `display_ads`, each with the totals
+the page gives. Every figure is Similarweb's own estimate, not a
+measured count of the site's traffic; shares, rates and changes are
+fractions (0.25 = 25%). The free page shows the share of the leading
+traffic channel only, so every other channel's `share` is null. Rows
+Similarweb hides on its free page (some referring, outgoing and
+publisher sites) are left out, with every total as the page gives it;
+recent display ads give size and active days, not their images. A
+section Similarweb shows no data for is null and named in `no_data`.
+A domain Similarweb shows no estimate for is a charged 404 (2
+credits): one answer covers a domain it does not know and a site with
+too little traffic for an estimate (its page shows no data under about
+5,000 monthly visits). Not offered: the shares of channels other than
+the leading one, months before the ones the page charts, ad images,
+anything behind a Similarweb sign-in and more than one domain per
+call. Uses: competitor and market research, sizing a store or
+marketplace before selling there, lead scoring and account research
+for sales agents, keyword discovery and benchmarking a site month over
+month. Namespace `similarweb`, 1 endpoint: `website`. Credits: 2 per
+call. Usually 2 to 8 s; allow 90 s. The request timeout is raised to
+at least 90 s on `similarweb.website`; a longer timeout is never
+lowered. Scavio is not affiliated with Similarweb. See the
+[Similarweb API
+page](https://scavio.dev/similarweb-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/similarweb-website?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+site = client.similarweb.website(domain="walmart.com")["data"]
+print(site["domain"], site["snapshot_month"], site["category"]["name"], site["no_data"])
+traffic = site["traffic"]
+print(traffic["visits"], traffic["visits_change"], traffic["bounce_rate"])
+print(traffic["pages_per_visit"], traffic["average_visit_duration"])
+print([(m["month"], m["visits_change"]) for m in traffic["history"]])
+ranks = site["ranks"]
+print(ranks["global"]["rank"], ranks["global"]["previous_rank"], ranks["global"]["change"])
+print(ranks["country"]["country"], ranks["country"]["rank"], ranks["category"]["rank"])
+lead = site["traffic_sources"][0]
+print(lead["name"], lead["share"])  # the leading channel: the free page shows no other share
+print([(c["country"], c["share"]) for c in site["top_countries"]["countries"]])
+print([(s["domain"], s["affinity"]) for s in site["similar_sites"]][:3])
+print(site["search"]["organic_share"], site["search"]["keywords_total"])
+print(site["company"]["name"], site["company"]["employees_min"], site["company"]["revenue_currency"])
+print(site["referrals"]["sites_total"], site["display_ads"]["publishers_total"])
+rei = client.similarweb.website(domain="https://www.rei.com/c/camping-and-hiking")["data"]
+print(rei["requested"], rei["traffic"]["visits"], rei["company"]["revenue_currency"])
+print(rei["notes"][-1])
+```
+
+Captured on December 18, 2026 (snapshot month 2026-11; every figure is
+Similarweb's own estimate): walmart.com read 704,038,420 estimated
+visits, up 0.212 on the month before (the months charted: 2026-09
+-0.052, 2026-10 +0.054, 2026-11 +0.212), a bounce rate of 0.483, 4.42
+pages per visit and 00:04:40 per visit; global rank 44 (55 the month
+before), 14 in the United States (16 before) and 2 in Marketplace (3
+before), with amazon.com ranked 1. Direct was the leading channel at
+0.351, with Paid Search and Organic Search ranked 2 and 3 and no share
+shown. The United States took 0.954 of visits among 105 countries; 10
+similar sites ran from amazon.com (affinity 1) to kohls.com; organic
+search took 0.683 and paid 0.317 of search traffic, with 2,328,548
+keywords; the company profile read Walmart, founded 1962, 10,001+
+employees and revenue from 1,000,000,000 (USD as given), headquartered
+in Bentonville, Arkansas; 29 social networks, 903 referring sites, 866
+outgoing sites, 338 ad publishers and 15 ad networks, with 3 recent
+ads by size and active days. The rei.com link was looked up as rei.com
+(the note "Looked up as rei.com (the site's hostname, without www.,
+path or query).") and read 41,965,985 estimated visits, up 0.489,
+global rank 851 (1511 the month before) and 4 in Sports - Other, with
+Direct leading at 0.310, `revenue_currency` null as given and no
+recent ads. `no_data` was empty in both. The calls answered in 4.3 and
+2.1 seconds. Failed calls and refused inputs are not charged; a
+not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -20041,6 +20144,7 @@ Scavio works with popular AI/LLM frameworks:
 | London Drugs (`londondrugs`) | `search`, `product`, `categories`, `stores`; London Drugs (londondrugs.com), the Canadian retail and drugstore chain: Canada only, London Drugs' English site, prices in Canadian dollars as shown on London Drugs (`price`, `sale_price` while a sale price is shown, `list_price` the regular price), savings never computed; `search` by `query` or `category` (a code or a category link), not both, `brand` (one or a list), `filters` (facet id to a value or a list, as `facets` lists them, up to 10 facets), `min_price` / `max_price` in Canadian dollars, `proudly_canadian`, 6 sorts (`recommended` default, `price_low_to_high`, `price_high_to_low`, `highest_rated`, `name_a_z`, `name_z_a`), `page_size` 16, 32 or 48, `page` 1 to 250 (a higher page is refused with a 400); many words land on a category page (`redirected` true, with the category and its sub-categories and counts); rows with `product_code` (L or M + 7 digits), prices as shown, availability, exact online stock units where the page gives them, ship to home and in-store pickup flags, badges and London Drugs' own rating and review count; `product` by `product_code` or `url` with UPC, model, sale label, quantity price tiers with end dates where given, exact online stock units, the most one order can hold, ship to home, in-store pickup, same-day delivery and special order flags, options with every variant's code, the selected variant (a variant's L code returns its item with that variant selected), specifications, images, the category path and protection plans; a product London Drugs does not have = charged 404; `categories` the full category menu with codes; `stores` the store directory, one `province` (`bc`, `ab`, `sk`, `mb`) or the stores near a `latitude` / `longitude` by distance with weekly hours, store, post office and insurance hours as shown, services, published department phones, fulfilment types and the same-day delivery flag; review text and reviewer details never returned; 90 s timeout floor; no stock at a given store, flyer, pharmacy services, accounts, ship or pickup filters, store search by postal code or review text | 1 each |
 | Trade Me (`trademe`) | `search`, `listing`; Trade Me (trademe.co.nz), New Zealand's online marketplace: New Zealand only, NZD, Marketplace listings only (Motors, Property and Jobs are not included); prices as shown on Trade Me, `was_price` and `percentage_off` only where shown, savings never computed; `search` by `query`, `category` (a Marketplace path or a category link) or both, `condition` `new` or `used`, `buy_now`, `shipping` `free` or `pickup`, `clearance` `clearance` or `on_sale`, `region` (the 22 seller regions of Trade Me's region filter), `min_price` / `max_price` in whole NZD (with a category only), 11 sorts (`relevance` default, `featured`, `price_asc`, `price_desc`, `buy_now_asc`, `buy_now_desc`, `most_bids`, `newest`, `closing_soon`, `title`, `largest_discount`), 56 a page, `page` 1 to 500, sub-categories with counts, did-you-mean, region, condition and shipping counts; a search without a category leaves out Motors, Property and Jobs rows (`left_out`); nine category trees Trade Me shows on a different search page = refused 400; rows with listing type, prices as shown, reserve state, bid count and highest bid, closing time, shipping, pick-up and the seller's member id and region; `listing` by `id` or `url` with the description as the seller wrote it, attributes, brand and GTIN, prices, reserve state, bids, next bid minimum, quantity, views and watchers as shown, shipping options with prices, payment options, photos, the category with breadcrumbs and the seller; a listing Trade Me does not have = charged 404; no bidder is ever returned; private sellers' names are never returned (member id, seller type, region and feedback figures only), in-trade sellers add their business name and Trade Me Store link; phones, emails and bank account numbers in listings replaced; 90 s timeout floor; no Motors, Property, Jobs, category tree, questions and answers, seller or store pages, payment-type or district filters | 1 each |
 | Shoppers Drug Mart (`shoppersdrugmart`) | `search`, `category`, `product`; Shoppers Drug Mart (shoppersdrugmart.ca), the Canadian retail and drugstore chain: Canada only, Shoppers Drug Mart's English site, prices in Canadian dollars as shown on Shoppers Drug Mart with no store chosen (`price`, `price_text` as written, `was_price` and the gift-set `valued_at_text` as shown), savings never computed; `search` by `query` (required), `category` by a category id, brand code or `/c/<code>` link (with its name, breadcrumbs, parent and sub-categories; a category Shoppers Drug Mart does not have = charged 404); both with `brand` (one or a list, as the `brandName` facet lists them), `deals` (`sale`, `clearance`, `gift_with_purchase`, `purchase_with_purchase`, `pc_optimum_offer`), `in_stock`, `filters` (facet code to a value or a list, as `facets` lists them, up to 8 facets and 20 values), 5 sorts (`relevance` default, `price_low_to_high`, `price_high_to_low`, `newest`, `top_rated`), 36 a page, `page` 1 to 200, the result count as shown (the search counts about 500 at most); rows with the item code, prices as shown, offer label, PC Optimum offer text, badge, online availability and Shoppers Drug Mart's own rating and review count; `product` by `code` or `url` with UPC, regular, was and sale price with its end date as shown, tax note, online stock level, the most one order can hold, badges, PC Optimum base and bonus points with the offers and their dates, size, description, features, ingredients and images; a product Shoppers Drug Mart does not have = charged 404; review text and reviewer details never returned; 90 s timeout floor; no stores or store stock, flyer, search suggestions, review text, category path or variant list on product, French site, PC Optimum accounts or anything behind sign-in | 2 each |
+| Similarweb (`similarweb`) | `website`; Similarweb (similarweb.com), the website traffic and digital market intelligence platform: one site's traffic overview by `domain` (a domain, a subdomain or any link to the site, looked up as the hostname without the scheme, www., port, path or query; anything that is not a public hostname = refused 400), as Similarweb estimates it on its free public page for the month in `snapshot_month`: estimated visits with their change on the month before and the months the page charts, bounce rate, pages per visit and visit duration, global, country and category rank with the month before, history and the sites ranked next to it, the site's category, description and company profile (employee and revenue ranges, `revenue_currency` as given), the traffic channels in Similarweb's order, top countries, age and gender, similar sites with their affinity, organic and paid search shares with the keyword count and top keywords, social networks, interests, technologies, referring and outgoing sites and display ads, with the totals the page gives; every figure is Similarweb's own estimate, not a measured count; the free page shows the share of the leading traffic channel only, every other share null; rows the free page hides are left out, totals kept; recent display ads by size and active days, no images; a section with no data is null and named in `no_data`; a domain Similarweb shows no estimate for (unknown to it, or with too little traffic) = charged 404; 90 s timeout floor; no shares of other channels, months before the ones charted, ad images, anything behind a Similarweb sign-in or more than one domain per call | 2 |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -20049,6 +20153,29 @@ Scavio works with popular AI/LLM frameworks:
 Every method's full parameter list is available inline in your editor (typed
 keyword arguments with docstrings). See the [API docs](https://scavio.dev/docs?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
 for field-level details.
+
+### Changed in 0.131.0
+
+- **New namespace** (sync and async), 1 endpoint: `similarweb`
+  (Similarweb: website; 2 credits). Similarweb (similarweb.com), the
+  website traffic and digital market intelligence platform. `website`
+  takes one site by `domain`: a domain, a subdomain or any link to the
+  site, looked up as the hostname without the scheme, www., port, path
+  or query. It gives the site's traffic overview as Similarweb
+  estimates it on its free public page: estimated monthly visits with
+  the change on the month before and the months the page charts,
+  bounce rate, pages per visit and visit duration, global, country and
+  category rank with their history and neighbours, the site's
+  category, description and company profile, the traffic channels,
+  top countries, audience age and gender, similar sites, search shares
+  and top keywords, social networks, interests, technologies,
+  referring and outgoing sites and display ads, with the totals the
+  page gives. Every figure is Similarweb's own estimate, not a
+  measured count; the free page shows the share of the leading
+  traffic channel only. A domain Similarweb shows no estimate for is
+  a charged 404. The request timeout is raised to at least 90 s on
+  `similarweb.website`.
+- No other method changed.
 
 ### Changed in 0.130.0
 
