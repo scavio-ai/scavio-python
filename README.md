@@ -19533,9 +19533,9 @@ $22.41 to $496.88 and 22 rows with a was price and percentage off as
 shown on Trade Me. "star wars" in the Lego & building toys category,
 Buy Now only from 20 to 100 NZD and lowest price first, showed 880
 results and its 10 sub-categories with their counts (Lego 849); page 1
-held 23 auctions with start prices from $15 to $20, no bids yet and the
-reserve not met, and 33 Buy Now listings, with Buy Now prices from $20
-to $35. "dyson" in Trade Me's on-sale filter, lowest Buy Now first,
+held 23 auctions with start prices from $15 to $20 and Buy Now prices
+from $20 to $35, no bids yet and the reserve not met, and 33 Buy Now
+listings at $20. "dyson" in Trade Me's on-sale filter, lowest Buy Now first,
 showed 186 results, all 56 rows of page 1 with a was price and
 percentage off as shown. Listing 6278616424, a whistling kettle from a
 business seller with a Trade Me Store, read $24.90 per item with 900
