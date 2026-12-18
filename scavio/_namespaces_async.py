@@ -331,6 +331,7 @@ __all__ = [
     "_AsyncTraderaNamespace",
     "_AsyncDhgateNamespace",
     "_AsyncLondondrugsNamespace",
+    "_AsyncTrademeNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -56102,3 +56103,63 @@ class _AsyncLondondrugsNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("londondrugs_stores", {"latitude": latitude, "longitude": longitude, "province": province}, extra)
+
+class _AsyncTrademeNamespace:
+    """Trade Me (trademe.co.nz, New Zealand's online marketplace): search and listing endpoints; Marketplace listings by words, category or both with Trade Me's filters (new or used, Buy Now, free shipping or pick-up, clearance, the seller's region, a price range in NZD within a category) and its 11 sort orders (56 results a page, up to page 500), with the sub-categories and their counts, and one listing with its prices as shown, bid count and highest bid, reserve state, closing time, quantity, shipping options with prices, payment options, photos, the category path and the seller. New Zealand only, prices in NZD, Marketplace listings only (Motors, Property and Jobs are not included). No bidder is ever returned; private sellers' names are never returned. Prices as shown on Trade Me; savings are never computed. 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: Optional[str] = None,
+        *,
+        category: Optional[str] = None,
+        sort: Optional[Literal["relevance", "featured", "price_asc", "price_desc", "buy_now_asc", "buy_now_desc", "most_bids", "newest", "closing_soon", "title", "largest_discount"]] = None,
+        condition: Optional[Literal["new", "used"]] = None,
+        buy_now: Optional[bool] = None,
+        shipping: Optional[Literal["free", "pickup"]] = None,
+        clearance: Optional[Literal["clearance", "on_sale"]] = None,
+        region: Optional[Literal["new_zealand", "north_island", "northland", "auckland", "waikato", "bay_of_plenty", "gisborne", "hawkes_bay", "taranaki", "whanganui", "manawatu", "wairarapa", "wellington", "south_island", "nelson_bays", "marlborough", "west_coast", "canterbury", "timaru_oamaru", "otago", "southland", "international"]] = None,
+        min_price: Optional[int] = None,
+        max_price: Optional[int] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Marketplace listings on Trade Me for the words typed and the category chosen, with its filters (condition, Buy Now, free shipping or pick-up, clearance, seller region, price range in a category) and its 11 sort orders (best match, featured first, lowest or highest price, lowest or highest Buy Now, most bids, latest listings, closing soon, title, largest discount): 56 results per page with the result count the page shows, the sub-categories with their counts, the did-you-mean suggestion and the filter counts (regions, conditions, shipping). Trade Me (trademe.co.nz, New Zealand's online marketplace): New Zealand, prices in NZD, Marketplace listings (Motors, Property and Jobs are not included). Scavio fetches the public page on request. Returns site, country, currency, query, category, sort, sort_label, condition, buy_now, shipping, clearance, region, min_price, max_price, page, total, has_more, url, count, sponsored_count, left_out, did_you_mean, breadcrumbs [{id, name, path}], categories [{id, name, path, count}], facets {regions, conditions, shipping}, items [{id, url, title, subtitle, listing_type, category {id, path}, image, images, price_display, buy_now_price, start_price, asking_price, highest_bid, bid_count, reserve, was_price, percentage_off, clearance, has_buy_now, is_new, start_time, closing_time, shipping {price, destination, delivery_days_min, delivery_days_max, rural}, free_shipping, pickup, afterpay, sponsored, seller {member_id, region}}], notes. Prices are as shown on Trade Me, in NZD; savings are never computed. was_price and percentage_off are set where Trade Me shows them, else null; price_display is the price text the page shows (current bid, buy now price, asking price or price per item). No bidder is ever returned: bid counts and amounts are returned as shown. Private sellers' names are never returned: a private seller is a Trade Me member id, seller type, region and feedback figures only; an in-trade seller adds its business name and its Trade Me Store link where it has one. Phone numbers, email addresses and bank account numbers written into listings are replaced with [phone removed] / [email removed] / [bank account removed]. highest_bid and bid_count are set on auctions (bid_count 0 while nobody has bid); buy_now_price is the Buy Now price where the listing has one; start_price is an auction's starting price and asking_price a classified's asking price. listing_type is auction (bids, maybe with a buy now price), buy_now (buy now only) or classified (an asking price, no bidding). reserve is the reserve state the page shows: met, not_met (Trade Me shows Reserve not met while the bids are below the reserve, and on an auction without bids) or not_applicable (buy now and classified listings). Result rows carry the seller's Trade Me member id and region only: send an id to listing for the seller type, the business name of in-trade sellers and the feedback figures. total is the result count the page shows; sponsored rows (sponsored true) are the promoted listings the page adds on top of the 56. shipping is the shipping price the page suggests for the listing, with the delivery days it gives; pickup is the listing's pick-up setting (allowed, required, not_offered). A search without a category covers all of Trade Me: rows from Motors, Property and Jobs are left out (left_out counts them on this page) and total includes them; send a category for a Marketplace-only count. A category without words is that category's own page: categories lists its sub-categories with their listing counts. The price range needs a category, as Trade Me offers its price filter on a category search only. Nine category trees Trade Me shows on a different search page are refused with a 400 that says what to send instead. A page past the last answers an empty list with a note. Not offered: Motors, Property, Jobs, a category tree, questions and answers, seller or store pages, payment-type and district filters. Usually 6 to 10 s, up to 20 s; allow 90 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Words typed into Trade Me's search box, e.g. lego technic. Send query, category or both.
+            category: A Marketplace category path as categories[].path, breadcrumbs[].path or a listing's category.path give it (e.g. home-living/kitchen, toys-models/lego-building-toys), or a category link from trademe.co.nz. Without query: the category's own page, with its sub-categories and their counts. Trade Me shows the art, baby-gear, books, crafts, health-beauty, movies-tv/bulk-lots and travel-events-activities trees without words, and the movies-tv/vhs and pottery-glass trees with or without words, on a different search page: those are refused with a 400 (add words for the first seven). Send query, category or both.
+            sort: One of relevance, featured, price_asc, price_desc, buy_now_asc, buy_now_desc, most_bids, newest, closing_soon, title, largest_discount (default relevance, Trade Me's Best match): the 11 sort orders the page offers. featured is Featured first, newest is Latest listings and title sorts by title.
+            condition: One of new, used (default both).
+            buy_now: True: only listings with a Buy Now price (Trade Me's Buy Now filter).
+            shipping: One of free, pickup: free shipping, or pick-up available (default all).
+            clearance: One of clearance, on_sale: Trade Me's Clearance filter (default all).
+            region: The seller's region, one of new_zealand, north_island, northland, auckland, waikato, bay_of_plenty, gisborne, hawkes_bay, taranaki, whanganui, manawatu, wairarapa, wellington, south_island, nelson_bays, marlborough, west_coast, canterbury, timaru_oamaru, otago, southland, international (Trade Me's region filter; default all). The region's name as Trade Me shows it (e.g. Hawke's Bay) is accepted too.
+            min_price: Lowest price in whole NZD. Needs a category: Trade Me offers its price filter on a category search only.
+            max_price: Highest price in whole NZD; not below min_price. Needs a category.
+            page: Page number, 56 results per page, 1 to 500. Default 1.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("trademe_search", {"query": query, "category": category, "sort": sort, "condition": condition, "buy_now": buy_now, "shipping": shipping, "clearance": clearance, "region": region, "min_price": min_price, "max_price": max_price, "page": page}, extra)
+
+    async def listing(
+        self,
+        id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Trade Me Marketplace listing by its id or link: title, the description as the seller wrote it, attributes, brand and GTIN where given, price as shown, Buy Now and start price, reserve state, bid count, highest bid and next bid, closing time, quantity, page views and watchers, shipping options with prices, payment options, photos, the category path and the seller. Trade Me (trademe.co.nz, New Zealand's online marketplace): New Zealand, prices in NZD, Marketplace listings (Motors, Property and Jobs are not included). Scavio fetches the public page on request. Returns site, country, currency, requested, id, url, title, subtitle, listing_type, status, relisted_as, category {id, name, path, breadcrumbs}, is_new, attributes [{name, value}], product {brand, gtin, manufacturer_code}, sku, price_display, buy_now_price, start_price, asking_price, highest_bid, bid_count, reserve, was_price, percentage_off, clearance, has_buy_now, next_bid_minimum, accepts_offers, start_time, closing_time, quantity_remaining, available, views, watchers, shipping, shipping_options [{method, price, pickup}], pickup, payment_options, payment_methods, afterpay, buyer_protection, images, body, region, seller {member_id, type, name, store_url, region, feedback_count, positive_feedback_percent}, notes. Prices are as shown on Trade Me, in NZD; savings are never computed. was_price and percentage_off are set where Trade Me shows them, else null; price_display is the price text the page shows (current bid, buy now price, asking price or price per item). No bidder is ever returned: bid counts and amounts are returned as shown. Private sellers' names are never returned: a private seller is a Trade Me member id, seller type, region and feedback figures only; an in-trade seller adds its business name and its Trade Me Store link where it has one. Phone numbers, email addresses and bank account numbers written into listings are replaced with [phone removed] / [email removed] / [bank account removed]. highest_bid, bid_count, start_price and next_bid_minimum are set on auctions, asking_price on classifieds. listing_type is auction (bids, maybe with a buy now price), buy_now (buy now only) or classified (an asking price, no bidding). reserve is the reserve state the page shows: met, not_met (Trade Me shows Reserve not met while the bids are below the reserve, and on an auction without bids) or not_applicable (buy now and classified listings). seller.type is private or business (an in-trade seller or dealer); name is set for in-trade sellers only and store_url where the seller has a Trade Me Store, never a dealer's staff names or contact details; feedback_count and positive_feedback_percent are as the page shows them. quantity_remaining is the listing's remaining quantity in Trade Me's data; available is the figure the page shows (Trade Me shows 10+ above 10). views is the page view count and watchers the number of members who added the listing to their Watchlist, as the page shows them. shipping_options lists each option as shown (method, price, pickup true for a pick-up option). status is closed once the closing time has passed; relisted_as is the id Trade Me relisted a closed listing as, where it shows one. Questions and answers are not returned. A listing Trade Me does not have is a charged 404. Usually 6 to 10 s, up to 20 s; allow 90 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: items[].id of search: the listing number in a Trade Me link, e.g. '6278616424'. Send id or url, not both.
+            url: A Marketplace listing link (items[].url of search), e.g. https://www.trademe.co.nz/a/marketplace/home-living/kitchen/small-appliances/kettles-jugs/listing/6278616424. Send id or url, not both.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("trademe_listing", {"id": id, "url": url}, extra)

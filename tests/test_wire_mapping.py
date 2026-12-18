@@ -42956,3 +42956,436 @@ def test_londondrugs_docstrings_state_the_credits(module, monkeypatch):
     assert "review text and reviewer details are never returned." in meta
     assert "Savings are never computed." in meta
     assert "1 credit each." in meta
+
+
+# --- 2026-12-18: trademe (Trade Me; trademe.co.nz, New Zealand, NZD, Marketplace listings) ---
+
+TRADEME = ("search", "listing")
+# The backend TIME const, one for every endpoint.
+TRADEME_TIME = "Usually 6 to 10 s, up to 20 s; allow 90 s."
+TRADEME_FLOOR = 90.0
+TRADEME_SORTS = (
+    "relevance",
+    "featured",
+    "price_asc",
+    "price_desc",
+    "buy_now_asc",
+    "buy_now_desc",
+    "most_bids",
+    "newest",
+    "closing_soon",
+    "title",
+    "largest_discount",
+)
+TRADEME_REGIONS = (
+    "new_zealand",
+    "north_island",
+    "northland",
+    "auckland",
+    "waikato",
+    "bay_of_plenty",
+    "gisborne",
+    "hawkes_bay",
+    "taranaki",
+    "whanganui",
+    "manawatu",
+    "wairarapa",
+    "wellington",
+    "south_island",
+    "nelson_bays",
+    "marlborough",
+    "west_coast",
+    "canterbury",
+    "timaru_oamaru",
+    "otago",
+    "southland",
+    "international",
+)
+
+
+def _trademe_block_network(monkeypatch):
+    """No Trade Me test may reach the network: any request that is not expected fails."""
+
+    def no_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    async def no_async_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    monkeypatch.setattr("scavio._client.sync_request", no_network)
+    monkeypatch.setattr("scavio._async_client.async_request", no_async_network)
+
+
+def _trademe_record(monkeypatch):
+    """Record (path, body, timeout) of every request, sync and async, without sending it."""
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    return seen
+
+
+def test_trademe_paths_credits_timeouts(monkeypatch):
+    """Every endpoint: path, 1 credit, 90 s floor, normal retries, privacy, descriptive copy."""
+    _trademe_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "trademe"}
+    assert sorted(eps) == sorted(TRADEME)
+    for method, ep in eps.items():
+        assert ep.key == f"trademe_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/trademe/{method}", ep.key
+        # TRADEME_CREDIT_COST = 1 on every endpoint in the backend
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == TRADEME_FLOOR, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        one_of = {"search": (("query", "category"),), "listing": (("id", "url"),)}[method]
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        # descriptive copy only (Trade Me's terms): Trade Me's own prices, bids and figures as
+        # shown, savings never computed; no use cases, no fetching method, no site software, no
+        # ownership, no bidding tools, no official API or keys.
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|notif\w*|track\w*|monitor\w*|resale|resell\w*|"
+            r"on-sell\w*|flip\w*|carts?|checkout\w*|browser|render\w*|prox(y|ies)|official|"
+            r"api keys?|keys?|affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|upstream|mining|"
+            r"timeout|restock\w*|drops?|lawsuits?|blocked|robots?|bots?|crawl\w*|scrap\w*|"
+            r"extract\w*|savings? of|hidden|junk|unfair|benchmark\w*|comparisons?|hunt\w*|vendor|"
+            r"xhr|script|markup|conver\w*|exchange rate|automated|true price|real price|"
+            r"market value|resale value|deep links?|deals?|bargains?|nicknames?|suburbs?|"
+            r"first names?|avatars?|street|snip\w*|auto-?bid\w*|bid automation|bidding tools?|"
+            r"leads?|lead generation|owned|owners?|subsidiar\w*|price history|bid history|"
+            r"network log|data host|pool\w*|captur\w*)\b"
+        )
+        assert not re.search(banned, text), (ep.key, re.search(banned, text))
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert (
+            "Failed calls and refused inputs are not charged; a not-found is charged." in ep.summary
+        ), ep.key
+        # the generated credit sentence replaces the route's "Credits: 1 per request."
+        assert "Credits:" not in ep.summary, ep.key
+        # the backend TIME const, verbatim, once per endpoint
+        assert ep.summary.count(TRADEME_TIME) == 1, method
+        # the route's MARKET and PRICES consts, verbatim
+        assert (
+            "Trade Me (trademe.co.nz, New Zealand's online marketplace): New Zealand, prices in "
+            "NZD, Marketplace listings (Motors, Property and Jobs are not included)." in ep.summary
+        ), method
+        assert "Prices are as shown on Trade Me, in NZD; savings are never computed." in (
+            ep.summary
+        ), method
+        assert "was_price and percentage_off are set where Trade Me shows them, else null;" in (
+            ep.summary
+        ), method
+        # privacy: never a bidder; a private seller by member id, type, region and feedback only
+        assert "No bidder is ever returned: bid counts and amounts are returned as shown." in (
+            ep.summary
+        ), method
+        assert (
+            "Private sellers' names are never returned: a private seller is a Trade Me member id, "
+            "seller type, region and feedback figures only; an in-trade seller adds its business "
+            "name and its Trade Me Store link where it has one." in ep.summary
+        ), method
+        assert "[phone removed] / [email removed] / [bank account removed]" in ep.summary, method
+        assert "listing_type is auction (bids, maybe with a buy now price), buy_now " in (
+            ep.summary
+        ), method
+        params = {p.name: p for p in ep.params}
+        # one market: no country, currency, language, store, zip or per-page option on any endpoint
+        for missing in ("country", "currency", "language", "store_id", "zip", "per_page"):
+            assert missing not in params, (method, missing)
+        # parameter names are the wire keys
+        assert all(p.wire_field == p.name for p in ep.params), method
+    search = eps["search"].summary
+    assert search.startswith(
+        "Marketplace listings on Trade Me for the words typed and the category chosen, with its "
+        "filters "
+    )
+    assert (
+        "Returns site, country, currency, query, category, sort, sort_label, condition, buy_now, "
+        "shipping, clearance, region, min_price, max_price, page, total, has_more, url, count, "
+        "sponsored_count, left_out, did_you_mean, breadcrumbs [{id, name, path}], categories "
+        "[{id, name, path, count}], facets {regions, conditions, shipping}, items [{id, url, "
+        "title, subtitle, listing_type, category {id, path}, image, images, price_display, "
+        "buy_now_price, start_price, asking_price, highest_bid, bid_count, reserve, was_price, "
+        "percentage_off, clearance, has_buy_now, is_new, start_time, closing_time, shipping "
+        "{price, destination, delivery_days_min, delivery_days_max, rural}, free_shipping, "
+        "pickup, afterpay, sponsored, seller {member_id, region}}], notes." in search
+    )
+    assert "56 results per page" in search
+    assert "its 11 sort orders" in search
+    assert "Result rows carry the seller's Trade Me member id and region only" in search
+    assert "(left_out counts them on this page)" in search
+    assert "The price range needs a category" in search
+    assert "Nine category trees Trade Me shows on a different search page are refused" in search
+    assert "Not offered: Motors, Property, Jobs, a category tree, questions and answers" in search
+    listing = eps["listing"].summary
+    assert listing.startswith("One Trade Me Marketplace listing by its id or link: ")
+    assert (
+        "Returns site, country, currency, requested, id, url, title, subtitle, listing_type, "
+        "status, relisted_as, category {id, name, path, breadcrumbs}, is_new, attributes [{name, "
+        "value}], product {brand, gtin, manufacturer_code}, sku, price_display, buy_now_price, "
+        "start_price, asking_price, highest_bid, bid_count, reserve, was_price, percentage_off, "
+        "clearance, has_buy_now, next_bid_minimum, accepts_offers, start_time, closing_time, "
+        "quantity_remaining, available, views, watchers, shipping, shipping_options [{method, "
+        "price, pickup}], pickup, payment_options, payment_methods, afterpay, buyer_protection, "
+        "images, body, region, seller {member_id, type, name, store_url, region, feedback_count, "
+        "positive_feedback_percent}, notes." in listing
+    )
+    assert "seller.type is private or business" in listing
+    assert "never a dealer's staff names or contact details" in listing
+    assert "(Trade Me shows 10+ above 10)" in listing
+    assert "Questions and answers are not returned." in listing
+    assert "A listing Trade Me does not have is a charged 404." in listing
+
+
+def test_trademe_params(monkeypatch):
+    _trademe_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "trademe"}
+    sorts = "Optional[Literal[" + ", ".join(f'"{s}"' for s in TRADEME_SORTS) + "]]"
+    regions = "Optional[Literal[" + ", ".join(f'"{r}"' for r in TRADEME_REGIONS) + "]]"
+    want = {
+        "search": {
+            "query": "Optional[str]",
+            "category": "Optional[str]",
+            "sort": sorts,
+            "condition": 'Optional[Literal["new", "used"]]',
+            "buy_now": "Optional[bool]",
+            "shipping": 'Optional[Literal["free", "pickup"]]',
+            "clearance": 'Optional[Literal["clearance", "on_sale"]]',
+            "region": regions,
+            "min_price": "Optional[int]",
+            "max_price": "Optional[int]",
+            "page": "Optional[int]",
+        },
+        "listing": {"id": "Optional[Union[str, int]]", "url": "Optional[str]"},
+    }
+    positional = {"search": ["query"], "listing": ["id"]}
+    assert set(want) == set(TRADEME)
+    assert len(TRADEME_SORTS) == 11
+    assert len(TRADEME_REGIONS) == 22
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert [p.name for p in ep.params] == list(params), method
+        assert [p.name for p in ep.required_params] == [], method
+        assert [p.name for p in ep.positional_optional_params] == positional[method]
+    docs = {(m, p.name): p.doc for m, ep in eps.items() for p in ep.params}
+    for name in ("query", "category"):
+        assert docs[("search", name)].endswith("Send query, category or both."), name
+    for name in ("id", "url"):
+        assert docs[("listing", name)].endswith("Send id or url, not both."), name
+    assert "e.g. lego technic" in docs[("search", "query")]
+    assert "toys-models/lego-building-toys" in docs[("search", "category")]
+    assert "or a category link from trademe.co.nz" in docs[("search", "category")]
+    assert "refused with a 400 (add words for the first seven)" in docs[("search", "category")]
+    assert "(default relevance, Trade Me's Best match)" in docs[("search", "sort")]
+    assert docs[("search", "condition")] == "One of new, used (default both)."
+    assert "Trade Me's Buy Now filter" in docs[("search", "buy_now")]
+    assert "Trade Me's Clearance filter" in docs[("search", "clearance")]
+    assert "(Trade Me's region filter; default all)" in docs[("search", "region")]
+    assert "Hawke's Bay" in docs[("search", "region")]
+    for name in ("min_price", "max_price"):
+        assert "whole NZD" in docs[("search", name)], name
+        assert "Needs a category" in docs[("search", name)], name
+    assert "not below min_price" in docs[("search", "max_price")]
+    assert docs[("search", "page")] == "Page number, 56 results per page, 1 to 500. Default 1."
+    assert "items[].id of search" in docs[("listing", "id")]
+    assert "'6278616424'" in docs[("listing", "id")]
+    assert "items[].url of search" in docs[("listing", "url")]
+
+
+def test_trademe_has_its_own_namespace(monkeypatch):
+    _trademe_block_network(monkeypatch)
+    client = ScavioClient(api_key="sk_test")
+    aclient = AsyncScavioClient(api_key="sk_test")
+    assert type(client.trademe).__name__ == "_TrademeNamespace"
+    assert type(aclient.trademe).__name__ == "_AsyncTrademeNamespace"
+    for missing in (
+        "categories",
+        "item",
+        "product",
+        "seller",
+        "store",
+        "questions",
+        "bids",
+        "bid_history",
+        "motors",
+        "property",
+        "jobs",
+        "suggestions",
+    ):
+        assert not hasattr(client.trademe, missing), missing
+        assert not hasattr(aclient.trademe, missing), missing
+    # `trademe` is a fresh attribute: no client method or other namespace uses the name
+    for cls in (ScavioClient, AsyncScavioClient):
+        for base in cls.__mro__:
+            assert "trademe" not in vars(base), base
+    keys = [ep.key for ep in ENDPOINTS.values() if ep.key.startswith("trademe_")]
+    assert len(keys) == len(TRADEME)
+    for ep in ENDPOINTS.values():
+        if ep.namespace != "trademe":
+            assert not ep.path.startswith("/api/v1/trademe/"), ep.key
+
+
+TRADEME_LISTING = (
+    "https://www.trademe.co.nz/a/marketplace/home-living/kitchen/small-appliances/kettles-jugs/"
+    "listing/6278616424"
+)
+TRADEME_CATEGORY = "https://www.trademe.co.nz/a/marketplace/toys-models/lego-building-toys"
+TRADEME_WIRE = [
+    ("search", ("kettle",), {}, {"query": "kettle"}),
+    (
+        "search",
+        ("kettle",),
+        {"condition": "new", "shipping": "free", "sort": "closing_soon"},
+        {"query": "kettle", "condition": "new", "shipping": "free", "sort": "closing_soon"},
+    ),
+    (
+        "search",
+        ("star wars",),
+        {
+            "category": "toys-models/lego-building-toys",
+            "buy_now": True,
+            "min_price": 20,
+            "max_price": 100,
+            "sort": "price_asc",
+        },
+        {
+            "query": "star wars",
+            "category": "toys-models/lego-building-toys",
+            "buy_now": True,
+            "min_price": 20,
+            "max_price": 100,
+            "sort": "price_asc",
+        },
+    ),
+    (
+        "search",
+        ("dyson",),
+        {"clearance": "on_sale", "sort": "buy_now_asc"},
+        {"query": "dyson", "clearance": "on_sale", "sort": "buy_now_asc"},
+    ),
+    (
+        "search",
+        (),
+        {
+            "category": "home-living/kitchen",
+            "condition": "used",
+            "buy_now": False,
+            "shipping": "pickup",
+            "clearance": "clearance",
+            "region": "hawkes_bay",
+            "sort": "largest_discount",
+            "page": 2,
+        },
+        {
+            "category": "home-living/kitchen",
+            "condition": "used",
+            "buy_now": False,
+            "shipping": "pickup",
+            "clearance": "clearance",
+            "region": "hawkes_bay",
+            "sort": "largest_discount",
+            "page": 2,
+        },
+    ),
+    (
+        "search",
+        (),
+        {"category": TRADEME_CATEGORY, "region": "canterbury"},
+        {"category": TRADEME_CATEGORY, "region": "canterbury"},
+    ),
+    ("listing", ("6278616424",), {}, {"id": "6278616424"}),
+    ("listing", (6276732375,), {}, {"id": 6276732375}),
+    ("listing", (), {"url": TRADEME_LISTING}, {"url": TRADEME_LISTING}),
+]
+
+
+def test_trademe_every_endpoint_has_a_wire_case(monkeypatch):
+    _trademe_block_network(monkeypatch)
+    assert {row[0] for row in TRADEME_WIRE} == set(TRADEME)
+
+
+@pytest.mark.parametrize("own", [None, 10.0, 90.0, 300.0])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), TRADEME_WIRE)
+def test_trademe_wire(method, args, kwargs, body, own, monkeypatch):
+    """Body on the wire, sync and async; the 90 s floor raises a shorter timeout, never a longer."""
+    import asyncio
+
+    seen = _trademe_record(monkeypatch)
+    config = {} if own is None else {"timeout": own}
+    sent = max(TRADEME_FLOOR, own) if own is not None else TRADEME_FLOOR
+    getattr(ScavioClient(api_key="sk_test", **config).trademe, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.trademe, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/trademe/{method}", body, sent)] * 2
+
+
+def test_trademe_unknown_keyword_is_sent_as_is(monkeypatch):
+    """An unknown keyword is a wire field: the transport is patched, nothing leaves the machine."""
+    seen = _trademe_record(monkeypatch)
+    ScavioClient(api_key="sk_test").trademe.listing("6278616424", photos=False)
+    assert seen == [
+        ("/api/v1/trademe/listing", {"id": "6278616424", "photos": False}, TRADEME_FLOOR)
+    ]
+
+
+def test_trademe_signatures(monkeypatch):
+    import asyncio
+
+    _trademe_block_network(monkeypatch)
+    tm = ScavioClient(api_key="sk_test").trademe
+    with pytest.raises(TypeError):
+        tm.search("kettle", "home-living/kitchen")  # category is keyword-only
+    with pytest.raises(TypeError):
+        tm.listing("6278616424", TRADEME_LISTING)  # url is keyword-only
+    with pytest.raises(ScavioError, match="query or category"):
+        tm.search()
+    with pytest.raises(ScavioError, match="query or category"):
+        tm.search(condition="used", region="auckland", sort="newest")
+    with pytest.raises(ScavioError, match="id or url"):
+        tm.listing()
+    atm = AsyncScavioClient(api_key="sk_test").trademe
+    with pytest.raises(ScavioError, match="query or category"):
+        asyncio.run(atm.search())
+    with pytest.raises(ScavioError, match="id or url"):
+        asyncio.run(atm.listing())
+    names = lambda fn: [n for n in inspect.signature(fn).parameters if n != "extra"]  # noqa: E731
+    assert names(tm.search)[:2] == ["query", "category"]
+    assert names(tm.search)[-3:] == ["min_price", "max_price", "page"]
+    assert names(tm.listing) == ["id", "url"]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_trademe_docstrings_state_the_credits(module, monkeypatch):
+    import importlib
+
+    _trademe_block_network(monkeypatch)
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_TrademeNamespace", None) or mod._AsyncTrademeNamespace
+    for method in TRADEME:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert TRADEME_TIME in doc, method
+    meta = " ".join(cls.__doc__.split())
+    assert "Trade Me (trademe.co.nz, New Zealand's online marketplace)" in meta
+    assert (
+        "New Zealand only, prices in NZD, Marketplace listings only (Motors, Property and Jobs "
+        "are not included)." in meta
+    )
+    assert "No bidder is ever returned; private sellers' names are never returned." in meta
+    assert "savings are never computed." in meta
+    assert "1 credit each." in meta

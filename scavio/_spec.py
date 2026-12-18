@@ -84894,6 +84894,256 @@ _LONDONDRUGS_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-18: Trade Me (trademe.co.nz, New Zealand's online marketplace) ======
+# From backend src/routes/trademe.ts (each OpenAPI description is the summary and each schema field description the
+# param doc; the credit sentence is the generated one), the backend Trade Me input module (one market: New Zealand,
+# trademe.co.nz, prices in NZD, Marketplace listings only; search takes query, category or both (one_of: at least one
+# here), a query needs a letter or digit, a category is a Marketplace path of up to 6 segments or a category link, sort
+# one of 11, condition new / used, buy_now true or false, shipping free / pickup, clearance clearance / on_sale, region
+# one of the 22 seller regions (or its name), min_price / max_price in whole NZD with a category only (min not above
+# max), page 1 to 500 at 56 results a page; 9 category trees the site shows on a different search page are a refused
+# 400; listing takes exactly one of id (the 7 to 12 digit listing number) or url (a Marketplace listing link)), the
+# service notes (prices as shown, savings never computed; no bidder, bid counts and amounts only; a private seller as
+# a member id, seller type, region and feedback figures only; phones, emails and bank account numbers in listings
+# replaced; result rows carry the member id and region only) and src/lib/credit-costs.ts: 1 credit per call on every
+# endpoint. One backend time const: TIME "Usually 6 to 10 s, up to 20 s; allow 90 s." (every endpoint: floor 90 s).
+# The module prefix is _TRADEME_ (no other name in the spec starts with it).
+
+_TRADEME_SITE = "Scavio fetches the public page on request."
+_TRADEME_MARKET = (
+    "Trade Me (trademe.co.nz, New Zealand's online marketplace): New Zealand, prices in NZD, "
+    "Marketplace listings (Motors, Property and Jobs are not included)."
+)
+_TRADEME_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_TRADEME_TIME = "Usually 6 to 10 s, up to 20 s; allow 90 s."
+_TRADEME_PRICES = (
+    "Prices are as shown on Trade Me, in NZD; savings are never computed. was_price and "
+    "percentage_off are set where Trade Me shows them, else null; price_display is the price "
+    "text the page shows (current bid, buy now price, asking price or price per item)."
+)
+_TRADEME_PRIVACY = (
+    "No bidder is ever returned: bid counts and amounts are returned as shown. Private sellers' "
+    "names are never returned: a private seller is a Trade Me member id, seller type, region and "
+    "feedback figures only; an in-trade seller adds its business name and its Trade Me Store link "
+    "where it has one. Phone numbers, email addresses and bank account numbers written into "
+    "listings are replaced with [phone removed] / [email removed] / [bank account removed]."
+)
+_TRADEME_KIND = (
+    "listing_type is auction (bids, maybe with a buy now price), buy_now (buy now only) or "
+    "classified (an asking price, no bidding). reserve is the reserve state the page shows: met, "
+    "not_met (Trade Me shows Reserve not met while the bids are below the reserve, and on an "
+    "auction without bids) or not_applicable (buy now and classified listings)."
+)
+_TRADEME_ROW = (
+    "id, url, title, subtitle, listing_type, category {id, path}, image, images, price_display, "
+    "buy_now_price, start_price, asking_price, highest_bid, bid_count, reserve, was_price, "
+    "percentage_off, clearance, has_buy_now, is_new, start_time, closing_time, shipping {price, "
+    "destination, delivery_days_min, delivery_days_max, rural}, free_shipping, pickup, afterpay, "
+    "sponsored, seller {member_id, region}"
+)
+_TRADEME_ONE_OF = "Send query, category or both."
+_TRADEME_ID_OR_URL = "Send id or url, not both."
+_TRADEME_SORTS = (
+    "relevance",
+    "featured",
+    "price_asc",
+    "price_desc",
+    "buy_now_asc",
+    "buy_now_desc",
+    "most_bids",
+    "newest",
+    "closing_soon",
+    "title",
+    "largest_discount",
+)
+_TRADEME_REGIONS = (
+    "new_zealand",
+    "north_island",
+    "northland",
+    "auckland",
+    "waikato",
+    "bay_of_plenty",
+    "gisborne",
+    "hawkes_bay",
+    "taranaki",
+    "whanganui",
+    "manawatu",
+    "wairarapa",
+    "wellington",
+    "south_island",
+    "nelson_bays",
+    "marlborough",
+    "west_coast",
+    "canterbury",
+    "timaru_oamaru",
+    "otago",
+    "southland",
+    "international",
+)
+
+
+_TRADEME_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="trademe_search",
+        namespace="trademe",
+        method="search",
+        http="POST",
+        path="/api/v1/trademe/search",
+        summary=(
+            "Marketplace listings on Trade Me for the words typed and the category chosen, with "
+            "its filters (condition, Buy Now, free shipping or pick-up, clearance, seller region, "
+            "price range in a category) and its 11 sort orders (best match, featured first, "
+            "lowest or highest price, lowest or highest Buy Now, most bids, latest listings, "
+            "closing soon, title, largest discount): 56 results per page with the result count "
+            "the page shows, the sub-categories with their counts, the did-you-mean suggestion "
+            "and the filter counts (regions, conditions, shipping). "
+            f"{_TRADEME_MARKET} {_TRADEME_SITE} Returns site, country, currency, query, category, "
+            "sort, sort_label, condition, buy_now, shipping, clearance, region, min_price, "
+            "max_price, page, total, has_more, url, count, sponsored_count, left_out, "
+            "did_you_mean, breadcrumbs [{id, name, path}], categories [{id, name, path, count}], "
+            f"facets {{regions, conditions, shipping}}, items [{{{_TRADEME_ROW}}}], notes. "
+            f"{_TRADEME_PRICES} {_TRADEME_PRIVACY} highest_bid and bid_count are set on auctions "
+            "(bid_count 0 while nobody has bid); buy_now_price is the Buy Now price where the "
+            "listing has one; start_price is an auction's starting price and asking_price a "
+            f"classified's asking price. {_TRADEME_KIND} Result rows carry the seller's Trade Me "
+            "member id and region only: send an id to listing for the seller type, the business "
+            "name of in-trade sellers and the feedback figures. total is the result count the "
+            "page shows; sponsored rows (sponsored true) are the promoted listings the page adds "
+            "on top of the 56. shipping is the shipping price the page suggests for the listing, "
+            "with the delivery days it gives; pickup is the listing's pick-up setting (allowed, "
+            "required, not_offered). A search without a category covers all of Trade Me: rows "
+            "from Motors, Property and Jobs are left out (left_out counts them on this page) and "
+            "total includes them; send a category for a Marketplace-only count. A category "
+            "without words is that category's own page: categories lists its sub-categories with "
+            "their listing counts. The price range needs a category, as Trade Me offers its price "
+            "filter on a category search only. Nine category trees Trade Me shows on a different "
+            "search page are refused with a 400 that says what to send instead. A page past the "
+            "last answers an empty list with a note. Not offered: Motors, Property, Jobs, a "
+            "category tree, questions and answers, seller or store pages, payment-type and "
+            f"district filters. {_TRADEME_TIME} {_TRADEME_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "Optional[str]",
+                positional=True,
+                doc=f"Words typed into Trade Me's search box, e.g. lego technic. {_TRADEME_ONE_OF}",
+            ),
+            _str(
+                "category",
+                "A Marketplace category path as categories[].path, breadcrumbs[].path or a "
+                "listing's category.path give it (e.g. home-living/kitchen, "
+                "toys-models/lego-building-toys), or a category link from trademe.co.nz. Without "
+                "query: the category's own page, with its sub-categories and their counts. Trade "
+                "Me shows the art, baby-gear, books, crafts, health-beauty, movies-tv/bulk-lots "
+                "and travel-events-activities trees without words, and the movies-tv/vhs and "
+                "pottery-glass trees with or without words, on a different search page: those are "
+                f"refused with a 400 (add words for the first seven). {_TRADEME_ONE_OF}",
+            ),
+            _lit(
+                "sort",
+                _TRADEME_SORTS,
+                f"One of {', '.join(_TRADEME_SORTS)} (default relevance, Trade Me's Best match): "
+                "the 11 sort orders the page offers. featured is Featured first, newest is Latest "
+                "listings and title sorts by title.",
+            ),
+            _lit("condition", ("new", "used"), "One of new, used (default both)."),
+            _bool(
+                "buy_now",
+                "True: only listings with a Buy Now price (Trade Me's Buy Now filter).",
+            ),
+            _lit(
+                "shipping",
+                ("free", "pickup"),
+                "One of free, pickup: free shipping, or pick-up available (default all).",
+            ),
+            _lit(
+                "clearance",
+                ("clearance", "on_sale"),
+                "One of clearance, on_sale: Trade Me's Clearance filter (default all).",
+            ),
+            _lit(
+                "region",
+                _TRADEME_REGIONS,
+                f"The seller's region, one of {', '.join(_TRADEME_REGIONS)} (Trade Me's region "
+                "filter; default all). The region's name as Trade Me shows it (e.g. Hawke's Bay) "
+                "is accepted too.",
+            ),
+            _int(
+                "min_price",
+                "Lowest price in whole NZD. Needs a category: Trade Me offers its price filter on "
+                "a category search only.",
+            ),
+            _int(
+                "max_price",
+                "Highest price in whole NZD; not below min_price. Needs a category.",
+            ),
+            _int("page", "Page number, 56 results per page, 1 to 500. Default 1."),
+        ),
+        one_of=(("query", "category"),),
+        credits=1,
+        min_timeout=90.0,
+    ),
+    Endpoint(
+        key="trademe_listing",
+        namespace="trademe",
+        method="listing",
+        http="POST",
+        path="/api/v1/trademe/listing",
+        summary=(
+            "One Trade Me Marketplace listing by its id or link: title, the description as the "
+            "seller wrote it, attributes, brand and GTIN where given, price as shown, Buy Now and "
+            "start price, reserve state, bid count, highest bid and next bid, closing time, "
+            "quantity, page views and watchers, shipping options with prices, payment options, "
+            f"photos, the category path and the seller. {_TRADEME_MARKET} {_TRADEME_SITE} Returns "
+            "site, country, currency, requested, id, url, title, subtitle, listing_type, status, "
+            "relisted_as, category {id, name, path, breadcrumbs}, is_new, attributes [{name, "
+            "value}], product {brand, gtin, manufacturer_code}, sku, price_display, "
+            "buy_now_price, start_price, asking_price, highest_bid, bid_count, reserve, "
+            "was_price, percentage_off, clearance, has_buy_now, next_bid_minimum, accepts_offers, "
+            "start_time, closing_time, quantity_remaining, available, views, watchers, shipping, "
+            "shipping_options [{method, price, pickup}], pickup, payment_options, "
+            "payment_methods, afterpay, buyer_protection, images, body, region, seller "
+            "{member_id, type, name, store_url, region, feedback_count, "
+            f"positive_feedback_percent}}, notes. {_TRADEME_PRICES} {_TRADEME_PRIVACY} "
+            "highest_bid, bid_count, start_price and next_bid_minimum are set on auctions, "
+            f"asking_price on classifieds. {_TRADEME_KIND} seller.type is private or business "
+            "(an in-trade seller or dealer); name is set for in-trade sellers only and store_url "
+            "where the seller has a Trade Me Store, never a dealer's staff names or contact "
+            "details; feedback_count and positive_feedback_percent are as the page shows them. "
+            "quantity_remaining is the listing's remaining quantity in "
+            "Trade Me's data; available is the figure the page shows (Trade Me shows 10+ above "
+            "10). views is the page view count and watchers the number of members who added the "
+            "listing to their Watchlist, as the page shows them. shipping_options lists each "
+            "option as shown (method, price, pickup true for a pick-up option). status is closed "
+            "once the closing time has passed; relisted_as is the id Trade Me relisted a closed "
+            "listing as, where it shows one. Questions and answers are not returned. A listing "
+            f"Trade Me does not have is a charged 404. {_TRADEME_TIME} {_TRADEME_BILL}"
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc=(
+                    "items[].id of search: the listing number in a Trade Me link, e.g. "
+                    f"'6278616424'. {_TRADEME_ID_OR_URL}"
+                ),
+            ),
+            _str(
+                "url",
+                "A Marketplace listing link (items[].url of search), e.g. https://www.trademe.co.nz"
+                "/a/marketplace/home-living/kitchen/small-appliances/kettles-jugs/listing/"
+                f"6278616424. {_TRADEME_ID_OR_URL}",
+            ),
+        ),
+        one_of=(("id", "url"),),
+        credits=1,
+        min_timeout=90.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -102685,6 +102935,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_TRADERA_ENDPOINTS,
     *_DHGATE_ENDPOINTS,
     *_LONDONDRUGS_ENDPOINTS,
+    *_TRADEME_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -109821,6 +110072,7 @@ NAMESPACES: tuple[str, ...] = (
     "tradera",
     "dhgate",
     "londondrugs",
+    "trademe",
 )
 
 
