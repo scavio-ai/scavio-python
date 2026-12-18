@@ -42115,3 +42115,418 @@ def test_tradera_docstrings_state_the_credits(module, monkeypatch):
     assert "Sold prices and ended listings are as shown by Tradera" in meta
     assert "savings are never computed." in meta
     assert "Sweden only, SEK, Swedish values" in meta
+
+
+# --- 2026-12-18: dhgate (DHgate; dhgate.com English site, USD for the ship_to country) ---
+
+DHGATE = ("search", "product", "store")
+# The backend TIME const, one for every endpoint.
+DHGATE_TIME = "Usually 2 to 20 s; allow 90 s."
+DHGATE_FLOOR = 90.0
+DHGATE_SORTS = ("best_match", "bestselling", "price_asc", "price_desc", "newest", "top_rated")
+
+
+def _dhgate_block_network(monkeypatch):
+    """No DHgate test may reach the network: any request that is not expected fails."""
+
+    def no_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    async def no_async_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    monkeypatch.setattr("scavio._client.sync_request", no_network)
+    monkeypatch.setattr("scavio._async_client.async_request", no_async_network)
+
+
+def _dhgate_record(monkeypatch):
+    """Record (path, body, timeout) of every request, sync and async, without sending it."""
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    return seen
+
+
+def test_dhgate_paths_credits_timeouts(monkeypatch):
+    """Every endpoint: path, 1 credit, 90 s floor, normal retries, data rules, descriptive copy."""
+    _dhgate_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "dhgate"}
+    assert sorted(eps) == sorted(DHGATE)
+    for method, ep in eps.items():
+        assert ep.key == f"dhgate_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/dhgate/{method}", ep.key
+        # DHGATE_CREDIT_COST = 1 on every endpoint in the backend
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == DHGATE_FLOOR, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        one_of = {
+            "search": (("query", "category_id"),),
+            "product": (("item_code", "url"),),
+            "store": (("store_id", "url"),),
+        }[method]
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        # descriptive copy (s8.1: the compilation of all Contents is DHgate's): DHgate's own prices
+        # and lines as shown, savings never computed; no use cases, no fetching method, no
+        # partnership, no ownership, no brand-imitation words.
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|watch|watching|watcher\w*|notif\w*|track\w*|"
+            r"monitor\w*|resale|resell\w*|flip\w*|dropship\w*|browser|render\w*|prox(y|ies)|"
+            r"official|affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|upstream|mining|timeout|"
+            r"largest|restock\w*|drops?|lawsuits?|class action|blocked|robots?|bots?|crawl\w*|"
+            r"scrap\w*|extract\w*|savings? of|hidden|junk|unfair|benchmark\w*|comparisons?|"
+            r"hunt\w*|vendor|xhr|script|markup|conver\w*|exchange rate|automated|true price|"
+            r"real price|market value|resale value|deep links?|deals?|bargains?|replicas?|dupes?|"
+            r"counterfeit\w*|knock-?offs?|authentic\w*|genuine|brand name for less|first names?|"
+            r"owned|owners?|subsidiar\w*|price history|wholesale price list|next\.js|next_data)\b"
+        )
+        assert not re.search(banned, text), (ep.key, re.search(banned, text))
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert (
+            "Failed calls and refused inputs are not charged; a not-found is charged." in ep.summary
+        ), ep.key
+        # the generated credit sentence replaces the route's "Credits: 1 per request."
+        assert "Credits:" not in ep.summary, ep.key
+        # the backend TIME const, verbatim, once per endpoint
+        assert ep.summary.count(DHGATE_TIME) == 1, method
+        # the route's MARKET, PRICES and STORES consts, verbatim
+        assert (
+            "DHgate (dhgate.com, the cross-border wholesale and retail marketplace): the English "
+            "site, prices in US dollars as shown on DHgate for the ship_to country (us by "
+            "default)." in ep.summary
+        ), method
+        assert (
+            "Prices are as shown on DHgate; savings are never computed. A new-buyer price (for an "
+            "account's opening order) is returned as new_buyer_price and a price for members as "
+            "member_price, never as price." in ep.summary
+        ), method
+        assert (
+            "Sellers are business storefronts: the store name, id and link are returned as DHgate "
+            "shows them." in ep.summary
+        ), method
+        assert "Coupon codes, visitor ids and internal hashes are never returned." in ep.summary
+        params = {p.name: p for p in ep.params}
+        # one site: no country, currency or language option on any endpoint
+        for missing in ("country", "currency", "language", "store", "zip", "per_page"):
+            assert missing not in params, (method, missing)
+        # parameter names are the wire keys
+        assert all(p.wire_field == p.name for p in ep.params), method
+    # ship_to on search and product only: the store's Top Selling list is read for the US
+    for method in ("search", "product"):
+        params = {p.name: p for p in eps[method].params}
+        assert params["ship_to"].annotation == "Optional[str]", method
+        assert not params["ship_to"].positional, method
+        assert params["ship_to"].doc == (
+            "Ship-to country, a two-letter code from DHgate's ship-to list of 192 countries and "
+            "regions (us default; uk is the United Kingdom, gb is accepted). Prices and shipping "
+            "are as DHgate shows them for that destination, in US dollars."
+        ), method
+    assert "ship_to" not in {p.name for p in eps["store"].params}
+    search = eps["search"].summary
+    assert search.startswith(
+        "Items on DHgate for the words typed and the category chosen, shipped to the country "
+        "chosen, "
+    )
+    assert (
+        "Returns site, language, currency, ship_to, query, category_id, min_price, max_price, "
+        "free_shipping, rating_4_up, buyers_picks, free_samples, customizable, ship_from, "
+        "max_min_order, sort, page, total, total_reachable, page_count, has_more, url, count, "
+        "items [{item_code, url, title, image, ad, price {min, max}, price_text, new_buyer_price, "
+        "member_price, price_before_discount, discount_percent, promotion_starts_at, "
+        "promotion_ends_at, unit, min_order {quantity, text}, free_shipping, seller_coupons, "
+        "rating, review_count, feedback_percent, recently_sold, recently_sold_text, store {name, "
+        "id, url}}], facets {categories [{id, name, count, selected, children}], brands, "
+        "attributes [{name, values [{name, count}]}], related_keywords, ship_from [{code, "
+        "name}]}, notes." in search
+    )
+    assert "40 results per page plus the ads the page mixes in (flagged), up to page 75" in search
+    assert "A page above 75 is refused with a 400 naming the cap of 3,000 results per search." in (
+        search
+    )
+    assert "(e.g. 1.4K+, with recently_sold null)" in search
+    assert "A row with new_buyer_price has price null." in search
+    product = eps["product"].summary
+    assert product.startswith("One DHgate item by its item code or link, priced and shipped ")
+    assert (
+        "Returns site, language, currency, requested, item_code, canonical_item_code, url, "
+        "canonical_url, title, category {id, name, path}, ship_to, availability, sold_out, unit, "
+        "unit_plural, lot_size, order_unit, min_order, max_order, sold_count, sold_text, "
+        "price_range, price_range_before_discount, discount_percent, new_buyer_price_shown, "
+        "promotion {name, starts_at, ends_at}, price_tiers [{min_quantity, max_quantity, price, "
+        "price_before_discount, new_buyer_price, price_incl_tax}], tiers_option, options [{name, "
+        "values [{name, image}]}], specifications [{name, value}], features, shipping "
+        "{to_country, from_country, ships_from, can_deliver, method, free_shipping, cost, "
+        "cost_text, delivery_days, estimated_delivery}, return_policy {days, method}, images, "
+        "store {name, id, url, feedback_percent, transactions, product_count, open_since, "
+        "location}, rating, review_count, rating_breakdown, reviews [{rating, date, text, "
+        "options, helpful_count, photo_count}], review_pages, notes." in product
+    )
+    # lot items count lots and are never divided
+    assert "tier prices, min_order and max_order then count lots and are never divided." in product
+    assert (
+        "Reviewer names, ids, avatars and countries are never returned, and review photos are "
+        "counted (photo_count), not returned." in product
+    )
+    assert "An item DHgate does not have is a charged 404." in product
+    store = eps["store"].summary
+    assert store.startswith("One DHgate store by its id or link: ")
+    assert (
+        "Returns site, language, currency, store_id, page, store {id, name, url, "
+        "feedback_percent, transactions, location, open_since, service_scores [{name, value}]}, "
+        "total, page_count, has_more, url, count, items [{item_code, url, title, image, "
+        "discount_percent, price {min, max}, price_text, unit, recently_sold, "
+        "recently_sold_text}], notes." in store
+    )
+    assert "The Top Selling list is as shown on DHgate for the United States" in store
+    assert "A store DHgate does not have is a charged 404." in store
+
+
+def test_dhgate_params(monkeypatch):
+    _dhgate_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "dhgate"}
+    sorts = "Optional[Literal[" + ", ".join(f'"{s}"' for s in DHGATE_SORTS) + "]]"
+    want = {
+        "search": {
+            "query": "Optional[str]",
+            "category_id": "Optional[Union[str, int]]",
+            "ship_to": "Optional[str]",
+            "min_price": "Optional[float]",
+            "max_price": "Optional[float]",
+            "free_shipping": "Optional[bool]",
+            "rating_4_up": "Optional[bool]",
+            "buyers_picks": "Optional[bool]",
+            "free_samples": "Optional[bool]",
+            "customizable": "Optional[bool]",
+            "ship_from": "Optional[str]",
+            "max_min_order": "Optional[int]",
+            "sort": sorts,
+            "page": "Optional[int]",
+        },
+        "product": {
+            "item_code": "Optional[Union[str, int]]",
+            "url": "Optional[str]",
+            "ship_to": "Optional[str]",
+        },
+        "store": {
+            "store_id": "Optional[Union[str, int]]",
+            "url": "Optional[str]",
+            "page": "Optional[int]",
+        },
+    }
+    positional = {"search": ["query"], "product": ["item_code"], "store": ["store_id"]}
+    assert set(want) == set(DHGATE)
+    assert len(DHGATE_SORTS) == 6
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert [p.name for p in ep.params] == list(params), method
+        assert [p.name for p in ep.required_params] == [], method
+        assert [p.name for p in ep.positional_optional_params] == positional[method]
+    docs = {(m, p.name): p.doc for m, ep in eps.items() for p in ep.params}
+    for name in ("query", "category_id"):
+        assert docs[("search", name)].endswith("Send query, category_id or both."), name
+    for name in ("item_code", "url"):
+        assert docs[("product", name)].endswith("Send item_code or url, not both."), name
+    for name in ("store_id", "url"):
+        assert docs[("store", name)].endswith("Send store_id or url, not both."), name
+    assert "40 results per page, 1 to 75" in docs[("search", "page")]
+    assert "at most 3,000 results per search" in docs[("search", "page")]
+    assert "24 items per page, 1 to 500" in docs[("store", "page")]
+    assert "US dollars, up to 2 decimals" in docs[("search", "min_price")]
+    assert "not below min_price" in docs[("search", "max_price")]
+    assert "facets.categories lists it" in docs[("search", "category_id")]
+    assert "facets.ship_from lists" in docs[("search", "ship_from")]
+    assert "Min. Order filter" in docs[("search", "max_min_order")]
+    assert "4 & Up" in docs[("search", "rating_4_up")]
+    assert "Buyers' Picks" in docs[("search", "buyers_picks")]
+    assert "Recently Listed" in docs[("search", "sort")]
+    assert "Customer Review" in docs[("search", "sort")]
+    assert "items[].item_code of search" in docs[("product", "item_code")]
+    assert "items[].url of search" in docs[("product", "url")]
+    assert "store.id of search or product" in docs[("store", "store_id")]
+    assert "store.url of search or product" in docs[("store", "url")]
+
+
+def test_dhgate_has_its_own_namespace(monkeypatch):
+    _dhgate_block_network(monkeypatch)
+    client = ScavioClient(api_key="sk_test")
+    aclient = AsyncScavioClient(api_key="sk_test")
+    assert type(client.dhgate).__name__ == "_DhgateNamespace"
+    assert type(aclient.dhgate).__name__ == "_AsyncDhgateNamespace"
+    for missing in (
+        "reviews",
+        "similar",
+        "store_search",
+        "coupons",
+        "categories",
+        "suggestions",
+        "item",
+        "seller",
+    ):
+        assert not hasattr(client.dhgate, missing), missing
+        assert not hasattr(aclient.dhgate, missing), missing
+    # `dhgate` is a fresh attribute: no client method or other namespace uses the name
+    for cls in (ScavioClient, AsyncScavioClient):
+        for base in cls.__mro__:
+            assert "dhgate" not in vars(base), base
+    keys = [ep.key for ep in ENDPOINTS.values() if ep.key.startswith("dhgate_")]
+    assert len(keys) == len(DHGATE)
+    for ep in ENDPOINTS.values():
+        if ep.namespace != "dhgate":
+            assert not ep.path.startswith("/api/v1/dhgate/"), ep.key
+
+
+DHGATE_PRODUCT = "https://www.dhgate.com/product/brazilian-water-wave-13x6-lace-front-wigs/1044406541.html"
+DHGATE_STORE = "https://www.dhgate.com/store/21866484"
+DHGATE_WIRE = [
+    ("search", ("led strip lights",), {}, {"query": "led strip lights"}),
+    (
+        "search",
+        ("bluetooth earbuds",),
+        {"ship_to": "us", "rating_4_up": True, "sort": "bestselling"},
+        {"query": "bluetooth earbuds", "ship_to": "us", "rating_4_up": True, "sort": "bestselling"},
+    ),
+    (
+        "search",
+        (),
+        {
+            "category_id": "117",
+            "ship_to": "uk",
+            "min_price": 5,
+            "max_price": 19.99,
+            "free_shipping": True,
+            "buyers_picks": True,
+            "free_samples": False,
+            "customizable": True,
+            "ship_from": "cn",
+            "max_min_order": 2,
+            "sort": "price_asc",
+            "page": 3,
+        },
+        {
+            "category_id": "117",
+            "ship_to": "uk",
+            "min_price": 5,
+            "max_price": 19.99,
+            "free_shipping": True,
+            "buyers_picks": True,
+            "free_samples": False,
+            "customizable": True,
+            "ship_from": "cn",
+            "max_min_order": 2,
+            "sort": "price_asc",
+            "page": 3,
+        },
+    ),
+    (
+        "search",
+        ("lace front wigs",),
+        {"category_id": 130001, "ship_to": "gb", "sort": "top_rated"},
+        {"query": "lace front wigs", "category_id": 130001, "ship_to": "gb", "sort": "top_rated"},
+    ),
+    ("product", ("1044406541",), {}, {"item_code": "1044406541"}),
+    ("product", (668298580,), {"ship_to": "de"}, {"item_code": 668298580, "ship_to": "de"}),
+    ("product", (), {"url": DHGATE_PRODUCT}, {"url": DHGATE_PRODUCT}),
+    ("store", ("21866484",), {}, {"store_id": "21866484"}),
+    ("store", (21866484,), {"page": 2}, {"store_id": 21866484, "page": 2}),
+    ("store", (), {"url": DHGATE_STORE}, {"url": DHGATE_STORE}),
+]
+
+
+def test_dhgate_every_endpoint_has_a_wire_case(monkeypatch):
+    _dhgate_block_network(monkeypatch)
+    assert {row[0] for row in DHGATE_WIRE} == set(DHGATE)
+
+
+@pytest.mark.parametrize("own", [None, 10.0, 90.0, 300.0])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), DHGATE_WIRE)
+def test_dhgate_wire(method, args, kwargs, body, own, monkeypatch):
+    """Body on the wire, sync and async; the 90 s floor raises a shorter timeout, never a longer."""
+    import asyncio
+
+    seen = _dhgate_record(monkeypatch)
+    config = {} if own is None else {"timeout": own}
+    sent = max(DHGATE_FLOOR, own) if own is not None else DHGATE_FLOOR
+    getattr(ScavioClient(api_key="sk_test", **config).dhgate, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.dhgate, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/dhgate/{method}", body, sent)] * 2
+
+
+def test_dhgate_unknown_keyword_is_sent_as_is(monkeypatch):
+    """An unknown keyword is a wire field: the transport is patched, nothing leaves the machine."""
+    seen = _dhgate_record(monkeypatch)
+    ScavioClient(api_key="sk_test").dhgate.store("21866484", sort="newest")
+    body = {"store_id": "21866484", "sort": "newest"}
+    assert seen == [("/api/v1/dhgate/store", body, DHGATE_FLOOR)]
+
+
+def test_dhgate_signatures(monkeypatch):
+    import asyncio
+
+    _dhgate_block_network(monkeypatch)
+    dh = ScavioClient(api_key="sk_test").dhgate
+    with pytest.raises(TypeError):
+        dh.search("led strip lights", "117")  # category_id is keyword-only
+    with pytest.raises(TypeError):
+        dh.product("1044406541", DHGATE_PRODUCT)  # url is keyword-only
+    with pytest.raises(TypeError):
+        dh.store("21866484", 2)  # page is keyword-only
+    with pytest.raises(ScavioError, match="query or category_id"):
+        dh.search()
+    with pytest.raises(ScavioError, match="query or category_id"):
+        dh.search(ship_to="us", free_shipping=True, sort="newest")
+    with pytest.raises(ScavioError, match="item_code or url"):
+        dh.product()
+    with pytest.raises(ScavioError, match="item_code or url"):
+        dh.product(ship_to="us")
+    with pytest.raises(ScavioError, match="store_id or url"):
+        dh.store()
+    with pytest.raises(ScavioError, match="store_id or url"):
+        dh.store(page=2)
+    adh = AsyncScavioClient(api_key="sk_test").dhgate
+    with pytest.raises(ScavioError, match="query or category_id"):
+        asyncio.run(adh.search())
+    with pytest.raises(ScavioError, match="item_code or url"):
+        asyncio.run(adh.product())
+    with pytest.raises(ScavioError, match="store_id or url"):
+        asyncio.run(adh.store())
+    names = lambda fn: [n for n in inspect.signature(fn).parameters if n != "extra"]  # noqa: E731
+    assert names(dh.search)[:3] == ["query", "category_id", "ship_to"]
+    assert names(dh.search)[-2:] == ["sort", "page"]
+    assert names(dh.product) == ["item_code", "url", "ship_to"]
+    assert names(dh.store) == ["store_id", "url", "page"]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_dhgate_docstrings_state_the_credits(module, monkeypatch):
+    import importlib
+
+    _dhgate_block_network(monkeypatch)
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_DhgateNamespace", None) or mod._AsyncDhgateNamespace
+    for method in DHGATE:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert DHGATE_TIME in doc, method
+    meta = " ".join(cls.__doc__.split())
+    assert "DHgate (dhgate.com, the cross-border wholesale and retail marketplace)" in meta
+    assert "prices in US dollars as shown on DHgate for the ship_to country" in meta
+    assert "Sellers are business storefronts; reviewer names are never returned." in meta
+    assert "savings are never computed." in meta
+    assert "1 credit each." in meta

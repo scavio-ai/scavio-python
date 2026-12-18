@@ -329,6 +329,7 @@ __all__ = [
     "_AsyncOverstockNamespace",
     "_AsyncKleinanzeigenNamespace",
     "_AsyncTraderaNamespace",
+    "_AsyncDhgateNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -55921,3 +55922,91 @@ class _AsyncTraderaNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("tradera_categories", {"language": language}, extra)
+
+class _AsyncDhgateNamespace:
+    """DHgate (dhgate.com, the cross-border wholesale and retail marketplace): search, product and store endpoints; items by words and category, shipped to the country chosen, with DHgate's filters (a price range in US dollars, Free Shipping, 4 & Up, Buyers' Picks, Free Samples, Customizable, Ship From, minimum order) and its 6 sorts (40 results a page plus the ads the page mixes in, up to page 75), one item with its quantity price tiers, lot size, options, specifications, shipping line, return window, store and the reviews the page carries, and one store with its Top Selling list (24 a page). DHgate's English site, prices in US dollars as shown on DHgate for the ship_to country (us by default). Sellers are business storefronts; reviewer names are never returned. Prices as shown on DHgate; savings are never computed. 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: Optional[str] = None,
+        *,
+        category_id: Optional[Union[str, int]] = None,
+        ship_to: Optional[str] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        free_shipping: Optional[bool] = None,
+        rating_4_up: Optional[bool] = None,
+        buyers_picks: Optional[bool] = None,
+        free_samples: Optional[bool] = None,
+        customizable: Optional[bool] = None,
+        ship_from: Optional[str] = None,
+        max_min_order: Optional[int] = None,
+        sort: Optional[Literal["best_match", "bestselling", "price_asc", "price_desc", "newest", "top_rated"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Items on DHgate for the words typed and the category chosen, shipped to the country chosen, with the page's filters (price range, Free Shipping, 4 & Up, Buyers' Picks, Free Samples, Customizable, Ship From, minimum order) and its 6 sorts (best match, bestselling, price up or down, recently listed, customer review): 40 results per page plus the ads the page mixes in (flagged), up to page 75, with the result count the page shows and the category, brand, attribute, related keyword and ship-from facets. DHgate (dhgate.com, the cross-border wholesale and retail marketplace): the English site, prices in US dollars as shown on DHgate for the ship_to country (us by default). Scavio fetches the public page on request. Returns site, language, currency, ship_to, query, category_id, min_price, max_price, free_shipping, rating_4_up, buyers_picks, free_samples, customizable, ship_from, max_min_order, sort, page, total, total_reachable, page_count, has_more, url, count, items [{item_code, url, title, image, ad, price {min, max}, price_text, new_buyer_price, member_price, price_before_discount, discount_percent, promotion_starts_at, promotion_ends_at, unit, min_order {quantity, text}, free_shipping, seller_coupons, rating, review_count, feedback_percent, recently_sold, recently_sold_text, store {name, id, url}}], facets {categories [{id, name, count, selected, children}], brands, attributes [{name, values [{name, count}]}], related_keywords, ship_from [{code, name}]}, notes. items come in the order DHgate shows them, ads flagged with ad true. price is the price range per unit (unit) the card shows; price_before_discount is the range the card shows struck through on a promotion row, and discount_percent and the promotion window (DHgate's times are China time, UTC+8) are as the card shows them. A row with new_buyer_price has price null. min_order is the minimum order as shown (text) with its quantity. recently_sold is set where the card shows an exact count; recently_sold_text is the figure as shown (e.g. 1.4K+, with recently_sold null). total is the result count the page shows; DHgate pages through at most 3,000 of them (total_reachable, page_count). facets.categories carry the ids to send back as category_id; facets.ship_from lists the Ship From countries the page offers for this search and ship_to. A page past page_count answers an empty list with a note. Prices are as shown on DHgate; savings are never computed. A new-buyer price (for an account's opening order) is returned as new_buyer_price and a price for members as member_price, never as price. Sellers are business storefronts: the store name, id and link are returned as DHgate shows them. Coupon codes, visitor ids and internal hashes are never returned. A page above 75 is refused with a 400 naming the cap of 3,000 results per search. Usually 2 to 20 s; allow 90 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Words typed into DHgate's search box, e.g. led strip lights. Send query, category_id or both.
+            category_id: A DHgate category id as facets.categories lists it (3, 6 or 9 digits with leading zeros, e.g. 117 Lights & Lighting, 130001 Hair Wigs, 105005019). Default: all categories. Send query, category_id or both.
+            ship_to: Ship-to country, a two-letter code from DHgate's ship-to list of 192 countries and regions (us default; uk is the United Kingdom, gb is accepted). Prices and shipping are as DHgate shows them for that destination, in US dollars.
+            min_price: Lowest price in US dollars, up to 2 decimals (DHgate's price filter).
+            max_price: Highest price in US dollars, up to 2 decimals; not below min_price.
+            free_shipping: True for Free Shipping items only.
+            rating_4_up: True for items rated 4 stars and up (DHgate's 4 & Up filter).
+            buyers_picks: True for DHgate's Buyers' Picks filter.
+            free_samples: True for DHgate's Free Samples filter.
+            customizable: True for DHgate's Customizable filter.
+            ship_from: DHgate's Ship From filter, the warehouse country: e.g. us (United States) or cn (China) for US orders, de (Germany) for German orders. facets.ship_from lists what the page offers for a search and ship_to. Default: every warehouse.
+            max_min_order: Items whose minimum order is at most this many units (DHgate's Min. Order filter).
+            sort: One of best_match, bestselling, price_asc, price_desc, newest, top_rated (default best_match, DHgate's own order). bestselling is DHgate's Bestselling order, newest its Recently Listed order, top_rated its Customer Review order.
+            page: Page number, 40 results per page, 1 to 75 (DHgate pages through at most 3,000 results per search). Default 1.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("dhgate_search", {"query": query, "category_id": category_id, "ship_to": ship_to, "min_price": min_price, "max_price": max_price, "free_shipping": free_shipping, "rating_4_up": rating_4_up, "buyers_picks": buyers_picks, "free_samples": free_samples, "customizable": customizable, "ship_from": ship_from, "max_min_order": max_min_order, "sort": sort, "page": page}, extra)
+
+    async def product(
+        self,
+        item_code: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        ship_to: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One DHgate item by its item code or link, priced and shipped for the ship_to country: the item code and the item DHgate's canonical link names, title, category path, availability, unit and lot size, minimum and maximum order, sold count, the price range across options and tiers, the quantity price tiers with the pre-discount and tax-included figures where shown, the promotion and its window, the options with their values and images, every specification, the shipping line (method, cost, free shipping, delivery days and dates as shown), the return window, images, the store with its feedback and transactions, the rating with its breakdown and the reviews the page carries. DHgate (dhgate.com, the cross-border wholesale and retail marketplace): the English site, prices in US dollars as shown on DHgate for the ship_to country (us by default). Scavio fetches the public page on request. Returns site, language, currency, requested, item_code, canonical_item_code, url, canonical_url, title, category {id, name, path}, ship_to, availability, sold_out, unit, unit_plural, lot_size, order_unit, min_order, max_order, sold_count, sold_text, price_range, price_range_before_discount, discount_percent, new_buyer_price_shown, promotion {name, starts_at, ends_at}, price_tiers [{min_quantity, max_quantity, price, price_before_discount, new_buyer_price, price_incl_tax}], tiers_option, options [{name, values [{name, image}]}], specifications [{name, value}], features, shipping {to_country, from_country, ships_from, can_deliver, method, free_shipping, cost, cost_text, delivery_days, estimated_delivery}, return_policy {days, method}, images, store {name, id, url, feedback_percent, transactions, product_count, open_since, location}, rating, review_count, rating_breakdown, reviews [{rating, date, text, options, helpful_count, photo_count}], review_pages, notes. price_tiers are the quantity tiers the page lists for the option it loads (tiers_option): the price per order unit for each quantity band; prices for other options are shown on DHgate once an option is chosen and are not part of this answer. order_unit is lot when the item is sold in lots of lot_size units (unit_plural): tier prices, min_order and max_order then count lots and are never divided. price_incl_tax is set where DHgate gives a tax-included figure for the destination. A tier with new_buyer_price has price null. item_code is the item the page shows; canonical_item_code is the item DHgate's own canonical link names, which can differ when DHgate groups duplicate listings. can_deliver false: DHgate shows no shipping to that country for this item. reviews are the reviews the page carries (up to 20; review_pages counts DHgate's review pages). Prices are as shown on DHgate; savings are never computed. A new-buyer price (for an account's opening order) is returned as new_buyer_price and a price for members as member_price, never as price. Reviewer names, ids, avatars and countries are never returned, and review photos are counted (photo_count), not returned. Sellers are business storefronts: the store name, id and link are returned as DHgate shows them. Coupon codes, visitor ids and internal hashes are never returned. An item DHgate does not have is a charged 404. Usually 2 to 20 s; allow 90 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            item_code: items[].item_code of search: the number in a DHgate product link, e.g. '1044406541'. Send item_code or url, not both.
+            url: A product link on dhgate.com (items[].url of search), e.g. https://www.dhgate.com/product/brazilian-water-wave-13x6-lace-front-wigs/1044406541.html. Send item_code or url, not both.
+            ship_to: Ship-to country, a two-letter code from DHgate's ship-to list of 192 countries and regions (us default; uk is the United Kingdom, gb is accepted). Prices and shipping are as DHgate shows them for that destination, in US dollars.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("dhgate_product", {"item_code": item_code, "url": url, "ship_to": ship_to}, extra)
+
+    async def store(
+        self,
+        store_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One DHgate store by its id or link: the store's name, positive feedback, transactions, location, the date it opened and DHgate's service scores, with its Top Selling list (24 items per page, paged) as shown: item code, link, title, image, discount, price range per unit and the sold figure. DHgate (dhgate.com, the cross-border wholesale and retail marketplace): the English site, prices in US dollars as shown on DHgate for the ship_to country (us by default). Scavio fetches the public page on request. Returns site, language, currency, store_id, page, store {id, name, url, feedback_percent, transactions, location, open_since, service_scores [{name, value}]}, total, page_count, has_more, url, count, items [{item_code, url, title, image, discount_percent, price {min, max}, price_text, unit, recently_sold, recently_sold_text}], notes. The Top Selling list is as shown on DHgate for the United States, in DHgate's order. price is the range per unit (unit) the card shows and discount_percent the discount the card shows. recently_sold is set where the card shows an exact count; recently_sold_text is the figure as shown (e.g. 1.4K+, with recently_sold null). total is the product count the page shows and page_count the pages it makes at 24 a page; a page the store does not have answers an empty list with a note. Send items[].item_code to product for the full item. Prices are as shown on DHgate; savings are never computed. A new-buyer price (for an account's opening order) is returned as new_buyer_price and a price for members as member_price, never as price. Sellers are business storefronts: the store name, id and link are returned as DHgate shows them. Coupon codes, visitor ids and internal hashes are never returned. A store DHgate does not have is a charged 404. Usually 2 to 20 s; allow 90 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            store_id: store.id of search or product, e.g. '21866484'. Send store_id or url, not both.
+            url: A store link on dhgate.com (store.url of search or product), e.g. https://www.dhgate.com/store/21866484. Send store_id or url, not both.
+            page: Page number, 24 items per page, 1 to 500. Default 1.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("dhgate_store", {"store_id": store_id, "url": url, "page": page}, extra)

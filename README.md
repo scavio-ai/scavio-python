@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 337 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, SparkFun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Kleinanzeigen, Tradera, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 338 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, DHgate, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, SparkFun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Kleinanzeigen, Tradera, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 337 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 338 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -264,6 +264,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Overstock Furniture, Rugs and Home Categories and Products, US (2 endpoints) | Yes | No | No | No |
 | Kleinanzeigen Classifieds Search, Ads, Categories and Locations, Germany (4 endpoints) | Yes | No | No | No |
 | Tradera Auctions and Second-hand Search, Items and Categories, Sweden (3 endpoints) | Yes | No | No | No |
+| DHgate Cross-border Wholesale Search, Price Tiers, Products and Stores (3 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -19189,6 +19190,129 @@ had 34 top categories with 491 sub-categories (525 in all), from
 Accessoarer to Övrigt. Failed calls and refused inputs are not charged;
 a not-found is charged.
 
+### 292. Cross-border wholesale -- DHgate search, products and stores
+
+DHgate (dhgate.com), the cross-border wholesale and retail marketplace,
+where business storefronts list items with quantity price tiers,
+minimum orders and shipping to buyers in many countries. Scavio fetches
+the public page on request. One site: DHgate's English site, prices in
+US dollars as shown on DHgate for the `ship_to` country (`us` by
+default; a two-letter code from DHgate's ship-to list of 192 countries
+and regions, `uk` for the United Kingdom, `gb` accepted) on `search`
+and `product`; DHgate's sites in other languages are not served.
+`search` takes the words typed into DHgate's search box (`query`), a
+`category_id` from `facets.categories` (3, 6 or 9 digits with their
+leading zeros, e.g. `117` Lights & Lighting), or both. Its filters are
+`min_price` / `max_price` in US dollars (up to 2 decimals),
+`free_shipping`, `rating_4_up` (DHgate's 4 & Up), `buyers_picks`,
+`free_samples`, `customizable`, `ship_from` (the warehouse country, as
+`facets.ship_from` lists it for the search and `ship_to`, e.g. `us` or
+`cn`) and `max_min_order` (items whose minimum order is at most that
+many units); its 6 sorts are `best_match` (the default, DHgate's own
+order), `bestselling`, `price_asc`, `price_desc`, `newest` (Recently
+Listed) and `top_rated` (Customer Review). It gives 40 results a page
+plus the ads the page mixes in (flagged with `ad` true), `page` 1 to 75:
+DHgate pages through at most 3,000 results per search
+(`total_reachable`), so a higher page is refused with a 400 naming the
+cap (narrow the search to reach more items), and a page past
+`page_count` answers an empty list with a note. `total` is the result
+count the page shows; the facets are the categories with their ids and
+counts, the brands, attributes and related keywords as the page lists
+them, and the Ship From options. Each row comes with its `item_code`,
+link, title, image, `price` (the price range per `unit` the card
+shows), `price_before_discount`, `discount_percent` and the promotion
+window only where the card shows them (DHgate's times are China time,
+UTC+8), the minimum order as shown with its quantity, free shipping,
+rating, review count, feedback percent, the sold figure and the store's
+name, id and link; `recently_sold` is set where the card shows an exact
+count, and `recently_sold_text` is the figure as shown (e.g. `1.4K+`,
+with `recently_sold` null). `product` by `item_code` or `url`, priced
+and shipped for `ship_to`, gives the item code and the canonical item
+code DHgate's own link names (they can differ when DHgate groups
+duplicate listings), title, category path, availability, unit, lot
+size and `order_unit`, minimum and maximum order, sold count, the price
+range across options and tiers, the quantity price tiers of the option
+the page loads (`tiers_option`) with the pre-discount and tax-included
+figures where shown, the promotion and its window, the options with
+their values and images, every specification, the shipping line
+(method, cost, free shipping, delivery days and dates as shown;
+`can_deliver` false when DHgate shows no shipping to that country), the
+return window, images, the store with its feedback and transactions,
+the rating with its breakdown and the reviews the page carries (up to
+20). An item sold in lots comes back with `order_unit` `lot` and
+`lot_size`: its tier prices, `min_order` and `max_order` count lots and
+are never divided. `store` by `store_id` or `url` gives the store's
+name, positive feedback, transactions, location, opening date and
+DHgate's service scores, with its Top Selling list as shown for the
+United States, 24 items a page (`page` 1 to 500), in DHgate's order.
+Prices are as shown on DHgate; savings are never computed: a new-buyer
+price (for an account's opening order) is returned as
+`new_buyer_price` and a price for members as `member_price`, never as
+`price` (a row or tier with `new_buyer_price` has `price` null).
+Sellers are business storefronts: the store name, id and link are
+returned as DHgate shows them. Reviewer names, ids, avatars and
+countries are never returned, and review photos are counted
+(`photo_count`), not returned; coupon codes, visitor ids and internal
+hashes are never returned. An item or store DHgate does not have is a
+charged 404. Not offered: DHgate's sites in other languages, a price
+per option, more reviews than the product page carries, similar
+products, search inside a store, coupons, and app or mobile prices.
+Namespace `dhgate`, 3 endpoints: `search`, `product`, `store`.
+Credits: 1 per call. Calls usually take 2 to 20 s (the request timeout
+is raised to at least 90 s on every `dhgate` endpoint); a longer
+timeout is never lowered. Scavio is not affiliated with DHgate. See the
+[DHgate API
+page](https://scavio.dev/dhgate-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/dhgate-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+dh = client.dhgate
+found = dh.search("led strip lights", ship_to="us")["data"]
+print(found["total"], found["total_reachable"], found["page_count"], found["count"])
+for item in found["items"]:
+    print(item["item_code"], item["ad"], item["price"], item["unit"], item["min_order"]["text"])
+print([(c["id"], c["name"], c["count"]) for c in found["facets"]["categories"]][:3])
+print(found["facets"]["ship_from"])
+rated = dh.search("bluetooth earbuds", rating_4_up=True, sort="bestselling")["data"]
+print(rated["total"], rated["page_count"], rated["has_more"])
+item = dh.product("1044406541", ship_to="us")["data"]
+print(item["canonical_item_code"], item["order_unit"], item["lot_size"], item["min_order"])
+for tier in item["price_tiers"]:
+    print(tier["min_quantity"], tier["max_quantity"], tier["price"], tier["price_before_discount"])
+print(item["promotion"], item["discount_percent"], item["return_policy"]["days"])
+print(item["shipping"]["free_shipping"], item["shipping"]["from_country"], item["shipping"]["delivery_days"])
+lot = dh.product(668298580)["data"]
+print(lot["order_unit"], lot["lot_size"], lot["unit_plural"], [t["price"] for t in lot["price_tiers"]])
+shop = dh.store("21866484")["data"]
+print(shop["store"]["feedback_percent"], shop["store"]["transactions"], shop["store"]["open_since"])
+print(shop["total"], shop["page_count"], [(i["item_code"], i["recently_sold_text"]) for i in shop["items"][:3]])
+```
+
+Captured on December 18, 2026 (dhgate.com, US dollars, `ship_to`
+`us`): "led strip lights" showed 900,442 results, of which DHgate pages
+through 3,000 (`total_reachable`, 75 pages), and page 1 answered 50
+rows: 40 results and the 10 ads the page mixes in, flagged; the
+category counts listed Lights & Lighting (114,339) among others, and
+Ship From offered the United States and China. "bluetooth earbuds"
+rated 4 stars and up, bestselling first, showed 510 results on 13
+pages. Item 1044406541, a lace front wig sold by the piece, read 5
+quantity tiers, from US $18.31 a piece for 1 to 4 down to US $15.73 for
+30 and up, during a Store-wide Discount with `discount_percent` 53 as
+shown, free shipping from China in 10-20 days, a 21-day return window,
+a rating of 4.4 from 256 reviews and the 20 reviews the page carries.
+Item 668298580, an LED strip sold in lots of 5 meters (`order_unit`
+`lot`), read 6 tiers per lot, from US $9.76 for 1 to 3 lots down to US
+$7.30 for 138 lots and up, with shipping at US $0.57 in 11-40 days.
+Store 21866484 read 92.3% positive feedback and 11,978 transactions,
+open since Feb 2023, with 1,588 products on 67 pages of 24; its first
+Top Selling item showed a sold figure of 1.4K+ (`recently_sold_text`,
+with `recently_sold` null). Failed calls and refused inputs are not
+charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -19564,6 +19688,7 @@ Scavio works with popular AI/LLM frameworks:
 | vidaXL (`vidaxl`) | `search`, `category`, `product`; vidaXL, the online home, garden and furniture store: four English storefronts, each with its own range and prices, `country` `gb` (vidaxl.co.uk, GBP, the default), `ie` (EUR), `au` (AUD) or `ae` (en.vidaxl.ae, AED), a vidaXL link sets it by itself, no `language`; prices as shown on vidaXL, the 30-day lowest price and "You save" line only where the site prints them, savings never computed; `search` by `query` (a kind of item, a material, a colour, a size or an EAN; up to 150 characters), `category` by exactly one of a `category_id` or a link: 30 items a page, `page` 1 to 400, `sort` `recommended` (the site's own order), `best_selling`, `price_asc`, `price_desc`, `newest`, `a_to_z` or `z_to_a`, filters sent back from `facets` (`filters` as a key to one value or a list, up to 5 keys and 10 values a key; `category_id` on search; `min_price` / `max_price` in the storefront's currency), with `page_type`, `total` (the site's own count), `pages`, `has_next_page`, the filter panel with counts and `price_range`; each item with EAN, SKU, product group, name, link, image, price, 30-day lowest price, labels, unit price line, variation chips, colour swatches with their own EAN and price, and category trail; a keyword the site maps to a category answers that category (`page_type` `category`); `product` by `ean` (EAN-13) or `url`: SKU, brand, colour, price, 30-day lowest price, "You save" line, tax line, product status, labels, condition, delivery days and return period as stated, Specifications list, features, breadcrumb, images and up to 200 variants with their own EAN and stock status; empty search = charged empty answer; unknown category, an EAN the storefront does not sell or page past the last = charged 404; 60 s timeout floor; no ratings or reviews, per-variant prices in one call, US store or storefronts in other languages | 1 each |
 | Kleinanzeigen (`kleinanzeigen`) | `search`, `ad`, `categories`, `locations`; Kleinanzeigen (kleinanzeigen.de), Germany's classifieds marketplace: Germany only, EUR, values in German; prices as shown by Kleinanzeigen (`price_type` `negotiable` for VB, `fixed` or `give_away`; the seller's own earlier price as shown), savings never computed; `search` by `query`, `category_id` or both, a `location_id` with `radius_km` (5, 10, 20, 30, 50, 100, 150 or 200), `ad_type` `offered` or `wanted`, `seller_type` `private` or `commercial`, `shipping` `yes` or `no`, `buy_now_only`, `min_price` / `max_price`, sorts `relevance` (default), `newest`, `price_asc`, `price_desc`, about 25 a page, `page` 1 to 50 (a higher page is refused with a 400); `ad` by `id` or `url` with every attribute of its detail list, the ticked features, the category path, the place and the shipping line as shown; a removed or expired ad = charged 404; `categories` the category list with ids and ad counts; `locations` the places Kleinanzeigen suggests for a town, district or postcode; private sellers' names are never returned (user id and seller type only), commercial sellers add their Kleinanzeigen shop name and link; phones, emails and IBANs in ad text replaced; 90 s timeout floor; no seller's other ads, saved searches, messages, view counts, sold state, facet counts or other countries | 1 each |
 | Tradera (`tradera`) | `search`, `item`, `categories`; Tradera (tradera.com), Sweden's online marketplace for auctions, fixed-price and second-hand items: Sweden only, SEK, Swedish values, `language` `sv` (default) or `en` (Tradera's English site) on every endpoint; prices as shown on Tradera, sold prices and ended listings as shown by Tradera, savings never computed; `search` by `query`, `category_id` or both, `item_type` `all`, `auction`, `fixed_price` or `contact_only`, `seller_type` `all`, `private` or `company`, `status` `active` (default), `sold` or `unsold`, `county` (the 21 counties of Tradera's pickup filter), `condition` `unused`, `very_good`, `good`, `okay` or `defective`, `min_price` / `max_price` in SEK, 10 sorts (`relevance` default, `ending_soon`, `newest`, `price_desc`, `price_asc`, `price_with_shipping_desc`, `price_with_shipping_asc`, `most_bids`, `fewest_bids`, `popular`), 80 a page, `page` 1 to 125 (a higher page is refused with a 400), `total` 500 with `total_capped` above 500 results, filter counts; `item` by `id` or `url` with the bid count and bid amounts, next valid bid, reserve price reached, buy now price, the sold price as shown, shipping and payment options, the buyer protection fee as shown and the seller; an item Tradera does not have = charged 404; `categories` the 34 top categories with sub-categories and ids; bidder and buyer data is never returned; private sellers' names are never returned (member id, seller type, town and rating only), company sellers add their business name and shop link; phones, emails and IBANs in listings replaced; 60 s timeout floor; no bid history, member or shop item lists, suggestions, saved searches, messages or other countries | 1 each |
+| DHgate (`dhgate`) | `search`, `product`, `store`; DHgate (dhgate.com), the cross-border wholesale and retail marketplace: DHgate's English site, prices in US dollars as shown on DHgate for the `ship_to` country (`us` default, 192 ship-to codes, `uk` for the United Kingdom, `gb` accepted) on `search` and `product`; prices as shown on DHgate, savings never computed, `new_buyer_price` and `member_price` separate fields, never `price`; `search` by `query`, `category_id` or both, `min_price` / `max_price` in US dollars, `free_shipping`, `rating_4_up`, `buyers_picks`, `free_samples`, `customizable`, `ship_from` (as `facets.ship_from` lists it), `max_min_order`, 6 sorts (`best_match` default, `bestselling`, `price_asc`, `price_desc`, `newest`, `top_rated`), 40 results a page plus the ads the page mixes in (flagged), `page` 1 to 75 (DHgate pages through at most 3,000 results; a higher page is refused with a 400), category, brand, attribute, related keyword and Ship From facets; sold figures like 1.4K+ as shown in `recently_sold_text` with `recently_sold` null; `product` by `item_code` or `url` with the canonical item code, quantity price tiers of the option the page loads, lot size and `order_unit` (lot items count lots, never divided), options, specifications, the shipping line, the return window, the store and the reviews the page carries (up to 20); `store` by `store_id` or `url` with the store's feedback, transactions, opening date and service scores and its Top Selling list, 24 a page, `page` 1 to 500; an item or store DHgate does not have = charged 404; sellers are business storefronts (store name, id and link); reviewer names, ids, avatars and countries never returned, review photos counted only; coupon codes, visitor ids and internal hashes never returned; 90 s timeout floor; no language sites, per-option prices, more reviews than the page carries, similar products, search inside a store, coupons or app prices | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -19592,6 +19717,27 @@ for field-level details.
   data is never returned; private sellers' names are never returned.
   Prices as shown on Tradera; savings are never computed. The request
   timeout is raised to at least 60 s on every `tradera` endpoint.
+- **New namespace** (sync and async), 3 endpoints: `dhgate` (DHgate:
+  search, product, store; 1 credit each). DHgate (dhgate.com), the
+  cross-border wholesale and retail marketplace; one site: DHgate's
+  English site, prices in US dollars as shown on DHgate for the
+  `ship_to` country (`us` by default, 192 ship-to codes) on `search`
+  and `product`. `search` by words, a category or both, with DHgate's
+  filters (a price range in US dollars, Free Shipping, 4 & Up, Buyers'
+  Picks, Free Samples, Customizable, Ship From, minimum order) and its
+  6 sorts: 40 results a page plus the ads the page mixes in (flagged),
+  pages 1 to 75, with the result count the page shows and the
+  category, brand, attribute, related keyword and Ship From facets.
+  `product` by item code or link gives the canonical item code, the
+  quantity price tiers, the lot size and order unit (lot items count
+  lots, never divided), options, specifications, the shipping line,
+  the return window, the store and the reviews the page carries.
+  `store` by store id or link gives the store's details and its Top
+  Selling list, 24 items a page. Sellers are business storefronts;
+  reviewer names are never returned. Prices as shown on DHgate;
+  savings are never computed; `new_buyer_price` and `member_price` are
+  never `price`. The request timeout is raised to at least 90 s on
+  every `dhgate` endpoint.
 - No other method changed.
 
 ### Changed in 0.129.0
