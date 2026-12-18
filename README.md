@@ -19486,8 +19486,7 @@ listings are replaced with `[phone removed]` / `[email removed]` /
 `[bank account removed]`. Not offered: Motors, Property, Jobs, a
 category tree, questions and answers, seller or store pages, and the
 payment-type and district filters. Namespace `trademe`, 2 endpoints:
-`search`, `listing`. Credits: 1 per call. Calls usually take 6 to 10 s,
-up to 20 s (the request timeout is raised to at least 90 s on every
+`search`, `listing`. Credits: 1 per call. Calls usually take 6 to 10 s (the request timeout is raised to at least 90 s on every
 `trademe` endpoint); a longer timeout is never lowered. Scavio is not
 affiliated with Trade Me. See the [Trade Me API
 page](https://scavio.dev/trademe-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
