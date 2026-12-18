@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 338 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, DHgate, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, SparkFun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Kleinanzeigen, Tradera, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 339 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, London Drugs, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, DHgate, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, SparkFun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Kleinanzeigen, Tradera, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 338 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 339 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -265,6 +265,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Kleinanzeigen Classifieds Search, Ads, Categories and Locations, Germany (4 endpoints) | Yes | No | No | No |
 | Tradera Auctions and Second-hand Search, Items and Categories, Sweden (3 endpoints) | Yes | No | No | No |
 | DHgate Cross-border Wholesale Search, Price Tiers, Products and Stores (3 endpoints) | Yes | No | No | No |
+| London Drugs Product Search, Prices, Online Stock, Categories and Stores, Canada (4 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -19313,6 +19314,119 @@ Top Selling item showed a sold figure of 1.4K+ (`recently_sold_text`,
 with `recently_sold` null). Failed calls and refused inputs are not
 charged; a not-found is charged.
 
+### 293. Canadian retail and drugstore -- London Drugs search, products, categories and stores
+
+London Drugs (londondrugs.com), the Canadian retail and drugstore chain,
+with stores in British Columbia, Alberta, Saskatchewan and Manitoba.
+Scavio fetches the public page on request. One site: London Drugs'
+English site, prices in Canadian dollars as shown on London Drugs.
+`search` takes the words typed into London Drugs' search box (`query`)
+or a `category` (a code from `categories` or from a search answer's
+`category.subcategories`, e.g. `451` Headphones, or a category link
+from londondrugs.com), not both. London Drugs shows a category page for
+many words (e.g. headphones): the answer then says so (`redirected`
+true, `page_type` `category` and a note) and carries that category's
+products, with the filters and sort sent applied there. Its filters are
+`brand` (one brand or a list, as the brand facet lists them), `filters`
+(a facet id to one value or a list, with the ids and values `facets`
+lists, e.g. department, sub-department, colour, scent, product
+attributes and price ranges; up to 10 facets), `min_price` /
+`max_price` in Canadian dollars (up to 2 decimals; not sent with
+`filters.price`) and `proudly_canadian` (London Drugs' Proudly Canadian
+filter: Canadian Made, Canadian Designed and Product of Canada items);
+its 6 sorts are `recommended` (the default, London Drugs' own order),
+`price_low_to_high`, `price_high_to_low`, `highest_rated`, `name_a_z`
+and `name_z_a`. It gives 16, 32 or 48 results a page (`page_size`),
+`page` 1 to 250 (a higher page or another `page_size` is refused with a
+400), with the total and page count as shown, the facets with their
+counts and, on a category, its sub-categories with their codes and
+counts; a page past `page_count` answers an empty list with a note.
+Each row comes with its `product_code` (an L or M followed by 7 digits:
+an M code is an item with options such as a colour, listed with every
+variant's L code), link, name, brand, image, `price`, `sale_price` and
+`list_price` as shown, availability, `online_stock_units` where the
+page gives them, the most one order can hold, the ship to home and
+in-store pickup flags, badges, and London Drugs' own rating and review
+count. `product` by `product_code` or `url` gives name, brand, UPC,
+model, the prices as shown with the sale label, the quantity price
+tiers with their end dates where given, availability, exact online
+stock units, the most one order can hold, the ship to home, in-store
+pickup, same-day delivery and special order flags, badges, rating and
+review count, description, specifications, images, the category path,
+the options with every variant's code, the selected variant with its
+own UPC, prices and stock, and the protection plans offered with their
+prices; a variant's L code returns its item with that variant as
+`selected_variant`. `categories` gives London Drugs' category menu, four
+levels deep, with the codes `search` takes. `stores` gives the store
+directory (every store, or one `province`: `bc`, `ab`, `sk` or `mb`)
+with store code, name, link, address, postal code and phone, or, for a
+`latitude` and `longitude`, the stores near that point by distance with
+weekly hours, store, post office and insurance hours as shown,
+services, department phone numbers, fulfilment types and the same-day
+delivery flag. Prices are as shown on London Drugs: `price`,
+`sale_price` while a sale price is shown and `list_price`, the regular
+price; savings are never computed. Product names and descriptions are
+as London Drugs gives them. Ratings and review counts are London Drugs'
+own figures; review text and reviewer details are never returned.
+Store phones are the stores' published business numbers. A product
+London Drugs does not have is a charged 404. Not offered: stock at a
+given store, the flyer, pharmacy services, accounts, the ship and
+pickup filters (they depend on the visitor's own store), store search
+by postal code, and review text. Namespace `londondrugs`, 4 endpoints:
+`search`, `product`, `categories`, `stores`. Credits: 1 per call. Calls
+usually take 2 to 20 s (the request timeout is raised to at least 90 s
+on every `londondrugs` endpoint); a longer timeout is never lowered.
+Scavio is not affiliated with London Drugs. See the
+[London Drugs API
+page](https://scavio.dev/londondrugs-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/londondrugs-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+ld = client.londondrugs
+found = ld.search("toothpaste")["data"]
+print(found["total"], found["page_count"], found["count"], found["has_more"])
+for item in found["items"]:
+    print(item["product_code"], item["price"], item["sale_price"], item["online_stock_units"])
+print([(f["id"], [v["value"] for v in f["values"]][:3]) for f in found["facets"]])
+cat = ld.search(category="451", brand=["audio technica", "beats"], sort="price_low_to_high")["data"]
+print(cat["category"]["name"], [(c["code"], c["name"]) for c in cat["category"]["subcategories"]])
+for item in cat["items"]:
+    print(item["product_code"], item["sale_price"], item["list_price"], item["badges"])
+item = ld.product("M0011787")["data"]
+print(item["price"], item["online_stock_units"], item["max_order_quantity"], item["ship_to_home"])
+print([v["product_code"] for v in item["variants"]], item["selected_variant"]["product_code"])
+sale = ld.product("L2677794")["data"]
+print(sale["sale_price"], sale["sale_label"], sale["list_price"], sale["price_tiers"])
+menu = ld.categories()["data"]
+print(menu["top_level"], menu["count"], [(c["code"], c["name"]) for c in menu["categories"]][:5])
+near = ld.stores(latitude=49.2827, longitude=-123.1207)["data"]
+for store in near["stores"][:3]:
+    print(store["store_code"], store["name"], store["distance_km"], store["store_hours"])
+alberta = ld.stores(province="ab")["data"]
+print(alberta["count"], [(st["store_code"], st["city"], st["phone"]) for st in alberta["stores"]][:3])
+```
+
+Captured on December 18, 2026 (londondrugs.com, Canadian dollars):
+"toothpaste" showed 142 results on 9 pages, and page 1 answered 16
+rows from $6.29 to $16.99 as shown on London Drugs, 8 of them with
+exact online stock units and 6 of them items with options. The
+Headphones category (451), narrowed to two brands and sorted by price
+low to high, answered 4 rows, each with a sale price and a list price
+as shown (the first $99.99 and $169.99), and its 8 sub-categories with
+their codes. Item M0011787, a pair of true wireless earbuds with two
+colour variants, read $149.99, 1 unit in online stock, at most 2 per
+order, a rating of 3.6067 from 89 reviews and a 2 Year Replacement
+Option at $24.99. Item L2677794, a pair of open-box headphones, read a
+sale price of $229.99 with the label As Advertised and a list price of
+$469.99. The category menu held 25 top categories, 901 in all; the
+store directory listed 78 stores, and a point in downtown Vancouver
+answered 31 stores by distance, the nearest 0.189 km away. Failed calls
+and refused inputs are not charged; a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -19689,6 +19803,7 @@ Scavio works with popular AI/LLM frameworks:
 | Kleinanzeigen (`kleinanzeigen`) | `search`, `ad`, `categories`, `locations`; Kleinanzeigen (kleinanzeigen.de), Germany's classifieds marketplace: Germany only, EUR, values in German; prices as shown by Kleinanzeigen (`price_type` `negotiable` for VB, `fixed` or `give_away`; the seller's own earlier price as shown), savings never computed; `search` by `query`, `category_id` or both, a `location_id` with `radius_km` (5, 10, 20, 30, 50, 100, 150 or 200), `ad_type` `offered` or `wanted`, `seller_type` `private` or `commercial`, `shipping` `yes` or `no`, `buy_now_only`, `min_price` / `max_price`, sorts `relevance` (default), `newest`, `price_asc`, `price_desc`, about 25 a page, `page` 1 to 50 (a higher page is refused with a 400); `ad` by `id` or `url` with every attribute of its detail list, the ticked features, the category path, the place and the shipping line as shown; a removed or expired ad = charged 404; `categories` the category list with ids and ad counts; `locations` the places Kleinanzeigen suggests for a town, district or postcode; private sellers' names are never returned (user id and seller type only), commercial sellers add their Kleinanzeigen shop name and link; phones, emails and IBANs in ad text replaced; 90 s timeout floor; no seller's other ads, saved searches, messages, view counts, sold state, facet counts or other countries | 1 each |
 | Tradera (`tradera`) | `search`, `item`, `categories`; Tradera (tradera.com), Sweden's online marketplace for auctions, fixed-price and second-hand items: Sweden only, SEK, Swedish values, `language` `sv` (default) or `en` (Tradera's English site) on every endpoint; prices as shown on Tradera, sold prices and ended listings as shown by Tradera, savings never computed; `search` by `query`, `category_id` or both, `item_type` `all`, `auction`, `fixed_price` or `contact_only`, `seller_type` `all`, `private` or `company`, `status` `active` (default), `sold` or `unsold`, `county` (the 21 counties of Tradera's pickup filter), `condition` `unused`, `very_good`, `good`, `okay` or `defective`, `min_price` / `max_price` in SEK, 10 sorts (`relevance` default, `ending_soon`, `newest`, `price_desc`, `price_asc`, `price_with_shipping_desc`, `price_with_shipping_asc`, `most_bids`, `fewest_bids`, `popular`), 80 a page, `page` 1 to 125 (a higher page is refused with a 400), `total` 500 with `total_capped` above 500 results, filter counts; `item` by `id` or `url` with the bid count and bid amounts, next valid bid, reserve price reached, buy now price, the sold price as shown, shipping and payment options, the buyer protection fee as shown and the seller; an item Tradera does not have = charged 404; `categories` the 34 top categories with sub-categories and ids; bidder and buyer data is never returned; private sellers' names are never returned (member id, seller type, town and rating only), company sellers add their business name and shop link; phones, emails and IBANs in listings replaced; 60 s timeout floor; no bid history, member or shop item lists, suggestions, saved searches, messages or other countries | 1 each |
 | DHgate (`dhgate`) | `search`, `product`, `store`; DHgate (dhgate.com), the cross-border wholesale and retail marketplace: DHgate's English site, prices in US dollars as shown on DHgate for the `ship_to` country (`us` default, 192 ship-to codes, `uk` for the United Kingdom, `gb` accepted) on `search` and `product`; prices as shown on DHgate, savings never computed, `new_buyer_price` and `member_price` separate fields, never `price`; `search` by `query`, `category_id` or both, `min_price` / `max_price` in US dollars, `free_shipping`, `rating_4_up`, `buyers_picks`, `free_samples`, `customizable`, `ship_from` (as `facets.ship_from` lists it), `max_min_order`, 6 sorts (`best_match` default, `bestselling`, `price_asc`, `price_desc`, `newest`, `top_rated`), 40 results a page plus the ads the page mixes in (flagged), `page` 1 to 75 (DHgate pages through at most 3,000 results; a higher page is refused with a 400), category, brand, attribute, related keyword and Ship From facets; sold figures like 1.4K+ as shown in `recently_sold_text` with `recently_sold` null; `product` by `item_code` or `url` with the canonical item code, quantity price tiers of the option the page loads, lot size and `order_unit` (lot items count lots, never divided), options, specifications, the shipping line, the return window, the store and the reviews the page carries (up to 20); `store` by `store_id` or `url` with the store's feedback, transactions, opening date and service scores and its Top Selling list, 24 a page, `page` 1 to 500; an item or store DHgate does not have = charged 404; sellers are business storefronts (store name, id and link); reviewer names, ids, avatars and countries never returned, review photos counted only; coupon codes, visitor ids and internal hashes never returned; 90 s timeout floor; no language sites, per-option prices, more reviews than the page carries, similar products, search inside a store, coupons or app prices | 1 each |
+| London Drugs (`londondrugs`) | `search`, `product`, `categories`, `stores`; London Drugs (londondrugs.com), the Canadian retail and drugstore chain: Canada only, London Drugs' English site, prices in Canadian dollars as shown on London Drugs (`price`, `sale_price` while a sale price is shown, `list_price` the regular price), savings never computed; `search` by `query` or `category` (a code or a category link), not both, `brand` (one or a list), `filters` (facet id to a value or a list, as `facets` lists them, up to 10 facets), `min_price` / `max_price` in Canadian dollars, `proudly_canadian`, 6 sorts (`recommended` default, `price_low_to_high`, `price_high_to_low`, `highest_rated`, `name_a_z`, `name_z_a`), `page_size` 16, 32 or 48, `page` 1 to 250 (a higher page is refused with a 400); many words land on a category page (`redirected` true, with the category and its sub-categories and counts); rows with `product_code` (L or M + 7 digits), prices as shown, availability, exact online stock units where the page gives them, ship to home and in-store pickup flags, badges and London Drugs' own rating and review count; `product` by `product_code` or `url` with UPC, model, sale label, quantity price tiers with end dates where given, exact online stock units, the most one order can hold, ship to home, in-store pickup, same-day delivery and special order flags, options with every variant's code, the selected variant (a variant's L code returns its item with that variant selected), specifications, images, the category path and protection plans; a product London Drugs does not have = charged 404; `categories` the full category menu with codes; `stores` the store directory, one `province` (`bc`, `ab`, `sk`, `mb`) or the stores near a `latitude` / `longitude` by distance with weekly hours, store, post office and insurance hours as shown, services, published department phones, fulfilment types and the same-day delivery flag; review text and reviewer details never returned; 90 s timeout floor; no stock at a given store, flyer, pharmacy services, accounts, ship or pickup filters, store search by postal code or review text | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -19738,6 +19853,28 @@ for field-level details.
   savings are never computed; `new_buyer_price` and `member_price` are
   never `price`. The request timeout is raised to at least 90 s on
   every `dhgate` endpoint.
+- **New namespace** (sync and async), 4 endpoints: `londondrugs`
+  (London Drugs: search, product, categories, stores; 1 credit each).
+  London Drugs (londondrugs.com), the Canadian retail and drugstore
+  chain; one site: the English site, prices in Canadian dollars as
+  shown on London Drugs. `search` by words or a category (not both),
+  with London Drugs' filters (brand, department, colour, scent, a price
+  range in Canadian dollars, Proudly Canadian and the other facets the
+  page shows) and its 6 sorts: 16, 32 or 48 results a page, pages 1 to
+  250, with the total, page count and facet counts as shown; many words
+  land on a category page and the answer says so (`redirected`).
+  `product` by product code or link gives the prices as shown with the
+  sale label, quantity price tiers, exact online stock units, the most
+  one order can hold, the ship to home, in-store pickup and same-day
+  delivery flags, options with every variant's code, specifications,
+  images and the category path. `categories` gives the category menu
+  with codes. `stores` gives the store directory, one province, or the
+  stores near a latitude and longitude with their hours as shown,
+  services and published phone numbers. Ratings and review counts are
+  London Drugs' own; review text and reviewer details are never
+  returned. Prices as shown on London Drugs; savings are never
+  computed. The request timeout is raised to at least 90 s on every
+  `londondrugs` endpoint.
 - No other method changed.
 
 ### Changed in 0.129.0

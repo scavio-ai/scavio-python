@@ -330,6 +330,7 @@ __all__ = [
     "_KleinanzeigenNamespace",
     "_TraderaNamespace",
     "_DhgateNamespace",
+    "_LondondrugsNamespace",
 ]
 
 class _GoogleNamespace:
@@ -56010,3 +56011,94 @@ class _DhgateNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("dhgate_store", {"store_id": store_id, "url": url, "page": page}, extra)
+
+class _LondondrugsNamespace:
+    """London Drugs (londondrugs.com, the Canadian retail and drugstore chain): search, product, categories and stores endpoints; products by words or category with London Drugs' filters (brand, department, colour, scent, a price range in Canadian dollars, Proudly Canadian and the other facets the page shows) and its 6 sorts (16, 32 or 48 results a page, up to page 250), one product with its prices, quantity price tiers, exact online stock units, ship to home, in-store pickup and same-day delivery flags, options with every variant's code, specifications and images, the category menu with the codes search takes, and the store directory or the stores near a point with their hours, services and published phone numbers. Canada only: the English site, prices in Canadian dollars as shown on London Drugs. Ratings and review counts are London Drugs' own; review text and reviewer details are never returned. Savings are never computed. 1 credit each."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: Optional[str] = None,
+        *,
+        category: Optional[Union[str, int]] = None,
+        brand: Optional[Union[str, list[str]]] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        proudly_canadian: Optional[bool] = None,
+        sort: Optional[Literal["recommended", "price_low_to_high", "price_high_to_low", "highest_rated", "name_a_z", "name_z_a"]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[Literal[16, 32, 48]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Products on London Drugs for the words typed or the category chosen, with the page's filters (brand, department, colour, price range, Proudly Canadian and the other facets it shows) and its sorts (recommended, price low to high, price high to low, highest rated, name A-Z, name Z-A): 16, 32 or 48 results per page, with the total and page count as shown, the facets with their counts and, on a category, its sub-categories with counts. London Drugs (londondrugs.com, the Canadian retail and drugstore chain): the English site, prices in Canadian dollars as shown on London Drugs. Scavio fetches the public page on request. Returns site, country, language, currency, query, category_code, filters, price_filter, sort, page, page_size, page_type, redirected, category {code, name, url, subcategories [{code, name, count}]}, total, page_count, has_more, url, count, items [{product_code, url, name, brand, image, price, sale_price, list_price, price_range {lower, upper}, available, online_stock_units, max_order_quantity, ship_to_home, in_store_pickup, has_options, options [{name, values}], variants [{product_code, options}], badges, proudly_canadian, rating, review_count, specifications [{name, value}]}], facets [{id, name, type, values [{name, value, count}]}], applied_filters [{id, value}], notes. items come in the order London Drugs shows them. London Drugs shows a category page for many words (e.g. headphones): the answer then says so (redirected true, page_type category and a note) and carries that category's products, with the filters and sort sent applied there. Product codes are an L or M followed by 7 digits: an M code is an item with options such as a colour (has_options true), listed with every variant's L code. facets carry the ids and values to send back in filters (brand values also as brand, price ranges as filters.price or min_price / max_price); counts are London Drugs' own. category.subcategories carry the codes to send back as category. ship_to_home and in_store_pickup are the ways London Drugs lists for the item. Prices are as shown on London Drugs: price, sale_price while a sale price is shown and list_price, the regular price; savings are never computed. online_stock_units is the exact online stock count the page gives, set where the page carries it; available is the page's own availability flag, null for an item with options until a variant is chosen. Whether a given store has an item is not part of any answer. Ratings and review counts are London Drugs' own figures; review text and reviewer details are never returned. A page past page_count answers an empty list with a note; a page above 250 or a page_size other than 16, 32 or 48 is refused with a 400. Not offered: the flyer, the ship and pickup filters (they depend on the visitor's own store), review text. Usually 2 to 20 s; allow 90 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Words typed into London Drugs' search box, e.g. toothpaste. Send query or category, not both. London Drugs shows a category page for many words (e.g. headphones): the answer then says so (redirected true) and carries that category.
+            category: A category code from categories or a search answer's category.subcategories (e.g. 451 Headphones, 855 Shampoo), or a category link from londondrugs.com (e.g. https://www.londondrugs.com/category/headphones/c/451). Send query or category, not both.
+            brand: One brand or a list (any of them), as facets brand lists them, e.g. apple or ['audio technica', 'beats'].
+            filters: Facet filters: facet id -> one value or a list (any of them), with ids and values as facets lists them, e.g. {'department': 'noise_cancelling', 'colour': 'black'} or {'price': '[20 TO 50]'}. Facets differ by page (brand, department, sub_department, colour, scent, proudly_canadian, vegan or fragrance-free attributes, price ranges). Several facets narrow together; up to 10 facets of up to 20 values. filters.price is not sent with min_price / max_price.
+            min_price: Lowest price in Canadian dollars, up to 2 decimals (London Drugs' price filter, any range).
+            max_price: Highest price in Canadian dollars, up to 2 decimals; not below min_price.
+            proudly_canadian: True for London Drugs' Proudly Canadian filter (Canadian Made, Canadian Designed and Product of Canada items).
+            sort: One of recommended, price_low_to_high, price_high_to_low, highest_rated, name_a_z, name_z_a (default recommended, London Drugs' own order). highest_rated is its Highest Rated order; name_a_z and name_z_a sort by product name.
+            page: Page number, 1 to 250. Default 1.
+            page_size: Results per page: 16 (default, as London Drugs shows them), 32 or 48.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("londondrugs_search", {"query": query, "category": category, "brand": brand, "filters": filters, "min_price": min_price, "max_price": max_price, "proudly_canadian": proudly_canadian, "sort": sort, "page": page, "page_size": page_size}, extra)
+
+    def product(
+        self,
+        product_code: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One London Drugs product by its product code or link: name, brand, UPC, model, price, sale price and list price as shown with the sale label, the price range across options, the quantity price tiers with their end dates where given, availability, exact online stock units, the most one order can hold, the ship to home, in-store pickup, same-day delivery and special order flags with whether the item is sold for in-store pickup alone, badges, rating and review count, description, specifications, images, the category and its path, the options with every variant's product code, the selected variant with its own UPC, prices and stock, and the protection plans offered with their prices. London Drugs (londondrugs.com, the Canadian retail and drugstore chain): the English site, prices in Canadian dollars as shown on London Drugs. Scavio fetches the public page on request. Returns site, country, language, currency, requested, product_code, url, name, brand, upc, model, price, sale_price, list_price, sale_label, price_range, price_tiers [{min_quantity, max_quantity, price, sale_price, sale_ends_at}], available, online_stock_units, max_order_quantity, ship_to_home, in_store_pickup, in_store_pickup_only, same_day_delivery, special_order, badges, proudly_canadian, rating, review_count, description, specifications [{name, value}], images, category {code, name}, category_path [{code, name, url}], options [{name, values}], variants [{product_code, options}], selected_variant {product_code, name, upc, model, options, price, sale_price, list_price, price_tiers, available, online_stock_units, max_order_quantity, image}, protection_plans [{name, product_code, price}], notes. sale_label is the label London Drugs shows with a sale price (e.g. As Advertised). price_tiers are the quantity prices the page lists: min_quantity to max_quantity (null = no upper limit) with price and sale_price, sale_ends_at where the page gives an end date. max_order_quantity is the most London Drugs lets one order hold. An item with options (an M code) lists its variants with their option values; selected_variant is the variant the page shows (the one requested when a variant's L code is sent), with its own code, UPC, model, prices and stock, and the top-level price and stock follow it. Product names and descriptions are as London Drugs gives them. Prices are as shown on London Drugs: price, sale_price while a sale price is shown and list_price, the regular price; savings are never computed. online_stock_units is the exact online stock count the page gives, set where the page carries it; available is the page's own availability flag, null for an item with options until a variant is chosen. Whether a given store has an item is not part of any answer. Ratings and review counts are London Drugs' own figures; review text and reviewer details are never returned. A product London Drugs does not have is a charged 404. Usually 2 to 20 s; allow 90 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            product_code: items[].product_code of search: an L or M followed by 7 digits (M codes are items with options such as colour; L codes are one item or one variant), e.g. M0011787 or L2677794. Send product_code or url, not both.
+            url: A product link from londondrugs.com (items[].url of search), e.g. https://www.londondrugs.com/products/jbl-endurance-peak-3-true-wireless-earbuds/p/M0011787. Send product_code or url, not both.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("londondrugs_product", {"product_code": product_code, "url": url}, extra)
+
+    def categories(
+        self,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """London Drugs' category menu as the site shows it: every category with its code, name, link and sub-categories (four levels), the codes search takes as category. London Drugs (londondrugs.com, the Canadian retail and drugstore chain): the English site, prices in Canadian dollars as shown on London Drugs. Scavio fetches the public page on request. Returns site, country, language, currency, count, top_level, categories [{code, name, url, children}], notes. count is every category in the tree and top_level the top categories. Send a category's code (or url) to search as category for its products, sub-categories, facets and counts. Takes no input. Usually 2 to 20 s; allow 90 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("londondrugs_categories", {}, extra)
+
+    def stores(
+        self,
+        *,
+        latitude: Optional[float] = None,
+        longitude: Optional[float] = None,
+        province: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """London Drugs stores: every store of the store directory (or one province's) with its code, name, link, address, city, province, postal code and phone, or, for a latitude and longitude, the stores near that point as London Drugs' store locator lists them, with distance, weekly hours, store, post office and insurance hours, services, department phone numbers, fulfilment types and the same-day delivery flag. London Drugs (londondrugs.com, the Canadian retail and drugstore chain): the English site, prices in Canadian dollars as shown on London Drugs. Scavio fetches the public page on request. Returns site, country, language, currency, latitude, longitude, province, count, stores [{store_code, name, url, address, address_2, city, province, postal_code, phone, latitude, longitude, distance_km, hours [{day, opens, closes, closed}], store_hours, post_office_hours, insurance_hours, services, phones [{department, phone}], fulfilment, same_day_delivery}], notes. London Drugs' stores are in British Columbia, Alberta, Saskatchewan and Manitoba. distance_km is the distance the locator gives. hours are the weekly opening times (24-hour clock, local time); store_hours, post_office_hours and insurance_hours are the opening hours as the store page shows them. Directory rows carry the store link; their latitude, longitude, distance_km, hours, store_hours, post_office_hours, insurance_hours, services, phones, fulfilment and same_day_delivery are null (send a latitude and longitude for those). Rows near a point carry no link (url null). A point with no store nearby answers an empty list with a note. Store phones are the stores' published business numbers. Not offered: store search by postal code. Usually 2 to 20 s; allow 90 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            latitude: Latitude of a point in Canada, e.g. 49.2827: the stores near it, by distance, with hours, services and department phones. Send with longitude.
+            longitude: Longitude of the point (negative, west), e.g. -123.1207. Send with latitude.
+            province: Without a point: the store directory for one province, bc, ab, sk or mb (or the name, e.g. Alberta). Default every store. Send province or latitude / longitude, not both.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("londondrugs_stores", {"latitude": latitude, "longitude": longitude, "province": province}, extra)

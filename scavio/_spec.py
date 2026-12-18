@@ -84604,6 +84604,296 @@ _DHGATE_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-18: London Drugs (londondrugs.com, the Canadian retail and drugstore chain) ======
+# From backend src/routes/londondrugs.ts (each OpenAPI description is the summary and each schema field description
+# the param doc; the credit sentence is the generated one), the backend London Drugs input module (one site: the
+# English site, prices in Canadian dollars; search takes query or category, not both (one_of: at least one here, the
+# API refuses both with a 400), a query needs a letter or digit, a category is a code of 1 to 6 digits or a
+# /category/<name>/c/<code> link, brand one value or a list, filters a facet id -> value or list (at most 10 facets of
+# up to 20 values; filters.price, a range as facets lists it, is not sent with min_price / max_price), prices in
+# Canadian dollars with at most 2 decimals (min not above max), proudly_canadian true or false, sort one of 6, page 1
+# to 250, page_size 16, 32 or 48; product takes exactly one of product_code (an L or M followed by 7 digits) or url
+# (a /products/<name>/p/<code> link); categories takes no input; stores takes latitude and longitude together (a
+# point in Canada) or province (bc, ab, sk, mb or the name), not both, or nothing for every store), the service notes
+# (prices as shown, savings never computed; online stock units where the page gives them; ratings London Drugs' own,
+# no review text or reviewer details; store phones are published business numbers) and src/lib/credit-costs.ts: 1
+# credit per call on every endpoint. One backend time const: TIME "Usually 2 to 20 s; allow 90 s." (every endpoint:
+# floor 90 s). The module prefix is _LONDONDRUGS_ (no other name in the spec starts with it).
+
+_LONDONDRUGS_SITE = "Scavio fetches the public page on request."
+_LONDONDRUGS_MARKET = (
+    "London Drugs (londondrugs.com, the Canadian retail and drugstore chain): the English site, "
+    "prices in Canadian dollars as shown on London Drugs."
+)
+_LONDONDRUGS_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_LONDONDRUGS_TIME = "Usually 2 to 20 s; allow 90 s."
+_LONDONDRUGS_PRICES = (
+    "Prices are as shown on London Drugs: price, sale_price while a sale price is shown and "
+    "list_price, the regular price; savings are never computed."
+)
+_LONDONDRUGS_RATINGS = (
+    "Ratings and review counts are London Drugs' own figures; review text and reviewer details "
+    "are never returned."
+)
+_LONDONDRUGS_STOCK = (
+    "online_stock_units is the exact online stock count the page gives, set where the page "
+    "carries it; available is the page's own availability flag, null for an item with options "
+    "until a variant is chosen. Whether a given store has an item is not part of any answer."
+)
+_LONDONDRUGS_ROW = (
+    "product_code, url, name, brand, image, price, sale_price, list_price, price_range {lower, "
+    "upper}, available, online_stock_units, max_order_quantity, ship_to_home, in_store_pickup, "
+    "has_options, options [{name, values}], variants [{product_code, options}], badges, "
+    "proudly_canadian, rating, review_count, specifications [{name, value}]"
+)
+_LONDONDRUGS_ONE_OF = "Send query or category, not both."
+_LONDONDRUGS_PRODUCT_ONE_OF = "Send product_code or url, not both."
+_LONDONDRUGS_SORTS = (
+    "recommended",
+    "price_low_to_high",
+    "price_high_to_low",
+    "highest_rated",
+    "name_a_z",
+    "name_z_a",
+)
+
+
+_LONDONDRUGS_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="londondrugs_search",
+        namespace="londondrugs",
+        method="search",
+        http="POST",
+        path="/api/v1/londondrugs/search",
+        summary=(
+            "Products on London Drugs for the words typed or the category chosen, with the page's "
+            "filters (brand, department, colour, price range, Proudly Canadian and the other facets "
+            "it shows) and its sorts (recommended, price low to high, price high to low, highest "
+            "rated, name A-Z, name Z-A): 16, 32 or 48 results per page, with the total and page "
+            "count as shown, the facets with their counts and, on a category, its sub-categories "
+            f"with counts. {_LONDONDRUGS_MARKET} {_LONDONDRUGS_SITE} Returns site, country, "
+            "language, currency, query, category_code, filters, price_filter, sort, page, "
+            "page_size, page_type, redirected, category {code, name, url, subcategories [{code, "
+            "name, count}]}, total, page_count, has_more, url, count, "
+            f"items [{{{_LONDONDRUGS_ROW}}}], facets [{{id, name, type, values [{{name, value, "
+            "count}]}], applied_filters [{id, value}], notes. items come in the order London "
+            "Drugs shows them. London Drugs shows a category page for many words (e.g. "
+            "headphones): the answer then says so (redirected true, page_type category and a "
+            "note) and carries that category's products, with the filters and sort sent applied "
+            "there. Product codes are an L or M followed by 7 digits: an M code is an item with "
+            "options such as a colour (has_options true), listed with every variant's L code. "
+            "facets carry the ids and values to send back in filters (brand values also as brand, "
+            "price ranges as filters.price or min_price / max_price); counts are London Drugs' "
+            "own. category.subcategories carry the codes to send back as category. ship_to_home "
+            "and in_store_pickup are the ways London Drugs lists for the item. "
+            f"{_LONDONDRUGS_PRICES} {_LONDONDRUGS_STOCK} {_LONDONDRUGS_RATINGS} A page past "
+            "page_count answers an empty list with a note; a page above 250 or a page_size other "
+            "than 16, 32 or 48 is refused with a 400. Not offered: the flyer, the ship and pickup "
+            "filters (they depend on the visitor's own store), review text. "
+            f"{_LONDONDRUGS_TIME} {_LONDONDRUGS_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "Words typed into London Drugs' search box, e.g. toothpaste. "
+                    f"{_LONDONDRUGS_ONE_OF} London Drugs shows a category page for many words "
+                    "(e.g. headphones): the answer then says so (redirected true) and carries "
+                    "that category."
+                ),
+            ),
+            _str_or_int(
+                "category",
+                "A category code from categories or a search answer's category.subcategories "
+                "(e.g. 451 Headphones, 855 Shampoo), or a category link from londondrugs.com (e.g. "
+                f"https://www.londondrugs.com/category/headphones/c/451). {_LONDONDRUGS_ONE_OF}",
+            ),
+            Param(
+                "brand",
+                "Optional[Union[str, list[str]]]",
+                doc=(
+                    "One brand or a list (any of them), as facets brand lists them, e.g. apple or "
+                    "['audio technica', 'beats']."
+                ),
+            ),
+            Param(
+                "filters",
+                "Optional[dict[str, Union[str, list[str]]]]",
+                doc=(
+                    "Facet filters: facet id -> one value or a list (any of them), with ids and "
+                    "values as facets lists them, e.g. {'department': 'noise_cancelling', "
+                    "'colour': 'black'} or {'price': '[20 TO 50]'}. Facets differ by page (brand, "
+                    "department, sub_department, colour, scent, proudly_canadian, vegan or "
+                    "fragrance-free attributes, price ranges). Several facets narrow together; up "
+                    "to 10 facets of up to 20 values. filters.price is not sent with min_price / "
+                    "max_price."
+                ),
+            ),
+            _float(
+                "min_price",
+                "Lowest price in Canadian dollars, up to 2 decimals (London Drugs' price filter, "
+                "any range).",
+            ),
+            _float(
+                "max_price", "Highest price in Canadian dollars, up to 2 decimals; not below min_price."
+            ),
+            _bool(
+                "proudly_canadian",
+                "True for London Drugs' Proudly Canadian filter (Canadian Made, Canadian Designed "
+                "and Product of Canada items).",
+            ),
+            _lit(
+                "sort",
+                _LONDONDRUGS_SORTS,
+                f"One of {', '.join(_LONDONDRUGS_SORTS)} (default recommended, London Drugs' own "
+                "order). highest_rated is its Highest Rated order; name_a_z and name_z_a sort by "
+                "product name.",
+            ),
+            _int("page", "Page number, 1 to 250. Default 1."),
+            _ilit(
+                "page_size",
+                (16, 32, 48),
+                "Results per page: 16 (default, as London Drugs shows them), 32 or 48.",
+            ),
+        ),
+        one_of=(("query", "category"),),
+        credits=1,
+        min_timeout=90.0,
+    ),
+    Endpoint(
+        key="londondrugs_product",
+        namespace="londondrugs",
+        method="product",
+        http="POST",
+        path="/api/v1/londondrugs/product",
+        summary=(
+            "One London Drugs product by its product code or link: name, brand, UPC, model, "
+            "price, sale price and list price as shown with the sale label, the price range "
+            "across options, the quantity price tiers with their end dates where given, "
+            "availability, exact online stock units, the most one order can hold, the ship to "
+            "home, in-store pickup, same-day delivery and special order flags with whether the "
+            "item is sold for in-store pickup alone, badges, rating and review count, "
+            "description, specifications, images, the category and its path, the options with "
+            "every variant's product code, the selected variant with its own UPC, prices and "
+            "stock, and the protection plans offered with their prices. "
+            f"{_LONDONDRUGS_MARKET} {_LONDONDRUGS_SITE} Returns site, country, language, "
+            "currency, requested, product_code, url, name, brand, upc, model, price, sale_price, "
+            "list_price, sale_label, price_range, price_tiers [{min_quantity, max_quantity, "
+            "price, sale_price, sale_ends_at}], available, online_stock_units, "
+            "max_order_quantity, ship_to_home, in_store_pickup, in_store_pickup_only, "
+            "same_day_delivery, special_order, badges, proudly_canadian, rating, review_count, "
+            "description, specifications [{name, value}], images, category {code, name}, "
+            "category_path [{code, name, url}], options [{name, values}], variants "
+            "[{product_code, options}], selected_variant {product_code, name, upc, model, "
+            "options, price, sale_price, list_price, price_tiers, available, online_stock_units, "
+            "max_order_quantity, image}, protection_plans [{name, product_code, price}], notes. "
+            "sale_label is the label London Drugs shows with a sale price (e.g. As Advertised). "
+            "price_tiers are the quantity prices the page lists: min_quantity to max_quantity "
+            "(null = no upper limit) with price and sale_price, sale_ends_at where the page gives "
+            "an end date. max_order_quantity is the most London Drugs lets one order hold. An "
+            "item with options (an M code) lists its variants with their option values; "
+            "selected_variant is the variant the page shows (the one requested when a variant's L "
+            "code is sent), with its own code, UPC, model, prices and stock, and the top-level "
+            "price and stock follow it. Product names and descriptions are as London Drugs gives "
+            f"them. {_LONDONDRUGS_PRICES} {_LONDONDRUGS_STOCK} {_LONDONDRUGS_RATINGS} A product "
+            f"London Drugs does not have is a charged 404. {_LONDONDRUGS_TIME} "
+            f"{_LONDONDRUGS_BILL}"
+        ),
+        params=(
+            Param(
+                "product_code",
+                "Optional[str]",
+                positional=True,
+                doc=(
+                    "items[].product_code of search: an L or M followed by 7 digits (M codes are "
+                    "items with options such as colour; L codes are one item or one variant), "
+                    f"e.g. M0011787 or L2677794. {_LONDONDRUGS_PRODUCT_ONE_OF}"
+                ),
+            ),
+            _str(
+                "url",
+                "A product link from londondrugs.com (items[].url of search), e.g. "
+                "https://www.londondrugs.com/products/jbl-endurance-peak-3-true-wireless-earbuds/"
+                f"p/M0011787. {_LONDONDRUGS_PRODUCT_ONE_OF}",
+            ),
+        ),
+        one_of=(("product_code", "url"),),
+        credits=1,
+        min_timeout=90.0,
+    ),
+    Endpoint(
+        key="londondrugs_categories",
+        namespace="londondrugs",
+        method="categories",
+        http="POST",
+        path="/api/v1/londondrugs/categories",
+        summary=(
+            "London Drugs' category menu as the site shows it: every category with its code, "
+            "name, link and sub-categories (four levels), the codes search takes as category. "
+            f"{_LONDONDRUGS_MARKET} {_LONDONDRUGS_SITE} Returns site, country, language, "
+            "currency, count, top_level, categories [{code, name, url, children}], notes. count "
+            "is every category in the tree and top_level the top categories. Send a category's "
+            "code (or url) to search as category for its products, sub-categories, facets and "
+            f"counts. Takes no input. {_LONDONDRUGS_TIME} {_LONDONDRUGS_BILL}"
+        ),
+        params=(),
+        credits=1,
+        min_timeout=90.0,
+    ),
+    Endpoint(
+        key="londondrugs_stores",
+        namespace="londondrugs",
+        method="stores",
+        http="POST",
+        path="/api/v1/londondrugs/stores",
+        summary=(
+            "London Drugs stores: every store of the store directory (or one province's) with its "
+            "code, name, link, address, city, province, postal code and phone, or, for a latitude "
+            "and longitude, the stores near that point as London Drugs' store locator lists them, "
+            "with distance, weekly hours, store, post office and insurance hours, services, "
+            "department phone numbers, fulfilment types and the same-day delivery flag. "
+            f"{_LONDONDRUGS_MARKET} {_LONDONDRUGS_SITE} Returns site, country, language, "
+            "currency, latitude, longitude, province, count, stores [{store_code, name, url, "
+            "address, address_2, city, province, postal_code, phone, latitude, longitude, "
+            "distance_km, hours [{day, opens, closes, closed}], store_hours, post_office_hours, "
+            "insurance_hours, services, phones [{department, phone}], fulfilment, "
+            "same_day_delivery}], notes. London Drugs' stores are in British Columbia, Alberta, "
+            "Saskatchewan and Manitoba. distance_km is the distance the locator gives. hours are "
+            "the weekly opening times (24-hour clock, local time); store_hours, post_office_hours "
+            "and insurance_hours are the opening hours as the store page shows them. Directory "
+            "rows carry the store link; their latitude, longitude, distance_km, hours, "
+            "store_hours, post_office_hours, insurance_hours, services, phones, fulfilment and "
+            "same_day_delivery are null (send a latitude and longitude for those). Rows near a "
+            "point carry no link (url null). A point with no store nearby answers an empty list "
+            "with a note. Store phones are the stores' published business numbers. Not offered: "
+            "store search by postal code. "
+            f"{_LONDONDRUGS_TIME} {_LONDONDRUGS_BILL}"
+        ),
+        params=(
+            _float(
+                "latitude",
+                "Latitude of a point in Canada, e.g. 49.2827: the stores near it, by distance, "
+                "with hours, services and department phones. Send with longitude.",
+            ),
+            _float(
+                "longitude",
+                "Longitude of the point (negative, west), e.g. -123.1207. Send with latitude.",
+            ),
+            _str(
+                "province",
+                "Without a point: the store directory for one province, bc, ab, sk or mb (or the "
+                "name, e.g. Alberta). Default every store. Send province or latitude / longitude, "
+                "not both.",
+            ),
+        ),
+        credits=1,
+        min_timeout=90.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -102394,6 +102684,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_KLEINANZEIGEN_ENDPOINTS,
     *_TRADERA_ENDPOINTS,
     *_DHGATE_ENDPOINTS,
+    *_LONDONDRUGS_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -109529,6 +109820,7 @@ NAMESPACES: tuple[str, ...] = (
     "kleinanzeigen",
     "tradera",
     "dhgate",
+    "londondrugs",
 )
 
 

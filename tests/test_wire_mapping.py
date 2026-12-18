@@ -42530,3 +42530,429 @@ def test_dhgate_docstrings_state_the_credits(module, monkeypatch):
     assert "Sellers are business storefronts; reviewer names are never returned." in meta
     assert "savings are never computed." in meta
     assert "1 credit each." in meta
+
+
+# --- 2026-12-18: londondrugs (London Drugs; londondrugs.com English site, Canada, CAD) ---
+
+LONDONDRUGS = ("search", "product", "categories", "stores")
+# The backend TIME const, one for every endpoint.
+LONDONDRUGS_TIME = "Usually 2 to 20 s; allow 90 s."
+LONDONDRUGS_FLOOR = 90.0
+LONDONDRUGS_SORTS = (
+    "recommended",
+    "price_low_to_high",
+    "price_high_to_low",
+    "highest_rated",
+    "name_a_z",
+    "name_z_a",
+)
+
+
+def _londondrugs_block_network(monkeypatch):
+    """No London Drugs test may reach the network: any request that is not expected fails."""
+
+    def no_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    async def no_async_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    monkeypatch.setattr("scavio._client.sync_request", no_network)
+    monkeypatch.setattr("scavio._async_client.async_request", no_async_network)
+
+
+def _londondrugs_record(monkeypatch):
+    """Record (path, body, timeout) of every request, sync and async, without sending it."""
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    return seen
+
+
+def test_londondrugs_paths_credits_timeouts(monkeypatch):
+    """Every endpoint: path, 1 credit, 90 s floor, normal retries, data rules, descriptive copy."""
+    _londondrugs_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "londondrugs"}
+    assert sorted(eps) == sorted(LONDONDRUGS)
+    for method, ep in eps.items():
+        assert ep.key == f"londondrugs_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/londondrugs/{method}", ep.key
+        # LONDONDRUGS_CREDIT_COST = 1 on every endpoint in the backend
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == LONDONDRUGS_FLOOR, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        one_of = {
+            "search": (("query", "category"),),
+            "product": (("product_code", "url"),),
+            "categories": (),
+            "stores": (),
+        }[method]
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        # descriptive copy (the copyright clause allows one copy for personal, non-commercial home
+        # use): London Drugs' own prices and figures as shown, savings never computed; no use
+        # cases, no fetching method, no site software, no ownership, no health or medical claims,
+        # no pharmacy hours, nothing about the breach or the class action.
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|watch|watching|watcher\w*|notif\w*|track\w*|"
+            r"monitor\w*|resale|resell\w*|flip\w*|carts?|checkout\w*|browser|render\w*|"
+            r"prox(y|ies)|official|affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|upstream|"
+            r"mining|timeout|largest|restock\w*|drops?|lawsuits?|class action|breach\w*|"
+            r"hack\w*|leak\w*|blocked|robots?|bots?|crawl\w*|scrap\w*|extract\w*|savings? of|"
+            r"hidden|junk|unfair|benchmark\w*|comparisons?|hunt\w*|vendor|xhr|script|markup|"
+            r"conver\w*|exchange rate|automated|true price|real price|market value|resale value|"
+            r"deep links?|deals?|bargains?|owned|owners?|subsidiar\w*|price history|health\w*|"
+            r"medic\w*|pharmac\w*|prescri\w*|cures?|treat\w*|heal\w*|clinical\w*|wellness|"
+            r"mozu|kibo|cdn|next\.js|next_data|flight)\b"
+        )
+        assert not re.search(banned, text), (ep.key, re.search(banned, text))
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert (
+            "Failed calls and refused inputs are not charged; a not-found is charged." in ep.summary
+        ), ep.key
+        # the generated credit sentence replaces the route's "Credits: 1 per request."
+        assert "Credits:" not in ep.summary, ep.key
+        # the backend TIME const, verbatim, once per endpoint
+        assert ep.summary.count(LONDONDRUGS_TIME) == 1, method
+        # the route's MARKET const, verbatim
+        assert (
+            "London Drugs (londondrugs.com, the Canadian retail and drugstore chain): the English "
+            "site, prices in Canadian dollars as shown on London Drugs." in ep.summary
+        ), method
+        params = {p.name: p for p in ep.params}
+        # one site: no country, currency, language, store or postal code option on any endpoint
+        for missing in ("country", "currency", "language", "store", "store_id", "zip", "postal"):
+            assert missing not in params, (method, missing)
+        # parameter names are the wire keys
+        assert all(p.wire_field == p.name for p in ep.params), method
+    # the route's PRICES and RATINGS consts, verbatim, where prices and ratings are returned
+    for method in ("search", "product"):
+        summary = eps[method].summary
+        assert (
+            "Prices are as shown on London Drugs: price, sale_price while a sale price is shown "
+            "and list_price, the regular price; savings are never computed." in summary
+        ), method
+        assert (
+            "Ratings and review counts are London Drugs' own figures; review text and reviewer "
+            "details are never returned." in summary
+        ), method
+        assert (
+            "online_stock_units is the exact online stock count the page gives, set where the page "
+            "carries it;" in summary
+        ), method
+        assert "Whether a given store has an item is not part of any answer." in summary, method
+    search = eps["search"].summary
+    assert search.startswith(
+        "Products on London Drugs for the words typed or the category chosen, with the page's "
+        "filters "
+    )
+    assert (
+        "Returns site, country, language, currency, query, category_code, filters, price_filter, "
+        "sort, page, page_size, page_type, redirected, category {code, name, url, subcategories "
+        "[{code, name, count}]}, total, page_count, has_more, url, count, items [{product_code, "
+        "url, name, brand, image, price, sale_price, list_price, price_range {lower, upper}, "
+        "available, online_stock_units, max_order_quantity, ship_to_home, in_store_pickup, "
+        "has_options, options [{name, values}], variants [{product_code, options}], badges, "
+        "proudly_canadian, rating, review_count, specifications [{name, value}]}], facets [{id, "
+        "name, type, values [{name, value, count}]}], applied_filters [{id, value}], "
+        "notes." in search
+    )
+    assert "16, 32 or 48 results per page" in search
+    assert "(redirected true, page_type category and a note)" in search
+    assert "a page above 250 or a page_size other than 16, 32 or 48 is refused with a 400." in (
+        search
+    )
+    assert "Not offered: the flyer, the ship and pickup filters" in search
+    product = eps["product"].summary
+    assert product.startswith("One London Drugs product by its product code or link: ")
+    assert (
+        "Returns site, country, language, currency, requested, product_code, url, name, brand, "
+        "upc, model, price, sale_price, list_price, sale_label, price_range, price_tiers "
+        "[{min_quantity, max_quantity, price, sale_price, sale_ends_at}], available, "
+        "online_stock_units, max_order_quantity, ship_to_home, in_store_pickup, "
+        "in_store_pickup_only, same_day_delivery, special_order, badges, proudly_canadian, rating, "
+        "review_count, description, specifications [{name, value}], images, category {code, "
+        "name}, category_path [{code, name, url}], options [{name, values}], variants "
+        "[{product_code, options}], selected_variant {product_code, name, upc, model, options, "
+        "price, sale_price, list_price, price_tiers, available, online_stock_units, "
+        "max_order_quantity, image}, protection_plans [{name, product_code, price}], "
+        "notes." in product
+    )
+    assert "(the one requested when a variant's L code is sent)" in product
+    assert "Product names and descriptions are as London Drugs gives them." in product
+    assert "A product London Drugs does not have is a charged 404." in product
+    categories = eps["categories"].summary
+    assert categories.startswith("London Drugs' category menu as the site shows it: ")
+    assert (
+        "Returns site, country, language, currency, count, top_level, categories [{code, name, "
+        "url, children}], notes." in categories
+    )
+    assert "Takes no input." in categories
+    stores = eps["stores"].summary
+    assert stores.startswith("London Drugs stores: every store of the store directory ")
+    assert (
+        "Returns site, country, language, currency, latitude, longitude, province, count, stores "
+        "[{store_code, name, url, address, address_2, city, province, postal_code, phone, "
+        "latitude, longitude, distance_km, hours [{day, opens, closes, closed}], store_hours, "
+        "post_office_hours, insurance_hours, services, phones [{department, phone}], fulfilment, "
+        "same_day_delivery}], notes." in stores
+    )
+    assert "Store phones are the stores' published business numbers." in stores
+    assert "British Columbia, Alberta, Saskatchewan and Manitoba" in stores
+    # the hours returned are store, post office and insurance hours: no other kind is named
+    assert re.findall(r"\b(\w+) hours\b", stores) == ["weekly", "insurance", "opening"]
+
+
+def test_londondrugs_params(monkeypatch):
+    _londondrugs_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "londondrugs"}
+    sorts = "Optional[Literal[" + ", ".join(f'"{s}"' for s in LONDONDRUGS_SORTS) + "]]"
+    want = {
+        "search": {
+            "query": "Optional[str]",
+            "category": "Optional[Union[str, int]]",
+            "brand": "Optional[Union[str, list[str]]]",
+            "filters": "Optional[dict[str, Union[str, list[str]]]]",
+            "min_price": "Optional[float]",
+            "max_price": "Optional[float]",
+            "proudly_canadian": "Optional[bool]",
+            "sort": sorts,
+            "page": "Optional[int]",
+            "page_size": "Optional[Literal[16, 32, 48]]",
+        },
+        "product": {
+            "product_code": "Optional[str]",
+            "url": "Optional[str]",
+        },
+        "categories": {},
+        "stores": {
+            "latitude": "Optional[float]",
+            "longitude": "Optional[float]",
+            "province": "Optional[str]",
+        },
+    }
+    positional = {"search": ["query"], "product": ["product_code"], "categories": [], "stores": []}
+    assert set(want) == set(LONDONDRUGS)
+    assert len(LONDONDRUGS_SORTS) == 6
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert [p.name for p in ep.params] == list(params), method
+        assert [p.name for p in ep.required_params] == [], method
+        assert [p.name for p in ep.positional_optional_params] == positional[method]
+    docs = {(m, p.name): p.doc for m, ep in eps.items() for p in ep.params}
+    assert "Send query or category, not both." in docs[("search", "query")]
+    assert docs[("search", "category")].endswith("Send query or category, not both.")
+    for name in ("product_code", "url"):
+        assert docs[("product", name)].endswith("Send product_code or url, not both."), name
+    assert "e.g. toothpaste" in docs[("search", "query")]
+    assert "451 Headphones" in docs[("search", "category")]
+    assert "as facets brand lists them" in docs[("search", "brand")]
+    assert "up to 10 facets of up to 20 values" in docs[("search", "filters")]
+    assert "filters.price is not sent with min_price / max_price." in docs[("search", "filters")]
+    assert "Canadian dollars, up to 2 decimals" in docs[("search", "min_price")]
+    assert "not below min_price" in docs[("search", "max_price")]
+    assert "Canadian Made, Canadian Designed and Product of Canada" in (
+        docs[("search", "proudly_canadian")]
+    )
+    assert "Highest Rated" in docs[("search", "sort")]
+    assert docs[("search", "page")] == "Page number, 1 to 250. Default 1."
+    assert "16 (default, as London Drugs shows them), 32 or 48" in docs[("search", "page_size")]
+    assert "items[].product_code of search" in docs[("product", "product_code")]
+    assert "an L or M followed by 7 digits" in docs[("product", "product_code")]
+    assert "items[].url of search" in docs[("product", "url")]
+    assert "Send with longitude." in docs[("stores", "latitude")]
+    assert "Send with latitude." in docs[("stores", "longitude")]
+    assert "bc, ab, sk or mb" in docs[("stores", "province")]
+    assert "Send province or latitude / longitude, not both." in docs[("stores", "province")]
+
+
+def test_londondrugs_has_its_own_namespace(monkeypatch):
+    _londondrugs_block_network(monkeypatch)
+    client = ScavioClient(api_key="sk_test")
+    aclient = AsyncScavioClient(api_key="sk_test")
+    assert type(client.londondrugs).__name__ == "_LondondrugsNamespace"
+    assert type(aclient.londondrugs).__name__ == "_AsyncLondondrugsNamespace"
+    for missing in (
+        "reviews",
+        "flyer",
+        "store_stock",
+        "stock",
+        "pharmacy",
+        "suggestions",
+        "category",
+        "store",
+        "deals",
+    ):
+        assert not hasattr(client.londondrugs, missing), missing
+        assert not hasattr(aclient.londondrugs, missing), missing
+    # `londondrugs` is a fresh attribute: no client method or other namespace uses the name
+    for cls in (ScavioClient, AsyncScavioClient):
+        for base in cls.__mro__:
+            assert "londondrugs" not in vars(base), base
+    keys = [ep.key for ep in ENDPOINTS.values() if ep.key.startswith("londondrugs_")]
+    assert len(keys) == len(LONDONDRUGS)
+    for ep in ENDPOINTS.values():
+        if ep.namespace != "londondrugs":
+            assert not ep.path.startswith("/api/v1/londondrugs/"), ep.key
+
+
+LONDONDRUGS_PRODUCT = (
+    "https://www.londondrugs.com/products/jbl-endurance-peak-3-true-wireless-earbuds/p/M0011787"
+)
+LONDONDRUGS_CATEGORY = "https://www.londondrugs.com/category/headphones/c/451"
+LONDONDRUGS_WIRE = [
+    ("search", ("toothpaste",), {}, {"query": "toothpaste"}),
+    (
+        "search",
+        (),
+        {"category": "451", "brand": ["audio technica", "beats"], "sort": "price_low_to_high"},
+        {"category": "451", "brand": ["audio technica", "beats"], "sort": "price_low_to_high"},
+    ),
+    (
+        "search",
+        ("headphones",),
+        {
+            "brand": "apple",
+            "filters": {"department": "noise_cancelling", "colour": ["black", "white"]},
+            "min_price": 20,
+            "max_price": 49.99,
+            "proudly_canadian": False,
+            "sort": "highest_rated",
+            "page": 2,
+            "page_size": 48,
+        },
+        {
+            "query": "headphones",
+            "brand": "apple",
+            "filters": {"department": "noise_cancelling", "colour": ["black", "white"]},
+            "min_price": 20,
+            "max_price": 49.99,
+            "proudly_canadian": False,
+            "sort": "highest_rated",
+            "page": 2,
+            "page_size": 48,
+        },
+    ),
+    (
+        "search",
+        (),
+        {"category": 855, "filters": {"price": "[20 TO 50]"}, "proudly_canadian": True},
+        {"category": 855, "filters": {"price": "[20 TO 50]"}, "proudly_canadian": True},
+    ),
+    (
+        "search",
+        (),
+        {"category": LONDONDRUGS_CATEGORY, "page_size": 32},
+        {"category": LONDONDRUGS_CATEGORY, "page_size": 32},
+    ),
+    ("product", ("M0011787",), {}, {"product_code": "M0011787"}),
+    ("product", ("L2677794",), {}, {"product_code": "L2677794"}),
+    ("product", (), {"url": LONDONDRUGS_PRODUCT}, {"url": LONDONDRUGS_PRODUCT}),
+    ("categories", (), {}, {}),
+    ("stores", (), {}, {}),
+    ("stores", (), {"province": "ab"}, {"province": "ab"}),
+    ("stores", (), {"province": "Alberta"}, {"province": "Alberta"}),
+    (
+        "stores",
+        (),
+        {"latitude": 49.2827, "longitude": -123.1207},
+        {"latitude": 49.2827, "longitude": -123.1207},
+    ),
+]
+
+
+def test_londondrugs_every_endpoint_has_a_wire_case(monkeypatch):
+    _londondrugs_block_network(monkeypatch)
+    assert {row[0] for row in LONDONDRUGS_WIRE} == set(LONDONDRUGS)
+
+
+@pytest.mark.parametrize("own", [None, 10.0, 90.0, 300.0])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), LONDONDRUGS_WIRE)
+def test_londondrugs_wire(method, args, kwargs, body, own, monkeypatch):
+    """Body on the wire, sync and async; the 90 s floor raises a shorter timeout, never a longer."""
+    import asyncio
+
+    seen = _londondrugs_record(monkeypatch)
+    config = {} if own is None else {"timeout": own}
+    sent = max(LONDONDRUGS_FLOOR, own) if own is not None else LONDONDRUGS_FLOOR
+    getattr(ScavioClient(api_key="sk_test", **config).londondrugs, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.londondrugs, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/londondrugs/{method}", body, sent)] * 2
+
+
+def test_londondrugs_unknown_keyword_is_sent_as_is(monkeypatch):
+    """An unknown keyword is a wire field: the transport is patched, nothing leaves the machine."""
+    seen = _londondrugs_record(monkeypatch)
+    ScavioClient(api_key="sk_test").londondrugs.categories(depth=2)
+    assert seen == [("/api/v1/londondrugs/categories", {"depth": 2}, LONDONDRUGS_FLOOR)]
+
+
+def test_londondrugs_signatures(monkeypatch):
+    import asyncio
+
+    _londondrugs_block_network(monkeypatch)
+    ld = ScavioClient(api_key="sk_test").londondrugs
+    with pytest.raises(TypeError):
+        ld.search("toothpaste", "451")  # category is keyword-only
+    with pytest.raises(TypeError):
+        ld.product("M0011787", LONDONDRUGS_PRODUCT)  # url is keyword-only
+    with pytest.raises(TypeError):
+        ld.categories("451")  # categories takes no arguments
+    with pytest.raises(TypeError):
+        ld.stores(49.2827, -123.1207)  # latitude and longitude are keyword-only
+    with pytest.raises(ScavioError, match="query or category"):
+        ld.search()
+    with pytest.raises(ScavioError, match="query or category"):
+        ld.search(brand="apple", sort="price_low_to_high", page_size=32)
+    with pytest.raises(ScavioError, match="product_code or url"):
+        ld.product()
+    ald = AsyncScavioClient(api_key="sk_test").londondrugs
+    with pytest.raises(ScavioError, match="query or category"):
+        asyncio.run(ald.search())
+    with pytest.raises(ScavioError, match="product_code or url"):
+        asyncio.run(ald.product())
+    names = lambda fn: [n for n in inspect.signature(fn).parameters if n != "extra"]  # noqa: E731
+    assert names(ld.search)[:2] == ["query", "category"]
+    assert names(ld.search)[-3:] == ["sort", "page", "page_size"]
+    assert names(ld.product) == ["product_code", "url"]
+    assert names(ld.categories) == []
+    assert names(ld.stores) == ["latitude", "longitude", "province"]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_londondrugs_docstrings_state_the_credits(module, monkeypatch):
+    import importlib
+
+    _londondrugs_block_network(monkeypatch)
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_LondondrugsNamespace", None) or mod._AsyncLondondrugsNamespace
+    for method in LONDONDRUGS:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert LONDONDRUGS_TIME in doc, method
+    meta = " ".join(cls.__doc__.split())
+    assert "London Drugs (londondrugs.com, the Canadian retail and drugstore chain)" in meta
+    assert (
+        "Canada only: the English site, prices in Canadian dollars as shown on London "
+        "Drugs." in meta
+    )
+    assert "review text and reviewer details are never returned." in meta
+    assert "Savings are never computed." in meta
+    assert "1 credit each." in meta
