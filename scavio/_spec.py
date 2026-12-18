@@ -84097,6 +84097,261 @@ _KLEINANZEIGEN_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-18: Tradera (tradera.com, Sweden's online marketplace for auctions, fixed-price and second-hand items) ======
+# From backend src/routes/tradera.ts (each OpenAPI description is the summary and each schema field description the
+# param doc; the credit sentence is the generated one), the backend Tradera input module (one market: Sweden,
+# tradera.com, prices in SEK, Swedish values; language sv (default) or en on every endpoint, an /en/ item link
+# defaults to en; search takes query, category_id or both (one_of: at least one), item_type all / auction /
+# fixed_price / contact_only, seller_type all / private / company, status active / sold / unsold, county one of the 21
+# counties of Tradera's pickup filter (Swedish spellings accepted), condition unused / very_good / good / okay /
+# defective (or the value Tradera shows), min_price / max_price in whole SEK (min not above max), sort one of 10, page
+# 1 to 125 at 80 items a page (126+ is a refused 400 naming the cap); item takes exactly one of id or url), the
+# service notes (prices as shown, savings never computed, sold prices and ended listings as shown by Tradera; no
+# bidder or buyer ever, bid counts and amounts only; a private seller as a member id, seller type, town and rating
+# only; phones, emails and IBANs in listings replaced; result rows carry no seller id) and src/lib/credit-costs.ts:
+# 1 credit per call on every endpoint. One backend time const: TIME "Usually 1 to 6 s; allow 60 s." (every endpoint:
+# floor 60 s). The module prefix is _TRADERA_ (no other name in the spec starts with it).
+
+_TRADERA_SITE = "Scavio fetches the public page on request."
+_TRADERA_MARKET = (
+    "Tradera (tradera.com, Sweden's online marketplace for auctions, fixed-price and second-hand "
+    "items): Sweden, prices in SEK, Swedish values as Tradera gives them (language en for "
+    "Tradera's English site)."
+)
+_TRADERA_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
+_TRADERA_TIME = "Usually 1 to 6 s; allow 60 s."
+_TRADERA_PRICES = (
+    "Prices are as shown on Tradera, in SEK; savings are never computed. Sold prices and ended "
+    "listings are as shown by Tradera."
+)
+_TRADERA_PRIVACY = (
+    "Bidder and buyer data is never returned: there is no bidder, buyer or winner field, and bid "
+    "counts and amounts are returned as shown. Private sellers' names are never returned: a "
+    "private seller is a Tradera member id and seller type with the town the page shows and the "
+    "rating average and count; a company seller adds its business name and shop link. Phone "
+    "numbers, email addresses and IBANs written into titles and descriptions are replaced with "
+    "[phone removed] / [email removed] / [iban removed]."
+)
+_TRADERA_ROW = (
+    "id, url, title, category_id, images, item_type, active, end_time, price, bid_count, "
+    "buy_now_price, discount_rate, price_before_discount, sold_price, seller {type, name}"
+)
+_TRADERA_ONE_OF = "Send query, category_id or both."
+_TRADERA_ID_OR_URL = "Send id or url, not both."
+_TRADERA_COUNTIES = (
+    "blekinge",
+    "dalarna",
+    "gavleborg",
+    "gotland",
+    "halland",
+    "jamtland",
+    "jonkoping",
+    "kalmar",
+    "kronoberg",
+    "norrbotten",
+    "skane",
+    "sodermanland",
+    "stockholm",
+    "uppsala",
+    "varmland",
+    "vasterbotten",
+    "vasternorrland",
+    "vastmanland",
+    "vastra_gotaland",
+    "orebro",
+    "ostergotland",
+)
+_TRADERA_SORTS = (
+    "relevance",
+    "ending_soon",
+    "newest",
+    "price_desc",
+    "price_asc",
+    "price_with_shipping_desc",
+    "price_with_shipping_asc",
+    "most_bids",
+    "fewest_bids",
+    "popular",
+)
+
+
+_TRADERA_LANGUAGE = _lit(
+    "language",
+    ("sv", "en"),
+    "sv (default, Tradera's Swedish site) or en (Tradera's English site: translated titles, the "
+    "same SEK prices).",
+)
+
+
+_TRADERA_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="tradera_search",
+        namespace="tradera",
+        method="search",
+        http="POST",
+        path="/api/v1/tradera/search",
+        summary=(
+            "Items on Tradera for the words typed and the category chosen, with its filters "
+            "(auction, fixed price or contact-only items; private or company sellers; active, sold "
+            "or unsold listings; pickup county; condition; price range) and its 10 sorts "
+            "(relevance, ending soon, newest, price, price with shipping, most or fewest bids, "
+            "popular): 80 items per page, up to page 125, with the result count the page shows and "
+            "the filter counts (categories, seller types, conditions). Sold listings carry the "
+            f"price they sold for as shown by Tradera. {_TRADERA_MARKET} {_TRADERA_SITE} Returns "
+            "site, country, language, currency, query, category_id, item_type, seller_type, "
+            "status, county, condition, min_price, max_price, sort, page, total, total_capped, "
+            f"has_more, url, count, items [{{{_TRADERA_ROW}}}], facets {{category_path, "
+            "categories [{id, name, count, url}], seller_types {all, private, company}, "
+            "conditions [{condition, value, name, count}]}, notes. price is the current price on "
+            "the card: the leading bid on an auction with bids, the opening bid on an auction "
+            "without bids, the fixed price on fixed-price, shop and contact-only items; "
+            "buy_now_price is the Köp nu (buy now) price where the item offers one. sold_price is "
+            "set on ended items where Tradera shows the price they sold for (null on active and "
+            f"unsold items). {_TRADERA_PRICES} {_TRADERA_PRIVACY} Result rows carry no seller id: "
+            "seller.type is company on shop items and follows seller_type when one is sent, else "
+            "null; seller.name is the business name on company rows only. total is the count the "
+            "page shows: above 500 results a search page shows 500+ (total 500, total_capped "
+            "true); a category search shows the exact count. Tradera shows at most 125 pages per "
+            "search: a page above 125 is refused with a 400. "
+            f"{_TRADERA_TIME} {_TRADERA_BILL}"
+        ),
+        params=(
+            Param(
+                "query",
+                "Optional[str]",
+                positional=True,
+                doc=f"Words typed into Tradera's search box, e.g. lego star wars. {_TRADERA_ONE_OF}",
+            ),
+            _str_or_int(
+                "category_id",
+                "A category id as categories or facets.categories list it (e.g. 302571 Leksaker, "
+                f"1804 LEGO, 340186 iPhone iOS). Default: all categories. {_TRADERA_ONE_OF}",
+            ),
+            _lit(
+                "item_type",
+                ("all", "auction", "fixed_price", "contact_only"),
+                "One of all, auction, fixed_price, contact_only (default all): auctions (with or "
+                "without buy now), fixed-price items, contact-only listings.",
+            ),
+            _lit(
+                "seller_type",
+                ("all", "private", "company"),
+                "One of all, private, company (default all), Tradera's own seller filter.",
+            ),
+            _lit(
+                "status",
+                ("active", "sold", "unsold"),
+                "One of active, sold, unsold (default active): sold and unsold are ended listings "
+                "as shown by Tradera.",
+            ),
+            _lit(
+                "county",
+                _TRADERA_COUNTIES,
+                "Tradera's pickup (Avhämtning) filter, one of the 21 counties: "
+                f"{', '.join(_TRADERA_COUNTIES)}. Swedish spellings (Västra Götaland, Skåne) are "
+                "accepted. Default: all of Sweden.",
+            ),
+            _lit(
+                "condition",
+                ("unused", "very_good", "good", "okay", "defective"),
+                "One of unused, very_good, good, okay, defective, or the value Tradera shows "
+                "(Oanvänt, Mycket gott skick, Gott skick, Okej skick, Defekt). Default: every "
+                "condition.",
+            ),
+            _int("min_price", "Lowest price in SEK (whole kronor)."),
+            _int("max_price", "Highest price in SEK (whole kronor); not below min_price."),
+            _lit(
+                "sort",
+                _TRADERA_SORTS,
+                f"One of {', '.join(_TRADERA_SORTS)} (default relevance, Tradera's own order). "
+                "popular is Tradera's Popularitet order.",
+            ),
+            _TRADERA_LANGUAGE,
+            _int(
+                "page",
+                "Page number, 80 items per page, 1 to 125 (Tradera shows at most 125 pages per "
+                "search). Default 1.",
+            ),
+        ),
+        one_of=(("query", "category_id"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="tradera_item",
+        namespace="tradera",
+        method="item",
+        http="POST",
+        path="/api/v1/tradera/item",
+        summary=(
+            "One Tradera listing by its id or link: title, item type, category path with ids, "
+            "condition and every attribute, quantity, start and end time, time left, visits, "
+            "opening bid, leading bid, next valid bid, bid count, reserve price reached, buy now "
+            "price, discount as shown, active, ended and sold state with the sold price as shown, "
+            "images, shipping options with costs, payment options, the buyer protection fee as "
+            f"shown, the description and the seller. {_TRADERA_MARKET} {_TRADERA_SITE} Returns "
+            "site, country, language, currency, requested, id, url, title, original_language, "
+            "item_type, category {id, name, path [{id, name, count, url}]}, condition {value, "
+            "name, description}, attributes [{field, name, values}], quantity, start_time, "
+            "end_time, seconds_left, visits, active, ended, finalized, sold, sold_price, sold_via, "
+            "opening_bid, buy_now_price, discount_rate, price_before_discount, bid_count, "
+            "leading_bid, next_valid_bid, reserve_price_reached, make_an_offer, current_price, "
+            "availability, images, shipping [{provider, cost, from_country, to_country, pickup}], "
+            "payment_options, buyer_protection {available, mandatory, fee_for_buy_now, "
+            "total_for_buy_now, availability}, description, seller {member_id, type, name, "
+            "has_shop, shop_url, city, country, verified, rating_average, rating_count}, notes. "
+            "opening_bid, leading_bid (null while there are no bids) and next_valid_bid are set on "
+            "auctions; buy_now_price is the Köp nu (buy now) or fixed price. sold is Tradera's own "
+            "sold flag; sold_price and sold_via (Auction, or Bin for buy now) are set on sold "
+            "items as shown by Tradera, null on all others. Shop items (item_type ShopItem) stay "
+            "listed while in stock and carry no end time. "
+            f"{_TRADERA_PRICES} {_TRADERA_PRIVACY} An item Tradera does not have is a charged "
+            f"404. {_TRADERA_TIME} {_TRADERA_BILL}"
+        ),
+        params=(
+            Param(
+                "id",
+                "Optional[Union[str, int]]",
+                positional=True,
+                doc=(
+                    "items[].id of search: the item number in a Tradera link, e.g. '766244105'. "
+                    f"{_TRADERA_ID_OR_URL}"
+                ),
+            ),
+            _str(
+                "url",
+                "An item link on tradera.com (items[].url of search), e.g. https://www.tradera.com/"
+                "item/180405/766244105/lego-6285-black-seas-barracuda. An /en/ link answers in "
+                f"English unless language is sent. {_TRADERA_ID_OR_URL}",
+            ),
+            _TRADERA_LANGUAGE,
+        ),
+        one_of=(("id", "url"),),
+        credits=1,
+        min_timeout=60.0,
+    ),
+    Endpoint(
+        key="tradera_categories",
+        namespace="tradera",
+        method="categories",
+        http="POST",
+        path="/api/v1/tradera/categories",
+        summary=(
+            "Tradera's own category list: the 34 top categories (Leksaker, Kläder, Fordon, "
+            "Telefoni, Tablets & Wearables and more) with their sub-categories, each with the id "
+            f"to send to search. {_TRADERA_MARKET} {_TRADERA_SITE} Returns site, country, "
+            "language, currency, count, total, categories [{id, name, url, children [{id, name, "
+            "url}]}], notes. Deeper categories and the item counts per category come with a "
+            "search: send a category_id and read facets.categories. With language en the names "
+            f"are Tradera's own English names. {_TRADERA_TIME} {_TRADERA_BILL}"
+        ),
+        params=(_TRADERA_LANGUAGE,),
+        credits=1,
+        min_timeout=60.0,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -101885,6 +102140,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_COSTWAY_ENDPOINTS,
     *_OVERSTOCK_ENDPOINTS,
     *_KLEINANZEIGEN_ENDPOINTS,
+    *_TRADERA_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -109018,6 +109274,7 @@ NAMESPACES: tuple[str, ...] = (
     "costway",
     "overstock",
     "kleinanzeigen",
+    "tradera",
 )
 
 

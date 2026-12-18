@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 336 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, SparkFun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Kleinanzeigen, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 337 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, SparkFun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Kleinanzeigen, Tradera, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 336 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 337 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -263,6 +263,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Costway Home and Furniture Search and Products, US and Canada (2 endpoints) | Yes | No | No | No |
 | Overstock Furniture, Rugs and Home Categories and Products, US (2 endpoints) | Yes | No | No | No |
 | Kleinanzeigen Classifieds Search, Ads, Categories and Locations, Germany (4 endpoints) | Yes | No | No | No |
+| Tradera Auctions and Second-hand Search, Items and Categories, Sweden (3 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -19079,6 +19080,115 @@ Tauschen, and "München" gave 15 places, led by München - Bayern (6411).
 Failed calls and refused inputs are not charged; a not-found is
 charged.
 
+### 291. Swedish auctions and second-hand -- Tradera search, items and categories
+
+Tradera (tradera.com), Sweden's online marketplace for auctions,
+fixed-price and second-hand items. Scavio fetches the public page on
+request. Sweden only: prices in SEK, and values (titles, categories,
+conditions, attributes) in Swedish as Tradera gives them; `language`
+`sv` (the default) or `en` (Tradera's English site: Tradera's own
+translated titles, the same SEK prices) works on every endpoint.
+`search` takes the words typed into Tradera's search box (`query`), a
+`category_id` from `categories` (or from `facets.categories`), or both.
+Its filters are `item_type` (`all`, `auction`, `fixed_price` or
+`contact_only`), `seller_type` (`all`, `private` or `company`),
+`status` (`active`, the default, `sold` or `unsold`: sold and unsold are
+ended listings as shown by Tradera), `county` (Tradera's pickup filter,
+one of the 21 Swedish counties, e.g. `stockholm` or `vastra_gotaland`),
+`condition` (`unused`, `very_good`, `good`, `okay` or `defective`) and
+`min_price` / `max_price` in whole SEK; its 10 sorts are `relevance`
+(the default, Tradera's own order), `ending_soon`, `newest`,
+`price_desc`, `price_asc`, `price_with_shipping_desc`,
+`price_with_shipping_asc`, `most_bids`, `fewest_bids` and `popular`. It
+gives 80 items a page (`page` 1 to 125: Tradera shows at most 125 pages
+per search, and a higher page is refused with a 400) with the result
+count the page shows (`total`: above 500 results a search page shows
+500+, so `total` is 500 and `total_capped` true, while a category
+search shows the exact count), `has_more` and the filter counts
+(`facets`: category path, categories, seller types, conditions). Each
+item comes with its id, link, title, category id, images, Tradera's own
+`item_type` (Auction, AuctionBin, PureBin, ShopItem or ContactOnly),
+`active`, `end_time`, `price` (the leading bid on an auction with bids,
+the opening bid on one without, the fixed price otherwise),
+`bid_count`, `buy_now_price`, the discount and earlier price only where
+the page shows one, `sold_price` where Tradera shows the price an ended
+item sold for, and the seller type; result rows carry no seller id, and
+`seller.name` is set on company rows only. `item` by `id` or `url`
+gives the title, item type, the category path with ids, the condition
+and every attribute, quantity, start and end time, `seconds_left`,
+visits as shown, `opening_bid`, `leading_bid`, `next_valid_bid`,
+`bid_count`, `reserve_price_reached`, `buy_now_price`, the `active`,
+`ended` and `sold` state as Tradera sets it with `sold_price` and
+`sold_via` on sold items, images, the shipping options (provider, cost
+in SEK, from and to country, pickup), the payment options, the buyer
+protection fee as shown, the description and the seller; an item
+Tradera does not have is a charged 404. `categories` is Tradera's own
+category list: the 34 top categories with their sub-categories, each
+with the id to send to `search`. Prices are as shown on Tradera, in
+SEK; sold prices and ended listings are as shown by Tradera, and
+savings are never computed. Privacy: bidder and buyer data is never
+returned (there is no bidder, buyer or winner field; bid counts and
+amounts only), and private sellers' names are never returned. A private
+seller comes back as a Tradera member id, seller type, the town the
+page shows and the rating average and count; a company seller adds its
+business name, `has_shop` and its Tradera shop link; phone numbers,
+email addresses and IBANs written into titles and descriptions are
+replaced with `[phone removed]` / `[email removed]` / `[iban removed]`.
+Not offered: bid history, a member's or shop's item lists, search
+suggestions, saved searches, messages and other countries. Namespace
+`tradera`, 3 endpoints: `search`, `item`, `categories`. Credits: 1 per
+call. Calls usually take 1 to 6 s (the request timeout is raised to at
+least 60 s on every `tradera` endpoint); a longer timeout is never
+lowered. Scavio is not affiliated with Tradera. See the [Tradera API
+page](https://scavio.dev/tradera-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/tradera-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+tr = client.tradera
+found = tr.search("klocka", item_type="auction", seller_type="company", sort="most_bids")["data"]
+print(found["total"], found["total_capped"], found["count"], found["has_more"])
+for item in found["items"]:
+    print(item["id"], item["title"], item["item_type"], item["price"], item["bid_count"])
+print([(c["id"], c["name"], c["count"]) for c in found["facets"]["categories"]][:3])
+ended = tr.search("lego", status="sold", seller_type="company")["data"]
+print([(i["id"], i["item_type"], i["sold_price"], i["end_time"]) for i in ended["items"]][:5])
+item = tr.item("766757854")["data"]
+print(item["title"], item["opening_bid"], item["bid_count"], item["leading_bid"])
+print(item["next_valid_bid"], item["reserve_price_reached"], item["category"]["name"])
+print([(s["provider"], s["cost"], s["pickup"]) for s in item["shipping"]])
+print(item["seller"]["type"], item["seller"]["city"], item["seller"]["rating_count"])
+sold = tr.item(753259830)["data"]
+print(sold["sold"], sold["sold_price"], sold["sold_via"], sold["bid_count"])
+menu = tr.categories()["data"]
+print(menu["count"], menu["total"], [(c["id"], c["name"]) for c in menu["categories"]][:3])
+```
+
+Captured on December 18, 2026 (tradera.com, SEK, `language` `sv`):
+"klocka" as auctions from company sellers, most bids first, showed
+500+ results (`total` 500, `total_capped` true) and a seller filter
+count of 1,242 company items; the first page held 80 auctions from 55
+SEK to 8,621 SEK with 28 to 68 bids each, and the category counts led
+with Klockor (755). "lego" with `status` `sold` from company sellers
+gave 80 ended listings, each with the price it sold for as shown by
+Tradera (3 SEK to 3,100 SEK): 40 fixed-price, 30 auctions and 10
+auctions with a buy now price. Item 766757854, a lot of 830 silver
+cutlery in Svenskt silver under Antikt & Design, read an opening bid of
+1 SEK, 60 bids, a leading bid of 1,420 SEK, a next valid bid of 1,460
+SEK, the reserve price reached, 113 visits and 9 images, with shipping
+at 55 SEK or pickup, from a company seller with a Tradera shop (rating
+5 from 85,188 ratings). Item 753259830, a 6 kg lot of LEGO pieces in
+LEGO-bitar, had ended and sold: `sold_price` 1,339 SEK via Auction
+after 34 bids from an opening bid of 100 SEK. A shop item (761075234)
+showed a buy now price of 45 SEK with no end time and a buyer
+protection fee of 4 SEK (49 SEK in all, as shown). The category list
+had 34 top categories with 491 sub-categories (525 in all), from
+Accessoarer to Övrigt. Failed calls and refused inputs are not charged;
+a not-found is charged.
+
 ## Error Handling
 
 ```python
@@ -19453,6 +19563,7 @@ Scavio works with popular AI/LLM frameworks:
 | The Works (`theworks`) | `search`, `category`, `product`, `stores`; The Works, the UK books, toys, games, jigsaws, stationery and crafts store, an in-store retailer with 500+ stores in the UK and Ireland (theworks.co.uk shows the range and its prices): one market, the United Kingdom, GBP, no `country` or `language`; prices as shown on theworks.co.uk, the RRP, was price and "Save" line only where the site prints them, savings never computed; `search` by `query` (a title, author, brand, kind of item or EAN / ISBN; up to 150 characters), `category` by exactly one of a `category` path, a `category_id` or a link: `per_page` 1 to 100 (default 20), `page` 1 to 500, `sort` `default` (the site's own order), `best_selling`, `new_arrivals`, `a_to_z`, `z_to_a`, `price_asc` or `price_desc`, filters sent back from `facets` (`filters` as a key to one value or a list, up to 5 keys and 10 values a key; `category_id` on search; `min_price` / `max_price` in pounds), with `page_type`, `total` (the site's own count), `pages`, `has_next_page` and the filter panel with counts; each item with EAN, name, link, image, price, RRP, was price, "Save" line, multi-buy badge, the site's in-stock flag, stars and review count; a keyword the site maps to a category answers that category (`page_type` `category`); `product` by `ean` (EAN-13 / ISBN-13, 8-digit EAN, ISBN-10 or `WKS_<EAN>`) or `url`: item number, format and authors for a book, brand, price, RRP, was price, "Save" line, named multi-buy offers, in-stock flag, product status and stock line, stars and review count, Product Information list, features, breadcrumb and images; `stores` by `latitude` and `longitude` (coordinates only) within a `radius` of 15, 30, 50, 100 or 300 miles: id, name, link, address, coordinates, distance shown, the published phone, the week's hours and holiday lines; empty search or no store in range = charged empty answer; unknown EAN, category or page past the last = charged 404; 45 s timeout floor; no stock per store, postcode store search or review texts | 1 each |
 | vidaXL (`vidaxl`) | `search`, `category`, `product`; vidaXL, the online home, garden and furniture store: four English storefronts, each with its own range and prices, `country` `gb` (vidaxl.co.uk, GBP, the default), `ie` (EUR), `au` (AUD) or `ae` (en.vidaxl.ae, AED), a vidaXL link sets it by itself, no `language`; prices as shown on vidaXL, the 30-day lowest price and "You save" line only where the site prints them, savings never computed; `search` by `query` (a kind of item, a material, a colour, a size or an EAN; up to 150 characters), `category` by exactly one of a `category_id` or a link: 30 items a page, `page` 1 to 400, `sort` `recommended` (the site's own order), `best_selling`, `price_asc`, `price_desc`, `newest`, `a_to_z` or `z_to_a`, filters sent back from `facets` (`filters` as a key to one value or a list, up to 5 keys and 10 values a key; `category_id` on search; `min_price` / `max_price` in the storefront's currency), with `page_type`, `total` (the site's own count), `pages`, `has_next_page`, the filter panel with counts and `price_range`; each item with EAN, SKU, product group, name, link, image, price, 30-day lowest price, labels, unit price line, variation chips, colour swatches with their own EAN and price, and category trail; a keyword the site maps to a category answers that category (`page_type` `category`); `product` by `ean` (EAN-13) or `url`: SKU, brand, colour, price, 30-day lowest price, "You save" line, tax line, product status, labels, condition, delivery days and return period as stated, Specifications list, features, breadcrumb, images and up to 200 variants with their own EAN and stock status; empty search = charged empty answer; unknown category, an EAN the storefront does not sell or page past the last = charged 404; 60 s timeout floor; no ratings or reviews, per-variant prices in one call, US store or storefronts in other languages | 1 each |
 | Kleinanzeigen (`kleinanzeigen`) | `search`, `ad`, `categories`, `locations`; Kleinanzeigen (kleinanzeigen.de), Germany's classifieds marketplace: Germany only, EUR, values in German; prices as shown by Kleinanzeigen (`price_type` `negotiable` for VB, `fixed` or `give_away`; the seller's own earlier price as shown), savings never computed; `search` by `query`, `category_id` or both, a `location_id` with `radius_km` (5, 10, 20, 30, 50, 100, 150 or 200), `ad_type` `offered` or `wanted`, `seller_type` `private` or `commercial`, `shipping` `yes` or `no`, `buy_now_only`, `min_price` / `max_price`, sorts `relevance` (default), `newest`, `price_asc`, `price_desc`, about 25 a page, `page` 1 to 50 (a higher page is refused with a 400); `ad` by `id` or `url` with every attribute of its detail list, the ticked features, the category path, the place and the shipping line as shown; a removed or expired ad = charged 404; `categories` the category list with ids and ad counts; `locations` the places Kleinanzeigen suggests for a town, district or postcode; private sellers' names are never returned (user id and seller type only), commercial sellers add their Kleinanzeigen shop name and link; phones, emails and IBANs in ad text replaced; 90 s timeout floor; no seller's other ads, saved searches, messages, view counts, sold state, facet counts or other countries | 1 each |
+| Tradera (`tradera`) | `search`, `item`, `categories`; Tradera (tradera.com), Sweden's online marketplace for auctions, fixed-price and second-hand items: Sweden only, SEK, Swedish values, `language` `sv` (default) or `en` (Tradera's English site) on every endpoint; prices as shown on Tradera, sold prices and ended listings as shown by Tradera, savings never computed; `search` by `query`, `category_id` or both, `item_type` `all`, `auction`, `fixed_price` or `contact_only`, `seller_type` `all`, `private` or `company`, `status` `active` (default), `sold` or `unsold`, `county` (the 21 counties of Tradera's pickup filter), `condition` `unused`, `very_good`, `good`, `okay` or `defective`, `min_price` / `max_price` in SEK, 10 sorts (`relevance` default, `ending_soon`, `newest`, `price_desc`, `price_asc`, `price_with_shipping_desc`, `price_with_shipping_asc`, `most_bids`, `fewest_bids`, `popular`), 80 a page, `page` 1 to 125 (a higher page is refused with a 400), `total` 500 with `total_capped` above 500 results, filter counts; `item` by `id` or `url` with the bid count and bid amounts, next valid bid, reserve price reached, buy now price, the sold price as shown, shipping and payment options, the buyer protection fee as shown and the seller; an item Tradera does not have = charged 404; `categories` the 34 top categories with sub-categories and ids; bidder and buyer data is never returned; private sellers' names are never returned (member id, seller type, town and rating only), company sellers add their business name and shop link; phones, emails and IBANs in listings replaced; 60 s timeout floor; no bid history, member or shop item lists, suggestions, saved searches, messages or other countries | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -19461,6 +19572,27 @@ Scavio works with popular AI/LLM frameworks:
 Every method's full parameter list is available inline in your editor (typed
 keyword arguments with docstrings). See the [API docs](https://scavio.dev/docs?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
 for field-level details.
+
+### Changed in 0.130.0
+
+- **New namespace** (sync and async), 3 endpoints: `tradera`
+  (Tradera: search, item, categories; 1 credit each). Tradera
+  (tradera.com), Sweden's online marketplace for auctions, fixed-price
+  and second-hand items; one market: Sweden, prices in SEK, Swedish
+  values, `language` `sv` or `en` (Tradera's English site) on every
+  endpoint. `search` by words, a category or both, with Tradera's
+  filters (item type, seller type, active, sold or unsold listings,
+  pickup county, condition, a price range) and its 10 sorts: 80 items a
+  page, pages 1 to 125, with the result count and the filter counts the
+  page shows. `item` by id or link gives the bid count and bid amounts,
+  the next valid bid, whether the reserve price is reached, the buy now
+  price, the active, ended and sold state with the sold price as shown
+  by Tradera, the shipping and payment options and the seller.
+  `categories` gives Tradera's category list with ids. Bidder and buyer
+  data is never returned; private sellers' names are never returned.
+  Prices as shown on Tradera; savings are never computed. The request
+  timeout is raised to at least 60 s on every `tradera` endpoint.
+- No other method changed.
 
 ### Changed in 0.129.0
 

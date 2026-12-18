@@ -41708,3 +41708,410 @@ def test_kleinanzeigen_docstrings_state_the_credits(module, monkeypatch):
     assert "Private sellers' names are never returned" in meta
     assert "Savings are never computed." in meta
     assert "Germany only, EUR, values in German." in meta
+
+
+# --- 2026-12-18: tradera (Tradera; Sweden, tradera.com, SEK) ---
+
+TRADERA = ("search", "item", "categories")
+# The backend TIME const, one for every endpoint.
+TRADERA_TIME = "Usually 1 to 6 s; allow 60 s."
+TRADERA_FLOOR = 60.0
+TRADERA_COUNTIES = (
+    "blekinge",
+    "dalarna",
+    "gavleborg",
+    "gotland",
+    "halland",
+    "jamtland",
+    "jonkoping",
+    "kalmar",
+    "kronoberg",
+    "norrbotten",
+    "skane",
+    "sodermanland",
+    "stockholm",
+    "uppsala",
+    "varmland",
+    "vasterbotten",
+    "vasternorrland",
+    "vastmanland",
+    "vastra_gotaland",
+    "orebro",
+    "ostergotland",
+)
+TRADERA_SORTS = (
+    "relevance",
+    "ending_soon",
+    "newest",
+    "price_desc",
+    "price_asc",
+    "price_with_shipping_desc",
+    "price_with_shipping_asc",
+    "most_bids",
+    "fewest_bids",
+    "popular",
+)
+
+
+def _tradera_block_network(monkeypatch):
+    """No Tradera test may reach the network: any request that is not expected fails."""
+
+    def no_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    async def no_async_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    monkeypatch.setattr("scavio._client.sync_request", no_network)
+    monkeypatch.setattr("scavio._async_client.async_request", no_async_network)
+
+
+def _tradera_record(monkeypatch):
+    """Record (path, body, timeout) of every request, sync and async, without sending it."""
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    return seen
+
+
+def test_tradera_paths_credits_timeouts(monkeypatch):
+    """Every endpoint: path, 1 credit, 60 s floor, normal retries, privacy, descriptive copy."""
+    _tradera_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "tradera"}
+    assert sorted(eps) == sorted(TRADERA)
+    for method, ep in eps.items():
+        assert ep.key == f"tradera_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/tradera/{method}", ep.key
+        # TRADERA_CREDIT_COST = 1 on every endpoint in the backend
+        assert ep.credits == 1, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == TRADERA_FLOOR, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        one_of = {"search": (("query", "category_id"),), "item": (("id", "url"),)}.get(method, ())
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        # descriptive copy (terms bar automated methods): Tradera's own prices, bids and lines as
+        # shown; sold prices "as shown by Tradera", never a value claim; no use cases, no fetching
+        # method, no partnership, no ownership, no bid automation.
+        banned = (
+            r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+            r"data sets?|machine learning|alerts?|watch|watching|watcher\w*|notif\w*|track\w*|"
+            r"monitor\w*|resale|resell\w*|flip\w*|browser|render\w*|prox(y|ies)|official|"
+            r"affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|upstream|mining|timeout|largest|"
+            r"restock\w*|drops?|lawsuits?|class action|blocked|robots?|bots?|crawl\w*|scrap\w*|"
+            r"extract\w*|savings? of|hidden|junk|unfair|benchmark\w*|comparisons?|hunt\w*|"
+            r"vendor|xhr|script|markup|conver\w*|exchange rate|automated|true price|real price|"
+            r"market value|resale value|deep links?|deals?|bargains?|first names?|avatars?|"
+            r"street|snip\w*|auto-?bid\w*|bid automation|ebay|owned|owners?|subsidiar\w*|"
+            r"price history|bid history)\b"
+        )
+        assert not re.search(banned, text), (ep.key, re.search(banned, text))
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert (
+            "Failed calls and refused inputs are not charged; a not-found is charged." in ep.summary
+        ), ep.key
+        # the generated credit sentence replaces the route's "Credits: 1 per request."
+        assert "Credits:" not in ep.summary, ep.key
+        # the backend TIME const, verbatim, once per endpoint
+        assert ep.summary.count(TRADERA_TIME) == 1, method
+        # the route's MARKET const, verbatim
+        assert (
+            "Tradera (tradera.com, Sweden's online marketplace for auctions, fixed-price and "
+            "second-hand items): Sweden, prices in SEK, Swedish values as Tradera gives them "
+            "(language en for Tradera's English site)." in ep.summary
+        ), method
+        params = {p.name: p for p in ep.params}
+        # language sv / en on every endpoint, never the last positional
+        assert params["language"].annotation == 'Optional[Literal["sv", "en"]]', method
+        assert not params["language"].positional, method
+        # one market: no country, currency, store, zip or per-page option on any endpoint
+        for missing in ("country", "currency", "store_id", "zip", "postcode", "per_page"):
+            assert missing not in params, (method, missing)
+        # parameter names are the wire keys
+        assert all(p.wire_field == p.name for p in ep.params), method
+    for method in ("search", "item"):
+        summary = eps[method].summary
+        # the route's PRICES const, verbatim
+        assert (
+            "Prices are as shown on Tradera, in SEK; savings are never computed. Sold prices and "
+            "ended listings are as shown by Tradera." in summary
+        ), method
+        # privacy: no bidder or buyer ever; private sellers by member id, type, town and rating only
+        assert "Bidder and buyer data is never returned: there is no bidder, buyer or winner " in (
+            summary
+        ), method
+        assert "bid counts and amounts are returned as shown." in summary, method
+        assert (
+            "Private sellers' names are never returned: a private seller is a Tradera member id "
+            "and seller type with the town the page shows and the rating average and count;"
+            in summary
+        ), method
+        assert "[phone removed] / [email removed] / [iban removed]" in summary, method
+        assert "market value" not in summary.lower(), method
+    search = eps["search"].summary
+    assert search.startswith("Items on Tradera for the words typed and the category chosen, ")
+    assert (
+        "Returns site, country, language, currency, query, category_id, item_type, seller_type, "
+        "status, county, condition, min_price, max_price, sort, page, total, total_capped, "
+        "has_more, url, count, items [{id, url, title, category_id, images, item_type, active, "
+        "end_time, price, bid_count, buy_now_price, discount_rate, price_before_discount, "
+        "sold_price, seller {type, name}}], facets {category_path, categories [{id, name, count, "
+        "url}], seller_types {all, private, company}, conditions [{condition, value, name, "
+        "count}]}, notes." in search
+    )
+    assert "80 items per page, up to page 125" in search
+    assert "a page above 125 is refused with a 400." in search
+    assert "Result rows carry no seller id" in search
+    assert "(total 500, total_capped true)" in search
+    item = eps["item"].summary
+    assert item.startswith("One Tradera listing by its id or link: ")
+    assert (
+        "Returns site, country, language, currency, requested, id, url, title, original_language, "
+        "item_type, category {id, name, path [{id, name, count, url}]}, condition {value, name, "
+        "description}, attributes [{field, name, values}], quantity, start_time, end_time, "
+        "seconds_left, visits, active, ended, finalized, sold, sold_price, sold_via, opening_bid, "
+        "buy_now_price, discount_rate, price_before_discount, bid_count, leading_bid, "
+        "next_valid_bid, reserve_price_reached, make_an_offer, current_price, availability, "
+        "images, shipping [{provider, cost, from_country, to_country, pickup}], payment_options, "
+        "buyer_protection {available, mandatory, fee_for_buy_now, total_for_buy_now, "
+        "availability}, description, seller {member_id, type, name, has_shop, shop_url, city, "
+        "country, verified, rating_average, rating_count}, notes." in item
+    )
+    assert "set on sold items as shown by Tradera, null on all others." in item
+    assert "An item Tradera does not have is a charged 404." in item
+    categories = eps["categories"].summary
+    assert categories.startswith("Tradera's own category list: the 34 top categories ")
+    assert "categories [{id, name, url, children [{id, name, url}]}], notes." in categories
+
+
+def test_tradera_params(monkeypatch):
+    _tradera_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "tradera"}
+    lang = 'Optional[Literal["sv", "en"]]'
+    counties = "Optional[Literal[" + ", ".join(f'"{c}"' for c in TRADERA_COUNTIES) + "]]"
+    sorts = "Optional[Literal[" + ", ".join(f'"{s}"' for s in TRADERA_SORTS) + "]]"
+    want = {
+        "search": {
+            "query": "Optional[str]",
+            "category_id": "Optional[Union[str, int]]",
+            "item_type": 'Optional[Literal["all", "auction", "fixed_price", "contact_only"]]',
+            "seller_type": 'Optional[Literal["all", "private", "company"]]',
+            "status": 'Optional[Literal["active", "sold", "unsold"]]',
+            "county": counties,
+            "condition": 'Optional[Literal["unused", "very_good", "good", "okay", "defective"]]',
+            "min_price": "Optional[int]",
+            "max_price": "Optional[int]",
+            "sort": sorts,
+            "language": lang,
+            "page": "Optional[int]",
+        },
+        "item": {"id": "Optional[Union[str, int]]", "url": "Optional[str]", "language": lang},
+        "categories": {"language": lang},
+    }
+    positional = {"search": ["query"], "item": ["id"]}
+    assert set(want) == set(TRADERA)
+    assert len(TRADERA_COUNTIES) == 21
+    assert len(TRADERA_SORTS) == 10
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert [p.name for p in ep.params] == list(params), method
+        assert [p.name for p in ep.required_params] == [], method
+        assert [p.name for p in ep.positional_optional_params] == positional.get(method, [])
+    docs = {(m, p.name): p.doc for m, ep in eps.items() for p in ep.params}
+    for name in ("query", "category_id"):
+        assert docs[("search", name)].endswith("Send query, category_id or both."), name
+    for name in ("id", "url"):
+        assert docs[("item", name)].endswith("Send id or url, not both."), name
+    assert "1 to 125 (Tradera shows at most 125 pages per search)" in docs[("search", "page")]
+    assert "80 items per page" in docs[("search", "page")]
+    assert "ended listings as shown by Tradera" in docs[("search", "status")]
+    assert "pickup (Avhämtning) filter, one of the 21 counties" in docs[("search", "county")]
+    assert "Swedish spellings (Västra Götaland, Skåne) are accepted." in docs[("search", "county")]
+    assert "Popularitet" in docs[("search", "sort")]
+    assert "items[].id of search" in docs[("item", "id")]
+    assert "items[].url of search" in docs[("item", "url")]
+    assert "An /en/ link answers in English unless language is sent." in docs[("item", "url")]
+    for method in TRADERA:
+        assert docs[(method, "language")] == (
+            "sv (default, Tradera's Swedish site) or en (Tradera's English site: translated "
+            "titles, the same SEK prices)."
+        ), method
+
+
+def test_tradera_has_its_own_namespace(monkeypatch):
+    _tradera_block_network(monkeypatch)
+    client = ScavioClient(api_key="sk_test")
+    aclient = AsyncScavioClient(api_key="sk_test")
+    assert type(client.tradera).__name__ == "_TraderaNamespace"
+    assert type(aclient.tradera).__name__ == "_AsyncTraderaNamespace"
+    for missing in (
+        "bids",
+        "bid_history",
+        "seller",
+        "seller_items",
+        "shop",
+        "reviews",
+        "suggestions",
+        "product",
+        "listing",
+    ):
+        assert not hasattr(client.tradera, missing), missing
+        assert not hasattr(aclient.tradera, missing), missing
+    # `tradera` is a fresh attribute: no client method or other namespace uses the name
+    for cls in (ScavioClient, AsyncScavioClient):
+        for base in cls.__mro__:
+            assert "tradera" not in vars(base), base
+    keys = [ep.key for ep in ENDPOINTS.values() if ep.key.startswith("tradera_")]
+    assert len(keys) == len(TRADERA)
+    for ep in ENDPOINTS.values():
+        if ep.namespace != "tradera":
+            assert not ep.path.startswith("/api/v1/tradera/"), ep.key
+
+
+TRADERA_ITEM = "https://www.tradera.com/item/180405/766244105/lego-6285-black-seas-barracuda"
+TRADERA_WIRE = [
+    ("search", ("klocka",), {}, {"query": "klocka"}),
+    (
+        "search",
+        ("klocka",),
+        {"item_type": "auction", "seller_type": "company", "sort": "most_bids"},
+        {"query": "klocka", "item_type": "auction", "seller_type": "company", "sort": "most_bids"},
+    ),
+    (
+        "search",
+        ("lego",),
+        {"status": "sold", "seller_type": "company"},
+        {"query": "lego", "status": "sold", "seller_type": "company"},
+    ),
+    (
+        "search",
+        (),
+        {
+            "category_id": 1804,
+            "item_type": "fixed_price",
+            "status": "unsold",
+            "county": "vastra_gotaland",
+            "condition": "very_good",
+            "min_price": 100,
+            "max_price": 500,
+            "sort": "price_with_shipping_asc",
+            "language": "en",
+            "page": 2,
+        },
+        {
+            "category_id": 1804,
+            "item_type": "fixed_price",
+            "status": "unsold",
+            "county": "vastra_gotaland",
+            "condition": "very_good",
+            "min_price": 100,
+            "max_price": 500,
+            "sort": "price_with_shipping_asc",
+            "language": "en",
+            "page": 2,
+        },
+    ),
+    (
+        "search",
+        ("iphone",),
+        {"category_id": "340186", "seller_type": "private", "county": "Skåne"},
+        {"query": "iphone", "category_id": "340186", "seller_type": "private", "county": "Skåne"},
+    ),
+    ("item", ("766757854",), {}, {"id": "766757854"}),
+    ("item", (766757854,), {"language": "en"}, {"id": 766757854, "language": "en"}),
+    ("item", (), {"url": TRADERA_ITEM}, {"url": TRADERA_ITEM}),
+    ("categories", (), {}, {}),
+    ("categories", (), {"language": "en"}, {"language": "en"}),
+]
+
+
+def test_tradera_every_endpoint_has_a_wire_case(monkeypatch):
+    _tradera_block_network(monkeypatch)
+    assert {row[0] for row in TRADERA_WIRE} == set(TRADERA)
+
+
+@pytest.mark.parametrize("own", [None, 10.0, 60.0, 300.0])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), TRADERA_WIRE)
+def test_tradera_wire(method, args, kwargs, body, own, monkeypatch):
+    """Body on the wire, sync and async; the 60 s floor raises a shorter timeout, never a longer."""
+    import asyncio
+
+    seen = _tradera_record(monkeypatch)
+    config = {} if own is None else {"timeout": own}
+    sent = max(TRADERA_FLOOR, own) if own is not None else TRADERA_FLOOR
+    getattr(ScavioClient(api_key="sk_test", **config).tradera, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.tradera, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/tradera/{method}", body, sent)] * 2
+
+
+def test_tradera_unknown_keyword_is_sent_as_is(monkeypatch):
+    """An unknown keyword is a wire field: the transport is patched, nothing leaves the machine."""
+    seen = _tradera_record(monkeypatch)
+    ScavioClient(api_key="sk_test").tradera.categories(page=1)
+    assert seen == [("/api/v1/tradera/categories", {"page": 1}, TRADERA_FLOOR)]
+
+
+def test_tradera_signatures(monkeypatch):
+    import asyncio
+
+    _tradera_block_network(monkeypatch)
+    tr = ScavioClient(api_key="sk_test").tradera
+    with pytest.raises(TypeError):
+        tr.search("klocka", 19)  # category_id is keyword-only
+    with pytest.raises(TypeError):
+        tr.item("766757854", TRADERA_ITEM)  # url is keyword-only
+    with pytest.raises(TypeError):
+        tr.categories("en")  # language is keyword-only
+    with pytest.raises(ScavioError, match="query or category_id"):
+        tr.search()
+    with pytest.raises(ScavioError, match="query or category_id"):
+        tr.search(status="sold", county="stockholm")
+    with pytest.raises(ScavioError, match="id or url"):
+        tr.item()
+    with pytest.raises(ScavioError, match="id or url"):
+        tr.item(language="en")
+    atr = AsyncScavioClient(api_key="sk_test").tradera
+    with pytest.raises(ScavioError, match="query or category_id"):
+        asyncio.run(atr.search())
+    with pytest.raises(ScavioError, match="id or url"):
+        asyncio.run(atr.item())
+    names = lambda fn: [n for n in inspect.signature(fn).parameters if n != "extra"]  # noqa: E731
+    assert names(tr.search)[:2] == ["query", "category_id"]
+    assert names(tr.search)[-2:] == ["language", "page"]
+    assert names(tr.item) == ["id", "url", "language"]
+    assert names(tr.categories) == ["language"]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_tradera_docstrings_state_the_credits(module, monkeypatch):
+    import importlib
+
+    _tradera_block_network(monkeypatch)
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_TraderaNamespace", None) or mod._AsyncTraderaNamespace
+    for method in TRADERA:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 1 credit. Returns" in doc, method
+        assert TRADERA_TIME in doc, method
+    meta = " ".join(cls.__doc__.split())
+    assert "Sweden's online marketplace for auctions, fixed-price and second-hand items" in meta
+    assert "Bidder and buyer data is never returned" in meta
+    assert "private sellers' names are never returned" in meta
+    assert "Sold prices and ended listings are as shown by Tradera" in meta
+    assert "savings are never computed." in meta
+    assert "Sweden only, SEK, Swedish values" in meta

@@ -328,6 +328,7 @@ __all__ = [
     "_AsyncCostwayNamespace",
     "_AsyncOverstockNamespace",
     "_AsyncKleinanzeigenNamespace",
+    "_AsyncTraderaNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -55840,3 +55841,83 @@ class _AsyncKleinanzeigenNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("kleinanzeigen_locations", {"query": query}, extra)
+
+class _AsyncTraderaNamespace:
+    """Tradera (tradera.com, Sweden's online marketplace for auctions, fixed-price and second-hand items): search, item and categories endpoints; items by words and category with Tradera's filters (item type, seller type, active, sold or unsold listings, pickup county, condition, price range) and its 10 sorts (80 a page, up to page 125), one listing with its bid count and bid amounts, buy now price, shipping and payment options and the seller, and the category list with ids. Sweden only, SEK, Swedish values (language en for Tradera's English site). Bidder and buyer data is never returned; private sellers' names are never returned. Sold prices and ended listings are as shown by Tradera; savings are never computed. 1 credit each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: Optional[str] = None,
+        *,
+        category_id: Optional[Union[str, int]] = None,
+        item_type: Optional[Literal["all", "auction", "fixed_price", "contact_only"]] = None,
+        seller_type: Optional[Literal["all", "private", "company"]] = None,
+        status: Optional[Literal["active", "sold", "unsold"]] = None,
+        county: Optional[Literal["blekinge", "dalarna", "gavleborg", "gotland", "halland", "jamtland", "jonkoping", "kalmar", "kronoberg", "norrbotten", "skane", "sodermanland", "stockholm", "uppsala", "varmland", "vasterbotten", "vasternorrland", "vastmanland", "vastra_gotaland", "orebro", "ostergotland"]] = None,
+        condition: Optional[Literal["unused", "very_good", "good", "okay", "defective"]] = None,
+        min_price: Optional[int] = None,
+        max_price: Optional[int] = None,
+        sort: Optional[Literal["relevance", "ending_soon", "newest", "price_desc", "price_asc", "price_with_shipping_desc", "price_with_shipping_asc", "most_bids", "fewest_bids", "popular"]] = None,
+        language: Optional[Literal["sv", "en"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Items on Tradera for the words typed and the category chosen, with its filters (auction, fixed price or contact-only items; private or company sellers; active, sold or unsold listings; pickup county; condition; price range) and its 10 sorts (relevance, ending soon, newest, price, price with shipping, most or fewest bids, popular): 80 items per page, up to page 125, with the result count the page shows and the filter counts (categories, seller types, conditions). Sold listings carry the price they sold for as shown by Tradera. Tradera (tradera.com, Sweden's online marketplace for auctions, fixed-price and second-hand items): Sweden, prices in SEK, Swedish values as Tradera gives them (language en for Tradera's English site). Scavio fetches the public page on request. Returns site, country, language, currency, query, category_id, item_type, seller_type, status, county, condition, min_price, max_price, sort, page, total, total_capped, has_more, url, count, items [{id, url, title, category_id, images, item_type, active, end_time, price, bid_count, buy_now_price, discount_rate, price_before_discount, sold_price, seller {type, name}}], facets {category_path, categories [{id, name, count, url}], seller_types {all, private, company}, conditions [{condition, value, name, count}]}, notes. price is the current price on the card: the leading bid on an auction with bids, the opening bid on an auction without bids, the fixed price on fixed-price, shop and contact-only items; buy_now_price is the Köp nu (buy now) price where the item offers one. sold_price is set on ended items where Tradera shows the price they sold for (null on active and unsold items). Prices are as shown on Tradera, in SEK; savings are never computed. Sold prices and ended listings are as shown by Tradera. Bidder and buyer data is never returned: there is no bidder, buyer or winner field, and bid counts and amounts are returned as shown. Private sellers' names are never returned: a private seller is a Tradera member id and seller type with the town the page shows and the rating average and count; a company seller adds its business name and shop link. Phone numbers, email addresses and IBANs written into titles and descriptions are replaced with [phone removed] / [email removed] / [iban removed]. Result rows carry no seller id: seller.type is company on shop items and follows seller_type when one is sent, else null; seller.name is the business name on company rows only. total is the count the page shows: above 500 results a search page shows 500+ (total 500, total_capped true); a category search shows the exact count. Tradera shows at most 125 pages per search: a page above 125 is refused with a 400. Usually 1 to 6 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Words typed into Tradera's search box, e.g. lego star wars. Send query, category_id or both.
+            category_id: A category id as categories or facets.categories list it (e.g. 302571 Leksaker, 1804 LEGO, 340186 iPhone iOS). Default: all categories. Send query, category_id or both.
+            item_type: One of all, auction, fixed_price, contact_only (default all): auctions (with or without buy now), fixed-price items, contact-only listings.
+            seller_type: One of all, private, company (default all), Tradera's own seller filter.
+            status: One of active, sold, unsold (default active): sold and unsold are ended listings as shown by Tradera.
+            county: Tradera's pickup (Avhämtning) filter, one of the 21 counties: blekinge, dalarna, gavleborg, gotland, halland, jamtland, jonkoping, kalmar, kronoberg, norrbotten, skane, sodermanland, stockholm, uppsala, varmland, vasterbotten, vasternorrland, vastmanland, vastra_gotaland, orebro, ostergotland. Swedish spellings (Västra Götaland, Skåne) are accepted. Default: all of Sweden.
+            condition: One of unused, very_good, good, okay, defective, or the value Tradera shows (Oanvänt, Mycket gott skick, Gott skick, Okej skick, Defekt). Default: every condition.
+            min_price: Lowest price in SEK (whole kronor).
+            max_price: Highest price in SEK (whole kronor); not below min_price.
+            sort: One of relevance, ending_soon, newest, price_desc, price_asc, price_with_shipping_desc, price_with_shipping_asc, most_bids, fewest_bids, popular (default relevance, Tradera's own order). popular is Tradera's Popularitet order.
+            language: sv (default, Tradera's Swedish site) or en (Tradera's English site: translated titles, the same SEK prices).
+            page: Page number, 80 items per page, 1 to 125 (Tradera shows at most 125 pages per search). Default 1.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("tradera_search", {"query": query, "category_id": category_id, "item_type": item_type, "seller_type": seller_type, "status": status, "county": county, "condition": condition, "min_price": min_price, "max_price": max_price, "sort": sort, "language": language, "page": page}, extra)
+
+    async def item(
+        self,
+        id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        language: Optional[Literal["sv", "en"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Tradera listing by its id or link: title, item type, category path with ids, condition and every attribute, quantity, start and end time, time left, visits, opening bid, leading bid, next valid bid, bid count, reserve price reached, buy now price, discount as shown, active, ended and sold state with the sold price as shown, images, shipping options with costs, payment options, the buyer protection fee as shown, the description and the seller. Tradera (tradera.com, Sweden's online marketplace for auctions, fixed-price and second-hand items): Sweden, prices in SEK, Swedish values as Tradera gives them (language en for Tradera's English site). Scavio fetches the public page on request. Returns site, country, language, currency, requested, id, url, title, original_language, item_type, category {id, name, path [{id, name, count, url}]}, condition {value, name, description}, attributes [{field, name, values}], quantity, start_time, end_time, seconds_left, visits, active, ended, finalized, sold, sold_price, sold_via, opening_bid, buy_now_price, discount_rate, price_before_discount, bid_count, leading_bid, next_valid_bid, reserve_price_reached, make_an_offer, current_price, availability, images, shipping [{provider, cost, from_country, to_country, pickup}], payment_options, buyer_protection {available, mandatory, fee_for_buy_now, total_for_buy_now, availability}, description, seller {member_id, type, name, has_shop, shop_url, city, country, verified, rating_average, rating_count}, notes. opening_bid, leading_bid (null while there are no bids) and next_valid_bid are set on auctions; buy_now_price is the Köp nu (buy now) or fixed price. sold is Tradera's own sold flag; sold_price and sold_via (Auction, or Bin for buy now) are set on sold items as shown by Tradera, null on all others. Shop items (item_type ShopItem) stay listed while in stock and carry no end time. Prices are as shown on Tradera, in SEK; savings are never computed. Sold prices and ended listings are as shown by Tradera. Bidder and buyer data is never returned: there is no bidder, buyer or winner field, and bid counts and amounts are returned as shown. Private sellers' names are never returned: a private seller is a Tradera member id and seller type with the town the page shows and the rating average and count; a company seller adds its business name and shop link. Phone numbers, email addresses and IBANs written into titles and descriptions are replaced with [phone removed] / [email removed] / [iban removed]. An item Tradera does not have is a charged 404. Usually 1 to 6 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: items[].id of search: the item number in a Tradera link, e.g. '766244105'. Send id or url, not both.
+            url: An item link on tradera.com (items[].url of search), e.g. https://www.tradera.com/item/180405/766244105/lego-6285-black-seas-barracuda. An /en/ link answers in English unless language is sent. Send id or url, not both.
+            language: sv (default, Tradera's Swedish site) or en (Tradera's English site: translated titles, the same SEK prices).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("tradera_item", {"id": id, "url": url, "language": language}, extra)
+
+    async def categories(
+        self,
+        *,
+        language: Optional[Literal["sv", "en"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Tradera's own category list: the 34 top categories (Leksaker, Kläder, Fordon, Telefoni, Tablets & Wearables and more) with their sub-categories, each with the id to send to search. Tradera (tradera.com, Sweden's online marketplace for auctions, fixed-price and second-hand items): Sweden, prices in SEK, Swedish values as Tradera gives them (language en for Tradera's English site). Scavio fetches the public page on request. Returns site, country, language, currency, count, total, categories [{id, name, url, children [{id, name, url}]}], notes. Deeper categories and the item counts per category come with a search: send a category_id and read facets.categories. With language en the names are Tradera's own English names. Usually 1 to 6 s; allow 60 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            language: sv (default, Tradera's Swedish site) or en (Tradera's English site: translated titles, the same SEK prices).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("tradera_categories", {"language": language}, extra)
