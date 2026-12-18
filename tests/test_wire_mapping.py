@@ -42962,7 +42962,7 @@ def test_londondrugs_docstrings_state_the_credits(module, monkeypatch):
 
 TRADEME = ("search", "listing")
 # The backend TIME const, one for every endpoint.
-TRADEME_TIME = "Usually 6 to 10 s, up to 20 s; allow 90 s."
+TRADEME_TIME = "Usually 6 to 10 s; allow 90 s."
 TRADEME_FLOOR = 90.0
 TRADEME_SORTS = (
     "relevance",

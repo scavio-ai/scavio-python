@@ -84906,7 +84906,7 @@ _LONDONDRUGS_ENDPOINTS: tuple[Endpoint, ...] = (
 # service notes (prices as shown, savings never computed; no bidder, bid counts and amounts only; a private seller as
 # a member id, seller type, region and feedback figures only; phones, emails and bank account numbers in listings
 # replaced; result rows carry the member id and region only) and src/lib/credit-costs.ts: 1 credit per call on every
-# endpoint. One backend time const: TIME "Usually 6 to 10 s, up to 20 s; allow 90 s." (every endpoint: floor 90 s).
+# endpoint. One backend time const: TIME "Usually 6 to 10 s; allow 90 s." (every endpoint: floor 90 s).
 # The module prefix is _TRADEME_ (no other name in the spec starts with it).
 
 _TRADEME_SITE = "Scavio fetches the public page on request."
@@ -84915,7 +84915,7 @@ _TRADEME_MARKET = (
     "Marketplace listings (Motors, Property and Jobs are not included)."
 )
 _TRADEME_BILL = "Failed calls and refused inputs are not charged; a not-found is charged."
-_TRADEME_TIME = "Usually 6 to 10 s, up to 20 s; allow 90 s."
+_TRADEME_TIME = "Usually 6 to 10 s; allow 90 s."
 _TRADEME_PRICES = (
     "Prices are as shown on Trade Me, in NZD; savings are never computed. was_price and "
     "percentage_off are set where Trade Me shows them, else null; price_display is the price "
