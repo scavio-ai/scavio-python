@@ -332,6 +332,7 @@ __all__ = [
     "_AsyncDhgateNamespace",
     "_AsyncLondondrugsNamespace",
     "_AsyncTrademeNamespace",
+    "_AsyncShoppersdrugmartNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -56163,3 +56164,83 @@ class _AsyncTrademeNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("trademe_listing", {"id": id, "url": url}, extra)
+
+class _AsyncShoppersdrugmartNamespace:
+    """Shoppers Drug Mart (shoppersdrugmart.ca, the Canadian retail and drugstore chain): search, category and product endpoints; products by words, or on one category, brand or curated list page, with the page's filters (brands, promotions such as Sale, Clearance, Gift with Purchase and PC Optimum Offer, price bands, curated sets, Shop Canadian, in stock and the other facets it shows) and its 5 sorts (36 results a page, up to page 200), with each item's price, offer labels, PC Optimum offer text, badges, online availability and rating, and one product with its prices as shown, the sale price with its end date, online stock level, the most one order can hold, PC Optimum points and offers, size, description, features, ingredients and images. Canada only: the English site, prices in Canadian dollars as shown on Shoppers Drug Mart, with no store chosen. Ratings and review counts are Shoppers Drug Mart's own; review text and reviewer details are never returned. Savings are never computed. 2 credits each."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: str,
+        *,
+        brand: Optional[Union[str, list[str]]] = None,
+        deals: Optional[Union[Literal["sale", "clearance", "gift_with_purchase", "purchase_with_purchase", "pc_optimum_offer"], list[Literal["sale", "clearance", "gift_with_purchase", "purchase_with_purchase", "pc_optimum_offer"]]]] = None,
+        in_stock: Optional[bool] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        sort: Optional[Literal["relevance", "price_low_to_high", "price_high_to_low", "newest", "top_rated"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Products on Shoppers Drug Mart for the words typed, with the page's filters (brands, promotions such as Sale, Clearance, Gift with Purchase and PC Optimum Offer, price bands, curated sets, Shop Canadian, concern, skin and hair type, preferences, ratings, in stock) and its sorts (relevance, price low to high, price high to low, newest, top rated): 36 results a page with the result count as shown, the facets with their counts, and each item's price, offer labels, PC Optimum offer text, badges, online availability and rating. Shoppers Drug Mart (shoppersdrugmart.ca, the Canadian retail and drugstore chain): the English site, prices in Canadian dollars as shown on Shoppers Drug Mart, with no store chosen. Scavio fetches the public page on request. Returns site, country, language, currency, query, headline, redirect, page, page_size, total, page_count, has_more, url, count, sponsored_count, items [{position, code, product_code, url, name, brand, image, price, price_text, was_price, valued_at_text, tax_note, deal {type, text}, pc_optimum_offer, badge, in_stock_online, stock_badge, stock_text, has_variants, package_sizing, unit, max_order_quantity, rating, review_count, sponsored}], facets [{facet, name, multi_select, values [{value, name, count, selected}]}], applied_filters, filters, sort, sort_applied, notes. headline is the result line the page shows. A few words are answered with one of Shoppers Drug Mart's own pages instead of a product list: redirect is then that page's link, with a note. Shoppers Drug Mart's search ranks every item by how well it matches, so the last results can match the words loosely, and it counts about 500 results at most: a total near 500 means at least that many. 36 results a page, pages 1 to 200, with the result count as shown (total) and the page count. items come in the order Shoppers Drug Mart shows them, sponsored items (sponsored true) among them as on the page; code is the item code product takes. price_text is the price as written (a range on items with several sizes); valued_at_text is the set value the page writes on gift sets. facets carry the facet codes and values to send back in filters (brand values also as brand, promotions as deals), with Shoppers Drug Mart's own counts; filters and applied_filters are the facet code -> values sent and the ones the page shows as applied, and a value the page does not show as applied gets a note. sort_applied is the order the page applied. A page past the last answers an empty list with a note. Prices are as shown on Shoppers Drug Mart: price, the price as written, was price and the set value written on gift sets; savings are never computed. deal is the offer label shown on the item ({type, text}, e.g. gift_with_purchase / Gift With Purchase, or sale); pc_optimum_offer is the PC Optimum text the item shows (a bonus points figure or PC Optimum Offer), as written. in_stock_online is false when the item shows as out of stock online; stock_badge and stock_text are the page's own wording. Store stock is not part of any answer. Ratings and review counts are Shoppers Drug Mart's own figures; review text and reviewer details are never returned. Not offered: stores and store stock, the flyer, search suggestions, review text, the French site, PC Optimum accounts and anything behind sign-in. Usually 2 to 6 s; allow 90 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            query: Words typed into Shoppers Drug Mart's search box, e.g. shampoo or sunscreen.
+            brand: One brand or a list (any of them), with codes as facets brandName lists them, e.g. SDM_NEUTROGENA or ['SDM_AVEENO', 'SDM_LA,ROCHE,POSAY'] (a comma is part of a code, never a separator).
+            deals: Shoppers Drug Mart's Promotions filter, one or a list (any of them): sale, clearance, gift_with_purchase, purchase_with_purchase, pc_optimum_offer.
+            in_stock: True: Shoppers Drug Mart's Show In Stock filter (items in stock online).
+            filters: Facet filters: facet code -> one value or a list (any of them), with codes and values as facets lists them, e.g. {'price': 'under25'}, {'preferences': 'SULFATE_FREE'} or {'shopByCollection': 'Thoughtful Choices'}; values with spaces may be sent as plain text. Facets differ by page (brands, promotions, price bands, curated sets such as Luxury or Thoughtful Choices, Shop Canadian, concern, skin and hair type, preferences, ratings, in stock). Several facets narrow together; up to 8 facets, and at most 20 filter values per request (brand, deals, in_stock and filters together).
+            sort: One of relevance, price_low_to_high, price_high_to_low, newest, top_rated (default relevance, Shoppers Drug Mart's own order).
+            page: Page number, 1 to 200, 36 results a page. Default 1.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("shoppersdrugmart_search", {"query": query, "brand": brand, "deals": deals, "in_stock": in_stock, "filters": filters, "sort": sort, "page": page}, extra)
+
+    async def category(
+        self,
+        category: Union[str, int],
+        *,
+        brand: Optional[Union[str, list[str]]] = None,
+        deals: Optional[Union[Literal["sale", "clearance", "gift_with_purchase", "purchase_with_purchase", "pc_optimum_offer"], list[Literal["sale", "clearance", "gift_with_purchase", "purchase_with_purchase", "pc_optimum_offer"]]]] = None,
+        in_stock: Optional[bool] = None,
+        filters: Optional[dict[str, Union[str, list[str]]]] = None,
+        sort: Optional[Literal["relevance", "price_low_to_high", "price_high_to_low", "newest", "top_rated"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The products of one Shoppers Drug Mart category, brand or curated list page (e.g. Skin Care, CeraVe, Luxury Skin Care) with the same filters, sorts and paging as search, plus the page's name, breadcrumbs, parent and sub-categories. Shoppers Drug Mart (shoppersdrugmart.ca, the Canadian retail and drugstore chain): the English site, prices in Canadian dollars as shown on Shoppers Drug Mart, with no store chosen. Scavio fetches the public page on request. Returns site, country, language, currency, category, name, category_id, breadcrumbs [{name, category, url}], parent {name, category, url}, subcategories [{name, category, url}], page, page_size, total, page_count, has_more, url, count, sponsored_count, items [{position, code, product_code, url, name, brand, image, price, price_text, was_price, valued_at_text, tax_note, deal {type, text}, pc_optimum_offer, badge, in_stock_online, stock_badge, stock_text, has_variants, package_sizing, unit, max_order_quantity, rating, review_count, sponsored}], facets [{facet, name, multi_select, values [{value, name, count, selected}]}], applied_filters, filters, sort, sort_applied, notes. category is the code asked for and name the page's heading; subcategories are the page's own sub-categories (send one's category or url back as category); breadcrumbs and parent are its place in the menu. 36 results a page, pages 1 to 200, with the result count as shown (total) and the page count. items come in the order Shoppers Drug Mart shows them, sponsored items (sponsored true) among them as on the page; code is the item code product takes. price_text is the price as written (a range on items with several sizes); valued_at_text is the set value the page writes on gift sets. facets carry the facet codes and values to send back in filters (brand values also as brand, promotions as deals), with Shoppers Drug Mart's own counts; filters and applied_filters are the facet code -> values sent and the ones the page shows as applied, and a value the page does not show as applied gets a note. sort_applied is the order the page applied. A page past the last answers an empty list with a note. Prices are as shown on Shoppers Drug Mart: price, the price as written, was price and the set value written on gift sets; savings are never computed. deal is the offer label shown on the item ({type, text}, e.g. gift_with_purchase / Gift With Purchase, or sale); pc_optimum_offer is the PC Optimum text the item shows (a bonus points figure or PC Optimum Offer), as written. in_stock_online is false when the item shows as out of stock online; stock_badge and stock_text are the page's own wording. Store stock is not part of any answer. Ratings and review counts are Shoppers Drug Mart's own figures; review text and reviewer details are never returned. A category Shoppers Drug Mart does not have is a charged 404. Usually 2 to 6 s; allow 90 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            category: A category id (e.g. 57129 Skin Care), a brand code (e.g. CERAVE) or a category, brand or curated list link from shoppersdrugmart.ca ending in /c/<code> (e.g. https://www.shoppersdrugmart.ca/shop/categories/beauty/skin-care/c/57129); a product answer's brand_url and a category answer's subcategories[].url work too.
+            brand: One brand or a list (any of them), with codes as facets brandName lists them, e.g. SDM_NEUTROGENA or ['SDM_AVEENO', 'SDM_LA,ROCHE,POSAY'] (a comma is part of a code, never a separator).
+            deals: Shoppers Drug Mart's Promotions filter, one or a list (any of them): sale, clearance, gift_with_purchase, purchase_with_purchase, pc_optimum_offer.
+            in_stock: True: Shoppers Drug Mart's Show In Stock filter (items in stock online).
+            filters: Facet filters: facet code -> one value or a list (any of them), with codes and values as facets lists them, e.g. {'price': 'under25'}, {'preferences': 'SULFATE_FREE'} or {'shopByCollection': 'Thoughtful Choices'}; values with spaces may be sent as plain text. Facets differ by page (brands, promotions, price bands, curated sets such as Luxury or Thoughtful Choices, Shop Canadian, concern, skin and hair type, preferences, ratings, in stock). Several facets narrow together; up to 8 facets, and at most 20 filter values per request (brand, deals, in_stock and filters together).
+            sort: One of relevance, price_low_to_high, price_high_to_low, newest, top_rated (default relevance, Shoppers Drug Mart's own order).
+            page: Page number, 1 to 200, 36 results a page. Default 1.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("shoppersdrugmart_category", {"category": category, "brand": brand, "deals": deals, "in_stock": in_stock, "filters": filters, "sort": sort, "page": page}, extra)
+
+    async def product(
+        self,
+        code: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Shoppers Drug Mart product by its item code or link: name, brand, item code and UPC, price, regular price, was price, sale price with its end date as shown, tax note, online availability and online stock level, the most one order can hold, badges as shown (e.g. Prepared in Canada, Luxury), PC Optimum base and bonus points with the offers and their dates as shown, rating and review count, size, description, features, ingredients and images. Shoppers Drug Mart (shoppersdrugmart.ca, the Canadian retail and drugstore chain): the English site, prices in Canadian dollars as shown on Shoppers Drug Mart, with no store chosen. Scavio fetches the public page on request. Returns site, country, language, currency, requested, code, product_code, upc, url, name, brand, brand_url, price, price_text, regular_price, was_price, sale_price, sale_ends_at, on_sale, tax_note, in_stock_online, online_stock_level, purchasable, max_order_quantity, badges, pc_optimum {base_points, bonus_points, bonus_text, offer_text, offers [{title, description, type, starts_at, ends_at}]}, rating, review_count, size, description, features, ingredients, images, notes. requested is the code sent; product_code is the code in the item's own link. Prices are as shown on Shoppers Drug Mart: price, the price as written, was price and the set value written on gift sets; savings are never computed. regular_price is the regular price the page gives and was_price the higher price shown beside a lower one; while a sale price is shown, sale_price and sale_ends_at (UTC, as the page gives it) are set. in_stock_online and online_stock_level are the page's own online availability and stock level with no store chosen; max_order_quantity is the most one order can hold. pc_optimum lists the PC Optimum points the page shows for the item: base_points, bonus_points and the offers with their dates, as written. upc is set when the item code is a valid barcode; size is the number the page gives, without a unit. Product names, descriptions, features and ingredients are as Shoppers Drug Mart gives them. Ratings and review counts are Shoppers Drug Mart's own figures; review text and reviewer details are never returned. A product Shoppers Drug Mart does not have is a charged 404. Not offered: store stock, the product's category path and variant list, review text. Usually 2 to 6 s; allow 90 s. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            code: items[].code of search or category: the item code (the UPC or EAN on most items), e.g. 3606000638020. Send code or url, not both.
+            url: A product link from shoppersdrugmart.ca (items[].url of search or category), e.g. https://www.shoppersdrugmart.ca/cerave-gentle-hydrating-conditioner/p/BB_3606000638020?variantCode=3606000638020 (links with an older code keep their ?variantCode=). Send code or url, not both.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("shoppersdrugmart_product", {"code": code, "url": url}, extra)

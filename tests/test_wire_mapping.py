@@ -43389,3 +43389,420 @@ def test_trademe_docstrings_state_the_credits(module, monkeypatch):
     assert "No bidder is ever returned; private sellers' names are never returned." in meta
     assert "savings are never computed." in meta
     assert "1 credit each." in meta
+
+
+# --- 2026-12-18: shoppersdrugmart (Shoppers Drug Mart; shoppersdrugmart.ca English site, CAD) ---
+
+SHOPPERSDRUGMART = ("search", "category", "product")
+# The backend TIME const, one for every endpoint.
+SHOPPERSDRUGMART_TIME = "Usually 2 to 6 s; allow 90 s."
+SHOPPERSDRUGMART_FLOOR = 90.0
+SHOPPERSDRUGMART_SORTS = (
+    "relevance",
+    "price_low_to_high",
+    "price_high_to_low",
+    "newest",
+    "top_rated",
+)
+SHOPPERSDRUGMART_DEALS = (
+    "sale",
+    "clearance",
+    "gift_with_purchase",
+    "purchase_with_purchase",
+    "pc_optimum_offer",
+)
+# descriptive copy (copying allowed for personal, non-commercial use only): Shoppers Drug Mart's
+# own prices and figures as shown, savings never computed; no use cases, no fetching method, no
+# site software or image hosts, no ownership, no health or wellness angle and no examples but
+# the captured shampoo, sunscreen, skin care and conditioner ones.
+SHOPPERSDRUGMART_BANNED = re.compile(
+    r"\b(ai|agents?|agentic|mcp|llms?|chatbots?|rag|training|grounding|database|dataset|"
+    r"data sets?|machine learning|alerts?|watch|watching|watcher\w*|notif\w*|track\w*|"
+    r"monitor\w*|resale|resell\w*|flip\w*|carts?|checkout\w*|browser|render\w*|prox(y|ies)|"
+    r"official|affiliat\w*|partner\w*|cheap\w*|real[- ]time|live|upstream|mining|timeout|"
+    r"restock\w*|drops?|lawsuits?|class actions?|franchis\w*|breach\w*|hack\w*|leak\w*|"
+    r"blocked|robots?|bots?|crawl\w*|scrap\w*|extract\w*|savings? of|hidden|junk|unfair|"
+    r"benchmark\w*|comparisons?|hunt\w*|vendor|xhr|script|markup|conver\w*|exchange rate|"
+    r"automated|true price|real price|market value|resale value|deep links?|bargains?|owned|"
+    r"owners?|subsidiar\w*|price history|health\w*|medic\w*|pharmac\w*|prescri\w*|"
+    r"cures?|treat\w*|heal\w*|clinical\w*|wellness|vitamin\w*|supplement\w*|derm\w*|"
+    r"064642070340|cdn|next\.js|next_data)\b"
+)
+
+
+def _shoppersdrugmart_block_network(monkeypatch):
+    """No Shoppers Drug Mart test may reach the network: any request that is not expected fails."""
+
+    def no_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    async def no_async_network(*_, **__):
+        raise AssertionError("no request may be sent")
+
+    monkeypatch.setattr("scavio._client.sync_request", no_network)
+    monkeypatch.setattr("scavio._async_client.async_request", no_async_network)
+
+
+def _shoppersdrugmart_record(monkeypatch):
+    """Record (path, body, timeout) of every request, sync and async, without sending it."""
+    seen: list[tuple[str, dict, float]] = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(http, path, *, timeout, json=None, **_):
+        return fake_request(http, path, timeout=timeout, json=json)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    return seen
+
+
+def test_shoppersdrugmart_paths_credits_timeouts(monkeypatch):
+    """Every endpoint: path, 2 credits, 90 s floor, normal retries, data rules, descriptive copy."""
+    _shoppersdrugmart_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "shoppersdrugmart"}
+    assert sorted(eps) == sorted(SHOPPERSDRUGMART)
+    for method, ep in eps.items():
+        assert ep.key == f"shoppersdrugmart_{method}", ep.key
+        assert ep.http == "POST", ep.key
+        assert ep.path == f"/api/v1/shoppersdrugmart/{method}", ep.key
+        # SHOPPERSDRUGMART_CREDIT_COST = 2 on every endpoint in the backend
+        assert ep.credits == 2, ep.key
+        assert ep.credits_note is None, ep.key
+        assert ep.key not in BODY_PRICED_KEYS, ep.key
+        assert ep.slow_params == (), ep.key
+        assert ep.min_timeout == SHOPPERSDRUGMART_FLOOR, ep.key
+        assert tuple(ep.no_retry) == (), ep.key
+        one_of = {"search": (), "category": (), "product": (("code", "url"),)}[method]
+        assert tuple(tuple(g) for g in ep.one_of) == one_of, ep.key
+        assert all(p.doc for p in ep.params), ep.key
+        text = " ".join([ep.summary] + [p.doc for p in ep.params]).lower()
+        assert not BATCH7_1127_BANNED.search(text), ep.key
+        assert not SHOPPERSDRUGMART_BANNED.search(text), (
+            ep.key,
+            SHOPPERSDRUGMART_BANNED.search(text),
+        )
+        assert "scavio fetches the public page on request." in text, ep.key
+        assert (
+            "Failed calls and refused inputs are not charged; a not-found is charged." in ep.summary
+        ), ep.key
+        # the generated credit sentence replaces the route's "Credits: 2 per request."
+        assert "Credits:" not in ep.summary, ep.key
+        # the backend TIME const, verbatim, once per endpoint, and no ceiling
+        assert ep.summary.count(SHOPPERSDRUGMART_TIME) == 1, method
+        assert "up to" not in ep.summary.split(SHOPPERSDRUGMART_TIME)[0][-40:], method
+        # the route's MARKET, PRICES and RATINGS consts, verbatim
+        assert (
+            "Shoppers Drug Mart (shoppersdrugmart.ca, the Canadian retail and drugstore chain): "
+            "the English site, prices in Canadian dollars as shown on Shoppers Drug Mart, with no "
+            "store chosen." in ep.summary
+        ), method
+        assert (
+            "Prices are as shown on Shoppers Drug Mart: price, the price as written, was price "
+            "and the set value written on gift sets; savings are never computed." in ep.summary
+        ), method
+        assert (
+            "Ratings and review counts are Shoppers Drug Mart's own figures; review text and "
+            "reviewer details are never returned." in ep.summary
+        ), method
+        params = {p.name: p for p in ep.params}
+        # one site: no country, currency, language, store or postal code option on any endpoint
+        for missing in ("country", "currency", "language", "store", "store_id", "zip", "postal"):
+            assert missing not in params, (method, missing)
+        # parameter names are the wire keys
+        assert all(p.wire_field == p.name for p in ep.params), method
+    listing_returns = (
+        "page, page_size, total, page_count, has_more, url, count, sponsored_count, items "
+        "[{position, code, product_code, url, name, brand, image, price, price_text, was_price, "
+        "valued_at_text, tax_note, deal {type, text}, pc_optimum_offer, badge, in_stock_online, "
+        "stock_badge, stock_text, has_variants, package_sizing, unit, max_order_quantity, rating, "
+        "review_count, sponsored}], facets [{facet, name, multi_select, values [{value, name, "
+        "count, selected}]}], applied_filters, filters, sort, sort_applied, notes."
+    )
+    for method in ("search", "category"):
+        summary = eps[method].summary
+        assert listing_returns in summary, method
+        assert "36 results a page, pages 1 to 200" in summary, method
+        assert "(brand values also as brand, promotions as deals)" in summary, method
+        assert "a value the page does not show as applied gets a note" in summary, method
+        assert "A page past the last answers an empty list with a note." in summary, method
+        assert (
+            "deal is the offer label shown on the item ({type, text}, e.g. gift_with_purchase / "
+            "Gift With Purchase, or sale); pc_optimum_offer is the PC Optimum text the item shows "
+            "(a bonus points figure or PC Optimum Offer), as written." in summary
+        ), method
+        assert "Store stock is not part of any answer." in summary, method
+    search = eps["search"].summary
+    assert search.startswith(
+        "Products on Shoppers Drug Mart for the words typed, with the page's filters "
+    )
+    assert "Returns site, country, language, currency, query, headline, redirect, page," in search
+    assert "redirect is then that page's link, with a note." in search
+    assert "it counts about 500 results at most: a total near 500 means at least that many." in (
+        search
+    )
+    assert "Not offered: stores and store stock, the flyer, search suggestions, review text" in (
+        search
+    )
+    category = eps["category"].summary
+    assert category.startswith("The products of one Shoppers Drug Mart category, brand or ")
+    assert (
+        "Returns site, country, language, currency, category, name, category_id, breadcrumbs "
+        "[{name, category, url}], parent {name, category, url}, subcategories [{name, category, "
+        "url}], page," in category
+    )
+    assert "A category Shoppers Drug Mart does not have is a charged 404." in category
+    product = eps["product"].summary
+    assert product.startswith("One Shoppers Drug Mart product by its item code or link: ")
+    assert (
+        "Returns site, country, language, currency, requested, code, product_code, upc, url, "
+        "name, brand, brand_url, price, price_text, regular_price, was_price, sale_price, "
+        "sale_ends_at, on_sale, tax_note, in_stock_online, online_stock_level, purchasable, "
+        "max_order_quantity, badges, pc_optimum {base_points, bonus_points, bonus_text, "
+        "offer_text, offers [{title, description, type, starts_at, ends_at}]}, rating, "
+        "review_count, size, description, features, ingredients, images, notes." in product
+    )
+    assert "sale_price and sale_ends_at (UTC, as the page gives it) are set" in product
+    assert "online availability and stock level with no store chosen" in product
+    assert "Product names, descriptions, features and ingredients are as Shoppers Drug Mart" in (
+        product
+    )
+    assert "A product Shoppers Drug Mart does not have is a charged 404." in product
+
+
+def test_shoppersdrugmart_params(monkeypatch):
+    _shoppersdrugmart_block_network(monkeypatch)
+    eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "shoppersdrugmart"}
+    sorts = "Optional[Literal[" + ", ".join(f'"{s}"' for s in SHOPPERSDRUGMART_SORTS) + "]]"
+    deal = "Literal[" + ", ".join(f'"{d}"' for d in SHOPPERSDRUGMART_DEALS) + "]"
+    listing = {
+        "brand": "Optional[Union[str, list[str]]]",
+        "deals": f"Optional[Union[{deal}, list[{deal}]]]",
+        "in_stock": "Optional[bool]",
+        "filters": "Optional[dict[str, Union[str, list[str]]]]",
+        "sort": sorts,
+        "page": "Optional[int]",
+    }
+    want = {
+        "search": {"query": "str", **listing},
+        "category": {"category": "Union[str, int]", **listing},
+        "product": {"code": "Optional[str]", "url": "Optional[str]"},
+    }
+    required = {"search": ["query"], "category": ["category"], "product": []}
+    positional = {"search": [], "category": [], "product": ["code"]}
+    assert set(want) == set(SHOPPERSDRUGMART)
+    assert len(SHOPPERSDRUGMART_SORTS) == 5
+    assert len(SHOPPERSDRUGMART_DEALS) == 5
+    for method, params in want.items():
+        ep = eps[method]
+        assert {p.name: p.annotation for p in ep.params} == params, method
+        assert [p.name for p in ep.params] == list(params), method
+        assert [p.name for p in ep.required_params] == required[method], method
+        assert [p.name for p in ep.positional_optional_params] == positional[method]
+    docs = {(m, p.name): p.doc for m, ep in eps.items() for p in ep.params}
+    for name in listing:
+        # the same filter docs on search and category
+        assert docs[("search", name)] == docs[("category", name)], name
+    assert "e.g. shampoo or sunscreen" in docs[("search", "query")]
+    assert "57129 Skin Care" in docs[("category", "category")]
+    assert "a brand code (e.g. CERAVE)" in docs[("category", "category")]
+    assert "ending in /c/<code>" in docs[("category", "category")]
+    assert "as facets brandName lists them" in docs[("search", "brand")]
+    assert "a comma is part of a code, never a separator" in docs[("search", "brand")]
+    assert "Promotions filter, one or a list" in docs[("search", "deals")]
+    assert "Show In Stock filter" in docs[("search", "in_stock")]
+    assert "up to 8 facets, and at most 20 filter values per request" in docs[("search", "filters")]
+    assert "'Thoughtful Choices'" in docs[("search", "filters")]
+    assert "(default relevance, Shoppers Drug Mart's own order)" in docs[("search", "sort")]
+    assert docs[("search", "page")] == "Page number, 1 to 200, 36 results a page. Default 1."
+    for name in ("code", "url"):
+        assert docs[("product", name)].endswith("Send code or url, not both."), name
+    assert "items[].code of search or category" in docs[("product", "code")]
+    assert "e.g. 3606000638020" in docs[("product", "code")]
+    assert "cerave-gentle-hydrating-conditioner/p/BB_3606000638020" in docs[("product", "url")]
+
+
+def test_shoppersdrugmart_has_its_own_namespace(monkeypatch):
+    _shoppersdrugmart_block_network(monkeypatch)
+    client = ScavioClient(api_key="sk_test")
+    aclient = AsyncScavioClient(api_key="sk_test")
+    assert type(client.shoppersdrugmart).__name__ == "_ShoppersdrugmartNamespace"
+    assert type(aclient.shoppersdrugmart).__name__ == "_AsyncShoppersdrugmartNamespace"
+    for missing in (
+        "stores",
+        "store",
+        "store_stock",
+        "stock",
+        "flyer",
+        "suggestions",
+        "reviews",
+        "categories",
+        "brands",
+        "deals",
+    ):
+        assert not hasattr(client.shoppersdrugmart, missing), missing
+        assert not hasattr(aclient.shoppersdrugmart, missing), missing
+    # `shoppersdrugmart` is a fresh attribute: no client method or other namespace uses the name
+    for cls in (ScavioClient, AsyncScavioClient):
+        for base in cls.__mro__:
+            assert "shoppersdrugmart" not in vars(base), base
+    keys = [ep.key for ep in ENDPOINTS.values() if ep.key.startswith("shoppersdrugmart_")]
+    assert len(keys) == len(SHOPPERSDRUGMART)
+    for ep in ENDPOINTS.values():
+        if ep.namespace != "shoppersdrugmart":
+            assert not ep.path.startswith("/api/v1/shoppersdrugmart/"), ep.key
+
+
+SHOPPERSDRUGMART_PRODUCT = (
+    "https://www.shoppersdrugmart.ca/cerave-gentle-hydrating-conditioner/p/BB_3606000638020"
+    "?variantCode=3606000638020"
+)
+SHOPPERSDRUGMART_SHAMPOO = (
+    "https://www.shoppersdrugmart.ca/dove-intensive-repair-shampoo-for-damaged-hair-with-liq/p/"
+    "BB_079400516442?variantCode=079400516442"
+)
+SHOPPERSDRUGMART_CATEGORY = "https://www.shoppersdrugmart.ca/shop/categories/beauty/skin-care/c/57129"
+SHOPPERSDRUGMART_WIRE = [
+    ("search", ("shampoo",), {}, {"query": "shampoo"}),
+    (
+        "search",
+        ("sunscreen",),
+        {"brand": "SDM_NEUTROGENA", "in_stock": True, "sort": "price_low_to_high"},
+        {
+            "query": "sunscreen",
+            "brand": "SDM_NEUTROGENA",
+            "in_stock": True,
+            "sort": "price_low_to_high",
+        },
+    ),
+    (
+        "search",
+        ("shampoo",),
+        {
+            "brand": ["SDM_CERAVE", "SDM_DOVE"],
+            "deals": ["sale", "gift_with_purchase"],
+            "filters": {"price": "under25", "preferences": ["SULFATE_FREE", "PARABEN_FREE"]},
+            "sort": "top_rated",
+            "page": 2,
+        },
+        {
+            "query": "shampoo",
+            "brand": ["SDM_CERAVE", "SDM_DOVE"],
+            "deals": ["sale", "gift_with_purchase"],
+            "filters": {"price": "under25", "preferences": ["SULFATE_FREE", "PARABEN_FREE"]},
+            "sort": "top_rated",
+            "page": 2,
+        },
+    ),
+    (
+        "category",
+        ("57129",),
+        {"deals": "pc_optimum_offer", "sort": "price_high_to_low"},
+        {"category": "57129", "deals": "pc_optimum_offer", "sort": "price_high_to_low"},
+    ),
+    ("category", (57129,), {}, {"category": 57129}),
+    ("category", ("CERAVE",), {}, {"category": "CERAVE"}),
+    (
+        "category",
+        (SHOPPERSDRUGMART_CATEGORY,),
+        {"filters": {"shopByCollection": "Thoughtful Choices"}, "in_stock": False, "page": 2},
+        {
+            "category": SHOPPERSDRUGMART_CATEGORY,
+            "filters": {"shopByCollection": "Thoughtful Choices"},
+            "in_stock": False,
+            "page": 2,
+        },
+    ),
+    ("product", ("3606000638020",), {}, {"code": "3606000638020"}),
+    ("product", (), {"url": SHOPPERSDRUGMART_SHAMPOO}, {"url": SHOPPERSDRUGMART_SHAMPOO}),
+    ("product", (), {"url": SHOPPERSDRUGMART_PRODUCT}, {"url": SHOPPERSDRUGMART_PRODUCT}),
+]
+
+
+def test_shoppersdrugmart_every_endpoint_has_a_wire_case(monkeypatch):
+    _shoppersdrugmart_block_network(monkeypatch)
+    assert {row[0] for row in SHOPPERSDRUGMART_WIRE} == set(SHOPPERSDRUGMART)
+
+
+@pytest.mark.parametrize("own", [None, 10.0, 90.0, 300.0])
+@pytest.mark.parametrize(("method", "args", "kwargs", "body"), SHOPPERSDRUGMART_WIRE)
+def test_shoppersdrugmart_wire(method, args, kwargs, body, own, monkeypatch):
+    """Body on the wire, sync and async; the 90 s floor raises a shorter timeout, never a longer."""
+    import asyncio
+
+    seen = _shoppersdrugmart_record(monkeypatch)
+    config = {} if own is None else {"timeout": own}
+    sent = max(SHOPPERSDRUGMART_FLOOR, own) if own is not None else SHOPPERSDRUGMART_FLOOR
+    getattr(ScavioClient(api_key="sk_test", **config).shoppersdrugmart, method)(*args, **kwargs)
+    client = AsyncScavioClient(api_key="sk_test", **config)
+    asyncio.run(getattr(client.shoppersdrugmart, method)(*args, **kwargs))
+    assert seen == [(f"/api/v1/shoppersdrugmart/{method}", body, sent)] * 2
+
+
+def test_shoppersdrugmart_unknown_keyword_is_sent_as_is(monkeypatch):
+    """An unknown keyword is a wire field: the transport is patched, nothing leaves the machine."""
+    seen = _shoppersdrugmart_record(monkeypatch)
+    ScavioClient(api_key="sk_test").shoppersdrugmart.product("3606000638020", images=False)
+    assert seen == [
+        (
+            "/api/v1/shoppersdrugmart/product",
+            {"code": "3606000638020", "images": False},
+            SHOPPERSDRUGMART_FLOOR,
+        )
+    ]
+
+
+def test_shoppersdrugmart_signatures(monkeypatch):
+    import asyncio
+
+    _shoppersdrugmart_block_network(monkeypatch)
+    sdm = ScavioClient(api_key="sk_test").shoppersdrugmart
+    with pytest.raises(TypeError):
+        sdm.search()  # query is required
+    with pytest.raises(TypeError):
+        sdm.search("shampoo", "SDM_DOVE")  # brand is keyword-only
+    with pytest.raises(TypeError):
+        sdm.category()  # category is required
+    with pytest.raises(TypeError):
+        sdm.category("57129", "pc_optimum_offer")  # deals is keyword-only
+    with pytest.raises(TypeError):
+        sdm.product("3606000638020", SHOPPERSDRUGMART_PRODUCT)  # url is keyword-only
+    with pytest.raises(ScavioError, match="code or url"):
+        sdm.product()
+    asdm = AsyncScavioClient(api_key="sk_test").shoppersdrugmart
+    with pytest.raises(ScavioError, match="code or url"):
+        asyncio.run(asdm.product())
+    names = lambda fn: [n for n in inspect.signature(fn).parameters if n != "extra"]  # noqa: E731
+    listing = ["brand", "deals", "in_stock", "filters", "sort", "page"]
+    assert names(sdm.search) == ["query", *listing]
+    assert names(sdm.category) == ["category", *listing]
+    assert names(sdm.product) == ["code", "url"]
+
+
+@pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
+def test_shoppersdrugmart_docstrings_state_the_credits(module, monkeypatch):
+    import importlib
+
+    _shoppersdrugmart_block_network(monkeypatch)
+    mod = importlib.import_module(module)
+    cls = getattr(mod, "_ShoppersdrugmartNamespace", None) or mod._AsyncShoppersdrugmartNamespace
+    for method in SHOPPERSDRUGMART:
+        doc = " ".join(getattr(cls, method).__doc__.split())
+        assert "Costs 2 credits. Returns" in doc, method
+        assert SHOPPERSDRUGMART_TIME in doc, method
+    meta = " ".join(cls.__doc__.split())
+    assert (
+        "Shoppers Drug Mart (shoppersdrugmart.ca, the Canadian retail and drugstore chain)" in meta
+    )
+    assert (
+        "Canada only: the English site, prices in Canadian dollars as shown on Shoppers Drug "
+        "Mart, with no store chosen." in meta
+    )
+    assert "review text and reviewer details are never returned." in meta
+    assert "Savings are never computed." in meta
+    assert "2 credits each." in meta
+    assert not SHOPPERSDRUGMART_BANNED.search(meta.lower()), SHOPPERSDRUGMART_BANNED.search(
+        meta.lower()
+    )

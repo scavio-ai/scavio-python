@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 340 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, London Drugs, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, DHgate, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, SparkFun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Kleinanzeigen, Tradera, Trade Me, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 341 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, London Drugs, Shoppers Drug Mart, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, DHgate, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, SparkFun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Kleinanzeigen, Tradera, Trade Me, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 340 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 341 data sources, 2,200+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -267,6 +267,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | DHgate Cross-border Wholesale Search, Price Tiers, Products and Stores (3 endpoints) | Yes | No | No | No |
 | London Drugs Product Search, Prices, Online Stock, Categories and Stores, Canada (4 endpoints) | Yes | No | No | No |
 | Trade Me Marketplace Search and Listings, New Zealand (2 endpoints) | Yes | No | No | No |
+| Shoppers Drug Mart Product Search, Categories, Prices and PC Optimum Offers, Canada (3 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (12 endpoints) | Yes | No | No | No |
 | X Data (11 endpoints) | Yes | No | No | No |
@@ -19545,6 +19546,122 @@ nationwide, 0 NZD combined with another item, and pick-up. Listing
 delivery options from 10 to 65 NZD plus pick-up. Failed calls and
 refused inputs are not charged; a not-found is charged.
 
+### 295. Canadian retail and drugstore -- Shoppers Drug Mart search, categories and products
+
+Shoppers Drug Mart (shoppersdrugmart.ca), the Canadian retail and
+drugstore chain. Scavio fetches the public page on request. One site:
+Shoppers Drug Mart's English site, prices in Canadian dollars as shown
+on Shoppers Drug Mart, with no store chosen. `search` takes the words
+typed into Shoppers Drug Mart's search box (`query`, required);
+`category` takes one category, brand or curated list page: a category
+id (e.g. `57129` Skin Care), a brand code (e.g. `CERAVE`) or a link
+from shoppersdrugmart.ca ending in `/c/<code>` (a category answer's
+`subcategories[].url` and a product answer's `brand_url` work too).
+Both take the same filters: `brand` (one brand code or a list, as the
+`brandName` facet lists them, e.g. `SDM_NEUTROGENA`), `deals` (the
+Promotions filter, one or a list: `sale`, `clearance`,
+`gift_with_purchase`, `purchase_with_purchase` or `pc_optimum_offer`),
+`in_stock` (the Show In Stock filter) and `filters` (a facet code to
+one value or a list, with the codes and values `facets` lists, e.g.
+price bands, curated sets, Shop Canadian, skin and hair type,
+preferences and ratings; up to 8 facets and 20 filter values per
+request); the 5 sorts are `relevance` (the default, Shoppers Drug
+Mart's own order), `price_low_to_high`, `price_high_to_low`, `newest`
+and `top_rated`. They give 36 results a page (`page` 1 to 200) with
+the result count as shown (`total`; the search counts about 500
+results at most, so a total near 500 means at least that many), the
+page count, the facets with their counts and the filters the page
+shows as applied; a category answer adds its name, breadcrumbs, parent
+and sub-categories, and a category Shoppers Drug Mart does not have is
+a charged 404. Each row comes with its position, item `code` (the code
+`product` takes), link, name, brand, image, `price`, `price_text` (the
+price as written, a range on items with several sizes), `was_price`
+and `valued_at_text` (the set value written on gift sets) as shown,
+the tax note, the offer label (`deal`, e.g. Gift With Purchase or
+Sale), the PC Optimum text the item shows (`pc_optimum_offer`, a bonus
+points figure or PC Optimum Offer), its badge, online availability
+with the page's own stock wording, the unit, the most one order can
+hold, Shoppers Drug Mart's own rating and review count and the
+sponsored flag. `product` by `code` or `url` gives the name, brand,
+item code and UPC, `price`, `regular_price` and `was_price`, the
+`sale_price` with its `sale_ends_at` while a sale price is shown, the
+tax note, online availability and `online_stock_level`, the most one
+order can hold, badges as shown, the PC Optimum base and bonus points
+with the offers and their dates as shown, rating and review count,
+size, description, features, ingredients and images; a product
+Shoppers Drug Mart does not have is a charged 404. Prices are as shown
+on Shoppers Drug Mart; savings are never computed. Product names,
+descriptions, features and ingredients are as Shoppers Drug Mart gives
+them. Ratings and review counts are Shoppers Drug Mart's own figures;
+review text and reviewer details are never returned. Not offered:
+stores and store stock, the flyer, search suggestions, review text,
+the product's category path and variant list, the French site, PC
+Optimum accounts and anything behind sign-in. Namespace
+`shoppersdrugmart`, 3 endpoints: `search`, `category`, `product`.
+Credits: 2 per call. Usually 2 to 6 s; allow 90 s. The request
+timeout is raised to at least 90 s on every `shoppersdrugmart`
+endpoint; a longer timeout is never lowered. Scavio is not affiliated
+with Shoppers Drug Mart. See the
+[Shoppers Drug Mart API
+page](https://scavio.dev/shoppersdrugmart-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+and the
+[docs](https://scavio.dev/docs/shoppersdrugmart-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+sdm = client.shoppersdrugmart
+found = sdm.search("shampoo")["data"]
+print(found["headline"], found["total"], found["page_count"], found["count"], found["has_more"])
+for item in found["items"]:
+    print(item["code"], item["brand"], item["price"], item["deal"], item["in_stock_online"])
+print([(f["facet"], [v["value"] for v in f["values"]][:3]) for f in found["facets"]])
+sun = sdm.search("sunscreen", brand="SDM_NEUTROGENA", in_stock=True, sort="price_low_to_high")["data"]
+print(sun["total"], sun["applied_filters"], [i["price"] for i in sun["items"]][:5])
+skin = sdm.category("57129", deals="pc_optimum_offer", sort="price_high_to_low")["data"]
+print(skin["name"], skin["parent"], [(c["name"], c["category"]) for c in skin["subcategories"]])
+for item in skin["items"][:5]:
+    print(item["code"], item["price_text"], item["was_price"], item["pc_optimum_offer"])
+brand = sdm.category("CERAVE")["data"]
+print(brand["name"], brand["total"], brand["page_count"])
+item = sdm.product("3606000638020")["data"]
+print(item["name"], item["price"], item["regular_price"], item["on_sale"], item["tax_note"])
+print(item["online_stock_level"], item["max_order_quantity"], item["pc_optimum"]["base_points"])
+print(item["rating"], item["review_count"], item["size"], len(item["features"]), len(item["images"]))
+link = (
+    "https://www.shoppersdrugmart.ca/dove-intensive-repair-shampoo-for-damaged-hair-with-liq"
+    "/p/BB_079400516442?variantCode=079400516442"
+)
+shampoo = sdm.product(url=link)["data"]
+print(shampoo["code"], shampoo["price"], shampoo["online_stock_level"], shampoo["pc_optimum"])
+```
+
+Captured on December 18, 2026 (shoppersdrugmart.ca, Canadian dollars,
+no store chosen): "shampoo" showed 500 results (the search counts
+about 500 at most, so at least that many) on 14 pages; page 1 answered
+36 rows from $6.29 to $19.49 as shown on Shoppers Drug Mart, 5 of them
+with a Gift With Purchase label and 1 shown as out of stock online,
+and 13 facets, 57 brands among them. "sunscreen" from Neutrogena
+(`SDM_NEUTROGENA`), in stock online and lowest price first, showed 39
+results on 2 pages; page 1 answered 36 rows from $5.39 to $30.29, each
+with a Gift With Purchase label. The Skin Care category (57129, under
+Beauty), narrowed to PC Optimum Offer items and highest price first,
+showed 58 results on 2 pages and its 10 sub-categories; page 1
+answered 36 rows, 34 priced from $54 down to $12.99 and 2 shown as a
+range ($44 - $49), each with the PC Optimum text it shows: PC Optimum
+Offer on 24, 5000 bonus points on 5, 1500 on 4 and 3000 on 3. The
+CeraVe brand page (`CERAVE`) showed 67 results on 2 pages, page 1 with
+35 prices from $9.99 to $38.99 and 1 range as written. Item
+3606000638020, the CeraVe Gentle Hydrating Conditioner, read $14.99
+(regular price $14.99, no sale price, plus tax), an online stock level
+of 300, at most 6 per order, 210 PC Optimum base points, a rating of 5
+from 4 reviews, size 266, 8 features and 7 images. A Dove shampoo
+(530 ML) read by its link answered item 079400516442 at $13.99, an
+online stock level of 98 and 195 base points, rated 4.7 from 27
+reviews. Failed calls and refused inputs are not charged; a not-found
+is charged.
+
 ## Error Handling
 
 ```python
@@ -19923,6 +20040,7 @@ Scavio works with popular AI/LLM frameworks:
 | DHgate (`dhgate`) | `search`, `product`, `store`; DHgate (dhgate.com), the cross-border wholesale and retail marketplace: DHgate's English site, prices in US dollars as shown on DHgate for the `ship_to` country (`us` default, 192 ship-to codes, `uk` for the United Kingdom, `gb` accepted) on `search` and `product`; prices as shown on DHgate, savings never computed, `new_buyer_price` and `member_price` separate fields, never `price`; `search` by `query`, `category_id` or both, `min_price` / `max_price` in US dollars, `free_shipping`, `rating_4_up`, `buyers_picks`, `free_samples`, `customizable`, `ship_from` (as `facets.ship_from` lists it), `max_min_order`, 6 sorts (`best_match` default, `bestselling`, `price_asc`, `price_desc`, `newest`, `top_rated`), 40 results a page plus the ads the page mixes in (flagged), `page` 1 to 75 (DHgate pages through at most 3,000 results; a higher page is refused with a 400), category, brand, attribute, related keyword and Ship From facets; sold figures like 1.4K+ as shown in `recently_sold_text` with `recently_sold` null; `product` by `item_code` or `url` with the canonical item code, quantity price tiers of the option the page loads, lot size and `order_unit` (lot items count lots, never divided), options, specifications, the shipping line, the return window, the store and the reviews the page carries (up to 20); `store` by `store_id` or `url` with the store's feedback, transactions, opening date and service scores and its Top Selling list, 24 a page, `page` 1 to 500; an item or store DHgate does not have = charged 404; sellers are business storefronts (store name, id and link); reviewer names, ids, avatars and countries never returned, review photos counted only; coupon codes, visitor ids and internal hashes never returned; 90 s timeout floor; no language sites, per-option prices, more reviews than the page carries, similar products, search inside a store, coupons or app prices | 1 each |
 | London Drugs (`londondrugs`) | `search`, `product`, `categories`, `stores`; London Drugs (londondrugs.com), the Canadian retail and drugstore chain: Canada only, London Drugs' English site, prices in Canadian dollars as shown on London Drugs (`price`, `sale_price` while a sale price is shown, `list_price` the regular price), savings never computed; `search` by `query` or `category` (a code or a category link), not both, `brand` (one or a list), `filters` (facet id to a value or a list, as `facets` lists them, up to 10 facets), `min_price` / `max_price` in Canadian dollars, `proudly_canadian`, 6 sorts (`recommended` default, `price_low_to_high`, `price_high_to_low`, `highest_rated`, `name_a_z`, `name_z_a`), `page_size` 16, 32 or 48, `page` 1 to 250 (a higher page is refused with a 400); many words land on a category page (`redirected` true, with the category and its sub-categories and counts); rows with `product_code` (L or M + 7 digits), prices as shown, availability, exact online stock units where the page gives them, ship to home and in-store pickup flags, badges and London Drugs' own rating and review count; `product` by `product_code` or `url` with UPC, model, sale label, quantity price tiers with end dates where given, exact online stock units, the most one order can hold, ship to home, in-store pickup, same-day delivery and special order flags, options with every variant's code, the selected variant (a variant's L code returns its item with that variant selected), specifications, images, the category path and protection plans; a product London Drugs does not have = charged 404; `categories` the full category menu with codes; `stores` the store directory, one `province` (`bc`, `ab`, `sk`, `mb`) or the stores near a `latitude` / `longitude` by distance with weekly hours, store, post office and insurance hours as shown, services, published department phones, fulfilment types and the same-day delivery flag; review text and reviewer details never returned; 90 s timeout floor; no stock at a given store, flyer, pharmacy services, accounts, ship or pickup filters, store search by postal code or review text | 1 each |
 | Trade Me (`trademe`) | `search`, `listing`; Trade Me (trademe.co.nz), New Zealand's online marketplace: New Zealand only, NZD, Marketplace listings only (Motors, Property and Jobs are not included); prices as shown on Trade Me, `was_price` and `percentage_off` only where shown, savings never computed; `search` by `query`, `category` (a Marketplace path or a category link) or both, `condition` `new` or `used`, `buy_now`, `shipping` `free` or `pickup`, `clearance` `clearance` or `on_sale`, `region` (the 22 seller regions of Trade Me's region filter), `min_price` / `max_price` in whole NZD (with a category only), 11 sorts (`relevance` default, `featured`, `price_asc`, `price_desc`, `buy_now_asc`, `buy_now_desc`, `most_bids`, `newest`, `closing_soon`, `title`, `largest_discount`), 56 a page, `page` 1 to 500, sub-categories with counts, did-you-mean, region, condition and shipping counts; a search without a category leaves out Motors, Property and Jobs rows (`left_out`); nine category trees Trade Me shows on a different search page = refused 400; rows with listing type, prices as shown, reserve state, bid count and highest bid, closing time, shipping, pick-up and the seller's member id and region; `listing` by `id` or `url` with the description as the seller wrote it, attributes, brand and GTIN, prices, reserve state, bids, next bid minimum, quantity, views and watchers as shown, shipping options with prices, payment options, photos, the category with breadcrumbs and the seller; a listing Trade Me does not have = charged 404; no bidder is ever returned; private sellers' names are never returned (member id, seller type, region and feedback figures only), in-trade sellers add their business name and Trade Me Store link; phones, emails and bank account numbers in listings replaced; 90 s timeout floor; no Motors, Property, Jobs, category tree, questions and answers, seller or store pages, payment-type or district filters | 1 each |
+| Shoppers Drug Mart (`shoppersdrugmart`) | `search`, `category`, `product`; Shoppers Drug Mart (shoppersdrugmart.ca), the Canadian retail and drugstore chain: Canada only, Shoppers Drug Mart's English site, prices in Canadian dollars as shown on Shoppers Drug Mart with no store chosen (`price`, `price_text` as written, `was_price` and the gift-set `valued_at_text` as shown), savings never computed; `search` by `query` (required), `category` by a category id, brand code or `/c/<code>` link (with its name, breadcrumbs, parent and sub-categories; a category Shoppers Drug Mart does not have = charged 404); both with `brand` (one or a list, as the `brandName` facet lists them), `deals` (`sale`, `clearance`, `gift_with_purchase`, `purchase_with_purchase`, `pc_optimum_offer`), `in_stock`, `filters` (facet code to a value or a list, as `facets` lists them, up to 8 facets and 20 values), 5 sorts (`relevance` default, `price_low_to_high`, `price_high_to_low`, `newest`, `top_rated`), 36 a page, `page` 1 to 200, the result count as shown (the search counts about 500 at most); rows with the item code, prices as shown, offer label, PC Optimum offer text, badge, online availability and Shoppers Drug Mart's own rating and review count; `product` by `code` or `url` with UPC, regular, was and sale price with its end date as shown, tax note, online stock level, the most one order can hold, badges, PC Optimum base and bonus points with the offers and their dates, size, description, features, ingredients and images; a product Shoppers Drug Mart does not have = charged 404; review text and reviewer details never returned; 90 s timeout floor; no stores or store stock, flyer, search suggestions, review text, category path or variant list on product, French site, PC Optimum accounts or anything behind sign-in | 2 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -20012,6 +20130,26 @@ for field-level details.
   returned. Prices as shown on Trade Me; savings are never computed.
   The request timeout is raised to at least 90 s on every `trademe`
   endpoint.
+- **New namespace** (sync and async), 3 endpoints: `shoppersdrugmart`
+  (Shoppers Drug Mart: search, category, product; 2 credits each).
+  Shoppers Drug Mart (shoppersdrugmart.ca), the Canadian retail and
+  drugstore chain; one site: the English site, prices in Canadian
+  dollars as shown on Shoppers Drug Mart, with no store chosen.
+  `search` by words and `category` by a category, brand or curated
+  list page, both with Shoppers Drug Mart's filters (brands,
+  promotions such as Sale, Clearance, Gift with Purchase and PC
+  Optimum Offer, in stock and the other facets the page shows) and
+  its 5 sorts: 36 results a page, pages 1 to 200, with the result
+  count and facet counts as shown; a category adds its name,
+  breadcrumbs, parent and sub-categories. `product` by item code or
+  link gives the prices as shown with the sale price and its end
+  date, the tax note, online availability and stock level, the most
+  one order can hold, badges, PC Optimum points and offers, size,
+  description, features, ingredients and images. Ratings and review
+  counts are Shoppers Drug Mart's own; review text and reviewer
+  details are never returned. Prices as shown on Shoppers Drug Mart;
+  savings are never computed. The request timeout is raised to at
+  least 90 s on every `shoppersdrugmart` endpoint.
 - No other method changed.
 
 ### Changed in 0.129.0
