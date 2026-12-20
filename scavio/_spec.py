@@ -88542,7 +88542,8 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
         path="/api/v1/ebay/search",
         summary=(
             "Search live or SOLD eBay listings: price, condition, bids, shipping, seller, "
-            "feedback. Provide query or seller; per_page accepts only 60, 120 or 240."
+            "feedback. Provide query or seller; per_page accepts only 60, 120 or 240. With "
+            "sold=True: completed sales, 3 credits per 20 results, free when none."
         ),
         params=(
             _str(
@@ -88585,8 +88586,29 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
             _bool("free_shipping", "Only listings with free shipping."),
             _bool(
                 "sold",
-                "Search completed listings that actually SOLD, for price research. eBay "
-                "publishes no headline count on this view, so total_results is null.",
+                "Search completed sales instead of live listings. Needs query; takes only days, "
+                "min_price, site, limit and page_token, any other filter is a free 400.",
+            ),
+            _int("days", "With sold: how many days back to look, 1 to 90. Defaults to 30."),
+            _lit(
+                "site",
+                (
+                    "ebay.com",
+                    "ebay.co.uk",
+                    "ebay.de",
+                    "ebay.fr",
+                    "ebay.it",
+                    "ebay.es",
+                    "ebay.ca",
+                    "ebay.com.au",
+                ),
+                "With sold: the eBay site to search, prices in its currency. Defaults to "
+                "'ebay.com'. ebay.co.uk gives no sale dates.",
+            ),
+            _int("limit", "With sold: most listings to return, 1 to 200. Defaults to 20."),
+            _str(
+                "page_token",
+                "With sold: next_page_token from the last response, with the same parameters.",
             ),
             _str(
                 "category_id",

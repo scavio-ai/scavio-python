@@ -3723,11 +3723,15 @@ class _AsyncEbayNamespace:
         buying_format: Optional[Literal["auction", "buy_it_now", "best_offer"]] = None,
         free_shipping: Optional[bool] = None,
         sold: Optional[bool] = None,
+        days: Optional[int] = None,
+        site: Optional[Literal["ebay.com", "ebay.co.uk", "ebay.de", "ebay.fr", "ebay.it", "ebay.es", "ebay.ca", "ebay.com.au"]] = None,
+        limit: Optional[int] = None,
+        page_token: Optional[str] = None,
         category_id: Optional[str] = None,
         per_page: Optional[Literal[60, 120, 240]] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Search live or SOLD eBay listings: price, condition, bids, shipping, seller, feedback. Provide query or seller; per_page accepts only 60, 120 or 240.
+        """Search live or SOLD eBay listings: price, condition, bids, shipping, seller, feedback. Provide query or seller; per_page accepts only 60, 120 or 240. With sold=True: completed sales, 3 credits per 20 results, free when none.
 
         Costs 1 credit. Returns the API response as a dict.
 
@@ -3741,12 +3745,16 @@ class _AsyncEbayNamespace:
             condition: Item condition filter. 'refurbished' is eBay's parent condition, not one of its three graded tiers.
             buying_format: Listing format: auction, fixed price (buy_it_now), or fixed price accepting offers (best_offer).
             free_shipping: Only listings with free shipping.
-            sold: Search completed listings that actually SOLD, for price research. eBay publishes no headline count on this view, so total_results is null.
+            sold: Search completed sales instead of live listings. Needs query; takes only days, min_price, site, limit and page_token, any other filter is a free 400.
+            days: With sold: how many days back to look, 1 to 90. Defaults to 30.
+            site: With sold: the eBay site to search, prices in its currency. Defaults to 'ebay.com'. ebay.co.uk gives no sale dates.
+            limit: With sold: most listings to return, 1 to 200. Defaults to 20.
+            page_token: With sold: next_page_token from the last response, with the same parameters.
             category_id: eBay category id; must be numeric (e.g. '112529'). An unrecognised id returns the UNFILTERED set under a 200.
             per_page: Listings per page: 60, 120 or 240 only. Defaults to 60; eBay silently falls back to 60 for anything else.
             extra: Additional wire parameters passed through verbatim.
         """
-        return await self._client._call("ebay_search", {"query": query, "seller": seller, "page": page, "sort_by": sort_by, "min_price": min_price, "max_price": max_price, "condition": condition, "buying_format": buying_format, "free_shipping": free_shipping, "sold": sold, "category_id": category_id, "per_page": per_page}, extra)
+        return await self._client._call("ebay_search", {"query": query, "seller": seller, "page": page, "sort_by": sort_by, "min_price": min_price, "max_price": max_price, "condition": condition, "buying_format": buying_format, "free_shipping": free_shipping, "sold": sold, "days": days, "site": site, "limit": limit, "page_token": page_token, "category_id": category_id, "per_page": per_page}, extra)
 
     async def product(
         self,
