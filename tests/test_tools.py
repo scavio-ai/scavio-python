@@ -272,7 +272,10 @@ def test_input_model_validates_and_dumps_api_names():
     model = tool_catalog.input_model("etsy_search")
     assert model.__name__ == "EtsySearchInput"
     item = model(query="mug", sort="lowest_price")
-    assert item.model_dump(by_alias=True, exclude_none=True) == {"query": "mug", "sort": "lowest_price"}
+    assert item.model_dump(by_alias=True, exclude_none=True) == {
+        "query": "mug",
+        "sort": "lowest_price",
+    }
     with pytest.raises(Exception):
         model(sort="lowest_price")  # query is required
     with pytest.raises(Exception):
@@ -280,4 +283,7 @@ def test_input_model_validates_and_dumps_api_names():
     grid = tool_catalog.input_model("google_maps_geo-grid_v2")(
         query="coffee", center={"lat": 40.7, "lng": -74.0}
     )
-    assert grid.model_dump(by_alias=True, exclude_none=True)["center"] == {"lat": 40.7, "lng": -74.0}
+    assert grid.model_dump(by_alias=True, exclude_none=True)["center"] == {
+        "lat": 40.7,
+        "lng": -74.0,
+    }
