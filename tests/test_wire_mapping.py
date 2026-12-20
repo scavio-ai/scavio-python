@@ -44087,8 +44087,14 @@ def test_similarweb_docstrings_state_the_credits(module, monkeypatch):
 SHOPEE_CALLS = {
     "search": ("search", {"query": "wireless earbuds", "country": "sg", "limit": 40}),
     "product": ("product", {"url": "https://shopee.sg/product/1175473958/28152111233"}),
-    "product_specs": ("product/specs", {"shop_id": "1175473958", "item_id": "28152111233", "country": "sg"}),
-    "reviews": ("reviews", {"url": "https://shopee.sg/product/1175473958/28152111233", "rating": 5}),
+    "product_specs": (
+        "product/specs",
+        {"shop_id": "1175473958", "item_id": "28152111233", "country": "sg"},
+    ),
+    "reviews": (
+        "reviews",
+        {"url": "https://shopee.sg/product/1175473958/28152111233", "rating": 5},
+    ),
     "shop": ("shop", {"shop": "crysvia.sg", "country": "sg"}),
     "categories": ("categories", {"country": "tw"}),
     "trending": ("trending", {"country": "my"}),
