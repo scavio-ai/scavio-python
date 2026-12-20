@@ -21,12 +21,13 @@ from __future__ import annotations
 
 import gzip
 import json
+import keyword
 import math
 import re
 import unicodedata
 from functools import lru_cache
 from importlib import resources
-from typing import TYPE_CHECKING, Any, Iterable, Literal, Mapping, Optional, Sequence
+from typing import TYPE_CHECKING, Any, Dict, Iterable, Literal, Mapping, Optional, Sequence
 from urllib.parse import quote
 
 from ._exceptions import ScavioError
@@ -456,6 +457,16 @@ class ToolCatalog:
             out["sdk_method"] = method
         return out
 
+    def input_model(self, name: str) -> Any:
+        """A pydantic model of one tool's inputs, for frameworks that take a model, not JSON Schema.
+
+        Field names that are not valid identifiers, or clash with pydantic's own attributes,
+        get a safe name and keep the API's name as their alias, so dump instances with
+        ``model_dump(by_alias=True, exclude_none=True)``. Needs ``pydantic`` (v2) installed.
+        """
+        tool = _lookup(name)
+        return _pydantic_model(_class_name(tool["name"]), tool["input_schema"], tool["title"])
+
     def definitions(
         self,
         names: Optional[Iterable[str]] = None,
@@ -484,6 +495,88 @@ class ToolCatalog:
             _definition(t["name"], _description(t), t["input_schema"], format)
             for t in chosen.values()
         ]
+
+
+# --- pydantic models from JSON Schema ------------------------------------------------
+
+
+def _class_name(name: str) -> str:
+    return (
+        "".join(part[:1].upper() + part[1:] for part in re.split(r"[^A-Za-z0-9]+", name) if part)
+        + "Input"
+    )
+
+
+def _pydantic_type(schema: Mapping[str, Any], name: str, depth: int = 0) -> Any:
+    from typing import List, Literal, Union  # noqa: F401 - used to build annotations
+
+    if not isinstance(schema, Mapping) or depth > 5:
+        return Any
+    if "enum" in schema and schema["enum"]:
+        return Literal[tuple(schema["enum"])]  # type: ignore[misc]
+    for key in ("anyOf", "oneOf"):
+        if key in schema:
+            options = [
+                _pydantic_type(s, name, depth + 1) for s in schema[key] if s.get("type") != "null"
+            ]
+            unique = list(dict.fromkeys(options))
+            if not unique:
+                return Any
+            return unique[0] if len(unique) == 1 else Union[tuple(unique)]  # type: ignore[valid-type]
+    kind = schema.get("type")
+    if isinstance(kind, list):
+        kind = next((k for k in kind if k != "null"), None)
+    if kind == "string":
+        return str
+    if kind == "integer":
+        return int
+    if kind == "number":
+        return float
+    if kind == "boolean":
+        return bool
+    if kind == "array":
+        return List[_pydantic_type(schema.get("items") or {}, name + "Item", depth + 1)]  # type: ignore[misc]
+    if kind == "object" and schema.get("properties"):
+        return _pydantic_model(name, schema, None, depth + 1)
+    if kind == "object":
+        return Dict[str, Any]
+    return Any
+
+
+_RESERVED = re.compile(
+    r"^(model_.*|schema|json|copy|dict|construct|validate|fields|parse_.*|from_orm|update_forward_refs)$"
+)
+
+
+def _pydantic_model(
+    class_name: str, schema: Mapping[str, Any], doc: Optional[str], depth: int = 0
+) -> Any:
+    try:
+        from pydantic import ConfigDict, Field, create_model
+    except ImportError as exc:  # pragma: no cover - depends on the environment
+        raise ScavioError("input_model() needs pydantic: pip install pydantic") from exc
+    required = set(schema.get("required") or [])
+    fields: Dict[str, Any] = {}
+    for key, prop in (schema.get("properties") or {}).items():
+        attr = re.sub(r"\W", "_", key)
+        if not attr or attr[0].isdigit() or _RESERVED.match(attr) or keyword.iskeyword(attr):
+            attr = f"field_{attr}"
+        annotation = _pydantic_type(prop, class_name + _class_name(key)[:-5], depth)
+        extra: Dict[str, Any] = (
+            {"description": prop.get("description")} if isinstance(prop, Mapping) else {}
+        )
+        if attr != key:
+            extra["alias"] = key
+        if key in required:
+            fields[attr] = (annotation, Field(..., **extra))
+        else:
+            fields[attr] = (Optional[annotation], Field(None, **extra))
+    model = create_model(
+        class_name, __config__=ConfigDict(populate_by_name=True, extra="allow"), **fields
+    )
+    if doc:
+        model.__doc__ = doc
+    return model
 
 
 def _lookup(name: str) -> dict[str, Any]:

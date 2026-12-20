@@ -248,3 +248,36 @@ def test_screenshot_method(monkeypatch):
     ScavioClient(api_key="sk_test").extract.screenshot("https://example.com", mode="advanced")
     assert calls[0]["path"] == "/api/v1/extract/screenshot"
     assert calls[0]["json"] == {"url": "https://example.com", "mode": "advanced"}
+
+
+# --- pydantic input models -------------------------------------------------------
+
+
+def test_input_model_for_every_tool():
+    pydantic = pytest.importorskip("pydantic")
+    failures = []
+    for tool in CATALOG["tools"]:
+        try:
+            model = tool_catalog.input_model(tool["name"])
+            schema = model.model_json_schema()
+            assert set(schema.get("required", [])) == set(tool["input_schema"].get("required", []))
+        except Exception as exc:  # noqa: BLE001 - collect every failure
+            failures.append(f"{tool['name']}: {exc}")
+    assert failures == []
+    assert pydantic.VERSION.startswith("2")
+
+
+def test_input_model_validates_and_dumps_api_names():
+    pytest.importorskip("pydantic")
+    model = tool_catalog.input_model("etsy_search")
+    assert model.__name__ == "EtsySearchInput"
+    item = model(query="mug", sort="lowest_price")
+    assert item.model_dump(by_alias=True, exclude_none=True) == {"query": "mug", "sort": "lowest_price"}
+    with pytest.raises(Exception):
+        model(sort="lowest_price")  # query is required
+    with pytest.raises(Exception):
+        model(query="mug", sort="not-a-sort")
+    grid = tool_catalog.input_model("google_maps_geo-grid_v2")(
+        query="coffee", center={"lat": 40.7, "lng": -74.0}
+    )
+    assert grid.model_dump(by_alias=True, exclude_none=True)["center"] == {"lat": 40.7, "lng": -74.0}

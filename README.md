@@ -379,6 +379,8 @@ result = client.tools.run_agent_tool(tool_use.name, tool_use.input)
 
 `scavio.tool_catalog` offers the same search, list, describe and definitions without a client.
 
+Frameworks that take a pydantic model rather than JSON Schema (CrewAI, AutoGen, Composio, LlamaIndex) can use `tool_catalog.input_model("etsy_search")`, which builds one from the tool's schema (needs `pydantic`); dump it with `model_dump(by_alias=True, exclude_none=True)`.
+
 ## Fully typed parameters
 
 Every endpoint exposes all of its parameters as explicit, documented,
