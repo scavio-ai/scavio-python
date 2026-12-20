@@ -15,6 +15,7 @@ from ._namespaces_async import (
     _AsyncActionNamespace,
     _AsyncAdidasNamespace,
     _AsyncAdoramaNamespace,
+    _AsyncAdsNamespace,
     _AsyncAffordablehousingNamespace,
     _AsyncAirbnbNamespace,
     _AsyncAlbertHeijnNamespace,
@@ -105,6 +106,7 @@ from ._namespaces_async import (
     _AsyncDollarGeneralNamespace,
     _AsyncDollarTreeNamespace,
     _AsyncDouglasNamespace,
+    _AsyncDouyinNamespace,
     _AsyncDysonNamespace,
     _AsyncEbayNamespace,
     _AsyncEbidNamespace,
@@ -114,8 +116,10 @@ from ._namespaces_async import (
     _AsyncEntertainmentearthNamespace,
     _AsyncEstantevirtualNamespace,
     _AsyncEstatesalesNamespace,
+    _AsyncEtsyNamespace,
     _AsyncExpediaNamespace,
     _AsyncExtraspaceNamespace,
+    _AsyncFacebookNamespace,
     _AsyncFamilydollarNamespace,
     _AsyncFanaticsNamespace,
     _AsyncFarmandfleetNamespace,
@@ -127,6 +131,7 @@ from ._namespaces_async import (
     _AsyncG2Namespace,
     _AsyncGapNamespace,
     _AsyncGeminiNamespace,
+    _AsyncGithubNamespace,
     _AsyncGlassdoorNamespace,
     _AsyncGlobalindustrialNamespace,
     _AsyncGoatNamespace,
@@ -225,6 +230,7 @@ from ._namespaces_async import (
     _AsyncPetsmartNamespace,
     _AsyncPetzNamespace,
     _AsyncPichauNamespace,
+    _AsyncPinterestNamespace,
     _AsyncPishopNamespace,
     _AsyncPlaystationdirectNamespace,
     _AsyncPokemoncenterNamespace,
@@ -303,6 +309,7 @@ from ._namespaces_async import (
     _AsyncTruecarNamespace,
     _AsyncTruliaNamespace,
     _AsyncTrustpilotNamespace,
+    _AsyncTwitchNamespace,
     _AsyncUbiquitiNamespace,
     _AsyncUggNamespace,
     _AsyncUhaulNamespace,
@@ -322,6 +329,7 @@ from ._namespaces_async import (
     _AsyncWalmartNamespace,
     _AsyncWaterstonesNamespace,
     _AsyncWayfairNamespace,
+    _AsyncWeiboNamespace,
     _AsyncWhatnotNamespace,
     _AsyncWholeFoodsNamespace,
     _AsyncWilliamssonomaNamespace,
@@ -341,6 +349,7 @@ from ._params import build_body
 from ._ratelimit import MAX_REQUESTS_PER_SECOND, AsyncRateLimiter
 from ._retry import RetryConfig
 from ._spec import ENDPOINTS
+from ._tools import AsyncToolsNamespace
 from ._types import UsageResponse
 
 
@@ -717,7 +726,17 @@ class AsyncScavioClient:
         self.shoppersdrugmart = _AsyncShoppersdrugmartNamespace(self)
         self.similarweb = _AsyncSimilarwebNamespace(self)
         self.shopee = _AsyncShopeeNamespace(self)
+        self.ads = _AsyncAdsNamespace(self)
+        self.douyin = _AsyncDouyinNamespace(self)
+        self.etsy = _AsyncEtsyNamespace(self)
+        self.facebook = _AsyncFacebookNamespace(self)
+        self.github = _AsyncGithubNamespace(self)
+        self.pinterest = _AsyncPinterestNamespace(self)
+        self.twitch = _AsyncTwitchNamespace(self)
+        self.weibo = _AsyncWeiboNamespace(self)
         self._extract = AsyncExtractNamespace(self)
+        # Every endpoint by name: search, describe, call, agent tools (_tools.py).
+        self._tools = AsyncToolsNamespace(self)
         # Batch API: any data endpoint as one background job (_batch.py).
         self._batch = AsyncBatchNamespace(self)
 
@@ -803,6 +822,18 @@ class AsyncScavioClient:
     async def search(self, query: str, **extra: Any) -> dict[str, Any]:
         """Shortcut for :meth:`google.search` (Google SERP via /api/v2/google)."""
         return await self.google.search(query, **extra)
+
+    @property
+    def tools(self) -> AsyncToolsNamespace:
+        """Every endpoint by name, including ones with no named method yet.
+
+        ``search`` (rank tools for a plain-language request), ``list``, ``describe``
+        (inputs as JSON Schema), ``definitions`` (function definitions for an LLM
+        API), ``call`` (run one by name, billed like the endpoint), and
+        ``agent_tools`` / ``run_agent_tool``: search_tools, get_tool_details and
+        call_tool, three tools that give an agent every endpoint.
+        """
+        return self._tools
 
     @property
     def batch(self) -> AsyncBatchNamespace:

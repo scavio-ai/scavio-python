@@ -110,7 +110,8 @@ _NS_META = {
     ),
     "costco": (
         "Costco",
-        "Costco search, product, warehouse price, stock, gas, coupon, deal, and clearance endpoints.",
+        "Costco search, product, warehouse price, stock, gas, coupon, deal, and clearance "
+        "endpoints.",
     ),
     "trustpilot": (
         "Trustpilot",
@@ -150,15 +151,18 @@ _NS_META = {
     ),
     "sams_club": (
         "SamsClub",
-        "Sam's Club search, club-level product detail, club locator, Instant Savings, category, and review endpoints.",
+        "Sam's Club search, club-level product detail, club locator, Instant Savings, category,"
+        " and review endpoints.",
     ),
     "canadian_tire": (
         "CanadianTire",
-        "Canadian Tire store-level search, product, store locator, availability, clearance, and deal endpoints.",
+        "Canadian Tire store-level search, product, store locator, availability, clearance, and"
+        " deal endpoints.",
     ),
     "dollar_general": (
         "DollarGeneral",
-        "Dollar General store-level search, product, store locator with unit counts, deal, and coupon endpoints.",
+        "Dollar General store-level search, product, store locator with unit counts, deal, and "
+        "coupon endpoints.",
     ),
     "sephora": (
         "Sephora",
@@ -172,11 +176,13 @@ _NS_META = {
     ),
     "aldi": (
         "Aldi",
-        "ALDI store-level search, product detail, and store locator endpoints (in-store, pickup or delivery prices).",
+        "ALDI store-level search, product detail, and store locator endpoints (in-store, pickup"
+        " or delivery prices).",
     ),
     "micro_center": (
         "MicroCenter",
-        "Micro Center store-level search, product detail with open-box units, and store list endpoints.",
+        "Micro Center store-level search, product detail with open-box units, and store list "
+        "endpoints.",
     ),
     "walgreens": (
         "Walgreens",
@@ -188,15 +194,18 @@ _NS_META = {
     ),
     "whole_foods": (
         "WholeFoods",
-        "Whole Foods Market store-level search, category, deal, product, store, and sales flyer endpoints.",
+        "Whole Foods Market store-level search, category, deal, product, store, and sales flyer"
+        " endpoints.",
     ),
     "harbor_freight": (
         "HarborFreight",
-        "Harbor Freight search, clearance, product, batch price, store locator, store stock, and review endpoints.",
+        "Harbor Freight search, clearance, product, batch price, store locator, store stock, "
+        "and review endpoints.",
     ),
     "petsmart": (
         "Petsmart",
-        "PetSmart search, product detail, store locator with unit counts, store stock, and deal endpoints.",
+        "PetSmart search, product detail, store locator with unit counts, store stock, and deal"
+        " endpoints.",
     ),
     "petco": (
         "Petco",
@@ -216,11 +225,13 @@ _NS_META = {
     ),
     "nordstrom": (
         "Nordstrom",
-        "Nordstrom search, category, brand, product, reviews, pickup availability, store locator, and autocomplete endpoints.",
+        "Nordstrom search, category, brand, product, reviews, pickup availability, store "
+        "locator, and autocomplete endpoints.",
     ),
     "nordstrom_rack": (
         "NordstromRack",
-        "Nordstrom Rack search, category (clearance, flash events), brand, product, reviews, pickup availability, store locator, and autocomplete endpoints.",
+        "Nordstrom Rack search, category (clearance, flash events), brand, product, reviews, "
+        "pickup availability, store locator, and autocomplete endpoints.",
     ),
     "best_buy": (
         "BestBuy",
@@ -238,12 +249,14 @@ _NS_META = {
     "vinted": (
         "Vinted",
         "Vinted second-hand listing search, product, seller profile, seller listings, seller "
-        "feedback, brands, autocomplete, filters, and category endpoints across 27 country sites.",
+        "feedback, brands, autocomplete, filters, and category endpoints across 27 country "
+        "sites.",
     ),
     "macys": (
         "Macys",
         "Macy's search, product (batch of 10), reviews, category, brand, deals (clearance, Last "
-        "Act, Black Friday), store locator, store pickup availability, and autocomplete endpoints.",
+        "Act, Black Friday), store locator, store pickup availability, and autocomplete "
+        "endpoints.",
     ),
     "saks": (
         "Saks",
@@ -313,7 +326,8 @@ _NS_META = {
         "Kroger",
         "Kroger, QFC, Fred Meyer and Jay C Food Stores grocery search, product detail, "
         "store-level prices, store "
-        "locator, category, weekly digital deals, digital coupons and search suggestion endpoints.",
+        "locator, category, weekly digital deals, digital coupons and search suggestion "
+        "endpoints.",
     ),
     "publix": (
         "Publix",
@@ -427,7 +441,8 @@ _NS_META = {
     "mediaexpert": (
         "MediaExpert",
         "Media Expert search, product, store stock, stores, reviews, category, categories, brands, "
-        "brand, promotions, outlet, seller and suggestions endpoints for mediaexpert.pl (Poland, PLN).",
+        "brand, promotions, outlet, seller and suggestions endpoints for mediaexpert.pl "
+        "(Poland, PLN).",
     ),
     "action": (
         "Action",
@@ -2381,6 +2396,53 @@ _NS_META = {
         "display ads, with the totals the page gives. Every figure is Similarweb's own estimate, "
         "not a measured count; the free page shows the share of the leading traffic channel "
         "only. Any public domain; no country or language choice. 2 credits."
+    ),
+    "ads": (
+        "Ads",
+        "Ad Intelligence endpoints (3): Resolve Brand to Advertisers, Brand Ad Dossier, Unified"
+        " Ad Library Search.",
+    ),
+    "douyin": (
+        "Douyin",
+        "Douyin endpoints (27): Hashtag, Hashtag Videos, Home Feed, Live Room, Music, Music "
+        "Videos, Related Videos, Resolve User Id, Resolve Video Id, Search, Hashtag Search, "
+        "Live Search, Music Search, User Search, Video Search, Trending, User Followers, User "
+        "Following, User Likes, User Live, User Posts, User Profile, Video, Video by Share URL,"
+        " Comment Replies, Video Comments, Video Statistics.",
+    ),
+    "etsy": (
+        "Etsy",
+        "Etsy endpoints (5): Listing Details, Shop Reviews, Product Search, Shop Profile, Shop "
+        "Listings.",
+    ),
+    "facebook": (
+        "Facebook",
+        "Facebook endpoints (11): Event, Group, Group Posts, Hashtag, Post Details, Post "
+        "Comments, Page Profile, Page Photos, Page Posts, Page Reels, Reel / Video.",
+    ),
+    "github": (
+        "Github",
+        "GitHub endpoints (13): Issue, Issue Comments, Profile, Profile Repos, Repo, Repo "
+        "Dossier, Repo Issues, Repo README, Repo Releases, Repo Top Issues, Search, User Email,"
+        " Profile Velocity.",
+    ),
+    "pinterest": (
+        "Pinterest",
+        "Pinterest endpoints (6): Board Pins, Pin Details, Profile, Search, URL Save Counts, "
+        "User Boards.",
+    ),
+    "twitch": (
+        "Twitch",
+        "Twitch endpoints (4): Clip, Profile, User Schedule, User Videos.",
+    ),
+    "weibo": (
+        "Weibo",
+        "Weibo endpoints (30): Hot Search, Hot Search Index, Post, Post Comments, Post Likes, "
+        "Post Reposts, Post Sub-comments, Entertainment Ranking, Hot Ranking Timeline, Life "
+        "Ranking, Social Ranking, Advanced Search, AI Search, Image Search, Realtime Search, "
+        "Similar Search, Topic Search, User Search, Video Search, User Fans, User Following, "
+        "User Info, User Info Detail, User Original Posts, User Posts, Recommend Timeline, "
+        "Search User Posts, User Video Collection, User Video Collections, User Videos.",
     ),
 }
 

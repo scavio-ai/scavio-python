@@ -429,6 +429,8 @@ def test_linkedin_retired_endpoints_documented_as_retired():
         "linkedin_job": 30,
         "linkedin_post": 1,
         "linkedin_post_comments": 10,
+        "linkedin_ads_search": 6,
+        "linkedin_ads_detail": 6,
     }
     for ep in ENDPOINTS.values():
         if ep.key in retired:
@@ -1522,7 +1524,7 @@ def test_new_platform_endpoint_counts():
         "kuaishou": 14,
         "ebay": 3,
         "target": 5,
-        "home_depot": 11,
+        "home_depot": 12,
         "zillow": 3,
         "booking": 3,
         "tripadvisor": 4,
@@ -1545,14 +1547,14 @@ def test_new_platform_endpoint_counts():
         "rightmove": 7,
         "mercadolibre": 5,
         # extract + extract_map / extract_crawl / extract_batch (0.23.0).
-        "_core": 4,
+        "_core": 5,
     }
     counts: dict[str, int] = {}
     for ep in ENDPOINTS.values():
         if ep.namespace in expected:
             counts[ep.namespace] = counts.get(ep.namespace, 0) + 1
     assert counts == expected
-    assert sum(expected.values()) == 143
+    assert sum(expected.values()) == 145
 
 
 @pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])

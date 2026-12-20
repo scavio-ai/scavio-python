@@ -13,6 +13,7 @@ from ._namespaces_sync import (
     _ActionNamespace,
     _AdidasNamespace,
     _AdoramaNamespace,
+    _AdsNamespace,
     _AffordablehousingNamespace,
     _AirbnbNamespace,
     _AlbertHeijnNamespace,
@@ -103,6 +104,7 @@ from ._namespaces_sync import (
     _DollarGeneralNamespace,
     _DollarTreeNamespace,
     _DouglasNamespace,
+    _DouyinNamespace,
     _DysonNamespace,
     _EbayNamespace,
     _EbidNamespace,
@@ -112,8 +114,10 @@ from ._namespaces_sync import (
     _EntertainmentearthNamespace,
     _EstantevirtualNamespace,
     _EstatesalesNamespace,
+    _EtsyNamespace,
     _ExpediaNamespace,
     _ExtraspaceNamespace,
+    _FacebookNamespace,
     _FamilydollarNamespace,
     _FanaticsNamespace,
     _FarmandfleetNamespace,
@@ -125,6 +129,7 @@ from ._namespaces_sync import (
     _G2Namespace,
     _GapNamespace,
     _GeminiNamespace,
+    _GithubNamespace,
     _GlassdoorNamespace,
     _GlobalindustrialNamespace,
     _GoatNamespace,
@@ -223,6 +228,7 @@ from ._namespaces_sync import (
     _PetsmartNamespace,
     _PetzNamespace,
     _PichauNamespace,
+    _PinterestNamespace,
     _PishopNamespace,
     _PlaystationdirectNamespace,
     _PokemoncenterNamespace,
@@ -301,6 +307,7 @@ from ._namespaces_sync import (
     _TruecarNamespace,
     _TruliaNamespace,
     _TrustpilotNamespace,
+    _TwitchNamespace,
     _UbiquitiNamespace,
     _UggNamespace,
     _UhaulNamespace,
@@ -320,6 +327,7 @@ from ._namespaces_sync import (
     _WalmartNamespace,
     _WaterstonesNamespace,
     _WayfairNamespace,
+    _WeiboNamespace,
     _WhatnotNamespace,
     _WholeFoodsNamespace,
     _WilliamssonomaNamespace,
@@ -339,6 +347,7 @@ from ._params import build_body
 from ._ratelimit import MAX_REQUESTS_PER_SECOND, SyncRateLimiter
 from ._retry import RetryConfig
 from ._spec import ENDPOINTS
+from ._tools import ToolsNamespace
 from ._types import UsageResponse
 
 
@@ -722,7 +731,17 @@ class ScavioClient:
         self.shoppersdrugmart = _ShoppersdrugmartNamespace(self)
         self.similarweb = _SimilarwebNamespace(self)
         self.shopee = _ShopeeNamespace(self)
+        self.ads = _AdsNamespace(self)
+        self.douyin = _DouyinNamespace(self)
+        self.etsy = _EtsyNamespace(self)
+        self.facebook = _FacebookNamespace(self)
+        self.github = _GithubNamespace(self)
+        self.pinterest = _PinterestNamespace(self)
+        self.twitch = _TwitchNamespace(self)
+        self.weibo = _WeiboNamespace(self)
         self._extract = ExtractNamespace(self)
+        # Every endpoint by name: search, describe, call, agent tools (_tools.py).
+        self._tools = ToolsNamespace(self)
         # Batch API: any data endpoint as one background job (_batch.py).
         self._batch = BatchNamespace(self)
 
@@ -798,6 +817,18 @@ class ScavioClient:
     def search(self, query: str, **extra: Any) -> dict[str, Any]:
         """Shortcut for :meth:`google.search` (Google SERP via /api/v2/google)."""
         return self.google.search(query, **extra)
+
+    @property
+    def tools(self) -> ToolsNamespace:
+        """Every endpoint by name, including ones with no named method yet.
+
+        ``search`` (rank tools for a plain-language request), ``list``, ``describe``
+        (inputs as JSON Schema), ``definitions`` (function definitions for an LLM
+        API), ``call`` (run one by name, billed like the endpoint), and
+        ``agent_tools`` / ``run_agent_tool``: search_tools, get_tool_details and
+        call_tool, three tools that give an agent every endpoint.
+        """
+        return self._tools
 
     @property
     def batch(self) -> BatchNamespace:

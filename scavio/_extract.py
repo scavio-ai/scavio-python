@@ -135,6 +135,19 @@ class ExtractNamespace:
 
     __call__.__doc__ = _EXTRACT_DOC
 
+    # -- screenshot --------------------------------------------------------
+
+    def screenshot(
+        self, url: str, *, mode: Optional[Mode] = None, **extra: Any
+    ) -> dict[str, Any]:
+        """A full-page PNG of any public URL, inline as a base64 data URI in ``data.image``.
+
+        Returns ``{"data": {"url", "image", "image_format", "mode", "image_bytes"}, ...}``.
+        ``mode`` is the capture tier ('normal', 'advanced' for pages built late by
+        JavaScript, 'ultra' for the hardest sites, which costs more credits).
+        """
+        return self._client._call("extract_screenshot", {"url": url, "mode": mode}, extra)
+
     # -- map ---------------------------------------------------------------
 
     def map(
@@ -407,6 +420,19 @@ class AsyncExtractNamespace:
         )
 
     __call__.__doc__ = _EXTRACT_DOC
+
+    # -- screenshot --------------------------------------------------------
+
+    async def screenshot(
+        self, url: str, *, mode: Optional[Mode] = None, **extra: Any
+    ) -> dict[str, Any]:
+        """A full-page PNG of any public URL, inline as a base64 data URI in ``data.image``.
+
+        Returns ``{"data": {"url", "image", "image_format", "mode", "image_bytes"}, ...}``.
+        ``mode`` is the capture tier ('normal', 'advanced' for pages built late by
+        JavaScript, 'ultra' for the hardest sites, which costs more credits).
+        """
+        return await self._client._call("extract_screenshot", {"url": url, "mode": mode}, extra)
 
     async def map(
         self,

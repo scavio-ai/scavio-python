@@ -335,6 +335,14 @@ __all__ = [
     "_AsyncShoppersdrugmartNamespace",
     "_AsyncSimilarwebNamespace",
     "_AsyncShopeeNamespace",
+    "_AsyncAdsNamespace",
+    "_AsyncDouyinNamespace",
+    "_AsyncEtsyNamespace",
+    "_AsyncFacebookNamespace",
+    "_AsyncGithubNamespace",
+    "_AsyncPinterestNamespace",
+    "_AsyncTwitchNamespace",
+    "_AsyncWeiboNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -878,6 +886,40 @@ class _AsyncGoogleNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("google_trending", {"geo": geo, "hl": hl, "hours": hours, "cat": cat, "sort": sort, "status": status}, extra)
+
+    async def maps_geo_grid(
+        self,
+        query: str,
+        center: dict[str, Any],
+        *,
+        target_place_id: Optional[str] = None,
+        target_name: Optional[str] = None,
+        grid_size: Optional[int] = None,
+        radius_km: Optional[float] = None,
+        zoom: Optional[int] = None,
+        hl: Optional[str] = None,
+        gl: Optional[str] = None,
+        google_domain: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Track where a business ranks in Google Maps local results across a grid of points around a location — the classic local-SEO geo-grid. Given a search term and a target business (by Place ID and/or name), returns the business's rank at each grid point plus an aggregate summary (average, best, worst rank and coverage). Billed per grid point: N x N points cost N^2 credits, and any point that returns no data is not charged.
+
+        Costs 25 credits. Returns the API response as a dict.
+
+        Args:
+            query: The search term to measure the business's local ranking for (e.g. "coffee shop").
+            center: Geographic center of the grid
+            target_place_id: Place ID of the business to track (exact match, preferred). Provide this and/or target_name (e.g. "ChIJo20fEQpZwokRW7sSJjFierw").
+            target_name: Business name to track (case-insensitive substring match). Used when no target_place_id is given (e.g. "Buddies Coffee").
+            grid_size: Grid dimension N for an N x N lattice of points (3, 5, or 7) (e.g. 5).
+            radius_km: Half-extent of the grid from the center, in kilometers (e.g. 2).
+            zoom: Map zoom level applied at every grid point (e.g. 13).
+            hl: UI language (e.g. "en").
+            gl: Geo location country (e.g. "us").
+            google_domain: Regional Google domain (e.g. "google.com").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("google_maps_geo-grid_v2", {"query": query, "center": center, "target_place_id": target_place_id, "target_name": target_name, "grid_size": grid_size, "radius_km": radius_km, "zoom": zoom, "hl": hl, "gl": gl, "google_domain": google_domain}, extra)
 
 class _AsyncAmazonNamespace:
     """Amazon product search, product detail, and seller offer endpoints."""
@@ -2470,6 +2512,75 @@ class _AsyncTikTokNamespace:
         """
         return await self._client._call("tiktok_user_region", {"username": username}, extra)
 
+    async def ads_detail(
+        self,
+        ad_id: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Get full detail for a single TikTok ad by its id: title, brand, objective, engagement, the countries it ran in, its landing page and playable creative.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            ad_id: The ad's numeric id, as carried by every search result (e.g. "7585397287044694017").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("tiktok_ads_detail", {"ad_id": ad_id}, extra)
+
+    async def ads_search(
+        self,
+        *,
+        keyword: Optional[str] = None,
+        industry: Optional[str] = None,
+        country: Optional[str] = None,
+        objective: Optional[str] = None,
+        ad_format: Optional[str] = None,
+        period: Optional[Union[Literal[7], Literal[30], Literal[180]]] = None,
+        order_by: Optional[str] = None,
+        page: Optional[int] = None,
+        limit: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search ads running on TikTok by keyword, industry and country. Returns each ad's title, brand, objective, click-through rate, likes and cover, with pagination. Provide a keyword or an industry.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            keyword: Keyword to match ad copy and creative by (e.g. "nike").
+            industry: Restrict results to a single industry (e.g. "label_22108000000").
+            country: Two-letter country the ad ran in (defaults to US) (e.g. "US").
+            objective: Restrict to ads with a given campaign objective.
+            ad_format: Restrict to a given ad format.
+            period: Lookback window in days (7, 30 or 180; defaults to 180) (e.g. 180).
+            order_by: Result ordering (e.g. "for_you").
+            page: Page number
+            limit: Results per page
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("tiktok_ads_search", {"keyword": keyword, "industry": industry, "country": country, "objective": objective, "ad_format": ad_format, "period": period, "order_by": order_by, "page": page, "limit": limit}, extra)
+
+    async def ads_top(
+        self,
+        *,
+        industry: Optional[str] = None,
+        country: Optional[str] = None,
+        page: Optional[int] = None,
+        limit: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Get the top-performing ads on TikTok, optionally filtered by industry and country. Returns each ad's click-through rate, likes, a performance highlight and cover, with pagination.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            industry: Restrict results to a single industry (e.g. "label_22108000000").
+            country: Two-letter country the ad ran in (e.g. "US").
+            page: Page number
+            limit: Results per page
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("tiktok_ads_top", {"industry": industry, "country": country, "page": page, "limit": limit}, extra)
+
 class _AsyncInstagramNamespace:
     """Instagram profile, media, and search endpoints."""
 
@@ -3148,6 +3259,46 @@ class _AsyncLinkedInNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("linkedin_post_comments", {"post_id": post_id, "url": url, "page": page}, extra)
+
+    async def ads_detail(
+        self,
+        *,
+        ad_id: Optional[str] = None,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Full detail for a single LinkedIn ad by its id: advertiser, who paid for it, ad copy, creative, and the about-the-ad breakdown. For ads covered by EU transparency rules it also returns estimated impressions and the advertiser's targeting; these are absent on other ads.
+
+        Costs 6 credits. Returns the API response as a dict.
+
+        Args:
+            ad_id: The ad's numeric id, as carried by every search result (e.g. "1564460026").
+            url: A full ad detail URL, as an alternative to ad_id.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("linkedin_ads_detail", {"ad_id": ad_id, "url": url}, extra)
+
+    async def ads_search(
+        self,
+        *,
+        keyword: Optional[str] = None,
+        company_id: Optional[str] = None,
+        countries: Optional[Union[str, list[str]]] = None,
+        date_option: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search ads running across LinkedIn by keyword and/or advertiser. Returns the ads on the page with advertiser, ad copy, format, the promoted label and a detail link. Filter by one or more countries and by a recent time window. Provide keyword or company_id.
+
+        Costs 6 credits. Returns the API response as a dict.
+
+        Args:
+            keyword: Keyword to search ads by (e.g. "nike").
+            company_id: The advertiser's numeric LinkedIn company id (e.g. "1035").
+            countries: One or more 2-letter country codes to restrict results to (e.g. "US").
+            date_option: Restrict to ads seen within a given recent time window.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("linkedin_ads_search", {"keyword": keyword, "company_id": company_id, "countries": countries, "date_option": date_option}, extra)
 
 class _AsyncTikTokShopNamespace:
     """TikTok Shop search, product, review, category, shop, and URL-resolution endpoints."""
@@ -4187,6 +4338,32 @@ class _AsyncHomeDepotNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("home_depot_suggestions", {"query": query, "store_id": store_id, "language": language}, extra)
+
+    async def clearance(
+        self,
+        store_id: str,
+        *,
+        country: Optional[str] = None,
+        category_id: Optional[str] = None,
+        page: Optional[int] = None,
+        min_percent_off: Optional[int] = None,
+        in_stock_only: Optional[bool] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Home Depot store's in-store clearance list, optionally in one category: each item's regular price and clearance price at that store, percent and dollars off, units at the store, brand, model, rating and link. 24 items per page from Home Depot's clearance list; only items with a clearance price at the store are returned, so a page can hold fewer. Covers clearance Home Depot shows online for the store; shelf-only markdowns are not listed. An unknown store_id returns an empty list. A category Home Depot does not recognize is a charged 404. US stores only.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            store_id: Home Depot store number, as returned by /api/v1/homedepot/stores. The list, prices and units are that store's (e.g. "1103").
+            country: us (default). Home Depot Canada stores are not supported here (e.g. "us").
+            category_id: Limit to one category: the N- value of a homedepot.com category URL (5yc1vZc1xy for Tools, from homedepot.com/b/Tools/N-5yc1vZc1xy), or the URL itself. Omit for every department (e.g. "5yc1vZc1xy").
+            page: Results page, 1-based. 24 per page, up to page 50.
+            min_percent_off: Only return items at least this percent off the regular price. Default 0 (every clearance item). Filters the page; the cost is the same (e.g. 50).
+            in_stock_only: Only return items with at least one unit at the store. Default false. Filters the page; the cost is the same.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("homedepot_clearance", {"store_id": store_id, "country": country, "category_id": category_id, "page": page, "min_percent_off": min_percent_off, "in_stock_only": in_stock_only}, extra)
 
 class _AsyncZillowNamespace:
     """Zillow listing search, property detail, and agent-review endpoints."""
@@ -56444,3 +56621,1883 @@ class _AsyncShopeeNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("shopee_suggestions", {"query": query, "country": country}, extra)
+
+class _AsyncAdsNamespace:
+    """Ad Intelligence endpoints (3): Resolve Brand to Advertisers, Brand Ad Dossier, Unified Ad Library Search."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def advertisers(
+        self,
+        brand: str,
+        *,
+        platforms: Optional[list[Literal["meta", "tiktok", "linkedin", "google"]]] = None,
+        country: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Resolve a brand name to its candidate advertiser ids on each platform, ranked by hard signals (Meta page likes, Google ad volume, LinkedIn frequency) rather than the name, each with a confidence flag. Use it to see who a brand maps to and to pin the exact advertiser id into /api/v1/ads/dossier. Returns ids only, no ads.
+
+        Costs 9 credits. Returns the API response as a dict.
+
+        Args:
+            brand: Brand to resolve to advertiser ids (e.g. "Nike").
+            platforms: Which ad libraries to query. Defaults to all four. Each platform that answers is billed its own rate (meta 1, tiktok 1, google 1-2, linkedin 6); platforms that error are not billed (e.g. ["meta", "tiktok", "linkedin", "google"]).
+            country: ISO2 country: Meta ad-library locale, LinkedIn country filter, Google region. Defaults to US (e.g. "US").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("ads_advertisers", {"brand": brand, "platforms": platforms, "country": country}, extra)
+
+    async def dossier(
+        self,
+        brand: str,
+        *,
+        platforms: Optional[list[Literal["meta", "tiktok", "linkedin", "google"]]] = None,
+        country: Optional[str] = None,
+        limit: Optional[int] = None,
+        meta_page_id: Optional[str] = None,
+        linkedin_company_id: Optional[str] = None,
+        google_advertiser_id: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One call, one brand: the ads run BY this advertiser across Meta, TikTok, LinkedIn and Google. Results are scoped to the advertiser whose name matches the brand, so unrelated advertisers that merely mention it in ad copy are excluded (Google resolves the brand to its advertiser directly). Includes a cross-platform summary -- which platforms are active, total ad count, per-platform counts and the run-date span. Same normalized ad schema as search.
+
+        Costs 11 credits. Returns the API response as a dict.
+
+        Args:
+            brand: Brand to profile across every ad library (e.g. "Nike").
+            platforms: Which ad libraries to query. Defaults to all four. Each platform that answers is billed its own rate (meta 1, tiktok 1, google 1-2, linkedin 6); platforms that error are not billed (e.g. ["meta", "tiktok", "linkedin", "google"]).
+            country: ISO2 country: Meta ad-library locale, LinkedIn country filter, Google region. Defaults to US (e.g. "US").
+            limit: Max ads kept per platform in the merged result (default 30, max 100).
+            meta_page_id: Pin Meta to this Facebook Page id, skipping name resolution. Get it from /api/v1/ads/advertisers (e.g. "15087023444").
+            linkedin_company_id: Pin LinkedIn to this company id, skipping name resolution.
+            google_advertiser_id: Pin Google to this advertiser id, skipping name resolution.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("ads_dossier", {"brand": brand, "platforms": platforms, "country": country, "limit": limit, "meta_page_id": meta_page_id, "linkedin_company_id": linkedin_company_id, "google_advertiser_id": google_advertiser_id}, extra)
+
+    async def search(
+        self,
+        query: str,
+        *,
+        platforms: Optional[list[Literal["meta", "tiktok", "linkedin", "google"]]] = None,
+        country: Optional[str] = None,
+        limit: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Keyword/content search across the Meta, TikTok, LinkedIn and Google ad libraries in one call: returns every ad that MENTIONS the term, from any advertiser, in one normalized schema (advertiser, creative, landing page, run dates, placements, regions, metrics). Use this for topic/competitive monitoring. To get the ads run BY a specific brand, use /api/v1/ads/dossier. Fail-soft -- each platform reports its own status, and only platforms that answered are billed.
+
+        Costs 10 credits. Returns the API response as a dict.
+
+        Args:
+            query: Keyword or brand to search across the ad libraries (e.g. "nike").
+            platforms: Which ad libraries to query. Defaults to all four. Each platform that answers is billed its own rate (meta 1, tiktok 1, google 1-2, linkedin 6); platforms that error are not billed (e.g. ["meta", "tiktok", "linkedin", "google"]).
+            country: ISO2 country: Meta ad-library locale, LinkedIn country filter, Google region. Defaults to US (e.g. "US").
+            limit: Max ads kept per platform in the merged result (default 30, max 100).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("ads_search", {"query": query, "platforms": platforms, "country": country, "limit": limit}, extra)
+
+class _AsyncDouyinNamespace:
+    """Douyin endpoints (27): Hashtag, Hashtag Videos, Home Feed, Live Room, Music, Music Videos, Related Videos, Resolve User Id, Resolve Video Id, Search, Hashtag Search, Live Search, Music Search, User Search, Video Search, Trending, User Followers, User Following, User Likes, User Live, User Posts, User Profile, Video, Video by Share URL, Comment Replies, Video Comments, Video Statistics."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def hashtag(
+        self,
+        ch_id: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Details for a hashtag.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            ch_id: Hashtag id (e.g. "1568943621383170").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("douyin_hashtag", {"ch_id": ch_id}, extra)
+
+    async def hashtag_videos(
+        self,
+        ch_id: str,
+        *,
+        cursor: Optional[int] = None,
+        count: Optional[int] = None,
+        sort_type: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Videos under a hashtag.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            ch_id: Ch id (e.g. "1568943621383170").
+            cursor: Cursor.
+            count: Count.
+            sort_type: 0=comprehensive, 1=most liked, 2=latest
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("douyin_hashtag_videos", {"ch_id": ch_id, "cursor": cursor, "count": count, "sort_type": sort_type}, extra)
+
+    async def home_feed(
+        self,
+        *,
+        count: Optional[int] = None,
+        refresh_index: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The recommended home feed.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            count: Count.
+            refresh_index: Refresh index.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("douyin_home-feed", {"count": count, "refresh_index": refresh_index}, extra)
+
+    async def live_room(
+        self,
+        *,
+        web_rid: Optional[str] = None,
+        live_room_url: Optional[str] = None,
+        danmaku_type: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Live room detail by web_rid: title, status, viewer count, stream URLs and anchor.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            web_rid: Live room web_rid, the number in live.douyin.com/<web_rid> (e.g. "80017709309").
+            live_room_url: Full live room URL (e.g. "https://live.douyin.com/80017709309").
+            danmaku_type: Deprecated and ignored. Live chat (danmaku) is no longer available.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("douyin_live_room", {"web_rid": web_rid, "live_room_url": live_room_url, "danmaku_type": danmaku_type}, extra)
+
+    async def music(
+        self,
+        music_id: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Details for a sound.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            music_id: Music id (e.g. "7436614219480435506").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("douyin_music", {"music_id": music_id}, extra)
+
+    async def music_videos(
+        self,
+        music_id: str,
+        *,
+        cursor: Optional[int] = None,
+        count: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Videos using a sound.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            music_id: Music id (e.g. "7436614219480435506").
+            cursor: Cursor.
+            count: Count.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("douyin_music_videos", {"music_id": music_id, "cursor": cursor, "count": count}, extra)
+
+    async def related(
+        self,
+        aweme_id: str,
+        *,
+        count: Optional[int] = None,
+        refresh_index: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Videos recommended alongside a given video.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            aweme_id: Aweme id (e.g. "7436613508646702348").
+            count: Count.
+            refresh_index: Refresh index.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("douyin_related", {"aweme_id": aweme_id, "count": count, "refresh_index": refresh_index}, extra)
+
+    async def resolve_user_id(
+        self,
+        url: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Extract a user sec_user_id from a Douyin URL.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A Douyin URL (e.g. "https://www.douyin.com/video/7436613508646702348").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("douyin_resolve_user-id", {"url": url}, extra)
+
+    async def resolve_video_id(
+        self,
+        url: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Extract a video id from a Douyin URL.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A Douyin URL (e.g. "https://www.douyin.com/video/7436613508646702348").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("douyin_resolve_video-id", {"url": url}, extra)
+
+    async def search(
+        self,
+        keyword: str,
+        *,
+        offset: Optional[int] = None,
+        page: Optional[int] = None,
+        cursor: Optional[int] = None,
+        search_id: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """General keyword search.
+
+        Costs 10 credits. Returns the API response as a dict.
+
+        Args:
+            keyword: Search keyword (e.g. "\u7f8e\u98df").
+            offset: Pagination offset from a previous response
+            page: Page number, from 1
+            cursor: Pagination cursor from a previous response
+            search_id: Search id from a previous response, for pagination
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("douyin_search", {"keyword": keyword, "offset": offset, "page": page, "cursor": cursor, "search_id": search_id}, extra)
+
+    async def search_hashtags(
+        self,
+        keyword: str,
+        *,
+        offset: Optional[int] = None,
+        page: Optional[int] = None,
+        cursor: Optional[int] = None,
+        search_id: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search hashtags by keyword.
+
+        Costs 10 credits. Returns the API response as a dict.
+
+        Args:
+            keyword: Search keyword (e.g. "\u7f8e\u98df").
+            offset: Pagination offset from a previous response
+            page: Page number, from 1
+            cursor: Pagination cursor from a previous response
+            search_id: Search id from a previous response, for pagination
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("douyin_search_hashtags", {"keyword": keyword, "offset": offset, "page": page, "cursor": cursor, "search_id": search_id}, extra)
+
+    async def search_live(
+        self,
+        keyword: str,
+        *,
+        cursor: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Find live rooms by creator nickname or Douyin ID. Each result is an account with is_live, room_id and stream title; offline accounts have room_id null.
+
+        Costs 10 credits. Returns the API response as a dict.
+
+        Args:
+            keyword: Creator nickname or Douyin ID (e.g. "\u4e1c\u65b9\u7504\u9009").
+            cursor: Pagination cursor from a previous response (0 or omitted for the first page)
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("douyin_search_live", {"keyword": keyword, "cursor": cursor}, extra)
+
+    async def search_music(
+        self,
+        keyword: str,
+        *,
+        offset: Optional[int] = None,
+        page: Optional[int] = None,
+        cursor: Optional[int] = None,
+        search_id: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search sounds by keyword.
+
+        Costs 10 credits. Returns the API response as a dict.
+
+        Args:
+            keyword: Search keyword (e.g. "\u7f8e\u98df").
+            offset: Pagination offset from a previous response
+            page: Page number, from 1
+            cursor: Pagination cursor from a previous response
+            search_id: Search id from a previous response, for pagination
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("douyin_search_music", {"keyword": keyword, "offset": offset, "page": page, "cursor": cursor, "search_id": search_id}, extra)
+
+    async def search_users(
+        self,
+        keyword: str,
+        *,
+        offset: Optional[int] = None,
+        page: Optional[int] = None,
+        cursor: Optional[int] = None,
+        search_id: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search users by keyword.
+
+        Costs 10 credits. Returns the API response as a dict.
+
+        Args:
+            keyword: Search keyword (e.g. "\u7f8e\u98df").
+            offset: Pagination offset from a previous response
+            page: Page number, from 1
+            cursor: Pagination cursor from a previous response
+            search_id: Search id from a previous response, for pagination
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("douyin_search_users", {"keyword": keyword, "offset": offset, "page": page, "cursor": cursor, "search_id": search_id}, extra)
+
+    async def search_videos(
+        self,
+        keyword: str,
+        *,
+        offset: Optional[int] = None,
+        page: Optional[int] = None,
+        cursor: Optional[int] = None,
+        search_id: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search videos by keyword.
+
+        Costs 10 credits. Returns the API response as a dict.
+
+        Args:
+            keyword: Search keyword (e.g. "\u7f8e\u98df").
+            offset: Pagination offset from a previous response
+            page: Page number, from 1
+            cursor: Pagination cursor from a previous response
+            search_id: Search id from a previous response, for pagination
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("douyin_search_videos", {"keyword": keyword, "offset": offset, "page": page, "cursor": cursor, "search_id": search_id}, extra)
+
+    async def trending(
+        self,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The current hot search board.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("douyin_trending", {}, extra)
+
+    async def user_followers(
+        self,
+        sec_user_id: str,
+        *,
+        max_time: Optional[str] = None,
+        count: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A user's followers.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            sec_user_id: Sec user id (e.g. "MS4wLjABAAAAPCnTQLqza4Xqu-uO7KZHcKuILkO7RRz2oapyOC04AQ0").
+            max_time: Pagination timestamp from a previous response
+            count: Count.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("douyin_user_followers", {"sec_user_id": sec_user_id, "max_time": max_time, "count": count}, extra)
+
+    async def user_following(
+        self,
+        sec_user_id: str,
+        *,
+        max_time: Optional[str] = None,
+        count: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Accounts a user follows.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            sec_user_id: Sec user id (e.g. "MS4wLjABAAAAPCnTQLqza4Xqu-uO7KZHcKuILkO7RRz2oapyOC04AQ0").
+            max_time: Pagination timestamp from a previous response
+            count: Count.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("douyin_user_following", {"sec_user_id": sec_user_id, "max_time": max_time, "count": count}, extra)
+
+    async def user_likes(
+        self,
+        sec_user_id: str,
+        *,
+        max_cursor: Optional[str] = None,
+        count: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A user's publicly liked videos.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            sec_user_id: Sec user id (e.g. "MS4wLjABAAAAPCnTQLqza4Xqu-uO7KZHcKuILkO7RRz2oapyOC04AQ0").
+            max_cursor: Pagination cursor from a previous response
+            count: Count.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("douyin_user_likes", {"sec_user_id": sec_user_id, "max_cursor": max_cursor, "count": count}, extra)
+
+    async def user_live(
+        self,
+        sec_uid: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A user's current live stream.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            sec_uid: Sec uid (e.g. "MS4wLjABAAAAPCnTQLqza4Xqu-uO7KZHcKuILkO7RRz2oapyOC04AQ0").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("douyin_user_live", {"sec_uid": sec_uid}, extra)
+
+    async def user_posts(
+        self,
+        sec_user_id: str,
+        *,
+        max_cursor: Optional[str] = None,
+        count: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A user's published videos.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            sec_user_id: Sec user id (e.g. "MS4wLjABAAAAPCnTQLqza4Xqu-uO7KZHcKuILkO7RRz2oapyOC04AQ0").
+            max_cursor: Pagination cursor from a previous response
+            count: Count.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("douyin_user_posts", {"sec_user_id": sec_user_id, "max_cursor": max_cursor, "count": count}, extra)
+
+    async def user_profile(
+        self,
+        sec_user_id: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Profile details for a user.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            sec_user_id: User sec_user_id (e.g. "MS4wLjABAAAAPCnTQLqza4Xqu-uO7KZHcKuILkO7RRz2oapyOC04AQ0").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("douyin_user_profile", {"sec_user_id": sec_user_id}, extra)
+
+    async def video(
+        self,
+        aweme_id: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Full detail for a single video by id.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            aweme_id: Video id (e.g. "7436613508646702348").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("douyin_video", {"aweme_id": aweme_id}, extra)
+
+    async def video_by_share_url(
+        self,
+        share_url: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Resolve a share link to its video detail.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            share_url: A douyin.com or v.douyin.com share link (e.g. "https://v.douyin.com/v1zNJi__Teg/").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("douyin_video_by-share-url", {"share_url": share_url}, extra)
+
+    async def video_comment_replies(
+        self,
+        aweme_id: str,
+        comment_id: str,
+        *,
+        cursor: Optional[int] = None,
+        count: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Replies under a comment.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            aweme_id: Aweme id (e.g. "7436613508646702348").
+            comment_id: Comment id (e.g. "7436619707668759306").
+            cursor: Cursor.
+            count: Count.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("douyin_video_comment-replies", {"aweme_id": aweme_id, "comment_id": comment_id, "cursor": cursor, "count": count}, extra)
+
+    async def video_comments(
+        self,
+        aweme_id: str,
+        *,
+        cursor: Optional[int] = None,
+        count: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Top-level comments on a video.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            aweme_id: Aweme id (e.g. "7436613508646702348").
+            cursor: Cursor.
+            count: Count.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("douyin_video_comments", {"aweme_id": aweme_id, "cursor": cursor, "count": count}, extra)
+
+    async def video_statistics(
+        self,
+        aweme_ids: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Play, like, share and download counts for one or more videos.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            aweme_ids: One or more video ids, comma separated (e.g. "7436613508646702348").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("douyin_video_statistics", {"aweme_ids": aweme_ids}, extra)
+
+class _AsyncEtsyNamespace:
+    """Etsy endpoints (5): Listing Details, Shop Reviews, Product Search, Shop Profile, Shop Listings."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def product(
+        self,
+        listing: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Full details for one listing: description, price, availability, material, category path, ship-from, all images, buyer-selectable variations, aggregate rating and the first page of reviews, plus the shop. Accepts a listing id or a listing URL.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            listing: Etsy listing id or a listing URL containing /listing/<id>/ (any etsy domain) (e.g. "1510223855").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("etsy_product", {"listing": listing}, extra)
+
+    async def reviews(
+        self,
+        shop: str,
+        *,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A shop's reviews, paginated across all its listings (~14 per page). Each review carries rating, author, date, text, reviewer avatar and the source listing it belongs to. A listing's own first-page reviews ride the product endpoint.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            shop: Etsy shop name or a shop URL like https://www.etsy.com/shop/StonehousePotteryOH (e.g. "StonehousePotteryOH").
+            page: Results page, 1-based.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("etsy_reviews", {"shop": shop, "page": page}, extra)
+
+    async def search(
+        self,
+        query: str,
+        *,
+        page: Optional[int] = None,
+        sort: Optional[Literal["relevance", "lowest_price", "highest_price", "most_recent"]] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        free_shipping: Optional[bool] = None,
+        on_sale: Optional[bool] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search Etsy listings: title, price with discounts, image, shop, the shop's rating and review count (Etsy search cards show the seller rating, not a per-listing one; the listing's own rating is on /etsy/product), ad and free-shipping flags. Paginated by page.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            query: Query (e.g. "ceramic mug").
+            page: Results page, 1-based.
+            sort: Result sort order. Defaults to relevance (Etsy's own default). most_recent sorts by newest listings.
+            min_price: Minimum price filter, in the marketplace currency (USD).
+            max_price: Maximum price filter, in the marketplace currency (USD).
+            free_shipping: Only listings that offer free shipping.
+            on_sale: Only listings currently discounted.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("etsy_search", {"query": query, "page": page, "sort": sort, "min_price": min_price, "max_price": max_price, "free_shipping": free_shipping, "on_sale": on_sale}, extra)
+
+    async def shop(
+        self,
+        shop: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A shop's profile and stats: headline, location, logo and banner, year opened, sales and admirer counts, rating, review and listing counts, star-seller flag, announcement, about and sections. Accepts a shop name or a shop URL.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            shop: Etsy shop name or a shop URL like https://www.etsy.com/shop/StonehousePotteryOH (e.g. "StonehousePotteryOH").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("etsy_shop", {"shop": shop}, extra)
+
+    async def shop_products(
+        self,
+        shop: str,
+        *,
+        page: Optional[int] = None,
+        sort: Optional[Literal["relevance", "lowest_price", "highest_price", "most_recent"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A page of a shop's listings, same card shape as search (shop-grid cards carry no per-card rating). Paginated by page.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            shop: Etsy shop name or a shop URL like https://www.etsy.com/shop/StonehousePotteryOH (e.g. "StonehousePotteryOH").
+            page: Results page, 1-based.
+            sort: Result sort order. Defaults to relevance (Etsy's own default). most_recent sorts by newest listings.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("etsy_shop_products", {"shop": shop, "page": page, "sort": sort}, extra)
+
+class _AsyncFacebookNamespace:
+    """Facebook endpoints (11): Event, Group, Group Posts, Hashtag, Post Details, Post Comments, Page Profile, Page Photos, Page Posts, Page Reels, Reel / Video."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def event(
+        self,
+        url: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A public event: name, description, start and end time, location, host, going and interested counts, and cover photo. Accepts an event URL or event id.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A Facebook URL for the requested surface (a page, profile, post, reel, group, or event) (e.g. "https://www.facebook.com/nike").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("facebook_event", {"url": url}, extra)
+
+    async def group(
+        self,
+        url: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A public group's profile: id, name, visibility, member count, description and privacy. Private groups are reported as unavailable. Accepts a group URL or group id.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A Facebook URL for the requested surface (a page, profile, post, reel, group, or event) (e.g. "https://www.facebook.com/nike").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("facebook_group", {"url": url}, extra)
+
+    async def group_posts(
+        self,
+        url: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The top posts in a public group: author, text, timestamp, reactions, comment and share counts, media and permalink. Returns the current top posts, not the full feed. Accepts a group URL or group id.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A Facebook URL for the requested surface (a page, profile, post, reel, group, or event) (e.g. "https://www.facebook.com/nike").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("facebook_group_posts", {"url": url}, extra)
+
+    async def hashtag(
+        self,
+        tag: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The top public posts for a hashtag: author, text, timestamp, reactions, media and permalink.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            tag: A hashtag name, with or without the leading # (e.g. "photography").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("facebook_hashtag", {"tag": tag}, extra)
+
+    async def post(
+        self,
+        url: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Full detail for one post: author, text, timestamp, reaction total and breakdown by type, comment and share counts, top visible comments, media (image or downloadable video), and permalink. Accepts a post permalink URL.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A Facebook URL for the requested surface (a page, profile, post, reel, group, or event) (e.g. "https://www.facebook.com/nike").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("facebook_post", {"url": url}, extra)
+
+    async def post_comments(
+        self,
+        url: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The top visible comments on a post: comment id, author, text, reaction count and time. Returns the top comments, not the full comment thread or nested replies.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A Facebook URL for the requested surface (a page, profile, post, reel, group, or event) (e.g. "https://www.facebook.com/nike").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("facebook_post_comments", {"url": url}, extra)
+
+    async def profile(
+        self,
+        url: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A page or public profile: name, category, verified flag, likes, followers, talking-about and were-here counts, bio, and (where the page published them) website, phone, email, address, hours, price range, services, aggregate rating, screenname, creation date, profile picture and cover photo. Accepts a page URL or page id.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A Facebook URL for the requested surface (a page, profile, post, reel, group, or event) (e.g. "https://www.facebook.com/nike").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("facebook_profile", {"url": url}, extra)
+
+    async def profile_photos(
+        self,
+        url: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A page's photo grid: photo id, image URL and accessibility caption.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A Facebook URL for the requested surface (a page, profile, post, reel, group, or event) (e.g. "https://www.facebook.com/nike").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("facebook_profile_photos", {"url": url}, extra)
+
+    async def profile_posts(
+        self,
+        url: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The most recent top posts on a page: text, timestamp, reaction total and breakdown by type, comment and share counts, attached media and permalink. Returns the current top posts, not the full historical feed.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A Facebook URL for the requested surface (a page, profile, post, reel, group, or event) (e.g. "https://www.facebook.com/nike").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("facebook_profile_posts", {"url": url}, extra)
+
+    async def profile_reels(
+        self,
+        url: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A page's reels: id, url, downloadable video URLs, thumbnail, duration, play count and owner id. Returns roughly a dozen reels in one call.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A Facebook URL for the requested surface (a page, profile, post, reel, group, or event) (e.g. "https://www.facebook.com/nike").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("facebook_profile_reels", {"url": url}, extra)
+
+    async def reel(
+        self,
+        url: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One reel, video or watch item: id, title, description, downloadable HD and SD video URLs, thumbnail, duration, view and play counts, reactions, comments, shares, owner and permalink. The video URLs are directly downloadable and are signed with a short expiry.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A Facebook URL for the requested surface (a page, profile, post, reel, group, or event) (e.g. "https://www.facebook.com/nike").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("facebook_reel", {"url": url}, extra)
+
+class _AsyncGithubNamespace:
+    """GitHub endpoints (13): Issue, Issue Comments, Profile, Profile Repos, Repo, Repo Dossier, Repo Issues, Repo README, Repo Releases, Repo Top Issues, Search, User Email, Profile Velocity."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def issue(
+        self,
+        url: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A single issue or pull request.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: An issue/PR URL (.../issues/<n> or .../pull/<n>) or <owner>/<repo>#<n> (e.g. "facebook/react#37330").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("github_issue", {"url": url}, extra)
+
+    async def issue_comments(
+        self,
+        url: str,
+        *,
+        since: Optional[str] = None,
+        per_page: Optional[int] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The comments on an issue or pull request.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: An issue/PR URL (.../issues/<n> or .../pull/<n>) or <owner>/<repo>#<n> (e.g. "facebook/react#37330").
+            since: ISO8601; only comments updated at or after this time.
+            per_page: Items per page, 1-100.
+            page: Page number, 1-based.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("github_issue_comments", {"url": url, "since": since, "per_page": per_page, "page": page}, extra)
+
+    async def profile(
+        self,
+        handle: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A GitHub user's public profile.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            handle: GitHub username, @handle, or a github.com/<user> URL (e.g. "torvalds").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("github_profile", {"handle": handle}, extra)
+
+    async def profile_repos(
+        self,
+        handle: str,
+        *,
+        type: Optional[Literal["all", "owner", "member"]] = None,
+        sort: Optional[Literal["created", "updated", "pushed", "full_name"]] = None,
+        direction: Optional[Literal["asc", "desc"]] = None,
+        per_page: Optional[int] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A user's repositories, paginated and sortable.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            handle: GitHub username, @handle, or a github.com/<user> URL (e.g. "torvalds").
+            type: Repo affiliation filter.
+            sort: Sort field. Default updated.
+            direction: Sort direction.
+            per_page: Items per page, 1-100.
+            page: Page number, 1-based.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("github_profile_repos", {"handle": handle, "type": type, "sort": sort, "direction": direction, "per_page": per_page, "page": page}, extra)
+
+    async def repo(
+        self,
+        url: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A repository's stars, forks, issues, license, topics and metadata.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A github.com/<owner>/<repo> URL or a bare <owner>/<repo> (e.g. "facebook/react").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("github_repo", {"url": url}, extra)
+
+    async def repo_dossier(
+        self,
+        url: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A composite repository profile: core metadata, README excerpt, latest releases, top issues, language breakdown, top contributors and weekly activity.
+
+        Costs 5 credits. Returns the API response as a dict.
+
+        Args:
+            url: A github.com/<owner>/<repo> URL or a bare <owner>/<repo> (e.g. "facebook/react").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("github_repo_dossier", {"url": url}, extra)
+
+    async def repo_issues(
+        self,
+        url: str,
+        *,
+        type: Optional[Literal["issue", "pr", "all"]] = None,
+        state: Optional[Literal["open", "closed", "all"]] = None,
+        labels: Optional[str] = None,
+        sort: Optional[Literal["created", "updated", "comments"]] = None,
+        direction: Optional[Literal["asc", "desc"]] = None,
+        since: Optional[str] = None,
+        per_page: Optional[int] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A repository's issues (pull requests filtered out by default).
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A github.com/<owner>/<repo> URL or a bare <owner>/<repo> (e.g. "facebook/react").
+            type: issue (default, PRs filtered out), pr, or all.
+            state: Issue state. Default open.
+            labels: Comma-separated label names.
+            sort: Sort.
+            direction: Direction.
+            since: ISO8601; only issues updated at or after this time.
+            per_page: Items per page, 1-100.
+            page: Page number, 1-based.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("github_repo_issues", {"url": url, "type": type, "state": state, "labels": labels, "sort": sort, "direction": direction, "since": since, "per_page": per_page, "page": page}, extra)
+
+    async def repo_readme(
+        self,
+        url: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A repository's README as decoded markdown.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A github.com/<owner>/<repo> URL or a bare <owner>/<repo> (e.g. "facebook/react").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("github_repo_readme", {"url": url}, extra)
+
+    async def repo_releases(
+        self,
+        url: str,
+        *,
+        per_page: Optional[int] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A repository's releases with assets and download counts.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A github.com/<owner>/<repo> URL or a bare <owner>/<repo> (e.g. "facebook/react").
+            per_page: Items per page, 1-100.
+            page: Page number, 1-based.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("github_repo_releases", {"url": url, "per_page": per_page, "page": page}, extra)
+
+    async def repo_top_issues(
+        self,
+        url: str,
+        *,
+        sort: Optional[Literal["reactions", "comments"]] = None,
+        per_page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A repository's most-reacted open issues (reaction-ranked).
+
+        Costs 5 credits. Returns the API response as a dict.
+
+        Args:
+            url: A github.com/<owner>/<repo> URL or a bare <owner>/<repo> (e.g. "facebook/react").
+            sort: Rank by reactions (default) or comments.
+            per_page: Number of issues, default 10.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("github_repo_top-issues", {"url": url, "sort": sort, "per_page": per_page}, extra)
+
+    async def search(
+        self,
+        query: str,
+        *,
+        type: Optional[Literal["repositories", "users", "issues", "code", "commits"]] = None,
+        sort: Optional[str] = None,
+        order: Optional[Literal["asc", "desc"]] = None,
+        per_page: Optional[int] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search repositories, users, issues, code or commits.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Free-text GitHub search query (e.g. "machine learning").
+            type: Search vertical. Default repositories.
+            sort: GitHub sort field (e.g. stars, forks, updated, reactions).
+            order: Order.
+            per_page: Items per page, 1-100.
+            page: Page number, 1-based.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("github_search", {"query": query, "type": type, "sort": sort, "order": order, "per_page": per_page, "page": page}, extra)
+
+    async def user_email(
+        self,
+        handle: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Resolve a GitHub username to public commit email(s) via commit-metadata OSINT. Flags @users.noreply.github.com addresses.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            handle: GitHub username, @handle, or a github.com/<user> URL (e.g. "torvalds").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("github_user_email", {"handle": handle}, extra)
+
+    async def user_profile_velocity(
+        self,
+        handle: str,
+        *,
+        depth: Optional[Literal["quick", "default", "deep"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A user's public-activity velocity: event counts, active days, events/week and most-active repo over the last 90 days.
+
+        Costs 10 credits. Returns the API response as a dict.
+
+        Args:
+            handle: GitHub username, @handle, or a github.com/<user> URL (e.g. "torvalds").
+            depth: quick = 1 page of events, default/deep = up to 3 (GitHub caps the public feed at 300 events / 90 days).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("github_user_profile-velocity", {"handle": handle, "depth": depth}, extra)
+
+class _AsyncPinterestNamespace:
+    """Pinterest endpoints (6): Board Pins, Pin Details, Profile, Search, URL Save Counts, User Boards."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def board(
+        self,
+        board: str,
+        *,
+        cursor: Optional[str] = None,
+        page_size: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A board's metadata plus a page of its pins, cursor-paginated. Accepts a board URL, a username/slug pair, or a numeric board id (metadata is only available for the first two forms).
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            board: Board URL, a username/slug pair like pinterest/spice-up-your-dinner-plans, or a numeric board id. With a bare id the board metadata cannot be fetched, so the response's board field is null (e.g. "https://www.pinterest.com/pinterest/spice-up-your-dinner-plans/").
+            cursor: Opaque pagination cursor from a previous response. Omit for the first page; when the response's cursor is null the feed is exhausted.
+            page_size: Pins per page, 1-50. Default 25.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("pinterest_board", {"board": board, "cursor": cursor, "page_size": page_size}, extra)
+
+    async def pin(
+        self,
+        pin: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Full details for one pin: save/share/comment counts, reactions, destination-page metadata, video URL, dominant color, board, pinner and original pinner. Accepts a pin URL, a bare pin id, or a pin.it share link.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            pin: Pin URL on any Pinterest domain, a bare numeric pin id, or a pin.it share link (e.g. "https://www.pinterest.com/pin/104779128829676115/").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("pinterest_pin", {"pin": pin}, extra)
+
+    async def profile(
+        self,
+        username: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A user's public profile: bio, website, follower/following counts, pin and board counts, merchant and partner flags, account creation date.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            username: Pinterest username (optionally with a leading @) or a profile URL like https://www.pinterest.com/pinterest/ (e.g. "pinterest").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("pinterest_profile", {"username": username}, extra)
+
+    async def search(
+        self,
+        query: str,
+        *,
+        cursor: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search Pinterest pins by keyword: title, description, image renditions, external destination link, video URL for video pins, board and pinner. Cursor-paginated; feed the response's cursor back to get the next page.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Query (e.g. "home decor ideas").
+            cursor: Opaque pagination cursor from a previous response. Omit for the first page; when the response's cursor is null the feed is exhausted.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("pinterest_search", {"query": query, "cursor": cursor}, extra)
+
+    async def url_stats(
+        self,
+        urls: list[str],
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """How many times external URLs have been saved to Pinterest, up to 10 URLs per call. 1 credit for 1-5 URLs, 2 credits for 6-10. Counts come from Pinterest's own save-count widget and can be 0 or stale for some domains.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            urls: 1-10 absolute http(s) URLs. Matching is exact-string on Pinterest's side (scheme, trailing slash and query variants count separately), and counts can be 0 or stale for some domains (e.g. ["https://www.nytimes.com", "https://www.allrecipes.com"]).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("pinterest_url-stats", {"urls": urls}, extra)
+
+    async def user_boards(
+        self,
+        username: str,
+        *,
+        cursor: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """All public boards of a user: name, URL and slug, description, pin/follower/section counts, cover image and owner.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            username: Pinterest username (optionally with a leading @) or a profile URL like https://www.pinterest.com/pinterest/ (e.g. "pinterest").
+            cursor: Opaque pagination cursor from a previous response. Omit for the first page; when the response's cursor is null the feed is exhausted.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("pinterest_user_boards", {"username": username, "cursor": cursor}, extra)
+
+class _AsyncTwitchNamespace:
+    """Twitch endpoints (4): Clip, Profile, User Schedule, User Videos."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def clip(
+        self,
+        clip: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A single clip's metadata and directly-downloadable MP4 qualities.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            clip: Clip slug or clip URL (clips.twitch.tv/<slug> or twitch.tv/<channel>/clip/<slug>) (e.g. "DeliciousDelightfulPicklesWOOP").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("twitch_clip", {"clip": clip}, extra)
+
+    async def profile(
+        self,
+        handle: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A Twitch channel's profile, follower count, live status and current stream.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            handle: Twitch username, @handle, or a twitch.tv/<user> URL (e.g. "shroud").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("twitch_profile", {"handle": handle}, extra)
+
+    async def user_schedule(
+        self,
+        handle: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A channel's stream schedule segments (null when the channel has none).
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            handle: Twitch username, @handle, or a twitch.tv/<user> URL (e.g. "shroud").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("twitch_user_schedule", {"handle": handle}, extra)
+
+    async def user_videos(
+        self,
+        handle: str,
+        *,
+        type: Optional[Literal["ARCHIVE", "HIGHLIGHT", "UPLOAD", "PAST_PREMIERE"]] = None,
+        sort_by: Optional[Literal["TIME", "VIEWS"]] = None,
+        first: Optional[int] = None,
+        cursor: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A channel's VODs / highlights / uploads, paginated and sortable.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            handle: Twitch username, @handle, or a twitch.tv/<user> URL (e.g. "shroud").
+            type: Video type. Default ARCHIVE (past broadcasts).
+            sort_by: TIME (newest first, default) or VIEWS.
+            first: Videos per page, 1-100. Default 30.
+            cursor: Pagination cursor from a previous response's `cursor`. Note: Twitch does not serve video pagination past the first page; prefer a larger `first` (up to 100).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("twitch_user_videos", {"handle": handle, "type": type, "sort_by": sort_by, "first": first, "cursor": cursor}, extra)
+
+class _AsyncWeiboNamespace:
+    """Weibo endpoints (30): Hot Search, Hot Search Index, Post, Post Comments, Post Likes, Post Reposts, Post Sub-comments, Entertainment Ranking, Hot Ranking Timeline, Life Ranking, Social Ranking, Advanced Search, AI Search, Image Search, Realtime Search, Similar Search, Topic Search, User Search, Video Search, User Fans, User Following, User Info, User Info Detail, User Original Posts, User Posts, Recommend Timeline, Search User Posts, User Video Collection, User Video Collections, User Videos."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def hot_search(
+        self,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The current hot search board.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("weibo_hot-search", {}, extra)
+
+    async def hot_search_index(
+        self,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The top hot search entries.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("weibo_hot-search_index", {}, extra)
+
+    async def post(
+        self,
+        id: str,
+        *,
+        is_get_long_text: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Full detail for a single post by id.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: Post id (e.g. "5092682368025584").
+            is_get_long_text: Return full long-form text ("true"/"false")
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("weibo_post", {"id": id, "is_get_long_text": is_get_long_text}, extra)
+
+    async def post_comments(
+        self,
+        id: str,
+        *,
+        count: Optional[int] = None,
+        max_id: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Top-level comments on a post.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: Post id (e.g. "5092682368025584").
+            count: Count.
+            max_id: Pagination cursor from a previous response
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("weibo_post_comments", {"id": id, "count": count, "max_id": max_id}, extra)
+
+    async def post_likes(
+        self,
+        id: str,
+        *,
+        attitude_type: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Accounts that liked a post.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: Post id (e.g. "5092682368025584").
+            attitude_type: Attitude type.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("weibo_post_likes", {"id": id, "attitude_type": attitude_type}, extra)
+
+    async def post_reposts(
+        self,
+        id: str,
+        *,
+        max_id: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Reposts of a post.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: Post id (e.g. "5092682368025584").
+            max_id: Max id.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("weibo_post_reposts", {"id": id, "max_id": max_id}, extra)
+
+    async def post_sub_comments(
+        self,
+        id: str,
+        *,
+        count: Optional[int] = None,
+        max_id: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Replies under a post's comments.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            id: Post id (e.g. "5092682368025584").
+            count: Count.
+            max_id: Pagination cursor from a previous response
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("weibo_post_sub-comments", {"id": id, "count": count, "max_id": max_id}, extra)
+
+    async def rankings_entertainment(
+        self,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The entertainment ranking board.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("weibo_rankings_entertainment", {}, extra)
+
+    async def rankings_hot_timeline(
+        self,
+        ranking_type: str,
+        *,
+        since_id: Optional[str] = None,
+        max_id: Optional[str] = None,
+        count: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Trending posts over a time window.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            ranking_type: e.g. "hour", "day"
+            since_id: Since id.
+            max_id: Max id.
+            count: Count.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("weibo_rankings_hot-timeline", {"ranking_type": ranking_type, "since_id": since_id, "max_id": max_id, "count": count}, extra)
+
+    async def rankings_life(
+        self,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The lifestyle ranking board.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("weibo_rankings_life", {}, extra)
+
+    async def rankings_social(
+        self,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The social ranking board.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("weibo_rankings_social", {}, extra)
+
+    async def search_advanced(
+        self,
+        q: str,
+        *,
+        search_type: Optional[str] = None,
+        include_type: Optional[str] = None,
+        timescope: Optional[str] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Keyword search with type and time filters.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            q: Search keyword (e.g. "yu7").
+            search_type: e.g. "hot", "realtime", "video"
+            include_type: e.g. "pic", "video", "article"
+            timescope: custom:2025-09-01-0:2025-09-08-23
+            page: Page.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("weibo_search_advanced", {"q": q, "search_type": search_type, "include_type": include_type, "timescope": timescope, "page": page}, extra)
+
+    async def search_ai(
+        self,
+        query: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """AI-assisted answer for a query.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search query (e.g. "#\u6cd5\u56fd#").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("weibo_search_ai", {"query": query}, extra)
+
+    async def search_pics(
+        self,
+        query: str,
+        *,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Image posts matching a keyword.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search keyword (e.g. "yu7").
+            page: Page.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("weibo_search_pics", {"query": query, "page": page}, extra)
+
+    async def search_realtime(
+        self,
+        query: str,
+        *,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Newest posts matching a keyword.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search keyword (e.g. "yu7").
+            page: Page.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("weibo_search_realtime", {"query": query, "page": page}, extra)
+
+    async def search_similar(
+        self,
+        keyword: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Related search terms and accounts for a keyword.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            keyword: Search keyword (e.g. "#\u5fae\u535a\u5947\u9047\u8bb0#").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("weibo_search_similar", {"keyword": keyword}, extra)
+
+    async def search_topics(
+        self,
+        query: str,
+        *,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Topics matching a keyword.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search keyword (e.g. "yu7").
+            page: Page.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("weibo_search_topics", {"query": query, "page": page}, extra)
+
+    async def search_users(
+        self,
+        *,
+        query: Optional[str] = None,
+        page: Optional[int] = None,
+        region: Optional[str] = None,
+        auth: Optional[str] = None,
+        gender: Optional[str] = None,
+        age: Optional[str] = None,
+        nickname: Optional[str] = None,
+        tag: Optional[str] = None,
+        school: Optional[str] = None,
+        work: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Users matching a keyword and filters.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search keyword (e.g. "yu7").
+            page: Page.
+            region: custom:11:1
+            auth: e.g. "org_vip"
+            gender: "man" or "woman"
+            age: e.g. "22y"
+            nickname: Nickname.
+            tag: Tag.
+            school: School.
+            work: Work.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("weibo_search_users", {"query": query, "page": page, "region": region, "auth": auth, "gender": gender, "age": age, "nickname": nickname, "tag": tag, "school": school, "work": work}, extra)
+
+    async def search_videos(
+        self,
+        query: str,
+        *,
+        mode: Optional[str] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Videos matching a keyword.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search keyword (e.g. "yu7").
+            mode: "hot" or "all"
+            page: Page.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("weibo_search_videos", {"query": query, "mode": mode, "page": page}, extra)
+
+    async def user_fans(
+        self,
+        uid: str,
+        *,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A user's followers.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            uid: Uid (e.g. "1722594714").
+            page: Page.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("weibo_user_fans", {"uid": uid, "page": page}, extra)
+
+    async def user_following(
+        self,
+        uid: str,
+        *,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Accounts a user follows.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            uid: Uid (e.g. "1722594714").
+            page: Page.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("weibo_user_following", {"uid": uid, "page": page}, extra)
+
+    async def user_info(
+        self,
+        *,
+        uid: Optional[str] = None,
+        custom: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Profile details for a user by id or handle.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            uid: Numeric user id (e.g. "7277477906").
+            custom: Custom profile handle (e.g. "shuqi").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("weibo_user_info", {"uid": uid, "custom": custom}, extra)
+
+    async def user_info_detail(
+        self,
+        uid: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Extended profile details for a user.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            uid: Numeric user id (e.g. "7277477906").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("weibo_user_info-detail", {"uid": uid}, extra)
+
+    async def user_original_posts(
+        self,
+        uid: str,
+        *,
+        page: Optional[int] = None,
+        since_id: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A user's original (non-repost) posts.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            uid: Uid (e.g. "7277477906").
+            page: Page.
+            since_id: Since id.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("weibo_user_original-posts", {"uid": uid, "page": page, "since_id": since_id}, extra)
+
+    async def user_posts(
+        self,
+        uid: str,
+        *,
+        page: Optional[int] = None,
+        feature: Optional[int] = None,
+        since_id: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A user's posts, with an optional detail level.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            uid: Uid (e.g. "7277477906").
+            page: Page.
+            feature: Detail level, 0-3
+            since_id: Pagination cursor from a previous response
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("weibo_user_posts", {"uid": uid, "page": page, "feature": feature, "since_id": since_id}, extra)
+
+    async def user_recommend_timeline(
+        self,
+        *,
+        refresh: Optional[int] = None,
+        group_id: Optional[str] = None,
+        containerid: Optional[str] = None,
+        extparam: Optional[str] = None,
+        max_id: Optional[str] = None,
+        count: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The recommended home timeline.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            refresh: Refresh.
+            group_id: Group id.
+            containerid: Containerid.
+            extparam: Extparam.
+            max_id: Max id.
+            count: Count.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("weibo_user_recommend-timeline", {"refresh": refresh, "group_id": group_id, "containerid": containerid, "extparam": extparam, "max_id": max_id, "count": count}, extra)
+
+    async def user_search_posts(
+        self,
+        uid: str,
+        *,
+        q: Optional[str] = None,
+        page: Optional[int] = None,
+        starttime: Optional[int] = None,
+        endtime: Optional[int] = None,
+        hasori: Optional[int] = None,
+        hasret: Optional[int] = None,
+        hastext: Optional[int] = None,
+        haspic: Optional[int] = None,
+        hasvideo: Optional[int] = None,
+        hasmusic: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search within one user's posts.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            uid: Uid (e.g. "7277477906").
+            q: Keyword to match within the user's posts
+            page: Page.
+            starttime: Unix start time
+            endtime: Unix end time
+            hasori: Hasori.
+            hasret: Hasret.
+            hastext: Hastext.
+            haspic: Haspic.
+            hasvideo: Hasvideo.
+            hasmusic: Hasmusic.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("weibo_user_search-posts", {"uid": uid, "q": q, "page": page, "starttime": starttime, "endtime": endtime, "hasori": hasori, "hasret": hasret, "hastext": hastext, "haspic": haspic, "hasvideo": hasvideo, "hasmusic": hasmusic}, extra)
+
+    async def user_video_collection(
+        self,
+        cid: str,
+        *,
+        cursor: Optional[str] = None,
+        tab_code: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Videos inside a collection folder.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            cid: Collection id (e.g. "4883992307236954").
+            cursor: Cursor.
+            tab_code: Tab code.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("weibo_user_video-collection", {"cid": cid, "cursor": cursor, "tab_code": tab_code}, extra)
+
+    async def user_video_collections(
+        self,
+        uid: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A user's video collection folders.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            uid: Numeric user id (e.g. "7277477906").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("weibo_user_video-collections", {"uid": uid}, extra)
+
+    async def user_videos(
+        self,
+        uid: str,
+        *,
+        cursor: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A user's published videos.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            uid: Uid (e.g. "7277477906").
+            cursor: Pagination cursor from a previous response
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("weibo_user_videos", {"uid": uid, "cursor": cursor}, extra)
