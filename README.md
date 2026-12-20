@@ -19663,6 +19663,36 @@ online stock level of 98 and 195 base points, rated 4.7 from 27
 reviews. Failed calls and refused inputs are not charged; a not-found
 is charged.
 
+### Shopee
+
+8 Shopee stores: Singapore (`sg`), Malaysia (`my`), Philippines (`ph`), Indonesia (`id`), Thailand (`th`), Vietnam (`vn`), Taiwan (`tw`), Brazil (`br`). Prices come in each store's currency. Scavio is not affiliated with Shopee.
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient(api_key="sk_live_your_key")
+
+found = client.shopee.search(query="wireless earbuds", country="sg")
+for p in found["data"]["products"]:
+    print(p["price"], p["currency"], p["title"])
+
+specs = client.shopee.product_specs(url=found["data"]["products"][0]["url"])
+shop = client.shopee.shop(shop="crysvia.sg", country="sg")
+```
+
+| Method | What it returns | Cost |
+|---|---|---|
+| `shopee.search` | Search one Shopee store: up to 100 products with title, price, currency, shop and item id, image, link and, where Shopee shows them, original price, discount, rating, units sold and location. There is no second page. | 10 credits per 20 products returned. |
+| `shopee.product` | One Shopee product by link or ids: title, description, price, currency, rating, review count, image, shop and variants. Shopee hides the price of some products; price is then null. Not available for Taiwan: use the specs there. | 3 credits. |
+| `shopee.product_specs` | What a Shopee product is, by link or ids: description, brand, category path, every image, variations and SKUs with stock yes or no, attributes, where it ships from, and the shop profile. No price. | 1 credit. |
+| `shopee.reviews` | Reviews of one Shopee product, 20 per page: stars, text, date, variant bought, photos and video, seller reply, and separate ratings for quality, service and delivery. Not available for Indonesia. | 20 credits per page. |
+| `shopee.shop` | One Shopee shop: rating with good, neutral and bad counts, followers, number of products, response rate and time, cancellation rate, official shop or not, opening date and last active time. | 1 credit. |
+| `shopee.categories` | The category tree of one Shopee store in its own language, about 250 to 400 categories with id, level and parent. | 1 credit. |
+| `shopee.trending` | What people search for now on one Shopee store, 10 to 35 keywords in Shopee's order. Not available for Brazil. | 1 credit. |
+| `shopee.suggestions` | The suggestions Shopee shows while someone types a search, in its order. | 1 credit. |
+
+Nothing found, refused inputs and failed calls are free. Every method raises the request timeout to 100 seconds.
+
 ### 296. Website traffic estimates -- Similarweb website traffic overview
 
 Similarweb (similarweb.com), the website traffic and digital market

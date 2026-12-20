@@ -334,6 +334,7 @@ __all__ = [
     "_AsyncTrademeNamespace",
     "_AsyncShoppersdrugmartNamespace",
     "_AsyncSimilarwebNamespace",
+    "_AsyncShopeeNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -56274,3 +56275,172 @@ class _AsyncSimilarwebNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("similarweb_website", {"domain": domain}, extra)
+
+class _AsyncShopeeNamespace:
+    """Shopee (8 stores: Singapore, Malaysia, Philippines, Indonesia, Thailand, Vietnam, Taiwan, Brazil): product search, product, specs, reviews, shop, categories, trending searches and search suggestions. Prices in each store's currency."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: str,
+        country: Literal["sg", "my", "ph", "id", "th", "vn", "tw", "br"],
+        *,
+        sort_by: Optional[Literal["relevance", "popular", "newest", "price_asc", "price_desc"]] = None,
+        min_price: Optional[float] = None,
+        max_price: Optional[float] = None,
+        limit: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search one Shopee store: up to 100 products with title, price, currency, shop and item id, image, link and, where Shopee shows them, original price, discount, rating, units sold and location. There is no second page. Nothing found, refused inputs and failed calls are free. Usually 7 to 30 s; allow 100 s.
+
+        Costs 10 credits per 20 products returned. Returns the API response as a dict.
+
+        Args:
+            query: Search words. The store's own language finds the most.
+            country: Shopee store.
+            sort_by: Sort order. Defaults to relevance.
+            min_price: Lowest price, in the store's currency.
+            max_price: Highest price, in the store's currency.
+            limit: Most products to return, 1 to 100. Defaults to 20.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("shopee_search", {"query": query, "country": country, "sort_by": sort_by, "min_price": min_price, "max_price": max_price, "limit": limit}, extra)
+
+    async def product(
+        self,
+        url: Optional[str] = None,
+        *,
+        shop_id: Optional[str] = None,
+        item_id: Optional[str] = None,
+        country: Optional[Literal["sg", "my", "ph", "id", "th", "vn", "br"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Shopee product by link or ids: title, description, price, currency, rating, review count, image, shop and variants. Shopee hides the price of some products; price is then null. Not available for Taiwan: use the specs there. Nothing found, refused inputs and failed calls are free. Usually 5 to 60 s; allow 100 s.
+
+        Costs 3 credits. Returns the API response as a dict.
+
+        Args:
+            url: Shopee product link, ending in i.<shop id>.<item id> or /product/<shop id>/<item id>. Short links are not read.
+            shop_id: Instead of url, with item_id and country.
+            item_id: Instead of url, with shop_id and country.
+            country: Shopee store. Needed only without url.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("shopee_product", {"url": url, "shop_id": shop_id, "item_id": item_id, "country": country}, extra)
+
+    async def product_specs(
+        self,
+        url: Optional[str] = None,
+        *,
+        shop_id: Optional[str] = None,
+        item_id: Optional[str] = None,
+        country: Optional[Literal["sg", "my", "ph", "id", "th", "vn", "tw", "br"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """What a Shopee product is, by link or ids: description, brand, category path, every image, variations and SKUs with stock yes or no, attributes, where it ships from, and the shop profile. No price. Nothing found, refused inputs and failed calls are free. Usually 3 to 25 s; allow 100 s.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: Shopee product link, ending in i.<shop id>.<item id> or /product/<shop id>/<item id>. Short links are not read.
+            shop_id: Instead of url, with item_id and country.
+            item_id: Instead of url, with shop_id and country.
+            country: Shopee store. Needed only without url.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("shopee_product_specs", {"url": url, "shop_id": shop_id, "item_id": item_id, "country": country}, extra)
+
+    async def reviews(
+        self,
+        url: Optional[str] = None,
+        *,
+        shop_id: Optional[str] = None,
+        item_id: Optional[str] = None,
+        country: Optional[Literal["sg", "my", "ph", "th", "vn", "tw", "br"]] = None,
+        rating: Optional[int] = None,
+        with_media: Optional[bool] = None,
+        page_token: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Reviews of one Shopee product, 20 per page: stars, text, date, variant bought, photos and video, seller reply, and separate ratings for quality, service and delivery. Not available for Indonesia. Nothing found, refused inputs and failed calls are free. Usually 5 to 30 s; allow 100 s.
+
+        Costs 20 credits per page. Returns the API response as a dict.
+
+        Args:
+            url: Shopee product link, ending in i.<shop id>.<item id> or /product/<shop id>/<item id>. Short links are not read.
+            shop_id: Instead of url, with item_id and country.
+            item_id: Instead of url, with shop_id and country.
+            country: Shopee store. Needed only without url.
+            rating: Only reviews with this star rating.
+            with_media: Only reviews with photos or video. Not together with rating.
+            page_token: next_page_token from the last response, with the same parameters.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("shopee_reviews", {"url": url, "shop_id": shop_id, "item_id": item_id, "country": country, "rating": rating, "with_media": with_media, "page_token": page_token}, extra)
+
+    async def shop(
+        self,
+        shop: str,
+        *,
+        country: Optional[Literal["sg", "my", "ph", "id", "th", "vn", "tw", "br"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Shopee shop: rating with good, neutral and bad counts, followers, number of products, response rate and time, cancellation rate, official shop or not, opening date and last active time. Nothing found, refused inputs and failed calls are free. Usually 2 to 11 s; allow 100 s.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            shop: Shop username, numeric shop id, or shop link.
+            country: Shopee store. Not needed when shop is a link.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("shopee_shop", {"shop": shop, "country": country}, extra)
+
+    async def categories(
+        self,
+        country: Literal["sg", "my", "ph", "id", "th", "vn", "tw", "br"],
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The category tree of one Shopee store in its own language, about 250 to 400 categories with id, level and parent. Nothing found, refused inputs and failed calls are free. Usually 2 to 4 s; allow 100 s.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            country: Shopee store.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("shopee_categories", {"country": country}, extra)
+
+    async def trending(
+        self,
+        country: Literal["sg", "my", "ph", "id", "th", "vn", "tw"],
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """What people search for now on one Shopee store, 10 to 35 keywords in Shopee's order. Not available for Brazil. Nothing found, refused inputs and failed calls are free. Usually 2 to 3 s; allow 100 s.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            country: Shopee store.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("shopee_trending", {"country": country}, extra)
+
+    async def suggestions(
+        self,
+        query: str,
+        country: Literal["sg", "my", "ph", "id", "th", "vn", "tw", "br"],
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The suggestions Shopee shows while someone types a search, in its order. Nothing found, refused inputs and failed calls are free. Usually 2 to 3 s; allow 100 s.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: The words typed so far, in the store's own language.
+            country: Shopee store.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("shopee_suggestions", {"query": query, "country": country}, extra)

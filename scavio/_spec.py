@@ -85516,6 +85516,175 @@ _SIMILARWEB_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# --- Shopee: 8 endpoints over 8 stores. A product comes as url or as shop_id + item_id + country. ---
+_SHOPEE_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="shopee_search",
+        namespace="shopee",
+        method="search",
+        http="POST",
+        path="/api/v1/shopee/search",
+        summary=(
+            "Search one Shopee store: up to 100 products with title, price, currency, shop and "
+            "item id, image, link and, where Shopee shows them, original price, discount, rating, "
+            "units sold and location. There is no second page. Nothing found, refused inputs and "
+            "failed calls are free. Usually 7 to 30 s; allow 100 s."
+        ),
+        params=(
+            _req("query", "Search words. The store's own language finds the most."),
+            Param("country", 'Literal["sg", "my", "ph", "id", "th", "vn", "tw", "br"]', required=True, doc="Shopee store."),
+            _lit("sort_by", ("relevance", "popular", "newest", "price_asc", "price_desc"), "Sort order. Defaults to relevance."),
+            _float("min_price", "Lowest price, in the store's currency."),
+            _float("max_price", "Highest price, in the store's currency."),
+            _int("limit", "Most products to return, 1 to 100. Defaults to 20."),
+        ),
+        credits=10,
+        credits_note="Costs 10 credits per 20 products returned.",
+        min_timeout=100,
+    ),
+    Endpoint(
+        key="shopee_product",
+        namespace="shopee",
+        method="product",
+        http="POST",
+        path="/api/v1/shopee/product",
+        summary=(
+            "One Shopee product by link or ids: title, description, price, currency, rating, "
+            "review count, image, shop and variants. Shopee hides the price of some products; "
+            "price is then null. Not available for Taiwan: use the specs there. Nothing found, "
+            "refused inputs and failed calls are free. Usually 5 to 60 s; allow 100 s."
+        ),
+        params=(
+            Param("url", "Optional[str]", positional=True, doc="Shopee product link, ending in i.<shop id>.<item id> or /product/<shop id>/<item id>. Short links are not read."),
+            _str("shop_id", "Instead of url, with item_id and country."),
+            _str("item_id", "Instead of url, with shop_id and country."),
+            _lit("country", ("sg", "my", "ph", "id", "th", "vn", "br"), "Shopee store. Needed only without url."),
+        ),
+        credits=3,
+        one_of=(("item_id", "url"),),
+        min_timeout=100,
+    ),
+    Endpoint(
+        key="shopee_product_specs",
+        namespace="shopee",
+        method="product_specs",
+        http="POST",
+        path="/api/v1/shopee/product/specs",
+        summary=(
+            "What a Shopee product is, by link or ids: description, brand, category path, every "
+            "image, variations and SKUs with stock yes or no, attributes, where it ships from, "
+            "and the shop profile. No price. Nothing found, refused inputs and failed calls are "
+            "free. Usually 3 to 25 s; allow 100 s."
+        ),
+        params=(
+            Param("url", "Optional[str]", positional=True, doc="Shopee product link, ending in i.<shop id>.<item id> or /product/<shop id>/<item id>. Short links are not read."),
+            _str("shop_id", "Instead of url, with item_id and country."),
+            _str("item_id", "Instead of url, with shop_id and country."),
+            _lit("country", ("sg", "my", "ph", "id", "th", "vn", "tw", "br"), "Shopee store. Needed only without url."),
+        ),
+        credits=1,
+        one_of=(("item_id", "url"),),
+        min_timeout=100,
+    ),
+    Endpoint(
+        key="shopee_reviews",
+        namespace="shopee",
+        method="reviews",
+        http="POST",
+        path="/api/v1/shopee/reviews",
+        summary=(
+            "Reviews of one Shopee product, 20 per page: stars, text, date, variant bought, "
+            "photos and video, seller reply, and separate ratings for quality, service and "
+            "delivery. Not available for Indonesia. Nothing found, refused inputs and failed "
+            "calls are free. Usually 5 to 30 s; allow 100 s."
+        ),
+        params=(
+            Param("url", "Optional[str]", positional=True, doc="Shopee product link, ending in i.<shop id>.<item id> or /product/<shop id>/<item id>. Short links are not read."),
+            _str("shop_id", "Instead of url, with item_id and country."),
+            _str("item_id", "Instead of url, with shop_id and country."),
+            _lit("country", ("sg", "my", "ph", "th", "vn", "tw", "br"), "Shopee store. Needed only without url."),
+            _int("rating", "Only reviews with this star rating."),
+            _bool("with_media", "Only reviews with photos or video. Not together with rating."),
+            _str("page_token", "next_page_token from the last response, with the same parameters."),
+        ),
+        credits=20,
+        credits_note="Costs 20 credits per page.",
+        one_of=(("item_id", "url"),),
+        min_timeout=100,
+    ),
+    Endpoint(
+        key="shopee_shop",
+        namespace="shopee",
+        method="shop",
+        http="POST",
+        path="/api/v1/shopee/shop",
+        summary=(
+            "One Shopee shop: rating with good, neutral and bad counts, followers, number of "
+            "products, response rate and time, cancellation rate, official shop or not, opening "
+            "date and last active time. Nothing found, refused inputs and failed calls are free. "
+            "Usually 2 to 11 s; allow 100 s."
+        ),
+        params=(
+            _req("shop", "Shop username, numeric shop id, or shop link."),
+            _lit("country", ("sg", "my", "ph", "id", "th", "vn", "tw", "br"), "Shopee store. Not needed when shop is a link."),
+        ),
+        credits=1,
+        min_timeout=100,
+    ),
+    Endpoint(
+        key="shopee_categories",
+        namespace="shopee",
+        method="categories",
+        http="POST",
+        path="/api/v1/shopee/categories",
+        summary=(
+            "The category tree of one Shopee store in its own language, about 250 to 400 "
+            "categories with id, level and parent. Nothing found, refused inputs and failed calls "
+            "are free. Usually 2 to 4 s; allow 100 s."
+        ),
+        params=(
+            Param("country", 'Literal["sg", "my", "ph", "id", "th", "vn", "tw", "br"]', required=True, doc="Shopee store."),
+        ),
+        credits=1,
+        min_timeout=100,
+    ),
+    Endpoint(
+        key="shopee_trending",
+        namespace="shopee",
+        method="trending",
+        http="POST",
+        path="/api/v1/shopee/trending",
+        summary=(
+            "What people search for now on one Shopee store, 10 to 35 keywords in Shopee's order. "
+            "Not available for Brazil. Nothing found, refused inputs and failed calls are free. "
+            "Usually 2 to 3 s; allow 100 s."
+        ),
+        params=(
+            Param("country", 'Literal["sg", "my", "ph", "id", "th", "vn", "tw"]', required=True, doc="Shopee store."),
+        ),
+        credits=1,
+        min_timeout=100,
+    ),
+    Endpoint(
+        key="shopee_suggestions",
+        namespace="shopee",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/shopee/suggestions",
+        summary=(
+            "The suggestions Shopee shows while someone types a search, in its order. Nothing "
+            "found, refused inputs and failed calls are free. Usually 2 to 3 s; allow 100 s."
+        ),
+        params=(
+            _req("query", "The words typed so far, in the store's own language."),
+            Param("country", 'Literal["sg", "my", "ph", "id", "th", "vn", "tw", "br"]', required=True, doc="Shopee store."),
+        ),
+        credits=1,
+        min_timeout=100,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -103332,6 +103501,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_TRADEME_ENDPOINTS,
     *_SHOPPERSDRUGMART_ENDPOINTS,
     *_SIMILARWEB_ENDPOINTS,
+    *_SHOPEE_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one
     # store's, so store_id (from stores()) is required on search, product and
@@ -110471,6 +110641,7 @@ NAMESPACES: tuple[str, ...] = (
     "trademe",
     "shoppersdrugmart",
     "similarweb",
+    "shopee",
 )
 
 

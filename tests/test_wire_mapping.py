@@ -614,6 +614,8 @@ BODY_PRICED = {"walmart", "threads", "kuaishou", "instagram", "zara", "_core"}
 # Namespaces priced per endpoint: only these keys scale with the body
 # (warehouse count, or country "ca"); the rest of the namespace is flat.
 BODY_PRICED_KEYS = {
+    "shopee_search",
+    "shopee_reviews",
     "alibaba1688_product",
     "costco_product",
     "costco_prices",
@@ -44078,3 +44080,36 @@ def test_similarweb_docstrings_state_the_credits(module, monkeypatch):
     assert meta.endswith("2 credits.")
     assert not SIMILARWEB_BANNED.search(meta.lower()), SIMILARWEB_BANNED.search(meta.lower())
     assert not BATCH7_1127_BANNED.search(meta.lower()), BATCH7_1127_BANNED.search(meta.lower())
+
+
+# --- 2026-12-20: shopee (8 stores) ---
+
+SHOPEE_CALLS = {
+    "search": ("search", {"query": "wireless earbuds", "country": "sg", "limit": 40}),
+    "product": ("product", {"url": "https://shopee.sg/product/1175473958/28152111233"}),
+    "product_specs": ("product/specs", {"shop_id": "1175473958", "item_id": "28152111233", "country": "sg"}),
+    "reviews": ("reviews", {"url": "https://shopee.sg/product/1175473958/28152111233", "rating": 5}),
+    "shop": ("shop", {"shop": "crysvia.sg", "country": "sg"}),
+    "categories": ("categories", {"country": "tw"}),
+    "trending": ("trending", {"country": "my"}),
+    "suggestions": ("suggestions", {"query": "wireless", "country": "sg"}),
+}
+
+
+@pytest.mark.parametrize("method", SHOPEE_CALLS)
+def test_shopee_paths_and_bodies(monkeypatch, method):
+    """Each method posts exactly what it was given, with the 100 s floor."""
+    seen = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    path, body = SHOPEE_CALLS[method]
+    getattr(ScavioClient(api_key="sk_test").shopee, method)(**body)
+    assert seen == [(f"/api/v1/shopee/{path}", body, 100)]
+
+
+def test_shopee_covers_every_endpoint():
+    assert {e.method for e in ENDPOINTS.values() if e.namespace == "shopee"} == set(SHOPEE_CALLS)

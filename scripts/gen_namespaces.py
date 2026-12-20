@@ -2361,6 +2361,12 @@ _NS_META = {
         "Ratings and review counts are Shoppers Drug Mart's own; review text and reviewer "
         "details are never returned. Savings are never computed. 2 credits each."
     ),
+    "shopee": (
+        "Shopee",
+        "Shopee (8 stores: Singapore, Malaysia, Philippines, Indonesia, Thailand, Vietnam, Taiwan, "
+        "Brazil): product search, product, specs, reviews, shop, categories, trending searches and "
+        "search suggestions. Prices in each store's currency."
+    ),
     "similarweb": (
         "Similarweb",
         "Similarweb (similarweb.com, the website traffic and digital market intelligence "
