@@ -1071,6 +1071,10 @@ assert sold["total_results"] is None
 # ebay.seller() is a profile card only -- it cannot enumerate inventory.
 catalogue = client.ebay.search(seller="mytechstore", page=1)["data"]
 profile = client.ebay.seller("mytechstore")["data"]
+
+# Feedback, newest first, without eBay's automated positives: 200 a page.
+feedback = client.ebay.seller_feedback("mytechstore", sort="recent", include_automated=False, limit=200)["data"]
+print(feedback["positive_percent_12_months"], feedback["total_pages"])
 ```
 
 ### 19. Meta Ad Library -- Walking a Competitor's Whole Ad Set
@@ -19937,7 +19941,7 @@ Scavio works with popular AI/LLM frameworks:
 | LinkedIn | `person`, `person_about`, `person_posts`, `person_contact`, `company`, `company_posts`, `company_people`, `company_jobs`, `search_people`, `search_jobs`, `search_posts`, `job`, `post`, `post_comments` | `job` 30, `person_posts`/`company_posts`/`search_jobs`/`post_comments` 10 each, `person`/`person_about`/`company`/`post` 1 each; the five retired endpoints (`person_contact`, `company_people`, `company_jobs`, `search_people`, `search_posts`) return 410 and are never billed |
 | Threads | `profile`, `user_posts`, `user_replies`, `post`, `post_comments`, `search_users` | 2, but `profile`/`user_posts`/`user_replies` cost 4 when addressed by `username` instead of `user_id` |
 | Kuaishou | `profile`, `user_posts`, `user_live`, `user_resolve`, `video`, `video_comments`, `comment_replies`, `videos_batch`, `search`, `search_videos`, `search_users`, `search_live`, `tag_feed`, `trending` | priced per endpoint: `videos_batch` 40, `profile` and the four `search*` 10 each, `video` 2, the rest 1 |
-| eBay | `search` (live or sold listings), `product`, `seller` | 1 each |
+| eBay | `search` (live or sold listings), `product`, `seller`, `seller_feedback` | 1 each |
 | Target | `search`, `category`, `product`, `reviews`, `availability` | 1 each |
 | Home Depot | `search`, `product`, `reviews`, `stores`, `availability` (`country="ca"` for Home Depot Canada), `shipping` (US only); Canada only: `category`, `categories`, `stock`, `store`, `suggestions` | 2 each in the US, `shipping` 4; 1 each for Canada |
 | Zillow | `search`, `property`, `agent_reviews` | 1 each |

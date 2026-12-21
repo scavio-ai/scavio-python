@@ -87271,6 +87271,31 @@ _CATALOG_2026_12_21_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-21-2: generated from the API catalog by scripts/sync_catalog.py ======
+# Typed from the API's own request schemas. Edit freely: --emit only adds
+# what is missing.
+_CATALOG_2026_12_21_2_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="ebay_seller-feedback",
+        namespace="ebay",
+        method="seller_feedback",
+        http="POST",
+        path="/api/v1/ebay/seller-feedback",
+        summary="A member's feedback profile, a page at a time: feedback score, 12-month positive percentage, positive / neutral / negative counts for 1, 6 and 12 months, detailed seller ratings, and each feedback with its rating, comment, item, price, masked buyer, verified-purchase flag and when it was left. Filter by role, period and automated feedback; sort by relevance or newest; 25 to 200 a page.",
+        params=(
+            Param("seller", "str", required=True, doc="eBay username, as in ebay.com/usr/<name>: what `seller` on /ebay/seller and `seller_name` on a listing return (e.g. \"red-rock-uk\")."),
+            Param("role", "Optional[Literal[\"seller\", \"buyer\", \"all\"]]", doc="Which feedback: received as a seller (default), received as a buyer, or all received."),
+            Param("sort", "Optional[Literal[\"relevant\", \"recent\"]]", doc="eBay's order: relevant (eBay's default, most relevant first) or recent (newest first)."),
+            Param("period", "Optional[Literal[\"all\", \"1m\", \"6m\", \"12m\"]]", doc="Only feedback left in the last month, 6 months or 12 months. Defaults to all."),
+            Param("include_automated", "Optional[bool]", doc="Include the positive feedback eBay leaves by itself when a buyer leaves none. Defaults to true, as on eBay."),
+            Param("page", "Optional[int]", doc="Results page, 1-based. Defaults to 1."),
+            Param("limit", "Optional[Union[Literal[25], Literal[50], Literal[100], Literal[200]]]", doc="Feedback per page: 25, 50, 100 or 200. Defaults to 25."),
+        ),
+        credits=1,
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -105088,6 +105113,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_SHOPPERSDRUGMART_ENDPOINTS,
     *_SIMILARWEB_ENDPOINTS,
     *_SHOPEE_ENDPOINTS,
+    *_CATALOG_2026_12_21_2_ENDPOINTS,
     *_CATALOG_2026_12_21_ENDPOINTS,
     *_CATALOG_2026_12_20_ENDPOINTS,
     # =========================== Dollar General ==========================

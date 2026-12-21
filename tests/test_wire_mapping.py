@@ -1522,7 +1522,7 @@ def test_new_platform_endpoint_counts():
         "walmart": 10,
         "threads": 6,
         "kuaishou": 14,
-        "ebay": 3,
+        "ebay": 4,
         "target": 5,
         "home_depot": 12,
         "zillow": 3,
@@ -44134,3 +44134,28 @@ def test_amazon_page_endpoints_wire(monkeypatch):
     assert captured["json"] == {"node_id": "502394"}
     client.amazon.suggestions("air fry")
     assert captured["json"] == {"query": "air fry"}
+
+
+def test_ebay_seller_feedback_wire(monkeypatch):
+    captured = patch_sync(monkeypatch)
+    client = ScavioClient(api_key="sk_test")
+    client.ebay.seller_feedback("red-rock-uk")
+    assert captured["json"] == {"seller": "red-rock-uk"}
+    client.ebay.seller_feedback(
+        "red-rock-uk",
+        role="all",
+        sort="recent",
+        period="12m",
+        include_automated=False,
+        page=2,
+        limit=200,
+    )
+    assert captured["json"] == {
+        "seller": "red-rock-uk",
+        "role": "all",
+        "sort": "recent",
+        "period": "12m",
+        "include_automated": False,
+        "page": 2,
+        "limit": 200,
+    }

@@ -4087,6 +4087,34 @@ class _AsyncEbayNamespace:
         """
         return await self._client._call("ebay_seller", {"seller": seller}, extra)
 
+    async def seller_feedback(
+        self,
+        seller: str,
+        *,
+        role: Optional[Literal["seller", "buyer", "all"]] = None,
+        sort: Optional[Literal["relevant", "recent"]] = None,
+        period: Optional[Literal["all", "1m", "6m", "12m"]] = None,
+        include_automated: Optional[bool] = None,
+        page: Optional[int] = None,
+        limit: Optional[Union[Literal[25], Literal[50], Literal[100], Literal[200]]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A member's feedback profile, a page at a time: feedback score, 12-month positive percentage, positive / neutral / negative counts for 1, 6 and 12 months, detailed seller ratings, and each feedback with its rating, comment, item, price, masked buyer, verified-purchase flag and when it was left. Filter by role, period and automated feedback; sort by relevance or newest; 25 to 200 a page.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            seller: eBay username, as in ebay.com/usr/<name>: what `seller` on /ebay/seller and `seller_name` on a listing return (e.g. "red-rock-uk").
+            role: Which feedback: received as a seller (default), received as a buyer, or all received.
+            sort: eBay's order: relevant (eBay's default, most relevant first) or recent (newest first).
+            period: Only feedback left in the last month, 6 months or 12 months. Defaults to all.
+            include_automated: Include the positive feedback eBay leaves by itself when a buyer leaves none. Defaults to true, as on eBay.
+            page: Results page, 1-based. Defaults to 1.
+            limit: Feedback per page: 25, 50, 100 or 200. Defaults to 25.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("ebay_seller-feedback", {"seller": seller, "role": role, "sort": sort, "period": period, "include_automated": include_automated, "page": page, "limit": limit}, extra)
+
 class _AsyncTargetNamespace:
     """Target search, category, product, and review endpoints."""
 
