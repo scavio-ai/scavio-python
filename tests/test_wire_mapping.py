@@ -3572,6 +3572,7 @@ def test_olx_credits_paths_and_wire(monkeypatch):
     )
     all7 = 'Optional[Literal["pl", "ro", "pt", "bg", "ua", "kz", "uz"]]'
     eu5 = 'Optional[Literal["pl", "ro", "pt", "bg", "ua"]]'
+    all8 = 'Optional[Literal["pl", "ro", "pt", "bg", "ua", "kz", "uz", "br"]]'
     for m, ep in eps.items():
         assert ep.credits == 1, ep.key
         assert ep.credits_note is None, ep.key
@@ -3579,10 +3580,12 @@ def test_olx_credits_paths_and_wire(monkeypatch):
         assert ep.path == "/api/v1/olx/" + m.replace("_", "-"), ep.key
         assert ep.min_timeout == 120.0, ep.key
         country = next(p for p in ep.params if p.name == "country")
-        assert country.annotation == (eu5 if m in ("filters", "similar") else all7), ep.key
+        want = eu5 if m in ("filters", "similar") else all8 if m in ("search", "offer") else all7
+        assert country.annotation == want, ep.key
         names = {p.name for p in ep.params}
         assert ("language" in names) == (m in ("search", "seller_ads", "offer")), ep.key
         assert ("filters" in names) == (m in ("search", "seller_ads")), ep.key
+        assert ("state" in names) == (m == "search"), ep.key
 
     seen: list[tuple[str, dict, float]] = []
 
@@ -3611,8 +3614,10 @@ def test_olx_credits_paths_and_wire(monkeypatch):
         include_promoted=False,
     )
     o.search(query="velosiped", country="uz", language="uz")
+    o.search(query="iphone 13", country="br", state="sp", sort="newest")
     o.offer(offer_id="1107557408")
     o.offer(offer_id=402863292, country="kz", language="kk")
+    o.offer(offer_id="1559427182", country="br")
     o.seller("2547532895")
     o.seller_ads(2547532895, sort="price_low_to_high", country="ro")
     o.filters(14, region_id=2, query="mieszkanie")
@@ -3648,8 +3653,14 @@ def test_olx_credits_paths_and_wire(monkeypatch):
             120.0,
         ),
         (base + "search", {"query": "velosiped", "country": "uz", "language": "uz"}, 120.0),
+        (
+            base + "search",
+            {"query": "iphone 13", "country": "br", "sort": "newest", "state": "sp"},
+            120.0,
+        ),
         (base + "offer", {"offer_id": "1107557408"}, 120.0),
         (base + "offer", {"offer_id": 402863292, "country": "kz", "language": "kk"}, 120.0),
+        (base + "offer", {"offer_id": "1559427182", "country": "br"}, 120.0),
         (base + "seller", {"user_id": "2547532895"}, 120.0),
         (
             base + "seller-ads",

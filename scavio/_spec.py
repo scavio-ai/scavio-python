@@ -2630,6 +2630,35 @@ _OLX_COUNTRY_NO_KZ_UZ = _lit(
     ("pl", "ro", "pt", "bg", "ua"),
     "The OLX site: " + _OLX_MARKETS_NO_KZ_UZ + ". Defaults to pl.",
 )
+_OLX_COUNTRY_BR = _lit(
+    "country",
+    ("pl", "ro", "pt", "bg", "ua", "kz", "uz", "br"),
+    "The OLX site: " + _OLX_MARKETS + ", or br (olx.com.br, BRL, Portuguese; search and offer "
+    "only). Defaults to pl. Titles and labels come in the site's language, prices in its "
+    "currency.",
+)
+_OLX_STATE = _lit(
+    "state",
+    ("ac", "al", "am", "ap", "ba", "ce", "df", "es", "go", "ma", "mg", "ms", "mt", "pa", "pb",
+     "pe", "pi", "pr", "rj", "rn", "ro", "rr", "rs", "sc", "se", "sp", "to"),
+    "br only: ads in one Brazilian state, by its two-letter code, e.g. 'sp'. Without it, all "
+    "of Brazil.",
+)
+_OLX_BR_SEARCH = (
+    " On br (OLX Brasil): query is required and only query, page (1 to 100, 50 ads a page), "
+    "sort, min_price, max_price (whole reais) and state apply; the other filters are refused. "
+    "br items carry id, url, title, price (value, currency, label, previous_value), condition, "
+    "params, category_id, category, location (city, district, state), listed_at, is_promoted, "
+    "is_highlighted, is_business, olx_delivery, photo_count and photos; no seller."
+)
+_OLX_BR_OFFER = (
+    " On br (OLX Brasil, offer_id = the ad number, or an olx.com.br link): description, price, "
+    "pix_price (value, discount_percent), condition, params, category, location (city, "
+    "district, state; never the postcode), listed_at, olx_delivery, seller_pays_shipping, "
+    "vehicle on car ads (fipe_price and olx_price_reference: month, min, p25, median, p75, "
+    "max, count), photos, video_count and seller (id, is_business, business_name for "
+    "businesses, sales_count, average_dispatch_time)."
+)
 _OLX_LANGUAGE = _lit(
     "language",
     ("ru", "kk", "uz"),
@@ -2649,6 +2678,18 @@ _OLX_OFFER_TARGET = (
         "An OLX ad id: items[].id of a search, e.g. '1107557408'. Alternative to url.",
     ),
     _str("url", "An OLX ad link on any of the seven sites. Alternative to offer_id."),
+)
+_OLX_OFFER_TARGET_BR = (
+    _str_or_int(
+        "offer_id",
+        "An OLX ad id: items[].id of a search, e.g. '1107557408' (on br the ad number, e.g. "
+        "'1559427182'). Alternative to url.",
+    ),
+    _str(
+        "url",
+        "An OLX ad link on any of the seven sites or on olx.com.br (country br is then "
+        "implied). Alternative to offer_id.",
+    ),
 )
 _OLX_GRID_PARAMS = (
     _int(
@@ -2708,8 +2749,9 @@ _OLX_GRID_PARAMS = (
     ),
 )
 _OLX_SCOPE = (
-    " OLX Europe only (olx.pl, olx.ro, olx.pt, olx.bg, olx.ua, olx.kz, olx.uz); OLX Brasil, "
-    "olx.in and other OLX-branded sites are not covered."
+    " OLX Europe (olx.pl, olx.ro, olx.pt, olx.bg, olx.ua, olx.kz, olx.uz); OLX Brasil "
+    "(olx.com.br, country br) on search and offer only; olx.in and other OLX-branded sites are "
+    "not covered."
 )
 _OLX_PRICE = (
     "price (value, currency, negotiable, type price / free / exchange / budget, label as "
@@ -110628,8 +110670,8 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
             "radius, and the category's own filters (rooms, area, year, mileage ... from "
             "filters()). Up to 1000 results per query (OLX's own cap). Promoted ads are "
             "interleaved and flagged. A query with no exact match returns the closest ads, "
-            "never an empty list." + _OLX_SCOPE + _OLX_GRID_FIELDS + _OLX_LANG_NOTE
-            + _OLX_PRIVACY + " Markets: " + _OLX_MARKETS + "." + _OLX_CHARGE
+            "never an empty list." + _OLX_SCOPE + _OLX_GRID_FIELDS + _OLX_BR_SEARCH
+            + _OLX_LANG_NOTE + _OLX_PRIVACY + " Markets: " + _OLX_MARKETS + ", br." + _OLX_CHARGE
         ),
         params=(
             _str(
@@ -110641,9 +110683,10 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
                 "Search inside one category: categories[].id of categories() or an item's "
                 "category_id, e.g. 84 = cars on olx.pl.",
             ),
-            _OLX_COUNTRY,
+            _OLX_COUNTRY_BR,
             _OLX_LANGUAGE,
             *_OLX_GRID_PARAMS,
+            _OLX_STATE,
         ),
         one_of=(("query", "category_id"),),
         credits=1,
@@ -110663,10 +110706,10 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
             "is_job and the seller (id, is_business, business_name for business sellers, "
             "member_since). An ad that does not exist and an ad that has ended answer the same "
             "404 ('not found or no longer active'). No view counts, phone numbers or messaging."
-            + _OLX_SCOPE + _OLX_LANG_NOTE + _OLX_PRIVACY + " Markets: " + _OLX_MARKETS + "."
-            + _OLX_CHARGE
+            + _OLX_SCOPE + _OLX_BR_OFFER + _OLX_LANG_NOTE + _OLX_PRIVACY + " Markets: "
+            + _OLX_MARKETS + ", br." + _OLX_CHARGE
         ),
-        params=(*_OLX_OFFER_TARGET, _OLX_COUNTRY, _OLX_LANGUAGE),
+        params=(*_OLX_OFFER_TARGET_BR, _OLX_COUNTRY_BR, _OLX_LANGUAGE),
         one_of=(("offer_id", "url"),),
         credits=1,
         min_timeout=120.0,

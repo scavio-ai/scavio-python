@@ -101,7 +101,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Carrefour Grocery Prices by Store, Promotions, Nutri-Score, Stores and Fuel Prices (France, Argentina, Romania, Belgium; 9 endpoints) | Yes | No | No | No |
 | Allegro Offers, Every Seller's Price, Sellers, Sold Counts and Auctions (Poland, Czechia, Slovakia, Hungary; 7 endpoints) | Yes | No | No | No |
 | bol.com Buy Box, Lowest-Priced Seller Offers, EAN Lookup, Seller Ratings and Deals (Netherlands and Belgium; 9 endpoints) | Yes | No | No | No |
-| OLX Europe Classifieds: Listings, Ads, Sellers, Category Filters and Similar Ads (7 markets; 9 endpoints) | Yes | No | No | No |
+| OLX Classifieds: Listings, Ads, Sellers, Category Filters and Similar Ads (7 OLX Europe markets + OLX Brasil on search and ads; 9 endpoints) | Yes | No | No | No |
 | Trendyol Seller Prices, Buy Box, Reviews, Q&A, Coupons and Rankings (35 markets; 12 endpoints) | Yes | No | No | No |
 | Trustpilot Businesses and Reviews (6 endpoints) | Yes | No | No | No |
 | Reclame Aqui Company Reputation, Complaints, Rankings and Segments (Brazil; 8 endpoints) | Yes | No | No | No |
@@ -2761,8 +2761,10 @@ OLX Europe classifieds (used goods, cars, real estate, jobs), namespace
 `similar`. OLX Europe only: `country` is `pl` (olx.pl, PLN, default), `ro`
 (olx.ro, RON), `pt` (olx.pt, EUR), `bg` (olx.bg, EUR), `ua` (olx.ua, UAH),
 `kz` (olx.kz, KZT) or `uz` (olx.uz, UZS); `filters` and `similar` are pl, ro,
-pt, bg and ua only. OLX Brasil, olx.in and other OLX-branded sites are not
-covered. Titles, params and labels come back in the site's language (Polish
+pt, bg and ua only. OLX Brasil (`country="br"`, olx.com.br, BRL) works on
+`search` (query, page up to 100, sort, price range and `state`, e.g. `"sp"`)
+and `offer` (ad number or olx.com.br link; car ads add the FIPE value);
+olx.in and other OLX-branded sites are not covered. Titles, params and labels come back in the site's language (Polish
 on pl; Russian by default on kz and uz, `language="kk"` / `"uz"` for Kazakh
 or Uzbek on `search`, `seller_ads` and `offer`). Every method raises the
 request timeout to at least 120s.
