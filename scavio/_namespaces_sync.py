@@ -1188,18 +1188,51 @@ class _WalmartNamespace:
     def seller_products(
         self,
         seller_id: str,
+        *,
+        page: Optional[int] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A marketplace seller's catalog. Roughly the first 40 items are server-rendered and returned; total_count reports the seller's real catalog size. There is no pagination - the rest of the catalog is not reachable.
+        """A marketplace seller's catalog, 40 items a page. Pass page and keep going while has_next_page is true; total_count is the catalog size as Walmart counts it.
 
         Costs 1 credit. Walmart is body-priced through `domain`, but this endpoint takes no
         domain, so it is always 1. Returns the API response as a dict.
 
         Args:
             seller_id: Numeric Walmart catalog seller id, as returned in `seller_catalog_id` on a product, search or offers response (e.g. '101480084'). The GUID `seller_id` 404s.
+            page: Catalog page, 1-based, 40 items a page (default 1, max 100).
             extra: Additional wire parameters passed through verbatim.
         """
-        return self._client._call("walmart_seller_products", {"seller_id": seller_id}, extra)
+        return self._client._call("walmart_seller_products", {"seller_id": seller_id, "page": page}, extra)
+
+    def categories(
+        self,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Every walmart.com department with the subcategories Walmart lists under it (about 24 departments, 340 links). Departments and browse links carry a `category_id` to pass to /api/v1/walmart/category; curated hub pages carry a `page_id` instead. walmart.com only.
+
+        Costs 1 credit. Walmart is body-priced through `domain`, but this endpoint takes no
+        domain, so it is always 1. Returns the API response as a dict.
+
+        Args:
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("walmart_categories", {}, extra)
+
+    def suggestions(
+        self,
+        query: str,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The completions walmart.com's search box offers for a partial term (about 10), plus Walmart's shortcut links into filtered category pages when it shows them. walmart.com only.
+
+        Costs 1 credit. Walmart is body-priced through `domain`, but this endpoint takes no
+        domain, so it is always 1. Returns the API response as a dict.
+
+        Args:
+            query: What a shopper has typed so far, a full or partial term (e.g. "air fry").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("walmart_suggestions", {"query": query}, extra)
 
 class _YouTubeNamespace:
     """YouTube search, video, transcript, channel, comment, and streams endpoints."""

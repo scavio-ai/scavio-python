@@ -87152,6 +87152,43 @@ _CATALOG_2026_12_20_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# ====== 2026-12-21: generated from the API catalog by scripts/sync_catalog.py ======
+# Typed from the API's own request schemas. Edit freely: --emit only adds
+# what is missing.
+_CATALOG_2026_12_21_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="walmart_categories",
+        namespace="walmart",
+        method="categories",
+        http="POST",
+        path="/api/v1/walmart/categories",
+        summary="Every walmart.com department with the subcategories Walmart lists under it (about 24 departments, 340 links). Departments and browse links carry a `category_id` to pass to /api/v1/walmart/category; curated hub pages carry a `page_id` instead. walmart.com only.",
+        params=(),
+        credits=1,
+        credits_note=(
+            "Costs 1 credit. Walmart is body-priced through `domain`, but this endpoint takes no "
+            "domain, so it is always 1."
+        ),
+    ),
+    Endpoint(
+        key="walmart_suggestions",
+        namespace="walmart",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/walmart/suggestions",
+        summary="The completions walmart.com's search box offers for a partial term (about 10), plus Walmart's shortcut links into filtered category pages when it shows them. walmart.com only.",
+        params=(
+            Param("query", "str", required=True, doc="What a shopper has typed so far, a full or partial term (e.g. \"air fry\")."),
+        ),
+        credits=1,
+        credits_note=(
+            "Costs 1 credit. Walmart is body-priced through `domain`, but this endpoint takes no "
+            "domain, so it is always 1."
+        ),
+    ),
+)
+
+
 _ENDPOINTS: tuple[Endpoint, ...] = (
     # ============================ Google (v2) ============================
     Endpoint(
@@ -89671,9 +89708,8 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
         http="POST",
         path="/api/v1/walmart/seller-products",
         summary=(
-            "A marketplace seller's catalog. Roughly the first 40 items are server-rendered and "
-            "returned; total_count reports the seller's real catalog size. There is no "
-            "pagination - the rest of the catalog is not reachable."
+            "A marketplace seller's catalog, 40 items a page. Pass page and keep going while "
+            "has_next_page is true; total_count is the catalog size as Walmart counts it."
         ),
         params=(
             _req(
@@ -89682,6 +89718,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
                 "product, search or offers response (e.g. '101480084'). The GUID `seller_id` "
                 "404s.",
             ),
+            _int("page", "Catalog page, 1-based, 40 items a page (default 1, max 100)."),
         ),
         credits=1,
         credits_note=(
@@ -104969,6 +105006,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_SHOPPERSDRUGMART_ENDPOINTS,
     *_SIMILARWEB_ENDPOINTS,
     *_SHOPEE_ENDPOINTS,
+    *_CATALOG_2026_12_21_ENDPOINTS,
     *_CATALOG_2026_12_20_ENDPOINTS,
     # =========================== Dollar General ==========================
     # 5 endpoints, 1 credit each. Prices (dollars) and unit counts are one

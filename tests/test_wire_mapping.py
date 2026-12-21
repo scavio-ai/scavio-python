@@ -1519,7 +1519,7 @@ def test_sec_list_fields_accept_a_scalar_a_list_or_a_joined_string(monkeypatch):
 def test_new_platform_endpoint_counts():
     """Guards against a fragment being half-merged."""
     expected = {
-        "walmart": 8,
+        "walmart": 10,
         "threads": 6,
         "kuaishou": 14,
         "ebay": 3,
@@ -1554,7 +1554,7 @@ def test_new_platform_endpoint_counts():
         if ep.namespace in expected:
             counts[ep.namespace] = counts.get(ep.namespace, 0) + 1
     assert counts == expected
-    assert sum(expected.values()) == 145
+    assert sum(expected.values()) == 147
 
 
 @pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
