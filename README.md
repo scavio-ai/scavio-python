@@ -417,6 +417,13 @@ client.youtube.search("drone footage", four_k=True, hdr=True, duration="long")
 # Amazon product lookup: pass the ASIN (sent to the API as `query`).
 # `country` is the marketplace, as an ISO 3166-1 alpha-2 code.
 client.amazon.product("B09XS7JWHH", country="gb")
+
+# Amazon Best Sellers top 100 (page 1 = ranks 1-50), then walk the category tree.
+client.amazon.bestsellers(category="electronics", list="new_releases")
+client.amazon.categories(category="electronics")
+# A seller's ratings by period (amazon.com), then their storefront.
+client.amazon.seller("A17MC6HOH9AVE6")
+client.amazon.seller_products("A17MC6HOH9AVE6", page=2)
 ```
 
 ### Forward-compatible passthrough
@@ -19919,7 +19926,7 @@ Scavio works with popular AI/LLM frameworks:
 | Service | Endpoints | Credits |
 |---------|-----------|---------|
 | Google | `search`, `custom_search`, `ai_mode`, `maps_search`, `maps_place`, `maps_reviews`, `shopping`, `shopping_product`, `shopping_stores`, `flights`, `hotels`, `hotels_detail`, `news`, `trends`, `trending` | 1 each |
-| Amazon | `search`, `product`, `offers`, `options` | 1 each (`options` free) |
+| Amazon | `search`, `product`, `offers`, `bestsellers`, `categories`, `category`, `seller`, `seller_products`, `suggestions`, `options` | 1 each (`options` free) |
 | Walmart | `search`, `product`, `stores`, `reviews`, `category`, `offers`, `seller`, `seller_products`, `suggestions`, `categories` | 1, except `search`/`category` on `domain="com.mx"` and store-targeted `search`/`product` (`delivery_zip` + `store_id`), which cost 2 |
 | YouTube | `search`, `shorts`, `suggestions`, `video`, `metadata` (deprecated alias of `video`), `comments`, `comment_replies`, `transcript`, `related`, `channel_search`, `channel`, `channel_videos`, `channel_shorts`, `channel_community`, `channel_resolve`, `streams`, `community_post`, `community_post_comments` | `search`/`shorts` 2, `transcript` 5, `streams` 3, rest 1 each |
 | Reddit | `search`, `search_suggestions`, `post`, `post_comments`, `comment_replies`, `subreddit`, `subreddit_posts`, `user`, `user_posts`, `user_comments`, `popular`, `trending`, `search_comments`, `search_subreddits` | 1 each |

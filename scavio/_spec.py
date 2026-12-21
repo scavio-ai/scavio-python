@@ -87186,6 +87186,88 @@ _CATALOG_2026_12_21_ENDPOINTS: tuple[Endpoint, ...] = (
             "domain, so it is always 1."
         ),
     ),
+    Endpoint(
+        key="amazon_bestsellers",
+        namespace="amazon",
+        method="bestsellers",
+        http="POST",
+        path="/api/v1/amazon/bestsellers",
+        summary="Amazon's Best Sellers or New Releases ranking for a category: 50 ranks a page, 2 pages. Ranks 1-30 carry title, price, rating and review count; Amazon renders ranks 31-50 of a page only as you scroll, so those come back with asin and rank. Without a category, returns the top-level sections Amazon shows and the department list.",
+        params=(
+            Param("category", "Optional[str]", doc="A department slug (electronics) or a browse node id (502394), as returned in subcategories[].category. Omit for the top level (e.g. \"electronics\")."),
+            Param("list", "Optional[Literal[\"bestsellers\", \"new_releases\"]]", doc="bestsellers (default) or new_releases (e.g. \"bestsellers\")."),
+            Param("page", "Optional[int]", doc="Amazon ranks 100 a category, 50 a page: page 1 is ranks 1-50, page 2 is 51-100."),
+            Param("country", "Optional[str]", doc="Marketplace country code. Defaults to us. Supported: us, ae, au, be, br, ca, de, eg, es, fr, gb, in, it, jp, mx, nl, pl, sa, se, sg, tr (e.g. \"us\")."),
+        ),
+        credits=1,
+    ),
+    Endpoint(
+        key="amazon_categories",
+        namespace="amazon",
+        method="categories",
+        http="POST",
+        path="/api/v1/amazon/categories",
+        summary="One level of Amazon's category tree: the departments, or the children of a category, with the node ids /amazon/category and /amazon/bestsellers take, plus the path above it.",
+        params=(
+            Param("category", "Optional[str]", doc="A department slug (electronics) or a browse node id (502394), as returned in subcategories[].category. Omit for the top level (e.g. \"electronics\")."),
+            Param("country", "Optional[str]", doc="Marketplace country code. Defaults to us. Supported: us, ae, au, be, br, ca, de, eg, es, fr, gb, in, it, jp, mx, nl, pl, sa, se, sg, tr (e.g. \"us\")."),
+        ),
+        credits=1,
+    ),
+    Endpoint(
+        key="amazon_category",
+        namespace="amazon",
+        method="category",
+        http="POST",
+        path="/api/v1/amazon/category",
+        summary="The products listed in an Amazon browse node, a page at a time, in Amazon's default order.",
+        params=(
+            Param("node_id", "str", required=True, doc="Browse node id, e.g. 502394. Get one from /amazon/categories (subcategories[].node_id)."),
+            Param("page", "Optional[int]", doc="Results page, 1-based. Amazon lists up to 400 pages; total_pages says how many this one has."),
+            Param("country", "Optional[str]", doc="Marketplace country code. Defaults to us. Supported: us, ae, au, be, br, ca, de, eg, es, fr, gb, in, it, jp, mx, nl, pl, sa, se, sg, tr (e.g. \"us\")."),
+        ),
+        credits=1,
+    ),
+    Endpoint(
+        key="amazon_seller",
+        namespace="amazon",
+        method="seller",
+        http="POST",
+        path="/api/v1/amazon/seller",
+        summary="A marketplace seller's profile: name, business name and address as Amazon shows them, star rating and count for 30 days, 90 days, 12 months and lifetime, the 12-month star breakdown and the latest 5 feedback entries. US marketplace.",
+        params=(
+            Param("seller_id", "str", required=True, doc="Amazon seller id, as in a seller page URL (seller=...) or an offer's seller_id (e.g. \"A17MC6HOH9AVE6\")."),
+            Param("country", "Optional[str]", doc="Marketplace country code. Defaults to us. Supported: us (e.g. \"us\")."),
+        ),
+        credits=1,
+    ),
+    Endpoint(
+        key="amazon_seller-products",
+        namespace="amazon",
+        method="seller_products",
+        http="POST",
+        path="/api/v1/amazon/seller-products",
+        summary="The products a marketplace seller lists (their storefront), a page at a time.",
+        params=(
+            Param("seller_id", "str", required=True, doc="Amazon seller id, as in a seller page URL (seller=...) or an offer's seller_id (e.g. \"A17MC6HOH9AVE6\")."),
+            Param("page", "Optional[int]", doc="Results page, 1-based. Amazon lists up to 400 pages; total_pages says how many this one has."),
+            Param("country", "Optional[str]", doc="Marketplace country code. Defaults to us. Supported: us, ae, au, be, br, ca, de, eg, es, fr, gb, in, it, jp, mx, nl, pl, sa, se, sg, tr (e.g. \"us\")."),
+        ),
+        credits=1,
+    ),
+    Endpoint(
+        key="amazon_suggestions",
+        namespace="amazon",
+        method="suggestions",
+        http="POST",
+        path="/api/v1/amazon/suggestions",
+        summary="The completions Amazon's search box offers for a partial term, in Amazon's order (about 10).",
+        params=(
+            Param("query", "str", required=True, doc="What a shopper has typed so far (e.g. \"wireless mou\")."),
+            Param("country", "Optional[str]", doc="Marketplace country code. Defaults to us. Supported: us, ae, au, be, br, ca, de, eg, es, fr, gb, it, jp, mx, nl, pl, sa, se, sg, tr (e.g. \"us\")."),
+        ),
+        credits=1,
+    ),
 )
 
 

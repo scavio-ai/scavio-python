@@ -198,6 +198,14 @@ def emit(catalog: dict, spec) -> None:
 
     spec_text = SPEC.read_text()
     tag = catalog["generated"]
+    # A second --emit on the same catalog date must not reuse the first one's
+    # tuple name: the later assignment would silently replace the earlier
+    # tuple, dropping its endpoints (2026-12-21, two Walmart methods lost).
+    base_tag = tag
+    n = 2
+    while f"_CATALOG_{tag.replace('-', '_')}_ENDPOINTS: tuple" in spec_text:
+        tag = f"{base_tag}-{n}"
+        n += 1
     block = (
         f"\n# ====== {tag}: generated from the API catalog by scripts/sync_catalog.py ======\n"
         "# Typed from the API's own request schemas. Edit freely: --emit only adds\n"

@@ -1010,6 +1010,122 @@ class _AmazonNamespace:
         """
         return self._client._call("amazon_options", {}, {})
 
+    def bestsellers(
+        self,
+        *,
+        category: Optional[str] = None,
+        list: Optional[Literal["bestsellers", "new_releases"]] = None,
+        page: Optional[int] = None,
+        country: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Amazon's Best Sellers or New Releases ranking for a category: 50 ranks a page, 2 pages. Ranks 1-30 carry title, price, rating and review count; Amazon renders ranks 31-50 of a page only as you scroll, so those come back with asin and rank. Without a category, returns the top-level sections Amazon shows and the department list.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A department slug (electronics) or a browse node id (502394), as returned in subcategories[].category. Omit for the top level (e.g. "electronics").
+            list: bestsellers (default) or new_releases (e.g. "bestsellers").
+            page: Amazon ranks 100 a category, 50 a page: page 1 is ranks 1-50, page 2 is 51-100.
+            country: Marketplace country code. Defaults to us. Supported: us, ae, au, be, br, ca, de, eg, es, fr, gb, in, it, jp, mx, nl, pl, sa, se, sg, tr (e.g. "us").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("amazon_bestsellers", {"category": category, "list": list, "page": page, "country": country}, extra)
+
+    def categories(
+        self,
+        *,
+        category: Optional[str] = None,
+        country: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One level of Amazon's category tree: the departments, or the children of a category, with the node ids /amazon/category and /amazon/bestsellers take, plus the path above it.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A department slug (electronics) or a browse node id (502394), as returned in subcategories[].category. Omit for the top level (e.g. "electronics").
+            country: Marketplace country code. Defaults to us. Supported: us, ae, au, be, br, ca, de, eg, es, fr, gb, in, it, jp, mx, nl, pl, sa, se, sg, tr (e.g. "us").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("amazon_categories", {"category": category, "country": country}, extra)
+
+    def category(
+        self,
+        node_id: str,
+        *,
+        page: Optional[int] = None,
+        country: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The products listed in an Amazon browse node, a page at a time, in Amazon's default order.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            node_id: Browse node id, e.g. 502394. Get one from /amazon/categories (subcategories[].node_id).
+            page: Results page, 1-based. Amazon lists up to 400 pages; total_pages says how many this one has.
+            country: Marketplace country code. Defaults to us. Supported: us, ae, au, be, br, ca, de, eg, es, fr, gb, in, it, jp, mx, nl, pl, sa, se, sg, tr (e.g. "us").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("amazon_category", {"node_id": node_id, "page": page, "country": country}, extra)
+
+    def seller(
+        self,
+        seller_id: str,
+        *,
+        country: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A marketplace seller's profile: name, business name and address as Amazon shows them, star rating and count for 30 days, 90 days, 12 months and lifetime, the 12-month star breakdown and the latest 5 feedback entries. US marketplace.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            seller_id: Amazon seller id, as in a seller page URL (seller=...) or an offer's seller_id (e.g. "A17MC6HOH9AVE6").
+            country: Marketplace country code. Defaults to us. Supported: us (e.g. "us").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("amazon_seller", {"seller_id": seller_id, "country": country}, extra)
+
+    def seller_products(
+        self,
+        seller_id: str,
+        *,
+        page: Optional[int] = None,
+        country: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The products a marketplace seller lists (their storefront), a page at a time.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            seller_id: Amazon seller id, as in a seller page URL (seller=...) or an offer's seller_id (e.g. "A17MC6HOH9AVE6").
+            page: Results page, 1-based. Amazon lists up to 400 pages; total_pages says how many this one has.
+            country: Marketplace country code. Defaults to us. Supported: us, ae, au, be, br, ca, de, eg, es, fr, gb, in, it, jp, mx, nl, pl, sa, se, sg, tr (e.g. "us").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("amazon_seller-products", {"seller_id": seller_id, "page": page, "country": country}, extra)
+
+    def suggestions(
+        self,
+        query: str,
+        *,
+        country: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The completions Amazon's search box offers for a partial term, in Amazon's order (about 10).
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: What a shopper has typed so far (e.g. "wireless mou").
+            country: Marketplace country code. Defaults to us. Supported: us, ae, au, be, br, ca, de, eg, es, fr, gb, it, jp, mx, nl, pl, sa, se, sg, tr (e.g. "us").
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("amazon_suggestions", {"query": query, "country": country}, extra)
+
 class _WalmartNamespace:
     """Walmart product search and lookup endpoints."""
 

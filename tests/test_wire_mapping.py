@@ -44121,3 +44121,16 @@ def test_shopee_paths_and_bodies(monkeypatch, method):
 
 def test_shopee_covers_every_endpoint():
     assert {e.method for e in ENDPOINTS.values() if e.namespace == "shopee"} == set(SHOPEE_CALLS)
+
+
+def test_amazon_page_endpoints_wire(monkeypatch):
+    captured = patch_sync(monkeypatch)
+    client = ScavioClient(api_key="sk_test")
+    client.amazon.bestsellers(category="electronics", list="new_releases", page=2)
+    assert captured["json"] == {"category": "electronics", "list": "new_releases", "page": 2}
+    client.amazon.seller_products("A17MC6HOH9AVE6", page=3, country="gb")
+    assert captured["json"] == {"seller_id": "A17MC6HOH9AVE6", "page": 3, "country": "gb"}
+    client.amazon.category("502394")
+    assert captured["json"] == {"node_id": "502394"}
+    client.amazon.suggestions("air fry")
+    assert captured["json"] == {"query": "air fry"}
