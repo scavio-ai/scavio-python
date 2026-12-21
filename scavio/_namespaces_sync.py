@@ -40104,6 +40104,84 @@ class _AlibabaNamespace:
         """
         return self._client._call("alibaba_suggestions", {"query": query}, extra)
 
+    def buying_requests(
+        self,
+        *,
+        query: Optional[str] = None,
+        page: Optional[int] = None,
+        country: Optional[str] = None,
+        posted_within: Optional[Literal["1h", "3h", "12h", "24h", "3d", "7d"]] = None,
+        sort: Optional[Literal["relevance", "newest"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Open buying requests (RFQs) on Alibaba.com's Request for Quotation board: what buyers ask suppliers to quote on, newest or by relevance, filtered by words, the delivery country and how recently they were posted. Returns query, country, posted_within, sort, page, page_size (20), total, total_pages (up to 100), has_more, count, items [{buying_request_id (for buying_request), rfq_number, title, description_snippet, image, quantity {value, unit}, delivery_country (two-letter code), posted (as the site shows it, e.g. 17 hours before), quotes_left (quotes the buyer still accepts), has_attachments, buyer_badges (the site's labels: email_confirmed, experienced_buyer, completed_order_via_rfq, typically_replies, ...), url}]. A search with no match returns count 0. The buyer's name and profile are never returned; phone numbers and email addresses typed into a request are removed. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search words in the requests (letters, digits, spaces and - ' & + .). Leave out for every open request.
+            page: Page (1 to 100, 20 requests a page).
+            country: Only requests shipping to this country: a two-letter code (US, GB, DE, AE, ...).
+            posted_within: Only requests posted in the last 1h, 3h, 12h, 24h, 3d or 7d.
+            sort: relevance (default) or newest.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("alibaba_buying_requests", {"query": query, "page": page, "country": country, "posted_within": posted_within, "sort": sort}, extra)
+
+    def buying_request(
+        self,
+        buying_request_id: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Alibaba.com buying request (RFQ) in full, by buying_request_id or link. Returns buying_request_id, rfq_number, url, title, category_path [{name, category_id}], quantity {value, unit}, ship_to (country name), posted_date (YYYY-MM-DD), posted_timezone (U.S. PST, as the site states it), quotes_left, quotes_received, specifications [{name, value}] (the request's fields as the buyer filled them), details (the buyer's full description), attachment_count. The buyer's name and profile and the attachments themselves are never returned; phone numbers and email addresses typed into a request are removed. A request that does not exist or is closed is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            buying_request_id: items[].buying_request_id from buying_requests (starts with ID1). Send buying_request_id or url.
+            url: Or the request's link (items[].url, sourcing.alibaba.com/rfq_detail.htm?p=...).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("alibaba_buying_request", {"buying_request_id": buying_request_id, "url": url}, extra)
+
+    def shipping(
+        self,
+        product_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """A product's shipping line as Alibaba.com shows it to a buyer in the United States, by id or link. Returns product_id, url, currency (USD), ship_to (US), method (e.g. Standard, or Ocean freight via Maersk), fee (as shown, e.g. FREE shipping), free_shipping, delivery (as shown, e.g. Guaranteed delivery: Dec 30 - Jan 17, or Transit time: Est. 17-24 days), delivery_type (guaranteed or transit_time), freight_rate_only (true when the site shows its general sea-freight rate per kg instead of a price for this product: common on made-to-order products). United States only. A product id the site does not have is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            product_id: The product's numeric id (items[].product_id, e.g. 1601691744495). Send product_id or url.
+            url: Or a product link on alibaba.com.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("alibaba_shipping", {"product_id": product_id, "url": url}, extra)
+
+    def related(
+        self,
+        product_id: Optional[Union[str, int]] = None,
+        *,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The products Alibaba.com recommends on a product's page (about 100), by id or link. Returns product_id, url, currency (USD), count, items [{title, image, price {min, max, text}, moq, badge (e.g. Easy Return)}]. The site shows these cards without a product id or link, so none is returned: search a title to open one. A product id the site does not have is a charged 404. 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            product_id: The product's numeric id (items[].product_id, e.g. 1601603779705). Send product_id or url.
+            url: Or a product link on alibaba.com.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("alibaba_related", {"product_id": product_id, "url": url}, extra)
+
 class _Alibaba1688Namespace:
     """1688.com (Alibaba's China domestic wholesale marketplace, where factories sell in bulk in CNY) search, product and product_reviews endpoints; price breaks by quantity, MOQ, SKU table with stock and the supplier's business card. Path /api/v1/1688/. 1 credit each."""
 

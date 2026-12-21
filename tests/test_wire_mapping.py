@@ -12946,6 +12946,10 @@ BATCH11_1202 = {
         "supplier_products": ("alibaba", "supplier-products", 180.0),
         "category": ("alibaba", "category", 180.0),
         "suggestions": ("alibaba", "suggestions", 180.0),
+        "buying_requests": ("alibaba", "buying-requests", 180.0),
+        "buying_request": ("alibaba", "buying-request", 180.0),
+        "shipping": ("alibaba", "shipping", 180.0),
+        "related": ("alibaba", "related", 180.0),
     },
     "alibaba1688": {
         "search": ("1688", "search", 180.0),
@@ -12968,6 +12972,9 @@ BATCH11_1202 = {
 }
 BATCH11_1202_ONE_OF = {
     "alibaba_product": (("product_id", "url"),),
+    "alibaba_buying_request": (("buying_request_id", "url"),),
+    "alibaba_shipping": (("product_id", "url"),),
+    "alibaba_related": (("product_id", "url"),),
     "alibaba1688_product": (("offer_id", "url"),),
     "alibaba1688_product_reviews": (("offer_id", "url"),),
     "mercato_product_global": (("product_id", "url"),),
@@ -13006,6 +13013,10 @@ def test_batch11_1202_required_params_and_notes():
     assert [p.name for p in ab["supplier_products"].required_params] == ["supplier"]
     assert [p.name for p in ab["category"].required_params] == ["category"]
     assert ab["product"].required_params == []
+    for method in ("buying_requests", "buying_request", "shipping", "related"):
+        assert ab[method].required_params == [], method
+    posted = next(p for p in ab["buying_requests"].params if p.name == "posted_within").annotation
+    assert all(f'"{v}"' in posted for v in ("1h", "3h", "12h", "24h", "3d", "7d"))
     langs = next(p for p in ab["search"].params if p.name == "language").annotation
     assert langs.count('"') == 2 * 16
     currencies = next(p for p in ab["product"].params if p.name == "currency").annotation

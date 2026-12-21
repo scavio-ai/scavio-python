@@ -148,7 +148,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | METRO / Makro Cash-and-Carry Prices per Store, Packs, Promotions and Stores (19 markets; 8 endpoints) | Yes | No | No | No |
 | Ankorstore Wholesale Marketplace Products, Retail Prices, Margin Bands and Brands (5 endpoints) | Yes | No | No | No |
 | Veepee Marketplace (France) Categories, Products, Brands and Reference Prices (4 endpoints) | Yes | No | No | No |
-| Alibaba.com B2B Products, Quantity Price Tiers, MOQ, Lead Times and Suppliers (7 endpoints) | Yes | No | No | No |
+| Alibaba.com B2B Products, Quantity Price Tiers, MOQ, Lead Times, Suppliers and Buying Requests (11 endpoints) | Yes | No | No | No |
 | 1688.com China Wholesale Offers, Price Breaks, SKU Stock and Reviews (3 endpoints) | Yes | No | No | No |
 | Mercato US Specialty Grocery Store Prices, Deals and Delivery Windows by ZIP (11 endpoints) | Yes | No | No | No |
 | Coles Australia Supermarket Prices per Store, Specials, Stock Units and Aisles (8 endpoints) | Yes | No | No | No |
@@ -9665,9 +9665,17 @@ time, on-time delivery, revenue band, main markets). `language` picks one of
 16 display languages over the same catalogue and `currency` one of 10 display
 currencies; suppliers set prices in USD and every `*_usd` field keeps that
 price. `category` is shown in USD only (use `search` with `category_id` for
-another currency). Not covered: review text, top-ranking and deals pages, and
-image search. Namespace `alibaba`, 7 endpoints: `search`, `product`,
-`suppliers`, `supplier`, `supplier_products`, `category`, `suggestions`.
+another currency). New in 0.139.0: `buying_requests` and `buying_request`
+read the Request for Quotation board (what buyers ask suppliers to quote on:
+quantity, delivery country, quotes left, the buyer's specifications; never the
+buyer's name), `shipping` gives the shipping line a US buyer sees (method,
+fee, delivery window, or the site's sea-freight rate on made-to-order
+products) and `related` the roughly 100 products recommended on a product's
+page (title, image, price, MOQ; the site shows them without an id). Not
+covered: review text, top-ranking and deals pages, and image search.
+Namespace `alibaba`, 11 endpoints: `search`, `product`, `suppliers`,
+`supplier`, `supplier_products`, `category`, `suggestions`,
+`buying_requests`, `buying_request`, `shipping`, `related`.
 Credits: 1 per call. The request timeout is raised to at least 180s. See the
 [Alibaba.com API page](https://scavio.dev/alibaba-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
 and the
@@ -9690,6 +9698,12 @@ print(item["lead_times"], item["supplier"]["company_name"])
 shop = ab.supplier(item["supplier"]["shop_host"])["data"]
 print(shop["years_on_platform"], shop["performance"]["on_time_dispatch_rate"])
 print(ab.suggestions("led str")["data"]["suggestions"])
+rfqs = ab.buying_requests(query="led strip", country="US", sort="newest")["data"]
+for rq in rfqs["items"][:3]:
+    print(rq["title"][:60], rq["quantity"], rq["quotes_left"], rq["posted"])
+rq = ab.buying_request(rfqs["items"][0]["buying_request_id"])["data"]
+print(rq["ship_to"], rq["posted_date"], rq["specifications"], rq["details"][:200])
+print(ab.shipping("1601691744495")["data"]["delivery"])
 ```
 
 Captured 2026-12-02: "led strip lights" matched 311,878 products (48 a
