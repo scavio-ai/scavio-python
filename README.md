@@ -20373,7 +20373,7 @@ the [migration guide](https://scavio.dev/docs/social-v1-to-v2-migration?utm_sour
   `user_followers`, `user_following`, `user_likes`, `user_live`,
   `video_statistics`.
 - **To stay on the old format for now,** pin `scavio==0.139.0`. The previous
-  API works until SUNSET_DATE.
+  API works until March 22, 2027.
 - **34 new namespaces** (sync and async), 187 endpoints: `behance`, `bluesky`,
   `deviantart`, `discord`, `discourse`, `douban`, `dribbble`, `gab`,
   `hackernews`, `juejin`, `lemmy`, `lobsters`, `lowendtalk`, `mastodon`,
