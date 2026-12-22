@@ -59370,19 +59370,16 @@ class _AsyncJuejinNamespace:
 
     async def recommended(
         self,
-        *,
-        cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Articles from the recommended feed of Juejin, a Chinese developer community, up to 18 a page: title, excerpt, author, tags, cover, and view, like, comment and bookmark counts. Later pages repeat some articles, so remove duplicates by id; the feed usually ends after three or four pages. 10 credits; nothing found and failed calls are free.
+        """Articles from the recommended feed of Juejin, a Chinese developer community, up to 18 at a time: title, excerpt, author, tags, cover, and view, like, comment and bookmark counts. The feed changes over time; there is no second page. 10 credits; nothing found and failed calls are free.
 
         Costs 10 credits. Returns the API response as a dict.
 
         Args:
-            cursor: next_cursor from the previous response, sent with the same parameters within 24 hours
             extra: Additional wire parameters passed through verbatim.
         """
-        return await self._client._call("juejin_recommended", {"cursor": cursor}, extra)
+        return await self._client._call("juejin_recommended", {}, extra)
 
 class _AsyncLemmyNamespace:
     """Lemmy endpoints (4): Community Comments, Community Posts, Feed, Post Search."""
@@ -60930,7 +60927,7 @@ class _AsyncTumblrNamespace:
 
         Args:
             tag: Tag, with or without # (e.g. "nasa").
-            post_type: Only posts of this type. All types when left out.
+            post_type: Only posts of this type; a page then holds fewer posts. All types when left out.
             cursor: next_cursor from the previous response, sent with the same parameters within 24 hours
             extra: Additional wire parameters passed through verbatim.
         """
@@ -60950,7 +60947,7 @@ class _AsyncTumblrNamespace:
 
         Args:
             username: Blog name, or a blog link such as https://nasa.tumblr.com (e.g. "nasa").
-            post_type: Only posts of this type. All types when left out.
+            post_type: Only posts of this type; a page then holds fewer posts. All types when left out.
             cursor: next_cursor from the previous response, sent with the same parameters within 24 hours
             extra: Additional wire parameters passed through verbatim.
         """
@@ -61044,20 +61041,17 @@ class _AsyncVkNamespace:
     async def user_posts(
         self,
         username: str,
-        *,
-        cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Posts on the public wall of a VK community or user, up to 20 a page, with like, comment, repost and view counts. A pinned post comes first, then the newest. 4 credits; nothing found and failed calls are free.
+        """Posts on the public wall of a VK community or user, up to 20, with like, comment, repost and view counts. A pinned post comes first, then the newest. There is no second page. 4 credits; nothing found and failed calls are free.
 
         Costs 4 credits. Returns the API response as a dict.
 
         Args:
             username: Short name of a community or user (fastest), club number, or vk.com link (e.g. "vk").
-            cursor: next_cursor from the previous response, sent with the same parameters within 24 hours
             extra: Additional wire parameters passed through verbatim.
         """
-        return await self._client._call("vk_user_posts", {"username": username, "cursor": cursor}, extra)
+        return await self._client._call("vk_user_posts", {"username": username}, extra)
 
 class _AsyncWechatChannelsNamespace:
     """WeChat Channels endpoints (3): Profile, Video, Video Comments."""
@@ -61865,20 +61859,17 @@ class _AsyncZhihuNamespace:
     async def search_papers(
         self,
         keyword: str,
-        *,
-        cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Chinese journal papers listed on Zhihu that match a keyword, with abstract, authors, keywords, journal, year, volume and issue. The number per page varies. 1 credit; nothing found and failed calls are free.
+        """Chinese journal papers listed on Zhihu that match a keyword, with abstract, authors, keywords, journal, year, volume and issue. Returns the first page only. 1 credit; nothing found and failed calls are free.
 
         Costs 1 credit. Returns the API response as a dict.
 
         Args:
             keyword: Keyword (e.g. "Python").
-            cursor: next_cursor from the previous response, sent with the same parameters within 24 hours
             extra: Additional wire parameters passed through verbatim.
         """
-        return await self._client._call("zhihu_search_papers", {"keyword": keyword, "cursor": cursor}, extra)
+        return await self._client._call("zhihu_search_papers", {"keyword": keyword}, extra)
 
     async def search_premium(
         self,

@@ -88015,9 +88015,8 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="recommended",
         http="POST",
         path="/api/v1/juejin/recommended",
-        summary="Articles from the recommended feed of Juejin, a Chinese developer community, up to 18 a page: title, excerpt, author, tags, cover, and view, like, comment and bookmark counts. Later pages repeat some articles, so remove duplicates by id; the feed usually ends after three or four pages. 10 credits; nothing found and failed calls are free.",
+        summary="Articles from the recommended feed of Juejin, a Chinese developer community, up to 18 at a time: title, excerpt, author, tags, cover, and view, like, comment and bookmark counts. The feed changes over time; there is no second page. 10 credits; nothing found and failed calls are free.",
         params=(
-            Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
         ),
         credits=10,
         min_timeout=100.0,
@@ -89175,7 +89174,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         summary="Public posts that carry a tag, newest first, up to 20 a page, with full text, tags, type and note count. Notes are likes, reblogs and replies together. 9 credits; nothing found and failed calls are free.",
         params=(
             Param("tag", "str", required=True, doc="Tag, with or without # (e.g. \"nasa\")."),
-            Param("post_type", "Optional[Literal[\"text\", \"photo\", \"video\", \"quote\", \"link\", \"audio\"]]", doc="Only posts of this type. All types when left out."),
+            Param("post_type", "Optional[Literal[\"text\", \"photo\", \"video\", \"quote\", \"link\", \"audio\"]]", doc="Only posts of this type; a page then holds fewer posts. All types when left out."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
         ),
         credits=9,
@@ -89190,7 +89189,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         summary="A blog's posts, newest first, up to 20 a page, with full text, tags, type and note count. Notes are likes, reblogs and replies together. 9 credits; nothing found and failed calls are free.",
         params=(
             Param("username", "str", required=True, doc="Blog name, or a blog link such as https://nasa.tumblr.com (e.g. \"nasa\")."),
-            Param("post_type", "Optional[Literal[\"text\", \"photo\", \"video\", \"quote\", \"link\", \"audio\"]]", doc="Only posts of this type. All types when left out."),
+            Param("post_type", "Optional[Literal[\"text\", \"photo\", \"video\", \"quote\", \"link\", \"audio\"]]", doc="Only posts of this type; a page then holds fewer posts. All types when left out."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
         ),
         credits=9,
@@ -89266,10 +89265,9 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="user_posts",
         http="POST",
         path="/api/v1/vk/user/posts",
-        summary="Posts on the public wall of a VK community or user, up to 20 a page, with like, comment, repost and view counts. A pinned post comes first, then the newest. 4 credits; nothing found and failed calls are free.",
+        summary="Posts on the public wall of a VK community or user, up to 20, with like, comment, repost and view counts. A pinned post comes first, then the newest. There is no second page. 4 credits; nothing found and failed calls are free.",
         params=(
             Param("username", "str", required=True, doc="Short name of a community or user (fastest), club number, or vk.com link (e.g. \"vk\")."),
-            Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
         ),
         credits=4,
         min_timeout=100.0,
@@ -89911,10 +89909,9 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="search_papers",
         http="POST",
         path="/api/v1/zhihu/search/papers",
-        summary="Chinese journal papers listed on Zhihu that match a keyword, with abstract, authors, keywords, journal, year, volume and issue. The number per page varies. 1 credit; nothing found and failed calls are free.",
+        summary="Chinese journal papers listed on Zhihu that match a keyword, with abstract, authors, keywords, journal, year, volume and issue. Returns the first page only. 1 credit; nothing found and failed calls are free.",
         params=(
             Param("keyword", "str", required=True, doc="Keyword (e.g. \"Python\")."),
-            Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
         ),
         credits=1,
         min_timeout=100.0,

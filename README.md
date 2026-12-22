@@ -19906,8 +19906,8 @@ for p in client.telegram.channel_posts("telegram")["data"]["posts"][:3]:
     print(p["created_at"], p["view_count"], p["url"])
 
 answers = client.stackoverflow.search("python asyncio")["data"]["posts"]
-notes = client.xiaohongshu.search("starbucks", sort="newest", published="last_7_days")
-issues = client.substack.publication_posts("https://lenny.substack.com", since="2026-10-01")
+notes = client.xiaohongshu.search("starbucks")
+issues = client.substack.publication_posts("https://lenny.substack.com")
 print(answers[0]["title"], len(notes["data"]["posts"]), len(issues["data"]["posts"]))
 ```
 
