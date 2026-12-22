@@ -2669,18 +2669,18 @@ class _TikTokNamespace:
         limit: Optional[int] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Search ads running on TikTok by keyword, industry and country. Returns each ad's title, brand, objective, click-through rate, likes and cover, with pagination. Provide a keyword or an industry.
+        """Search ads running on TikTok by keyword, industry, objective and lookback period. Returns each ad's title, brand, objective, click-through rate, likes and cover, with pagination. Provide a keyword or an industry. Results are not limited to one country: for ads by country use ads_top.
 
         Costs 1 credit. Returns the API response as a dict.
 
         Args:
             keyword: Keyword to match ad copy and creative by (e.g. "nike").
             industry: Restrict results to a single industry (e.g. "label_22108000000").
-            country: Two-letter country the ad ran in (defaults to US) (e.g. "US").
-            objective: Restrict to ads with a given campaign objective.
-            ad_format: Restrict to a given ad format.
+            country: Accepted, but has no effect on the results. For ads by country use ads_top.
+            objective: Campaign objective code: 1 traffic, 3 conversions, 4 video views, 5 reach, 8 lead generation, 15 product sales (e.g. "3").
+            ad_format: Accepted, but has no effect on the results.
             period: Lookback window in days (7, 30 or 180; defaults to 180) (e.g. 180).
-            order_by: Result ordering (e.g. "for_you").
+            order_by: Accepted, but has no effect on the results.
             page: Page number
             limit: Results per page
             extra: Additional wire parameters passed through verbatim.

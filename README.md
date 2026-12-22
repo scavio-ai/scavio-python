@@ -20332,6 +20332,12 @@ Every method's full parameter list is available inline in your editor (typed
 keyword arguments with docstrings). See the [API docs](https://scavio.dev/docs?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
 for field-level details.
 
+### Changed in 0.140.1
+
+TikTok ad search: `country`, `order_by` and `ad_format` never changed the results, so they are now marked as having
+no effect. They are still accepted. For ads by country use `client.tiktok.ads_top`. `objective` takes a code
+(1 traffic, 3 conversions, 4 video views, 5 reach, 8 lead generation, 15 product sales).
+
 ### Changed in 0.140.0
 
 Nine social platforms moved to the new version of their API (`/api/v2/`), and
