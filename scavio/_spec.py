@@ -89429,7 +89429,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         path="/api/v1/xiaohongshu/hashtag",
         summary="A hashtag topic: name, description, view count and how many notes discuss it. 4 credits; nothing found and failed calls are free.",
         params=(
-            Param("topic_id", "str", required=True, doc="Topic id from the topics of a post, or a topic link (e.g. \"56b1e6a414de41130754fc08\")."),
+            Param("topic_id", "str", required=True, doc="Topic id from the topics of a post, or a topic link (e.g. \"5a438d9d800086066172097e\")."),
         ),
         credits=4,
         min_timeout=100.0,
@@ -89442,7 +89442,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         path="/api/v1/xiaohongshu/hashtag/posts",
         summary="Notes under a hashtag topic, up to 20 a page, with title, images, date and like count. Other counts and the text are often missing here: post has them. 4 credits; nothing found and failed calls are free.",
         params=(
-            Param("topic_id", "str", required=True, doc="Topic id from the topics of a post, or a topic link (e.g. \"56b1e6a414de41130754fc08\")."),
+            Param("topic_id", "str", required=True, doc="Topic id from the topics of a post, or a topic link (e.g. \"5a438d9d800086066172097e\")."),
             Param("sort", "Optional[Literal[\"newest\", \"popular\"]]", doc="Sort."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
         ),

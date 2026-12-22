@@ -61281,7 +61281,7 @@ class _XiaohongshuNamespace:
         Costs 4 credits. Returns the API response as a dict.
 
         Args:
-            topic_id: Topic id from the topics of a post, or a topic link (e.g. "56b1e6a414de41130754fc08").
+            topic_id: Topic id from the topics of a post, or a topic link (e.g. "5a438d9d800086066172097e").
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("xiaohongshu_hashtag", {"topic_id": topic_id}, extra)
@@ -61299,7 +61299,7 @@ class _XiaohongshuNamespace:
         Costs 4 credits. Returns the API response as a dict.
 
         Args:
-            topic_id: Topic id from the topics of a post, or a topic link (e.g. "56b1e6a414de41130754fc08").
+            topic_id: Topic id from the topics of a post, or a topic link (e.g. "5a438d9d800086066172097e").
             sort: Sort.
             cursor: next_cursor from the previous response, sent with the same parameters within 24 hours
             extra: Additional wire parameters passed through verbatim.
