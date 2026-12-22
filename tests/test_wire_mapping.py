@@ -56,23 +56,20 @@ def test_extra_collision_raises(monkeypatch):
     patch_sync(monkeypatch)
     client = ScavioClient(api_key="sk_test")
     with pytest.raises(TypeError):
-        client.youtube.search("cats", four_k=True, **{"4k": False})
+        client.amazon.product("B09XS7JWHH", **{"query": "other"})
 
 
-def test_youtube_digit_aliases(monkeypatch):
+def test_youtube_search_filters_and_cursor(monkeypatch):
     captured = patch_sync(monkeypatch)
     client = ScavioClient(api_key="sk_test")
-    client.youtube.search("cats", four_k=True, video_360=True, video_3d=True)
-    assert captured["path"] == "/api/v1/youtube/search"
-    assert captured["json"] == {"search": "cats", "4k": True, "360": True, "3d": True}
+    client.youtube.search("cats", type="channel", cursor="c1")
+    assert captured["path"] == "/api/v2/youtube/search"
+    assert captured["json"] == {"search": "cats", "type": "channel", "cursor": "c1"}
 
 
-def test_youtube_search_features_and_cursor(monkeypatch):
-    captured = patch_sync(monkeypatch)
-    client = ScavioClient(api_key="sk_test")
-    client.youtube.search("cats", features=["hd", "4k"], cursor="c1")
-    assert captured["path"] == "/api/v1/youtube/search"
-    assert captured["json"] == {"search": "cats", "features": ["hd", "4k"], "cursor": "c1"}
+def test_youtube_search_has_no_filters_v2_refuses():
+    sig = inspect.signature(ScavioClient(api_key="sk_test").youtube.search)
+    assert not {"duration", "features", "four_k", "hd", "live"} & set(sig.parameters)
 
 
 def test_youtube_search_has_no_location_flag():
@@ -85,7 +82,7 @@ def test_youtube_shorts_sort_by_is_typed(monkeypatch):
     captured = patch_sync(monkeypatch)
     client = ScavioClient(api_key="sk_test")
     client.youtube.shorts("funny cats", sort_by="view_count", cursor="c1")
-    assert captured["path"] == "/api/v1/youtube/shorts"
+    assert captured["path"] == "/api/v2/youtube/shorts"
     assert captured["json"] == {"search": "funny cats", "sort_by": "view_count", "cursor": "c1"}
 
 
@@ -93,7 +90,7 @@ def test_youtube_video_wire(monkeypatch):
     captured = patch_sync(monkeypatch)
     client = ScavioClient(api_key="sk_test")
     client.youtube.video("dQw4w9WgXcQ")
-    assert captured["path"] == "/api/v1/youtube/video"
+    assert captured["path"] == "/api/v2/youtube/video"
     assert captured["json"] == {"video_id": "dQw4w9WgXcQ"}
 
 
@@ -101,7 +98,7 @@ def test_youtube_metadata_alias_posts_to_video(monkeypatch):
     captured = patch_sync(monkeypatch)
     client = ScavioClient(api_key="sk_test")
     client.youtube.metadata("dQw4w9WgXcQ")
-    assert captured["path"] == "/api/v1/youtube/video"
+    assert captured["path"] == "/api/v2/youtube/video"
     assert captured["json"] == {"video_id": "dQw4w9WgXcQ"}
 
 
@@ -109,7 +106,7 @@ def test_youtube_comment_replies_wire(monkeypatch):
     captured = patch_sync(monkeypatch)
     client = ScavioClient(api_key="sk_test")
     client.youtube.comment_replies("vid", "rc1", cursor="c2")
-    assert captured["path"] == "/api/v1/youtube/comments/replies"
+    assert captured["path"] == "/api/v2/youtube/comments/replies"
     assert captured["json"] == {"video_id": "vid", "reply_cursor": "rc1", "cursor": "c2"}
 
 
@@ -117,7 +114,7 @@ def test_youtube_transcript_wire(monkeypatch):
     captured = patch_sync(monkeypatch)
     client = ScavioClient(api_key="sk_test")
     client.youtube.transcript("vid", language="en", format="srt")
-    assert captured["path"] == "/api/v1/youtube/transcript"
+    assert captured["path"] == "/api/v2/youtube/transcript"
     assert captured["json"] == {"video_id": "vid", "language": "en", "format": "srt"}
 
 
@@ -125,7 +122,7 @@ def test_youtube_channel_resolve_param(monkeypatch):
     captured = patch_sync(monkeypatch)
     client = ScavioClient(api_key="sk_test")
     client.youtube.channel_resolve("@mkbhd")
-    assert captured["path"] == "/api/v1/youtube/channel/resolve"
+    assert captured["path"] == "/api/v2/youtube/channel/resolve"
     assert captured["json"] == {"channel": "@mkbhd"}
 
 
@@ -210,8 +207,10 @@ def test_amazon_options_is_get(monkeypatch):
 @pytest.mark.parametrize(
     "method,kwargs",
     [
-        ("profile", {}),
         ("hashtag", {}),
+        ("hashtag_videos", {}),
+        ("user_followings", {}),
+        ("user_playlists", {}),
     ],
 )
 def test_tiktok_one_of_required(method, kwargs, monkeypatch):
@@ -241,7 +240,7 @@ def test_reddit_search_backward_compatible(monkeypatch):
     captured = patch_sync(monkeypatch)
     client = ScavioClient(api_key="sk_test")
     client.reddit.search("serpapi alternative", cursor="c1")
-    assert captured["path"] == "/api/v1/reddit/search"
+    assert captured["path"] == "/api/v2/reddit/search"
     assert captured["json"] == {"query": "serpapi alternative", "cursor": "c1"}
 
 
@@ -249,7 +248,7 @@ def test_reddit_post_backward_compatible(monkeypatch):
     captured = patch_sync(monkeypatch)
     client = ScavioClient(api_key="sk_test")
     client.reddit.post("https://www.reddit.com/r/programming/comments/abc123/x/")
-    assert captured["path"] == "/api/v1/reddit/post"
+    assert captured["path"] == "/api/v2/reddit/post"
     assert captured["json"] == {"url": "https://www.reddit.com/r/programming/comments/abc123/x/"}
 
 
@@ -257,7 +256,7 @@ def test_reddit_post_accepts_post_id(monkeypatch):
     captured = patch_sync(monkeypatch)
     client = ScavioClient(api_key="sk_test")
     client.reddit.post(post_id="t3_1v6ngaf")
-    assert captured["path"] == "/api/v1/reddit/post"
+    assert captured["path"] == "/api/v2/reddit/post"
     assert captured["json"] == {"post_id": "t3_1v6ngaf"}
 
 
@@ -279,16 +278,16 @@ def test_reddit_search_has_no_filter_params():
 def test_reddit_post_comments_wire(monkeypatch):
     captured = patch_sync(monkeypatch)
     client = ScavioClient(api_key="sk_test")
-    client.reddit.post_comments("t3_1v6ngaf", sort="TOP", cursor="c1")
-    assert captured["path"] == "/api/v1/reddit/post/comments"
-    assert captured["json"] == {"post_id": "t3_1v6ngaf", "sort": "TOP", "cursor": "c1"}
+    client.reddit.post_comments("t3_1v6ngaf", cursor="c1")
+    assert captured["path"] == "/api/v2/reddit/post/comments"
+    assert captured["json"] == {"post_id": "t3_1v6ngaf", "cursor": "c1"}
 
 
 def test_reddit_comment_replies_requires_cursor(monkeypatch):
     captured = patch_sync(monkeypatch)
     client = ScavioClient(api_key="sk_test")
     client.reddit.comment_replies("t3_1v6ngaf", "reply_cursor_1")
-    assert captured["path"] == "/api/v1/reddit/post/comments/replies"
+    assert captured["path"] == "/api/v2/reddit/post/comments/replies"
     assert captured["json"] == {"post_id": "t3_1v6ngaf", "cursor": "reply_cursor_1"}
 
 
@@ -297,7 +296,7 @@ def test_reddit_trending_empty_body(monkeypatch):
     client = ScavioClient(api_key="sk_test")
     client.reddit.trending()
     assert captured["method"] == "POST"
-    assert captured["path"] == "/api/v1/reddit/trending"
+    assert captured["path"] == "/api/v2/reddit/trending"
     assert captured["json"] == {}
 
 
@@ -308,7 +307,7 @@ def test_x_search_wire(monkeypatch):
     captured = patch_sync(monkeypatch)
     client = ScavioClient(api_key="sk_test")
     client.x.search("artificial intelligence", search_type="Latest", cursor="c1")
-    assert captured["path"] == "/api/v1/x/search"
+    assert captured["path"] == "/api/v2/x/search"
     assert captured["json"] == {
         "search": "artificial intelligence",
         "search_type": "Latest",
@@ -320,7 +319,7 @@ def test_x_user_tweets_wire(monkeypatch):
     captured = patch_sync(monkeypatch)
     client = ScavioClient(api_key="sk_test")
     client.x.user_tweets("elonmusk")
-    assert captured["path"] == "/api/v1/x/user/tweets"
+    assert captured["path"] == "/api/v2/x/user/tweets"
     assert captured["json"] == {"screen_name": "elonmusk"}
 
 
@@ -447,7 +446,7 @@ def test_tiktok_shop_search_wire(monkeypatch):
     captured = patch_sync(monkeypatch)
     client = ScavioClient(api_key="sk_test")
     client.tiktok_shop.search("phone case", cursor="c1")
-    assert captured["path"] == "/api/v1/tiktok-shop/search"
+    assert captured["path"] == "/api/v2/tiktok-shop/search"
     assert captured["json"] == {"search": "phone case", "cursor": "c1"}
 
 
@@ -483,18 +482,14 @@ def test_tiktok_shop_product_reviews_filters_wire(monkeypatch):
         page_size=200,
         sort="recent",
         rating=5,
-        has_media=True,
-        verified_only=False,
     )
-    assert captured["path"] == "/api/v1/tiktok-shop/product/reviews"
+    assert captured["path"] == "/api/v2/tiktok-shop/product/reviews"
     assert captured["json"] == {
         "product_id": "1732293553906094315",
         "page": 2,
         "page_size": 200,
         "sort": "recent",
         "rating": 5,
-        "has_media": True,
-        "verified_only": False,
     }
 
 
@@ -503,23 +498,23 @@ def test_tiktok_shop_categories_empty_body(monkeypatch):
     client = ScavioClient(api_key="sk_test")
     client.tiktok_shop.categories()
     assert captured["method"] == "POST"
-    assert captured["path"] == "/api/v1/tiktok-shop/categories"
+    assert captured["path"] == "/api/v2/tiktok-shop/categories"
     assert captured["json"] == {}
 
 
 def test_tiktok_shop_category_products_wire(monkeypatch):
     captured = patch_sync(monkeypatch)
     client = ScavioClient(api_key="sk_test")
-    client.tiktok_shop.category_products("601450", cursor="c1", region="GB")
-    assert captured["path"] == "/api/v1/tiktok-shop/category/products"
-    assert captured["json"] == {"category_id": "601450", "cursor": "c1", "region": "GB"}
+    client.tiktok_shop.category_products("601450", cursor="c1", region="US")
+    assert captured["path"] == "/api/v2/tiktok-shop/category/products"
+    assert captured["json"] == {"category_id": "601450", "cursor": "c1", "region": "US"}
 
 
 def test_tiktok_shop_shop_products_wire(monkeypatch):
     captured = patch_sync(monkeypatch)
     client = ScavioClient(api_key="sk_test")
     client.tiktok_shop.shop_products("7495514739648989419")
-    assert captured["path"] == "/api/v1/tiktok-shop/shop/products"
+    assert captured["path"] == "/api/v2/tiktok-shop/shop/products"
     assert captured["json"] == {"shop_id": "7495514739648989419"}
 
 
@@ -527,7 +522,7 @@ def test_tiktok_shop_resolve_wire(monkeypatch):
     captured = patch_sync(monkeypatch)
     client = ScavioClient(api_key="sk_test")
     client.tiktok_shop.resolve("https://vt.tiktok.com/ZT2AHoGsE/")
-    assert captured["path"] == "/api/v1/tiktok-shop/resolve"
+    assert captured["path"] == "/api/v2/tiktok-shop/resolve"
     assert captured["json"] == {"url": "https://vt.tiktok.com/ZT2AHoGsE/"}
 
 
@@ -535,7 +530,7 @@ async def test_tiktok_shop_search_wire_async(monkeypatch):
     captured = patch_async(monkeypatch)
     client = AsyncScavioClient(api_key="sk_test")
     await client.tiktok_shop.search("phone case")
-    assert captured["path"] == "/api/v1/tiktok-shop/search"
+    assert captured["path"] == "/api/v2/tiktok-shop/search"
     assert captured["json"] == {"search": "phone case"}
 
 
@@ -545,7 +540,9 @@ def test_tiktok_shop_endpoints_are_one_credit():
     for ep in tiktok_shop:
         assert ep.credits == 1, ep.key
         assert ep.http == "POST", ep.key
-        assert ep.path.startswith("/api/v1/tiktok-shop/"), ep.key
+        on_v1 = ep.method in ("product", "search_suggestions")
+        version = "v1" if on_v1 else "v2"
+        assert ep.path.startswith(f"/api/{version}/tiktok-shop/"), ep.key
 
 
 @pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
@@ -566,9 +563,6 @@ def test_tiktok_shop_product_docstring_carries_both_caveats(module):
     # The 404 raises, so the docstring must name the exception and show the catch.
     assert "NotFoundError" in doc
     assert "except NotFoundError" in doc
-    search_doc = cls.search.__doc__ or ""
-    assert "exact prices" in search_doc
-    assert "not guaranteed to resolve" in search_doc
 
 
 # --- Extract (core, hand-written top-level method) --------------------------
@@ -787,7 +781,9 @@ BODY_PRICED_KEYS = {
 
 def test_every_body_priced_endpoint_carries_a_credits_note():
     for ep in ENDPOINTS.values():
-        if ep.namespace in BODY_PRICED or ep.key in BODY_PRICED_KEYS:
+        flat = ("instagram", "threads", "kuaishou")
+        moved = ep.path.startswith("/api/v2/") and ep.namespace in flat
+        if not moved and (ep.namespace in BODY_PRICED or ep.key in BODY_PRICED_KEYS):
             assert ep.credits_note, ep.key
             assert ep.credits_note.endswith("."), ep.key
         else:
@@ -813,29 +809,30 @@ def test_walmart_domain_priced_docstrings_state_the_domain_rule(module, namespac
 
 @pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
 @pytest.mark.parametrize("method", ["profile", "user_posts", "user_replies"])
-def test_threads_username_priced_docstrings_state_both_rates(module, method):
+def test_threads_username_docstrings_state_the_flat_rate(module, method):
     import importlib
 
     mod = importlib.import_module(module)
     cls = getattr(mod, "_ThreadsNamespace", None) or mod._AsyncThreadsNamespace
     doc = getattr(cls, method).__doc__ or ""
-    assert "Costs 2 credits." not in doc
-    assert "2 credits addressed by user_id" in doc
-    assert "4 credits addressed by username" in doc
+    assert "Costs 4 credits." in doc
+    assert "user_id" not in doc
 
 
 @pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
 def test_instagram_docstrings_state_typical_and_ceiling(module):
-    """Instagram is 1-2 credits typically, up to 10; a flat line would be wrong."""
+    """The v1 Instagram methods are 1-2 credits typically, up to 10; v2 is a flat price."""
     import importlib
 
     mod = importlib.import_module(module)
     cls = getattr(mod, "_InstagramNamespace", None) or mod._AsyncInstagramNamespace
-    for method in ("profile", "user_reels", "music_posts", "post", "search_users", "post_likers"):
+    for method in ("search_users", "search_reels", "search_music", "user_tagged"):
         doc = " ".join((getattr(cls, method).__doc__ or "").split())
         assert "Typically" in doc, method
         assert "up to 10" in doc, method
     assert "costs 8" in (cls.search_users.__doc__ or "")
+    assert "Costs 1 credit." in (cls.profile.__doc__ or "")
+    assert "Costs 2 credits." in (cls.user_posts.__doc__ or "")
 
 
 @pytest.mark.parametrize("module", ["scavio._namespaces_sync", "scavio._namespaces_async"])
@@ -851,7 +848,6 @@ def test_kuaishou_docstrings_carry_their_own_cost(module):
         doc = getattr(cls, ep.method).__doc__ or ""
         plural = "s" if ep.credits != 1 else ""
         assert f"Costs {ep.credits} credit{plural}." in doc, ep.key
-        assert "PER ENDPOINT" in doc, ep.key
     assert {ep.credits for ep in ENDPOINTS.values() if ep.namespace == "kuaishou"} == {1, 2, 10, 40}
 
 
@@ -1632,22 +1628,22 @@ def test_social_depth_positional_wire(monkeypatch, key):
 
 def test_social_depth_paths():
     assert ENDPOINTS["tiktok_user_region"].path == "/api/v1/tiktok/user/region"
-    assert ENDPOINTS["tiktok_music_chart"].path == "/api/v1/tiktok/music/chart"
+    assert ENDPOINTS["tiktok_music_chart"].path == "/api/v2/tiktok/music/chart"
     assert ENDPOINTS["youtube_community_post_comments"].path == (
-        "/api/v1/youtube/community/post/comments"
+        "/api/v2/youtube/community/post/comments"
     )
     assert ENDPOINTS["reddit_search_comments"].path == "/api/v1/reddit/search/comments"
-    assert ENDPOINTS["x_community_tweets"].path == "/api/v1/x/community/tweets"
+    assert ENDPOINTS["x_community_tweets"].path == "/api/v2/x/community/tweets"
 
 
 async def test_social_depth_async_wire(monkeypatch):
     captured = patch_async(monkeypatch)
     client = AsyncScavioClient(api_key="sk_test")
     await client.x.community_tweets(_COMMUNITY, ranking="Recency", cursor="c2")
-    assert captured["path"] == "/api/v1/x/community/tweets"
+    assert captured["path"] == "/api/v2/x/community/tweets"
     assert captured["json"] == {"community_id": _COMMUNITY, "ranking": "Recency", "cursor": "c2"}
-    await client.tiktok.music_chart(chart="viral", count=10)
-    assert captured["json"] == {"chart": "viral", "count": 10}
+    await client.tiktok.music_chart(chart="viral")
+    assert captured["json"] == {"chart": "viral"}
     await client.reddit.search_comments("q", sort="NEW")
     assert captured["json"] == {"query": "q", "sort": "NEW"}
 
@@ -44181,3 +44177,77 @@ def test_ebay_seller_feedback_wire(monkeypatch):
         "page": 2,
         "limit": 200,
     }
+
+
+# --- Social v2 and the 34 platforms added with it -----------------------------
+
+
+def _catalog_tools():
+    import gzip
+    import json
+    from pathlib import Path
+
+    raw = (Path(__file__).parent.parent / "scavio" / "_catalog.json.gz").read_bytes()
+    return json.loads(gzip.decompress(raw))["tools"]
+
+
+V2_NAMESPACES = {
+    "tiktok": 20, "tiktok_shop": 6, "instagram": 14, "reddit": 11, "douyin": 16,
+    "youtube": 17, "x": 14, "kuaishou": 7, "threads": 6,
+}  # fmt: skip
+# youtube counts metadata(), the deprecated alias of video().
+
+
+def test_social_namespaces_call_v2():
+    for ns, count in V2_NAMESPACES.items():
+        moved = [e for e in ENDPOINTS.values() if e.namespace == ns and "/v2/" in e.path]
+        assert len(moved) == count, ns
+    # LinkedIn and Weibo stay on v1.
+    for ep in ENDPOINTS.values():
+        if ep.namespace in ("linkedin", "weibo"):
+            assert ep.path.startswith("/api/v1/"), ep.key
+
+
+def test_every_catalog_input_is_a_typed_argument():
+    """No API path is listed as both v1 and v2, and the spec offers exactly the v2 inputs."""
+    tools = {t["path"]: t for t in _catalog_tools()}
+    for ep in ENDPOINTS.values():
+        if ep.namespace in V2_NAMESPACES and "/v2/" in ep.path:
+            assert ep.path.replace("/v2/", "/v1/") not in tools, ep.key
+            inputs = tools[ep.path]["input_schema"].get("properties", {})
+            assert {p.wire_field for p in ep.params} == set(inputs), ep.key
+
+
+def test_moved_methods_keep_positional_calls(monkeypatch):
+    captured = patch_sync(monkeypatch)
+    client = ScavioClient(api_key="sk_test")
+    client.instagram.comment_replies("4052434852665353978", "18176439478419461")
+    assert captured["path"] == "/api/v2/instagram/post/comments/replies"
+    assert captured["json"] == {
+        "media_id": "4052434852665353978",
+        "comment_id": "18176439478419461",
+    }
+    with pytest.raises(ScavioError):
+        client.instagram.comment_replies("4052434852665353978")
+    client.tiktok.hashtag_videos("9261")
+    assert captured["json"] == {"hashtag_id": "9261"}
+    client.tiktok.user_followings("MS4w")
+    assert captured["json"] == {"sec_user_id": "MS4w"}
+
+
+NEW_SOCIAL = [
+    ("bluesky", "user_posts", {"username": "bsky.app"}, "bluesky/user/posts"),
+    ("hackernews", "front_page", {}, "hackernews/front-page"),
+    ("wechat_channels", "video", {"video": "14390000000000000000"}, "wechat-channels/video"),
+    ("wechat", "article_comments", {"url": "https://mp.weixin.qq.com/s/x"},
+     "wechat/article/comments"),
+    ("xiaohongshu", "search", {"keyword": "coffee", "sort": "newest"}, "xiaohongshu/search"),
+]  # fmt: skip
+
+
+@pytest.mark.parametrize(("ns", "method", "body", "path"), NEW_SOCIAL)
+def test_new_social_platforms_wire(monkeypatch, ns, method, body, path):
+    captured = patch_sync(monkeypatch)
+    getattr(getattr(ScavioClient(api_key="sk_test"), ns), method)(**body)
+    assert captured["path"] == f"/api/v1/{path}"
+    assert captured["json"] == body

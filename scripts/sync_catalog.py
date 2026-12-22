@@ -33,8 +33,8 @@ CATALOG = ROOT / "scavio" / "_catalog.json.gz"
 SPEC = ROOT / "scavio" / "_spec.py"
 GEN = ROOT / "scripts" / "gen_namespaces.py"
 CLIENTS = {
-    ROOT / "scavio" / "_client.py": ("_{}Namespace", "_ShopeeNamespace"),
-    ROOT / "scavio" / "_async_client.py": ("_Async{}Namespace", "_AsyncShopeeNamespace"),
+    ROOT / "scavio" / "_client.py": "_{}Namespace",
+    ROOT / "scavio" / "_async_client.py": "_Async{}Namespace",
 }
 
 # Served by the hand-written client.batch and client.extract job helpers, not by spec methods.
@@ -236,16 +236,19 @@ def emit(catalog: dict, spec) -> None:
             for ns, (cls, name) in new_ns.items()
         )
         GEN.write_text(gen[:end] + meta + gen[end:])
-        for path, (pattern, anchor_cls) in CLIENTS.items():
+        for path, pattern in CLIENTS.items():
             text = path.read_text()
+            # New attributes follow the spec's last namespace: both lists share one order.
+            last = re.search(rf"\n        self\.{spec.NAMESPACES[-1]} = (\w+)\(self\)", text)
+            assert last, path
+            anchor_cls = last.group(1)
             imports = "".join(f"\n    {pattern.format(cls)}," for cls, _ in new_ns.values())
             text = text.replace(f"\n    {anchor_cls},", f"\n    {anchor_cls},{imports}", 1)
             attrs = "".join(
                 f"\n        self.{ns} = {pattern.format(cls)}(self)"
                 for ns, (cls, _) in new_ns.items()
             )
-            line = f"\n        self.shopee = {anchor_cls}(self)"
-            assert text.count(line) == 1, path
+            line = last.group(0)
             text = text.replace(line, line + attrs, 1)
             path.write_text(text)
     print(f"added {len(blocks)} endpoints; new namespaces: {', '.join(new_ns) or 'none'}")

@@ -528,9 +528,9 @@ def test_tiktok_video_transcript_wire(monkeypatch):
 
     monkeypatch.setattr("scavio._client.sync_request", fake)
     client = ScavioClient(api_key="sk_test")
-    client.tiktok.video_transcript("7609177768793787679", language="en")
-    assert captured == {"method": "POST", "path": "/api/v1/tiktok/video/transcript",
-                        "json": {"video_id": "7609177768793787679", "language": "en"}}
+    client.tiktok.video_transcript("7609177768793787679")
+    assert captured == {"method": "POST", "path": "/api/v2/tiktok/video/transcript",
+                        "json": {"video_id": "7609177768793787679"}}
     client.tiktok.video_transcript(url="https://www.tiktok.com/@u/video/1")
     assert captured["json"] == {"url": "https://www.tiktok.com/@u/video/1"}
     with pytest.raises(ScavioError):

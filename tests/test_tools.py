@@ -202,7 +202,7 @@ async def test_async_call(monkeypatch):
     calls = _patch_async(monkeypatch)
     client = AsyncScavioClient(api_key="sk_test")
     await client.tools.call("douyin_user_posts", {"sec_user_id": "MS4w"})
-    assert calls[0]["path"] == "/api/v1/douyin/user/posts"
+    assert calls[0]["path"] == "/api/v2/douyin/user/posts"
     assert calls[0]["json"] == {"sec_user_id": "MS4w"}
 
 

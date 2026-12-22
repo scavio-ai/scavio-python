@@ -41,11 +41,13 @@ from ._namespaces_sync import (
     _BarnesandnobleNamespace,
     _BathandbodyworksNamespace,
     _BedbathbeyondNamespace,
+    _BehanceNamespace,
     _BelkNamespace,
     _BestBuyNamespace,
     _BhphotoNamespace,
     _BigWNamespace,
     _BjsNamespace,
+    _BlueskyNamespace,
     _BolcomNamespace,
     _BonanzaNamespace,
     _BookingNamespace,
@@ -95,16 +97,21 @@ from ._namespaces_sync import (
     _DellNamespace,
     _DepopNamespace,
     _DermstoreNamespace,
+    _DeviantArtNamespace,
     _DhgateNamespace,
     _DicksNamespace,
     _DigikeyNamespace,
     _DiscogsNamespace,
+    _DiscordNamespace,
     _DiscountTireNamespace,
+    _DiscourseNamespace,
     _DisneystoreNamespace,
     _DollarGeneralNamespace,
     _DollarTreeNamespace,
+    _DoubanNamespace,
     _DouglasNamespace,
     _DouyinNamespace,
+    _DribbbleNamespace,
     _DysonNamespace,
     _EbayNamespace,
     _EbidNamespace,
@@ -127,6 +134,7 @@ from ._namespaces_sync import (
     _FnacNamespace,
     _FootlockerNamespace,
     _G2Namespace,
+    _GabNamespace,
     _GapNamespace,
     _GeminiNamespace,
     _GithubNamespace,
@@ -138,6 +146,7 @@ from ._namespaces_sync import (
     _GoogleNamespace,
     _GooglePlayNamespace,
     _GrailedNamespace,
+    _HackerNewsNamespace,
     _HallmarkNamespace,
     _HarborFreightNamespace,
     _HarleydavidsonNamespace,
@@ -160,6 +169,7 @@ from ._namespaces_sync import (
     _JcpenneyNamespace,
     _JellycatNamespace,
     _JourneysNamespace,
+    _JuejinNamespace,
     _JumboNamespace,
     _KabumNamespace,
     _KbbNamespace,
@@ -167,6 +177,7 @@ from ._namespaces_sync import (
     _KohlsNamespace,
     _KrogerNamespace,
     _KuaishouNamespace,
+    _LemmyNamespace,
     _LennarNamespace,
     _LenovoNamespace,
     _LeroymerlinNamespace,
@@ -174,9 +185,11 @@ from ._namespaces_sync import (
     _LinkedInNamespace,
     _LiquidationNamespace,
     _LlbeanNamespace,
+    _LobstersNamespace,
     _LondondrugsNamespace,
     _LookfantasticNamespace,
     _LouisvuittonNamespace,
+    _LowEndTalkNamespace,
     _LowesNamespace,
     _LululemonNamespace,
     _MacysNamespace,
@@ -184,9 +197,11 @@ from ._namespaces_sync import (
     _MaisonsDuMondeNamespace,
     _MarksNamespace,
     _MarktplaatsNamespace,
+    _MastodonNamespace,
     _McmasterNamespace,
     _MediaExpertNamespace,
     _MediaMarktNamespace,
+    _MediumNamespace,
     _MeijerNamespace,
     _MenardsNamespace,
     _MercadoLibreNamespace,
@@ -206,8 +221,10 @@ from ._namespaces_sync import (
     _NellisNamespace,
     _NetshoesNamespace,
     _NeweggNamespace,
+    _NextdoorNamespace,
     _NikeNamespace,
     _NintendoNamespace,
+    _NodeSeekNamespace,
     _NordstromNamespace,
     _NordstromRackNamespace,
     _NotinoNamespace,
@@ -222,6 +239,7 @@ from ._namespaces_sync import (
     _OverstockNamespace,
     _PacsunNamespace,
     _PartycityNamespace,
+    _PatreonNamespace,
     _PcComponentesNamespace,
     _PcexpressNamespace,
     _PetcoNamespace,
@@ -233,6 +251,8 @@ from ._namespaces_sync import (
     _PlaystationdirectNamespace,
     _PokemoncenterNamespace,
     _PoshmarkNamespace,
+    _ProductHuntNamespace,
+    _PttNamespace,
     _PublicstorageNamespace,
     _PublixNamespace,
     _QuillNamespace,
@@ -271,17 +291,21 @@ from ._namespaces_sync import (
     _ShoppersdrugmartNamespace,
     _SimilarwebNamespace,
     _SkatewarehouseNamespace,
+    _SnapchatNamespace,
     _SpacenkNamespace,
     _SparkfunNamespace,
     _SpecsNamespace,
     _SpencersNamespace,
     _SportchekNamespace,
     _SsenseNamespace,
+    _SspaiNamespace,
+    _StackOverflowNamespace,
     _StaplesNamespace,
     _StockXNamespace,
     _StoneislandNamespace,
     _StreeteasyNamespace,
     _SubitoNamespace,
+    _SubstackNamespace,
     _SupplyhouseNamespace,
     _SupremeNamespace,
     _SweetwaterNamespace,
@@ -289,6 +313,7 @@ from ._namespaces_sync import (
     _TargetNamespace,
     _TaylormadeNamespace,
     _TcgplayerNamespace,
+    _TelegramNamespace,
     _TerabyteNamespace,
     _TescoNamespace,
     _TheworksNamespace,
@@ -299,6 +324,7 @@ from ._namespaces_sync import (
     _TikTokShopNamespace,
     _TitleistNamespace,
     _TjmaxxNamespace,
+    _ToutiaoNamespace,
     _TractorsupplyNamespace,
     _TrademeNamespace,
     _TraderaNamespace,
@@ -307,6 +333,8 @@ from ._namespaces_sync import (
     _TruecarNamespace,
     _TruliaNamespace,
     _TrustpilotNamespace,
+    _TruthSocialNamespace,
+    _TumblrNamespace,
     _TwitchNamespace,
     _UbiquitiNamespace,
     _UggNamespace,
@@ -314,6 +342,7 @@ from ._namespaces_sync import (
     _UltaNamespace,
     _UnderarmourNamespace,
     _UniqloNamespace,
+    _V2exNamespace,
     _VeepeeNamespace,
     _VerizonNamespace,
     _VestiaireNamespace,
@@ -321,18 +350,22 @@ from ._namespaces_sync import (
     _VictoriassecretNamespace,
     _VidaxlNamespace,
     _VintedNamespace,
+    _VkNamespace,
     _VrboNamespace,
     _WalgreensNamespace,
     _WallapopNamespace,
     _WalmartNamespace,
     _WaterstonesNamespace,
     _WayfairNamespace,
+    _WechatChannelsNamespace,
+    _WechatNamespace,
     _WeiboNamespace,
     _WhatnotNamespace,
     _WholeFoodsNamespace,
     _WilliamssonomaNamespace,
     _WoolworthsNamespace,
     _WootNamespace,
+    _XiaohongshuNamespace,
     _XNamespace,
     _YelpNamespace,
     _YesstyleNamespace,
@@ -340,6 +373,7 @@ from ._namespaces_sync import (
     _YouTubeNamespace,
     _ZapposNamespace,
     _ZaraNamespace,
+    _ZhihuNamespace,
     _ZillowNamespace,
     _ZoroNamespace,
 )
@@ -739,6 +773,40 @@ class ScavioClient:
         self.pinterest = _PinterestNamespace(self)
         self.twitch = _TwitchNamespace(self)
         self.weibo = _WeiboNamespace(self)
+        self.behance = _BehanceNamespace(self)
+        self.bluesky = _BlueskyNamespace(self)
+        self.deviantart = _DeviantArtNamespace(self)
+        self.discord = _DiscordNamespace(self)
+        self.discourse = _DiscourseNamespace(self)
+        self.douban = _DoubanNamespace(self)
+        self.dribbble = _DribbbleNamespace(self)
+        self.gab = _GabNamespace(self)
+        self.hackernews = _HackerNewsNamespace(self)
+        self.juejin = _JuejinNamespace(self)
+        self.lemmy = _LemmyNamespace(self)
+        self.lobsters = _LobstersNamespace(self)
+        self.lowendtalk = _LowEndTalkNamespace(self)
+        self.mastodon = _MastodonNamespace(self)
+        self.medium = _MediumNamespace(self)
+        self.nextdoor = _NextdoorNamespace(self)
+        self.nodeseek = _NodeSeekNamespace(self)
+        self.patreon = _PatreonNamespace(self)
+        self.producthunt = _ProductHuntNamespace(self)
+        self.ptt = _PttNamespace(self)
+        self.snapchat = _SnapchatNamespace(self)
+        self.sspai = _SspaiNamespace(self)
+        self.stackoverflow = _StackOverflowNamespace(self)
+        self.substack = _SubstackNamespace(self)
+        self.telegram = _TelegramNamespace(self)
+        self.toutiao = _ToutiaoNamespace(self)
+        self.truthsocial = _TruthSocialNamespace(self)
+        self.tumblr = _TumblrNamespace(self)
+        self.v2ex = _V2exNamespace(self)
+        self.vk = _VkNamespace(self)
+        self.wechat_channels = _WechatChannelsNamespace(self)
+        self.wechat = _WechatNamespace(self)
+        self.xiaohongshu = _XiaohongshuNamespace(self)
+        self.zhihu = _ZhihuNamespace(self)
         self._extract = ExtractNamespace(self)
         # Every endpoint by name: search, describe, call, agent tools (_tools.py).
         self._tools = ToolsNamespace(self)

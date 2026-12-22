@@ -6,9 +6,9 @@
 [![Tests](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml/badge.svg)](https://github.com/scavio-ai/scavio-python/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 343 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, London Drugs, Shoppers Drug Mart, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, DHgate, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, SparkFun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Kleinanzeigen, Tradera, Trade Me, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Similarweb, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
+The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) Search API. Access real-time data from 377 sources -- Google, ChatGPT, Gemini, Amazon, Walmart, Costco, Best Buy, TCGplayer, the Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk, Dick's Sporting Goods, Academy Sports + Outdoors, REI, L.L.Bean, Foot Locker, Zappos, 6pm, Fanatics, Gap, Old Navy, Banana Republic, Athleta, Abercrombie & Fitch, Hollister, Bath & Body Works, Williams Sonoma, Pottery Barn, West Elm, Bed Bath & Beyond, QVC, HSN, Argos, Media Expert, Action, HEMA, Nordstrom, Nordstrom Rack, Lowe's, Sam's Club, BJ's Wholesale Club, Canadian Tire, SportChek, Mark's, RONA, London Drugs, Shoppers Drug Mart, Dollar General, Dollar Tree, Discount Tire, Sephora, Ulta Beauty, Dermstore, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Newegg, Sweetwater, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Bring a Trailer, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, HEB, Kroger, Publix, Meijer, AliExpress, Alibaba.com, 1688.com, DHgate, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury's, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, GOAT, StockX, SSENSE, Vestiaire Collective, eBid, Bonanza, Discogs, Whatnot, Grailed, Curtsy, Reverb, any store built on Shopify, Hot Topic, BoxLunch, Spencer's, Spirit Halloween, Party City, Five Below, Family Dollar, Office Depot, OfficeMax, Quill, T.J. Maxx, Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners, Skate Warehouse, Books-A-Million, Disney Store, Build-A-Bear, Hallmark, Entertainment Earth, Journeys, Journeys Kidz, PacSun, Rack Room Shoes, Off Broadway Shoe Warehouse, Scheels, Blain's Farm & Fleet, TackleDirect, adidas, Coach, Kate Spade Outlet, Crocs, On (on.com), Under Armour, YETI, SharkNinja, Titleist, TaylorMade, Harley-Davidson, Stone Island, Louis Vuitton, Supreme, the Hershey's Store, ASICS, ILVA, Pokémon Center, Victoria's Secret, PINK, the Microsoft Store (Surface and Xbox hardware), PlayStation Direct (Sony's US store), B&H Photo, Adorama, Dyson, Lenovo, MSI Store, Overclockers UK, Michael Kors, Jellycat, American Eagle & Aerie, Scan (scan.co.uk), LG, lululemon, Woot, UGG, Revolve, ASUS, Dell, Corsair, Canada Computers, Ubiquiti Store, SparkFun, METRO / Makro, Ankorstore, Veepee, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Carrefour, Allegro, bol.com, OLX, Subito, Wallapop, Kleinanzeigen, Tradera, Trade Me, Trendyol, Spec's, Decathlon, Mercado Libre, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, eBay, EstateSales.net, Rakuten, Target, Home Depot, YouTube, Reddit, X, TikTok, TikTok Shop, Instagram, LinkedIn, Threads, Kuaishou, Zillow, Redfin, Realtor.com, Rightmove, Trulia, StreetEasy, Rent.com, Apartment Guide, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Tripadvisor, Airbnb, Vrbo, Expedia, Yelp, Indeed, Glassdoor, the Apple App Store, Google Play, SEC EDGAR, Companies House, G2, Capterra, Trustpilot, Reclame Aqui, Goodreads, Barnes & Noble, ThriftBooks, Similarweb, Google Ads Transparency and the Meta Ad Library -- plus `extract` for reading any URL and for mapping, crawling or batch-extracting whole websites, and `company.enrich` for a business's emails, phones, socials and owner from its website or a Google Maps place_id, all with a single API key. Built for AI agents, LLM applications, and data pipelines.
 
-> One API key, 343 data sources, 2,400+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
+> One API key, 377 data sources, 2,600+ endpoints, structured JSON with knowledge graphs. A powerful alternative to Tavily, SerpAPI, and ScraperAPI for developers who need more than just web search.
 
 ## Why Scavio
 
@@ -270,12 +270,15 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Shoppers Drug Mart Product Search, Categories, Prices and PC Optimum Offers, Canada (3 endpoints) | Yes | No | No | No |
 | Similarweb Website Traffic Estimates: Visits, Ranks, Traffic Channels, Top Countries, Audience, Similar Sites and Keywords (1 endpoint) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
-| Reddit Data (12 endpoints) | Yes | No | No | No |
-| X Data (11 endpoints) | Yes | No | No | No |
+| Reddit Data (14 endpoints) | Yes | No | No | No |
+| X Data (14 endpoints) | Yes | No | No | No |
 | TikTok Data (24 endpoints) | Yes | No | No | No |
 | TikTok Shop Data (8 endpoints) | Yes | No | No | No |
 | Instagram Data (20 endpoints) | Yes | No | No | No |
 | LinkedIn Data (9 endpoints) | Yes | No | No | No |
+| Forums and Developer Communities (Hacker News, Stack Overflow, Lemmy, Lobsters, Discourse, LowEndTalk, V2EX, NodeSeek, PTT, Juejin, SSPAI; 45 endpoints) | Yes | No | No | No |
+| Social Networks, Newsletters and Creators (Bluesky, Mastodon, Telegram, Discord, Snapchat, Truth Social, Gab, Tumblr, VK, Nextdoor, Substack, Medium, Patreon, Product Hunt, Behance, Dribbble, DeviantArt; 71 endpoints) | Yes | No | No | No |
+| Chinese Social Platforms (Xiaohongshu, WeChat Official Accounts, WeChat Channels, Zhihu, Toutiao, Douban; 71 endpoints) | Yes | No | No | No |
 | eBay Sold-Listing Price History | Yes | No | No | No |
 | Real Estate (Zillow + Redfin + Realtor.com + Rightmove, 19 endpoints) | Yes | No | No | No |
 | UK Sold House Prices since 1995 (Rightmove, England and Wales) | Yes | No | No | No |
@@ -339,7 +342,7 @@ platform's own field names, so fields vary by endpoint.
 ## Every endpoint by name -- `client.tools`
 
 Every endpoint has a typed method (`client.etsy.search(...)`), and `client.tools` reaches all
-2,400+ of them by name: find the right one for a request, read its inputs, and call it. It is
+2,600+ of them by name: find the right one for a request, read its inputs, and call it. It is
 what agents and generic pipelines use. Searching, listing and describing run locally and are
 free; `call` bills the endpoint's credits.
 
@@ -410,9 +413,8 @@ local = client.google.search("emergency plumber", location="Austin,Texas,United 
 exact = client.google.search("python asyncio tutorial", resolve_goto=True)
 print(exact["goto_resolution"])  # {"resolved": 6, "unresolved": 0}
 
-# YouTube filters. The digit-named API fields (4k, 360, 3d) are exposed as
-# valid Python identifiers: four_k, video_360, video_3d.
-client.youtube.search("drone footage", four_k=True, hdr=True, duration="long")
+# YouTube filters: upload date, video or channel, and the sort order.
+client.youtube.search("drone footage", type="video", sort_by="view_count")
 
 # Amazon product lookup: pass the ASIN (sent to the API as `query`).
 # `country` is the marketplace, as an ISO 3166-1 alpha-2 code.
@@ -637,7 +639,7 @@ for post in posts["data"]["results"]:
 # url or a post_id and returns the post alone -- comments are a separate call.
 feed = client.reddit.subreddit_posts("MechanicalKeyboards", sort="TOP")
 detail = client.reddit.post(post_id="t3_1v6ngaf")
-comments = client.reddit.post_comments("t3_1v6ngaf", sort="TOP")
+comments = client.reddit.post_comments("t3_1v6ngaf")
 history = client.reddit.user_posts("spez")
 popular = client.reddit.popular()
 trending = client.reddit.trending()
@@ -651,11 +653,15 @@ from scavio import ScavioClient
 client = ScavioClient()
 
 hashtag = client.tiktok.hashtag(hashtag_name="python")
-info = hashtag["data"]["challengeInfo"]
+info = hashtag["data"]
 
-print(f"#{info['challenge']['title']}")
-print(f"  Views: {int(info['statsV2']['viewCount']):,}")
-print(f"  Videos: {int(info['statsV2']['videoCount']):,}")
+print(f"#{info['name']}")
+print(f"  Views: {info['view_count']:,}")
+print(f"  Videos: {info['video_count']:,}")
+
+# About 10 videos for the hashtag; every video carries the same fields everywhere
+for v in client.tiktok.hashtag_videos(info["hashtag_id"])["data"]["videos"]:
+    print(v["created_at"], v["like_count"], v["url"])
 ```
 
 ### 9. Instagram Profile and Posts
@@ -665,12 +671,16 @@ from scavio import ScavioClient
 
 client = ScavioClient()
 
-# Profile and reels: typically 1 credit each; most other calls 2
+# Profile and reels: 1 credit each; most other calls 2
 profile = client.instagram.profile(username="nike")
 user = profile["data"]
 print(f"@{user['username']} - {user['follower_count']:,} followers")
 
-posts = client.instagram.user_posts(username="nike", count=12)
+posts = client.instagram.user_posts(username="nike")["data"]
+for p in posts["posts"][:3]:
+    print(p["posted_at"], p["like_count"], p["url"])
+if posts["has_more"]:
+    client.instagram.user_posts(username="nike", cursor=posts["next_cursor"])
 reels = client.instagram.user_reels(username="nike")
 hashtags = client.instagram.search_hashtags("fashion")
 
@@ -696,7 +706,7 @@ for t in tweets["data"]["timeline"][:5]:
 profile = client.x.user("elonmusk")
 timeline = client.x.user_tweets("elonmusk")
 followers = client.x.user_followers("elonmusk")
-replies = client.x.tweet_comments("1808168603721650364", rank="top")
+replies = client.x.tweet_comments("1808168603721650364")
 trending = client.x.trending(country="UnitedStates")
 ```
 
@@ -755,7 +765,7 @@ try:
 except NotFoundError:
     pass  # TikTok Shop has no detail data for this product; skip it, do not retry
 
-reviews = client.tiktok_shop.product_reviews(product_id, page_size=200, sort="relevant")
+reviews = client.tiktok_shop.product_reviews(product_id, sort="relevant")
 catalog = client.tiktok_shop.shop_products("7495514739648989419")   # exact prices
 tree = client.tiktok_shop.categories()
 resolved = client.tiktok_shop.resolve("https://vt.tiktok.com/ZT2AHoGsE/")
@@ -770,17 +780,16 @@ client = ScavioClient()
 
 brand = "scavio"
 reddit = client.reddit.search(brand)
-tiktok = client.tiktok.search_videos(brand, count=5)
+tiktok = client.tiktok.search_videos(brand)
 
 print(f"Reddit mentions ({len(reddit['data']['results'])}):")
 for post in reddit["data"]["results"][:3]:
     print(f"  r/{post['subreddit']}: {post['title']}")
 
-tiktok_videos = tiktok["data"].get("search_item_list", [])
+tiktok_videos = tiktok["data"]["videos"]
 print(f"\nTikTok mentions ({len(tiktok_videos)}):")
 for v in tiktok_videos[:3]:
-    desc = v["aweme_info"].get("desc", "No description")
-    print(f"  {desc[:80]}")
+    print(f"  {v['description'][:80]}")
 ```
 
 ### 14. Price Drop Alert
@@ -19867,6 +19876,43 @@ recent ads. `no_data` was empty in both. The calls answered in 4.3 and
 2.1 seconds. Failed calls and refused inputs are not charged; a
 not-found is charged.
 
+### 295. Forums, newsletters and social networks -- 34 platforms
+
+Behance, Bluesky, DeviantArt, Discord, Discourse, Douban, Dribbble, Gab,
+Hacker News, Juejin, Lemmy, Lobsters, LowEndTalk, Mastodon, Medium, Nextdoor,
+NodeSeek, Patreon, Product Hunt, PTT, Snapchat, SSPAI, Stack Overflow,
+Substack, Telegram, Toutiao, Truth Social, Tumblr, V2EX, VK, WeChat Channels,
+WeChat Official Accounts, Xiaohongshu, Zhihu. Each is one namespace named
+after the platform (`client.hackernews`, `client.wechat_channels`), sync and
+async. Lists return `next_cursor` and `has_more` where more pages exist: send
+`next_cursor` back as `cursor` with the same parameters within 24 hours. The
+data comes back as the platform shows it, in its own language. A call that
+finds nothing is free. The request timeout is raised to at least 100 s.
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient()
+
+for p in client.hackernews.front_page()["data"]["posts"][:5]:
+    print(p["points"], p["comment_count"], p["title"])
+
+page = client.bluesky.user_posts("bsky.app")["data"]
+print(page["posts"][0]["text"], page["posts"][0]["like_count"])
+if page["has_more"]:
+    page = client.bluesky.user_posts("bsky.app", cursor=page["next_cursor"])["data"]
+
+for p in client.telegram.channel_posts("telegram")["data"]["posts"][:3]:
+    print(p["created_at"], p["view_count"], p["url"])
+
+answers = client.stackoverflow.search("python asyncio")["data"]["posts"]
+notes = client.xiaohongshu.search("starbucks", sort="newest", published="last_7_days")
+issues = client.substack.publication_posts("https://lenny.substack.com", since="2026-10-01")
+print(answers[0]["title"], len(notes["data"]["posts"]), len(issues["data"]["posts"]))
+```
+
+Docs: [Behance](https://scavio.dev/docs/behance-search-users?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [Bluesky](https://scavio.dev/docs/bluesky-post-thread?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [DeviantArt](https://scavio.dev/docs/deviantart-popular?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [Discord](https://scavio.dev/docs/discord-server?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [Discourse](https://scavio.dev/docs/discourse-latest?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [Douban](https://scavio.dev/docs/douban-chart?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [Dribbble](https://scavio.dev/docs/dribbble-profile?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [Gab](https://scavio.dev/docs/gab-post?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [Hacker News](https://scavio.dev/docs/hackernews-ask?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [Juejin](https://scavio.dev/docs/juejin-recommended?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [Lemmy](https://scavio.dev/docs/lemmy-community-comments?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [Lobsters](https://scavio.dev/docs/lobsters-latest?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [LowEndTalk](https://scavio.dev/docs/lowendtalk-category-posts?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [Mastodon](https://scavio.dev/docs/mastodon-profile?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [Medium](https://scavio.dev/docs/medium-post?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [Nextdoor](https://scavio.dev/docs/nextdoor-city-neighborhoods?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [NodeSeek](https://scavio.dev/docs/nodeseek-category-posts?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [Patreon](https://scavio.dev/docs/patreon-creators?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [Product Hunt](https://scavio.dev/docs/producthunt-launch?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [PTT](https://scavio.dev/docs/ptt-board-posts?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [Snapchat](https://scavio.dev/docs/snapchat-post?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [SSPAI](https://scavio.dev/docs/sspai-recommended?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [Stack Overflow](https://scavio.dev/docs/stackoverflow-post?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [Substack](https://scavio.dev/docs/substack-post?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [Telegram](https://scavio.dev/docs/telegram-channel?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [Toutiao](https://scavio.dev/docs/toutiao-article?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [Truth Social](https://scavio.dev/docs/truthsocial-post?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [Tumblr](https://scavio.dev/docs/tumblr-profile?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [V2EX](https://scavio.dev/docs/v2ex-node-posts?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [VK](https://scavio.dev/docs/vk-community?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [WeChat Channels](https://scavio.dev/docs/wechat-channels-profile?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [WeChat Official Accounts](https://scavio.dev/docs/wechat-account?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [Xiaohongshu](https://scavio.dev/docs/xiaohongshu-hashtag?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [Zhihu](https://scavio.dev/docs/zhihu-article-endorsement?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
 ## Error Handling
 
 ```python
@@ -19953,10 +19999,44 @@ Scavio works with popular AI/LLM frameworks:
 | X | `search`, `tweet`, `tweet_comments`, `tweet_retweeters`, `user`, `user_tweets`, `user_replies`, `user_media`, `user_followers`, `user_followings`, `trending`, `search_communities`, `community`, `community_tweets` | 1 each |
 | TikTok | `profile`, `user_posts`, `video`, `video_transcript`, `video_comments`, `comment_replies`, `search_videos`, `search_users`, `hashtag`, `hashtag_videos`, `user_followers`, `user_followings`, `trending_searches`, `trending_videos`, `search_suggestions`, `music`, `music_videos`, `search_music`, `music_chart`, `user_similar`, `user_playlists`, `playlist_videos`, `user_live`, `user_region` | 1 each |
 | TikTok Shop | `search`, `search_suggestions`, `product`, `product_reviews`, `categories`, `category_products`, `shop_products`, `resolve` | 1 each |
-| Instagram | `profile`, `user_posts`, `user_reels`, `user_tagged`, `user_stories`, `post`, `post_comments`, `comment_replies`, `search_users`, `search_hashtags`, `user_followers`, `user_followings`, `user_highlights`, `highlight_stories`, `search_reels`, `search_music`, `music_posts`, `search_locations`, `user_similar`, `post_likers` | Typically `profile`/`user_reels`/`user_tagged`/`music_posts` 1 (`user_reels`/`user_tagged` 2 the first time a username is looked up), every other method 2; `search_users`/`search_hashtags` with a `cursor` 8. Any call can cost up to 10 when it needs extra work; `credits_used` is the exact charge |
+| Instagram | `profile`, `user_posts`, `user_reels`, `user_tagged`, `user_stories`, `post`, `post_comments`, `comment_replies`, `search_users`, `search_hashtags`, `user_followers`, `user_followings`, `user_highlights`, `highlight_stories`, `search_reels`, `search_music`, `music_posts`, `search_locations`, `user_similar`, `post_likers` | `profile`, `user_reels` and `music_posts` 1, the other methods 2; `user_tagged` 2 the first time a username is looked up, `search_users` 8 with a `cursor` |
 | LinkedIn | `person`, `person_about`, `person_posts`, `person_contact`, `company`, `company_posts`, `company_people`, `company_jobs`, `search_people`, `search_jobs`, `search_posts`, `job`, `post`, `post_comments` | `job` 30, `person_posts`/`company_posts`/`search_jobs`/`post_comments` 10 each, `person`/`person_about`/`company`/`post` 1 each; the five retired endpoints (`person_contact`, `company_people`, `company_jobs`, `search_people`, `search_posts`) return 410 and are never billed |
-| Threads | `profile`, `user_posts`, `user_replies`, `post`, `post_comments`, `search_users` | 2, but `profile`/`user_posts`/`user_replies` cost 4 when addressed by `username` instead of `user_id` |
+| Threads | `profile`, `user_posts`, `user_replies`, `post`, `post_comments`, `search_users` | `profile`, `user_posts` and `user_replies` 4, the rest 2 |
 | Kuaishou | `profile`, `user_posts`, `user_live`, `user_resolve`, `video`, `video_comments`, `comment_replies`, `videos_batch`, `search`, `search_videos`, `search_users`, `search_live`, `tag_feed`, `trending` | priced per endpoint: `videos_batch` 40, `profile` and the four `search*` 10 each, `video` 2, the rest 1 |
+| Behance (`behance`) | `search_users` | 1 |
+| Bluesky (`bluesky`) | `post_thread`, `profile`, `search_users`, `user_followers`, `user_following`, `user_posts` | 1 |
+| DeviantArt (`deviantart`) | `popular`, `post`, `profile`, `search`, `user_posts` | 1; `post`, `profile` 2 |
+| Discord (`discord`) | `server`, `server_widget`, `servers` | 1; `server_widget` 3 |
+| Discourse (`discourse`) | `latest`, `search`, `topic` | 7; `topic` 3; `search` 6 |
+| Douban (`douban`) | `chart`, `group`, `group_topic`, `person`, `profile`, `search`, `subject`, `subject_comments` | 1; `person`, `subject_comments` 3; `profile` 4; `chart` 6 |
+| Dribbble (`dribbble`) | `profile`, `search`, `search_users` | 1; `profile` 3 |
+| Gab (`gab`) | `post`, `post_comments`, `profile`, `user_posts` | 1 |
+| Hacker News (`hackernews`) | `ask`, `front_page`, `post_comments`, `profile`, `search`, `show` | 3; `profile` 1; `front_page` 4; `post_comments` 10 |
+| Juejin (`juejin`) | `recommended` | 10 |
+| Lemmy (`lemmy`) | `community_comments`, `community_posts`, `feed`, `search` | 1 |
+| Lobsters (`lobsters`) | `latest`, `post`, `post_comments`, `profile`, `tag_posts`, `tags`, `trending` | 1; `tags` 2 |
+| LowEndTalk (`lowendtalk`) | `category_posts`, `latest`, `post_comments` | 1 |
+| Mastodon (`mastodon`) | `profile`, `timeline`, `trending`, `user_posts` | 1 |
+| Medium (`medium`) | `post`, `profile`, `publication`, `publication_posts`, `search_tags`, `tag_posts`, `user_posts` | 2; `publication_posts`, `tag_posts`, `user_posts` 1; `publication` 4 |
+| Nextdoor (`nextdoor`) | `city_neighborhoods`, `profile` | 1 |
+| NodeSeek (`nodeseek`) | `category_posts`, `latest`, `post`, `post_comments`, `profile` | 1; `profile` 4 |
+| Patreon (`patreon`) | `creators`, `profile`, `user_posts` | 1 |
+| Product Hunt (`producthunt`) | `launch`, `product`, `product_reviews`, `trending` | 1; `product` 2 |
+| PTT (`ptt`) | `board_posts`, `boards_directory`, `boards_trending`, `post`, `post_comments`, `search` | 9; `post`, `post_comments` 1; `boards_directory`, `boards_trending` 2 |
+| Snapchat (`snapchat`) | `post`, `profile`, `user_posts`, `user_stories` | 1 |
+| SSPAI (`sspai`) | `recommended` | 6 |
+| Stack Overflow (`stackoverflow`) | `post`, `post_answers`, `profile`, `search`, `trending` | 3; `post` 1; `profile` 4; `post_answers` 9 |
+| Substack (`substack`) | `post`, `post_comments`, `publication`, `publication_posts`, `search`, `search_posts`, `user_notes` | 1; `search_posts` 2 |
+| Telegram (`telegram`) | `channel`, `channel_posts`, `channel_search`, `group`, `post`, `post_comments`, `search`, `user` | 1 |
+| Toutiao (`toutiao`) | `article`, `post_comments`, `profile`, `trending`, `user_posts`, `user_search`, `video` | 1; `trending` 5 |
+| Truth Social (`truthsocial`) | `post`, `profile`, `trending`, `user_posts`, `user_replies` | 1 |
+| Tumblr (`tumblr`) | `profile`, `tag`, `user_posts` | 9; `profile` 1 |
+| V2EX (`v2ex`) | `node_posts`, `post`, `profile`, `trending` | 6; `post` 1; `profile` 4; `trending` 5 |
+| VK (`vk`) | `community`, `user_posts` | 1; `user_posts` 4 |
+| WeChat Channels (`wechat_channels`) | `profile`, `video`, `video_comments` | 6; `video` 5 |
+| WeChat Official Accounts (`wechat`) | `account`, `account_articles`, `account_articles_today`, `article`, `article_comments`, `article_comments_replies`, `article_metrics`, `search` | 6; `article`, `article_metrics` 4; `article_comments`, `article_comments_replies` 5 |
+| Xiaohongshu (`xiaohongshu`) | `hashtag`, `hashtag_posts`, `post`, `post_comments`, `post_comments_replies`, `post_video`, `product`, `product_reviews`, `profile`, `search`, `search_products`, `search_suggestions`, `search_users`, `trending`, `trending_searches`, `user_followers`, `user_following`, `user_posts` | 4 |
+| Zhihu (`zhihu`) | `article_endorsement`, `article_related`, `column_posts`, `pin`, `pin_comments`, `post`, `post_comments`, `post_comments_replies`, `profile`, `question`, `question_answers`, `question_comments`, `question_related`, `search`, `search_columns`, `search_discover`, `search_ebooks`, `search_papers`, `search_premium`, `search_suggestions`, `search_topics`, `search_trending`, `search_users`, `trending`, `user_answers`, `user_articles`, `user_pins` | 1 |
 | eBay | `search` (live or sold listings), `product`, `seller`, `seller_feedback` | 1 each |
 | Target | `search`, `category`, `product`, `reviews`, `availability` | 1 each |
 | Home Depot | `search`, `product`, `reviews`, `stores`, `availability` (`country="ca"` for Home Depot Canada), `shipping` (US only); Canada only: `category`, `categories`, `stock`, `store`, `suggestions` | 2 each in the US, `shipping` 4; 1 each for Canada |
@@ -20255,6 +20335,54 @@ Scavio works with popular AI/LLM frameworks:
 Every method's full parameter list is available inline in your editor (typed
 keyword arguments with docstrings). See the [API docs](https://scavio.dev/docs?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
 for field-level details.
+
+### Changed in 0.140.0
+
+Nine social platforms moved to the new version of their API (`/api/v2/`), and
+34 platforms were added. No method was renamed. The full list of changes is in
+the [migration guide](https://scavio.dev/docs/social-v1-to-v2-migration?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+- **TikTok, Instagram and Kuaishou answer in a new format.** Code that reads
+  their responses needs changes. Each now has one schema with snake_case
+  names on every endpoint: lists come back as `videos`, `users`, `comments`,
+  `posts` and so on, with `next_cursor` and `has_more`. Before, most of them
+  returned the platform's own nested payload.
+- **Douyin, YouTube, X, Reddit, Threads and TikTok Shop keep their format.**
+  A field the new version cannot fill is null, never removed.
+- **Cursors do not carry over.** A cursor from the previous version is refused,
+  and a new one works for 24 hours with the same parameters it came from.
+- **A call that finds nothing is free** on the new version.
+- **Main parameters that are gone:** page sizes (`count`, `limit`) on TikTok,
+  Instagram and Douyin; TikTok `search_videos` sort and publish time; YouTube
+  `search` duration, features and the playlist and movie types; the comment
+  sort on Reddit, X and Instagram; `has_media` and `verified_only` on TikTok
+  Shop reviews; the GB region on TikTok Shop except `product` and
+  `search_suggestions`.
+- **Accounts by username:** TikTok `profile` and `user_posts`, and Threads
+  `profile`, `user_posts` and `user_replies`, take a `username` only.
+- **Still on the previous API, unchanged:** LinkedIn, Weibo, and the methods
+  with no new version: `youtube`: `streams`; `reddit`: `user_comments`,
+  `search_comments`, `search_subreddits`; `tiktok`: `user_followers`,
+  `trending_searches`, `trending_videos`, `user_similar`, `user_region`,
+  `ads_detail`, `ads_search`; `instagram`: `user_tagged`, `search_users`,
+  `search_reels`, `search_music`, `search_locations`, `user_similar`;
+  `tiktok_shop`: `search_suggestions`, `product`; `kuaishou`: `profile`,
+  `user_resolve`, `video_comments`, `comment_replies`, `videos_batch`,
+  `search_live`, `tag_feed`; `douyin`: `hashtag`, `hashtag_videos`,
+  `live_room`, `search_hashtags`, `search_live`, `search_users`,
+  `user_followers`, `user_following`, `user_likes`, `user_live`,
+  `video_statistics`.
+- **To stay on the old format for now,** pin `scavio==0.139.0`. The previous
+  API works until SUNSET_DATE.
+- **34 new namespaces** (sync and async), 187 endpoints: `behance`, `bluesky`,
+  `deviantart`, `discord`, `discourse`, `douban`, `dribbble`, `gab`,
+  `hackernews`, `juejin`, `lemmy`, `lobsters`, `lowendtalk`, `mastodon`,
+  `medium`, `nextdoor`, `nodeseek`, `patreon`, `producthunt`, `ptt`,
+  `snapchat`, `sspai`, `stackoverflow`, `substack`, `telegram`, `toutiao`,
+  `truthsocial`, `tumblr`, `v2ex`, `vk`, `wechat_channels`, `wechat`,
+  `xiaohongshu`, `zhihu`. See example 295.
+- The request timeout is raised to at least 100 s on these methods; a longer
+  timeout is never lowered.
 
 ### Changed in 0.131.0
 

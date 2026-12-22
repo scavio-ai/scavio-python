@@ -2444,6 +2444,162 @@ _NS_META = {
         "User Info, User Info Detail, User Original Posts, User Posts, Recommend Timeline, "
         "Search User Posts, User Video Collection, User Video Collections, User Videos.",
     ),
+    "behance": (
+        "Behance",
+        "Behance endpoints (1): Creative Search.",
+    ),
+    "bluesky": (
+        "Bluesky",
+        "Bluesky endpoints (6): Post Thread, Profile, User Search, User Followers, User "
+        "Following, User Posts.",
+    ),
+    "deviantart": (
+        "DeviantArt",
+        "DeviantArt endpoints (5): Popular Works, Work, Profile, Search, User Gallery.",
+    ),
+    "discord": (
+        "Discord",
+        "Discord endpoints (3): Server, Server Widget, Server Directory.",
+    ),
+    "discourse": (
+        "Discourse",
+        "Discourse endpoints (3): Latest Topics, Post Search, Topic.",
+    ),
+    "douban": (
+        "Douban",
+        "Douban endpoints (8): Chart, Group, Group Topic, Actor or Director, User Profile, "
+        "Search, Movie, Series, Book or Album, Short Comments.",
+    ),
+    "dribbble": (
+        "Dribbble",
+        "Dribbble endpoints (3): Profile, Shot Search, Designer Search.",
+    ),
+    "gab": (
+        "Gab",
+        "Gab endpoints (4): Post, Post Replies, Profile, User Posts.",
+    ),
+    "hackernews": (
+        "HackerNews",
+        "Hacker News endpoints (6): Ask HN, Front Page, Post Comments, Profile, Story Search, "
+        "Show HN.",
+    ),
+    "juejin": (
+        "Juejin",
+        "Juejin endpoints (1): Recommended Articles.",
+    ),
+    "lemmy": (
+        "Lemmy",
+        "Lemmy endpoints (4): Community Comments, Community Posts, Feed, Post Search.",
+    ),
+    "lobsters": (
+        "Lobsters",
+        "Lobsters endpoints (7): Latest Stories, Story, Story Comments, Profile, Stories by "
+        "Tag, Tags, Front Page.",
+    ),
+    "lowendtalk": (
+        "LowEndTalk",
+        "LowEndTalk endpoints (3): Discussions by Category, Latest Discussions, Discussion "
+        "Replies.",
+    ),
+    "mastodon": (
+        "Mastodon",
+        "Mastodon endpoints (4): Profile, Public Timeline, Trending Posts, User Posts.",
+    ),
+    "medium": (
+        "Medium",
+        "Medium endpoints (7): Story, Profile, Publication, Publication Stories, Tag Search, "
+        "Tag Stories, User Stories.",
+    ),
+    "nextdoor": (
+        "Nextdoor",
+        "Nextdoor endpoints (2): City Neighborhoods, Place or Agency Page.",
+    ),
+    "nodeseek": (
+        "NodeSeek",
+        "NodeSeek endpoints (5): Posts by Category, Latest Posts, Post, Post Replies, Profile.",
+    ),
+    "patreon": (
+        "Patreon",
+        "Patreon endpoints (3): Top Creators, Creator Profile, Creator Posts.",
+    ),
+    "producthunt": (
+        "ProductHunt",
+        "Product Hunt endpoints (4): Launch Votes, Product, Product Reviews, Trending Launches.",
+    ),
+    "ptt": (
+        "Ptt",
+        "PTT endpoints (6): Board Posts, Board Directory, Hot Boards, Post, Post Comments, "
+        "Board Search.",
+    ),
+    "snapchat": (
+        "Snapchat",
+        "Snapchat endpoints (4): Spotlight Video, Profile, User Spotlight Videos, User Stories.",
+    ),
+    "sspai": (
+        "Sspai",
+        "SSPAI endpoints (1): Recommended Articles.",
+    ),
+    "stackoverflow": (
+        "StackOverflow",
+        "Stack Overflow endpoints (5): Question, Answers, Profile, Question Search, Trending "
+        "Questions.",
+    ),
+    "substack": (
+        "Substack",
+        "Substack endpoints (7): Post, Post Comments, Publication, Publication Posts, Search, "
+        "Post Search, User Notes.",
+    ),
+    "telegram": (
+        "Telegram",
+        "Telegram endpoints (8): Channel, Channel Posts, Channel Search, Group, Post, Post "
+        "Comments, Post Search, User or Bot.",
+    ),
+    "toutiao": (
+        "Toutiao",
+        "Toutiao endpoints (7): Article, Comments, Profile, Hot List, User Posts, Search Within"
+        " an Account, Video.",
+    ),
+    "truthsocial": (
+        "TruthSocial",
+        "Truth Social endpoints (5): Post, Profile, Trending Posts, User Posts, User Replies.",
+    ),
+    "tumblr": (
+        "Tumblr",
+        "Tumblr endpoints (3): Blog Profile, Tag Posts, Blog Posts.",
+    ),
+    "v2ex": (
+        "V2ex",
+        "V2EX endpoints (4): Topics by Node, Topic, Profile, Hot Topics.",
+    ),
+    "vk": (
+        "Vk",
+        "VK endpoints (2): Community, Wall Posts.",
+    ),
+    "wechat_channels": (
+        "WechatChannels",
+        "WeChat Channels endpoints (3): Profile, Video, Video Comments.",
+    ),
+    "wechat": (
+        "Wechat",
+        "WeChat Official Accounts endpoints (8): Profile, Articles, Articles Today, Article, "
+        "Article Comments, Comment Replies, Article Metrics, Article Search.",
+    ),
+    "xiaohongshu": (
+        "Xiaohongshu",
+        "Xiaohongshu endpoints (18): Hashtag, Hashtag Posts, Post, Post Comments, Comment "
+        "Replies, Post Video, Product, Product Reviews, Profile, Search, Product Search, Search"
+        " Suggestions, User Search, Explore Feed, Trending Searches, User Followers, User "
+        "Following, User Posts.",
+    ),
+    "zhihu": (
+        "Zhihu",
+        "Zhihu endpoints (27): Article Endorsement, Related Articles, Column Posts, Idea, Idea "
+        "Comments, Answer or Article, Post Comments, Comment Replies, Profile, Question, "
+        "Question Answers, Question Comments, Related Questions, Search, Column Search, Search "
+        "Discover, Ebook Search, Paper Search, Premium Story Search, Search Suggestions, Topic "
+        "Search, Trending Searches, User Search, Hot List, User Answers, User Articles, User "
+        "Ideas.",
+    ),
 }
 
 _HEADER = '''# This file is auto-generated by scripts/gen_namespaces.py from scavio/_spec.py.

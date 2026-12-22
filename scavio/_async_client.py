@@ -43,11 +43,13 @@ from ._namespaces_async import (
     _AsyncBarnesandnobleNamespace,
     _AsyncBathandbodyworksNamespace,
     _AsyncBedbathbeyondNamespace,
+    _AsyncBehanceNamespace,
     _AsyncBelkNamespace,
     _AsyncBestBuyNamespace,
     _AsyncBhphotoNamespace,
     _AsyncBigWNamespace,
     _AsyncBjsNamespace,
+    _AsyncBlueskyNamespace,
     _AsyncBolcomNamespace,
     _AsyncBonanzaNamespace,
     _AsyncBookingNamespace,
@@ -97,16 +99,21 @@ from ._namespaces_async import (
     _AsyncDellNamespace,
     _AsyncDepopNamespace,
     _AsyncDermstoreNamespace,
+    _AsyncDeviantArtNamespace,
     _AsyncDhgateNamespace,
     _AsyncDicksNamespace,
     _AsyncDigikeyNamespace,
     _AsyncDiscogsNamespace,
+    _AsyncDiscordNamespace,
     _AsyncDiscountTireNamespace,
+    _AsyncDiscourseNamespace,
     _AsyncDisneystoreNamespace,
     _AsyncDollarGeneralNamespace,
     _AsyncDollarTreeNamespace,
+    _AsyncDoubanNamespace,
     _AsyncDouglasNamespace,
     _AsyncDouyinNamespace,
+    _AsyncDribbbleNamespace,
     _AsyncDysonNamespace,
     _AsyncEbayNamespace,
     _AsyncEbidNamespace,
@@ -129,6 +136,7 @@ from ._namespaces_async import (
     _AsyncFnacNamespace,
     _AsyncFootlockerNamespace,
     _AsyncG2Namespace,
+    _AsyncGabNamespace,
     _AsyncGapNamespace,
     _AsyncGeminiNamespace,
     _AsyncGithubNamespace,
@@ -140,6 +148,7 @@ from ._namespaces_async import (
     _AsyncGoogleNamespace,
     _AsyncGooglePlayNamespace,
     _AsyncGrailedNamespace,
+    _AsyncHackerNewsNamespace,
     _AsyncHallmarkNamespace,
     _AsyncHarborFreightNamespace,
     _AsyncHarleydavidsonNamespace,
@@ -162,6 +171,7 @@ from ._namespaces_async import (
     _AsyncJcpenneyNamespace,
     _AsyncJellycatNamespace,
     _AsyncJourneysNamespace,
+    _AsyncJuejinNamespace,
     _AsyncJumboNamespace,
     _AsyncKabumNamespace,
     _AsyncKbbNamespace,
@@ -169,6 +179,7 @@ from ._namespaces_async import (
     _AsyncKohlsNamespace,
     _AsyncKrogerNamespace,
     _AsyncKuaishouNamespace,
+    _AsyncLemmyNamespace,
     _AsyncLennarNamespace,
     _AsyncLenovoNamespace,
     _AsyncLeroymerlinNamespace,
@@ -176,9 +187,11 @@ from ._namespaces_async import (
     _AsyncLinkedInNamespace,
     _AsyncLiquidationNamespace,
     _AsyncLlbeanNamespace,
+    _AsyncLobstersNamespace,
     _AsyncLondondrugsNamespace,
     _AsyncLookfantasticNamespace,
     _AsyncLouisvuittonNamespace,
+    _AsyncLowEndTalkNamespace,
     _AsyncLowesNamespace,
     _AsyncLululemonNamespace,
     _AsyncMacysNamespace,
@@ -186,9 +199,11 @@ from ._namespaces_async import (
     _AsyncMaisonsDuMondeNamespace,
     _AsyncMarksNamespace,
     _AsyncMarktplaatsNamespace,
+    _AsyncMastodonNamespace,
     _AsyncMcmasterNamespace,
     _AsyncMediaExpertNamespace,
     _AsyncMediaMarktNamespace,
+    _AsyncMediumNamespace,
     _AsyncMeijerNamespace,
     _AsyncMenardsNamespace,
     _AsyncMercadoLibreNamespace,
@@ -208,8 +223,10 @@ from ._namespaces_async import (
     _AsyncNellisNamespace,
     _AsyncNetshoesNamespace,
     _AsyncNeweggNamespace,
+    _AsyncNextdoorNamespace,
     _AsyncNikeNamespace,
     _AsyncNintendoNamespace,
+    _AsyncNodeSeekNamespace,
     _AsyncNordstromNamespace,
     _AsyncNordstromRackNamespace,
     _AsyncNotinoNamespace,
@@ -224,6 +241,7 @@ from ._namespaces_async import (
     _AsyncOverstockNamespace,
     _AsyncPacsunNamespace,
     _AsyncPartycityNamespace,
+    _AsyncPatreonNamespace,
     _AsyncPcComponentesNamespace,
     _AsyncPcexpressNamespace,
     _AsyncPetcoNamespace,
@@ -235,6 +253,8 @@ from ._namespaces_async import (
     _AsyncPlaystationdirectNamespace,
     _AsyncPokemoncenterNamespace,
     _AsyncPoshmarkNamespace,
+    _AsyncProductHuntNamespace,
+    _AsyncPttNamespace,
     _AsyncPublicstorageNamespace,
     _AsyncPublixNamespace,
     _AsyncQuillNamespace,
@@ -273,17 +293,21 @@ from ._namespaces_async import (
     _AsyncShoppersdrugmartNamespace,
     _AsyncSimilarwebNamespace,
     _AsyncSkatewarehouseNamespace,
+    _AsyncSnapchatNamespace,
     _AsyncSpacenkNamespace,
     _AsyncSparkfunNamespace,
     _AsyncSpecsNamespace,
     _AsyncSpencersNamespace,
     _AsyncSportchekNamespace,
     _AsyncSsenseNamespace,
+    _AsyncSspaiNamespace,
+    _AsyncStackOverflowNamespace,
     _AsyncStaplesNamespace,
     _AsyncStockXNamespace,
     _AsyncStoneislandNamespace,
     _AsyncStreeteasyNamespace,
     _AsyncSubitoNamespace,
+    _AsyncSubstackNamespace,
     _AsyncSupplyhouseNamespace,
     _AsyncSupremeNamespace,
     _AsyncSweetwaterNamespace,
@@ -291,6 +315,7 @@ from ._namespaces_async import (
     _AsyncTargetNamespace,
     _AsyncTaylormadeNamespace,
     _AsyncTcgplayerNamespace,
+    _AsyncTelegramNamespace,
     _AsyncTerabyteNamespace,
     _AsyncTescoNamespace,
     _AsyncTheworksNamespace,
@@ -301,6 +326,7 @@ from ._namespaces_async import (
     _AsyncTikTokShopNamespace,
     _AsyncTitleistNamespace,
     _AsyncTjmaxxNamespace,
+    _AsyncToutiaoNamespace,
     _AsyncTractorsupplyNamespace,
     _AsyncTrademeNamespace,
     _AsyncTraderaNamespace,
@@ -309,6 +335,8 @@ from ._namespaces_async import (
     _AsyncTruecarNamespace,
     _AsyncTruliaNamespace,
     _AsyncTrustpilotNamespace,
+    _AsyncTruthSocialNamespace,
+    _AsyncTumblrNamespace,
     _AsyncTwitchNamespace,
     _AsyncUbiquitiNamespace,
     _AsyncUggNamespace,
@@ -316,6 +344,7 @@ from ._namespaces_async import (
     _AsyncUltaNamespace,
     _AsyncUnderarmourNamespace,
     _AsyncUniqloNamespace,
+    _AsyncV2exNamespace,
     _AsyncVeepeeNamespace,
     _AsyncVerizonNamespace,
     _AsyncVestiaireNamespace,
@@ -323,18 +352,22 @@ from ._namespaces_async import (
     _AsyncVictoriassecretNamespace,
     _AsyncVidaxlNamespace,
     _AsyncVintedNamespace,
+    _AsyncVkNamespace,
     _AsyncVrboNamespace,
     _AsyncWalgreensNamespace,
     _AsyncWallapopNamespace,
     _AsyncWalmartNamespace,
     _AsyncWaterstonesNamespace,
     _AsyncWayfairNamespace,
+    _AsyncWechatChannelsNamespace,
+    _AsyncWechatNamespace,
     _AsyncWeiboNamespace,
     _AsyncWhatnotNamespace,
     _AsyncWholeFoodsNamespace,
     _AsyncWilliamssonomaNamespace,
     _AsyncWoolworthsNamespace,
     _AsyncWootNamespace,
+    _AsyncXiaohongshuNamespace,
     _AsyncXNamespace,
     _AsyncYelpNamespace,
     _AsyncYesstyleNamespace,
@@ -342,6 +375,7 @@ from ._namespaces_async import (
     _AsyncYouTubeNamespace,
     _AsyncZapposNamespace,
     _AsyncZaraNamespace,
+    _AsyncZhihuNamespace,
     _AsyncZillowNamespace,
     _AsyncZoroNamespace,
 )
@@ -734,6 +768,40 @@ class AsyncScavioClient:
         self.pinterest = _AsyncPinterestNamespace(self)
         self.twitch = _AsyncTwitchNamespace(self)
         self.weibo = _AsyncWeiboNamespace(self)
+        self.behance = _AsyncBehanceNamespace(self)
+        self.bluesky = _AsyncBlueskyNamespace(self)
+        self.deviantart = _AsyncDeviantArtNamespace(self)
+        self.discord = _AsyncDiscordNamespace(self)
+        self.discourse = _AsyncDiscourseNamespace(self)
+        self.douban = _AsyncDoubanNamespace(self)
+        self.dribbble = _AsyncDribbbleNamespace(self)
+        self.gab = _AsyncGabNamespace(self)
+        self.hackernews = _AsyncHackerNewsNamespace(self)
+        self.juejin = _AsyncJuejinNamespace(self)
+        self.lemmy = _AsyncLemmyNamespace(self)
+        self.lobsters = _AsyncLobstersNamespace(self)
+        self.lowendtalk = _AsyncLowEndTalkNamespace(self)
+        self.mastodon = _AsyncMastodonNamespace(self)
+        self.medium = _AsyncMediumNamespace(self)
+        self.nextdoor = _AsyncNextdoorNamespace(self)
+        self.nodeseek = _AsyncNodeSeekNamespace(self)
+        self.patreon = _AsyncPatreonNamespace(self)
+        self.producthunt = _AsyncProductHuntNamespace(self)
+        self.ptt = _AsyncPttNamespace(self)
+        self.snapchat = _AsyncSnapchatNamespace(self)
+        self.sspai = _AsyncSspaiNamespace(self)
+        self.stackoverflow = _AsyncStackOverflowNamespace(self)
+        self.substack = _AsyncSubstackNamespace(self)
+        self.telegram = _AsyncTelegramNamespace(self)
+        self.toutiao = _AsyncToutiaoNamespace(self)
+        self.truthsocial = _AsyncTruthSocialNamespace(self)
+        self.tumblr = _AsyncTumblrNamespace(self)
+        self.v2ex = _AsyncV2exNamespace(self)
+        self.vk = _AsyncVkNamespace(self)
+        self.wechat_channels = _AsyncWechatChannelsNamespace(self)
+        self.wechat = _AsyncWechatNamespace(self)
+        self.xiaohongshu = _AsyncXiaohongshuNamespace(self)
+        self.zhihu = _AsyncZhihuNamespace(self)
         self._extract = AsyncExtractNamespace(self)
         # Every endpoint by name: search, describe, call, agent tools (_tools.py).
         self._tools = AsyncToolsNamespace(self)
