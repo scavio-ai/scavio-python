@@ -658,10 +658,6 @@ info = hashtag["data"]
 print(f"#{info['name']}")
 print(f"  Views: {info['view_count']:,}")
 print(f"  Videos: {info['video_count']:,}")
-
-# About 10 videos for the hashtag; every video carries the same fields everywhere
-for v in client.tiktok.hashtag_videos(info["hashtag_id"])["data"]["videos"]:
-    print(v["created_at"], v["like_count"], v["url"])
 ```
 
 ### 9. Instagram Profile and Posts
@@ -706,7 +702,7 @@ for t in tweets["data"]["timeline"][:5]:
 profile = client.x.user("elonmusk")
 timeline = client.x.user_tweets("elonmusk")
 followers = client.x.user_followers("elonmusk")
-replies = client.x.tweet_comments("1808168603721650364")
+replies = client.x.tweet_comments("1808168603721650364", rank="top")
 trending = client.x.trending(country="UnitedStates")
 ```
 
@@ -19999,7 +19995,7 @@ Scavio works with popular AI/LLM frameworks:
 | X | `search`, `tweet`, `tweet_comments`, `tweet_retweeters`, `user`, `user_tweets`, `user_replies`, `user_media`, `user_followers`, `user_followings`, `trending`, `search_communities`, `community`, `community_tweets` | 1 each |
 | TikTok | `profile`, `user_posts`, `video`, `video_transcript`, `video_comments`, `comment_replies`, `search_videos`, `search_users`, `hashtag`, `hashtag_videos`, `user_followers`, `user_followings`, `trending_searches`, `trending_videos`, `search_suggestions`, `music`, `music_videos`, `search_music`, `music_chart`, `user_similar`, `user_playlists`, `playlist_videos`, `user_live`, `user_region` | 1 each |
 | TikTok Shop | `search`, `search_suggestions`, `product`, `product_reviews`, `categories`, `category_products`, `shop_products`, `resolve` | 1 each |
-| Instagram | `profile`, `user_posts`, `user_reels`, `user_tagged`, `user_stories`, `post`, `post_comments`, `comment_replies`, `search_users`, `search_hashtags`, `user_followers`, `user_followings`, `user_highlights`, `highlight_stories`, `search_reels`, `search_music`, `music_posts`, `search_locations`, `user_similar`, `post_likers` | `profile`, `user_reels` and `music_posts` 1, the other methods 2; `user_tagged` 2 the first time a username is looked up, `search_users` 8 with a `cursor` |
+| Instagram | `profile`, `user_posts`, `user_reels`, `user_tagged`, `user_stories`, `post`, `post_comments`, `comment_replies`, `search_users`, `search_hashtags`, `user_followers`, `user_followings`, `user_highlights`, `highlight_stories`, `search_reels`, `search_music`, `music_posts`, `search_locations`, `user_similar`, `post_likers` | `profile`, `user_reels` and `music_posts` 1, the other methods 2; `user_tagged` 2 the first time a username is looked up, `search_users`/`search_hashtags` 8 with a `cursor` |
 | LinkedIn | `person`, `person_about`, `person_posts`, `person_contact`, `company`, `company_posts`, `company_people`, `company_jobs`, `search_people`, `search_jobs`, `search_posts`, `job`, `post`, `post_comments` | `job` 30, `person_posts`/`company_posts`/`search_jobs`/`post_comments` 10 each, `person`/`person_about`/`company`/`post` 1 each; the five retired endpoints (`person_contact`, `company_people`, `company_jobs`, `search_people`, `search_posts`) return 410 and are never billed |
 | Threads | `profile`, `user_posts`, `user_replies`, `post`, `post_comments`, `search_users` | `profile`, `user_posts` and `user_replies` 4, the rest 2 |
 | Kuaishou | `profile`, `user_posts`, `user_live`, `user_resolve`, `video`, `video_comments`, `comment_replies`, `videos_batch`, `search`, `search_videos`, `search_users`, `search_live`, `tag_feed`, `trending` | priced per endpoint: `videos_batch` 40, `profile` and the four `search*` 10 each, `video` 2, the rest 1 |
@@ -20343,37 +20339,40 @@ Nine social platforms moved to the new version of their API (`/api/v2/`), and
 the [migration guide](https://scavio.dev/docs/social-v1-to-v2-migration?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
 
 - **TikTok, Instagram and Kuaishou answer in a new format.** Code that reads
-  their responses needs changes. Each now has one schema with snake_case
-  names on every endpoint: lists come back as `videos`, `users`, `comments`,
-  `posts` and so on, with `next_cursor` and `has_more`. Before, most of them
-  returned the platform's own nested payload.
+  their responses needs changes. Each now has one schema with snake_case names
+  on every method that moved: lists come back as `videos`, `users`,
+  `comments`, `posts` and so on, with `next_cursor` and `has_more`. Before,
+  most of them returned the platform's own nested payload.
 - **Douyin, YouTube, X, Reddit, Threads and TikTok Shop keep their format.**
   A field the new version cannot fill is null, never removed.
 - **Cursors do not carry over.** A cursor from the previous version is refused,
   and a new one works for 24 hours with the same parameters it came from.
 - **A call that finds nothing is free** on the new version.
-- **Main parameters that are gone:** page sizes (`count`, `limit`) on TikTok,
-  Instagram and Douyin; TikTok `search_videos` sort and publish time; YouTube
-  `search` duration, features and the playlist and movie types; the comment
-  sort on Reddit, X and Instagram; `has_media` and `verified_only` on TikTok
-  Shop reviews; the GB region on TikTok Shop except `product` and
-  `search_suggestions`.
+- **Main parameters that are gone** on the methods that moved: page sizes
+  (`count`, `limit`) on TikTok, Instagram and Douyin; TikTok `search_videos`
+  sort and publish time; YouTube `search` duration, features and the playlist
+  and movie types; the comment sort on Reddit and Instagram; `has_media` and
+  `verified_only` on TikTok Shop reviews; the GB region on TikTok Shop except
+  `product` and `search_suggestions`.
 - **Accounts by username:** TikTok `profile` and `user_posts`, and Threads
   `profile`, `user_posts` and `user_replies`, take a `username` only.
-- **Still on the previous API, unchanged:** LinkedIn, Weibo, and the methods
-  with no new version: `youtube`: `streams`; `reddit`: `user_comments`,
-  `search_comments`, `search_subreddits`; `tiktok`: `user_followers`,
-  `trending_searches`, `trending_videos`, `user_similar`, `user_region`,
-  `ads_detail`, `ads_search`; `instagram`: `user_tagged`, `search_users`,
-  `search_reels`, `search_music`, `search_locations`, `user_similar`;
-  `tiktok_shop`: `search_suggestions`, `product`; `kuaishou`: `profile`,
-  `user_resolve`, `video_comments`, `comment_replies`, `videos_batch`,
-  `search_live`, `tag_feed`; `douyin`: `hashtag`, `hashtag_videos`,
-  `live_room`, `search_hashtags`, `search_live`, `search_users`,
-  `user_followers`, `user_following`, `user_likes`, `user_live`,
-  `video_statistics`.
+- **Still on the previous API, unchanged and with no end date:** LinkedIn,
+  Weibo, and the methods with no new version: `youtube`: `channel_shorts`,
+  `streams`; `reddit`: `user_comments`, `search_comments`,
+  `search_subreddits`; `tiktok`: `hashtag_videos`, `user_followers`,
+  `trending_searches`, `trending_videos`, `search_music`, `music_chart`,
+  `user_similar`, `user_region`, `ads_detail`, `ads_search`; `instagram`:
+  `user_tagged`, `search_users`, `search_hashtags`, `search_reels`,
+  `search_music`, `search_locations`, `user_similar`; `x`: `tweet_comments`,
+  `tweet_retweeters`, `user_replies`, `user_followers`, `user_followings`,
+  `search_communities`; `tiktok_shop`: `search_suggestions`, `product`;
+  `kuaishou`: `profile`, `user_resolve`, `video_comments`, `comment_replies`,
+  `videos_batch`, `search_live`, `tag_feed`; `douyin`: `hashtag`,
+  `hashtag_videos`, `live_room`, `search_hashtags`, `search_live`,
+  `search_users`, `user_followers`, `user_following`, `user_likes`,
+  `user_live`, `video_statistics`.
 - **To stay on the old format for now,** pin `scavio==0.139.0`. The previous
-  API works until March 22, 2027.
+  version of the methods that moved works until March 22, 2027.
 - **34 new namespaces** (sync and async), 187 endpoints: `behance`, `bluesky`,
   `deviantart`, `discord`, `discourse`, `douban`, `dribbble`, `gab`,
   `hackernews`, `juejin`, `lemmy`, `lobsters`, `lowendtalk`, `mastodon`,

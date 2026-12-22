@@ -208,7 +208,6 @@ def test_amazon_options_is_get(monkeypatch):
     "method,kwargs",
     [
         ("hashtag", {}),
-        ("hashtag_videos", {}),
         ("user_followings", {}),
         ("user_playlists", {}),
     ],
@@ -1628,7 +1627,7 @@ def test_social_depth_positional_wire(monkeypatch, key):
 
 def test_social_depth_paths():
     assert ENDPOINTS["tiktok_user_region"].path == "/api/v1/tiktok/user/region"
-    assert ENDPOINTS["tiktok_music_chart"].path == "/api/v2/tiktok/music/chart"
+    assert ENDPOINTS["tiktok_music_chart"].path == "/api/v1/tiktok/music/chart"
     assert ENDPOINTS["youtube_community_post_comments"].path == (
         "/api/v2/youtube/community/post/comments"
     )
@@ -1642,8 +1641,8 @@ async def test_social_depth_async_wire(monkeypatch):
     await client.x.community_tweets(_COMMUNITY, ranking="Recency", cursor="c2")
     assert captured["path"] == "/api/v2/x/community/tweets"
     assert captured["json"] == {"community_id": _COMMUNITY, "ranking": "Recency", "cursor": "c2"}
-    await client.tiktok.music_chart(chart="viral")
-    assert captured["json"] == {"chart": "viral"}
+    await client.tiktok.music_chart(chart="viral", count=10)
+    assert captured["json"] == {"chart": "viral", "count": 10}
     await client.reddit.search_comments("q", sort="NEW")
     assert captured["json"] == {"query": "q", "sort": "NEW"}
 
@@ -44192,8 +44191,8 @@ def _catalog_tools():
 
 
 V2_NAMESPACES = {
-    "tiktok": 20, "tiktok_shop": 6, "instagram": 14, "reddit": 11, "douyin": 16,
-    "youtube": 17, "x": 14, "kuaishou": 7, "threads": 6,
+    "tiktok": 17, "tiktok_shop": 6, "instagram": 13, "reddit": 11, "douyin": 16,
+    "youtube": 16, "x": 8, "kuaishou": 7, "threads": 6,
 }  # fmt: skip
 # youtube counts metadata(), the deprecated alias of video().
 

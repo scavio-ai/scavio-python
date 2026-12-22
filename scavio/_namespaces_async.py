@@ -1611,17 +1611,20 @@ class _AsyncYouTubeNamespace:
     async def channel_shorts(
         self,
         channel_id: str,
+        *,
+        cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A channel's Shorts, newest first: up to 40 by @handle, up to 20 by channel id. 1 credit; nothing found is free.
+        """Shorts posted by a YouTube channel.
 
         Costs 1 credit. Returns the API response as a dict.
 
         Args:
-            channel_id: Channel id, @handle, or URL (e.g. "UCX6OQ3DkcsbYNE6H8uQQuVA").
+            channel_id: YouTube channel id.
+            cursor: Pagination cursor from a prior response.
             extra: Additional wire parameters passed through verbatim.
         """
-        return await self._client._call("youtube_channel_shorts", {"channel_id": channel_id}, extra)
+        return await self._client._call("youtube_channel_shorts", {"channel_id": channel_id, "cursor": cursor}, extra)
 
     async def channel_community(
         self,
@@ -1998,19 +2001,21 @@ class _AsyncXNamespace:
         self,
         tweet_id: str,
         *,
+        rank: Optional[Literal["top", "latest"]] = None,
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Replies to a tweet, in X's own order. 1 credit; nothing found is free.
+        """Replies to a tweet (ranked or chronological).
 
         Costs 1 credit. Returns the API response as a dict.
 
         Args:
-            tweet_id: A numeric tweet id or a tweet link (e.g. "2134967253594456078").
-            cursor: next_cursor from the previous response, sent with the same parameters within 24 hours.
+            tweet_id: Tweet id.
+            rank: 'top' (ranked) or 'latest' (chronological); server default 'top'.
+            cursor: Pagination cursor from a prior response.
             extra: Additional wire parameters passed through verbatim.
         """
-        return await self._client._call("x_tweet_comments", {"tweet_id": tweet_id, "cursor": cursor}, extra)
+        return await self._client._call("x_tweet_comments", {"tweet_id": tweet_id, "rank": rank, "cursor": cursor}, extra)
 
     async def tweet_retweeters(
         self,
@@ -2019,13 +2024,13 @@ class _AsyncXNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Users who retweeted a tweet. 1 credit; nothing found is free.
+        """Users who retweeted a tweet.
 
         Costs 1 credit. Returns the API response as a dict.
 
         Args:
-            tweet_id: A numeric tweet id or a tweet link (e.g. "2134967253594456078").
-            cursor: next_cursor from the previous response, sent with the same parameters within 24 hours.
+            tweet_id: Tweet id.
+            cursor: Pagination cursor from a prior response.
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("x_tweet_retweeters", {"tweet_id": tweet_id, "cursor": cursor}, extra)
@@ -2070,13 +2075,13 @@ class _AsyncXNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A user's replies. 1 credit; nothing found is free.
+        """A user's tweets and replies.
 
         Costs 1 credit. Returns the API response as a dict.
 
         Args:
-            screen_name: An X handle (without @) (e.g. "nasa").
-            cursor: next_cursor from the previous response, sent with the same parameters within 24 hours.
+            screen_name: An X handle (without the @).
+            cursor: Pagination cursor from a prior response.
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("x_user_replies", {"screen_name": screen_name, "cursor": cursor}, extra)
@@ -2106,13 +2111,13 @@ class _AsyncXNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A user's followers. 1 credit; nothing found is free.
+        """A user's followers.
 
         Costs 1 credit. Returns the API response as a dict.
 
         Args:
-            screen_name: An X handle (without @) (e.g. "nasa").
-            cursor: next_cursor from the previous response, sent with the same parameters within 24 hours.
+            screen_name: An X handle (without the @).
+            cursor: Pagination cursor from a prior response.
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("x_user_followers", {"screen_name": screen_name, "cursor": cursor}, extra)
@@ -2124,13 +2129,13 @@ class _AsyncXNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Accounts a user follows. 1 credit; nothing found is free.
+        """Accounts a user follows.
 
         Costs 1 credit. Returns the API response as a dict.
 
         Args:
-            screen_name: An X handle (without @) (e.g. "nasa").
-            cursor: next_cursor from the previous response, sent with the same parameters within 24 hours.
+            screen_name: An X handle (without the @).
+            cursor: Pagination cursor from a prior response.
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("x_user_followings", {"screen_name": screen_name, "cursor": cursor}, extra)
@@ -2158,13 +2163,13 @@ class _AsyncXNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Find X Communities by keyword, with member counts, topic and NSFW flag. 1 credit; nothing found is free.
+        """Find X Communities by keyword, with member counts, topic and NSFW flag.
 
         Costs 1 credit. Returns the API response as a dict.
 
         Args:
             keyword: Search query (1-500 characters).
-            cursor: next_cursor from the previous response, sent with the same parameters within 24 hours.
+            cursor: Pagination cursor from a prior response.
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("x_search_communities", {"keyword": keyword, "cursor": cursor}, extra)
@@ -2372,21 +2377,23 @@ class _AsyncTikTokNamespace:
 
     async def hashtag_videos(
         self,
-        hashtag_id: Optional[str] = None,
+        hashtag_id: str,
         *,
-        hashtag_name: Optional[str] = None,
+        cursor: Optional[str] = None,
+        count: Optional[int] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """About 10 videos for a TikTok hashtag, by name or id. Each video carries the same fields everywhere: id, link, description, time, duration, counts, hashtags, sound and author. One page only. 1 credit. Nothing found, refused inputs and failed calls are free.
+        """Videos for a TikTok hashtag.
 
         Costs 1 credit. Returns the API response as a dict.
 
         Args:
             hashtag_id: Hashtag id.
-            hashtag_name: The hashtag, with or without #. Faster than hashtag_id (e.g. "fitness").
+            cursor: Pagination cursor (default '0').
+            count: Results per page (1-30).
             extra: Additional wire parameters passed through verbatim.
         """
-        return await self._client._call("tiktok_hashtag_videos", {"hashtag_id": hashtag_id, "hashtag_name": hashtag_name}, extra)
+        return await self._client._call("tiktok_hashtag_videos", {"hashtag_id": hashtag_id, "cursor": cursor, "count": count}, extra)
 
     async def user_followers(
         self,
@@ -2512,34 +2519,40 @@ class _AsyncTikTokNamespace:
         keyword: str,
         *,
         cursor: Optional[str] = None,
+        count: Optional[int] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Search TikTok sounds by song, artist or sound name: title, artist, album, duration, usage count, release date and play link. 1 credit per page. Nothing found, refused inputs and failed calls are free.
+        """Search TikTok sounds by keyword: id, title, artist, duration, usage count and play URL.
 
         Costs 1 credit. Returns the API response as a dict.
 
         Args:
             keyword: Search query (1-500 characters).
-            cursor: next_cursor from the previous response, sent with the same parameters within 24 hours. Leave out for the first page.
+            cursor: Pagination offset (the previous response's cursor, default '0').
+            count: Sounds per page (1-20).
             extra: Additional wire parameters passed through verbatim.
         """
-        return await self._client._call("tiktok_search_music", {"keyword": keyword, "cursor": cursor}, extra)
+        return await self._client._call("tiktok_search_music", {"keyword": keyword, "cursor": cursor, "count": count}, extra)
 
     async def music_chart(
         self,
         *,
         chart: Optional[Literal["top", "viral"]] = None,
+        cursor: Optional[str] = None,
+        count: Optional[int] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """The top 10 of TikTok's Top 50 or Viral 50 sound chart, with rank and sound details. One global chart. 1 credit. Nothing found, refused inputs and failed calls are free.
+        """TikTok's Top 50 or Viral 50 sound chart, with each sound's details and trend. One global chart.
 
         Costs 1 credit. Returns the API response as a dict.
 
         Args:
-            chart: top = Top 50, viral = Viral 50.
+            chart: 'top' = Top 50 (server default), 'viral' = Viral 50.
+            cursor: Pagination cursor (default '0').
+            count: Sounds per page (1-50).
             extra: Additional wire parameters passed through verbatim.
         """
-        return await self._client._call("tiktok_music_chart", {"chart": chart}, extra)
+        return await self._client._call("tiktok_music_chart", {"chart": chart, "cursor": cursor, "count": count}, extra)
 
     async def user_similar(
         self,
@@ -2887,17 +2900,22 @@ class _AsyncInstagramNamespace:
     async def search_hashtags(
         self,
         keyword: str,
+        *,
+        cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Hashtags Instagram suggests for a keyword, up to about 15, with post counts. 2 credits. Nothing found and failed calls are free.
+        """Search Instagram hashtags by keyword.
 
-        Costs 2 credits. Returns the API response as a dict.
+        Typically 2 credits; a request with a cursor costs 8. Any request can cost up to 10 when
+        it needs extra work; credits_used in the response is the exact charge. Returns the API
+        response as a dict.
 
         Args:
             keyword: Search keyword (1-500 characters).
+            cursor: Rank token from a prior response (next page).
             extra: Additional wire parameters passed through verbatim.
         """
-        return await self._client._call("instagram_search_hashtags", {"keyword": keyword}, extra)
+        return await self._client._call("instagram_search_hashtags", {"keyword": keyword, "cursor": cursor}, extra)
 
     async def user_followers(
         self,
