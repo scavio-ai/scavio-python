@@ -377,6 +377,7 @@ __all__ = [
     "_AsyncWechatNamespace",
     "_AsyncXiaohongshuNamespace",
     "_AsyncZhihuNamespace",
+    "_AsyncTemuNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -62031,3 +62032,45 @@ class _AsyncZhihuNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("zhihu_user_pins", {"username": username, "cursor": cursor}, extra)
+
+class _AsyncTemuNamespace:
+    """Temu (US store only): product search and product. Prices in USD; price is the headline price Temu shows, and a variant can cost more."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: str,
+        *,
+        sort_by: Optional[Literal["relevance", "popular", "newest", "price_asc", "price_desc"]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search Temu's US store: title, price in USD, original price, discount, rating, review count, units sold as shown by Temu, shop id, image and link. Usually 10 to 20 products, 40 at most. There is no second page and no price filter. Nothing found, refused inputs and failed calls are free. Usually 17 to 75 s; allow 100 s.
+
+        Costs 5 credits. Returns the API response as a dict.
+
+        Args:
+            query: Search words, 1 to 200 characters.
+            sort_by: Sort order. Defaults to relevance.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("temu_search", {"query": query, "sort_by": sort_by}, extra)
+
+    async def product(
+        self,
+        url: Optional[str] = None,
+        *,
+        product_id: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One product on Temu's US store by link or id: price in USD, discount, brand, categories, images, videos, specifications, every variant with its own price and stock, rating, units sold as shown by Temu, and the shop with its rating, followers and sales. price is the headline price Temu shows, and a variant can cost more. Nothing found, refused inputs and failed calls are free. Usually 5 to 25 s; allow 100 s.
+
+        Costs 8 credits. Returns the API response as a dict.
+
+        Args:
+            url: Temu product link, with goods_id or ending in -g-<id>.html. Short links are not read.
+            product_id: Instead of url: product_id from a search.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("temu_product", {"url": url, "product_id": product_id}, extra)

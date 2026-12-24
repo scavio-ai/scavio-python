@@ -85859,6 +85859,52 @@ _SHOPEE_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# --- Temu: 2 endpoints, US store only. A product comes as url or as product_id. ---
+_TEMU_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="temu_search",
+        namespace="temu",
+        method="search",
+        http="POST",
+        path="/api/v1/temu/search",
+        summary=(
+            "Search Temu's US store: title, price in USD, original price, discount, rating, review "
+            "count, units sold as shown by Temu, shop id, image and link. Usually 10 to 20 "
+            "products, 40 at most. There is no second page and no price filter. Nothing found, "
+            "refused inputs and failed calls are free. Usually 17 to 75 s; allow 100 s."
+        ),
+        params=(
+            _req("query", "Search words, 1 to 200 characters."),
+            _lit("sort_by", ("relevance", "popular", "newest", "price_asc", "price_desc"), "Sort order. Defaults to relevance."),
+        ),
+        credits=5,
+        min_timeout=100,
+    ),
+    Endpoint(
+        key="temu_product",
+        namespace="temu",
+        method="product",
+        http="POST",
+        path="/api/v1/temu/product",
+        summary=(
+            "One product on Temu's US store by link or id: price in USD, discount, brand, "
+            "categories, images, videos, specifications, every variant with its own price and "
+            "stock, rating, units sold as shown by Temu, and the shop with its rating, followers "
+            "and sales. price is the headline price Temu shows, and a variant can cost more. "
+            "Nothing found, refused inputs and failed calls are free. Usually 5 to 25 s; allow "
+            "100 s."
+        ),
+        params=(
+            Param("url", "Optional[str]", positional=True, doc="Temu product link, with goods_id or ending in -g-<id>.html. Short links are not read."),
+            _str("product_id", "Instead of url: product_id from a search."),
+        ),
+        credits=8,
+        one_of=(("product_id", "url"),),
+        min_timeout=100,
+    ),
+)
+
+
 # ====== 2026-12-20: generated from the API catalog by scripts/sync_catalog.py ======
 # Typed from the API's own request schemas. Edit freely; --emit only adds what is missing.
 _CATALOG_2026_12_20_ENDPOINTS: tuple[Endpoint, ...] = (
@@ -107649,6 +107695,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_SHOPPERSDRUGMART_ENDPOINTS,
     *_SIMILARWEB_ENDPOINTS,
     *_SHOPEE_ENDPOINTS,
+    *_TEMU_ENDPOINTS,
     *_CATALOG_2026_12_22_ENDPOINTS,
     *_CATALOG_2026_12_21_2_ENDPOINTS,
     *_CATALOG_2026_12_21_ENDPOINTS,
@@ -114836,6 +114883,7 @@ NAMESPACES: tuple[str, ...] = (
     "wechat",
     "xiaohongshu",
     "zhihu",
+    "temu",
 )
 
 

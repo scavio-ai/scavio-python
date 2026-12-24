@@ -316,6 +316,7 @@ from ._namespaces_async import (
     _AsyncTaylormadeNamespace,
     _AsyncTcgplayerNamespace,
     _AsyncTelegramNamespace,
+    _AsyncTemuNamespace,
     _AsyncTerabyteNamespace,
     _AsyncTescoNamespace,
     _AsyncTheworksNamespace,
@@ -802,6 +803,7 @@ class AsyncScavioClient:
         self.wechat = _AsyncWechatNamespace(self)
         self.xiaohongshu = _AsyncXiaohongshuNamespace(self)
         self.zhihu = _AsyncZhihuNamespace(self)
+        self.temu = _AsyncTemuNamespace(self)
         self._extract = AsyncExtractNamespace(self)
         # Every endpoint by name: search, describe, call, agent tools (_tools.py).
         self._tools = AsyncToolsNamespace(self)

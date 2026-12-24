@@ -44250,3 +44250,43 @@ def test_new_social_platforms_wire(monkeypatch, ns, method, body, path):
     getattr(getattr(ScavioClient(api_key="sk_test"), ns), method)(**body)
     assert captured["path"] == f"/api/v1/{path}"
     assert captured["json"] == body
+
+
+# --- 2026-12-24: temu (US store) ---
+
+TEMU_CALLS = [
+    ("search", {"query": "yoga mat", "sort_by": "price_asc"}),
+    ("product", {"url": "https://www.temu.com/goods.html?goods_id=601099519151014"}),
+    ("product", {"product_id": "601099519151014"}),
+]
+
+
+@pytest.mark.parametrize(("method", "body"), TEMU_CALLS)
+def test_temu_wire(monkeypatch, method, body):
+    """Sync and async post exactly what they were given, with the 100 s floor."""
+    import asyncio
+
+    seen = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(*args, **kwargs):
+        return fake_request(*args, **kwargs)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    getattr(ScavioClient(api_key="sk_test").temu, method)(**body)
+    asyncio.run(getattr(AsyncScavioClient(api_key="sk_test").temu, method)(**body))
+    assert seen == [(f"/api/v1/temu/{method}", body, 100)] * 2
+
+
+def test_temu_product_needs_url_or_id():
+    with pytest.raises(ScavioError):
+        ScavioClient(api_key="sk_test").temu.product()
+
+
+def test_temu_endpoints_and_credits():
+    credits = {e.method: e.credits for e in ENDPOINTS.values() if e.namespace == "temu"}
+    assert credits == {"search": 5, "product": 8}

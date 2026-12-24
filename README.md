@@ -269,6 +269,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Trade Me Marketplace Search and Listings, New Zealand (2 endpoints) | Yes | No | No | No |
 | Shoppers Drug Mart Product Search, Categories, Prices and PC Optimum Offers, Canada (3 endpoints) | Yes | No | No | No |
 | Similarweb Website Traffic Estimates: Visits, Ranks, Traffic Channels, Top Countries, Audience, Similar Sites and Keywords (1 endpoint) | Yes | No | No | No |
+| Temu Product Search and Products, US store (2 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (14 endpoints) | Yes | No | No | No |
 | X Data (14 endpoints) | Yes | No | No | No |
@@ -19872,6 +19873,36 @@ recent ads. `no_data` was empty in both. The calls answered in 4.3 and
 2.1 seconds. Failed calls and refused inputs are not charged; a
 not-found is charged.
 
+### 297. US marketplace -- Temu search and products
+
+Temu's US store, in English with prices in USD. No other country. See the [Temu API page](https://scavio.dev/temu-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) and the docs: [search](https://scavio.dev/docs/temu-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [product](https://scavio.dev/docs/temu-product?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme). Scavio is not affiliated with Temu.
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient(api_key="sk_live_your_key")
+
+found = client.temu.search(query="yoga mat", sort_by="popular")
+for p in found["data"]["products"]:
+    print(p["price"], p["currency"], p["sold_text"], p["title"])
+
+item = client.temu.product(product_id=found["data"]["products"][0]["product_id"])["data"]
+for v in item["variants"]:
+    print(v["name"], v["price"], v["stock"])
+```
+
+| Method | What it returns | Cost |
+|---|---|---|
+| `temu.search` | Search Temu's US store: title, price in USD, original price, discount, rating, review count, units sold, shop id, image and link. Usually 10 to 20 products, 40 at most. There is no second page and no price filter. | 5 credits. |
+| `temu.product` | One product on Temu's US store by link or id: price in USD, discount, brand, categories, images, videos, specifications, every variant with its own price and stock, rating, units sold, and the shop with its rating, followers and sales. `price` is the headline price Temu shows; a variant can cost more. | 8 credits. |
+
+- `sort_by` takes `relevance` (the default), `popular`, `newest`, `price_asc` or `price_desc`.
+- `product` takes `url` (a link with `goods_id`, or one ending in `-g-<id>.html`; short links are not read) or `product_id` from a search.
+- `sold_text` is the units sold as shown by Temu ("200K+ sold"). `sold_count` is a number read from it and can differ.
+- Not returned: review text, categories to browse, a shop's product list, and stores of other countries.
+
+Nothing found, refused inputs and failed calls are free: an empty search costs 0 credits, a missing product is a 404. A search usually takes 17 to 75 seconds and a product 5 to 25 seconds, so both methods raise the request timeout to 100 seconds.
+
 ### 295. Forums, newsletters and social networks -- 34 platforms
 
 Behance, Bluesky, DeviantArt, Discord, Discourse, Douban, Dribbble, Gab,
@@ -20323,6 +20354,7 @@ Scavio works with popular AI/LLM frameworks:
 | Trade Me (`trademe`) | `search`, `listing`; Trade Me (trademe.co.nz), New Zealand's online marketplace: New Zealand only, NZD, Marketplace listings only (Motors, Property and Jobs are not included); prices as shown on Trade Me, `was_price` and `percentage_off` only where shown, savings never computed; `search` by `query`, `category` (a Marketplace path or a category link) or both, `condition` `new` or `used`, `buy_now`, `shipping` `free` or `pickup`, `clearance` `clearance` or `on_sale`, `region` (the 22 seller regions of Trade Me's region filter), `min_price` / `max_price` in whole NZD (with a category only), 11 sorts (`relevance` default, `featured`, `price_asc`, `price_desc`, `buy_now_asc`, `buy_now_desc`, `most_bids`, `newest`, `closing_soon`, `title`, `largest_discount`), 56 a page, `page` 1 to 500, sub-categories with counts, did-you-mean, region, condition and shipping counts; a search without a category leaves out Motors, Property and Jobs rows (`left_out`); nine category trees Trade Me shows on a different search page = refused 400; rows with listing type, prices as shown, reserve state, bid count and highest bid, closing time, shipping, pick-up and the seller's member id and region; `listing` by `id` or `url` with the description as the seller wrote it, attributes, brand and GTIN, prices, reserve state, bids, next bid minimum, quantity, views and watchers as shown, shipping options with prices, payment options, photos, the category with breadcrumbs and the seller; a listing Trade Me does not have = charged 404; no bidder is ever returned; private sellers' names are never returned (member id, seller type, region and feedback figures only), in-trade sellers add their business name and Trade Me Store link; phones, emails and bank account numbers in listings replaced; 90 s timeout floor; no Motors, Property, Jobs, category tree, questions and answers, seller or store pages, payment-type or district filters | 1 each |
 | Shoppers Drug Mart (`shoppersdrugmart`) | `search`, `category`, `product`; Shoppers Drug Mart (shoppersdrugmart.ca), the Canadian retail and drugstore chain: Canada only, Shoppers Drug Mart's English site, prices in Canadian dollars as shown on Shoppers Drug Mart with no store chosen (`price`, `price_text` as written, `was_price` and the gift-set `valued_at_text` as shown), savings never computed; `search` by `query` (required), `category` by a category id, brand code or `/c/<code>` link (with its name, breadcrumbs, parent and sub-categories; a category Shoppers Drug Mart does not have = charged 404); both with `brand` (one or a list, as the `brandName` facet lists them), `deals` (`sale`, `clearance`, `gift_with_purchase`, `purchase_with_purchase`, `pc_optimum_offer`), `in_stock`, `filters` (facet code to a value or a list, as `facets` lists them, up to 8 facets and 20 values), 5 sorts (`relevance` default, `price_low_to_high`, `price_high_to_low`, `newest`, `top_rated`), 36 a page, `page` 1 to 200, the result count as shown (the search counts about 500 at most); rows with the item code, prices as shown, offer label, PC Optimum offer text, badge, online availability and Shoppers Drug Mart's own rating and review count; `product` by `code` or `url` with UPC, regular, was and sale price with its end date as shown, tax note, online stock level, the most one order can hold, badges, PC Optimum base and bonus points with the offers and their dates, size, description, features, ingredients and images; a product Shoppers Drug Mart does not have = charged 404; review text and reviewer details never returned; 90 s timeout floor; no stores or store stock, flyer, search suggestions, review text, category path or variant list on product, French site, PC Optimum accounts or anything behind sign-in | 2 each |
 | Similarweb (`similarweb`) | `website`; Similarweb (similarweb.com), the website traffic and digital market intelligence platform: one site's traffic overview by `domain` (a domain, a subdomain or any link to the site, looked up as the hostname without the scheme, www., port, path or query; anything that is not a public hostname = refused 400), as Similarweb estimates it on its free public page for the month in `snapshot_month`: estimated visits with their change on the month before and the months the page charts, bounce rate, pages per visit and visit duration, global, country and category rank with the month before, history and the sites ranked next to it, the site's category, description and company profile (employee and revenue ranges, `revenue_currency` as given), the traffic channels in Similarweb's order, top countries, age and gender, similar sites with their affinity, organic and paid search shares with the keyword count and top keywords, social networks, interests, technologies, referring and outgoing sites and display ads, with the totals the page gives; every figure is Similarweb's own estimate, not a measured count; the free page shows the share of the leading traffic channel only, every other share null; rows the free page hides are left out, totals kept; recent display ads by size and active days, no images; a section with no data is null and named in `no_data`; a domain Similarweb shows no estimate for (unknown to it, or with too little traffic) = charged 404; 90 s timeout floor; no shares of other channels, months before the ones charted, ad images, anything behind a Similarweb sign-in or more than one domain per call | 2 |
+| Temu (`temu`) | `search`, `product`; Temu's US store, prices in USD; `price` is the headline price and a variant can cost more; no second page and no price filter; 100 s timeout floor | `search` 5; `product` 8; nothing found free |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -20331,6 +20363,11 @@ Scavio works with popular AI/LLM frameworks:
 Every method's full parameter list is available inline in your editor (typed
 keyword arguments with docstrings). See the [API docs](https://scavio.dev/docs?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
 for field-level details.
+
+### Changed in 0.141.0
+
+New namespace `temu` (sync and async): `search` (5 credits) and `product` (8 credits) on Temu's US store, prices in USD.
+Nothing found, refused inputs and failed calls are free.
 
 ### Changed in 0.140.1
 

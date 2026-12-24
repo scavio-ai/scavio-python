@@ -314,6 +314,7 @@ from ._namespaces_sync import (
     _TaylormadeNamespace,
     _TcgplayerNamespace,
     _TelegramNamespace,
+    _TemuNamespace,
     _TerabyteNamespace,
     _TescoNamespace,
     _TheworksNamespace,
@@ -807,6 +808,7 @@ class ScavioClient:
         self.wechat = _WechatNamespace(self)
         self.xiaohongshu = _XiaohongshuNamespace(self)
         self.zhihu = _ZhihuNamespace(self)
+        self.temu = _TemuNamespace(self)
         self._extract = ExtractNamespace(self)
         # Every endpoint by name: search, describe, call, agent tools (_tools.py).
         self._tools = ToolsNamespace(self)
