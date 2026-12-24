@@ -20369,6 +20369,8 @@ for field-level details.
 New namespace `temu` (sync and async): `search` (5 credits) and `product` (8 credits) on Temu's US store, prices in USD.
 Nothing found, refused inputs and failed calls are free.
 
+Docs of 45 existing methods now match the API; `sort` in `dribbble.search` and `xiaohongshu.product_reviews` is still accepted but has no effect.
+
 ### Changed in 0.140.1
 
 TikTok ad search: `country`, `order_by` and `ad_format` never changed the results, so they are now marked as having

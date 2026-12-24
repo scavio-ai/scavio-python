@@ -17593,7 +17593,8 @@ _KBB_ENDPOINTS: tuple[Endpoint, ...] = (
                 "page",
                 "Optional[int]",
                 doc=(
-                    "Page (default 1, at most 100)."
+                    "Page (default 1). KBB shows the first 300 listings of a search: 12 pages of"
+                    " 25, or 3 of 100. A later page is a 400."
                 ),
             ),
             Param(
@@ -21259,24 +21260,24 @@ _GOODREADS_ENDPOINTS: tuple[Endpoint, ...] = (
         http="POST",
         path="/api/v1/goodreads/book",
         summary=(
-            "One book on Goodreads (goodreads.com, Amazon's book community) by id, link or "
-            "ISBN: requested, book_id, work_id, url, title, title_complete, original_title, "
+            "One book on Goodreads (goodreads.com, Amazon's book community) by id, link or ISBN:"
+            " requested, book_id, work_id, url, title, title_complete, original_title, "
             "description, cover_url, author, authors [{author_id, name, role, url, "
             "goodreads_author}], author_profile {bio, photo_url, works_count, followers}, "
-            "rating, ratings_count, rating_distribution {5..1}, reviews_count, "
-            "review_languages [{language, count}], genres [{name, slug, url}], series "
-            "[{series_id, title, position, url}], format, pages, publisher, published, "
-            "first_published, language, isbn, isbn13, asin, awards [{name, category, "
-            "designation (winner, nominee), year, url}], places, characters, kindle {price, "
-            "currency (USD), price_text, kindle_unlimited, prime_reading} (as Goodreads shows "
-            "it), quotes_count, questions_count, discussions_count, editions_url, "
-            "reviews_total, reviews_shown, reviews (the first 30, popular order) [{review_id, "
-            "rating (1-5; null when the reader gave no stars), created_at, updated_at, text "
-            "(plain text), spoiler, recommend_for, likes, comments}]. Reviewer names, avatars "
-            "and profile links are never returned (profile links are cut out of review text). "
-            "An unknown id or ISBN is a charged 404. Scavio fetches the public Goodreads page "
-            "on request. Goodreads retired its official API (no new developer keys since "
-            "2020). 1 credit per call. Failed calls are not charged; a not-found is "
+            "rating, ratings_count, rating_distribution {5..1}, reviews_count, review_languages "
+            "[{language, count}], genres [{name, slug, url}], series [{series_id, title, "
+            "position, url}], format, pages, publisher, published, first_published, language, "
+            "isbn, isbn13, asin, awards [{name, category, designation (winner, nominee), year, "
+            "url}], places, characters, kindle {price, currency (USD), price_text, "
+            "kindle_unlimited, prime_reading} (as Goodreads shows it), quotes_count, "
+            "questions_count, discussions_count, editions_url, reviews_total, reviews_shown, "
+            "reviews (the first 30, popular order) [{review_id, rating (up to 5, with half and "
+            "quarter stars such as 4.25; null when the reader gave no stars), created_at, "
+            "updated_at, text (plain text), spoiler, recommend_for, likes, comments}]. Reviewer "
+            "names, avatars and profile links are never returned (profile links are cut out of "
+            "review text). An unknown id or ISBN is a charged 404. Scavio fetches the public "
+            "Goodreads page on request. Goodreads retired its official API (no new developer "
+            "keys since 2020). 1 credit per call. Failed calls are not charged; a not-found is "
             "charged."
         ),
         params=(
@@ -21318,17 +21319,17 @@ _GOODREADS_ENDPOINTS: tuple[Endpoint, ...] = (
             "Reader reviews of one book on Goodreads (goodreads.com, Amazon's book community), "
             "30 per page, with Goodreads' own sort (popular, newest, oldest), star filter, "
             "language filter and this-edition filter: book {book_id, work_id, title, author, "
-            "url}, sort, stars, language, edition_only, pages_requested, pages_read, "
-            "page_size, total (as Goodreads counts the view), has_more, count, reviews "
-            "[{review_id, rating (1-5; null when the reader gave no stars), created_at, "
-            "updated_at, text (plain text), spoiler, recommend_for, likes, comments}]. The "
-            "default view (popular, page 1, no filter) also returns rating, ratings_count, "
-            "rating_distribution and review_languages. Reviewer names, avatars and profile "
-            "links are never returned (profile links are cut out of review text). Up to 4 "
-            "pages (120 reviews) of one view per call: Goodreads has no jump to a deeper page. "
-            "Sorted, filtered or multi-page views open the review page and read what it shows: "
-            "slower (typically 15-60 s, up to about 2 minutes; set a client timeout of at "
-            "least 150 s). Scavio fetches the public Goodreads page on request. Goodreads "
+            "url}, sort, stars, language, edition_only, pages_requested, pages_read, page_size, "
+            "total (as Goodreads counts the view), has_more, count, reviews [{review_id, rating "
+            "(up to 5, with half and quarter stars such as 4.25; null when the reader gave no "
+            "stars), created_at, updated_at, text (plain text), spoiler, recommend_for, likes, "
+            "comments}]. The default view (popular, page 1, no filter) also returns rating, "
+            "ratings_count, rating_distribution and review_languages. Reviewer names, avatars "
+            "and profile links are never returned (profile links are cut out of review text). Up"
+            " to 4 pages (120 reviews) of one view per call: Goodreads has no jump to a deeper "
+            "page. Sorted, filtered or multi-page views open the review page and read what it "
+            "shows: slower (typically 15-60 s, up to about 2 minutes; set a client timeout of at"
+            " least 150 s). Scavio fetches the public Goodreads page on request. Goodreads "
             "retired its official API (no new developer keys since 2020). 1 credit per call. "
             "Failed calls are not charged; a not-found is charged."
         ),
@@ -21551,12 +21552,12 @@ _GOODREADS_ENDPOINTS: tuple[Endpoint, ...] = (
         http="POST",
         path="/api/v1/goodreads/editions",
         summary=(
-            "Every edition of one work on Goodreads (goodreads.com, Amazon's book community), "
-            "10 per page, with Goodreads' six sorts: work_id, title, author, first_published, "
-            "book_url, sort, page, page_size, total, has_more, count, editions [{book_id, "
-            "title, url, cover_url, published, publisher, format, edition, pages, isbn13, "
-            "isbn10, asin, language, authors, rating, ratings_count}]. 1 credit per call. "
-            "Failed calls are not charged; a not-found is charged."
+            "Every edition of one work on Goodreads (goodreads.com, Amazon's book community), up"
+            " to 100 per page, with Goodreads' six sorts: work_id, title, author, "
+            "first_published, book_url, sort, page, page_size, total, has_more, count, editions "
+            "[{book_id, title, url, cover_url, published, publisher, format, edition, pages, "
+            "isbn13, isbn10, asin, language, authors, rating, ratings_count}]. 1 credit per "
+            "call. Failed calls are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -22049,19 +22050,19 @@ _EXPEDIA_ENDPOINTS: tuple[Endpoint, ...] = (
         path="/api/v1/expedia/price-calendar",
         summary=(
             "Expedia's price calendar for one property: the price Expedia shows for each day "
-            "from today to about 10 months ahead (up to 302 days), labelled by Expedia \"Lowest "
-            "prices in the past 24 hours\": market, language, currency, property_id, name, "
-            "check_in, check_out, adults, label (Expedia's wording in the market's language), "
-            "label_en, begin, end, count, days_with_price, days [{date, price, price_display}] "
-            "(price null on days Expedia shows none), notes. check_in and check_out open the "
-            "page; the calendar spans Expedia's own window. Send path from search where you "
-            "can (some market sites answer a page opened from the id alone without its "
-            "calendar: tried again, then an unbilled 502). An unknown property is a charged "
-            "404. 2 credits. Can take up to about 4 minutes when Expedia answers slowly: set a "
-            "client timeout of at least 250 s. Billed on what the request actually costs: "
-            "credits_used reports it (2 credits for most pages, 1 on some New Zealand, Korea "
-            "and Indonesia pages). Failed calls and another market's page are not "
-            "charged; a not-found is charged."
+            "from today to about 8 to 10 months ahead (up to 302 days), labelled by Expedia "
+            "\"Lowest prices in the past 24 hours\": market, language, currency, property_id, "
+            "name, check_in, check_out, adults, label (Expedia's wording in the market's "
+            "language), label_en, begin, end, count, days_with_price, days [{date, price, "
+            "price_display}] (price null on days Expedia shows none), notes. check_in and "
+            "check_out open the page; the calendar spans Expedia's own window. Send path from "
+            "search where you can (some market sites answer a page opened from the id alone "
+            "without its calendar: tried again, then an unbilled 502). An unknown property is a "
+            "charged 404. 2 credits. Can take up to about 4 minutes when Expedia answers slowly:"
+            " set a client timeout of at least 250 s. Billed on what the request actually costs:"
+            " credits_used reports it (2 credits for most pages, 1 on some New Zealand, Korea "
+            "and Indonesia pages). Failed calls and another market's page are not charged; a "
+            "not-found is charged."
         ),
         params=(
             Param(
@@ -35026,24 +35027,25 @@ _RECLAMEAQUI_ENDPOINTS: tuple[Endpoint, ...] = (
             "One company's complaints on Reclame Aqui (reclameaqui.com.br, Brazil's company "
             "complaint and reputation site), newest first (the site has no other order), with "
             "the site's tabs (status), category / product / problem filters, Black Friday "
-            "purchases and a keyword inside the company. 5 or 10 per page, up to 51 pages of "
-            "10 per filter combination, with the exact total: company_id, shortname, "
-            "company_name, status, category, product, problem, black_friday, query, sort "
-            "(newest), page, page_size, total, total_pages, reachable_pages, count, complaints "
-            "[position, id, legacy_id, title, excerpt (the site's short excerpt), url, status "
-            "(unanswered, answered, resolved, not_resolved), site_status, solved, evaluated, "
-            "score (0-10, once evaluated), would_deal_again, evaluation (the consumer's "
-            "closing words), created, modified, first_answer_at, interaction_count, category "
-            "{id, name}, product {id, name}, problem {id, name}, other_product, other_problem, "
-            "special (blackfriday, ...), state, company {id, shortname, name}, frozen, "
-            "in_moderation], filters {categories, products, problems [{id, name, complaints}]} "
-            "(send the ids back as filters), note. Consumer names, emails, IPs, user ids, "
-            "phones and cities are never returned (the consumer's state is); the consumer's "
-            "name in a company's greeting is replaced with [nome]. Every answer carries note: "
-            "text is as the consumer published it; Scavio removes names it can detect. Every "
-            "answer carries site, host, country (br) and language (pt-BR); text is in "
-            "Portuguese as published. 1 credit by company_id, 2 by shortname (the id is looked "
-            "up first). A not-found is charged; refused inputs and failed calls are not."
+            "purchases and a keyword inside the company. 5 or 10 per page, up to 51 pages of 10 "
+            "per filter combination, with the exact total: company_id, shortname, company_name, "
+            "status, category, product, problem, black_friday, query, sort (newest), page, "
+            "page_size, total, total_pages, reachable_pages, count, complaints [position, id, "
+            "legacy_id, title, excerpt (the site's short excerpt), url, status (unanswered, "
+            "answered, resolved, not_resolved), site_status, solved, evaluated, score (0-10, "
+            "once evaluated), would_deal_again, evaluation (the consumer's closing words), "
+            "created, modified, first_answer_at, interaction_count, category {id, name}, product"
+            " {id, name}, problem {id, name}, other_product, other_problem, special "
+            "(blackfriday, ...), state, company {id, shortname, name}, frozen, in_moderation], "
+            "filters {categories, products, problems [{id, name, complaints}]} (send the ids "
+            "back as filters), note. Consumer names, emails, IPs, user ids, phones and cities "
+            "are never returned (the consumer's state is); the consumer's name in a company's "
+            "greeting, and the name of the employee who signs or introduces the answer, are "
+            "replaced with [nome]. Every answer carries note: text is as the consumer published "
+            "it; Scavio removes names it can detect. Every answer carries site, host, country "
+            "(br) and language (pt-BR); text is in Portuguese as published. 1 credit by "
+            "company_id, 2 by shortname (the id is looked up first). A not-found is charged; "
+            "refused inputs and failed calls are not."
         ),
         params=(
             Param(
@@ -35145,18 +35147,19 @@ _RECLAMEAQUI_ENDPOINTS: tuple[Endpoint, ...] = (
             "One complaint on Reclame Aqui (reclameaqui.com.br, Brazil's company complaint and "
             "reputation site) with its whole thread. By url, or company with complaint_id: id, "
             "legacy_id, title, text, url, status, site_status, solved, evaluated, score, "
-            "would_deal_again, created, category {id, name}, problem {id, name}, product "
-            "{name}, special, state, company {id, shortname, name, url}, segment_ranking, "
+            "would_deal_again, created, category {id, name}, problem {id, name}, product {name},"
+            " special, state, company {id, shortname, name, url}, segment_ranking, "
             "interaction_count, interactions [{position, id, type (company_answer, "
             "consumer_reply, company_reply, final_evaluation), site_type, author (company or "
             "consumer), created, text}], names_masked, similar [{id, title, url, created, "
-            "status}], note. Consumer names, emails, IPs, user ids, phones and cities are "
-            "never returned (the consumer's state is); the consumer's name in a company's "
-            "greeting is replaced with [nome]. Every answer carries note: text is as the "
-            "consumer published it; Scavio removes names it can detect. Every answer carries "
-            "site, host, country (br) and language (pt-BR); text is in Portuguese as "
-            "published. An unknown complaint is a charged 404. 1 credit. A not-found is "
-            "charged; refused inputs and failed calls are not."
+            "status}], note. Consumer names, emails, IPs, user ids, phones and cities are never "
+            "returned (the consumer's state is); the consumer's name in a company's greeting, "
+            "and the name of the employee who signs or introduces the answer, are replaced with "
+            "[nome]. Every answer carries note: text is as the consumer published it; Scavio "
+            "removes names it can detect. Every answer carries site, host, country (br) and "
+            "language (pt-BR); text is in Portuguese as published. An unknown complaint is a "
+            "charged 404. 1 credit. A not-found is charged; refused inputs and failed calls are "
+            "not."
         ),
         params=(
             Param(
@@ -35194,22 +35197,22 @@ _RECLAMEAQUI_ENDPOINTS: tuple[Endpoint, ...] = (
         path="/api/v1/reclameaqui/complaint-search",
         summary=(
             "Complaints across every company on Reclame Aqui (reclameaqui.com.br, Brazil's "
-            "company complaint and reputation site) that match some words, 5 or 10 per page, "
-            "up to 51 pages of 10: query, page, page_size, total, total_pages, "
-            "reachable_pages, count, complaints [position, id, legacy_id, title, excerpt (the "
-            "site's short excerpt), url, status (unanswered, answered, resolved, "
-            "not_resolved), site_status, solved, evaluated, score (0-10, once evaluated), "
-            "would_deal_again, evaluation (the consumer's closing words), created, modified, "
-            "first_answer_at, interaction_count, category {id, name}, product {id, name}, "
-            "problem {id, name}, other_product, other_problem, special (blackfriday, ...), "
-            "state, company {id, shortname, name}, frozen, in_moderation], companies [{id, "
-            "shortname, name, complaints}] (the companies the matches are about), note. "
-            "Consumer names, emails, IPs, user ids, phones and cities are never returned (the "
-            "consumer's state is); the consumer's name in a company's greeting is replaced "
-            "with [nome]. Every answer carries note: text is as the consumer published it; "
-            "Scavio removes names it can detect. Every answer carries site, host, country (br) "
-            "and language (pt-BR); text is in Portuguese as published. 1 credit. A not-found "
-            "is charged; refused inputs and failed calls are not."
+            "company complaint and reputation site) that match some words, 5 or 10 per page, up "
+            "to 51 pages of 10: query, page, page_size, total, total_pages, reachable_pages, "
+            "count, complaints [position, id, legacy_id, title, excerpt (the site's short "
+            "excerpt), url, status (unanswered, answered, resolved, not_resolved), site_status, "
+            "solved, evaluated, score (0-10, once evaluated), would_deal_again, evaluation (the "
+            "consumer's closing words), created, modified, first_answer_at, interaction_count, "
+            "category {id, name}, product {id, name}, problem {id, name}, other_product, "
+            "other_problem, special (blackfriday, ...), state, company {id, shortname, name}, "
+            "frozen, in_moderation], companies [{id, shortname, name, complaints}] (the "
+            "companies the matches are about), note. Consumer names, emails, IPs, user ids, "
+            "phones and cities are never returned (the consumer's state is); the consumer's name"
+            " in a company's greeting, and the name of the employee who signs or introduces the "
+            "answer, are replaced with [nome]. Every answer carries note: text is as the "
+            "consumer published it; Scavio removes names it can detect. Every answer carries "
+            "site, host, country (br) and language (pt-BR); text is in Portuguese as published. "
+            "1 credit. A not-found is charged; refused inputs and failed calls are not."
         ),
         params=(
             Param(
@@ -35824,18 +35827,17 @@ _LEROYMERLIN_ENDPOINTS: tuple[Endpoint, ...] = (
         summary=(
             "One page of a product's reviews and its rating summary. Brazil (6 a page, most "
             "helpful first): site, country, language, currency, product_id, average_rating, "
-            "total_reviews, rating_distribution, page, total_pages, count, reviews [{id, "
-            "rating, title, text, date, recommended, helpful_count, not_helpful_count, "
-            "photos}]. Italy, Portugal, Poland, Romania (8 a page, 4 sorts, a star filter; not "
-            "available for Spain and France): site, country, language, currency, product_id, "
-            "sort, rating, average_rating, total_reviews, rating_distribution, page, "
-            "total_pages, count, reviews [{id, rating, title, text, translated_title, "
-            "translated_text, date_text, recommended, verified_purchase, badge, experience, "
-            "usage, helpful_count, not_helpful_count, syndicated, source_site}]. Reviewer "
-            "names are never returned. Billed on what the request spent in its market "
-            "(credits_used): Brazil 1; Italy 1 (product and category pages 2); Romania 1; "
-            "Spain, Portugal and Poland 2; France 5. Refused inputs and failed calls are "
-            "not charged; a not-found is charged."
+            "total_reviews, rating_distribution, page, total_pages, count, reviews [{id, rating,"
+            " title, text, date, recommended, helpful_count, not_helpful_count, photos}]. Italy,"
+            " Spain, Portugal, Poland, Romania, France (8 a page, 4 sorts, a star filter): site,"
+            " country, language, currency, product_id, sort, rating, average_rating, "
+            "total_reviews, rating_distribution, page, total_pages, count, reviews [{id, rating,"
+            " title, text, translated_title, translated_text, date_text, recommended, "
+            "verified_purchase, badge, experience, usage, helpful_count, not_helpful_count, "
+            "syndicated, source_site}]. Reviewer names are never returned. Billed on what the "
+            "request spent in its market (credits_used): Brazil 1; Italy 1 (product and category"
+            " pages 2); Romania 1; Spain, Portugal and Poland 2; France 5. Refused inputs and "
+            "failed calls are not charged; a not-found is charged."
         ),
         params=(
             Param(
@@ -85930,7 +85932,7 @@ _CATALOG_2026_12_20_ENDPOINTS: tuple[Endpoint, ...] = (
         path="/api/v1/ads/dossier",
         summary="One call, one brand: the ads run BY this advertiser across Meta, TikTok, LinkedIn and Google. Results are scoped to the advertiser whose name matches the brand, so unrelated advertisers that merely mention it in ad copy are excluded (Google resolves the brand to its advertiser directly). Includes a cross-platform summary -- which platforms are active, total ad count, per-platform counts and the run-date span. Same normalized ad schema as search.",
         params=(
-            Param("brand", "str", required=True, doc="Brand to profile across every ad library (e.g. \"Nike\")."),
+            Param("brand", "str", required=True, doc="Brand to profile across every ad library, or its website (nike.com). With a website, Google returns every ad that points to it, from any advertiser; the other libraries are searched by the name in it (e.g. \"Nike\")."),
             Param("platforms", "Optional[list[Literal[\"meta\", \"tiktok\", \"linkedin\", \"google\"]]]", doc="Which ad libraries to query. Defaults to all four. Each platform that answers is billed its own rate (meta 1, tiktok 1, google 1-2, linkedin 6); platforms that error are not billed (e.g. [\"meta\", \"tiktok\", \"linkedin\", \"google\"])."),
             Param("country", "Optional[str]", doc="ISO2 country: Meta ad-library locale, LinkedIn country filter, Google region. Defaults to US (e.g. \"US\")."),
             Param("limit", "Optional[int]", doc="Max ads kept per platform in the merged result (default 30, max 100)."),
@@ -86410,7 +86412,7 @@ _CATALOG_2026_12_20_ENDPOINTS: tuple[Endpoint, ...] = (
         method="event",
         http="POST",
         path="/api/v1/facebook/event",
-        summary="A public event: name, description, start and end time, location, host, going and interested counts, and cover photo. Accepts an event URL or event id.",
+        summary="A public event: name, description, start and end time, location, host, going, interested and responded counts where Facebook shows them, and cover photo. Accepts an event URL or event id.",
         params=(
             Param("url", "str", required=True, doc="A Facebook URL for the requested surface (a page, profile, post, reel, group, or event) (e.g. \"https://www.facebook.com/nike\")."),
         ),
@@ -86434,7 +86436,7 @@ _CATALOG_2026_12_20_ENDPOINTS: tuple[Endpoint, ...] = (
         method="group_posts",
         http="POST",
         path="/api/v1/facebook/group/posts",
-        summary="The top posts in a public group: author, text, timestamp, reactions, comment and share counts, media and permalink. Returns the current top posts, not the full feed. Accepts a group URL or group id.",
+        summary="The first post or posts a public group shows: author, text, timestamp, reactions, comment and share counts, media and permalink. Often one post, not the full feed. Accepts a group URL or group id.",
         params=(
             Param("url", "str", required=True, doc="A Facebook URL for the requested surface (a page, profile, post, reel, group, or event) (e.g. \"https://www.facebook.com/nike\")."),
         ),
@@ -86458,7 +86460,7 @@ _CATALOG_2026_12_20_ENDPOINTS: tuple[Endpoint, ...] = (
         method="post",
         http="POST",
         path="/api/v1/facebook/post",
-        summary="Full detail for one post: author, text, timestamp, reaction total and breakdown by type, comment and share counts, top visible comments, media (image or downloadable video), and permalink. Accepts a post permalink URL.",
+        summary="Full detail for one post: author, text, timestamp, reaction total and breakdown by type, comment and share counts, top visible comments, media (image or downloadable video), and permalink. Accepts a post, reel or video URL.",
         params=(
             Param("url", "str", required=True, doc="A Facebook URL for the requested surface (a page, profile, post, reel, group, or event) (e.g. \"https://www.facebook.com/nike\")."),
         ),
@@ -86470,7 +86472,7 @@ _CATALOG_2026_12_20_ENDPOINTS: tuple[Endpoint, ...] = (
         method="post_comments",
         http="POST",
         path="/api/v1/facebook/post/comments",
-        summary="The top visible comments on a post: comment id, author, text, reaction count and time. Returns the top comments, not the full comment thread or nested replies.",
+        summary="The top visible comments on a post: comment id, author, text, reaction count and time. Returns the first comments Facebook shows (about 10 on a post, 2 on a video) with the total, not the full thread or nested replies.",
         params=(
             Param("url", "str", required=True, doc="A Facebook URL for the requested surface (a page, profile, post, reel, group, or event) (e.g. \"https://www.facebook.com/nike\")."),
         ),
@@ -86506,7 +86508,7 @@ _CATALOG_2026_12_20_ENDPOINTS: tuple[Endpoint, ...] = (
         method="profile_posts",
         http="POST",
         path="/api/v1/facebook/profile/posts",
-        summary="The most recent top posts on a page: text, timestamp, reaction total and breakdown by type, comment and share counts, attached media and permalink. Returns the current top posts, not the full historical feed.",
+        summary="The post Facebook shows first on a page (the pinned one, else the newest): text, timestamp, reaction total and breakdown by type, comment and share counts, attached media and permalink. Usually one post, sometimes a few; there are no further pages. For recent videos use profile_reels.",
         params=(
             Param("url", "str", required=True, doc="A Facebook URL for the requested surface (a page, profile, post, reel, group, or event) (e.g. \"https://www.facebook.com/nike\")."),
         ),
@@ -86518,7 +86520,7 @@ _CATALOG_2026_12_20_ENDPOINTS: tuple[Endpoint, ...] = (
         method="profile_reels",
         http="POST",
         path="/api/v1/facebook/profile/reels",
-        summary="A page's reels: id, url, downloadable video URLs, thumbnail, duration, play count and owner id. Returns roughly a dozen reels in one call.",
+        summary="A page's reels: id, url, downloadable video URLs, thumbnail, duration, play count and owner id. Returns about 10 reels in one call, without dates. Some pages show none to visitors: that is an unbilled 404.",
         params=(
             Param("url", "str", required=True, doc="A Facebook URL for the requested surface (a page, profile, post, reel, group, or event) (e.g. \"https://www.facebook.com/nike\")."),
         ),
@@ -86711,10 +86713,10 @@ _CATALOG_2026_12_20_ENDPOINTS: tuple[Endpoint, ...] = (
         method="user_profile_velocity",
         http="POST",
         path="/api/v1/github/user/profile-velocity",
-        summary="A user's public-activity velocity: event counts, active days, events/week and most-active repo over the last 90 days.",
+        summary="A user's public-activity velocity: event counts, active days, events/week and most-active repo over the last 30 days.",
         params=(
             Param("handle", "str", required=True, doc="GitHub username, @handle, or a github.com/<user> URL (e.g. \"torvalds\")."),
-            Param("depth", "Optional[Literal[\"quick\", \"default\", \"deep\"]]", doc="quick = 1 page of events, default/deep = up to 3 (GitHub caps the public feed at 300 events / 90 days)."),
+            Param("depth", "Optional[Literal[\"quick\", \"default\", \"deep\"]]", doc="quick = 1 page of events, default/deep = up to 3 (GitHub caps the public feed at 300 events / 30 days)."),
         ),
         credits=10,
     ),
@@ -86785,7 +86787,7 @@ _CATALOG_2026_12_20_ENDPOINTS: tuple[Endpoint, ...] = (
         path="/api/v1/pinterest/pin",
         summary="Full details for one pin: save/share/comment counts, reactions, destination-page metadata, video URL, dominant color, board, pinner and original pinner. Accepts a pin URL, a bare pin id, or a pin.it share link.",
         params=(
-            Param("pin", "str", required=True, doc="Pin URL on any Pinterest domain, a bare numeric pin id, or a pin.it share link (e.g. \"https://www.pinterest.com/pin/104779128829676115/\")."),
+            Param("pin", "str", required=True, doc="Pin URL on any Pinterest domain, a bare numeric pin id, or a pin.it share link. Temporary ids that start with e1_, which Pinterest now shows in search and board results, cannot be looked up (e.g. \"https://www.pinterest.com/pin/104779128829676115/\")."),
         ),
         credits=1,
     ),
@@ -86857,7 +86859,7 @@ _CATALOG_2026_12_20_ENDPOINTS: tuple[Endpoint, ...] = (
         method="ads_search",
         http="POST",
         path="/api/v1/tiktok/ads/search",
-        summary="Search ads running on TikTok by keyword, industry, objective and lookback period. Returns each ad's title, brand, objective, click-through rate, likes and cover, with pagination. Provide a keyword or an industry. Results are not limited to one country: for ads by country use ads_top.",
+        summary="Search ads running on TikTok by keyword, industry, objective and lookback period. Returns each ad's title, brand, objective, click-through ranking (ctr 0.42 = top 42%), likes and cover, with pagination. Provide a keyword or an industry. Results are not limited to one country: for ads by country use ads_top.",
         params=(
             Param("keyword", "Optional[str]", doc="Keyword to match ad copy and creative by (e.g. \"nike\")."),
             Param("industry", "Optional[str]", doc="Restrict results to a single industry (e.g. \"label_22108000000\")."),
@@ -86867,7 +86869,7 @@ _CATALOG_2026_12_20_ENDPOINTS: tuple[Endpoint, ...] = (
             Param("period", "Optional[Union[Literal[7], Literal[30], Literal[180]]]", doc="Lookback window in days (7, 30 or 180; defaults to 180) (e.g. 180)."),
             Param("order_by", "Optional[str]", doc="Accepted, but has no effect on the results."),
             Param("page", "Optional[int]", doc="Page number"),
-            Param("limit", "Optional[int]", doc="Results per page"),
+            Param("limit", "Optional[int]", doc="Ads per page. TikTok gives at most 20; a larger number returns 20."),
         ),
         credits=1,
     ),
@@ -87525,7 +87527,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="search_users",
         http="POST",
         path="/api/v1/behance/search/users",
-        summary="Designers, studios and other creatives that match a keyword (a name or a field of work), 20 a page, with location, company, social links, and follower, appreciation and view counts. Finds people, not projects. 1 credit; nothing found and failed calls are free.",
+        summary="Designers, studios and other creatives that match a keyword (a name or a field of work), 20 a page and up to 100, with location, company, social links, and follower, appreciation and view counts. Finds people, not projects. 1 credit; nothing found and failed calls are free.",
         params=(
             Param("keyword", "str", required=True, doc="Keyword (e.g. \"branding\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -87607,7 +87609,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="user_posts",
         http="POST",
         path="/api/v1/bluesky/user/posts",
-        summary="An account's posts and reposts, newest first, 20 a page, with like, repost, reply, quote and bookmark counts. 1 credit; nothing found and failed calls are free.",
+        summary="An account's own posts, newest first, 20 a page, without its reposts, with like, repost, reply, quote and bookmark counts. 1 credit; nothing found and failed calls are free.",
         params=(
             Param("username", "str", required=True, doc="Full Bluesky handle, with or without @, or a profile link (e.g. \"bsky.app\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -87676,7 +87678,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="user_posts",
         http="POST",
         path="/api/v1/deviantart/user/posts",
-        summary="The works in an artist's gallery, 30 a page. 1 credit; nothing found and failed calls are free.",
+        summary="The newest works in an artist's gallery, 30 a page and up to 100. 1 credit; nothing found and failed calls are free.",
         params=(
             Param("username", "str", required=True, doc="DeviantArt username, with or without @, or a profile link (e.g. \"yuumei\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -87773,9 +87775,9 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="chart",
         http="POST",
         path="/api/v1/douban/chart",
-        summary="An official Douban chart or list in order, 20 a page: the Top 250 movies, movies in theaters, popular movies and series, bestselling and new books, popular albums. 6 credits; nothing found and failed calls are free.",
+        summary="An official Douban chart or list in order, 20 a page: the Top 250 movies, movies in theaters, popular movies and series, bestselling and nonfiction books, popular albums. 6 credits; nothing found and failed calls are free.",
         params=(
-            Param("chart", "Literal[\"movie_top250\", \"movie_showing\", \"movie_hot_gaia\", \"tv_hot\", \"book_bestseller\", \"book_nonfiction\", \"music_single\"]", required=True, doc="movie_top250 (Top 250 movies), movie_showing (in theaters), movie_hot_gaia (popular movies), tv_hot (popular series), book_bestseller (bestselling books), book_nonfiction (new nonfiction), music_single (popular music) (e.g. \"movie_top250\")."),
+            Param("chart", "Literal[\"movie_top250\", \"movie_showing\", \"movie_hot_gaia\", \"tv_hot\", \"book_bestseller\", \"book_nonfiction\", \"music_single\"]", required=True, doc="movie_top250 (Top 250 movies), movie_showing (in theaters), movie_hot_gaia (popular movies), tv_hot (popular series), book_bestseller (bestselling books), book_nonfiction (popular nonfiction), music_single (popular music) (e.g. \"movie_top250\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
         ),
         credits=6,
@@ -87896,10 +87898,10 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="search",
         http="POST",
         path="/api/v1/dribbble/search",
-        summary="Shots (design works) that match a keyword, 24 a page, with image, tags, views, likes and the designer. 1 credit; nothing found and failed calls are free.",
+        summary="Shots (design works) that match a keyword, 24 a page and up to 72, with image, tags, views, likes and the designer. 1 credit; nothing found and failed calls are free.",
         params=(
             Param("keyword", "str", required=True, doc="Keyword (e.g. \"dashboard\")."),
-            Param("sort", "Optional[Literal[\"popular\", \"newest\", \"most_viewed\"]]", doc="Order of the shots"),
+            Param("sort", "Optional[Literal[\"popular\", \"newest\", \"most_viewed\"]]", doc="Accepted, but has no effect on the results."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
         ),
         credits=1,
@@ -87994,7 +87996,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="front_page",
         http="POST",
         path="/api/v1/hackernews/front-page",
-        summary="The stories on the Hacker News front page now, up to 30, in the order of the page. 4 credits; nothing found and failed calls are free.",
+        summary="The stories on the Hacker News front page now, up to 30, most points first. 4 credits; nothing found and failed calls are free.",
         params=(
         ),
         credits=4,
@@ -88313,7 +88315,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="user_posts",
         http="POST",
         path="/api/v1/mastodon/user/posts",
-        summary="An account's posts, newest first, 20 a page, with like, reblog and reply counts. Reblogs of other accounts are marked is_reblog and carry no text or counts. 1 credit; nothing found and failed calls are free.",
+        summary="An account's newest posts, up to 20 a page, with like, reblog and reply counts. Replies and reblogs can be missing, and the list can end early for accounts that post many of them. A reblog is marked is_reblog and carries no text or counts. 1 credit; nothing found and failed calls are free.",
         params=(
             Param("username", "str", required=True, doc="Account with its server (user@server), or a profile link. A name without a server is looked up on mastodon.social (e.g. \"Mastodon@mastodon.social\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -88366,7 +88368,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="publication_posts",
         http="POST",
         path="/api/v1/medium/publication/posts",
-        summary="Stories of a Medium publication, newest first, 10 a page, with text, tags, clap and response counts and reading time. Member-only stories can be cut to the public preview. 1 credit; nothing found and failed calls are free.",
+        summary="Stories of a Medium publication, newest first, 10 a page, with text, tags, clap and response counts and reading time. A list ends at the newest 25. The first page has each story's full text, later pages an opening line: send their url to post for the rest. Member-only stories can be cut to the public preview. 1 credit; nothing found and failed calls are free.",
         params=(
             Param("publication", "str", required=True, doc="The publication's name in its Medium link, or the link itself (e.g. \"netflix-techblog\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -88394,7 +88396,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="tag_posts",
         http="POST",
         path="/api/v1/medium/tag/posts",
-        summary="The latest stories under a Medium tag, 10 a page, with text, tags, clap and response counts and reading time. Stories come in every language. 1 credit; nothing found and failed calls are free.",
+        summary="The latest 25 stories under a Medium tag, 10 a page, with text, tags, clap and response counts and reading time. Stories come in every language. 1 credit; nothing found and failed calls are free.",
         params=(
             Param("tag", "str", required=True, doc="Tag as in its Medium link. Spaces become hyphens. Find tags with search/tags (e.g. \"machine-learning\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -88408,7 +88410,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="user_posts",
         http="POST",
         path="/api/v1/medium/user/posts",
-        summary="An author's stories, newest first, 10 a page, with text, tags, clap and response counts and reading time. Member-only stories can be cut to the public preview. 1 credit; nothing found and failed calls are free.",
+        summary="An author's stories, newest first, 10 a page, with text, tags, clap and response counts and reading time. A list ends at the newest 25. The first page has each story's full text, later pages an opening line: send their url to post for the rest. Member-only stories can be cut to the public preview. 1 credit; nothing found and failed calls are free.",
         params=(
             Param("username", "str", required=True, doc="Medium username, with or without @, or a profile link (e.g. \"netflixtechblog\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -88422,7 +88424,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="city_neighborhoods",
         http="POST",
         path="/api/v1/nextdoor/city/neighborhoods",
-        summary="The neighborhoods of a city on Nextdoor with their page links, in alphabetical order, 25 a page. 1 credit; nothing found and failed calls are free.",
+        summary="The first 50 neighborhoods of a city on Nextdoor with their page links, in alphabetical order, 25 a page. 1 credit; nothing found and failed calls are free.",
         params=(
             Param("url", "str", required=True, doc="Link of a city page (e.g. \"https://nextdoor.com/city/austin--tx/\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -88543,7 +88545,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="user_posts",
         http="POST",
         path="/api/v1/patreon/user/posts",
-        summary="A creator's posts, newest first, 20 a page: title, type, like and comment counts, date and link. The body of paid posts is not included. 1 credit; nothing found and failed calls are free.",
+        summary="A creator's posts, newest first, 20 a page: title, type, like and comment counts, date and link. The list ends at the newest 50 posts. The body of a post is not included, open or paid. 1 credit; nothing found and failed calls are free.",
         params=(
             Param("username", "str", required=True, doc="The creator's name in the page link, with or without @, or the page link itself (e.g. \"kurzgesagt\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -88596,7 +88598,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="trending",
         http="POST",
         path="/api/v1/producthunt/trending",
-        summary="Products launching on Product Hunt today, 20 a page, in the site's order: name, tagline and link. Votes are not included. 1 credit; nothing found and failed calls are free.",
+        summary="Products launching on Product Hunt today, 20 a page: name, tagline and link. Votes are not included, and the order is not the ranking. 1 credit; nothing found and failed calls are free.",
         params=(
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
         ),
@@ -89220,7 +89222,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         summary="Public posts that carry a tag, newest first, up to 20 a page, with full text, tags, type and note count. Notes are likes, reblogs and replies together. 9 credits; nothing found and failed calls are free.",
         params=(
             Param("tag", "str", required=True, doc="Tag, with or without # (e.g. \"nasa\")."),
-            Param("post_type", "Optional[Literal[\"text\", \"photo\", \"video\", \"quote\", \"link\", \"audio\"]]", doc="Only posts of this type; a page then holds fewer posts. All types when left out."),
+            Param("post_type", "Optional[Literal[\"text\", \"photo\", \"video\", \"quote\", \"link\", \"audio\"]]", doc="Keep only posts of this type. Each page of 20 is filtered, so it holds fewer posts, sometimes none: follow next_cursor. All types when left out."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
         ),
         credits=9,
@@ -89235,7 +89237,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         summary="A blog's posts, newest first, up to 20 a page, with full text, tags, type and note count. Notes are likes, reblogs and replies together. 9 credits; nothing found and failed calls are free.",
         params=(
             Param("username", "str", required=True, doc="Blog name, or a blog link such as https://nasa.tumblr.com (e.g. \"nasa\")."),
-            Param("post_type", "Optional[Literal[\"text\", \"photo\", \"video\", \"quote\", \"link\", \"audio\"]]", doc="Only posts of this type; a page then holds fewer posts. All types when left out."),
+            Param("post_type", "Optional[Literal[\"text\", \"photo\", \"video\", \"quote\", \"link\", \"audio\"]]", doc="Keep only posts of this type. Each page of 20 is filtered, so it holds fewer posts, sometimes none: follow next_cursor. All types when left out."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
         ),
         credits=9,
@@ -89544,7 +89546,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="post_video",
         http="POST",
         path="/api/v1/xiaohongshu/post/video",
-        summary="The video file of a video note, with its length and size. 4 credits; nothing found and failed calls are free.",
+        summary="A link to the video file of a video note, with its length. 4 credits; nothing found and failed calls are free.",
         params=(
             Param("url", "str", required=True, doc="Note link, share link (xhslink.com) or note id. Send a link from our responses unchanged, with its xsec_token (e.g. \"https://www.xiaohongshu.com/explore/6b09c7b1000000002a029cb7\")."),
         ),
@@ -89573,7 +89575,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         summary="Buyer reviews of a product, 20 a page, with product, service and delivery ratings, text, images, tags and the variant bought. created_at is exact to the day. 4 credits; nothing found and failed calls are free.",
         params=(
             Param("product_id", "str", required=True, doc="Product id from search/products, or a product link (e.g. \"67f24b49ee8f09000139bcd8\")."),
-            Param("sort", "Optional[Literal[\"default\", \"newest\"]]", doc="Sort."),
+            Param("sort", "Optional[Literal[\"default\", \"newest\"]]", doc="Accepted, but has no effect on the results."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
         ),
         credits=4,
@@ -89671,7 +89673,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="trending_searches",
         http="POST",
         path="/api/v1/xiaohongshu/trending/searches",
-        summary="The Xiaohongshu hot search list: usually 20 terms in rank order, with the heat figure the site shows. Refreshed about once an hour. 4 credits; nothing found and failed calls are free.",
+        summary="The Xiaohongshu hot search list: usually 20 terms in rank order, with the heat figure the site shows. The list can stay the same for a day. 4 credits; nothing found and failed calls are free.",
         params=(
         ),
         credits=4,
@@ -89738,7 +89740,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="article_related",
         http="POST",
         path="/api/v1/zhihu/article/related",
-        summary="Articles Zhihu recommends under an article, up to 12 a page, with text and like counts. 1 credit; nothing found and failed calls are free.",
+        summary="Articles Zhihu recommends under an article, up to 12 a page, with an excerpt and like counts. 1 credit; nothing found and failed calls are free.",
         params=(
             Param("article", "str", required=True, doc="Article id or link (e.g. \"https://zhuanlan.zhihu.com/p/582594777\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -89903,7 +89905,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         params=(
             Param("keyword", "str", required=True, doc="Keyword (e.g. \"Python\")."),
             Param("content_type", "Optional[Literal[\"all\", \"answer\", \"article\"]]", doc="Content type."),
-            Param("sort", "Optional[Literal[\"relevance\", \"newest\", \"most_liked\"]]", doc="Sort."),
+            Param("sort", "Optional[Literal[\"relevance\", \"newest\", \"most_liked\"]]", doc="most_liked sorts within each page, not across pages"),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
         ),
         credits=1,
@@ -90060,7 +90062,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="user_articles",
         http="POST",
         path="/api/v1/zhihu/user/articles",
-        summary="Up to 20 articles a Zhihu account has published, with text and like and comment counts. There are no further pages. 1 credit; nothing found and failed calls are free.",
+        summary="Up to 20 articles a Zhihu account has published, with an excerpt and like and comment counts. There are no further pages. 1 credit; nothing found and failed calls are free.",
         params=(
             Param("username", "str", required=True, doc="Zhihu username: the last part of a profile link, or the link itself. Not the display name: find the username with search/users (e.g. \"hua-wei-62-16\")."),
         ),
@@ -95072,12 +95074,14 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
         http="POST",
         path="/api/v1/g2/search",
         summary=(
-            "Search G2, the B2B software review site, for products: star rating, review count, "
-            "vendor, categories, seller description and logo, with product_id and slug on every "
-            "row. Up to 100 results per page (server default 20) and page-paginated; "
-            "total_results is G2's Products-tab headline and caps at 10000, while total_by_type "
-            "splits the query across products, sellers, categories and discussions. Provide "
-            "query or url."
+            "Not available right now: G2 changed its search page, so this endpoint answers 503 "
+            "and is not charged. Send a product slug from a G2 link to product() or reviews(). "
+            "When it works: search G2, the B2B software review site, for products: star rating, "
+            "review count, vendor, categories, seller description and logo, with product_id and "
+            "slug on every row. Up to 100 results per page (server default 20) and "
+            "page-paginated; total_results is G2's Products-tab headline and caps at 10000, "
+            "while total_by_type splits the query across products, sellers, categories and "
+            "discussions. Provide query or url."
         ),
         params=(
             _str("query", "Search term (1-200 characters). Provide this or url."),
@@ -95148,11 +95152,11 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
         path="/api/v1/g2/reviews",
         summary=(
             "A page of G2 reviews: rating, title, likes and dislikes, problems solved, reviewer "
-            "job title, industry and company size, validated and incentivized flags -- plus what "
-            "the profile page has no form of: exact per-star counts, pros and cons with per-theme "
-            "counts, and company-size, role, industry, region and category facets with counts. "
-            "Fixed at 10 reviews per page and paginates well past the 10 pages G2's own widget "
-            "links to. Provide product_id or url."
+            "job title, industry and company size, validated and incentivized flags -- plus what"
+            " the profile page has no form of: exact per-star counts, pros and cons with "
+            "per-theme counts, and company-size, role, industry, region and category facets with"
+            " counts. Fixed at 10 reviews per page, and 10 pages for each combination of filters"
+            " and sort. Provide product_id or url."
         ),
         params=(
             _str(
@@ -95163,7 +95167,11 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
                 "url",
                 "Full g2.com reviews URL, as an alternative to product_id (1-1000 characters).",
             ),
-            _int("page", "1-based page number; fixed at 10 reviews per page."),
+            _int(
+                "page",
+                "Reviews page, 1-based. G2 fixes the page size at 10 and serves 10 pages for "
+                "each combination of filters and sort; a higher page is a free 400.",
+            ),
             _lit(
                 "sort",
                 ("relevance", "newest", "most_helpful", "rating_high", "rating_low"),
@@ -95256,14 +95264,14 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
         http="POST",
         path="/api/v1/capterra/product",
         summary=(
-            "Full Capterra profile: rating with per-star histogram and the four scored criteria, "
-            "likelihood to recommend, review sentiment and topics, the complete pricing table "
-            "with every plan and its features, every rated feature and integration, AI-derived "
-            "pros and cons with the quoted review, FAQs, screenshots, badges and awards, "
-            "competitor comparisons and alternatives, and the buyer profile by company size, "
-            "industry and job function -- PLUS the 25 most recent reviews at no extra cost. "
-            "vendor is always null here: Capterra does not publish it as structured data on the "
-            "product page. Provide product_id or url."
+            "Full Capterra profile: rating with per-star histogram and the four scored criteria,"
+            " the topics reviewers mention, the complete pricing table with every plan and its "
+            "features, every rated feature and integration, AI-derived pros and cons with the "
+            "quoted review, FAQs, screenshots, badges and awards, competitor comparisons and "
+            "alternatives, and the buyer profile by company size, industry and job function -- "
+            "PLUS the 25 most recent full reviews at no extra cost. vendor is always null here: "
+            "Capterra does not publish it as structured data on the product page. Provide "
+            "product_id or url."
         ),
         params=(
             _str(
@@ -95296,8 +95304,9 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
             "what they switched from, reviewer job title, industry and company size, and the "
             "vendor response -- plus a competitor list richer than the profile's, each "
             "alternative with its own rating histogram and starting price. 25 reviews per page, "
-            "capped at page 100. Page 1 already rides along inside product(), so use this to page "
-            "past it. Provide product_id or url."
+            "capped at page 100. Capterra has merged in the reviews left on G2: source says "
+            "where each was left, and is_summary marks the ones where Capterra shows a short "
+            "summary in place of the title, pros and cons. Provide product_id or url."
         ),
         params=(
             _str("product_id", "Capterra product id as a string (1-50 characters)."),
@@ -109933,15 +109942,17 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
             "One bestbuy.com (US) product by SKU or URL: name, brand, model, UPC, URL, status, "
             "condition, product type, category path, price, regular price, savings, on-sale "
             "flag, deal badge, financing offer, every open-box offer by condition (fair, good, "
-            "excellent) with its price, savings against new and against the regular price, other "
-            "sellers' and conditions' SKUs of the same product, rating, review count, the AI "
-            "review summary and what customers love, description, feature list, what's "
-            "included, the full specification table by group, dimensions, full-size images, "
-            "manuals and badges. An unknown SKU is a 404. With country='ca', Best Buy Canada: "
-            "UPC, CAD price, regular price, savings, sale_starts_at and sale_ends_at (UTC), ehf "
-            "and ehf_by_province, seller, online units, open_box (Geek Squad open-box, open-box "
-            "and refurbished SKUs with their own prices), specifications and images; rating and "
-            "review_count are null for Canada (read them from reviews() or prices())."
+            "excellent) with its price, savings against new and against the regular price, other"
+            " sellers' and conditions' SKUs of the same product, rating, review count, the AI "
+            "review summary and what customers love, description, feature list, what's included,"
+            " the full specification table by group, dimensions, full-size images, manuals and "
+            "badges. When open-box offers exist but their prices could not be read, open_box is "
+            "empty and notes says so. An unknown SKU is a 404. With country='ca', Best Buy "
+            "Canada: UPC, CAD price, regular price, savings, sale_starts_at and sale_ends_at "
+            "(UTC), ehf and ehf_by_province, seller, online units, open_box (Geek Squad "
+            "open-box, open-box and refurbished SKUs with their own prices), specifications and "
+            "images; rating and review_count are null for Canada (read them from reviews() or "
+            "prices())."
         ),
         params=(_BESTBUY_SKU, _BESTBUY_URL, _BB_COUNTRY, _BBCA_PROVINCE, _BBCA_LANGUAGE),
         one_of=(("sku", "url"),),

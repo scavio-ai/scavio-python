@@ -2670,7 +2670,7 @@ class _AsyncTikTokNamespace:
         limit: Optional[int] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Search ads running on TikTok by keyword, industry, objective and lookback period. Returns each ad's title, brand, objective, click-through rate, likes and cover, with pagination. Provide a keyword or an industry. Results are not limited to one country: for ads by country use ads_top.
+        """Search ads running on TikTok by keyword, industry, objective and lookback period. Returns each ad's title, brand, objective, click-through ranking (ctr 0.42 = top 42%), likes and cover, with pagination. Provide a keyword or an industry. Results are not limited to one country: for ads by country use ads_top.
 
         Costs 1 credit. Returns the API response as a dict.
 
@@ -2683,7 +2683,7 @@ class _AsyncTikTokNamespace:
             period: Lookback window in days (7, 30 or 180; defaults to 180) (e.g. 180).
             order_by: Accepted, but has no effect on the results.
             page: Page number
-            limit: Results per page
+            limit: Ads per page. TikTok gives at most 20; a larger number returns 20.
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("tiktok_ads_search", {"keyword": keyword, "industry": industry, "country": country, "objective": objective, "ad_format": ad_format, "period": period, "order_by": order_by, "page": page, "limit": limit}, extra)
@@ -5655,7 +5655,7 @@ class _AsyncG2Namespace:
         url: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Search G2, the B2B software review site, for products: star rating, review count, vendor, categories, seller description and logo, with product_id and slug on every row. Up to 100 results per page (server default 20) and page-paginated; total_results is G2's Products-tab headline and caps at 10000, while total_by_type splits the query across products, sellers, categories and discussions. Provide query or url.
+        """Not available right now: G2 changed its search page, so this endpoint answers 503 and is not charged. Send a product slug from a G2 link to product() or reviews(). When it works: search G2, the B2B software review site, for products: star rating, review count, vendor, categories, seller description and logo, with product_id and slug on every row. Up to 100 results per page (server default 20) and page-paginated; total_results is G2's Products-tab headline and caps at 10000, while total_by_type splits the query across products, sellers, categories and discussions. Provide query or url.
 
         Costs 5 credits. Returns the API response as a dict.
 
@@ -5702,14 +5702,14 @@ class _AsyncG2Namespace:
         query: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A page of G2 reviews: rating, title, likes and dislikes, problems solved, reviewer job title, industry and company size, validated and incentivized flags -- plus what the profile page has no form of: exact per-star counts, pros and cons with per-theme counts, and company-size, role, industry, region and category facets with counts. Fixed at 10 reviews per page and paginates well past the 10 pages G2's own widget links to. Provide product_id or url.
+        """A page of G2 reviews: rating, title, likes and dislikes, problems solved, reviewer job title, industry and company size, validated and incentivized flags -- plus what the profile page has no form of: exact per-star counts, pros and cons with per-theme counts, and company-size, role, industry, region and category facets with counts. Fixed at 10 reviews per page, and 10 pages for each combination of filters and sort. Provide product_id or url.
 
         Costs 5 credits. Returns the API response as a dict.
 
         Args:
             product_id: G2 product slug or numeric G2 id as a string (1-200 characters).
             url: Full g2.com reviews URL, as an alternative to product_id (1-1000 characters).
-            page: 1-based page number; fixed at 10 reviews per page.
+            page: Reviews page, 1-based. G2 fixes the page size at 10 and serves 10 pages for each combination of filters and sort; a higher page is a free 400.
             sort: Review sort order (server default 'relevance'). Closed enum: an unknown sort is silently accepted by the source site and never runs.
             rating: Only reviews in this star bucket (1-5, sent as an integer). Buckets are half- star-inclusive: 1 returns 0, 0.5 and 1-star reviews.
             company_size: Reviewer company size: small_business is 50 employees or fewer, mid_market 51-1000, enterprise over 1000. Closed enum -- an unknown value matches nothing and returns a billed 'Reviews (0)'.
@@ -5752,7 +5752,7 @@ class _AsyncCapterraNamespace:
         url: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Full Capterra profile: rating with per-star histogram and the four scored criteria, likelihood to recommend, review sentiment and topics, the complete pricing table with every plan and its features, every rated feature and integration, AI-derived pros and cons with the quoted review, FAQs, screenshots, badges and awards, competitor comparisons and alternatives, and the buyer profile by company size, industry and job function -- PLUS the 25 most recent reviews at no extra cost. vendor is always null here: Capterra does not publish it as structured data on the product page. Provide product_id or url.
+        """Full Capterra profile: rating with per-star histogram and the four scored criteria, the topics reviewers mention, the complete pricing table with every plan and its features, every rated feature and integration, AI-derived pros and cons with the quoted review, FAQs, screenshots, badges and awards, competitor comparisons and alternatives, and the buyer profile by company size, industry and job function -- PLUS the 25 most recent full reviews at no extra cost. vendor is always null here: Capterra does not publish it as structured data on the product page. Provide product_id or url.
 
         Costs 2 credits. Returns the API response as a dict.
 
@@ -5773,7 +5773,7 @@ class _AsyncCapterraNamespace:
         page: Optional[int] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A page of Capterra reviews: overall score plus five per-criterion scores, title, pros, cons, advice, usage duration, incentivized flag, alternatives considered and what they switched from, reviewer job title, industry and company size, and the vendor response -- plus a competitor list richer than the profile's, each alternative with its own rating histogram and starting price. 25 reviews per page, capped at page 100. Page 1 already rides along inside product(), so use this to page past it. Provide product_id or url.
+        """A page of Capterra reviews: overall score plus five per-criterion scores, title, pros, cons, advice, usage duration, incentivized flag, alternatives considered and what they switched from, reviewer job title, industry and company size, and the vendor response -- plus a competitor list richer than the profile's, each alternative with its own rating histogram and starting price. 25 reviews per page, capped at page 100. Capterra has merged in the reviews left on G2: source says where each was left, and is_summary marks the ones where Capterra shows a short summary in place of the title, pros and cons. Provide product_id or url.
 
         Costs 2 credits. Returns the API response as a dict.
 
@@ -8568,7 +8568,7 @@ class _AsyncBestBuyNamespace:
         language: Optional[Literal["en", "fr"]] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """One bestbuy.com (US) product by SKU or URL: name, brand, model, UPC, URL, status, condition, product type, category path, price, regular price, savings, on-sale flag, deal badge, financing offer, every open-box offer by condition (fair, good, excellent) with its price, savings against new and against the regular price, other sellers' and conditions' SKUs of the same product, rating, review count, the AI review summary and what customers love, description, feature list, what's included, the full specification table by group, dimensions, full-size images, manuals and badges. An unknown SKU is a 404. With country='ca', Best Buy Canada: UPC, CAD price, regular price, savings, sale_starts_at and sale_ends_at (UTC), ehf and ehf_by_province, seller, online units, open_box (Geek Squad open-box, open-box and refurbished SKUs with their own prices), specifications and images; rating and review_count are null for Canada (read them from reviews() or prices()).
+        """One bestbuy.com (US) product by SKU or URL: name, brand, model, UPC, URL, status, condition, product type, category path, price, regular price, savings, on-sale flag, deal badge, financing offer, every open-box offer by condition (fair, good, excellent) with its price, savings against new and against the regular price, other sellers' and conditions' SKUs of the same product, rating, review count, the AI review summary and what customers love, description, feature list, what's included, the full specification table by group, dimensions, full-size images, manuals and badges. When open-box offers exist but their prices could not be read, open_box is empty and notes says so. An unknown SKU is a 404. With country='ca', Best Buy Canada: UPC, CAD price, regular price, savings, sale_starts_at and sale_ends_at (UTC), ehf and ehf_by_province, seller, online units, open_box (Geek Squad open-box, open-box and refurbished SKUs with their own prices), specifications and images; rating and review_count are null for Canada (read them from reviews() or prices()).
 
         Costs 2 credits in the US (bestbuy.com); 1 credit with country='ca'. Returns the API
         response as a dict.
@@ -27643,7 +27643,7 @@ class _AsyncKbbNamespace:
             model: A model as the listings name it (RAV4, Civic, F150) or a spelling of it (F-150 is matched to F150). Needs make. A model KBB does not list for the make is a charged 404 that lists the make's models (it is never widened to the whole make).
             model_code: A model code as listings[].model_code gives it (instead of model). Needs make.
             radius: Miles around the ZIP: 10, 25, 50, 75, 100, 200, 300, 400, 500, 0 (0 = nationwide). KBB's default otherwise (location.radius_miles).
-            page: Page (default 1, at most 100).
+            page: Page (default 1). KBB shows the first 300 listings of a search: 12 pages of 25, or 3 of 100. A later page is a 400.
             page_size: Listings a page: 25 (default) or 100.
             sort: relevance (default), price_asc, mileage_asc, year_desc (newest model year).
             year_min: Earliest model year.
@@ -29027,7 +29027,7 @@ class _AsyncGoodreadsNamespace:
         isbn: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """One book on Goodreads (goodreads.com, Amazon's book community) by id, link or ISBN: requested, book_id, work_id, url, title, title_complete, original_title, description, cover_url, author, authors [{author_id, name, role, url, goodreads_author}], author_profile {bio, photo_url, works_count, followers}, rating, ratings_count, rating_distribution {5..1}, reviews_count, review_languages [{language, count}], genres [{name, slug, url}], series [{series_id, title, position, url}], format, pages, publisher, published, first_published, language, isbn, isbn13, asin, awards [{name, category, designation (winner, nominee), year, url}], places, characters, kindle {price, currency (USD), price_text, kindle_unlimited, prime_reading} (as Goodreads shows it), quotes_count, questions_count, discussions_count, editions_url, reviews_total, reviews_shown, reviews (the first 30, popular order) [{review_id, rating (1-5; null when the reader gave no stars), created_at, updated_at, text (plain text), spoiler, recommend_for, likes, comments}]. Reviewer names, avatars and profile links are never returned (profile links are cut out of review text). An unknown id or ISBN is a charged 404. Scavio fetches the public Goodreads page on request. Goodreads retired its official API (no new developer keys since 2020). 1 credit per call. Failed calls are not charged; a not-found is charged.
+        """One book on Goodreads (goodreads.com, Amazon's book community) by id, link or ISBN: requested, book_id, work_id, url, title, title_complete, original_title, description, cover_url, author, authors [{author_id, name, role, url, goodreads_author}], author_profile {bio, photo_url, works_count, followers}, rating, ratings_count, rating_distribution {5..1}, reviews_count, review_languages [{language, count}], genres [{name, slug, url}], series [{series_id, title, position, url}], format, pages, publisher, published, first_published, language, isbn, isbn13, asin, awards [{name, category, designation (winner, nominee), year, url}], places, characters, kindle {price, currency (USD), price_text, kindle_unlimited, prime_reading} (as Goodreads shows it), quotes_count, questions_count, discussions_count, editions_url, reviews_total, reviews_shown, reviews (the first 30, popular order) [{review_id, rating (up to 5, with half and quarter stars such as 4.25; null when the reader gave no stars), created_at, updated_at, text (plain text), spoiler, recommend_for, likes, comments}]. Reviewer names, avatars and profile links are never returned (profile links are cut out of review text). An unknown id or ISBN is a charged 404. Scavio fetches the public Goodreads page on request. Goodreads retired its official API (no new developer keys since 2020). 1 credit per call. Failed calls are not charged; a not-found is charged.
 
         Costs 1 credit. Returns the API response as a dict.
 
@@ -29051,7 +29051,7 @@ class _AsyncGoodreadsNamespace:
         pages: Optional[int] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Reader reviews of one book on Goodreads (goodreads.com, Amazon's book community), 30 per page, with Goodreads' own sort (popular, newest, oldest), star filter, language filter and this-edition filter: book {book_id, work_id, title, author, url}, sort, stars, language, edition_only, pages_requested, pages_read, page_size, total (as Goodreads counts the view), has_more, count, reviews [{review_id, rating (1-5; null when the reader gave no stars), created_at, updated_at, text (plain text), spoiler, recommend_for, likes, comments}]. The default view (popular, page 1, no filter) also returns rating, ratings_count, rating_distribution and review_languages. Reviewer names, avatars and profile links are never returned (profile links are cut out of review text). Up to 4 pages (120 reviews) of one view per call: Goodreads has no jump to a deeper page. Sorted, filtered or multi-page views open the review page and read what it shows: slower (typically 15-60 s, up to about 2 minutes; set a client timeout of at least 150 s). Scavio fetches the public Goodreads page on request. Goodreads retired its official API (no new developer keys since 2020). 1 credit per call. Failed calls are not charged; a not-found is charged.
+        """Reader reviews of one book on Goodreads (goodreads.com, Amazon's book community), 30 per page, with Goodreads' own sort (popular, newest, oldest), star filter, language filter and this-edition filter: book {book_id, work_id, title, author, url}, sort, stars, language, edition_only, pages_requested, pages_read, page_size, total (as Goodreads counts the view), has_more, count, reviews [{review_id, rating (up to 5, with half and quarter stars such as 4.25; null when the reader gave no stars), created_at, updated_at, text (plain text), spoiler, recommend_for, likes, comments}]. The default view (popular, page 1, no filter) also returns rating, ratings_count, rating_distribution and review_languages. Reviewer names, avatars and profile links are never returned (profile links are cut out of review text). Up to 4 pages (120 reviews) of one view per call: Goodreads has no jump to a deeper page. Sorted, filtered or multi-page views open the review page and read what it shows: slower (typically 15-60 s, up to about 2 minutes; set a client timeout of at least 150 s). Scavio fetches the public Goodreads page on request. Goodreads retired its official API (no new developer keys since 2020). 1 credit per call. Failed calls are not charged; a not-found is charged.
 
         Costs 1 credit. Returns the API response as a dict.
 
@@ -29149,7 +29149,7 @@ class _AsyncGoodreadsNamespace:
         page: Optional[int] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Every edition of one work on Goodreads (goodreads.com, Amazon's book community), 10 per page, with Goodreads' six sorts: work_id, title, author, first_published, book_url, sort, page, page_size, total, has_more, count, editions [{book_id, title, url, cover_url, published, publisher, format, edition, pages, isbn13, isbn10, asin, language, authors, rating, ratings_count}]. 1 credit per call. Failed calls are not charged; a not-found is charged.
+        """Every edition of one work on Goodreads (goodreads.com, Amazon's book community), up to 100 per page, with Goodreads' six sorts: work_id, title, author, first_published, book_url, sort, page, page_size, total, has_more, count, editions [{book_id, title, url, cover_url, published, publisher, format, edition, pages, isbn13, isbn10, asin, language, authors, rating, ratings_count}]. 1 credit per call. Failed calls are not charged; a not-found is charged.
 
         Costs 1 credit. Returns the API response as a dict.
 
@@ -29353,7 +29353,7 @@ class _AsyncExpediaNamespace:
         market: Optional[Literal["us", "es-us", "zh-us", "en-gb", "en-ie", "en-ca", "fr-ca", "en-au", "en-nz", "de-de", "de-at", "de-ch", "fr-ch", "fr-fr", "nl-be", "fr-be", "nl-nl", "it-it", "es-es", "da-dk", "sv-se", "no-no", "fi-fi", "es-mx", "pt-br", "es-ar", "es-cl", "es-co", "es-pe", "es-cr", "en-eg", "ja-jp", "en-jp", "ko-kr", "en-kr", "zh-tw", "zh-hk", "en-hk", "zh-hans-hk", "en-sg", "en-my", "en-ph", "id-id", "en-id", "th-th", "en-th", "vi-vn", "en-in", "en-ae", "ar-ae", "ar-sa"]] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Expedia's price calendar for one property: the price Expedia shows for each day from today to about 10 months ahead (up to 302 days), labelled by Expedia "Lowest prices in the past 24 hours": market, language, currency, property_id, name, check_in, check_out, adults, label (Expedia's wording in the market's language), label_en, begin, end, count, days_with_price, days [{date, price, price_display}] (price null on days Expedia shows none), notes. check_in and check_out open the page; the calendar spans Expedia's own window. Send path from search where you can (some market sites answer a page opened from the id alone without its calendar: tried again, then an unbilled 502). An unknown property is a charged 404. 2 credits. Can take up to about 4 minutes when Expedia answers slowly: set a client timeout of at least 250 s. Billed on what the request actually costs: credits_used reports it (2 credits for most pages, 1 on some New Zealand, Korea and Indonesia pages). Failed calls and another market's page are not charged; a not-found is charged.
+        """Expedia's price calendar for one property: the price Expedia shows for each day from today to about 8 to 10 months ahead (up to 302 days), labelled by Expedia "Lowest prices in the past 24 hours": market, language, currency, property_id, name, check_in, check_out, adults, label (Expedia's wording in the market's language), label_en, begin, end, count, days_with_price, days [{date, price, price_display}] (price null on days Expedia shows none), notes. check_in and check_out open the page; the calendar spans Expedia's own window. Send path from search where you can (some market sites answer a page opened from the id alone without its calendar: tried again, then an unbilled 502). An unknown property is a charged 404. 2 credits. Can take up to about 4 minutes when Expedia answers slowly: set a client timeout of at least 250 s. Billed on what the request actually costs: credits_used reports it (2 credits for most pages, 1 on some New Zealand, Korea and Indonesia pages). Failed calls and another market's page are not charged; a not-found is charged.
 
         Costs 2 credits, billed on actual cost (1 on some New Zealand, Korea and Indonesia
         pages); another market's page and failed calls are not charged. credits_used in the
@@ -34299,7 +34299,7 @@ class _AsyncReclameaquiNamespace:
         page_size: Optional[Literal[5, 10]] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """One company's complaints on Reclame Aqui (reclameaqui.com.br, Brazil's company complaint and reputation site), newest first (the site has no other order), with the site's tabs (status), category / product / problem filters, Black Friday purchases and a keyword inside the company. 5 or 10 per page, up to 51 pages of 10 per filter combination, with the exact total: company_id, shortname, company_name, status, category, product, problem, black_friday, query, sort (newest), page, page_size, total, total_pages, reachable_pages, count, complaints [position, id, legacy_id, title, excerpt (the site's short excerpt), url, status (unanswered, answered, resolved, not_resolved), site_status, solved, evaluated, score (0-10, once evaluated), would_deal_again, evaluation (the consumer's closing words), created, modified, first_answer_at, interaction_count, category {id, name}, product {id, name}, problem {id, name}, other_product, other_problem, special (blackfriday, ...), state, company {id, shortname, name}, frozen, in_moderation], filters {categories, products, problems [{id, name, complaints}]} (send the ids back as filters), note. Consumer names, emails, IPs, user ids, phones and cities are never returned (the consumer's state is); the consumer's name in a company's greeting is replaced with [nome]. Every answer carries note: text is as the consumer published it; Scavio removes names it can detect. Every answer carries site, host, country (br) and language (pt-BR); text is in Portuguese as published. 1 credit by company_id, 2 by shortname (the id is looked up first). A not-found is charged; refused inputs and failed calls are not.
+        """One company's complaints on Reclame Aqui (reclameaqui.com.br, Brazil's company complaint and reputation site), newest first (the site has no other order), with the site's tabs (status), category / product / problem filters, Black Friday purchases and a keyword inside the company. 5 or 10 per page, up to 51 pages of 10 per filter combination, with the exact total: company_id, shortname, company_name, status, category, product, problem, black_friday, query, sort (newest), page, page_size, total, total_pages, reachable_pages, count, complaints [position, id, legacy_id, title, excerpt (the site's short excerpt), url, status (unanswered, answered, resolved, not_resolved), site_status, solved, evaluated, score (0-10, once evaluated), would_deal_again, evaluation (the consumer's closing words), created, modified, first_answer_at, interaction_count, category {id, name}, product {id, name}, problem {id, name}, other_product, other_problem, special (blackfriday, ...), state, company {id, shortname, name}, frozen, in_moderation], filters {categories, products, problems [{id, name, complaints}]} (send the ids back as filters), note. Consumer names, emails, IPs, user ids, phones and cities are never returned (the consumer's state is); the consumer's name in a company's greeting, and the name of the employee who signs or introduces the answer, are replaced with [nome]. Every answer carries note: text is as the consumer published it; Scavio removes names it can detect. Every answer carries site, host, country (br) and language (pt-BR); text is in Portuguese as published. 1 credit by company_id, 2 by shortname (the id is looked up first). A not-found is charged; refused inputs and failed calls are not.
 
         Costs 1 credit by company_id; 2 by shortname (the company id is looked up first; 3 when
         the company page is read too). credits_used in the response is the exact charge. Returns
@@ -34328,7 +34328,7 @@ class _AsyncReclameaquiNamespace:
         complaint_id: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """One complaint on Reclame Aqui (reclameaqui.com.br, Brazil's company complaint and reputation site) with its whole thread. By url, or company with complaint_id: id, legacy_id, title, text, url, status, site_status, solved, evaluated, score, would_deal_again, created, category {id, name}, problem {id, name}, product {name}, special, state, company {id, shortname, name, url}, segment_ranking, interaction_count, interactions [{position, id, type (company_answer, consumer_reply, company_reply, final_evaluation), site_type, author (company or consumer), created, text}], names_masked, similar [{id, title, url, created, status}], note. Consumer names, emails, IPs, user ids, phones and cities are never returned (the consumer's state is); the consumer's name in a company's greeting is replaced with [nome]. Every answer carries note: text is as the consumer published it; Scavio removes names it can detect. Every answer carries site, host, country (br) and language (pt-BR); text is in Portuguese as published. An unknown complaint is a charged 404. 1 credit. A not-found is charged; refused inputs and failed calls are not.
+        """One complaint on Reclame Aqui (reclameaqui.com.br, Brazil's company complaint and reputation site) with its whole thread. By url, or company with complaint_id: id, legacy_id, title, text, url, status, site_status, solved, evaluated, score, would_deal_again, created, category {id, name}, problem {id, name}, product {name}, special, state, company {id, shortname, name, url}, segment_ranking, interaction_count, interactions [{position, id, type (company_answer, consumer_reply, company_reply, final_evaluation), site_type, author (company or consumer), created, text}], names_masked, similar [{id, title, url, created, status}], note. Consumer names, emails, IPs, user ids, phones and cities are never returned (the consumer's state is); the consumer's name in a company's greeting, and the name of the employee who signs or introduces the answer, are replaced with [nome]. Every answer carries note: text is as the consumer published it; Scavio removes names it can detect. Every answer carries site, host, country (br) and language (pt-BR); text is in Portuguese as published. An unknown complaint is a charged 404. 1 credit. A not-found is charged; refused inputs and failed calls are not.
 
         Costs 1 credit. Returns the API response as a dict.
 
@@ -34348,7 +34348,7 @@ class _AsyncReclameaquiNamespace:
         page_size: Optional[Literal[5, 10]] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Complaints across every company on Reclame Aqui (reclameaqui.com.br, Brazil's company complaint and reputation site) that match some words, 5 or 10 per page, up to 51 pages of 10: query, page, page_size, total, total_pages, reachable_pages, count, complaints [position, id, legacy_id, title, excerpt (the site's short excerpt), url, status (unanswered, answered, resolved, not_resolved), site_status, solved, evaluated, score (0-10, once evaluated), would_deal_again, evaluation (the consumer's closing words), created, modified, first_answer_at, interaction_count, category {id, name}, product {id, name}, problem {id, name}, other_product, other_problem, special (blackfriday, ...), state, company {id, shortname, name}, frozen, in_moderation], companies [{id, shortname, name, complaints}] (the companies the matches are about), note. Consumer names, emails, IPs, user ids, phones and cities are never returned (the consumer's state is); the consumer's name in a company's greeting is replaced with [nome]. Every answer carries note: text is as the consumer published it; Scavio removes names it can detect. Every answer carries site, host, country (br) and language (pt-BR); text is in Portuguese as published. 1 credit. A not-found is charged; refused inputs and failed calls are not.
+        """Complaints across every company on Reclame Aqui (reclameaqui.com.br, Brazil's company complaint and reputation site) that match some words, 5 or 10 per page, up to 51 pages of 10: query, page, page_size, total, total_pages, reachable_pages, count, complaints [position, id, legacy_id, title, excerpt (the site's short excerpt), url, status (unanswered, answered, resolved, not_resolved), site_status, solved, evaluated, score (0-10, once evaluated), would_deal_again, evaluation (the consumer's closing words), created, modified, first_answer_at, interaction_count, category {id, name}, product {id, name}, problem {id, name}, other_product, other_problem, special (blackfriday, ...), state, company {id, shortname, name}, frozen, in_moderation], companies [{id, shortname, name, complaints}] (the companies the matches are about), note. Consumer names, emails, IPs, user ids, phones and cities are never returned (the consumer's state is); the consumer's name in a company's greeting, and the name of the employee who signs or introduces the answer, are replaced with [nome]. Every answer carries note: text is as the consumer published it; Scavio removes names it can detect. Every answer carries site, host, country (br) and language (pt-BR); text is in Portuguese as published. 1 credit. A not-found is charged; refused inputs and failed calls are not.
 
         Costs 1 credit. Returns the API response as a dict.
 
@@ -34582,7 +34582,7 @@ class _AsyncLeroymerlinNamespace:
         rating: Optional[int] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """One page of a product's reviews and its rating summary. Brazil (6 a page, most helpful first): site, country, language, currency, product_id, average_rating, total_reviews, rating_distribution, page, total_pages, count, reviews [{id, rating, title, text, date, recommended, helpful_count, not_helpful_count, photos}]. Italy, Portugal, Poland, Romania (8 a page, 4 sorts, a star filter; not available for Spain and France): site, country, language, currency, product_id, sort, rating, average_rating, total_reviews, rating_distribution, page, total_pages, count, reviews [{id, rating, title, text, translated_title, translated_text, date_text, recommended, verified_purchase, badge, experience, usage, helpful_count, not_helpful_count, syndicated, source_site}]. Reviewer names are never returned. Billed on what the request spent in its market (credits_used): Brazil 1; Italy 1 (product and category pages 2); Romania 1; Spain, Portugal and Poland 2; France 5. Refused inputs and failed calls are not charged; a not-found is charged.
+        """One page of a product's reviews and its rating summary. Brazil (6 a page, most helpful first): site, country, language, currency, product_id, average_rating, total_reviews, rating_distribution, page, total_pages, count, reviews [{id, rating, title, text, date, recommended, helpful_count, not_helpful_count, photos}]. Italy, Spain, Portugal, Poland, Romania, France (8 a page, 4 sorts, a star filter): site, country, language, currency, product_id, sort, rating, average_rating, total_reviews, rating_distribution, page, total_pages, count, reviews [{id, rating, title, text, translated_title, translated_text, date_text, recommended, verified_purchase, badge, experience, usage, helpful_count, not_helpful_count, syndicated, source_site}]. Reviewer names are never returned. Billed on what the request spent in its market (credits_used): Brazil 1; Italy 1 (product and category pages 2); Romania 1; Spain, Portugal and Poland 2; France 5. Refused inputs and failed calls are not charged; a not-found is charged.
 
         Billed on what the request spent in its market: 1 credit in Brazil, Italy and Romania; 2
         in Spain, Portugal and Poland; 5 in France. credits_used in the response is the exact
@@ -56855,7 +56855,7 @@ class _AsyncAdsNamespace:
         Costs 11 credits. Returns the API response as a dict.
 
         Args:
-            brand: Brand to profile across every ad library (e.g. "Nike").
+            brand: Brand to profile across every ad library, or its website (nike.com). With a website, Google returns every ad that points to it, from any advertiser; the other libraries are searched by the name in it (e.g. "Nike").
             platforms: Which ad libraries to query. Defaults to all four. Each platform that answers is billed its own rate (meta 1, tiktok 1, google 1-2, linkedin 6); platforms that error are not billed (e.g. ["meta", "tiktok", "linkedin", "google"]).
             country: ISO2 country: Meta ad-library locale, LinkedIn country filter, Google region. Defaults to US (e.g. "US").
             limit: Max ads kept per platform in the merged result (default 30, max 100).
@@ -57485,7 +57485,7 @@ class _AsyncFacebookNamespace:
         url: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A public event: name, description, start and end time, location, host, going and interested counts, and cover photo. Accepts an event URL or event id.
+        """A public event: name, description, start and end time, location, host, going, interested and responded counts where Facebook shows them, and cover photo. Accepts an event URL or event id.
 
         Costs 1 credit. Returns the API response as a dict.
 
@@ -57515,7 +57515,7 @@ class _AsyncFacebookNamespace:
         url: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """The top posts in a public group: author, text, timestamp, reactions, comment and share counts, media and permalink. Returns the current top posts, not the full feed. Accepts a group URL or group id.
+        """The first post or posts a public group shows: author, text, timestamp, reactions, comment and share counts, media and permalink. Often one post, not the full feed. Accepts a group URL or group id.
 
         Costs 1 credit. Returns the API response as a dict.
 
@@ -57545,7 +57545,7 @@ class _AsyncFacebookNamespace:
         url: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Full detail for one post: author, text, timestamp, reaction total and breakdown by type, comment and share counts, top visible comments, media (image or downloadable video), and permalink. Accepts a post permalink URL.
+        """Full detail for one post: author, text, timestamp, reaction total and breakdown by type, comment and share counts, top visible comments, media (image or downloadable video), and permalink. Accepts a post, reel or video URL.
 
         Costs 1 credit. Returns the API response as a dict.
 
@@ -57560,7 +57560,7 @@ class _AsyncFacebookNamespace:
         url: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """The top visible comments on a post: comment id, author, text, reaction count and time. Returns the top comments, not the full comment thread or nested replies.
+        """The top visible comments on a post: comment id, author, text, reaction count and time. Returns the first comments Facebook shows (about 10 on a post, 2 on a video) with the total, not the full thread or nested replies.
 
         Costs 1 credit. Returns the API response as a dict.
 
@@ -57605,7 +57605,7 @@ class _AsyncFacebookNamespace:
         url: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """The most recent top posts on a page: text, timestamp, reaction total and breakdown by type, comment and share counts, attached media and permalink. Returns the current top posts, not the full historical feed.
+        """The post Facebook shows first on a page (the pinned one, else the newest): text, timestamp, reaction total and breakdown by type, comment and share counts, attached media and permalink. Usually one post, sometimes a few; there are no further pages. For recent videos use profile_reels.
 
         Costs 1 credit. Returns the API response as a dict.
 
@@ -57620,7 +57620,7 @@ class _AsyncFacebookNamespace:
         url: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A page's reels: id, url, downloadable video URLs, thumbnail, duration, play count and owner id. Returns roughly a dozen reels in one call.
+        """A page's reels: id, url, downloadable video URLs, thumbnail, duration, play count and owner id. Returns about 10 reels in one call, without dates. Some pages show none to visitors: that is an unbilled 404.
 
         Costs 1 credit. Returns the API response as a dict.
 
@@ -57894,13 +57894,13 @@ class _AsyncGithubNamespace:
         depth: Optional[Literal["quick", "default", "deep"]] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A user's public-activity velocity: event counts, active days, events/week and most-active repo over the last 90 days.
+        """A user's public-activity velocity: event counts, active days, events/week and most-active repo over the last 30 days.
 
         Costs 10 credits. Returns the API response as a dict.
 
         Args:
             handle: GitHub username, @handle, or a github.com/<user> URL (e.g. "torvalds").
-            depth: quick = 1 page of events, default/deep = up to 3 (GitHub caps the public feed at 300 events / 90 days).
+            depth: quick = 1 page of events, default/deep = up to 3 (GitHub caps the public feed at 300 events / 30 days).
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("github_user_profile-velocity", {"handle": handle, "depth": depth}, extra)
@@ -57941,7 +57941,7 @@ class _AsyncPinterestNamespace:
         Costs 1 credit. Returns the API response as a dict.
 
         Args:
-            pin: Pin URL on any Pinterest domain, a bare numeric pin id, or a pin.it share link (e.g. "https://www.pinterest.com/pin/104779128829676115/").
+            pin: Pin URL on any Pinterest domain, a bare numeric pin id, or a pin.it share link. Temporary ids that start with e1_, which Pinterest now shows in search and board results, cannot be looked up (e.g. "https://www.pinterest.com/pin/104779128829676115/").
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("pinterest_pin", {"pin": pin}, extra)
@@ -58675,7 +58675,7 @@ class _AsyncBehanceNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Designers, studios and other creatives that match a keyword (a name or a field of work), 20 a page, with location, company, social links, and follower, appreciation and view counts. Finds people, not projects. 1 credit; nothing found and failed calls are free.
+        """Designers, studios and other creatives that match a keyword (a name or a field of work), 20 a page and up to 100, with location, company, social links, and follower, appreciation and view counts. Finds people, not projects. 1 credit; nothing found and failed calls are free.
 
         Costs 1 credit. Returns the API response as a dict.
 
@@ -58783,7 +58783,7 @@ class _AsyncBlueskyNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """An account's posts and reposts, newest first, 20 a page, with like, repost, reply, quote and bookmark counts. 1 credit; nothing found and failed calls are free.
+        """An account's own posts, newest first, 20 a page, without its reposts, with like, repost, reply, quote and bookmark counts. 1 credit; nothing found and failed calls are free.
 
         Costs 1 credit. Returns the API response as a dict.
 
@@ -58875,7 +58875,7 @@ class _AsyncDeviantArtNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """The works in an artist's gallery, 30 a page. 1 credit; nothing found and failed calls are free.
+        """The newest works in an artist's gallery, 30 a page and up to 100. 1 credit; nothing found and failed calls are free.
 
         Costs 1 credit. Returns the API response as a dict.
 
@@ -59015,12 +59015,12 @@ class _AsyncDoubanNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """An official Douban chart or list in order, 20 a page: the Top 250 movies, movies in theaters, popular movies and series, bestselling and new books, popular albums. 6 credits; nothing found and failed calls are free.
+        """An official Douban chart or list in order, 20 a page: the Top 250 movies, movies in theaters, popular movies and series, bestselling and nonfiction books, popular albums. 6 credits; nothing found and failed calls are free.
 
         Costs 6 credits. Returns the API response as a dict.
 
         Args:
-            chart: movie_top250 (Top 250 movies), movie_showing (in theaters), movie_hot_gaia (popular movies), tv_hot (popular series), book_bestseller (bestselling books), book_nonfiction (new nonfiction), music_single (popular music) (e.g. "movie_top250").
+            chart: movie_top250 (Top 250 movies), movie_showing (in theaters), movie_hot_gaia (popular movies), tv_hot (popular series), book_bestseller (bestselling books), book_nonfiction (popular nonfiction), music_single (popular music) (e.g. "movie_top250").
             cursor: next_cursor from the previous response, sent with the same parameters within 24 hours
             extra: Additional wire parameters passed through verbatim.
         """
@@ -59173,13 +59173,13 @@ class _AsyncDribbbleNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Shots (design works) that match a keyword, 24 a page, with image, tags, views, likes and the designer. 1 credit; nothing found and failed calls are free.
+        """Shots (design works) that match a keyword, 24 a page and up to 72, with image, tags, views, likes and the designer. 1 credit; nothing found and failed calls are free.
 
         Costs 1 credit. Returns the API response as a dict.
 
         Args:
             keyword: Keyword (e.g. "dashboard").
-            sort: Order of the shots
+            sort: Accepted, but has no effect on the results.
             cursor: next_cursor from the previous response, sent with the same parameters within 24 hours
             extra: Additional wire parameters passed through verbatim.
         """
@@ -59303,7 +59303,7 @@ class _AsyncHackerNewsNamespace:
         self,
         **extra: Any,
     ) -> dict[str, Any]:
-        """The stories on the Hacker News front page now, up to 30, in the order of the page. 4 credits; nothing found and failed calls are free.
+        """The stories on the Hacker News front page now, up to 30, most points first. 4 credits; nothing found and failed calls are free.
 
         Costs 4 credits. Returns the API response as a dict.
 
@@ -59736,7 +59736,7 @@ class _AsyncMastodonNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """An account's posts, newest first, 20 a page, with like, reblog and reply counts. Reblogs of other accounts are marked is_reblog and carry no text or counts. 1 credit; nothing found and failed calls are free.
+        """An account's newest posts, up to 20 a page, with like, reblog and reply counts. Replies and reblogs can be missing, and the list can end early for accounts that post many of them. A reblog is marked is_reblog and carries no text or counts. 1 credit; nothing found and failed calls are free.
 
         Costs 1 credit. Returns the API response as a dict.
 
@@ -59805,7 +59805,7 @@ class _AsyncMediumNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Stories of a Medium publication, newest first, 10 a page, with text, tags, clap and response counts and reading time. Member-only stories can be cut to the public preview. 1 credit; nothing found and failed calls are free.
+        """Stories of a Medium publication, newest first, 10 a page, with text, tags, clap and response counts and reading time. A list ends at the newest 25. The first page has each story's full text, later pages an opening line: send their url to post for the rest. Member-only stories can be cut to the public preview. 1 credit; nothing found and failed calls are free.
 
         Costs 1 credit. Returns the API response as a dict.
 
@@ -59841,7 +59841,7 @@ class _AsyncMediumNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """The latest stories under a Medium tag, 10 a page, with text, tags, clap and response counts and reading time. Stories come in every language. 1 credit; nothing found and failed calls are free.
+        """The latest 25 stories under a Medium tag, 10 a page, with text, tags, clap and response counts and reading time. Stories come in every language. 1 credit; nothing found and failed calls are free.
 
         Costs 1 credit. Returns the API response as a dict.
 
@@ -59859,7 +59859,7 @@ class _AsyncMediumNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """An author's stories, newest first, 10 a page, with text, tags, clap and response counts and reading time. Member-only stories can be cut to the public preview. 1 credit; nothing found and failed calls are free.
+        """An author's stories, newest first, 10 a page, with text, tags, clap and response counts and reading time. A list ends at the newest 25. The first page has each story's full text, later pages an opening line: send their url to post for the rest. Member-only stories can be cut to the public preview. 1 credit; nothing found and failed calls are free.
 
         Costs 1 credit. Returns the API response as a dict.
 
@@ -59883,7 +59883,7 @@ class _AsyncNextdoorNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """The neighborhoods of a city on Nextdoor with their page links, in alphabetical order, 25 a page. 1 credit; nothing found and failed calls are free.
+        """The first 50 neighborhoods of a city on Nextdoor with their page links, in alphabetical order, 25 a page. 1 credit; nothing found and failed calls are free.
 
         Costs 1 credit. Returns the API response as a dict.
 
@@ -60043,7 +60043,7 @@ class _AsyncPatreonNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A creator's posts, newest first, 20 a page: title, type, like and comment counts, date and link. The body of paid posts is not included. 1 credit; nothing found and failed calls are free.
+        """A creator's posts, newest first, 20 a page: title, type, like and comment counts, date and link. The list ends at the newest 50 posts. The body of a post is not included, open or paid. 1 credit; nothing found and failed calls are free.
 
         Costs 1 credit. Returns the API response as a dict.
 
@@ -60111,7 +60111,7 @@ class _AsyncProductHuntNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Products launching on Product Hunt today, 20 a page, in the site's order: name, tagline and link. Votes are not included. 1 credit; nothing found and failed calls are free.
+        """Products launching on Product Hunt today, 20 a page: name, tagline and link. Votes are not included, and the order is not the ranking. 1 credit; nothing found and failed calls are free.
 
         Costs 1 credit. Returns the API response as a dict.
 
@@ -60946,7 +60946,7 @@ class _AsyncTumblrNamespace:
 
         Args:
             tag: Tag, with or without # (e.g. "nasa").
-            post_type: Only posts of this type; a page then holds fewer posts. All types when left out.
+            post_type: Keep only posts of this type. Each page of 20 is filtered, so it holds fewer posts, sometimes none: follow next_cursor. All types when left out.
             cursor: next_cursor from the previous response, sent with the same parameters within 24 hours
             extra: Additional wire parameters passed through verbatim.
         """
@@ -60966,7 +60966,7 @@ class _AsyncTumblrNamespace:
 
         Args:
             username: Blog name, or a blog link such as https://nasa.tumblr.com (e.g. "nasa").
-            post_type: Only posts of this type; a page then holds fewer posts. All types when left out.
+            post_type: Keep only posts of this type. Each page of 20 is filtered, so it holds fewer posts, sometimes none: follow next_cursor. All types when left out.
             cursor: next_cursor from the previous response, sent with the same parameters within 24 hours
             extra: Additional wire parameters passed through verbatim.
         """
@@ -61367,7 +61367,7 @@ class _AsyncXiaohongshuNamespace:
         url: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """The video file of a video note, with its length and size. 4 credits; nothing found and failed calls are free.
+        """A link to the video file of a video note, with its length. 4 credits; nothing found and failed calls are free.
 
         Costs 4 credits. Returns the API response as a dict.
 
@@ -61406,7 +61406,7 @@ class _AsyncXiaohongshuNamespace:
 
         Args:
             product_id: Product id from search/products, or a product link (e.g. "67f24b49ee8f09000139bcd8").
-            sort: Sort.
+            sort: Accepted, but has no effect on the results.
             cursor: next_cursor from the previous response, sent with the same parameters within 24 hours
             extra: Additional wire parameters passed through verbatim.
         """
@@ -61526,7 +61526,7 @@ class _AsyncXiaohongshuNamespace:
         self,
         **extra: Any,
     ) -> dict[str, Any]:
-        """The Xiaohongshu hot search list: usually 20 terms in rank order, with the heat figure the site shows. Refreshed about once an hour. 4 credits; nothing found and failed calls are free.
+        """The Xiaohongshu hot search list: usually 20 terms in rank order, with the heat figure the site shows. The list can stay the same for a day. 4 credits; nothing found and failed calls are free.
 
         Costs 4 credits. Returns the API response as a dict.
 
@@ -61617,7 +61617,7 @@ class _AsyncZhihuNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Articles Zhihu recommends under an article, up to 12 a page, with text and like counts. 1 credit; nothing found and failed calls are free.
+        """Articles Zhihu recommends under an article, up to 12 a page, with an excerpt and like counts. 1 credit; nothing found and failed calls are free.
 
         Costs 1 credit. Returns the API response as a dict.
 
@@ -61820,7 +61820,7 @@ class _AsyncZhihuNamespace:
         Args:
             keyword: Keyword (e.g. "Python").
             content_type: Content type.
-            sort: Sort.
+            sort: most_liked sorts within each page, not across pages
             cursor: next_cursor from the previous response, sent with the same parameters within 24 hours
             extra: Additional wire parameters passed through verbatim.
         """
@@ -62005,7 +62005,7 @@ class _AsyncZhihuNamespace:
         username: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Up to 20 articles a Zhihu account has published, with text and like and comment counts. There are no further pages. 1 credit; nothing found and failed calls are free.
+        """Up to 20 articles a Zhihu account has published, with an excerpt and like and comment counts. There are no further pages. 1 credit; nothing found and failed calls are free.
 
         Costs 1 credit. Returns the API response as a dict.
 
