@@ -85921,7 +85921,7 @@ _WORLDMARKET_ENDPOINTS: tuple[Endpoint, ...] = (
             " is what the store charges now, price_max the top when a product spans a range, "
             "regular_price the struck price next to it, promo_price a further offer the store "
             "shows on top, null when there is none. Usually 5 to 20 s; allow 100 s. Failed calls "
-            "and refused inputs are free; a page the store no longer has is charged."
+            "and refused inputs are free; an empty list and a page the store no longer has are charged."
         ),
         params=(
             _req("query", "Search words, 1 to 100 characters."),
@@ -85943,7 +85943,7 @@ _WORLDMARKET_ENDPOINTS: tuple[Endpoint, ...] = (
             "product spans a range, regular_price the struck price next to it, promo_price a "
             "further offer the store shows on top, null when there is none. A top category such "
             "as c/rugs lists its subcategories and no products. Usually 5 to 20 s; allow 100 s. "
-            "Failed calls and refused inputs are free; a page the store no longer has is charged."
+            "Failed calls and refused inputs are free; an empty list and a page the store no longer has are charged."
         ),
         params=(
             _req("category", "A World Market category link, or its path as subcategories[].path or breadcrumb[].path gives it."),
@@ -85965,7 +85965,7 @@ _WORLDMARKET_ENDPOINTS: tuple[Endpoint, ...] = (
             "price is what the store charges now, price_max the top when a product spans a range,"
             " regular_price the struck price next to it, promo_price a further offer the store "
             "shows on top, null when there is none. Usually 5 to 20 s; allow 100 s. Failed calls "
-            "and refused inputs are free; a page the store no longer has is charged."
+            "and refused inputs are free; an empty list and a page the store no longer has are charged."
         ),
         params=(
             Param("url", "Optional[str]", positional=True, doc="A World Market product link. Send url or product_id."),
@@ -85992,8 +85992,8 @@ _SKECHERS_ENDPOINTS: tuple[Endpoint, ...] = (
             "charges now, price_max the top when a product spans a range, regular_price the "
             "struck price next to it, promo_price a further offer the store shows on top, null "
             "when there is none. Words that match nothing are answered with other products. "
-            "Usually 3 to 14 s; allow 100 s. Failed calls and refused inputs are free; a page the"
-            " store no longer has is charged."
+            "Usually 3 to 14 s; allow 100 s. Failed calls and refused inputs are free; an empty list and a page the"
+            " store no longer has are charged."
         ),
         params=(
             _req("query", "Search words, 1 to 100 characters."),
@@ -86014,8 +86014,8 @@ _SKECHERS_ENDPOINTS: tuple[Endpoint, ...] = (
             "store, prices in USD. price is what the store charges now, price_max the top when a "
             "product spans a range, regular_price the struck price next to it, promo_price a "
             "further offer the store shows on top, null when there is none. Usually 3 to 14 s; "
-            "allow 100 s. Failed calls and refused inputs are free; a page the store no longer "
-            "has is charged."
+            "allow 100 s. Failed calls and refused inputs are free; an empty list and a page the store no longer "
+            "has are charged."
         ),
         params=(
             _req("category", "A Skechers category link, or its path as subcategories[].path or breadcrumb[].path gives it."),
@@ -86038,7 +86038,7 @@ _SKECHERS_ENDPOINTS: tuple[Endpoint, ...] = (
             "regular_price the struck price next to it, promo_price a further offer the store "
             "shows on top, null when there is none. product_id is the style and its color "
             "(140876_NAT); variants are the sizes of that color. Usually 3 to 14 s; allow 100 s. "
-            "Failed calls and refused inputs are free; a page the store no longer has is charged."
+            "Failed calls and refused inputs are free; an empty list and a page the store no longer has are charged."
         ),
         params=(
             Param("url", "Optional[str]", positional=True, doc="A Skechers product link. Send url or product_id."),
@@ -86066,7 +86066,7 @@ _PANDORA_ENDPOINTS: tuple[Endpoint, ...] = (
             "to it, promo_price a further offer the store shows on top, null when there is none. "
             "colors are the metals offered. Words that match nothing are answered with other "
             "products. Usually 10 to 30 s; allow 100 s. Failed calls and refused inputs are free;"
-            " a page the store no longer has is charged."
+            " an empty list and a page the store no longer has are charged."
         ),
         params=(
             _req("query", "Search words, 1 to 100 characters."),
@@ -86088,7 +86088,7 @@ _PANDORA_ENDPOINTS: tuple[Endpoint, ...] = (
             "product spans a range, regular_price the struck price next to it, promo_price a "
             "further offer the store shows on top, null when there is none. colors are the metals"
             " offered. Usually 10 to 30 s; allow 100 s. Failed calls and refused inputs are free;"
-            " a page the store no longer has is charged."
+            " an empty list and a page the store no longer has are charged."
         ),
         params=(
             _req("category", "A Pandora category link, or its path as subcategories[].path or breadcrumb[].path gives it."),
@@ -86110,7 +86110,7 @@ _PANDORA_ENDPOINTS: tuple[Endpoint, ...] = (
             "what the store charges now, price_max the top when a product spans a range, "
             "regular_price the struck price next to it, promo_price a further offer the store "
             "shows on top, null when there is none. Usually 2 to 20 s; allow 100 s. Failed calls "
-            "and refused inputs are free; a page the store no longer has is charged."
+            "and refused inputs are free; an empty list and a page the store no longer has are charged."
         ),
         params=(
             Param("url", "Optional[str]", positional=True, doc="A Pandora product link. Send url or product_id."),
@@ -86138,7 +86138,7 @@ _BOSE_ENDPOINTS: tuple[Endpoint, ...] = (
             "struck price next to it, promo_price a further offer the store shows on top, null "
             "when there is none. A page can hold more products than the next, and a later page "
             "can repeat an accessory. total is given on page 1 only. Usually 3 to 27 s; allow 100"
-            " s. Failed calls and refused inputs are free; a page the store no longer has is "
+            " s. Failed calls and refused inputs are free; an empty list and a page the store no longer has are "
             "charged."
         ),
         params=(
@@ -86160,7 +86160,7 @@ _BOSE_ENDPOINTS: tuple[Endpoint, ...] = (
             "prices in USD. price is what the store charges now, price_max the top when a product"
             " spans a range, regular_price the struck price next to it, promo_price a further "
             "offer the store shows on top, null when there is none. Usually 3 to 27 s; allow 100 "
-            "s. Failed calls and refused inputs are free; a page the store no longer has is "
+            "s. Failed calls and refused inputs are free; an empty list and a page the store no longer has are "
             "charged."
         ),
         params=(
@@ -86183,8 +86183,8 @@ _BOSE_ENDPOINTS: tuple[Endpoint, ...] = (
             "what the store charges now, price_max the top when a product spans a range, "
             "regular_price the struck price next to it, promo_price a further offer the store "
             "shows on top, null when there is none. Only the color the page opens on carries a "
-            "price. Usually 3 to 27 s; allow 100 s. Failed calls and refused inputs are free; a "
-            "page the store no longer has is charged."
+            "price. Usually 3 to 27 s; allow 100 s. Failed calls and refused inputs are free; an empty list and a "
+            "page the store no longer has are charged."
         ),
         params=(
             Param("url", "Optional[str]", positional=True, doc="A Bose product link. Send url or product_id."),
@@ -86214,7 +86214,7 @@ _LANDSEND_ENDPOINTS: tuple[Endpoint, ...] = (
             "further page and no other order here, so use category to page and sort. Ratings and "
             "promo_price come from category and product only. Words that match nothing are "
             "answered with other products. Usually 13 to 30 s; allow 100 s. Failed calls and "
-            "refused inputs are free; a page the store no longer has is charged."
+            "refused inputs are free; an empty list and a page the store no longer has are charged."
         ),
         params=(
             _req("query", "Search words, 1 to 100 characters."),
@@ -86236,7 +86236,7 @@ _LANDSEND_ENDPOINTS: tuple[Endpoint, ...] = (
             "product spans a range, regular_price the struck price next to it, promo_price a "
             "further offer the store shows on top, null when there is none. promo_price is the "
             "price with the store's current promo code. Usually 10 to 60 s; allow 100 s. Failed "
-            "calls and refused inputs are free; a page the store no longer has is charged."
+            "calls and refused inputs are free; an empty list and a page the store no longer has are charged."
         ),
         params=(
             _req("category", "A Lands' End category link, or its path as subcategories[].path or breadcrumb[].path gives it."),
@@ -86259,8 +86259,8 @@ _LANDSEND_ENDPOINTS: tuple[Endpoint, ...] = (
             " regular_price the struck price next to it, promo_price a further offer the store "
             "shows on top, null when there is none. promo_price is the price with the store's "
             "current promo code. A product with nothing left to buy has no price and no variants."
-            " Usually 10 to 60 s; allow 100 s. Failed calls and refused inputs are free; a page "
-            "the store no longer has is charged."
+            " Usually 10 to 60 s; allow 100 s. Failed calls and refused inputs are free; an empty list and a page "
+            "the store no longer has are charged."
         ),
         params=(
             Param("url", "Optional[str]", positional=True, doc="A Lands' End product link. Send url or product_id."),
@@ -86288,8 +86288,8 @@ _NEIMANMARCUS_ENDPOINTS: tuple[Endpoint, ...] = (
             "regular_price the struck price next to it, promo_price a further offer the store "
             "shows on top, null when there is none. promo_price is the price during the promotion"
             " named in badges. The site shows no ratings, and misspelled words are corrected. "
-            "Usually 7 to 47 s; allow 100 s. Failed calls and refused inputs are free; a page the"
-            " store no longer has is charged."
+            "Usually 7 to 47 s; allow 100 s. Failed calls and refused inputs are free; an empty list and a page the"
+            " store no longer has are charged."
         ),
         params=(
             _req("query", "Search words, 1 to 100 characters."),
@@ -86311,8 +86311,8 @@ _NEIMANMARCUS_ENDPOINTS: tuple[Endpoint, ...] = (
             " product spans a range, regular_price the struck price next to it, promo_price a "
             "further offer the store shows on top, null when there is none. promo_price is the "
             "price during the promotion named in badges. The site shows no ratings. Usually 7 to "
-            "47 s; allow 100 s. Failed calls and refused inputs are free; a page the store no "
-            "longer has is charged."
+            "47 s; allow 100 s. Failed calls and refused inputs are free; an empty list and a page the store no "
+            "longer has are charged."
         ),
         params=(
             _req("category", "A Neiman Marcus category link, or its path as subcategories[].path or breadcrumb[].path gives it."),
@@ -86335,7 +86335,7 @@ _NEIMANMARCUS_ENDPOINTS: tuple[Endpoint, ...] = (
             " regular_price the struck price next to it, promo_price a further offer the store "
             "shows on top, null when there is none. promo_price is the price during a running "
             "promotion. The site shows no ratings. Usually 2 to 12 s; allow 100 s. Failed calls "
-            "and refused inputs are free; a page the store no longer has is charged."
+            "and refused inputs are free; an empty list and a page the store no longer has are charged."
         ),
         params=(
             Param("url", "Optional[str]", positional=True, doc="A Neiman Marcus product link. Send url or product_id."),
@@ -86362,7 +86362,7 @@ _RALPHLAUREN_ENDPOINTS: tuple[Endpoint, ...] = (
             "store charges now, price_max the top when a product spans a range, regular_price the"
             " struck price next to it, promo_price a further offer the store shows on top, null "
             "when there is none. Usually 7 to 31 s; allow 100 s. Failed calls and refused inputs "
-            "are free; a page the store no longer has is charged."
+            "are free; an empty list and a page the store no longer has are charged."
         ),
         params=(
             _req("query", "Search words, 1 to 100 characters."),
@@ -86384,7 +86384,7 @@ _RALPHLAUREN_ENDPOINTS: tuple[Endpoint, ...] = (
             "product spans a range, regular_price the struck price next to it, promo_price a "
             "further offer the store shows on top, null when there is none. relevance is the "
             "store's top sellers here. Usually 8 to 31 s; allow 100 s. Failed calls and refused "
-            "inputs are free; a page the store no longer has is charged."
+            "inputs are free; an empty list and a page the store no longer has are charged."
         ),
         params=(
             _req("category", "A Ralph Lauren category link, or its path as subcategories[].path or breadcrumb[].path gives it."),
@@ -86408,7 +86408,7 @@ _RALPHLAUREN_ENDPOINTS: tuple[Endpoint, ...] = (
             "shows on top, null when there is none. variants are the sizes of the color the page "
             "opens on; colors lists all of them. A collection's price is the range over its "
             "pieces, and a piece made to order has no price or variants. Usually 8 to 40 s; allow"
-            " 100 s. Failed calls and refused inputs are free; a page the store no longer has is "
+            " 100 s. Failed calls and refused inputs are free; an empty list and a page the store no longer has are "
             "charged."
         ),
         params=(
@@ -86437,7 +86437,7 @@ _COLUMBIA_ENDPOINTS: tuple[Endpoint, ...] = (
             "struck price next to it, promo_price a further offer the store shows on top, null "
             "when there is none. Returns the first 47 products of the chosen order: use sort_by "
             "or a category to reach others. Usually 3 to 24 s; allow 100 s. Failed calls and "
-            "refused inputs are free; a page the store no longer has is charged."
+            "refused inputs are free; an empty list and a page the store no longer has are charged."
         ),
         params=(
             _req("query", "Search words, 1 to 100 characters."),
@@ -86459,8 +86459,8 @@ _COLUMBIA_ENDPOINTS: tuple[Endpoint, ...] = (
             "product spans a range, regular_price the struck price next to it, promo_price a "
             "further offer the store shows on top, null when there is none. Returns the first 47 "
             "products of the chosen order: use sort_by or a subcategory to reach others. Usually "
-            "3 to 24 s; allow 100 s. Failed calls and refused inputs are free; a page the store "
-            "no longer has is charged."
+            "3 to 24 s; allow 100 s. Failed calls and refused inputs are free; an empty list and a page the store "
+            "no longer has are charged."
         ),
         params=(
             _req("category", "A Columbia category link, or its path as subcategories[].path or breadcrumb[].path gives it."),
@@ -86482,7 +86482,7 @@ _COLUMBIA_ENDPOINTS: tuple[Endpoint, ...] = (
             "what the store charges now, price_max the top when a product spans a range, "
             "regular_price the struck price next to it, promo_price a further offer the store "
             "shows on top, null when there is none. Usually 3 to 24 s; allow 100 s. Failed calls "
-            "and refused inputs are free; a page the store no longer has is charged."
+            "and refused inputs are free; an empty list and a page the store no longer has are charged."
         ),
         params=(
             Param("url", "Optional[str]", positional=True, doc="A Columbia product link. Send url or product_id."),
