@@ -53,6 +53,7 @@ from ._namespaces_sync import (
     _BookingNamespace,
     _BooksamillionNamespace,
     _BootsNamespace,
+    _BoseNamespace,
     _BoticarioNamespace,
     _BringatrailerNamespace,
     _BrotherNamespace,
@@ -80,6 +81,7 @@ from ._namespaces_sync import (
     _CoachNamespace,
     _CobasiNamespace,
     _ColesNamespace,
+    _ColumbiaNamespace,
     _CompaniesHouseNamespace,
     _CompanyNamespace,
     _CompassNamespace,
@@ -177,6 +179,7 @@ from ._namespaces_sync import (
     _KohlsNamespace,
     _KrogerNamespace,
     _KuaishouNamespace,
+    _LandsendNamespace,
     _LemmyNamespace,
     _LennarNamespace,
     _LenovoNamespace,
@@ -218,6 +221,7 @@ from ._namespaces_sync import (
     _MscNamespace,
     _MsiNamespace,
     _NaturaNamespace,
+    _NeimanmarcusNamespace,
     _NellisNamespace,
     _NetshoesNamespace,
     _NeweggNamespace,
@@ -238,6 +242,7 @@ from ._namespaces_sync import (
     _OverclockersNamespace,
     _OverstockNamespace,
     _PacsunNamespace,
+    _PandoraNamespace,
     _PartycityNamespace,
     _PatreonNamespace,
     _PcComponentesNamespace,
@@ -259,6 +264,7 @@ from ._namespaces_sync import (
     _QvcNamespace,
     _RackroomshoesNamespace,
     _RakutenNamespace,
+    _RalphlaurenNamespace,
     _RazerNamespace,
     _RdsaudeNamespace,
     _RealtorNamespace,
@@ -291,6 +297,7 @@ from ._namespaces_sync import (
     _ShoppersdrugmartNamespace,
     _SimilarwebNamespace,
     _SkatewarehouseNamespace,
+    _SkechersNamespace,
     _SnapchatNamespace,
     _SpacenkNamespace,
     _SparkfunNamespace,
@@ -366,6 +373,7 @@ from ._namespaces_sync import (
     _WilliamssonomaNamespace,
     _WoolworthsNamespace,
     _WootNamespace,
+    _WorldmarketNamespace,
     _XiaohongshuNamespace,
     _XNamespace,
     _YelpNamespace,
@@ -809,6 +817,14 @@ class ScavioClient:
         self.xiaohongshu = _XiaohongshuNamespace(self)
         self.zhihu = _ZhihuNamespace(self)
         self.temu = _TemuNamespace(self)
+        self.worldmarket = _WorldmarketNamespace(self)
+        self.skechers = _SkechersNamespace(self)
+        self.pandora = _PandoraNamespace(self)
+        self.bose = _BoseNamespace(self)
+        self.landsend = _LandsendNamespace(self)
+        self.neimanmarcus = _NeimanmarcusNamespace(self)
+        self.ralphlauren = _RalphlaurenNamespace(self)
+        self.columbia = _ColumbiaNamespace(self)
         self._extract = ExtractNamespace(self)
         # Every endpoint by name: search, describe, call, agent tools (_tools.py).
         self._tools = ToolsNamespace(self)

@@ -55,6 +55,7 @@ from ._namespaces_async import (
     _AsyncBookingNamespace,
     _AsyncBooksamillionNamespace,
     _AsyncBootsNamespace,
+    _AsyncBoseNamespace,
     _AsyncBoticarioNamespace,
     _AsyncBringatrailerNamespace,
     _AsyncBrotherNamespace,
@@ -82,6 +83,7 @@ from ._namespaces_async import (
     _AsyncCoachNamespace,
     _AsyncCobasiNamespace,
     _AsyncColesNamespace,
+    _AsyncColumbiaNamespace,
     _AsyncCompaniesHouseNamespace,
     _AsyncCompanyNamespace,
     _AsyncCompassNamespace,
@@ -179,6 +181,7 @@ from ._namespaces_async import (
     _AsyncKohlsNamespace,
     _AsyncKrogerNamespace,
     _AsyncKuaishouNamespace,
+    _AsyncLandsendNamespace,
     _AsyncLemmyNamespace,
     _AsyncLennarNamespace,
     _AsyncLenovoNamespace,
@@ -220,6 +223,7 @@ from ._namespaces_async import (
     _AsyncMscNamespace,
     _AsyncMsiNamespace,
     _AsyncNaturaNamespace,
+    _AsyncNeimanmarcusNamespace,
     _AsyncNellisNamespace,
     _AsyncNetshoesNamespace,
     _AsyncNeweggNamespace,
@@ -240,6 +244,7 @@ from ._namespaces_async import (
     _AsyncOverclockersNamespace,
     _AsyncOverstockNamespace,
     _AsyncPacsunNamespace,
+    _AsyncPandoraNamespace,
     _AsyncPartycityNamespace,
     _AsyncPatreonNamespace,
     _AsyncPcComponentesNamespace,
@@ -261,6 +266,7 @@ from ._namespaces_async import (
     _AsyncQvcNamespace,
     _AsyncRackroomshoesNamespace,
     _AsyncRakutenNamespace,
+    _AsyncRalphlaurenNamespace,
     _AsyncRazerNamespace,
     _AsyncRdsaudeNamespace,
     _AsyncRealtorNamespace,
@@ -293,6 +299,7 @@ from ._namespaces_async import (
     _AsyncShoppersdrugmartNamespace,
     _AsyncSimilarwebNamespace,
     _AsyncSkatewarehouseNamespace,
+    _AsyncSkechersNamespace,
     _AsyncSnapchatNamespace,
     _AsyncSpacenkNamespace,
     _AsyncSparkfunNamespace,
@@ -368,6 +375,7 @@ from ._namespaces_async import (
     _AsyncWilliamssonomaNamespace,
     _AsyncWoolworthsNamespace,
     _AsyncWootNamespace,
+    _AsyncWorldmarketNamespace,
     _AsyncXiaohongshuNamespace,
     _AsyncXNamespace,
     _AsyncYelpNamespace,
@@ -804,6 +812,14 @@ class AsyncScavioClient:
         self.xiaohongshu = _AsyncXiaohongshuNamespace(self)
         self.zhihu = _AsyncZhihuNamespace(self)
         self.temu = _AsyncTemuNamespace(self)
+        self.worldmarket = _AsyncWorldmarketNamespace(self)
+        self.skechers = _AsyncSkechersNamespace(self)
+        self.pandora = _AsyncPandoraNamespace(self)
+        self.bose = _AsyncBoseNamespace(self)
+        self.landsend = _AsyncLandsendNamespace(self)
+        self.neimanmarcus = _AsyncNeimanmarcusNamespace(self)
+        self.ralphlauren = _AsyncRalphlaurenNamespace(self)
+        self.columbia = _AsyncColumbiaNamespace(self)
         self._extract = AsyncExtractNamespace(self)
         # Every endpoint by name: search, describe, call, agent tools (_tools.py).
         self._tools = AsyncToolsNamespace(self)

@@ -85907,6 +85907,594 @@ _TEMU_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+# --- World Market: 3 endpoints, US store only. A product comes as url or as product_id. ---
+_WORLDMARKET_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="worldmarket_search",
+        namespace="worldmarket",
+        method="search",
+        http="POST",
+        path="/api/v1/worldmarket/search",
+        summary=(
+            "Search World Market (home decor, furniture, rugs, food and drink): a page of "
+            "products with prices and the total number of results. US store, prices in USD. price"
+            " is what the store charges now, price_max the top when a product spans a range, "
+            "regular_price the struck price next to it, promo_price a further offer the store "
+            "shows on top, null when there is none. Usually 5 to 20 s; allow 100 s. Failed calls "
+            "and refused inputs are free; a page the store no longer has is charged."
+        ),
+        params=(
+            _req("query", "Search words, 1 to 100 characters."),
+            _lit("sort_by", ("relevance", "top_sellers", "newest", "rating", "price_asc", "price_desc"), "Sort order. Defaults to relevance."),
+            _int("page", "Page number (default 1, up to 100)."),
+        ),
+        credits=1,
+        min_timeout=100,
+    ),
+    Endpoint(
+        key="worldmarket_category",
+        namespace="worldmarket",
+        method="category",
+        http="POST",
+        path="/api/v1/worldmarket/category",
+        summary=(
+            "One page of a World Market category by its link or path, with its subcategories. US "
+            "store, prices in USD. price is what the store charges now, price_max the top when a "
+            "product spans a range, regular_price the struck price next to it, promo_price a "
+            "further offer the store shows on top, null when there is none. A top category such "
+            "as c/rugs lists its subcategories and no products. Usually 5 to 20 s; allow 100 s. "
+            "Failed calls and refused inputs are free; a page the store no longer has is charged."
+        ),
+        params=(
+            _req("category", "A World Market category link, or its path as subcategories[].path or breadcrumb[].path gives it."),
+            _lit("sort_by", ("relevance", "top_sellers", "newest", "rating", "price_asc", "price_desc"), "Sort order. Defaults to relevance."),
+            _int("page", "Page number (default 1, up to 100)."),
+        ),
+        credits=1,
+        min_timeout=100,
+    ),
+    Endpoint(
+        key="worldmarket_product",
+        namespace="worldmarket",
+        method="product",
+        http="POST",
+        path="/api/v1/worldmarket/product",
+        summary=(
+            "One World Market product by its link or id: prices, availability, description, "
+            "features, images, rating and every variant the page lists. US store, prices in USD. "
+            "price is what the store charges now, price_max the top when a product spans a range,"
+            " regular_price the struck price next to it, promo_price a further offer the store "
+            "shows on top, null when there is none. Usually 5 to 20 s; allow 100 s. Failed calls "
+            "and refused inputs are free; a page the store no longer has is charged."
+        ),
+        params=(
+            Param("url", "Optional[str]", positional=True, doc="A World Market product link. Send url or product_id."),
+            _str("product_id", "Instead of url: product_id from search or category."),
+        ),
+        credits=1,
+        one_of=(("product_id", "url"),),
+        min_timeout=100,
+    ),
+)
+
+
+# --- Skechers: 3 endpoints, US store only. A product comes as url or as product_id. ---
+_SKECHERS_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="skechers_search",
+        namespace="skechers",
+        method="search",
+        http="POST",
+        path="/api/v1/skechers/search",
+        summary=(
+            "Search Skechers (shoes, clothing and accessories): a page of products with prices "
+            "and the total number of results. US store, prices in USD. price is what the store "
+            "charges now, price_max the top when a product spans a range, regular_price the "
+            "struck price next to it, promo_price a further offer the store shows on top, null "
+            "when there is none. Words that match nothing are answered with other products. "
+            "Usually 3 to 14 s; allow 100 s. Failed calls and refused inputs are free; a page the"
+            " store no longer has is charged."
+        ),
+        params=(
+            _req("query", "Search words, 1 to 100 characters."),
+            _lit("sort_by", ("relevance", "best_sellers", "newest", "biggest_discount", "price_asc", "price_desc"), "Sort order. Defaults to relevance."),
+            _int("page", "Page number (default 1, up to 100)."),
+        ),
+        credits=1,
+        min_timeout=100,
+    ),
+    Endpoint(
+        key="skechers_category",
+        namespace="skechers",
+        method="category",
+        http="POST",
+        path="/api/v1/skechers/category",
+        summary=(
+            "One page of a Skechers category by its link or path, with its subcategories. US "
+            "store, prices in USD. price is what the store charges now, price_max the top when a "
+            "product spans a range, regular_price the struck price next to it, promo_price a "
+            "further offer the store shows on top, null when there is none. Usually 3 to 14 s; "
+            "allow 100 s. Failed calls and refused inputs are free; a page the store no longer "
+            "has is charged."
+        ),
+        params=(
+            _req("category", "A Skechers category link, or its path as subcategories[].path or breadcrumb[].path gives it."),
+            _lit("sort_by", ("relevance", "best_sellers", "newest", "biggest_discount", "price_asc", "price_desc"), "Sort order. Defaults to relevance."),
+            _int("page", "Page number (default 1, up to 100)."),
+        ),
+        credits=1,
+        min_timeout=100,
+    ),
+    Endpoint(
+        key="skechers_product",
+        namespace="skechers",
+        method="product",
+        http="POST",
+        path="/api/v1/skechers/product",
+        summary=(
+            "One Skechers product by its link or id: prices, availability, description, features,"
+            " images, rating and every variant the page lists. US store, prices in USD. price is "
+            "what the store charges now, price_max the top when a product spans a range, "
+            "regular_price the struck price next to it, promo_price a further offer the store "
+            "shows on top, null when there is none. product_id is the style and its color "
+            "(140876_NAT); variants are the sizes of that color. Usually 3 to 14 s; allow 100 s. "
+            "Failed calls and refused inputs are free; a page the store no longer has is charged."
+        ),
+        params=(
+            Param("url", "Optional[str]", positional=True, doc="A Skechers product link. Send url or product_id."),
+            _str("product_id", "Instead of url: product_id from search or category."),
+        ),
+        credits=1,
+        one_of=(("product_id", "url"),),
+        min_timeout=100,
+    ),
+)
+
+
+# --- Pandora: 3 endpoints, US store only. A product comes as url or as product_id. ---
+_PANDORA_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="pandora_search",
+        namespace="pandora",
+        method="search",
+        http="POST",
+        path="/api/v1/pandora/search",
+        summary=(
+            "Search Pandora (jewelry and charms): a page of products with prices and the total "
+            "number of results. US store, prices in USD. price is what the store charges now, "
+            "price_max the top when a product spans a range, regular_price the struck price next "
+            "to it, promo_price a further offer the store shows on top, null when there is none. "
+            "colors are the metals offered. Words that match nothing are answered with other "
+            "products. Usually 10 to 30 s; allow 100 s. Failed calls and refused inputs are free;"
+            " a page the store no longer has is charged."
+        ),
+        params=(
+            _req("query", "Search words, 1 to 100 characters."),
+            _lit("sort_by", ("relevance", "best_sellers", "newest", "price_asc", "price_desc"), "Sort order. Defaults to relevance."),
+            _int("page", "Page number (default 1, up to 100)."),
+        ),
+        credits=1,
+        min_timeout=100,
+    ),
+    Endpoint(
+        key="pandora_category",
+        namespace="pandora",
+        method="category",
+        http="POST",
+        path="/api/v1/pandora/category",
+        summary=(
+            "One page of a Pandora category by its link or path, with its subcategories. US "
+            "store, prices in USD. price is what the store charges now, price_max the top when a "
+            "product spans a range, regular_price the struck price next to it, promo_price a "
+            "further offer the store shows on top, null when there is none. colors are the metals"
+            " offered. Usually 10 to 30 s; allow 100 s. Failed calls and refused inputs are free;"
+            " a page the store no longer has is charged."
+        ),
+        params=(
+            _req("category", "A Pandora category link, or its path as subcategories[].path or breadcrumb[].path gives it."),
+            _lit("sort_by", ("relevance", "best_sellers", "newest", "price_asc", "price_desc"), "Sort order. Defaults to relevance."),
+            _int("page", "Page number (default 1, up to 100)."),
+        ),
+        credits=1,
+        min_timeout=100,
+    ),
+    Endpoint(
+        key="pandora_product",
+        namespace="pandora",
+        method="product",
+        http="POST",
+        path="/api/v1/pandora/product",
+        summary=(
+            "One Pandora product by its link or id: prices, availability, description, features, "
+            "images, rating and every variant the page lists. US store, prices in USD. price is "
+            "what the store charges now, price_max the top when a product spans a range, "
+            "regular_price the struck price next to it, promo_price a further offer the store "
+            "shows on top, null when there is none. Usually 2 to 20 s; allow 100 s. Failed calls "
+            "and refused inputs are free; a page the store no longer has is charged."
+        ),
+        params=(
+            Param("url", "Optional[str]", positional=True, doc="A Pandora product link. Send url or product_id."),
+            _str("product_id", "Instead of url: product_id from search or category."),
+        ),
+        credits=1,
+        one_of=(("product_id", "url"),),
+        min_timeout=100,
+    ),
+)
+
+
+# --- Bose: 3 endpoints, US store only. A product comes as url or as product_id. ---
+_BOSE_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="bose_search",
+        namespace="bose",
+        method="search",
+        http="POST",
+        path="/api/v1/bose/search",
+        summary=(
+            "Search Bose (headphones, speakers and soundbars): a page of products with prices and"
+            " the total number of results. US store, prices in USD. price is what the store "
+            "charges now, price_max the top when a product spans a range, regular_price the "
+            "struck price next to it, promo_price a further offer the store shows on top, null "
+            "when there is none. A page can hold more products than the next, and a later page "
+            "can repeat an accessory. total is given on page 1 only. Usually 3 to 27 s; allow 100"
+            " s. Failed calls and refused inputs are free; a page the store no longer has is "
+            "charged."
+        ),
+        params=(
+            _req("query", "Search words, 1 to 100 characters."),
+            _lit("sort_by", ("relevance", "name_asc", "name_desc"), "Sort order. Defaults to relevance."),
+            _int("page", "Page number (default 1, up to 50)."),
+        ),
+        credits=2,
+        min_timeout=100,
+    ),
+    Endpoint(
+        key="bose_category",
+        namespace="bose",
+        method="category",
+        http="POST",
+        path="/api/v1/bose/category",
+        summary=(
+            "One page of a Bose category by its link or path, with its subcategories. US store, "
+            "prices in USD. price is what the store charges now, price_max the top when a product"
+            " spans a range, regular_price the struck price next to it, promo_price a further "
+            "offer the store shows on top, null when there is none. Usually 3 to 27 s; allow 100 "
+            "s. Failed calls and refused inputs are free; a page the store no longer has is "
+            "charged."
+        ),
+        params=(
+            _req("category", "A Bose category link, or its path as subcategories[].path or breadcrumb[].path gives it."),
+            _lit("sort_by", ("relevance", "name_asc", "name_desc"), "Sort order. Defaults to relevance."),
+            _int("page", "Page number (default 1, up to 50)."),
+        ),
+        credits=2,
+        min_timeout=100,
+    ),
+    Endpoint(
+        key="bose_product",
+        namespace="bose",
+        method="product",
+        http="POST",
+        path="/api/v1/bose/product",
+        summary=(
+            "One Bose product by its link or id: prices, availability, description, features, "
+            "images, rating and every variant the page lists. US store, prices in USD. price is "
+            "what the store charges now, price_max the top when a product spans a range, "
+            "regular_price the struck price next to it, promo_price a further offer the store "
+            "shows on top, null when there is none. Only the color the page opens on carries a "
+            "price. Usually 3 to 27 s; allow 100 s. Failed calls and refused inputs are free; a "
+            "page the store no longer has is charged."
+        ),
+        params=(
+            Param("url", "Optional[str]", positional=True, doc="A Bose product link. Send url or product_id."),
+            _str("product_id", "Instead of url: product_id from search or category."),
+        ),
+        credits=2,
+        one_of=(("product_id", "url"),),
+        min_timeout=100,
+    ),
+)
+
+
+# --- Lands' End: 3 endpoints, US store only. A product comes as url or as product_id. ---
+_LANDSEND_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="landsend_search",
+        namespace="landsend",
+        method="search",
+        http="POST",
+        path="/api/v1/landsend/search",
+        summary=(
+            "Search Lands' End (clothing, swimwear, outerwear and home): a page of products with "
+            "prices and the total number of results. US store, prices in USD. price is what the "
+            "store charges now, price_max the top when a product spans a range, regular_price the"
+            " struck price next to it, promo_price a further offer the store shows on top, null "
+            "when there is none. Returns the first 96 matches by relevance: Lands' End gives no "
+            "further page and no other order here, so use category to page and sort. Ratings and "
+            "promo_price come from category and product only. Words that match nothing are "
+            "answered with other products. Usually 13 to 30 s; allow 100 s. Failed calls and "
+            "refused inputs are free; a page the store no longer has is charged."
+        ),
+        params=(
+            _req("query", "Search words, 1 to 100 characters."),
+            _lit("sort_by", ("relevance",), "Only relevance. Use category to sort."),
+            _int("page", "Only page 1: Lands' End gives no further page."),
+        ),
+        credits=1,
+        min_timeout=100,
+    ),
+    Endpoint(
+        key="landsend_category",
+        namespace="landsend",
+        method="category",
+        http="POST",
+        path="/api/v1/landsend/category",
+        summary=(
+            "One page of a Lands' End category by its link or path, with its subcategories. US "
+            "store, prices in USD. price is what the store charges now, price_max the top when a "
+            "product spans a range, regular_price the struck price next to it, promo_price a "
+            "further offer the store shows on top, null when there is none. promo_price is the "
+            "price with the store's current promo code. Usually 10 to 60 s; allow 100 s. Failed "
+            "calls and refused inputs are free; a page the store no longer has is charged."
+        ),
+        params=(
+            _req("category", "A Lands' End category link, or its path as subcategories[].path or breadcrumb[].path gives it."),
+            _lit("sort_by", ("relevance", "newest", "price_asc", "price_desc", "biggest_discount", "top_rated"), "Sort order. Defaults to relevance."),
+            _int("page", "Page number (default 1, up to 100)."),
+        ),
+        credits=1,
+        min_timeout=100,
+    ),
+    Endpoint(
+        key="landsend_product",
+        namespace="landsend",
+        method="product",
+        http="POST",
+        path="/api/v1/landsend/product",
+        summary=(
+            "One Lands' End product by its link or id: prices, availability, description, "
+            "features, images, rating and every variant the page lists. US store, prices in USD. "
+            "price is what the store charges now, price_max the top when a product spans a range,"
+            " regular_price the struck price next to it, promo_price a further offer the store "
+            "shows on top, null when there is none. promo_price is the price with the store's "
+            "current promo code. A product with nothing left to buy has no price and no variants."
+            " Usually 10 to 60 s; allow 100 s. Failed calls and refused inputs are free; a page "
+            "the store no longer has is charged."
+        ),
+        params=(
+            Param("url", "Optional[str]", positional=True, doc="A Lands' End product link. Send url or product_id."),
+            _str("product_id", "Instead of url: product_id from search or category."),
+        ),
+        credits=1,
+        one_of=(("product_id", "url"),),
+        min_timeout=100,
+    ),
+)
+
+
+# --- Neiman Marcus: 3 endpoints, US store only. A product comes as url or as product_id. ---
+_NEIMANMARCUS_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="neimanmarcus_search",
+        namespace="neimanmarcus",
+        method="search",
+        http="POST",
+        path="/api/v1/neimanmarcus/search",
+        summary=(
+            "Search Neiman Marcus (designer clothing, shoes, handbags and beauty): a page of "
+            "products with prices and the total number of results. US store, prices in USD. price"
+            " is what the store charges now, price_max the top when a product spans a range, "
+            "regular_price the struck price next to it, promo_price a further offer the store "
+            "shows on top, null when there is none. promo_price is the price during the promotion"
+            " named in badges. The site shows no ratings, and misspelled words are corrected. "
+            "Usually 7 to 47 s; allow 100 s. Failed calls and refused inputs are free; a page the"
+            " store no longer has is charged."
+        ),
+        params=(
+            _req("query", "Search words, 1 to 100 characters."),
+            _lit("sort_by", ("relevance", "best_sellers", "newest", "price_asc", "price_desc"), "Sort order. Defaults to relevance."),
+            _int("page", "Page number (default 1, up to 200)."),
+        ),
+        credits=1,
+        min_timeout=100,
+    ),
+    Endpoint(
+        key="neimanmarcus_category",
+        namespace="neimanmarcus",
+        method="category",
+        http="POST",
+        path="/api/v1/neimanmarcus/category",
+        summary=(
+            "One page of a Neiman Marcus category by its link or path, with its subcategories. US"
+            " store, prices in USD. price is what the store charges now, price_max the top when a"
+            " product spans a range, regular_price the struck price next to it, promo_price a "
+            "further offer the store shows on top, null when there is none. promo_price is the "
+            "price during the promotion named in badges. The site shows no ratings. Usually 7 to "
+            "47 s; allow 100 s. Failed calls and refused inputs are free; a page the store no "
+            "longer has is charged."
+        ),
+        params=(
+            _req("category", "A Neiman Marcus category link, or its path as subcategories[].path or breadcrumb[].path gives it."),
+            _lit("sort_by", ("relevance", "best_sellers", "newest", "price_asc", "price_desc"), "Sort order. Defaults to relevance."),
+            _int("page", "Page number (default 1, up to 200)."),
+        ),
+        credits=1,
+        min_timeout=100,
+    ),
+    Endpoint(
+        key="neimanmarcus_product",
+        namespace="neimanmarcus",
+        method="product",
+        http="POST",
+        path="/api/v1/neimanmarcus/product",
+        summary=(
+            "One Neiman Marcus product by its link or id: prices, availability, description, "
+            "features, images, rating and every variant the page lists. US store, prices in USD. "
+            "price is what the store charges now, price_max the top when a product spans a range,"
+            " regular_price the struck price next to it, promo_price a further offer the store "
+            "shows on top, null when there is none. promo_price is the price during a running "
+            "promotion. The site shows no ratings. Usually 2 to 12 s; allow 100 s. Failed calls "
+            "and refused inputs are free; a page the store no longer has is charged."
+        ),
+        params=(
+            Param("url", "Optional[str]", positional=True, doc="A Neiman Marcus product link. Send url or product_id."),
+            _str("product_id", "Instead of url: product_id from search or category."),
+        ),
+        credits=2,
+        one_of=(("product_id", "url"),),
+        min_timeout=100,
+    ),
+)
+
+
+# --- Ralph Lauren: 3 endpoints, US store only. A product comes as url or as product_id. ---
+_RALPHLAUREN_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="ralphlauren_search",
+        namespace="ralphlauren",
+        method="search",
+        http="POST",
+        path="/api/v1/ralphlauren/search",
+        summary=(
+            "Search Ralph Lauren (clothing, shoes, accessories and home): a page of products with"
+            " prices and the total number of results. US store, prices in USD. price is what the "
+            "store charges now, price_max the top when a product spans a range, regular_price the"
+            " struck price next to it, promo_price a further offer the store shows on top, null "
+            "when there is none. Usually 7 to 31 s; allow 100 s. Failed calls and refused inputs "
+            "are free; a page the store no longer has is charged."
+        ),
+        params=(
+            _req("query", "Search words, 1 to 100 characters."),
+            _lit("sort_by", ("relevance", "best_sellers", "newest", "price_asc", "price_desc", "top_rated"), "Sort order. Defaults to relevance."),
+            _int("page", "Page number (default 1, up to 100)."),
+        ),
+        credits=2,
+        min_timeout=100,
+    ),
+    Endpoint(
+        key="ralphlauren_category",
+        namespace="ralphlauren",
+        method="category",
+        http="POST",
+        path="/api/v1/ralphlauren/category",
+        summary=(
+            "One page of a Ralph Lauren category by its link or path, with its subcategories. US "
+            "store, prices in USD. price is what the store charges now, price_max the top when a "
+            "product spans a range, regular_price the struck price next to it, promo_price a "
+            "further offer the store shows on top, null when there is none. relevance is the "
+            "store's top sellers here. Usually 8 to 31 s; allow 100 s. Failed calls and refused "
+            "inputs are free; a page the store no longer has is charged."
+        ),
+        params=(
+            _req("category", "A Ralph Lauren category link, or its path as subcategories[].path or breadcrumb[].path gives it."),
+            _lit("sort_by", ("relevance", "best_sellers", "newest", "price_asc", "price_desc", "top_rated"), "Sort order. Defaults to relevance."),
+            _int("page", "Page number (default 1, up to 100)."),
+        ),
+        credits=2,
+        min_timeout=100,
+    ),
+    Endpoint(
+        key="ralphlauren_product",
+        namespace="ralphlauren",
+        method="product",
+        http="POST",
+        path="/api/v1/ralphlauren/product",
+        summary=(
+            "One Ralph Lauren product by its link or id: prices, availability, description, "
+            "features, images, rating and every variant the page lists. US store, prices in USD. "
+            "price is what the store charges now, price_max the top when a product spans a range,"
+            " regular_price the struck price next to it, promo_price a further offer the store "
+            "shows on top, null when there is none. variants are the sizes of the color the page "
+            "opens on; colors lists all of them. A collection's price is the range over its "
+            "pieces, and a piece made to order has no price or variants. Usually 8 to 40 s; allow"
+            " 100 s. Failed calls and refused inputs are free; a page the store no longer has is "
+            "charged."
+        ),
+        params=(
+            Param("url", "Optional[str]", positional=True, doc="A Ralph Lauren product link. Send url or product_id."),
+            _str("product_id", "Instead of url: product_id from search or category."),
+        ),
+        credits=2,
+        one_of=(("product_id", "url"),),
+        min_timeout=100,
+    ),
+)
+
+
+# --- Columbia: 3 endpoints, US store only. A product comes as url or as product_id. ---
+_COLUMBIA_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="columbia_search",
+        namespace="columbia",
+        method="search",
+        http="POST",
+        path="/api/v1/columbia/search",
+        summary=(
+            "Search Columbia (outerwear, clothing and shoes): a page of products with prices and "
+            "the total number of results. US store, prices in USD. price is what the store "
+            "charges now, price_max the top when a product spans a range, regular_price the "
+            "struck price next to it, promo_price a further offer the store shows on top, null "
+            "when there is none. Returns the first 47 products of the chosen order: use sort_by "
+            "or a category to reach others. Usually 3 to 24 s; allow 100 s. Failed calls and "
+            "refused inputs are free; a page the store no longer has is charged."
+        ),
+        params=(
+            _req("query", "Search words, 1 to 100 characters."),
+            _lit("sort_by", ("relevance", "newest", "price_asc", "price_desc", "top_rated"), "Sort order. Defaults to relevance."),
+            _int("page", "Only page 1: Columbia gives no further page."),
+        ),
+        credits=2,
+        min_timeout=100,
+    ),
+    Endpoint(
+        key="columbia_category",
+        namespace="columbia",
+        method="category",
+        http="POST",
+        path="/api/v1/columbia/category",
+        summary=(
+            "One page of a Columbia category by its link or path, with its subcategories. US "
+            "store, prices in USD. price is what the store charges now, price_max the top when a "
+            "product spans a range, regular_price the struck price next to it, promo_price a "
+            "further offer the store shows on top, null when there is none. Returns the first 47 "
+            "products of the chosen order: use sort_by or a subcategory to reach others. Usually "
+            "3 to 24 s; allow 100 s. Failed calls and refused inputs are free; a page the store "
+            "no longer has is charged."
+        ),
+        params=(
+            _req("category", "A Columbia category link, or its path as subcategories[].path or breadcrumb[].path gives it."),
+            _lit("sort_by", ("relevance", "newest", "price_asc", "price_desc", "top_rated"), "Sort order. Defaults to relevance."),
+            _int("page", "Only page 1: Columbia gives no further page."),
+        ),
+        credits=2,
+        min_timeout=100,
+    ),
+    Endpoint(
+        key="columbia_product",
+        namespace="columbia",
+        method="product",
+        http="POST",
+        path="/api/v1/columbia/product",
+        summary=(
+            "One Columbia product by its link or id: prices, availability, description, features,"
+            " images, rating and every variant the page lists. US store, prices in USD. price is "
+            "what the store charges now, price_max the top when a product spans a range, "
+            "regular_price the struck price next to it, promo_price a further offer the store "
+            "shows on top, null when there is none. Usually 3 to 24 s; allow 100 s. Failed calls "
+            "and refused inputs are free; a page the store no longer has is charged."
+        ),
+        params=(
+            Param("url", "Optional[str]", positional=True, doc="A Columbia product link. Send url or product_id."),
+            _str("product_id", "Instead of url: product_id from search or category."),
+        ),
+        credits=2,
+        one_of=(("product_id", "url"),),
+        min_timeout=100,
+    ),
+)
+
+
 # ====== 2026-12-20: generated from the API catalog by scripts/sync_catalog.py ======
 # Typed from the API's own request schemas. Edit freely; --emit only adds what is missing.
 _CATALOG_2026_12_20_ENDPOINTS: tuple[Endpoint, ...] = (
@@ -107705,6 +108293,14 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_SIMILARWEB_ENDPOINTS,
     *_SHOPEE_ENDPOINTS,
     *_TEMU_ENDPOINTS,
+    *_WORLDMARKET_ENDPOINTS,
+    *_SKECHERS_ENDPOINTS,
+    *_PANDORA_ENDPOINTS,
+    *_BOSE_ENDPOINTS,
+    *_LANDSEND_ENDPOINTS,
+    *_NEIMANMARCUS_ENDPOINTS,
+    *_RALPHLAUREN_ENDPOINTS,
+    *_COLUMBIA_ENDPOINTS,
     *_CATALOG_2026_12_22_ENDPOINTS,
     *_CATALOG_2026_12_21_2_ENDPOINTS,
     *_CATALOG_2026_12_21_ENDPOINTS,
@@ -114895,6 +115491,14 @@ NAMESPACES: tuple[str, ...] = (
     "xiaohongshu",
     "zhihu",
     "temu",
+    "worldmarket",
+    "skechers",
+    "pandora",
+    "bose",
+    "landsend",
+    "neimanmarcus",
+    "ralphlauren",
+    "columbia",
 )
 
 

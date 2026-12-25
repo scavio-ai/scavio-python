@@ -378,6 +378,14 @@ __all__ = [
     "_XiaohongshuNamespace",
     "_ZhihuNamespace",
     "_TemuNamespace",
+    "_WorldmarketNamespace",
+    "_SkechersNamespace",
+    "_PandoraNamespace",
+    "_BoseNamespace",
+    "_LandsendNamespace",
+    "_NeimanmarcusNamespace",
+    "_RalphlaurenNamespace",
+    "_ColumbiaNamespace",
 ]
 
 class _GoogleNamespace:
@@ -62074,3 +62082,515 @@ class _TemuNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return self._client._call("temu_product", {"url": url, "product_id": product_id}, extra)
+
+class _WorldmarketNamespace:
+    """World Market (US store only; home decor, furniture, rugs, food and drink): product search, category and product. Prices in USD."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        sort_by: Optional[Literal["relevance", "top_sellers", "newest", "rating", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search World Market (home decor, furniture, rugs, food and drink): a page of products with prices and the total number of results. US store, prices in USD. price is what the store charges now, price_max the top when a product spans a range, regular_price the struck price next to it, promo_price a further offer the store shows on top, null when there is none. Usually 5 to 20 s; allow 100 s. Failed calls and refused inputs are free; a page the store no longer has is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search words, 1 to 100 characters.
+            sort_by: Sort order. Defaults to relevance.
+            page: Page number (default 1, up to 100).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("worldmarket_search", {"query": query, "sort_by": sort_by, "page": page}, extra)
+
+    def category(
+        self,
+        category: str,
+        *,
+        sort_by: Optional[Literal["relevance", "top_sellers", "newest", "rating", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One page of a World Market category by its link or path, with its subcategories. US store, prices in USD. price is what the store charges now, price_max the top when a product spans a range, regular_price the struck price next to it, promo_price a further offer the store shows on top, null when there is none. A top category such as c/rugs lists its subcategories and no products. Usually 5 to 20 s; allow 100 s. Failed calls and refused inputs are free; a page the store no longer has is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A World Market category link, or its path as subcategories[].path or breadcrumb[].path gives it.
+            sort_by: Sort order. Defaults to relevance.
+            page: Page number (default 1, up to 100).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("worldmarket_category", {"category": category, "sort_by": sort_by, "page": page}, extra)
+
+    def product(
+        self,
+        url: Optional[str] = None,
+        *,
+        product_id: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One World Market product by its link or id: prices, availability, description, features, images, rating and every variant the page lists. US store, prices in USD. price is what the store charges now, price_max the top when a product spans a range, regular_price the struck price next to it, promo_price a further offer the store shows on top, null when there is none. Usually 5 to 20 s; allow 100 s. Failed calls and refused inputs are free; a page the store no longer has is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A World Market product link. Send url or product_id.
+            product_id: Instead of url: product_id from search or category.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("worldmarket_product", {"url": url, "product_id": product_id}, extra)
+
+class _SkechersNamespace:
+    """Skechers (US store only; shoes, clothing and accessories): product search, category and product. Prices in USD."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        sort_by: Optional[Literal["relevance", "best_sellers", "newest", "biggest_discount", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search Skechers (shoes, clothing and accessories): a page of products with prices and the total number of results. US store, prices in USD. price is what the store charges now, price_max the top when a product spans a range, regular_price the struck price next to it, promo_price a further offer the store shows on top, null when there is none. Words that match nothing are answered with other products. Usually 3 to 14 s; allow 100 s. Failed calls and refused inputs are free; a page the store no longer has is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search words, 1 to 100 characters.
+            sort_by: Sort order. Defaults to relevance.
+            page: Page number (default 1, up to 100).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("skechers_search", {"query": query, "sort_by": sort_by, "page": page}, extra)
+
+    def category(
+        self,
+        category: str,
+        *,
+        sort_by: Optional[Literal["relevance", "best_sellers", "newest", "biggest_discount", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One page of a Skechers category by its link or path, with its subcategories. US store, prices in USD. price is what the store charges now, price_max the top when a product spans a range, regular_price the struck price next to it, promo_price a further offer the store shows on top, null when there is none. Usually 3 to 14 s; allow 100 s. Failed calls and refused inputs are free; a page the store no longer has is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A Skechers category link, or its path as subcategories[].path or breadcrumb[].path gives it.
+            sort_by: Sort order. Defaults to relevance.
+            page: Page number (default 1, up to 100).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("skechers_category", {"category": category, "sort_by": sort_by, "page": page}, extra)
+
+    def product(
+        self,
+        url: Optional[str] = None,
+        *,
+        product_id: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Skechers product by its link or id: prices, availability, description, features, images, rating and every variant the page lists. US store, prices in USD. price is what the store charges now, price_max the top when a product spans a range, regular_price the struck price next to it, promo_price a further offer the store shows on top, null when there is none. product_id is the style and its color (140876_NAT); variants are the sizes of that color. Usually 3 to 14 s; allow 100 s. Failed calls and refused inputs are free; a page the store no longer has is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A Skechers product link. Send url or product_id.
+            product_id: Instead of url: product_id from search or category.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("skechers_product", {"url": url, "product_id": product_id}, extra)
+
+class _PandoraNamespace:
+    """Pandora (US store only; jewelry and charms, not the music service): product search, category and product. Prices in USD."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        sort_by: Optional[Literal["relevance", "best_sellers", "newest", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search Pandora (jewelry and charms): a page of products with prices and the total number of results. US store, prices in USD. price is what the store charges now, price_max the top when a product spans a range, regular_price the struck price next to it, promo_price a further offer the store shows on top, null when there is none. colors are the metals offered. Words that match nothing are answered with other products. Usually 10 to 30 s; allow 100 s. Failed calls and refused inputs are free; a page the store no longer has is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search words, 1 to 100 characters.
+            sort_by: Sort order. Defaults to relevance.
+            page: Page number (default 1, up to 100).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("pandora_search", {"query": query, "sort_by": sort_by, "page": page}, extra)
+
+    def category(
+        self,
+        category: str,
+        *,
+        sort_by: Optional[Literal["relevance", "best_sellers", "newest", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One page of a Pandora category by its link or path, with its subcategories. US store, prices in USD. price is what the store charges now, price_max the top when a product spans a range, regular_price the struck price next to it, promo_price a further offer the store shows on top, null when there is none. colors are the metals offered. Usually 10 to 30 s; allow 100 s. Failed calls and refused inputs are free; a page the store no longer has is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A Pandora category link, or its path as subcategories[].path or breadcrumb[].path gives it.
+            sort_by: Sort order. Defaults to relevance.
+            page: Page number (default 1, up to 100).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("pandora_category", {"category": category, "sort_by": sort_by, "page": page}, extra)
+
+    def product(
+        self,
+        url: Optional[str] = None,
+        *,
+        product_id: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Pandora product by its link or id: prices, availability, description, features, images, rating and every variant the page lists. US store, prices in USD. price is what the store charges now, price_max the top when a product spans a range, regular_price the struck price next to it, promo_price a further offer the store shows on top, null when there is none. Usually 2 to 20 s; allow 100 s. Failed calls and refused inputs are free; a page the store no longer has is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A Pandora product link. Send url or product_id.
+            product_id: Instead of url: product_id from search or category.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("pandora_product", {"url": url, "product_id": product_id}, extra)
+
+class _BoseNamespace:
+    """Bose (US store only; the bose.com store: headphones, speakers and soundbars, not speaker control): product search, category and product. Prices in USD."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        sort_by: Optional[Literal["relevance", "name_asc", "name_desc"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search Bose (headphones, speakers and soundbars): a page of products with prices and the total number of results. US store, prices in USD. price is what the store charges now, price_max the top when a product spans a range, regular_price the struck price next to it, promo_price a further offer the store shows on top, null when there is none. A page can hold more products than the next, and a later page can repeat an accessory. total is given on page 1 only. Usually 3 to 27 s; allow 100 s. Failed calls and refused inputs are free; a page the store no longer has is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            query: Search words, 1 to 100 characters.
+            sort_by: Sort order. Defaults to relevance.
+            page: Page number (default 1, up to 50).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("bose_search", {"query": query, "sort_by": sort_by, "page": page}, extra)
+
+    def category(
+        self,
+        category: str,
+        *,
+        sort_by: Optional[Literal["relevance", "name_asc", "name_desc"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One page of a Bose category by its link or path, with its subcategories. US store, prices in USD. price is what the store charges now, price_max the top when a product spans a range, regular_price the struck price next to it, promo_price a further offer the store shows on top, null when there is none. Usually 3 to 27 s; allow 100 s. Failed calls and refused inputs are free; a page the store no longer has is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            category: A Bose category link, or its path as subcategories[].path or breadcrumb[].path gives it.
+            sort_by: Sort order. Defaults to relevance.
+            page: Page number (default 1, up to 50).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("bose_category", {"category": category, "sort_by": sort_by, "page": page}, extra)
+
+    def product(
+        self,
+        url: Optional[str] = None,
+        *,
+        product_id: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Bose product by its link or id: prices, availability, description, features, images, rating and every variant the page lists. US store, prices in USD. price is what the store charges now, price_max the top when a product spans a range, regular_price the struck price next to it, promo_price a further offer the store shows on top, null when there is none. Only the color the page opens on carries a price. Usually 3 to 27 s; allow 100 s. Failed calls and refused inputs are free; a page the store no longer has is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            url: A Bose product link. Send url or product_id.
+            product_id: Instead of url: product_id from search or category.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("bose_product", {"url": url, "product_id": product_id}, extra)
+
+class _LandsendNamespace:
+    """Lands' End (US store only; clothing, swimwear, outerwear and home): product search, category and product. Prices in USD."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        sort_by: Optional[Literal["relevance"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search Lands' End (clothing, swimwear, outerwear and home): a page of products with prices and the total number of results. US store, prices in USD. price is what the store charges now, price_max the top when a product spans a range, regular_price the struck price next to it, promo_price a further offer the store shows on top, null when there is none. Returns the first 96 matches by relevance: Lands' End gives no further page and no other order here, so use category to page and sort. Ratings and promo_price come from category and product only. Words that match nothing are answered with other products. Usually 13 to 30 s; allow 100 s. Failed calls and refused inputs are free; a page the store no longer has is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search words, 1 to 100 characters.
+            sort_by: Only relevance. Use category to sort.
+            page: Only page 1: Lands' End gives no further page.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("landsend_search", {"query": query, "sort_by": sort_by, "page": page}, extra)
+
+    def category(
+        self,
+        category: str,
+        *,
+        sort_by: Optional[Literal["relevance", "newest", "price_asc", "price_desc", "biggest_discount", "top_rated"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One page of a Lands' End category by its link or path, with its subcategories. US store, prices in USD. price is what the store charges now, price_max the top when a product spans a range, regular_price the struck price next to it, promo_price a further offer the store shows on top, null when there is none. promo_price is the price with the store's current promo code. Usually 10 to 60 s; allow 100 s. Failed calls and refused inputs are free; a page the store no longer has is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A Lands' End category link, or its path as subcategories[].path or breadcrumb[].path gives it.
+            sort_by: Sort order. Defaults to relevance.
+            page: Page number (default 1, up to 100).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("landsend_category", {"category": category, "sort_by": sort_by, "page": page}, extra)
+
+    def product(
+        self,
+        url: Optional[str] = None,
+        *,
+        product_id: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Lands' End product by its link or id: prices, availability, description, features, images, rating and every variant the page lists. US store, prices in USD. price is what the store charges now, price_max the top when a product spans a range, regular_price the struck price next to it, promo_price a further offer the store shows on top, null when there is none. promo_price is the price with the store's current promo code. A product with nothing left to buy has no price and no variants. Usually 10 to 60 s; allow 100 s. Failed calls and refused inputs are free; a page the store no longer has is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A Lands' End product link. Send url or product_id.
+            product_id: Instead of url: product_id from search or category.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("landsend_product", {"url": url, "product_id": product_id}, extra)
+
+class _NeimanmarcusNamespace:
+    """Neiman Marcus (US store only; designer clothing, shoes, handbags and beauty): product search, category and product. Prices in USD."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        sort_by: Optional[Literal["relevance", "best_sellers", "newest", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search Neiman Marcus (designer clothing, shoes, handbags and beauty): a page of products with prices and the total number of results. US store, prices in USD. price is what the store charges now, price_max the top when a product spans a range, regular_price the struck price next to it, promo_price a further offer the store shows on top, null when there is none. promo_price is the price during the promotion named in badges. The site shows no ratings, and misspelled words are corrected. Usually 7 to 47 s; allow 100 s. Failed calls and refused inputs are free; a page the store no longer has is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search words, 1 to 100 characters.
+            sort_by: Sort order. Defaults to relevance.
+            page: Page number (default 1, up to 200).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("neimanmarcus_search", {"query": query, "sort_by": sort_by, "page": page}, extra)
+
+    def category(
+        self,
+        category: str,
+        *,
+        sort_by: Optional[Literal["relevance", "best_sellers", "newest", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One page of a Neiman Marcus category by its link or path, with its subcategories. US store, prices in USD. price is what the store charges now, price_max the top when a product spans a range, regular_price the struck price next to it, promo_price a further offer the store shows on top, null when there is none. promo_price is the price during the promotion named in badges. The site shows no ratings. Usually 7 to 47 s; allow 100 s. Failed calls and refused inputs are free; a page the store no longer has is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A Neiman Marcus category link, or its path as subcategories[].path or breadcrumb[].path gives it.
+            sort_by: Sort order. Defaults to relevance.
+            page: Page number (default 1, up to 200).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("neimanmarcus_category", {"category": category, "sort_by": sort_by, "page": page}, extra)
+
+    def product(
+        self,
+        url: Optional[str] = None,
+        *,
+        product_id: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Neiman Marcus product by its link or id: prices, availability, description, features, images, rating and every variant the page lists. US store, prices in USD. price is what the store charges now, price_max the top when a product spans a range, regular_price the struck price next to it, promo_price a further offer the store shows on top, null when there is none. promo_price is the price during a running promotion. The site shows no ratings. Usually 2 to 12 s; allow 100 s. Failed calls and refused inputs are free; a page the store no longer has is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            url: A Neiman Marcus product link. Send url or product_id.
+            product_id: Instead of url: product_id from search or category.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("neimanmarcus_product", {"url": url, "product_id": product_id}, extra)
+
+class _RalphlaurenNamespace:
+    """Ralph Lauren (US store only; clothing, shoes, accessories and home): product search, category and product. Prices in USD."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        sort_by: Optional[Literal["relevance", "best_sellers", "newest", "price_asc", "price_desc", "top_rated"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search Ralph Lauren (clothing, shoes, accessories and home): a page of products with prices and the total number of results. US store, prices in USD. price is what the store charges now, price_max the top when a product spans a range, regular_price the struck price next to it, promo_price a further offer the store shows on top, null when there is none. Usually 7 to 31 s; allow 100 s. Failed calls and refused inputs are free; a page the store no longer has is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            query: Search words, 1 to 100 characters.
+            sort_by: Sort order. Defaults to relevance.
+            page: Page number (default 1, up to 100).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("ralphlauren_search", {"query": query, "sort_by": sort_by, "page": page}, extra)
+
+    def category(
+        self,
+        category: str,
+        *,
+        sort_by: Optional[Literal["relevance", "best_sellers", "newest", "price_asc", "price_desc", "top_rated"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One page of a Ralph Lauren category by its link or path, with its subcategories. US store, prices in USD. price is what the store charges now, price_max the top when a product spans a range, regular_price the struck price next to it, promo_price a further offer the store shows on top, null when there is none. relevance is the store's top sellers here. Usually 8 to 31 s; allow 100 s. Failed calls and refused inputs are free; a page the store no longer has is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            category: A Ralph Lauren category link, or its path as subcategories[].path or breadcrumb[].path gives it.
+            sort_by: Sort order. Defaults to relevance.
+            page: Page number (default 1, up to 100).
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("ralphlauren_category", {"category": category, "sort_by": sort_by, "page": page}, extra)
+
+    def product(
+        self,
+        url: Optional[str] = None,
+        *,
+        product_id: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Ralph Lauren product by its link or id: prices, availability, description, features, images, rating and every variant the page lists. US store, prices in USD. price is what the store charges now, price_max the top when a product spans a range, regular_price the struck price next to it, promo_price a further offer the store shows on top, null when there is none. variants are the sizes of the color the page opens on; colors lists all of them. A collection's price is the range over its pieces, and a piece made to order has no price or variants. Usually 8 to 40 s; allow 100 s. Failed calls and refused inputs are free; a page the store no longer has is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            url: A Ralph Lauren product link. Send url or product_id.
+            product_id: Instead of url: product_id from search or category.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("ralphlauren_product", {"url": url, "product_id": product_id}, extra)
+
+class _ColumbiaNamespace:
+    """Columbia (US store only; Columbia Sportswear: outerwear, clothing and shoes): product search, category and product. Prices in USD."""
+
+    def __init__(self, client: "ScavioClient") -> None:
+        self._client = client
+
+    def search(
+        self,
+        query: str,
+        *,
+        sort_by: Optional[Literal["relevance", "newest", "price_asc", "price_desc", "top_rated"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search Columbia (outerwear, clothing and shoes): a page of products with prices and the total number of results. US store, prices in USD. price is what the store charges now, price_max the top when a product spans a range, regular_price the struck price next to it, promo_price a further offer the store shows on top, null when there is none. Returns the first 47 products of the chosen order: use sort_by or a category to reach others. Usually 3 to 24 s; allow 100 s. Failed calls and refused inputs are free; a page the store no longer has is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            query: Search words, 1 to 100 characters.
+            sort_by: Sort order. Defaults to relevance.
+            page: Only page 1: Columbia gives no further page.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("columbia_search", {"query": query, "sort_by": sort_by, "page": page}, extra)
+
+    def category(
+        self,
+        category: str,
+        *,
+        sort_by: Optional[Literal["relevance", "newest", "price_asc", "price_desc", "top_rated"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One page of a Columbia category by its link or path, with its subcategories. US store, prices in USD. price is what the store charges now, price_max the top when a product spans a range, regular_price the struck price next to it, promo_price a further offer the store shows on top, null when there is none. Returns the first 47 products of the chosen order: use sort_by or a subcategory to reach others. Usually 3 to 24 s; allow 100 s. Failed calls and refused inputs are free; a page the store no longer has is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            category: A Columbia category link, or its path as subcategories[].path or breadcrumb[].path gives it.
+            sort_by: Sort order. Defaults to relevance.
+            page: Only page 1: Columbia gives no further page.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("columbia_category", {"category": category, "sort_by": sort_by, "page": page}, extra)
+
+    def product(
+        self,
+        url: Optional[str] = None,
+        *,
+        product_id: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Columbia product by its link or id: prices, availability, description, features, images, rating and every variant the page lists. US store, prices in USD. price is what the store charges now, price_max the top when a product spans a range, regular_price the struck price next to it, promo_price a further offer the store shows on top, null when there is none. Usually 3 to 24 s; allow 100 s. Failed calls and refused inputs are free; a page the store no longer has is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            url: A Columbia product link. Send url or product_id.
+            product_id: Instead of url: product_id from search or category.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return self._client._call("columbia_product", {"url": url, "product_id": product_id}, extra)

@@ -44290,3 +44290,107 @@ def test_temu_product_needs_url_or_id():
 def test_temu_endpoints_and_credits():
     credits = {e.method: e.credits for e in ENDPOINTS.values() if e.namespace == "temu"}
     assert credits == {"search": 5, "product": 8}
+
+
+# --- 2026-12-25: eight US stores, search, category and product on each ---
+
+US_STORES = {
+    # namespace: (category, product link, product id, sort, credits of search, category, product)
+    "worldmarket": (
+        "c/rugs/rugs-by-style/wool-rugs",
+        "https://www.worldmarket.com/p/bistro-distressed-wood-dining-chair-set-of-2-10360.html",
+        "10360",
+        "price_asc",
+        (1, 1, 1),
+    ),
+    "skechers": (
+        "women/shoes",
+        "https://www.skechers.com/go-walk-arch-fit-2.0-sandal---exhilarate/140876_NAT.html",
+        "140876_NAT",
+        "price_asc",
+        (1, 1, 1),
+    ),
+    "pandora": (
+        "charms/clips",
+        "https://us.pandora.net/en/bracelets/bangles/pave-flower-charm-bangle/594481C01.html",
+        "594481C01",
+        "price_asc",
+        (1, 1, 1),
+    ),
+    "bose": (
+        "c/headphones",
+        "https://www.bose.com/p/headphones/bose-quietcomfort-headphones-2nd-gen/QC2G-HEADPHONEARN.html",
+        "QC2G-HEADPHONEARN",
+        "name_asc",
+        (2, 2, 2),
+    ),
+    "landsend": (
+        "shop/new-arrivals/S-013-xec",
+        "https://www.landsend.com/products/mens-super-t-long-sleeve-t-shirt/id_130670",
+        "130670",
+        "price_asc",
+        (1, 1, 1),
+    ),
+    "neimanmarcus": (
+        "c/sale-all-sale-cat56750744",
+        "https://www.neimanmarcus.com/p/cinq-a-sept-emin-stripe-sleeveless-a-line-midi-dress-prod288030125",
+        "prod288030125",
+        "price_asc",
+        (1, 1, 2),
+    ),
+    "ralphlauren": (
+        "men-clothing-hoodies-sweatshirts",
+        "https://www.ralphlauren.com/men-clothing-sweatshirts/luxury-jersey-quarter-zip-pullover/462516.html",
+        "462516",
+        "price_asc",
+        (2, 2, 2),
+    ),
+    "columbia": (
+        "c/womens-jackets",
+        "https://www.columbia.com/p/womens-powder-lite-ii-hooded-jacket-2089391.html",
+        "2089391",
+        "price_asc",
+        (2, 2, 2),
+    ),
+}
+
+
+def _us_store_calls():
+    for ns, (category, url, product_id, sort, _) in US_STORES.items():
+        yield ns, "search", {"query": "gift", "sort_by": "relevance", "page": 1}
+        yield ns, "category", {"category": category, "sort_by": sort, "page": 1}
+        yield ns, "product", {"url": url}
+        yield ns, "product", {"product_id": product_id}
+
+
+@pytest.mark.parametrize(("ns", "method", "body"), list(_us_store_calls()))
+def test_us_stores_wire(monkeypatch, ns, method, body):
+    """Sync and async post exactly what they were given, with the 100 s floor."""
+    import asyncio
+
+    seen = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(*args, **kwargs):
+        return fake_request(*args, **kwargs)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    getattr(getattr(ScavioClient(api_key="sk_test"), ns), method)(**body)
+    asyncio.run(getattr(getattr(AsyncScavioClient(api_key="sk_test"), ns), method)(**body))
+    assert seen == [(f"/api/v1/{ns}/{method}", body, 100)] * 2
+
+
+@pytest.mark.parametrize("ns", list(US_STORES))
+def test_us_stores_product_needs_url_or_id(ns):
+    with pytest.raises(ScavioError):
+        getattr(ScavioClient(api_key="sk_test"), ns).product()
+
+
+@pytest.mark.parametrize("ns", list(US_STORES))
+def test_us_stores_endpoints_and_credits(ns):
+    credits = {e.method: e.credits for e in ENDPOINTS.values() if e.namespace == ns}
+    assert credits == dict(zip(("search", "category", "product"), US_STORES[ns][4]))

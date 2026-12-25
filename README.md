@@ -270,6 +270,14 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Shoppers Drug Mart Product Search, Categories, Prices and PC Optimum Offers, Canada (3 endpoints) | Yes | No | No | No |
 | Similarweb Website Traffic Estimates: Visits, Ranks, Traffic Channels, Top Countries, Audience, Similar Sites and Keywords (1 endpoint) | Yes | No | No | No |
 | Temu Product Search and Products, US store (2 endpoints) | Yes | No | No | No |
+| World Market Product Search, Categories and Products, US store (3 endpoints) | Yes | No | No | No |
+| Skechers Product Search, Categories and Products, US store (3 endpoints) | Yes | No | No | No |
+| Pandora Product Search, Categories and Products, US store (3 endpoints) | Yes | No | No | No |
+| Bose Product Search, Categories and Products, US store (3 endpoints) | Yes | No | No | No |
+| Lands' End Product Search, Categories and Products, US store (3 endpoints) | Yes | No | No | No |
+| Neiman Marcus Product Search, Categories and Products, US store (3 endpoints) | Yes | No | No | No |
+| Ralph Lauren Product Search, Categories and Products, US store (3 endpoints) | Yes | No | No | No |
+| Columbia Sportswear Product Search, Categories and Products, US store (3 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (14 endpoints) | Yes | No | No | No |
 | X Data (14 endpoints) | Yes | No | No | No |
@@ -19903,6 +19911,53 @@ for v in item["variants"]:
 
 Nothing found, refused inputs and failed calls are free: an empty search costs 0 credits, a missing product is a 404. A search usually takes 17 to 75 seconds and a product 5 to 25 seconds, so both methods raise the request timeout to 100 seconds.
 
+### 298. US stores -- World Market, Skechers, Pandora, Bose, Lands' End, Neiman Marcus, Ralph Lauren and Columbia
+
+The US stores of World Market, Skechers, Pandora (the jewelry store, not the music service), Bose (the bose.com store, not speaker control), Lands' End, Neiman Marcus, Ralph Lauren and Columbia Sportswear, with prices in USD. No other country. Each store has the same three methods: `search`, `category` and `product`. Scavio is not affiliated with any of these stores.
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient(api_key="sk_live_your_key")
+
+found = client.skechers.search(query="sandals", sort_by="price_asc")
+for p in found["data"]["products"]:
+    print(p["price"], p["regular_price"], p["name"])
+
+rugs = client.worldmarket.category("c/rugs/rugs-by-style/wool-rugs")["data"]
+print(rugs["total"], "products on", rugs["total_pages"], "pages")
+
+item = client.neimanmarcus.product(product_id="prod288030125")["data"]
+for v in item["variants"]:
+    print(v["size"], v["price"], v["availability"])
+```
+
+| Store | Namespace | Docs | Products a page | `sort_by` besides `relevance` | Credits |
+|---|---|---|---|---|---|
+| [World Market](https://scavio.dev/world-market-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) | `worldmarket` | [search](https://scavio.dev/docs/worldmarket-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [category](https://scavio.dev/docs/worldmarket-category?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [product](https://scavio.dev/docs/worldmarket-product?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) | 60 a page | `top_sellers`, `newest`, `rating`, `price_asc`, `price_desc` | 1 each |
+| [Skechers](https://scavio.dev/skechers-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) | `skechers` | [search](https://scavio.dev/docs/skechers-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [category](https://scavio.dev/docs/skechers-category?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [product](https://scavio.dev/docs/skechers-product?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) | 24 a page | `best_sellers`, `newest`, `biggest_discount`, `price_asc`, `price_desc` | 1 each |
+| [Pandora](https://scavio.dev/pandora-jewelry-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) | `pandora` | [search](https://scavio.dev/docs/pandora-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [category](https://scavio.dev/docs/pandora-category?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [product](https://scavio.dev/docs/pandora-product?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) | 28 a page | `best_sellers`, `newest`, `price_asc`, `price_desc` | 1 each |
+| [Bose](https://scavio.dev/bose-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) | `bose` | [search](https://scavio.dev/docs/bose-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [category](https://scavio.dev/docs/bose-category?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [product](https://scavio.dev/docs/bose-product?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) | search up to 46 a page, category 30 | `name_asc`, `name_desc` | 2 each |
+| [Lands' End](https://scavio.dev/lands-end-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) | `landsend` | [search](https://scavio.dev/docs/landsend-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [category](https://scavio.dev/docs/landsend-category?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [product](https://scavio.dev/docs/landsend-product?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) | search: the first 96 only; category: 48 a page | `newest`, `price_asc`, `price_desc`, `biggest_discount`, `top_rated` (category only) | 1 each |
+| [Neiman Marcus](https://scavio.dev/neiman-marcus-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) | `neimanmarcus` | [search](https://scavio.dev/docs/neimanmarcus-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [category](https://scavio.dev/docs/neimanmarcus-category?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [product](https://scavio.dev/docs/neimanmarcus-product?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) | search 60 a page, category 120 | `best_sellers`, `newest`, `price_asc`, `price_desc` | search 1, category 1, product 2 |
+| [Ralph Lauren](https://scavio.dev/ralph-lauren-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) | `ralphlauren` | [search](https://scavio.dev/docs/ralphlauren-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [category](https://scavio.dev/docs/ralphlauren-category?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [product](https://scavio.dev/docs/ralphlauren-product?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) | 30 a page | `best_sellers`, `newest`, `price_asc`, `price_desc`, `top_rated` | 2 each |
+| [Columbia Sportswear](https://scavio.dev/columbia-sportswear-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) | `columbia` | [search](https://scavio.dev/docs/columbia-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [category](https://scavio.dev/docs/columbia-category?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [product](https://scavio.dev/docs/columbia-product?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) | the first 47 only | `newest`, `price_asc`, `price_desc`, `top_rated` | 2 each |
+
+- `search` takes `query`, `category` takes a category link or its path as `subcategories` or `breadcrumb` give it. Both take `sort_by` and `page`.
+- `product` takes `url` or `product_id` from a list. It returns the prices, availability, description, features, images, rating and the variants the page lists.
+- `price` is what the store charges now and `price_max` the top of a range. `regular_price` is the struck price. `promo_price` is a further offer on top, null when there is none.
+- World Market: a top category (`c/rugs`) lists its subcategories and no products.
+- Skechers: words that match nothing are answered with other products; `product_id` is the style and its color (`140876_NAT`).
+- Pandora: words that match nothing are answered with other products; `colors` in a list are the metals offered.
+- Bose: only the color the product page opens on has a price; `total` in a search is given on page 1 only.
+- Lands' End: search sorts by relevance only, so use `category` to page and sort; words that match nothing are answered with other products; `promo_price` is the price with the store's current promo code.
+- Neiman Marcus: no ratings on the site; misspelled words are corrected; `promo_price` is the price during the promotion named in `badges`.
+- Ralph Lauren: `variants` are the sizes of the color shown; a collection's price is the range over its pieces; a made to order piece has no price.
+- Columbia: use `sort_by` or a subcategory to reach other products.
+- Not returned: review text, store stock, and stores of other countries.
+
+Failed calls and refused inputs are free. A list with no products is a normal answer and is charged, and so is a 404 for a page the store no longer has. Calls usually take 2 to 60 seconds, so every method raises the request timeout to 100 seconds.
+
 ### 295. Forums, newsletters and social networks -- 34 platforms
 
 Behance, Bluesky, DeviantArt, Discord, Discourse, Douban, Dribbble, Gab,
@@ -20355,6 +20410,14 @@ Scavio works with popular AI/LLM frameworks:
 | Shoppers Drug Mart (`shoppersdrugmart`) | `search`, `category`, `product`; Shoppers Drug Mart (shoppersdrugmart.ca), the Canadian retail and drugstore chain: Canada only, Shoppers Drug Mart's English site, prices in Canadian dollars as shown on Shoppers Drug Mart with no store chosen (`price`, `price_text` as written, `was_price` and the gift-set `valued_at_text` as shown), savings never computed; `search` by `query` (required), `category` by a category id, brand code or `/c/<code>` link (with its name, breadcrumbs, parent and sub-categories; a category Shoppers Drug Mart does not have = charged 404); both with `brand` (one or a list, as the `brandName` facet lists them), `deals` (`sale`, `clearance`, `gift_with_purchase`, `purchase_with_purchase`, `pc_optimum_offer`), `in_stock`, `filters` (facet code to a value or a list, as `facets` lists them, up to 8 facets and 20 values), 5 sorts (`relevance` default, `price_low_to_high`, `price_high_to_low`, `newest`, `top_rated`), 36 a page, `page` 1 to 200, the result count as shown (the search counts about 500 at most); rows with the item code, prices as shown, offer label, PC Optimum offer text, badge, online availability and Shoppers Drug Mart's own rating and review count; `product` by `code` or `url` with UPC, regular, was and sale price with its end date as shown, tax note, online stock level, the most one order can hold, badges, PC Optimum base and bonus points with the offers and their dates, size, description, features, ingredients and images; a product Shoppers Drug Mart does not have = charged 404; review text and reviewer details never returned; 90 s timeout floor; no stores or store stock, flyer, search suggestions, review text, category path or variant list on product, French site, PC Optimum accounts or anything behind sign-in | 2 each |
 | Similarweb (`similarweb`) | `website`; Similarweb (similarweb.com), the website traffic and digital market intelligence platform: one site's traffic overview by `domain` (a domain, a subdomain or any link to the site, looked up as the hostname without the scheme, www., port, path or query; anything that is not a public hostname = refused 400), as Similarweb estimates it on its free public page for the month in `snapshot_month`: estimated visits with their change on the month before and the months the page charts, bounce rate, pages per visit and visit duration, global, country and category rank with the month before, history and the sites ranked next to it, the site's category, description and company profile (employee and revenue ranges, `revenue_currency` as given), the traffic channels in Similarweb's order, top countries, age and gender, similar sites with their affinity, organic and paid search shares with the keyword count and top keywords, social networks, interests, technologies, referring and outgoing sites and display ads, with the totals the page gives; every figure is Similarweb's own estimate, not a measured count; the free page shows the share of the leading traffic channel only, every other share null; rows the free page hides are left out, totals kept; recent display ads by size and active days, no images; a section with no data is null and named in `no_data`; a domain Similarweb shows no estimate for (unknown to it, or with too little traffic) = charged 404; 90 s timeout floor; no shares of other channels, months before the ones charted, ad images, anything behind a Similarweb sign-in or more than one domain per call | 2 |
 | Temu (`temu`) | `search`, `product`; Temu's US store, prices in USD; `price` is the headline price and a variant can cost more; no second page and no price filter; 100 s timeout floor | `search` 5; `product` 8; nothing found free |
+| World Market (`worldmarket`) | `search`, `category`, `product`; US store, prices in USD; 60 a page; a top category (`c/rugs`) lists its subcategories and no products; 100 s timeout floor; no review text or store stock | 1 each |
+| Skechers (`skechers`) | `search`, `category`, `product`; US store, prices in USD; 24 a page; words that match nothing are answered with other products; `product_id` is the style and its color (`140876_NAT`); 100 s timeout floor; no review text or store stock | 1 each |
+| Pandora (`pandora`) | `search`, `category`, `product`; US store, prices in USD; 28 a page; words that match nothing are answered with other products; `colors` in a list are the metals offered; 100 s timeout floor; no review text or store stock | 1 each |
+| Bose (`bose`) | `search`, `category`, `product`; US store, prices in USD; search up to 46 a page, category 30; only the color the product page opens on has a price; `total` in a search is given on page 1 only; 100 s timeout floor; no review text or store stock | 2 each |
+| Lands' End (`landsend`) | `search`, `category`, `product`; US store, prices in USD; search: the first 96 only; category: 48 a page; search sorts by relevance only, so use `category` to page and sort; words that match nothing are answered with other products; `promo_price` is the price with the store's current promo code; 100 s timeout floor; no review text or store stock | 1 each |
+| Neiman Marcus (`neimanmarcus`) | `search`, `category`, `product`; US store, prices in USD; search 60 a page, category 120; no ratings on the site; misspelled words are corrected; `promo_price` is the price during the promotion named in `badges`; 100 s timeout floor; no review text or store stock | search 1, category 1, product 2 |
+| Ralph Lauren (`ralphlauren`) | `search`, `category`, `product`; US store, prices in USD; 30 a page; `variants` are the sizes of the color shown; a collection's price is the range over its pieces; a made to order piece has no price; 100 s timeout floor; no review text or store stock | 2 each |
+| Columbia Sportswear (`columbia`) | `search`, `category`, `product`; US store, prices in USD; the first 47 only; use `sort_by` or a subcategory to reach other products; 100 s timeout floor; no review text or store stock | 2 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -20363,6 +20426,12 @@ Scavio works with popular AI/LLM frameworks:
 Every method's full parameter list is available inline in your editor (typed
 keyword arguments with docstrings). See the [API docs](https://scavio.dev/docs?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
 for field-level details.
+
+### Changed in 0.142.0
+
+New namespaces (sync and async): `worldmarket`, `skechers`, `pandora`, `bose`, `landsend`, `neimanmarcus`, `ralphlauren`, `columbia`. Each has `search`, `category` and `product` on the US store, prices in USD.
+1 credit a call; 2 for `bose`, `ralphlauren`, `columbia` and `neimanmarcus.product`.
+Failed calls and refused inputs are free; a list with no products and a 404 for a page the store no longer has are charged.
 
 ### Changed in 0.141.0
 
