@@ -8,6 +8,7 @@ import re
 import pytest
 
 from scavio import AsyncScavioClient, ScavioClient, ScavioError
+from scavio._credit_changes import announced
 from scavio._spec import ENDPOINTS
 
 from ._endpoint_cases import POST_KEYS, values_and_expected
@@ -850,8 +851,7 @@ def test_kuaishou_docstrings_carry_their_own_cost(module):
         if ep.namespace != "kuaishou":
             continue
         doc = getattr(cls, ep.method).__doc__ or ""
-        plural = "s" if ep.credits != 1 else ""
-        assert f"Costs {ep.credits} credit{plural}." in doc, ep.key
+        assert f"Costs {announced(ep.path, ep.credits)}." in doc, ep.key
     assert {ep.credits for ep in ENDPOINTS.values() if ep.namespace == "kuaishou"} == {1, 2, 10, 40}
 
 

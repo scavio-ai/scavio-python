@@ -3644,7 +3644,7 @@ _ACTION_CODE = Param(
 )
 
 # HEMA params shared across endpoints (hema.com, the Dutch variety store: webshops nl, be (nl /
-# fr), fr, de; HEMA stores also in lu and at). 13 endpoints, 1 credit each. lu and at serve only
+# fr), fr, de; HEMA stores also in lu and at). 13 endpoints, 1 credit each (store 3 from January 31, 2027). lu and at serve only
 # stores, store and store_stock; sale serves nl, be, de; offers nl and be.
 _HEMA_SHOP_COUNTRY = _lit(
     "country",
@@ -48539,7 +48539,7 @@ _MEIJER_ENDPOINTS: tuple[Endpoint, ...] = (
 
 
 # ====== 2026-11-29: AliExpress catch-up ======
-# From backend src/routes/aliexpress.ts (6 endpoints, 1 credit each). product,
+# From backend src/routes/aliexpress.ts (6 endpoints, 1 credit each; seller-products 2 from January 31, 2027). product,
 # seller and seller_products typically answer in 20-60 s and are retried on the
 # server, so their timeout floor is 240 s; the listing endpoints get 90 s.
 
@@ -48711,7 +48711,7 @@ _ALIEXPRESS_ENDPOINTS: tuple[Endpoint, ...] = (
             "reporting the full size: per item the id, title, price, list price, "
             "currency, rating, order count and image. Storefronts that publish no "
             "catalogue return 404. Typically responds in 20-60 seconds; the request "
-            "timeout is raised to at least 240 s. 1 credit."
+            "timeout is raised to at least 240 s. 1 credit (2 from January 31, 2027)."
         ),
         params=(
             _req("store_id", _ALI_STORE_ID_DOC),
@@ -88128,7 +88128,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="search_users",
         http="POST",
         path="/api/v1/behance/search/users",
-        summary="Designers, studios and other creatives that match a keyword (a name or a field of work), 20 a page and up to 100, with location, company, social links, and follower, appreciation and view counts. Finds people, not projects. 1 credit; nothing found and failed calls are free.",
+        summary="Designers, studios and other creatives that match a keyword (a name or a field of work), 20 a page and up to 100, with location, company, social links, and follower, appreciation and view counts. Finds people, not projects. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("keyword", "str", required=True, doc="Keyword (e.g. \"branding\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -88142,7 +88142,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="post_thread",
         http="POST",
         path="/api/v1/bluesky/post/thread",
-        summary="A post and its replies. Each reply carries its depth and the post it answers. 1 credit; nothing found and failed calls are free.",
+        summary="A post and its replies. Each reply carries its depth and the post it answers. 1 credit (3 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("url", "str", required=True, doc="Post link, or the id (at://...) of a post from user/posts (e.g. \"https://bsky.app/profile/bsky.app/post/3n4xmoj7k2c26\")."),
         ),
@@ -88155,7 +88155,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="profile",
         http="POST",
         path="/api/v1/bluesky/profile",
-        summary="A Bluesky account: name, bio, avatar, banner, follower, following and post counts, and when it joined. 1 credit; nothing found and failed calls are free.",
+        summary="A Bluesky account: name, bio, avatar, banner, follower, following and post counts, and when it joined. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("username", "str", required=True, doc="Full Bluesky handle, with or without @, or a profile link (e.g. \"bsky.app\")."),
         ),
@@ -88168,7 +88168,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="search_users",
         http="POST",
         path="/api/v1/bluesky/search/users",
-        summary="Accounts that match a keyword, 20 a page. 1 credit; nothing found and failed calls are free.",
+        summary="Accounts that match a keyword, 20 a page. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("keyword", "str", required=True, doc="Keyword (e.g. \"nasa\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -88182,7 +88182,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="user_followers",
         http="POST",
         path="/api/v1/bluesky/user/followers",
-        summary="Accounts that follow an account, 30 a page. 1 credit; nothing found and failed calls are free.",
+        summary="Accounts that follow an account, 30 a page. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("username", "str", required=True, doc="Full Bluesky handle, with or without @, or a profile link (e.g. \"bsky.app\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -88196,7 +88196,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="user_following",
         http="POST",
         path="/api/v1/bluesky/user/following",
-        summary="Accounts an account follows, 30 a page. 1 credit; nothing found and failed calls are free.",
+        summary="Accounts an account follows, 30 a page. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("username", "str", required=True, doc="Full Bluesky handle, with or without @, or a profile link (e.g. \"bsky.app\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -88210,7 +88210,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="user_posts",
         http="POST",
         path="/api/v1/bluesky/user/posts",
-        summary="An account's own posts, newest first, 20 a page, without its reposts, with like, repost, reply, quote and bookmark counts. 1 credit; nothing found and failed calls are free.",
+        summary="An account's own posts, newest first, 20 a page, without its reposts, with like, repost, reply, quote and bookmark counts. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("username", "str", required=True, doc="Full Bluesky handle, with or without @, or a profile link (e.g. \"bsky.app\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -88224,7 +88224,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="popular",
         http="POST",
         path="/api/v1/deviantart/popular",
-        summary="Popular works on DeviantArt, up to 30 a page. With a category, the list also holds works from earlier years. 1 credit; nothing found and failed calls are free.",
+        summary="Popular works on DeviantArt, up to 30 a page. With a category, the list also holds works from earlier years. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("category", "Optional[Literal[\"digital_art\", \"traditional_art\", \"photography\", \"fan_art\", \"literature\", \"film_animation\", \"designs\"]]", doc="Only works of this category. Default all"),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -88238,7 +88238,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="post",
         http="POST",
         path="/api/v1/deviantart/post",
-        summary="One work: image links, size, tags, content rating, and view, favorite, comment and download counts. 2 credits; nothing found and failed calls are free.",
+        summary="One work: image links, size, tags, content rating, and view, favorite, comment and download counts. 2 credits (4 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("url", "str", required=True, doc="Link of a DeviantArt artwork (deviantart.com/<artist>/art/...)"),
         ),
@@ -88251,7 +88251,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="profile",
         http="POST",
         path="/api/v1/deviantart/profile",
-        summary="An artist or group: tagline, avatar, watcher, watching and work counts, page views, favorites and when the account was created. 2 credits; nothing found and failed calls are free.",
+        summary="An artist or group: tagline, avatar, watcher, watching and work counts, page views, favorites and when the account was created. 2 credits (4 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("username", "str", required=True, doc="DeviantArt username, with or without @, or a profile link (e.g. \"yuumei\")."),
         ),
@@ -88264,7 +88264,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="search",
         http="POST",
         path="/api/v1/deviantart/search",
-        summary="Works that match a keyword, 30 a page, with title, description, image links and the artist. 1 credit; nothing found and failed calls are free.",
+        summary="Works that match a keyword, 30 a page, with title, description, image links and the artist. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("keyword", "str", required=True, doc="Keyword (e.g. \"landscape\")."),
             Param("category", "Optional[Literal[\"digital_art\", \"traditional_art\", \"photography\", \"fan_art\", \"literature\", \"film_animation\", \"designs\"]]", doc="Only works of this category. Default all"),
@@ -88279,7 +88279,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="user_posts",
         http="POST",
         path="/api/v1/deviantart/user/posts",
-        summary="The newest works in an artist's gallery, 30 a page and up to 100. 1 credit; nothing found and failed calls are free.",
+        summary="The newest works in an artist's gallery, 30 a page and up to 100. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("username", "str", required=True, doc="DeviantArt username, with or without @, or a profile link (e.g. \"yuumei\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -88306,7 +88306,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="server_widget",
         http="POST",
         path="/api/v1/discord/server/widget",
-        summary="The public widget of a server by its id: how many members are online, the public voice channels and an instant invite link. Works only for servers that have turned the widget on. 3 credits; nothing found and failed calls are free.",
+        summary="The public widget of a server by its id: how many members are online, the public voice channels and an instant invite link. Works only for servers that have turned the widget on. 3 credits (5 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("server_id", "str", required=True, doc="Discord server id, 17 to 20 digits. The server must have its public widget turned on (e.g. \"267624335836053506\")."),
         ),
@@ -88319,7 +88319,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="servers",
         http="POST",
         path="/api/v1/discord/servers",
-        summary="Servers in Discord's public directory, 20 a page, with member and online counts. Filter by one category. 1 credit; nothing found and failed calls are free.",
+        summary="Servers in Discord's public directory, 20 a page, with member and online counts. Filter by one category. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("category", "Optional[Literal[\"gaming\", \"entertainment\", \"education\", \"music\", \"science-and-tech\"]]", doc="Directory category. Leave out for all of them (e.g. \"gaming\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -88333,7 +88333,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="latest",
         http="POST",
         path="/api/v1/discourse/latest",
-        summary="The topics with the latest activity on the Hugging Face, PyTorch, OpenAI or Cursor forum, 30 a page, with view, reply and like counts. 7 credits; nothing found and failed calls are free.",
+        summary="The topics with the latest activity on the Hugging Face, PyTorch, OpenAI or Cursor forum, 30 a page, with view, reply and like counts. 7 credits (14 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("forum", "Optional[Literal[\"huggingface\", \"pytorch\", \"openai\", \"cursor\"]]", doc="Forum: huggingface (default), pytorch, openai or cursor"),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -88347,7 +88347,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="search",
         http="POST",
         path="/api/v1/discourse/search",
-        summary="Posts and replies that match a keyword on one of the four forums, 50 a page, with the matching excerpt and the topic each belongs to. 6 credits; nothing found and failed calls are free.",
+        summary="Posts and replies that match a keyword on one of the four forums, 50 a page, with the matching excerpt and the topic each belongs to. 6 credits (13 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("keyword", "str", required=True, doc="Keyword (e.g. \"qwen\")."),
             Param("forum", "Optional[Literal[\"huggingface\", \"pytorch\", \"openai\", \"cursor\"]]", doc="Forum: huggingface (default), pytorch, openai or cursor"),
@@ -88362,7 +88362,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="topic",
         http="POST",
         path="/api/v1/discourse/topic",
-        summary="A topic with its view, reply and like counts and its first posts in full text, up to 20. Post 1 is the opening post. 3 credits; nothing found and failed calls are free.",
+        summary="A topic with its view, reply and like counts and its first posts in full text, up to 20. Post 1 is the opening post. 3 credits (5 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("url", "str", required=True, doc="Topic link, or the topic's number together with forum (e.g. \"https://discuss.huggingface.co/t/some-topic/193250\")."),
             Param("forum", "Optional[Literal[\"huggingface\", \"pytorch\", \"openai\", \"cursor\"]]", doc="Forum: huggingface (default), pytorch, openai or cursor"),
@@ -88376,7 +88376,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="chart",
         http="POST",
         path="/api/v1/douban/chart",
-        summary="An official Douban chart or list in order, 20 a page: the Top 250 movies, movies in theaters, popular movies and series, bestselling and nonfiction books, popular albums. 6 credits; nothing found and failed calls are free.",
+        summary="An official Douban chart or list in order, 20 a page: the Top 250 movies, movies in theaters, popular movies and series, bestselling and nonfiction books, popular albums. 6 credits (12 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("chart", "Literal[\"movie_top250\", \"movie_showing\", \"movie_hot_gaia\", \"tv_hot\", \"book_bestseller\", \"book_nonfiction\", \"music_single\"]", required=True, doc="movie_top250 (Top 250 movies), movie_showing (in theaters), movie_hot_gaia (popular movies), tv_hot (popular series), book_bestseller (bestselling books), book_nonfiction (popular nonfiction), music_single (popular music) (e.g. \"movie_top250\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -88403,7 +88403,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="group_topic",
         http="POST",
         path="/api/v1/douban/group/topic",
-        summary="A topic in a Douban group with its full text, group, author and up to 100 replies. 1 credit; nothing found and failed calls are free.",
+        summary="A topic in a Douban group with its full text, group, author and up to 100 replies. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("url", "str", required=True, doc="Topic link, or its number (e.g. \"https://www.douban.com/group/topic/509125930/\")."),
         ),
@@ -88416,7 +88416,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="person",
         http="POST",
         path="/api/v1/douban/person",
-        summary="An actor, director or other film person on Douban: names, photo, short bio, gender, birth date and place, and follower count, as Douban writes them. 3 credits; nothing found and failed calls are free.",
+        summary="An actor, director or other film person on Douban: names, photo, short bio, gender, birth date and place, and follower count, as Douban writes them. 3 credits (6 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("url", "str", required=True, doc="Celebrity link, or its number. Personage links do not work (e.g. \"https://movie.douban.com/celebrity/1054521/\")."),
         ),
@@ -88429,7 +88429,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="profile",
         http="POST",
         path="/api/v1/douban/profile",
-        summary="A Douban user's public profile: name, bio, location, follower and following counts, how many books, movies and albums they have marked, post and review counts, and when they joined. 4 credits; nothing found and failed calls are free.",
+        summary="A Douban user's public profile: name, bio, location, follower and following counts, how many books, movies and albums they have marked, post and review counts, and when they joined. 4 credits (9 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("username", "str", required=True, doc="Username or user number, or a profile link (e.g. \"ahbei\")."),
         ),
@@ -88442,7 +88442,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="search",
         http="POST",
         path="/api/v1/douban/search",
-        summary="Movies, series, books and albums on Douban that match a title or keyword, up to 20 a page, with rating out of 10, rating count, year and makers. English titles work. 1 credit; nothing found and failed calls are free.",
+        summary="Movies, series, books and albums on Douban that match a title or keyword, up to 20 a page, with rating out of 10, rating count, year and makers. English titles work. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("keyword", "str", required=True, doc="Keyword (e.g. \"Harry Potter\")."),
             Param("type", "Optional[Literal[\"all\", \"movie\", \"book\", \"music\"]]", doc="What to search. movie includes series. all when left out."),
@@ -88457,7 +88457,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="subject",
         http="POST",
         path="/api/v1/douban/subject",
-        summary="One Douban entry in full: titles, rating out of 10 and rating count, synopsis, genres, countries, release dates, comment and review counts and honors. Movies and series add directors, cast and running time, books add authors, translators, publisher, pages, price and table of contents, albums add artists and tracks. Fields that do not apply are null or empty. 1 credit; nothing found and failed calls are free.",
+        summary="One Douban entry in full: titles, rating out of 10 and rating count, synopsis, genres, countries, release dates, comment and review counts and honors. Movies and series add directors, cast and running time, books add authors, translators, publisher, pages, price and table of contents, albums add artists and tracks. Fields that do not apply are null or empty. 1 credit (3 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("url", "str", required=True, doc="Link of a movie, series, book or album, or its number (e.g. \"https://movie.douban.com/subject/1292052/\")."),
             Param("type", "Optional[Literal[\"movie\", \"tv\", \"book\", \"music\"]]", doc="Only needed when url is a bare number: what the number is. movie when left out."),
@@ -88471,7 +88471,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="subject_comments",
         http="POST",
         path="/api/v1/douban/subject/comments",
-        summary="Short comments on a movie, series, book or album, most popular first, 20 a page, with the commenter's rating of 1 to 5 stars, like count and location. 3 credits; nothing found and failed calls are free.",
+        summary="Short comments on a movie, series, book or album, most popular first, 20 a page, with the commenter's rating of 1 to 5 stars, like count and location. 3 credits (7 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("url", "str", required=True, doc="Link of a movie, series, book or album, or its number (e.g. \"https://movie.douban.com/subject/1292052/\")."),
             Param("type", "Optional[Literal[\"movie\", \"tv\", \"book\", \"music\"]]", doc="Only needed when url is a bare number: what the number is. movie when left out."),
@@ -88486,7 +88486,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="profile",
         http="POST",
         path="/api/v1/dribbble/profile",
-        summary="A designer or studio: name, bio, avatar, location, follower count and rating, where the profile shows them. Takes up to a minute. 3 credits; nothing found and failed calls are free.",
+        summary="A designer or studio: name, bio, avatar, location, follower count and rating, where the profile shows them. Takes up to a minute. 3 credits (6 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("username", "str", required=True, doc="Dribbble username, with or without @, or a profile link (e.g. \"halolab\")."),
         ),
@@ -88499,7 +88499,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="search",
         http="POST",
         path="/api/v1/dribbble/search",
-        summary="Shots (design works) that match a keyword, 24 a page and up to 72, with image, tags, views, likes and the designer. 1 credit; nothing found and failed calls are free.",
+        summary="Shots (design works) that match a keyword, 24 a page and up to 72, with image, tags, views, likes and the designer. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("keyword", "str", required=True, doc="Keyword (e.g. \"dashboard\")."),
             Param("sort", "Optional[Literal[\"popular\", \"newest\", \"most_viewed\"]]", doc="Accepted, but has no effect on the results."),
@@ -88514,7 +88514,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="search_users",
         http="POST",
         path="/api/v1/dribbble/search/users",
-        summary="Designers and studios for hire, up to 30 a page, by specialty, location, rating and budget, with rating, review count, starting price and response time. 1 credit; nothing found and failed calls are free.",
+        summary="Designers and studios for hire, up to 30 a page, by specialty, location, rating and budget, with rating, review count, starting price and response time. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("category", "Optional[Literal[\"animation\", \"branding\", \"illustration\", \"mobile\", \"print\", \"product-design\", \"typography\", \"web-design\"]]", doc="Specialty of the designer"),
             Param("location", "Optional[str]", doc="City, region or country of the designer (e.g. \"London\")."),
@@ -88532,7 +88532,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="post",
         http="POST",
         path="/api/v1/gab/post",
-        summary="One Gab post: text, media, author, and like, repost and reply counts. 1 credit; nothing found and failed calls are free.",
+        summary="One Gab post: text, media, author, and like, repost and reply counts. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("url", "str", required=True, doc="Link of a Gab post (e.g. \"https://gab.com/gab/posts/117649313363174874\")."),
         ),
@@ -88545,7 +88545,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="post_comments",
         http="POST",
         path="/api/v1/gab/post/comments",
-        summary="Replies to a Gab post, up to 20, with their like, repost and reply counts. 1 credit; nothing found and failed calls are free.",
+        summary="Replies to a Gab post, up to 20, with their like, repost and reply counts. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("url", "str", required=True, doc="Link of a Gab post (e.g. \"https://gab.com/gab/posts/117649313363174874\")."),
         ),
@@ -88558,7 +88558,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="profile",
         http="POST",
         path="/api/v1/gab/profile",
-        summary="A Gab account: name, bio, avatar, follower, following and post counts, and when it joined. For some accounts Gab shows only the name, bio and avatar; the other fields are then null. 1 credit; nothing found and failed calls are free.",
+        summary="A Gab account: name, bio, avatar, follower, following and post counts, and when it joined. For some accounts Gab shows only the name, bio and avatar; the other fields are then null. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("username", "str", required=True, doc="Gab username, with or without @, or a profile link (e.g. \"gab\")."),
         ),
@@ -88571,7 +88571,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="user_posts",
         http="POST",
         path="/api/v1/gab/user/posts",
-        summary="An account's latest posts, usually 8, with like, repost and reply counts. Older posts are not available. 1 credit; nothing found and failed calls are free.",
+        summary="An account's latest posts, usually 8, with like, repost and reply counts. Older posts are not available. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("username", "str", required=True, doc="Gab username, with or without @, or a profile link (e.g. \"gab\")."),
         ),
@@ -88584,7 +88584,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="ask",
         http="POST",
         path="/api/v1/hackernews/ask",
-        summary="Ask HN posts, newest first, 20 a page, with the text of the question. 3 credits; nothing found and failed calls are free.",
+        summary="Ask HN posts, newest first, 20 a page, with the text of the question. 3 credits (6 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
         ),
@@ -88597,7 +88597,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="front_page",
         http="POST",
         path="/api/v1/hackernews/front-page",
-        summary="The stories on the Hacker News front page now, up to 30, most points first. 4 credits; nothing found and failed calls are free.",
+        summary="The stories on the Hacker News front page now, up to 30, most points first. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.",
         params=(
         ),
         credits=4,
@@ -88609,7 +88609,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="post_comments",
         http="POST",
         path="/api/v1/hackernews/post/comments",
-        summary="The comments of a story in thread order, 100 a page. Each comment carries its depth and the item it answers. A story without comments answers an empty list. 10 credits; nothing found and failed calls are free.",
+        summary="The comments of a story in thread order, 100 a page. Each comment carries its depth and the item it answers. A story without comments answers an empty list. 10 credits (21 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("url", "str", required=True, doc="Link of the story, or its number (e.g. \"https://news.ycombinator.com/item?id=8863\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -88636,7 +88636,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="search",
         http="POST",
         path="/api/v1/hackernews/search",
-        summary="Stories that match a keyword, 20 a page, by relevance or newest first, with points and comment count. Up to 50 pages. 3 credits; nothing found and failed calls are free.",
+        summary="Stories that match a keyword, 20 a page, by relevance or newest first, with points and comment count. Up to 50 pages. 3 credits (6 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("keyword", "str", required=True, doc="Keyword (e.g. \"postgres\")."),
             Param("sort", "Optional[Literal[\"relevance\", \"latest\"]]", doc="Default relevance"),
@@ -88651,7 +88651,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="show",
         http="POST",
         path="/api/v1/hackernews/show",
-        summary="Show HN posts, newest first, 20 a page, with the link that was submitted. 3 credits; nothing found and failed calls are free.",
+        summary="Show HN posts, newest first, 20 a page, with the link that was submitted. 3 credits (6 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
         ),
@@ -88664,7 +88664,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="recommended",
         http="POST",
         path="/api/v1/juejin/recommended",
-        summary="Articles from the recommended feed of Juejin, a Chinese developer community, up to 18 at a time: title, excerpt, author, tags, cover, and view, like, comment and bookmark counts. The feed changes over time; there is no second page. 10 credits; nothing found and failed calls are free.",
+        summary="Articles from the recommended feed of Juejin, a Chinese developer community, up to 18 at a time: title, excerpt, author, tags, cover, and view, like, comment and bookmark counts. The feed changes over time; there is no second page. 10 credits (21 from January 31, 2027); nothing found and failed calls are free.",
         params=(
         ),
         credits=10,
@@ -88676,7 +88676,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="community_comments",
         http="POST",
         path="/api/v1/lemmy/community/comments",
-        summary="Comments on the posts of one community, 10 a page. Each comment carries its votes, its depth and the post it belongs to. sort orders the posts the comments are taken from. 1 credit; nothing found and failed calls are free.",
+        summary="Comments on the posts of one community, 10 a page. Each comment carries its votes, its depth and the post it belongs to. sort orders the posts the comments are taken from. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("community", "str", required=True, doc="Community name, name@server for a community of another server, or a community link (e.g. \"technology\")."),
             Param("instance", "Optional[str]", doc="Lemmy server to read from. Default lemmy.world (e.g. \"lemmy.world\")."),
@@ -88693,7 +88693,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="community_posts",
         http="POST",
         path="/api/v1/lemmy/community/posts",
-        summary="Posts of one community, 20 a page, with score, votes and comment count. 1 credit; nothing found and failed calls are free.",
+        summary="Posts of one community, 20 a page, with score, votes and comment count. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("community", "str", required=True, doc="Community name, name@server for a community of another server, or a community link (e.g. \"technology\")."),
             Param("instance", "Optional[str]", doc="Lemmy server to read from. Default lemmy.world (e.g. \"lemmy.world\")."),
@@ -88710,7 +88710,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="feed",
         http="POST",
         path="/api/v1/lemmy/feed",
-        summary="Posts from all communities a Lemmy server knows, 20 a page. 1 credit; nothing found and failed calls are free.",
+        summary="Posts from all communities a Lemmy server knows, 20 a page. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("instance", "Optional[str]", doc="Lemmy server to read from. Default lemmy.world (e.g. \"lemmy.world\")."),
             Param("sort", "Optional[Literal[\"hot\", \"active\", \"new\", \"top\", \"most_comments\", \"new_comments\"]]", doc="Order of the posts. Default active"),
@@ -88726,7 +88726,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="search",
         http="POST",
         path="/api/v1/lemmy/search",
-        summary="Posts that match a keyword, as seen from one Lemmy server, 20 a page, with score, votes and comment count. 1 credit; nothing found and failed calls are free.",
+        summary="Posts that match a keyword, as seen from one Lemmy server, 20 a page, with score, votes and comment count. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("keyword", "str", required=True, doc="Keyword (e.g. \"linux\")."),
             Param("instance", "Optional[str]", doc="Lemmy server to read from. Default lemmy.world (e.g. \"lemmy.world\")."),
@@ -88809,7 +88809,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="tags",
         http="POST",
         path="/api/v1/lobsters/tags",
-        summary="Every tag on Lobsters in one answer: name, description, category, and whether it is active, for media, or limited to privileged users. 2 credits; nothing found and failed calls are free.",
+        summary="Every tag on Lobsters in one answer: name, description, category, and whether it is active, for media, or limited to privileged users. 2 credits (5 from January 31, 2027); nothing found and failed calls are free.",
         params=(
         ),
         credits=2,
@@ -88875,7 +88875,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="profile",
         http="POST",
         path="/api/v1/mastodon/profile",
-        summary="Looks up a Mastodon account: display name, full handle, server and profile link. Follower counts and the bio are not included. 1 credit; nothing found and failed calls are free.",
+        summary="Looks up a Mastodon account: display name, full handle, server and profile link. Follower counts and the bio are not included. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("username", "str", required=True, doc="Account with its server (user@server), or a profile link. A name without a server is looked up on mastodon.social (e.g. \"Mastodon@mastodon.social\")."),
         ),
@@ -88888,7 +88888,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="timeline",
         http="POST",
         path="/api/v1/mastodon/timeline",
-        summary="The newest public posts a server sees, its own and those of other servers, 20 a page. Some servers, mastodon.social among them, keep this timeline closed and return nothing. 1 credit; nothing found and failed calls are free.",
+        summary="The newest public posts a server sees, its own and those of other servers, 20 a page. Some servers, mastodon.social among them, keep this timeline closed and return nothing. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("instance", "Optional[str]", doc="Server domain. fosstodon.org when left out (e.g. \"fosstodon.org\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -88902,7 +88902,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="trending",
         http="POST",
         path="/api/v1/mastodon/trending",
-        summary="Posts trending on a Mastodon server now, up to 20 a page, with like, reblog and reply counts. 1 credit; nothing found and failed calls are free.",
+        summary="Posts trending on a Mastodon server now, up to 20 a page, with like, reblog and reply counts. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("instance", "Optional[str]", doc="Server domain. mastodon.social when left out (e.g. \"fosstodon.org\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -88916,7 +88916,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="user_posts",
         http="POST",
         path="/api/v1/mastodon/user/posts",
-        summary="An account's newest posts, up to 20 a page, with like, reblog and reply counts. Replies and reblogs can be missing, and the list can end early for accounts that post many of them. A reblog is marked is_reblog and carries no text or counts. 1 credit; nothing found and failed calls are free.",
+        summary="An account's newest posts, up to 20 a page, with like, reblog and reply counts. Replies and reblogs can be missing, and the list can end early for accounts that post many of them. A reblog is marked is_reblog and carries no text or counts. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("username", "str", required=True, doc="Account with its server (user@server), or a profile link. A name without a server is looked up on mastodon.social (e.g. \"Mastodon@mastodon.social\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -88956,7 +88956,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="publication",
         http="POST",
         path="/api/v1/medium/publication",
-        summary="A Medium publication: name, tagline, description, subscriber count, its own domain and who created it. 4 credits; nothing found and failed calls are free.",
+        summary="A Medium publication: name, tagline, description, subscriber count, its own domain and who created it. 4 credits (9 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("publication", "str", required=True, doc="The publication's name in its Medium link, or the link itself (e.g. \"netflix-techblog\")."),
         ),
@@ -88969,7 +88969,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="publication_posts",
         http="POST",
         path="/api/v1/medium/publication/posts",
-        summary="Stories of a Medium publication, newest first, 10 a page, with text, tags, clap and response counts and reading time. A list ends at the newest 25. The first page has each story's full text, later pages an opening line: send their url to post for the rest. Member-only stories can be cut to the public preview. 1 credit; nothing found and failed calls are free.",
+        summary="Stories of a Medium publication, newest first, 10 a page, with text, tags, clap and response counts and reading time. A list ends at the newest 25. The first page has each story's full text, later pages an opening line: send their url to post for the rest. Member-only stories can be cut to the public preview. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("publication", "str", required=True, doc="The publication's name in its Medium link, or the link itself (e.g. \"netflix-techblog\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -88983,7 +88983,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="search_tags",
         http="POST",
         path="/api/v1/medium/search/tags",
-        summary="Medium tags that match a keyword, 10 a page, with follower and story counts. 2 credits; nothing found and failed calls are free.",
+        summary="Medium tags that match a keyword, 10 a page, with follower and story counts. 2 credits (5 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("keyword", "str", required=True, doc="Keyword (e.g. \"machine learning\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -88997,7 +88997,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="tag_posts",
         http="POST",
         path="/api/v1/medium/tag/posts",
-        summary="The latest 25 stories under a Medium tag, 10 a page, with text, tags, clap and response counts and reading time. Stories come in every language. 1 credit; nothing found and failed calls are free.",
+        summary="The latest 25 stories under a Medium tag, 10 a page, with text, tags, clap and response counts and reading time. Stories come in every language. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("tag", "str", required=True, doc="Tag as in its Medium link. Spaces become hyphens. Find tags with search/tags (e.g. \"machine-learning\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -89011,7 +89011,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="user_posts",
         http="POST",
         path="/api/v1/medium/user/posts",
-        summary="An author's stories, newest first, 10 a page, with text, tags, clap and response counts and reading time. A list ends at the newest 25. The first page has each story's full text, later pages an opening line: send their url to post for the rest. Member-only stories can be cut to the public preview. 1 credit; nothing found and failed calls are free.",
+        summary="An author's stories, newest first, 10 a page, with text, tags, clap and response counts and reading time. A list ends at the newest 25. The first page has each story's full text, later pages an opening line: send their url to post for the rest. Member-only stories can be cut to the public preview. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("username", "str", required=True, doc="Medium username, with or without @, or a profile link (e.g. \"netflixtechblog\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -89025,7 +89025,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="city_neighborhoods",
         http="POST",
         path="/api/v1/nextdoor/city/neighborhoods",
-        summary="The first 50 neighborhoods of a city on Nextdoor with their page links, in alphabetical order, 25 a page. 1 credit; nothing found and failed calls are free.",
+        summary="The first 50 neighborhoods of a city on Nextdoor with their page links, in alphabetical order, 25 a page. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("url", "str", required=True, doc="Link of a city page (e.g. \"https://nextdoor.com/city/austin--tx/\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -89039,7 +89039,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="profile",
         http="POST",
         path="/api/v1/nextdoor/profile",
-        summary="A public Nextdoor page of a city, a neighborhood or a public agency such as a police department. City pages carry the most: residents, average age and income, homeowner share, scores, counts of neighborhoods, groups and classifieds, and FAQs. Neighborhood and agency pages carry name, description and image; the other fields are null. 1 credit; nothing found and failed calls are free.",
+        summary="A public Nextdoor page of a city, a neighborhood or a public agency such as a police department. City pages carry the most: residents, average age and income, homeowner share, scores, counts of neighborhoods, groups and classifieds, and FAQs. Neighborhood and agency pages carry name, description and image; the other fields are null. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("url", "str", required=True, doc="Link of a city, neighborhood or agency-detail page (e.g. \"https://nextdoor.com/city/austin--tx/\")."),
         ),
@@ -89106,7 +89106,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="profile",
         http="POST",
         path="/api/v1/nodeseek/profile",
-        summary="A NodeSeek user by number: name, bio, level, coin and stardust balances, post, comment, follower and following counts, roles and join date. 4 credits; nothing found and failed calls are free.",
+        summary="A NodeSeek user by number: name, bio, level, coin and stardust balances, post, comment, follower and following counts, roles and join date. 4 credits (9 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("user_id", "str", required=True, doc="User number (author.user_id of a post or comment), or a user page link (e.g. \"1\")."),
         ),
@@ -89119,7 +89119,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="creators",
         http="POST",
         path="/api/v1/patreon/creators",
-        summary="The creators with the most patrons in a category, or across Patreon with top-1000, 20 a page: rank, patron count, tagline and launch date. 1 credit; nothing found and failed calls are free.",
+        summary="The creators with the most patrons in a category, or across Patreon with top-1000, 20 a page: rank, patron count, tagline and launch date. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("category", "Literal[\"top-1000\", \"3d-printing\", \"animals\", \"animation\", \"comics\", \"cosplay\", \"crafts-diy\", \"dance-theater\", \"drawing-painting\", \"finance\", \"games\", \"magazine\", \"music\", \"other\", \"photography\", \"podcasts\", \"video\", \"writing\", \"adult-3d-printing\", \"adult-animation\", \"adult-comics\", \"adult-cosplay\", \"adult-crafts-diy\", \"adult-dance-theater\", \"adult-drawing-painting\", \"adult-games\", \"adult-magazine\", \"adult-music\", \"adult-other\", \"adult-photography\", \"adult-podcasts\", \"adult-video\", \"adult-writing\"]", required=True, doc="Creator category. top-1000 is the overall ranking (e.g. \"podcasts\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -89133,7 +89133,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="profile",
         http="POST",
         path="/api/v1/patreon/profile",
-        summary="A creator's page: what they make, about text, post count, currency, images and launch date. Patron counts, tiers and social links are often not available and then come back empty. 1 credit; nothing found and failed calls are free.",
+        summary="A creator's page: what they make, about text, post count, currency, images and launch date. Patron counts, tiers and social links are often not available and then come back empty. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("username", "str", required=True, doc="The creator's name in the page link, with or without @, or the page link itself (e.g. \"kurzgesagt\")."),
         ),
@@ -89146,7 +89146,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="user_posts",
         http="POST",
         path="/api/v1/patreon/user/posts",
-        summary="A creator's posts, newest first, 20 a page: title, type, like and comment counts, date and link. The list ends at the newest 50 posts. The body of a post is not included, open or paid. 1 credit; nothing found and failed calls are free.",
+        summary="A creator's posts, newest first, 20 a page: title, type, like and comment counts, date and link. The list ends at the newest 50 posts. The body of a post is not included, open or paid. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("username", "str", required=True, doc="The creator's name in the page link, with or without @, or the page link itself (e.g. \"kurzgesagt\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -89173,7 +89173,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="product",
         http="POST",
         path="/api/v1/producthunt/product",
-        summary="A Product Hunt product: name, tagline, description, website, topics, rating, review and follower counts, and its latest launch. 2 credits; nothing found and failed calls are free.",
+        summary="A Product Hunt product: name, tagline, description, website, topics, rating, review and follower counts, and its latest launch. 2 credits (4 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("url", "str", required=True, doc="Product link, or its short name (notion) (e.g. \"https://www.producthunt.com/products/notion\")."),
         ),
@@ -89186,7 +89186,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="product_reviews",
         http="POST",
         path="/api/v1/producthunt/product/reviews",
-        summary="Up to 20 reviews of a product as shown on its page: star ratings out of 5, what the reviewer likes and dislikes, tagged pros and cons, votes and author. Not every review of a much-reviewed product is included. 1 credit; nothing found and failed calls are free.",
+        summary="Up to 20 reviews of a product as shown on its page: star ratings out of 5, what the reviewer likes and dislikes, tagged pros and cons, votes and author. Not every review of a much-reviewed product is included. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("url", "str", required=True, doc="Product link, or its short name (notion) (e.g. \"https://www.producthunt.com/products/notion\")."),
         ),
@@ -89199,7 +89199,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="trending",
         http="POST",
         path="/api/v1/producthunt/trending",
-        summary="Products launching on Product Hunt today, 20 a page: name, tagline and link. Votes are not included, and the order is not the ranking. 1 credit; nothing found and failed calls are free.",
+        summary="Products launching on Product Hunt today, 20 a page: name, tagline and link. Votes are not included, and the order is not the ranking. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
         ),
@@ -89212,7 +89212,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="board_posts",
         http="POST",
         path="/api/v1/ptt/board/posts",
-        summary="Posts on one board of PTT, Taiwan's largest bulletin board, newest first, about 20 a page. The first page also carries the pinned posts. score is pushes minus boos as the board shows it, so it stops at 100. 9 credits; nothing found and failed calls are free.",
+        summary="Posts on one board of PTT, Taiwan's largest bulletin board, newest first, about 20 a page. The first page also carries the pinned posts. score is pushes minus boos as the board shows it, so it stops at 100. 9 credits (19 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("board", "str", required=True, doc="English board name (any case) or a board link (e.g. \"Stock\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -89226,7 +89226,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="boards_directory",
         http="POST",
         path="/api/v1/ptt/boards/directory",
-        summary="One level of PTT's board directory. Without folder_id it is the top level. Send the id of a folder as folder_id to open it; a row of type board is a board whose name the other endpoints take. 2 credits; nothing found and failed calls are free.",
+        summary="One level of PTT's board directory. Without folder_id it is the top level. Send the id of a folder as folder_id to open it; a row of type board is a board whose name the other endpoints take. 2 credits (5 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("folder_id", "Optional[str]", doc="id of a row of type folder (e.g. \"2870\")."),
         ),
@@ -89239,7 +89239,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="boards_trending",
         http="POST",
         path="/api/v1/ptt/boards/trending",
-        summary="PTT's busiest boards right now, up to 128 in one answer, by the number of people online. A board's name is what the other endpoints take as board. 2 credits; nothing found and failed calls are free.",
+        summary="PTT's busiest boards right now, up to 128 in one answer, by the number of people online. A board's name is what the other endpoints take as board. 2 credits (5 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("keyword", "Optional[str]", doc="Only hot boards whose name or title contains this (e.g. \"baseball\")."),
         ),
@@ -89281,7 +89281,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="search",
         http="POST",
         path="/api/v1/ptt/search",
-        summary="Posts on one PTT board whose title matches a keyword, newest first, 20 a page. PTT has no search across boards. score is pushes minus boos as the board shows it, so it stops at 100. 9 credits; nothing found and failed calls are free.",
+        summary="Posts on one PTT board whose title matches a keyword, newest first, 20 a page. PTT has no search across boards. score is pushes minus boos as the board shows it, so it stops at 100. 9 credits (19 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("board", "str", required=True, doc="English board name (any case) or a board link (e.g. \"Stock\")."),
             Param("keyword", "str", required=True, doc="Words in the title. PTT's own operators work too: author:<username>, recommend:50 (at least 50 pushes), thread:<title> (e.g. \"NVIDIA\")."),
@@ -89296,7 +89296,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="post",
         http="POST",
         path="/api/v1/snapchat/post",
-        summary="One Spotlight video by link: text, hashtags, view and share counts, duration, date, author and media links. 1 credit; nothing found and failed calls are free.",
+        summary="One Spotlight video by link: text, hashtags, view and share counts, duration, date, author and media links. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("url", "str", required=True, doc="Link of a Spotlight video"),
         ),
@@ -89309,7 +89309,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="profile",
         http="POST",
         path="/api/v1/snapchat/profile",
-        summary="A public Snapchat profile: name, bio, subscriber count, verification, category, website, images, related accounts, and how many lenses, highlights and Spotlight videos it shows. 1 credit; nothing found and failed calls are free.",
+        summary="A public Snapchat profile: name, bio, subscriber count, verification, category, website, images, related accounts, and how many lenses, highlights and Spotlight videos it shows. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("username", "str", required=True, doc="Snapchat username of a public profile, with or without @, or a profile link (e.g. \"nba\")."),
         ),
@@ -89322,7 +89322,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="user_posts",
         http="POST",
         path="/api/v1/snapchat/user/posts",
-        summary="The latest Spotlight videos on a profile in one answer, newest first, with description, date, media links and view counts where Snapchat shows them. 1 credit; nothing found and failed calls are free.",
+        summary="The latest Spotlight videos on a profile in one answer, newest first, with description, date, media links and view counts where Snapchat shows them. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("username", "str", required=True, doc="Snapchat username of a public profile, with or without @, or a profile link (e.g. \"nba\")."),
         ),
@@ -89335,7 +89335,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="user_stories",
         http="POST",
         path="/api/v1/snapchat/user/stories",
-        summary="The snaps in a profile's current public story, with media and thumbnail links. Empty when the profile has no public story to show. 1 credit; nothing found and failed calls are free.",
+        summary="The snaps in a profile's current public story, with media and thumbnail links. Empty when the profile has no public story to show. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("username", "str", required=True, doc="Snapchat username of a public profile, with or without @, or a profile link (e.g. \"nba\")."),
         ),
@@ -89348,7 +89348,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="recommended",
         http="POST",
         path="/api/v1/sspai/recommended",
-        summary="Articles recommended on the front page of SSPAI, a Chinese site about apps, devices and productivity, about 10 a page: title, excerpt, author, cover, like and comment counts, and whether the article is free to read. 6 credits; nothing found and failed calls are free.",
+        summary="Articles recommended on the front page of SSPAI, a Chinese site about apps, devices and productivity, about 10 a page: title, excerpt, author, cover, like and comment counts, and whether the article is free to read. 6 credits (12 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
         ),
@@ -89375,7 +89375,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="post_answers",
         http="POST",
         path="/api/v1/stackoverflow/post/answers",
-        summary="The answers to a question with their full text, 20 a page, highest score first unless sort says otherwise. 9 credits; nothing found and failed calls are free.",
+        summary="The answers to a question with their full text, 20 a page, highest score first unless sort says otherwise. 9 credits (19 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("url", "str", required=True, doc="Question link, or the question's number together with site (e.g. \"https://stackoverflow.com/questions/11227809\")."),
             Param("site", "Optional[str]", doc="Stack Exchange site: stackoverflow (default), serverfault, superuser, askubuntu, math, (e.g. \"stackoverflow\")."),
@@ -89391,7 +89391,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="profile",
         http="POST",
         path="/api/v1/stackoverflow/profile",
-        summary="A user: reputation, gold, silver and bronze badges, location, website and when the account was created. 4 credits; nothing found and failed calls are free.",
+        summary="A user: reputation, gold, silver and bronze badges, location, website and when the account was created. 4 credits (9 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("user_id", "str", required=True, doc="User number, or a profile link (e.g. \"22656\")."),
             Param("site", "Optional[str]", doc="Stack Exchange site: stackoverflow (default), serverfault, superuser, askubuntu, math, (e.g. \"stackoverflow\")."),
@@ -89405,7 +89405,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="search",
         http="POST",
         path="/api/v1/stackoverflow/search",
-        summary="Questions that match a keyword, 20 a page, with score, answer count, views and tags. Works on the other Stack Exchange sites too. The full question text is in the post endpoint. 3 credits; nothing found and failed calls are free.",
+        summary="Questions that match a keyword, 20 a page, with score, answer count, views and tags. Works on the other Stack Exchange sites too. The full question text is in the post endpoint. 3 credits (6 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("keyword", "str", required=True, doc="Keyword (e.g. \"python asyncio\")."),
             Param("site", "Optional[str]", doc="Stack Exchange site: stackoverflow (default), serverfault, superuser, askubuntu, math, (e.g. \"stackoverflow\")."),
@@ -89422,7 +89422,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="trending",
         http="POST",
         path="/api/v1/stackoverflow/trending",
-        summary="Questions that are hot now, or the top voted, newest, recently active, or hot this week or month, 20 a page. Can be limited to tags. 3 credits; nothing found and failed calls are free.",
+        summary="Questions that are hot now, or the top voted, newest, recently active, or hot this week or month, 20 a page. Can be limited to tags. 3 credits (6 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("site", "Optional[str]", doc="Stack Exchange site: stackoverflow (default), serverfault, superuser, askubuntu, math, (e.g. \"stackoverflow\")."),
             Param("tag", "Optional[str]", doc="Only questions with this tag. Several, up to 5, separated by semicolons: python;asyncio (e.g. \"python\")."),
@@ -89438,7 +89438,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="post",
         http="POST",
         path="/api/v1/substack/post",
-        summary="One Substack post by link: title, subtitle, preview text, audience, tags, like, comment and restack counts, word count, author and publication. The full body is not included. 1 credit; nothing found and failed calls are free.",
+        summary="One Substack post by link: title, subtitle, preview text, audience, tags, like, comment and restack counts, word count, author and publication. The full body is not included. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("url", "str", required=True, doc="Post link, as returned in url by publication/posts (e.g. \"https://www.generativevalue.com/p/an-overview-of-the-semiconductor\")."),
         ),
@@ -89451,7 +89451,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="post_comments",
         http="POST",
         path="/api/v1/substack/post/comments",
-        summary="Comments and replies on a post, 20 a page. A reply carries the id of the comment it answers. Empty when a publication keeps its comments to subscribers. 1 credit; nothing found and failed calls are free.",
+        summary="Comments and replies on a post, 20 a page. A reply carries the id of the comment it answers. Empty when a publication keeps its comments to subscribers. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("url", "str", required=True, doc="Post link, as returned in url by publication/posts (e.g. \"https://www.generativevalue.com/p/an-overview-of-the-semiconductor\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -89465,7 +89465,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="publication",
         http="POST",
         path="/api/v1/substack/publication",
-        summary="One Substack publication by link: name, description, language, own domain, author, images and whether it sells paid subscriptions. The subscriber count is often not shown. 1 credit; nothing found and failed calls are free.",
+        summary="One Substack publication by link: name, description, language, own domain, author, images and whether it sells paid subscriptions. The subscriber count is often not shown. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("url", "str", required=True, doc="The publication's link, on substack.com or its own domain, or the name before .substack.com (e.g. \"https://lenny.substack.com\")."),
         ),
@@ -89478,7 +89478,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="publication_posts",
         http="POST",
         path="/api/v1/substack/publication/posts",
-        summary="Posts of a publication, newest first, 10 a page, with preview text, audience, like, comment and restack counts and word count. Limit them to a date range with since and until. 1 credit; nothing found and failed calls are free.",
+        summary="Posts of a publication, newest first, 10 a page, with preview text, audience, like, comment and restack counts and word count. Limit them to a date range with since and until. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("url", "str", required=True, doc="The publication's link, on substack.com or its own domain, or the name before .substack.com (e.g. \"https://lenny.substack.com\")."),
             Param("since", "Optional[str]", doc="Only posts published on or after this date (YYYY-MM-DD) (e.g. \"2026-10-01\")."),
@@ -89494,7 +89494,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="search",
         http="POST",
         path="/api/v1/substack/search",
-        summary="Substack publications and writers that match a keyword, 10 a page, with description, author and subscriber count where Substack shows it. Large subscriber counts are rounded by Substack. 1 credit; nothing found and failed calls are free.",
+        summary="Substack publications and writers that match a keyword, 10 a page, with description, author and subscriber count where Substack shows it. Large subscriber counts are rounded by Substack. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("keyword", "str", required=True, doc="Keyword (e.g. \"technology\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -89522,7 +89522,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="user_notes",
         http="POST",
         path="/api/v1/substack/user/notes",
-        summary="A writer's Notes feed, newest first, 25 a page: their short notes and the posts they restacked. 1 credit; nothing found and failed calls are free.",
+        summary="A writer's Notes feed, newest first, 25 a page: their short notes and the posts they restacked. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("username", "str", required=True, doc="Substack username, with or without @, or a profile link (e.g. \"lenny\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -89686,7 +89686,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="trending",
         http="POST",
         path="/api/v1/toutiao/trending",
-        summary="The Toutiao hot list now, about 50 topics in one call: title, link, rank, heat score, label and categories. A pinned topic comes first and has no rank or score. 5 credits; nothing found and failed calls are free.",
+        summary="The Toutiao hot list now, about 50 topics in one call: title, link, rank, heat score, label and categories. A pinned topic comes first and has no rank or score. 5 credits (10 from January 31, 2027); nothing found and failed calls are free.",
         params=(
         ),
         credits=5,
@@ -89740,7 +89740,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="post",
         http="POST",
         path="/api/v1/truthsocial/post",
-        summary="One post by link: text, author, like, repost and reply counts, hashtags and media links. 1 credit; nothing found and failed calls are free.",
+        summary="One post by link: text, author, like, repost and reply counts, hashtags and media links. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("url", "str", required=True, doc="Post link, as returned in url by user/posts (e.g. \"https://truthsocial.com/@realDonaldTrump/117826655702262998\")."),
         ),
@@ -89753,7 +89753,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="profile",
         http="POST",
         path="/api/v1/truthsocial/profile",
-        summary="A Truth Social account: name, bio, website, location, verification, follower, following and post counts, and when it joined. 1 credit; nothing found and failed calls are free.",
+        summary="A Truth Social account: name, bio, website, location, verification, follower, following and post counts, and when it joined. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("username", "str", required=True, doc="Truth Social username, with or without @, or a profile link (e.g. \"realDonaldTrump\")."),
         ),
@@ -89766,7 +89766,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="trending",
         http="POST",
         path="/api/v1/truthsocial/trending",
-        summary="Posts trending on Truth Social now, 20 a page, with their authors and like, repost and reply counts. 1 credit; nothing found and failed calls are free.",
+        summary="Posts trending on Truth Social now, 20 a page, with their authors and like, repost and reply counts. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
         ),
@@ -89779,7 +89779,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="user_posts",
         http="POST",
         path="/api/v1/truthsocial/user/posts",
-        summary="An account's posts, newest first, 20 a page, with like, repost and reply counts, hashtags and media links. 1 credit; nothing found and failed calls are free.",
+        summary="An account's posts, newest first, 20 a page, with like, repost and reply counts, hashtags and media links. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("username", "str", required=True, doc="Truth Social username, with or without @, or a profile link (e.g. \"realDonaldTrump\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -89793,7 +89793,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="user_replies",
         http="POST",
         path="/api/v1/truthsocial/user/replies",
-        summary="Replies an account wrote, up to 20 a page, each with the id of the post it answers. These are not the replies other people left on its posts. 1 credit; nothing found and failed calls are free.",
+        summary="Replies an account wrote, up to 20 a page, each with the id of the post it answers. These are not the replies other people left on its posts. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("username", "str", required=True, doc="Truth Social username, with or without @, or a profile link (e.g. \"realDonaldTrump\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -89807,7 +89807,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="profile",
         http="POST",
         path="/api/v1/tumblr/profile",
-        summary="A Tumblr blog: name, description, link and the time of its latest post. Tumblr does not publish follower counts. 1 credit; nothing found and failed calls are free.",
+        summary="A Tumblr blog: name, description, link and the time of its latest post. Tumblr does not publish follower counts. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("username", "str", required=True, doc="Blog name, or a blog link such as https://nasa.tumblr.com (e.g. \"nasa\")."),
         ),
@@ -89820,7 +89820,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="tag",
         http="POST",
         path="/api/v1/tumblr/tag",
-        summary="Public posts that carry a tag, newest first, up to 20 a page, with full text, tags, type and note count. Notes are likes, reblogs and replies together. 9 credits; nothing found and failed calls are free.",
+        summary="Public posts that carry a tag, newest first, up to 20 a page, with full text, tags, type and note count. Notes are likes, reblogs and replies together. 9 credits (19 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("tag", "str", required=True, doc="Tag, with or without # (e.g. \"nasa\")."),
             Param("post_type", "Optional[Literal[\"text\", \"photo\", \"video\", \"quote\", \"link\", \"audio\"]]", doc="Keep only posts of this type. Each page of 20 is filtered, so it holds fewer posts, sometimes none: follow next_cursor. All types when left out."),
@@ -89835,7 +89835,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="user_posts",
         http="POST",
         path="/api/v1/tumblr/user/posts",
-        summary="A blog's posts, newest first, up to 20 a page, with full text, tags, type and note count. Notes are likes, reblogs and replies together. 9 credits; nothing found and failed calls are free.",
+        summary="A blog's posts, newest first, up to 20 a page, with full text, tags, type and note count. Notes are likes, reblogs and replies together. 9 credits (19 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("username", "str", required=True, doc="Blog name, or a blog link such as https://nasa.tumblr.com (e.g. \"nasa\")."),
             Param("post_type", "Optional[Literal[\"text\", \"photo\", \"video\", \"quote\", \"link\", \"audio\"]]", doc="Keep only posts of this type. Each page of 20 is filtered, so it holds fewer posts, sometimes none: follow next_cursor. All types when left out."),
@@ -89850,7 +89850,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="node_posts",
         http="POST",
         path="/api/v1/v2ex/node/posts",
-        summary="The newest topics in one V2EX node (its name for a board), about 10 in one answer, with the full text, author and reply count. 6 credits; nothing found and failed calls are free.",
+        summary="The newest topics in one V2EX node (its name for a board), about 10 in one answer, with the full text, author and reply count. 6 credits (12 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("node", "str", required=True, doc="Node slug as in v2ex.com/go/python, e.g. python, jobs, create, apple"),
         ),
@@ -89876,7 +89876,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="profile",
         http="POST",
         path="/api/v1/v2ex/profile",
-        summary="A V2EX member: member number, avatar and join date. The bio, website, GitHub, Twitter and location are filled only when the member gave them. 4 credits; nothing found and failed calls are free.",
+        summary="A V2EX member: member number, avatar and join date. The bio, website, GitHub, Twitter and location are filled only when the member gave them. 4 credits (9 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("username", "str", required=True, doc="V2EX username or profile link (e.g. \"Livid\")."),
         ),
@@ -89889,7 +89889,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="trending",
         http="POST",
         path="/api/v1/v2ex/trending",
-        summary="Today's hot topics on V2EX, about 10 in one answer, with the full text, node, author and reply count. 5 credits; nothing found and failed calls are free.",
+        summary="Today's hot topics on V2EX, about 10 in one answer, with the full text, node, author and reply count. 5 credits (11 from January 31, 2027); nothing found and failed calls are free.",
         params=(
         ),
         credits=5,
@@ -89901,7 +89901,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="community",
         http="POST",
         path="/api/v1/vk/community",
-        summary="A public VK community: name, description, subscriber count, avatar and cover image. 1 credit; nothing found and failed calls are free.",
+        summary="A public VK community: name, description, subscriber count, avatar and cover image. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("community_id", "str", required=True, doc="Community number, with or without club or public in front, or such a vk.com link (e.g. \"22822305\")."),
         ),
@@ -89914,7 +89914,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="user_posts",
         http="POST",
         path="/api/v1/vk/user/posts",
-        summary="Posts on the public wall of a VK community or user, up to 20, with like, comment, repost and view counts. A pinned post comes first, then the newest. There is no second page. 4 credits; nothing found and failed calls are free.",
+        summary="Posts on the public wall of a VK community or user, up to 20, with like, comment, repost and view counts. A pinned post comes first, then the newest. There is no second page. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("username", "str", required=True, doc="Short name of a community or user (fastest), club number, or vk.com link (e.g. \"vk\")."),
         ),
@@ -89927,7 +89927,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="profile",
         http="POST",
         path="/api/v1/wechat-channels/profile",
-        summary="A WeChat Channels account: name, bio, avatar, region, verification, video and collection counts, live hours and linked WeChat accounts. The follower count is filled only for accounts that show it. 6 credits; nothing found and failed calls are free.",
+        summary="A WeChat Channels account: name, bio, avatar, region, verification, video and collection counts, live hours and linked WeChat accounts. The follower count is filled only for accounts that show it. 6 credits (12 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("username", "str", required=True, doc="Channel id shown on the account's page (sph...), or the account id (v2_...@finder) from a video's author.username (e.g. \"sphi9BjV8GK0Zsl\")."),
         ),
@@ -89940,7 +89940,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="video",
         http="POST",
         path="/api/v1/wechat-channels/video",
-        summary="One WeChat Channels video: title, description, cover, length, size, author, and like, favorite, share and comment counts. WeChat rounds like and favorite counts above 10,000 to the hundreds, and shows every count from 100,000 up as 100002. 5 credits; nothing found and failed calls are free.",
+        summary="One WeChat Channels video: title, description, cover, length, size, author, and like, favorite, share and comment counts. WeChat rounds like and favorite counts above 10,000 to the hundreds, and shows every count from 100,000 up as 100002. 5 credits (10 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("video", "str", required=True, doc="Numeric video id (e.g. \"15082111255489153148\")."),
         ),
@@ -89953,7 +89953,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="video_comments",
         http="POST",
         path="/api/v1/wechat-channels/video/comments",
-        summary="Top-level comments on a WeChat Channels video, up to 25 a page, with like count, date and the commenter's region. The author's username is filled only for commenters who have a Channels account. 6 credits; nothing found and failed calls are free.",
+        summary="Top-level comments on a WeChat Channels video, up to 25 a page, with like count, date and the commenter's region. The author's username is filled only for commenters who have a Channels account. 6 credits (12 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("video", "str", required=True, doc="Numeric video id (e.g. \"15082111255489153148\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -89967,7 +89967,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="account",
         http="POST",
         path="/api/v1/wechat/account",
-        summary="An official account: name, original ID, description, avatar and whether it is a subscription or a service account. WeChat publishes no follower counts. 6 credits; nothing found and failed calls are free.",
+        summary="An official account: name, original ID, description, avatar and whether it is a subscription or a service account. WeChat publishes no follower counts. 6 credits (12 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("account", "str", required=True, doc="WeChat ID of the official account, its original ID (gh_...), or a link to one of its articles. Not a personal WeChat ID (e.g. \"rmrbwx\")."),
         ),
@@ -89980,7 +89980,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="account_articles",
         http="POST",
         path="/api/v1/wechat/account/articles",
-        summary="The latest articles of an official account, newest first, up to 30 a page. For some accounts WeChat gives only the first page. position is the article's place in the push it was sent with: 1 is the headline. 6 credits; nothing found and failed calls are free.",
+        summary="The latest articles of an official account, newest first, up to 30 a page. For some accounts WeChat gives only the first page. position is the article's place in the push it was sent with: 1 is the headline. 6 credits (12 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("account", "str", required=True, doc="WeChat ID of the official account, its original ID (gh_...), its exact full name, or a link to one of its articles. Not a personal WeChat ID (e.g. \"rmrbwx\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -89994,7 +89994,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="account_articles_today",
         http="POST",
         path="/api/v1/wechat/account/articles/today",
-        summary="Articles an official account published today, China time. Empty when it has not published today. 6 credits; nothing found and failed calls are free.",
+        summary="Articles an official account published today, China time. Empty when it has not published today. 6 credits (12 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("account", "str", required=True, doc="WeChat ID of the official account, its original ID (gh_...), its exact full name, or a link to one of its articles. Not a personal WeChat ID (e.g. \"rmrbwx\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -90008,7 +90008,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="article",
         http="POST",
         path="/api/v1/wechat/article",
-        summary="One article in full: text, HTML, images, author, account, hashtags, date and the region it was published from. 4 credits; nothing found and failed calls are free.",
+        summary="One article in full: text, HTML, images, author, account, hashtags, date and the region it was published from. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("url", "str", required=True, doc="Article link on mp.weixin.qq.com, as returned by search and account/articles. Temporary links that carry a signature and timestamp may not open."),
         ),
@@ -90021,7 +90021,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="article_comments",
         http="POST",
         path="/api/v1/wechat/article/comments",
-        summary="The comments shown under an article, up to 260 in one answer, with like and reply counts, date and the commenter's country and province. An account chooses which comments it shows. 5 credits; nothing found and failed calls are free.",
+        summary="The comments shown under an article, up to 260 in one answer, with like and reply counts, date and the commenter's country and province. An account chooses which comments it shows. 5 credits (10 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("url", "str", required=True, doc="Article link on mp.weixin.qq.com, as returned by search and account/articles. Temporary links that carry a signature and timestamp may not open."),
         ),
@@ -90034,7 +90034,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="article_comments_replies",
         http="POST",
         path="/api/v1/wechat/article/comments/replies",
-        summary="Replies to one comment under an article, with like count, date and the author's country and province. Reply ids count up from 1 inside each comment. 5 credits; nothing found and failed calls are free.",
+        summary="Replies to one comment under an article, with like count, date and the author's country and province. Reply ids count up from 1 inside each comment. 5 credits (10 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("url", "str", required=True, doc="Article link on mp.weixin.qq.com, as returned by search and account/articles. Temporary links that carry a signature and timestamp may not open."),
             Param("comment_id", "str", required=True, doc="id of a comment from article/comments of the same article, with reply_count above 0 (e.g. \"464459030404794990\")."),
@@ -90049,7 +90049,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="article_metrics",
         http="POST",
         path="/api/v1/wechat/article/metrics",
-        summary="Read, like, recommend (Wow), share, favorite and comment counts of an article. WeChat shows a read count above 100,000 as 100001. 4 credits; nothing found and failed calls are free.",
+        summary="Read, like, recommend (Wow), share, favorite and comment counts of an article. WeChat shows a read count above 100,000 as 100001. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("url", "str", required=True, doc="Article link on mp.weixin.qq.com, as returned by search and account/articles. Temporary links that carry a signature and timestamp may not open."),
         ),
@@ -90062,7 +90062,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="search",
         http="POST",
         path="/api/v1/wechat/search",
-        summary="Articles by WeChat official accounts that match a keyword, up to 20, with title, summary, cover, account name and date. 6 credits; nothing found and failed calls are free.",
+        summary="Articles by WeChat official accounts that match a keyword, up to 20, with title, summary, cover, account name and date. 6 credits (12 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("keyword", "str", required=True, doc="Keyword (e.g. \"Tesla\")."),
             Param("category", "Optional[Literal[\"all\", \"latest\", \"hot\"]]", doc="WeChat's own search tabs: all, latest or hot articles"),
@@ -90076,7 +90076,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="hashtag",
         http="POST",
         path="/api/v1/xiaohongshu/hashtag",
-        summary="A hashtag topic: name, description, view count and how many notes discuss it. 4 credits; nothing found and failed calls are free.",
+        summary="A hashtag topic: name, description, view count and how many notes discuss it. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("topic_id", "str", required=True, doc="Topic id from the topics of a post, or a topic link (e.g. \"5a438d9d800086066172097e\")."),
         ),
@@ -90089,7 +90089,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="hashtag_posts",
         http="POST",
         path="/api/v1/xiaohongshu/hashtag/posts",
-        summary="Notes under a hashtag topic, up to 20 a page, with title, images, date and like count. Other counts and the text are often missing here: post has them. 4 credits; nothing found and failed calls are free.",
+        summary="Notes under a hashtag topic, up to 20 a page, with title, images, date and like count. Other counts and the text are often missing here: post has them. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("topic_id", "str", required=True, doc="Topic id from the topics of a post, or a topic link (e.g. \"5a438d9d800086066172097e\")."),
             Param("sort", "Optional[Literal[\"newest\", \"popular\"]]", doc="Sort."),
@@ -90104,7 +90104,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="post",
         http="POST",
         path="/api/v1/xiaohongshu/post",
-        summary="One note in full: text, images, topics, like, collect, comment and share counts, and author. For the video file use post/video. 4 credits; nothing found and failed calls are free.",
+        summary="One note in full: text, images, topics, like, collect, comment and share counts, and author. For the video file use post/video. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("url", "str", required=True, doc="Note link, share link (xhslink.com) or note id. Send a link from our responses unchanged, with its xsec_token (e.g. \"https://www.xiaohongshu.com/explore/6b0a6ee3000000002501d310\")."),
         ),
@@ -90117,7 +90117,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="post_comments",
         http="POST",
         path="/api/v1/xiaohongshu/post/comments",
-        summary="Top-level comments on a note, up to 15 a page, with like and reply counts, region, images and the first replies. The default order changes between calls, so pages can repeat or miss a comment: newest is stable. 4 credits; nothing found and failed calls are free.",
+        summary="Top-level comments on a note, up to 15 a page, with like and reply counts, region, images and the first replies. The default order changes between calls, so pages can repeat or miss a comment: newest is stable. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("url", "str", required=True, doc="Note link, share link (xhslink.com) or note id. Send a link from our responses unchanged, with its xsec_token (e.g. \"https://www.xiaohongshu.com/explore/6b0a6ee3000000002501d310\")."),
             Param("sort", "Optional[Literal[\"default\", \"newest\", \"most_liked\"]]", doc="Sort."),
@@ -90132,7 +90132,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="post_comments_replies",
         http="POST",
         path="/api/v1/xiaohongshu/post/comments/replies",
-        summary="Replies to one comment on a note, up to 10 a page. Xiaohongshu hides the user ids here, so authors carry their red_id and name. 4 credits; nothing found and failed calls are free.",
+        summary="Replies to one comment on a note, up to 10 a page. Xiaohongshu hides the user ids here, so authors carry their red_id and name. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("url", "str", required=True, doc="Note link, share link (xhslink.com) or note id. Send a link from our responses unchanged, with its xsec_token (e.g. \"https://www.xiaohongshu.com/explore/6b0a6ee3000000002501d310\")."),
             Param("comment_id", "str", required=True, doc="id of a comment from post/comments of the same note (e.g. \"6b0a6ef4000000002d01218d\")."),
@@ -90147,7 +90147,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="post_video",
         http="POST",
         path="/api/v1/xiaohongshu/post/video",
-        summary="A link to the video file of a video note, with its length. 4 credits; nothing found and failed calls are free.",
+        summary="A link to the video file of a video note, with its length. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("url", "str", required=True, doc="Note link, share link (xhslink.com) or note id. Send a link from our responses unchanged, with its xsec_token (e.g. \"https://www.xiaohongshu.com/explore/6b09c7b1000000002a029cb7\")."),
         ),
@@ -90160,7 +90160,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="product",
         http="POST",
         path="/api/v1/xiaohongshu/product",
-        summary="One product in the Xiaohongshu shop: price, stock, units sold, category, images, attributes, and the shop with its rating and sales. 4 credits; nothing found and failed calls are free.",
+        summary="One product in the Xiaohongshu shop: price, stock, units sold, category, images, attributes, and the shop with its rating and sales. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("product_id", "str", required=True, doc="Product id from search/products, or a product link (e.g. \"67f24b49ee8f09000139bcd8\")."),
         ),
@@ -90173,7 +90173,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="product_reviews",
         http="POST",
         path="/api/v1/xiaohongshu/product/reviews",
-        summary="Buyer reviews of a product, 20 a page, with product, service and delivery ratings, text, images, tags and the variant bought. created_at is exact to the day. 4 credits; nothing found and failed calls are free.",
+        summary="Buyer reviews of a product, 20 a page, with product, service and delivery ratings, text, images, tags and the variant bought. created_at is exact to the day. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("product_id", "str", required=True, doc="Product id from search/products, or a product link (e.g. \"67f24b49ee8f09000139bcd8\")."),
             Param("sort", "Optional[Literal[\"default\", \"newest\"]]", doc="Accepted, but has no effect on the results."),
@@ -90188,7 +90188,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="profile",
         http="POST",
         path="/api/v1/xiaohongshu/profile",
-        summary="An account: name, bio, avatar, region, follower, following and post counts, and the likes and collects its notes received. 4 credits; nothing found and failed calls are free.",
+        summary="An account: name, bio, avatar, region, follower, following and post counts, and the likes and collects its notes received. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("user_id", "str", required=True, doc="User id or profile link (e.g. \"5c908b6d00000000100287d3\")."),
         ),
@@ -90201,7 +90201,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="search",
         http="POST",
         path="/api/v1/xiaohongshu/search",
-        summary="Xiaohongshu (RedNote) notes that match a keyword, up to 20 a page, with like, collect, comment and share counts, images and author. The text can be cut short: post has it in full. 4 credits; nothing found and failed calls are free.",
+        summary="Xiaohongshu (RedNote) notes that match a keyword, up to 20 a page, with like, collect, comment and share counts, images and author. The text can be cut short: post has it in full. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("keyword", "str", required=True, doc="Keyword (e.g. \"starbucks\")."),
             Param("sort", "Optional[Literal[\"relevance\", \"newest\", \"most_liked\", \"most_commented\", \"most_collected\"]]", doc="Sort."),
@@ -90218,7 +90218,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="search_products",
         http="POST",
         path="/api/v1/xiaohongshu/search/products",
-        summary="Products in the Xiaohongshu shop that match a keyword, up to 20 a page, with price, stock, units sold and shop. 4 credits; nothing found and failed calls are free.",
+        summary="Products in the Xiaohongshu shop that match a keyword, up to 20 a page, with price, stock, units sold and shop. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("keyword", "str", required=True, doc="Keyword (e.g. \"sunscreen\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -90232,7 +90232,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="search_suggestions",
         http="POST",
         path="/api/v1/xiaohongshu/search/suggestions",
-        summary="What the Xiaohongshu search box suggests for a text, usually 12 to 15 rows. A row of type user is a suggested account and carries it in user. 4 credits; nothing found and failed calls are free.",
+        summary="What the Xiaohongshu search box suggests for a text, usually 12 to 15 rows. A row of type user is a suggested account and carries it in user. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("keyword", "str", required=True, doc="Keyword (e.g. \"iphone\")."),
         ),
@@ -90245,7 +90245,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="search_users",
         http="POST",
         path="/api/v1/xiaohongshu/search/users",
-        summary="Accounts that match a keyword, up to 20 a page, with their verification. 4 credits; nothing found and failed calls are free.",
+        summary="Accounts that match a keyword, up to 20 a page, with their verification. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("keyword", "str", required=True, doc="Keyword (e.g. \"starbucks\")."),
             Param("account_type", "Optional[Literal[\"general\", \"verified_individual\", \"business\"]]", doc="Unverified accounts, verified people or verified businesses. All when left out."),
@@ -90261,7 +90261,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="trending",
         http="POST",
         path="/api/v1/xiaohongshu/trending",
-        summary="Notes Xiaohongshu recommends on its explore page right now, about 20 a page, with title, cover and author name. Use post for the counts and the text. 4 credits; nothing found and failed calls are free.",
+        summary="Notes Xiaohongshu recommends on its explore page right now, about 20 a page, with title, cover and author name. Use post for the counts and the text. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
         ),
@@ -90274,7 +90274,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="trending_searches",
         http="POST",
         path="/api/v1/xiaohongshu/trending/searches",
-        summary="The Xiaohongshu hot search list: usually 20 terms in rank order, with the heat figure the site shows. The list can stay the same for a day. 4 credits; nothing found and failed calls are free.",
+        summary="The Xiaohongshu hot search list: usually 20 terms in rank order, with the heat figure the site shows. The list can stay the same for a day. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.",
         params=(
         ),
         credits=4,
@@ -90286,7 +90286,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="user_followers",
         http="POST",
         path="/api/v1/xiaohongshu/user/followers",
-        summary="Accounts that follow an account, up to 20 a page. Many accounts hide this list, and the answer is then empty. 4 credits; nothing found and failed calls are free.",
+        summary="Accounts that follow an account, up to 20 a page. Many accounts hide this list, and the answer is then empty. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("user_id", "str", required=True, doc="User id or profile link (e.g. \"5c908b6d00000000100287d3\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -90300,7 +90300,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="user_following",
         http="POST",
         path="/api/v1/xiaohongshu/user/following",
-        summary="Accounts an account follows, up to 20 a page, with bio and verification. Many accounts hide this list, and the answer is then empty. 4 credits; nothing found and failed calls are free.",
+        summary="Accounts an account follows, up to 20 a page, with bio and verification. Many accounts hide this list, and the answer is then empty. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("user_id", "str", required=True, doc="User id or profile link (e.g. \"63fc9210000000001002a65d\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -90314,7 +90314,7 @@ _CATALOG_2026_12_22_ENDPOINTS: tuple[Endpoint, ...] = (
         method="user_posts",
         http="POST",
         path="/api/v1/xiaohongshu/user/posts",
-        summary="An account's notes, pinned ones first, 20 or more a page, with title, cover, date and like count. Xiaohongshu leaves the other counts and the text out of this list: post has them. 4 credits; nothing found and failed calls are free.",
+        summary="An account's notes, pinned ones first, 20 or more a page, with title, cover, date and like count. Xiaohongshu leaves the other counts and the text out of this list: post has them. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.",
         params=(
             Param("user_id", "str", required=True, doc="User id or profile link (e.g. \"5c908b6d00000000100287d3\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours"),
@@ -91225,7 +91225,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
         method="channel_videos",
         http="POST",
         path="/api/v2/youtube/channel/videos",
-        summary="A channel's uploaded videos, newest first, 100 a page. 1 credit; nothing found is free.",
+        summary="A channel's uploaded videos, newest first, 100 a page. 1 credit (2 from January 31, 2027); nothing found is free.",
         params=(
             Param("channel_id", "str", required=True, doc="Channel id, @handle, or URL (e.g. \"UCX6OQ3DkcsbYNE6H8uQQuVA\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours."),
@@ -91278,7 +91278,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
         method="streams",
         http="POST",
         path="/api/v1/youtube/streams",
-        summary="Playable / downloadable stream formats for a YouTube video. Costs 3 credits.",
+        summary="Playable / downloadable stream formats for a YouTube video. Costs 3 credits (6 from January 31, 2027).",
         params=(
             _req("video_id", "YouTube video id."),
         ),
@@ -91955,7 +91955,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
         method="user_reels",
         http="POST",
         path="/api/v2/instagram/user/reels",
-        summary="An account's Reels, 12 per page: caption, plays, likes, comments, duration, video URL and music. Page with next_cursor. 1 credit per page. Nothing found and failed calls are free.",
+        summary="An account's Reels, 12 per page: caption, plays, likes, comments, duration, video URL and music. Page with next_cursor. 1 credit (2 from January 31, 2027) per page. Nothing found and failed calls are free.",
         params=(
             Param("username", "Optional[str]", doc="Instagram username, with or without @, or a profile link (e.g. \"natgeo\")."),
             Param("user_id", "Optional[str]", doc="Numeric Instagram user id, instead of username (e.g. \"787132\")."),
@@ -92482,7 +92482,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
         summary=(
             "A member's posts, or the posts they commented on or reacted to. 50 per page; "
             "paginate by passing the previous response's next_cursor. Provide username or url. "
-            "Costs 10 credits per page."
+            "Costs 10 credits (72 from January 31, 2027) per page."
         ),
         params=(
             _str("username", "Public identifier (vanity handle)."),
@@ -92535,7 +92535,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
         path="/api/v1/linkedin/company/posts",
         summary=(
             "A company's recent posts. 50 per page; paginate by passing the previous response's "
-            "next_cursor. Provide company or url. Costs 10 credits per page."
+            "next_cursor. Provide company or url. Costs 10 credits (72 from January 31, 2027) per page."
         ),
         params=(
             _str("company", "Company universal name (slug)."),
@@ -92607,7 +92607,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
         summary=(
             "Search for jobs by keyword and optional location. 25 per page; paginate with "
             "next_cursor. The provider rotates its result set, so pages overlap slightly and "
-            "repeat calls return different listings - dedupe by job id. Costs 10 credits per page."
+            "repeat calls return different listings - dedupe by job id. Costs 10 credits (72 from January 31, 2027) per page."
         ),
         params=(
             _req("search", "Search keyword."),
@@ -92637,7 +92637,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
         path="/api/v1/linkedin/job",
         summary=(
             "Full details for a single job listing, including the hiring company. Provide job_id "
-            "or url. Costs 30 credits. A listing with no detail record on the source site returns an "
+            "or url. Costs 30 credits (72 from January 31, 2027). A listing with no detail record on the source site returns an "
             "unbilled 404, which happens for roughly one job id in five returned by search_jobs."
         ),
         params=(
@@ -92669,7 +92669,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
         summary=(
             "Comments on a post with their replies. Paginate with a 1-based page; page size "
             "varies, so keep going until a page comes back empty. Provide post_id or url. "
-            "Costs 10 credits per page."
+            "Costs 10 credits (72 from January 31, 2027) per page."
         ),
         params=(
             _str("post_id", "Post id or activity urn."),
@@ -92686,7 +92686,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
         method="search",
         http="POST",
         path="/api/v2/tiktok-shop/search",
-        summary="Search TikTok Shop products by keyword (US catalog). Up to 20 products per page with price, rating, units sold and shop. Paginate with next_cursor; dedupe by product_id across pages. degraded is true when part of a page could not be read: the page is short and next_cursor resumes where it stopped. 1 credit. Nothing found, an empty page, refused inputs and failed calls are free.",
+        summary="Search TikTok Shop products by keyword (US catalog). Up to 20 products per page with price, rating, units sold and shop. Paginate with next_cursor; dedupe by product_id across pages. degraded is true when part of a page could not be read: the page is short and next_cursor resumes where it stopped. 1 credit (2 from January 31, 2027). Nothing found, an empty page, refused inputs and failed calls are free.",
         params=(
             Param("search", "str", required=True, doc="Search keyword (1-200 characters)."),
             Param("cursor", "Optional[str]", doc="Opaque cursor from a previous response's next_cursor. Works for 24 hours, and only with the same parameters."),
@@ -93271,7 +93271,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
         method="user_posts",
         http="POST",
         path="/api/v2/kuaishou/user/posts",
-        summary="An account's videos, newest first, 20 per page. Each video has its id, link, description, time, duration, view and like counts, cover, play link and author; comment and share counts come from the video endpoint only. The author carries follower and video counts. 1 credit per page. Nothing found, refused inputs and failed calls are free.",
+        summary="An account's videos, newest first, 20 per page. Each video has its id, link, description, time, duration, view and like counts, cover, play link and author; comment and share counts come from the video endpoint only. The author carries follower and video counts. 1 credit (2 from January 31, 2027) per page. Nothing found, refused inputs and failed calls are free.",
         params=(
             Param("user_id", "str", required=True, doc="The account's user id: the 3x... id or the numeric id (e.g. \"3xhvdbqizd2mpqq\")."),
             Param("cursor", "Optional[str]", doc="next_cursor from the previous response, sent with the same parameters within 24 hours. Leave out for the first page."),

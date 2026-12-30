@@ -23,15 +23,15 @@ from pathlib import Path
 _PKG_ROOT = Path(__file__).resolve().parent.parent
 
 
-def _load_spec():
-    """Import scavio/_spec.py in isolation.
+def _load(name: str):
+    """Import a scavio module, such as _spec.py, in isolation.
 
     Loading the module by path (rather than ``import scavio._spec``) avoids
     triggering the package ``__init__``, which imports the very namespace
     modules this script generates.
     """
-    spec_path = _PKG_ROOT / "scavio" / "_spec.py"
-    module_spec = importlib.util.spec_from_file_location("_scavio_spec", spec_path)
+    path = _PKG_ROOT / "scavio" / f"{name}.py"
+    module_spec = importlib.util.spec_from_file_location(f"_scavio{name}", path)
     assert module_spec and module_spec.loader
     module = importlib.util.module_from_spec(module_spec)
     # Register before exec so dataclass processing can resolve cls.__module__.
@@ -40,7 +40,8 @@ def _load_spec():
     return module
 
 
-_spec = _load_spec()
+_spec = _load("_spec")
+_announced = _load("_credit_changes").announced
 NAMESPACES = _spec.NAMESPACES
 Endpoint = _spec.Endpoint
 endpoints_for = _spec.endpoints_for
@@ -2697,10 +2698,8 @@ def _docstring_lines(ep: Endpoint) -> list[str]:
             )
         )
     else:
-        plural = "s" if ep.credits != 1 else ""
-        out.append(
-            f"        Costs {ep.credits} credit{plural}. Returns the API response as a dict."
-        )
+        price = _announced(ep.path, ep.credits)
+        out.append(f"        Costs {price}. Returns the API response as a dict.")
     if ep.params or ep.http != "GET":
         out.append("")
         out.append("        Args:")

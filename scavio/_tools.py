@@ -30,6 +30,7 @@ from importlib import resources
 from typing import TYPE_CHECKING, Any, Dict, Iterable, Literal, Mapping, Optional, Sequence
 from urllib.parse import quote
 
+from ._credit_changes import credits_now, credits_text
 from ._exceptions import ScavioError
 
 if TYPE_CHECKING:
@@ -96,7 +97,7 @@ def _summary(tool: Mapping[str, Any]) -> dict[str, Any]:
         "name": tool["name"],
         "platform": tool["platform"],
         "title": tool["title"],
-        "credits": tool["credits"],
+        "credits": credits_now(tool["path"], tool["credits"]),
         "description": _first_sentences(tool["description"], 300),
         "inputs": _inputs(tool["input_schema"]),
     }
@@ -442,7 +443,7 @@ class ToolCatalog:
                 "name": t["name"],
                 "platform": t["platform"],
                 "title": t["title"],
-                "credits": t["credits"],
+                "credits": credits_now(t["path"], t["credits"]),
             }
             for t in _catalog()["tools"]
             if scope is None or _squash(t["platform"]) in scope
@@ -452,6 +453,7 @@ class ToolCatalog:
         """One tool in full: description, credits, HTTP method and path, and its inputs as JSON Schema."""
         tool = _lookup(name)
         out = {k: v for k, v in tool.items() if k != "locations"}
+        out["credits"] = credits_now(tool["path"], tool["credits"])
         method = _sdk_methods().get(tool["name"])
         if method:
             out["sdk_method"] = method
@@ -590,7 +592,7 @@ def _lookup(name: str) -> dict[str, Any]:
 
 def _description(tool: Mapping[str, Any]) -> str:
     credits = tool["credits"]
-    price = "Free." if not credits else f"Costs {credits} credit{'s' if credits != 1 else ''}."
+    price = f"Costs {credits_text(tool['path'], credits)}." if credits else "Free."
     return f"{_first_sentences(tool['description'], 900)} {price}"
 
 

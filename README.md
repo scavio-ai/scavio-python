@@ -676,7 +676,7 @@ from scavio import ScavioClient
 
 client = ScavioClient()
 
-# Profile and reels: 1 credit each; most other calls 2
+# Profile: 1 credit; reels: 1 credit (2 from January 31, 2027); most other calls 2
 profile = client.instagram.profile(username="nike")
 user = profile["data"]
 print(f"@{user['username']} - {user['follower_count']:,} followers")
@@ -4484,7 +4484,7 @@ charged.
 
 HEMA (hema.com), the Dutch variety store, on its four webshops (nl, be in
 Dutch or French, fr, de), with stores also in Luxembourg and Austria.
-Namespace `hema`, 13 endpoints, 1 credit each: `search`, `product`,
+Namespace `hema`, 13 endpoints, 1 credit each (`store` 3 from January 31, 2027): `search`, `product`,
 `category`, `categories`, `new_arrivals`, `sale`, `offers`, `campaign`,
 `suggestions`, `store_stock`, `stores`, `store`, `reviews`. Every endpoint but
 `store` takes `country` (nl by default, be, fr, de; lu and at only on
@@ -9501,7 +9501,7 @@ page). `ship_to` changes prices, VAT, delivery estimates and which items appear
 at all, so send it explicitly. With `min_price` or `max_price` set,
 `total_results` is null. Namespace `aliexpress`, 6 endpoints: `search`,
 `category`, `reviews`, `product`, `seller`, `seller_products`. Credits: 1 per
-call. `product`, `seller` and `seller_products` typically answer in 20-60
+call (`seller_products` 2 from January 31, 2027). `product`, `seller` and `seller_products` typically answer in 20-60
 seconds, so their request timeout is raised to at least 240s. See the
 [AliExpress API
 page](https://scavio.dev/aliexpress-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
@@ -20080,48 +20080,48 @@ Scavio works with popular AI/LLM frameworks:
 | Google | `search`, `custom_search`, `ai_mode`, `maps_search`, `maps_place`, `maps_reviews`, `shopping`, `shopping_product`, `shopping_stores`, `flights`, `hotels`, `hotels_detail`, `news`, `trends`, `trending` | 1 each |
 | Amazon | `search`, `product`, `offers`, `bestsellers`, `categories`, `category`, `seller`, `seller_products`, `suggestions`, `options` | 1 each (`options` free) |
 | Walmart | `search`, `product`, `stores`, `reviews`, `category`, `offers`, `seller`, `seller_products`, `suggestions`, `categories` | 1, except `search`/`category` on `domain="com.mx"` and store-targeted `search`/`product` (`delivery_zip` + `store_id`), which cost 2 |
-| YouTube | `search`, `shorts`, `suggestions`, `video`, `metadata` (deprecated alias of `video`), `comments`, `comment_replies`, `transcript`, `related`, `channel_search`, `channel`, `channel_videos`, `channel_shorts`, `channel_community`, `channel_resolve`, `streams`, `community_post`, `community_post_comments` | `search`/`shorts` 2, `transcript` 5, `streams` 3, rest 1 each |
+| YouTube | `search`, `shorts`, `suggestions`, `video`, `metadata` (deprecated alias of `video`), `comments`, `comment_replies`, `transcript`, `related`, `channel_search`, `channel`, `channel_videos`, `channel_shorts`, `channel_community`, `channel_resolve`, `streams`, `community_post`, `community_post_comments` | `search`/`shorts` 2, `transcript` 5, `streams` 3 (6 from January 31, 2027), `channel_videos` 1 (2 from January 31, 2027), rest 1 each |
 | Reddit | `search`, `search_suggestions`, `post`, `post_comments`, `comment_replies`, `subreddit`, `subreddit_posts`, `user`, `user_posts`, `user_comments`, `popular`, `trending`, `search_comments`, `search_subreddits` | 1 each |
 | X | `search`, `tweet`, `tweet_comments`, `tweet_retweeters`, `user`, `user_tweets`, `user_replies`, `user_media`, `user_followers`, `user_followings`, `trending`, `search_communities`, `community`, `community_tweets` | 1 each |
 | TikTok | `profile`, `user_posts`, `video`, `video_transcript`, `video_comments`, `comment_replies`, `search_videos`, `search_users`, `hashtag`, `hashtag_videos`, `user_followers`, `user_followings`, `trending_searches`, `trending_videos`, `search_suggestions`, `music`, `music_videos`, `search_music`, `music_chart`, `user_similar`, `user_playlists`, `playlist_videos`, `user_live`, `user_region` | 1 each |
-| TikTok Shop | `search`, `search_suggestions`, `product`, `product_reviews`, `categories`, `category_products`, `shop_products`, `resolve` | 1 each |
-| Instagram | `profile`, `user_posts`, `user_reels`, `user_tagged`, `user_stories`, `post`, `post_comments`, `comment_replies`, `search_users`, `search_hashtags`, `user_followers`, `user_followings`, `user_highlights`, `highlight_stories`, `search_reels`, `search_music`, `music_posts`, `search_locations`, `user_similar`, `post_likers` | `profile`, `user_reels` and `music_posts` 1, the other methods 2; `user_tagged` 2 the first time a username is looked up, `search_users`/`search_hashtags` 8 with a `cursor` |
-| LinkedIn | `person`, `person_about`, `person_posts`, `person_contact`, `company`, `company_posts`, `company_people`, `company_jobs`, `search_people`, `search_jobs`, `search_posts`, `job`, `post`, `post_comments` | `job` 30, `person_posts`/`company_posts`/`search_jobs`/`post_comments` 10 each, `person`/`person_about`/`company`/`post` 1 each; the five retired endpoints (`person_contact`, `company_people`, `company_jobs`, `search_people`, `search_posts`) return 410 and are never billed |
+| TikTok Shop | `search`, `search_suggestions`, `product`, `product_reviews`, `categories`, `category_products`, `shop_products`, `resolve` | 1 each; `search` 1 (2 from January 31, 2027) |
+| Instagram | `profile`, `user_posts`, `user_reels`, `user_tagged`, `user_stories`, `post`, `post_comments`, `comment_replies`, `search_users`, `search_hashtags`, `user_followers`, `user_followings`, `user_highlights`, `highlight_stories`, `search_reels`, `search_music`, `music_posts`, `search_locations`, `user_similar`, `post_likers` | `profile` and `music_posts` 1, `user_reels` 1 (2 from January 31, 2027), the other methods 2; `user_tagged` 2 the first time a username is looked up, `search_users`/`search_hashtags` 8 with a `cursor` |
+| LinkedIn | `person`, `person_about`, `person_posts`, `person_contact`, `company`, `company_posts`, `company_people`, `company_jobs`, `search_people`, `search_jobs`, `search_posts`, `job`, `post`, `post_comments` | `job` 30 (72 from January 31, 2027), `person_posts`/`company_posts`/`search_jobs`/`post_comments` 10 each (72 from January 31, 2027), `person`/`person_about`/`company`/`post` 1 each (12 from January 31, 2027); the five retired endpoints (`person_contact`, `company_people`, `company_jobs`, `search_people`, `search_posts`) return 410 and are never billed |
 | Threads | `profile`, `user_posts`, `user_replies`, `post`, `post_comments`, `search_users` | `profile`, `user_posts` and `user_replies` 4, the rest 2 |
-| Kuaishou | `profile`, `user_posts`, `user_live`, `user_resolve`, `video`, `video_comments`, `comment_replies`, `videos_batch`, `search`, `search_videos`, `search_users`, `search_live`, `tag_feed`, `trending` | priced per endpoint: `videos_batch` 40, `profile` and the four `search*` 10 each, `video` 2, the rest 1 |
-| Behance (`behance`) | `search_users` | 1 |
-| Bluesky (`bluesky`) | `post_thread`, `profile`, `search_users`, `user_followers`, `user_following`, `user_posts` | 1 |
-| DeviantArt (`deviantart`) | `popular`, `post`, `profile`, `search`, `user_posts` | 1; `post`, `profile` 2 |
-| Discord (`discord`) | `server`, `server_widget`, `servers` | 1; `server_widget` 3 |
-| Discourse (`discourse`) | `latest`, `search`, `topic` | 7; `topic` 3; `search` 6 |
-| Douban (`douban`) | `chart`, `group`, `group_topic`, `person`, `profile`, `search`, `subject`, `subject_comments` | 1; `person`, `subject_comments` 3; `profile` 4; `chart` 6 |
-| Dribbble (`dribbble`) | `profile`, `search`, `search_users` | 1; `profile` 3 |
-| Gab (`gab`) | `post`, `post_comments`, `profile`, `user_posts` | 1 |
-| Hacker News (`hackernews`) | `ask`, `front_page`, `post_comments`, `profile`, `search`, `show` | 3; `profile` 1; `front_page` 4; `post_comments` 10 |
-| Juejin (`juejin`) | `recommended` | 10 |
-| Lemmy (`lemmy`) | `community_comments`, `community_posts`, `feed`, `search` | 1 |
-| Lobsters (`lobsters`) | `latest`, `post`, `post_comments`, `profile`, `tag_posts`, `tags`, `trending` | 1; `tags` 2 |
+| Kuaishou | `profile`, `user_posts`, `user_live`, `user_resolve`, `video`, `video_comments`, `comment_replies`, `videos_batch`, `search`, `search_videos`, `search_users`, `search_live`, `tag_feed`, `trending` | priced per endpoint: `videos_batch` 40, `profile` and the four `search*` 10 each, `video` 2, `user_posts` 1 (2 from January 31, 2027), the rest 1 |
+| Behance (`behance`) | `search_users` | 1 (2 from January 31, 2027) |
+| Bluesky (`bluesky`) | `post_thread`, `profile`, `search_users`, `user_followers`, `user_following`, `user_posts` | 1 (2 from January 31, 2027); `post_thread` 1 (3 from January 31, 2027) |
+| DeviantArt (`deviantart`) | `popular`, `post`, `profile`, `search`, `user_posts` | 1 (2 from January 31, 2027); `post`, `profile` 2 (4 from January 31, 2027) |
+| Discord (`discord`) | `server`, `server_widget`, `servers` | 1; `servers` 1 (2 from January 31, 2027); `server_widget` 3 (5 from January 31, 2027) |
+| Discourse (`discourse`) | `latest`, `search`, `topic` | 7 (14 from January 31, 2027); `topic` 3 (5 from January 31, 2027); `search` 6 (13 from January 31, 2027) |
+| Douban (`douban`) | `chart`, `group`, `group_topic`, `person`, `profile`, `search`, `subject`, `subject_comments` | 1 (2 from January 31, 2027); `group` 1; `subject` 1 (3 from January 31, 2027); `person` 3 (6 from January 31, 2027); `subject_comments` 3 (7 from January 31, 2027); `profile` 4 (9 from January 31, 2027); `chart` 6 (12 from January 31, 2027) |
+| Dribbble (`dribbble`) | `profile`, `search`, `search_users` | 1 (2 from January 31, 2027); `profile` 3 (6 from January 31, 2027) |
+| Gab (`gab`) | `post`, `post_comments`, `profile`, `user_posts` | 1 (2 from January 31, 2027) |
+| Hacker News (`hackernews`) | `ask`, `front_page`, `post_comments`, `profile`, `search`, `show` | 3 (6 from January 31, 2027); `profile` 1; `front_page` 4 (8 from January 31, 2027); `post_comments` 10 (21 from January 31, 2027) |
+| Juejin (`juejin`) | `recommended` | 10 (21 from January 31, 2027) |
+| Lemmy (`lemmy`) | `community_comments`, `community_posts`, `feed`, `search` | 1 (2 from January 31, 2027) |
+| Lobsters (`lobsters`) | `latest`, `post`, `post_comments`, `profile`, `tag_posts`, `tags`, `trending` | 1; `tags` 2 (5 from January 31, 2027) |
 | LowEndTalk (`lowendtalk`) | `category_posts`, `latest`, `post_comments` | 1 |
-| Mastodon (`mastodon`) | `profile`, `timeline`, `trending`, `user_posts` | 1 |
-| Medium (`medium`) | `post`, `profile`, `publication`, `publication_posts`, `search_tags`, `tag_posts`, `user_posts` | 2; `publication_posts`, `tag_posts`, `user_posts` 1; `publication` 4 |
-| Nextdoor (`nextdoor`) | `city_neighborhoods`, `profile` | 1 |
-| NodeSeek (`nodeseek`) | `category_posts`, `latest`, `post`, `post_comments`, `profile` | 1; `profile` 4 |
-| Patreon (`patreon`) | `creators`, `profile`, `user_posts` | 1 |
-| Product Hunt (`producthunt`) | `launch`, `product`, `product_reviews`, `trending` | 1; `product` 2 |
-| PTT (`ptt`) | `board_posts`, `boards_directory`, `boards_trending`, `post`, `post_comments`, `search` | 9; `post`, `post_comments` 1; `boards_directory`, `boards_trending` 2 |
-| Snapchat (`snapchat`) | `post`, `profile`, `user_posts`, `user_stories` | 1 |
-| SSPAI (`sspai`) | `recommended` | 6 |
-| Stack Overflow (`stackoverflow`) | `post`, `post_answers`, `profile`, `search`, `trending` | 3; `post` 1; `profile` 4; `post_answers` 9 |
-| Substack (`substack`) | `post`, `post_comments`, `publication`, `publication_posts`, `search`, `search_posts`, `user_notes` | 1; `search_posts` 2 |
+| Mastodon (`mastodon`) | `profile`, `timeline`, `trending`, `user_posts` | 1 (2 from January 31, 2027) |
+| Medium (`medium`) | `post`, `profile`, `publication`, `publication_posts`, `search_tags`, `tag_posts`, `user_posts` | 1 (2 from January 31, 2027); `post`, `profile` 2; `search_tags` 2 (5 from January 31, 2027); `publication` 4 (9 from January 31, 2027) |
+| Nextdoor (`nextdoor`) | `city_neighborhoods`, `profile` | 1 (2 from January 31, 2027) |
+| NodeSeek (`nodeseek`) | `category_posts`, `latest`, `post`, `post_comments`, `profile` | 1; `profile` 4 (9 from January 31, 2027) |
+| Patreon (`patreon`) | `creators`, `profile`, `user_posts` | 1 (2 from January 31, 2027) |
+| Product Hunt (`producthunt`) | `launch`, `product`, `product_reviews`, `trending` | 1 (2 from January 31, 2027); `launch` 1; `product` 2 (4 from January 31, 2027) |
+| PTT (`ptt`) | `board_posts`, `boards_directory`, `boards_trending`, `post`, `post_comments`, `search` | 9 (19 from January 31, 2027); `post`, `post_comments` 1; `boards_directory`, `boards_trending` 2 (5 from January 31, 2027) |
+| Snapchat (`snapchat`) | `post`, `profile`, `user_posts`, `user_stories` | 1 (2 from January 31, 2027) |
+| SSPAI (`sspai`) | `recommended` | 6 (12 from January 31, 2027) |
+| Stack Overflow (`stackoverflow`) | `post`, `post_answers`, `profile`, `search`, `trending` | 3 (6 from January 31, 2027); `post` 1; `profile` 4 (9 from January 31, 2027); `post_answers` 9 (19 from January 31, 2027) |
+| Substack (`substack`) | `post`, `post_comments`, `publication`, `publication_posts`, `search`, `search_posts`, `user_notes` | 1 (2 from January 31, 2027); `search_posts` 2 |
 | Telegram (`telegram`) | `channel`, `channel_posts`, `channel_search`, `group`, `post`, `post_comments`, `search`, `user` | 1 |
-| Toutiao (`toutiao`) | `article`, `post_comments`, `profile`, `trending`, `user_posts`, `user_search`, `video` | 1; `trending` 5 |
-| Truth Social (`truthsocial`) | `post`, `profile`, `trending`, `user_posts`, `user_replies` | 1 |
-| Tumblr (`tumblr`) | `profile`, `tag`, `user_posts` | 9; `profile` 1 |
-| V2EX (`v2ex`) | `node_posts`, `post`, `profile`, `trending` | 6; `post` 1; `profile` 4; `trending` 5 |
-| VK (`vk`) | `community`, `user_posts` | 1; `user_posts` 4 |
-| WeChat Channels (`wechat_channels`) | `profile`, `video`, `video_comments` | 6; `video` 5 |
-| WeChat Official Accounts (`wechat`) | `account`, `account_articles`, `account_articles_today`, `article`, `article_comments`, `article_comments_replies`, `article_metrics`, `search` | 6; `article`, `article_metrics` 4; `article_comments`, `article_comments_replies` 5 |
-| Xiaohongshu (`xiaohongshu`) | `hashtag`, `hashtag_posts`, `post`, `post_comments`, `post_comments_replies`, `post_video`, `product`, `product_reviews`, `profile`, `search`, `search_products`, `search_suggestions`, `search_users`, `trending`, `trending_searches`, `user_followers`, `user_following`, `user_posts` | 4 |
+| Toutiao (`toutiao`) | `article`, `post_comments`, `profile`, `trending`, `user_posts`, `user_search`, `video` | 1; `trending` 5 (10 from January 31, 2027) |
+| Truth Social (`truthsocial`) | `post`, `profile`, `trending`, `user_posts`, `user_replies` | 1 (2 from January 31, 2027) |
+| Tumblr (`tumblr`) | `profile`, `tag`, `user_posts` | 9 (19 from January 31, 2027); `profile` 1 (2 from January 31, 2027) |
+| V2EX (`v2ex`) | `node_posts`, `post`, `profile`, `trending` | 6 (12 from January 31, 2027); `post` 1; `profile` 4 (9 from January 31, 2027); `trending` 5 (11 from January 31, 2027) |
+| VK (`vk`) | `community`, `user_posts` | 1 (2 from January 31, 2027); `user_posts` 4 (8 from January 31, 2027) |
+| WeChat Channels (`wechat_channels`) | `profile`, `video`, `video_comments` | 6 (12 from January 31, 2027); `video` 5 (10 from January 31, 2027) |
+| WeChat Official Accounts (`wechat`) | `account`, `account_articles`, `account_articles_today`, `article`, `article_comments`, `article_comments_replies`, `article_metrics`, `search` | 6 (12 from January 31, 2027); `article`, `article_metrics` 4 (8 from January 31, 2027); `article_comments`, `article_comments_replies` 5 (10 from January 31, 2027) |
+| Xiaohongshu (`xiaohongshu`) | `hashtag`, `hashtag_posts`, `post`, `post_comments`, `post_comments_replies`, `post_video`, `product`, `product_reviews`, `profile`, `search`, `search_products`, `search_suggestions`, `search_users`, `trending`, `trending_searches`, `user_followers`, `user_following`, `user_posts` | 4 (8 from January 31, 2027) |
 | Zhihu (`zhihu`) | `article_endorsement`, `article_related`, `column_posts`, `pin`, `pin_comments`, `post`, `post_comments`, `post_comments_replies`, `profile`, `question`, `question_answers`, `question_comments`, `question_related`, `search`, `search_columns`, `search_discover`, `search_ebooks`, `search_papers`, `search_premium`, `search_suggestions`, `search_topics`, `search_trending`, `search_users`, `trending`, `user_answers`, `user_articles`, `user_pins` | 1 |
 | eBay | `search` (live or sold listings), `product`, `seller`, `seller_feedback` | 1 each |
 | Target | `search`, `category`, `product`, `reviews`, `availability` | 1 each |
@@ -20211,7 +20211,7 @@ Scavio works with popular AI/LLM frameworks:
 | Argos (`argos`) | `search`, `product`, `store_stock`, `stores`, `reviews`, `questions`, `categories`, `category`, `deals`, `suggestions`; one UK store (argos.co.uk, GBP), no `country` | 2 each |
 | Media Expert (`mediaexpert`) | `search`, `product`, `store_stock`, `stores`, `reviews`, `category`, `categories`, `brands`, `brand`, `promotions`, `outlet`, `seller`, `suggestions`; one Polish store (mediaexpert.pl, PLN), no `country` | actual cost, 1 to 3: `store_stock` and `categories` 2; `search` 3 (1 when it redirects to a full category page); `category`, `brand`, `outlet`, `seller` and promotion-list products 1 unsorted, 3 sorted or lazily loaded; the rest 1 |
 | Action (`action`) | `search`, `product`, `products`, `category`, `categories`, `brand`, `brands`, `new_arrivals`, `weekly_deals`, `collection`, `suggestions`, `stores`, `store`, `reviews`, `webshop_search`, `webshop_product`; 19 storefronts (`country`, plus `language` for be and ch); `reviews` nl, de, fr, pl; webshop nl, be | 1 each |
-| HEMA (`hema`) | `search`, `product`, `category`, `categories`, `new_arrivals`, `sale`, `offers`, `campaign`, `suggestions`, `store_stock`, `stores`, `store`, `reviews`; webshops nl, be (`language` nl or fr), fr, de; `store_stock` and `stores` also lu and at; `sale` nl, be, de; `offers` nl, be | 1 each |
+| HEMA (`hema`) | `search`, `product`, `category`, `categories`, `new_arrivals`, `sale`, `offers`, `campaign`, `suggestions`, `store_stock`, `stores`, `store`, `reviews`; webshops nl, be (`language` nl or fr), fr, de; `store_stock` and `stores` also lu and at; `sale` nl, be, de; `offers` nl, be | 1 each; `store` 1 (3 from January 31, 2027) |
 | AutoZone (`autozone`) | `search`, `product`, `category`, `brand`, `vehicles`, `reviews`, `stores`, `store`, `categories`, `clearance`, `rebates`, `store_stock`; us (default); br on `search`, `product`, `vehicles`, `stores`, `store`, `categories`, `store_stock` (Brazil only); mx on `vehicles`, `stores`, `store`, `categories` | 1 each; `search` and `product` with `country="br"` and `store_stock` 2 |
 | O'Reilly Auto Parts (`oreilly`) | `search`, `cross_reference`, `product`, `vehicles`, `compatibility`, `category`, `categories`, `brand`, `store_stock`, `stores`, `store`, `suggestions`, `rebates`, `deals`; us (default) on every method; mx on `stores` and `store` only (the Mexican store directory, in Spanish) | 2 each; `product` by `line_code` + `part_number` 4; `cross_reference` 2 / 4 / 6 by inputs; `brand` index 4; `store_stock` and `stores` by `zip` 4; `deals` 4 |
 | RockAuto (`rockauto`) | `vehicles`, `categories`, `parts`, `search`, `brand`, `brands`, `part`, `suggestions`, `resolve`, `tools`, `promotions`; start with `vehicles` (make, year, model, engine, `carcode`); `currency` (15) and `language` en, es, fr, de | 1 each |
@@ -20430,6 +20430,18 @@ Scavio works with popular AI/LLM frameworks:
 Every method's full parameter list is available inline in your editor (typed
 keyword arguments with docstrings). See the [API docs](https://scavio.dev/docs?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
 for field-level details.
+
+### Changed in 0.145.1
+
+- **140 endpoints get a new credit price on January 31, 2027 (00:00 UTC).** Nothing
+  changes before that date and no method changed. Docs and descriptions state both
+  prices, as "1 credit (2 from January 31, 2027)". The largest changes are on LinkedIn:
+  profiles, companies and posts go from 1 to 12 credits, lists from 10 to 72 a page,
+  and jobs from 30 to 72. The others are most of the forum, newsletter and social
+  platforms, and `youtube.streams`, `youtube.channel_videos`,
+  `instagram.user_reels`, `kuaishou.user_posts`, `tiktok_shop.search`,
+  `aliexpress.seller_products` and `hema.store`.
+- **`client.tools`** returns the price that applies on the day of the call.
 
 ### Changed in 0.145.0
 

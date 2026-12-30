@@ -1606,9 +1606,9 @@ class _YouTubeNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A channel's uploaded videos, newest first, 100 a page. 1 credit; nothing found is free.
+        """A channel's uploaded videos, newest first, 100 a page. 1 credit (2 from January 31, 2027); nothing found is free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             channel_id: Channel id, @handle, or URL (e.g. "UCX6OQ3DkcsbYNE6H8uQQuVA").
@@ -1673,9 +1673,9 @@ class _YouTubeNamespace:
         video_id: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Playable / downloadable stream formats for a YouTube video. Costs 3 credits.
+        """Playable / downloadable stream formats for a YouTube video. Costs 3 credits (6 from January 31, 2027).
 
-        Costs 3 credits. Returns the API response as a dict.
+        Costs 3 credits (6 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             video_id: YouTube video id.
@@ -2768,9 +2768,9 @@ class _InstagramNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """An account's Reels, 12 per page: caption, plays, likes, comments, duration, video URL and music. Page with next_cursor. 1 credit per page. Nothing found and failed calls are free.
+        """An account's Reels, 12 per page: caption, plays, likes, comments, duration, video URL and music. Page with next_cursor. 1 credit (2 from January 31, 2027) per page. Nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             username: Instagram username, with or without @, or a profile link (e.g. "natgeo").
@@ -3122,7 +3122,7 @@ class _LinkedInNamespace:
     ) -> dict[str, Any]:
         """Full profile for a LinkedIn member, including about text, experience, education, honours and links. Provide username or url.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (12 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             username: Public identifier (vanity handle).
@@ -3140,7 +3140,7 @@ class _LinkedInNamespace:
     ) -> dict[str, Any]:
         """About/overview metadata for a member: summary, experience, education, honours and links. Provide username or url.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (12 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             username: Public identifier (vanity handle).
@@ -3158,9 +3158,9 @@ class _LinkedInNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A member's posts, or the posts they commented on or reacted to. 50 per page; paginate by passing the previous response's next_cursor. Provide username or url. Costs 10 credits per page.
+        """A member's posts, or the posts they commented on or reacted to. 50 per page; paginate by passing the previous response's next_cursor. Provide username or url. Costs 10 credits (72 from January 31, 2027) per page.
 
-        Costs 10 credits. Returns the API response as a dict.
+        Costs 10 credits (72 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             username: Public identifier (vanity handle).
@@ -3196,7 +3196,7 @@ class _LinkedInNamespace:
     ) -> dict[str, Any]:
         """Profile for a LinkedIn company, including locations, specialties, similar and affiliated companies. Provide company or url.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (12 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             company: Company universal name (slug).
@@ -3213,9 +3213,9 @@ class _LinkedInNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A company's recent posts. 50 per page; paginate by passing the previous response's next_cursor. Provide company or url. Costs 10 credits per page.
+        """A company's recent posts. 50 per page; paginate by passing the previous response's next_cursor. Provide company or url. Costs 10 credits (72 from January 31, 2027) per page.
 
-        Costs 10 credits. Returns the API response as a dict.
+        Costs 10 credits (72 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             company: Company universal name (slug).
@@ -3293,9 +3293,9 @@ class _LinkedInNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Search for jobs by keyword and optional location. 25 per page; paginate with next_cursor. The provider rotates its result set, so pages overlap slightly and repeat calls return different listings - dedupe by job id. Costs 10 credits per page.
+        """Search for jobs by keyword and optional location. 25 per page; paginate with next_cursor. The provider rotates its result set, so pages overlap slightly and repeat calls return different listings - dedupe by job id. Costs 10 credits (72 from January 31, 2027) per page.
 
-        Costs 10 credits. Returns the API response as a dict.
+        Costs 10 credits (72 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             search: Search keyword.
@@ -3328,9 +3328,9 @@ class _LinkedInNamespace:
         url: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Full details for a single job listing, including the hiring company. Provide job_id or url. Costs 30 credits. A listing with no detail record on the source site returns an unbilled 404, which happens for roughly one job id in five returned by search_jobs.
+        """Full details for a single job listing, including the hiring company. Provide job_id or url. Costs 30 credits (72 from January 31, 2027). A listing with no detail record on the source site returns an unbilled 404, which happens for roughly one job id in five returned by search_jobs.
 
-        Costs 30 credits. Returns the API response as a dict.
+        Costs 30 credits (72 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             job_id: Job id.
@@ -3348,7 +3348,7 @@ class _LinkedInNamespace:
     ) -> dict[str, Any]:
         """Full details for a single post, including its top visible comments. Provide post_id or url.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (12 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             post_id: Post id or activity urn.
@@ -3365,9 +3365,9 @@ class _LinkedInNamespace:
         page: Optional[int] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Comments on a post with their replies. Paginate with a 1-based page; page size varies, so keep going until a page comes back empty. Provide post_id or url. Costs 10 credits per page.
+        """Comments on a post with their replies. Paginate with a 1-based page; page size varies, so keep going until a page comes back empty. Provide post_id or url. Costs 10 credits (72 from January 31, 2027) per page.
 
-        Costs 10 credits. Returns the API response as a dict.
+        Costs 10 credits (72 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             post_id: Post id or activity urn.
@@ -3430,9 +3430,9 @@ class _TikTokShopNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Search TikTok Shop products by keyword (US catalog). Up to 20 products per page with price, rating, units sold and shop. Paginate with next_cursor; dedupe by product_id across pages. degraded is true when part of a page could not be read: the page is short and next_cursor resumes where it stopped. 1 credit. Nothing found, an empty page, refused inputs and failed calls are free.
+        """Search TikTok Shop products by keyword (US catalog). Up to 20 products per page with price, rating, units sold and shop. Paginate with next_cursor; dedupe by product_id across pages. degraded is true when part of a page could not be read: the page is short and next_cursor resumes where it stopped. 1 credit (2 from January 31, 2027). Nothing found, an empty page, refused inputs and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             search: Search keyword (1-200 characters).
@@ -3720,9 +3720,9 @@ class _KuaishouNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """An account's videos, newest first, 20 per page. Each video has its id, link, description, time, duration, view and like counts, cover, play link and author; comment and share counts come from the video endpoint only. The author carries follower and video counts. 1 credit per page. Nothing found, refused inputs and failed calls are free.
+        """An account's videos, newest first, 20 per page. Each video has its id, link, description, time, duration, view and like counts, cover, play link and author; comment and share counts come from the video endpoint only. The author carries follower and video counts. 1 credit (2 from January 31, 2027) per page. Nothing found, refused inputs and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             user_id: The account's user id: the 3x... id or the numeric id (e.g. "3xhvdbqizd2mpqq").
@@ -18898,7 +18898,7 @@ class _HemaNamespace:
     ) -> dict[str, Any]:
         """One HEMA (hema.com, the Dutch variety store) store by id: store_id, name, status, operator, address, latitude, longitude, phone, hours, special_hours, closed_dates, services, delivery_address, country, sku, stock (with sku: {sku, sellable_units, stock_level, stock_indicator, shelf_locations, in_stock}, as HEMA's store service reports it, not a promise that the shelf has it). Works for stores in every HEMA country (nl, be, fr, de, lu, at). A store id HEMA does not know is a charged 404. Failed calls and refused inputs are not charged; a not-found is charged.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (3 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             store_id: A HEMA store id (stores[].store_id, up to 4 digits), e.g. '0013'.
@@ -39485,9 +39485,9 @@ class _AliExpressNamespace:
         page: Optional[int] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """An AliExpress seller's catalogue, 30 items per page, with total_products reporting the full size: per item the id, title, price, list price, currency, rating, order count and image. Storefronts that publish no catalogue return 404. Typically responds in 20-60 seconds; the request timeout is raised to at least 240 s. 1 credit.
+        """An AliExpress seller's catalogue, 30 items per page, with total_products reporting the full size: per item the id, title, price, list price, currency, rating, order count and image. Storefronts that publish no catalogue return 404. Typically responds in 20-60 seconds; the request timeout is raised to at least 240 s. 1 credit (2 from January 31, 2027).
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             store_id: AliExpress store id, or any storefront URL containing /store/<id>, e.g. 1101547016. product() returns its seller's store_id when the page shows it.
@@ -58688,9 +58688,9 @@ class _BehanceNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Designers, studios and other creatives that match a keyword (a name or a field of work), 20 a page and up to 100, with location, company, social links, and follower, appreciation and view counts. Finds people, not projects. 1 credit; nothing found and failed calls are free.
+        """Designers, studios and other creatives that match a keyword (a name or a field of work), 20 a page and up to 100, with location, company, social links, and follower, appreciation and view counts. Finds people, not projects. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             keyword: Keyword (e.g. "branding").
@@ -58710,9 +58710,9 @@ class _BlueskyNamespace:
         url: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A post and its replies. Each reply carries its depth and the post it answers. 1 credit; nothing found and failed calls are free.
+        """A post and its replies. Each reply carries its depth and the post it answers. 1 credit (3 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (3 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             url: Post link, or the id (at://...) of a post from user/posts (e.g. "https://bsky.app/profile/bsky.app/post/3n4xmoj7k2c26").
@@ -58725,9 +58725,9 @@ class _BlueskyNamespace:
         username: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A Bluesky account: name, bio, avatar, banner, follower, following and post counts, and when it joined. 1 credit; nothing found and failed calls are free.
+        """A Bluesky account: name, bio, avatar, banner, follower, following and post counts, and when it joined. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             username: Full Bluesky handle, with or without @, or a profile link (e.g. "bsky.app").
@@ -58742,9 +58742,9 @@ class _BlueskyNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Accounts that match a keyword, 20 a page. 1 credit; nothing found and failed calls are free.
+        """Accounts that match a keyword, 20 a page. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             keyword: Keyword (e.g. "nasa").
@@ -58760,9 +58760,9 @@ class _BlueskyNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Accounts that follow an account, 30 a page. 1 credit; nothing found and failed calls are free.
+        """Accounts that follow an account, 30 a page. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             username: Full Bluesky handle, with or without @, or a profile link (e.g. "bsky.app").
@@ -58778,9 +58778,9 @@ class _BlueskyNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Accounts an account follows, 30 a page. 1 credit; nothing found and failed calls are free.
+        """Accounts an account follows, 30 a page. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             username: Full Bluesky handle, with or without @, or a profile link (e.g. "bsky.app").
@@ -58796,9 +58796,9 @@ class _BlueskyNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """An account's own posts, newest first, 20 a page, without its reposts, with like, repost, reply, quote and bookmark counts. 1 credit; nothing found and failed calls are free.
+        """An account's own posts, newest first, 20 a page, without its reposts, with like, repost, reply, quote and bookmark counts. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             username: Full Bluesky handle, with or without @, or a profile link (e.g. "bsky.app").
@@ -58820,9 +58820,9 @@ class _DeviantArtNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Popular works on DeviantArt, up to 30 a page. With a category, the list also holds works from earlier years. 1 credit; nothing found and failed calls are free.
+        """Popular works on DeviantArt, up to 30 a page. With a category, the list also holds works from earlier years. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             category: Only works of this category. Default all
@@ -58836,9 +58836,9 @@ class _DeviantArtNamespace:
         url: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """One work: image links, size, tags, content rating, and view, favorite, comment and download counts. 2 credits; nothing found and failed calls are free.
+        """One work: image links, size, tags, content rating, and view, favorite, comment and download counts. 2 credits (4 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 2 credits. Returns the API response as a dict.
+        Costs 2 credits (4 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             url: Link of a DeviantArt artwork (deviantart.com/<artist>/art/...)
@@ -58851,9 +58851,9 @@ class _DeviantArtNamespace:
         username: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """An artist or group: tagline, avatar, watcher, watching and work counts, page views, favorites and when the account was created. 2 credits; nothing found and failed calls are free.
+        """An artist or group: tagline, avatar, watcher, watching and work counts, page views, favorites and when the account was created. 2 credits (4 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 2 credits. Returns the API response as a dict.
+        Costs 2 credits (4 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             username: DeviantArt username, with or without @, or a profile link (e.g. "yuumei").
@@ -58869,9 +58869,9 @@ class _DeviantArtNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Works that match a keyword, 30 a page, with title, description, image links and the artist. 1 credit; nothing found and failed calls are free.
+        """Works that match a keyword, 30 a page, with title, description, image links and the artist. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             keyword: Keyword (e.g. "landscape").
@@ -58888,9 +58888,9 @@ class _DeviantArtNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """The newest works in an artist's gallery, 30 a page and up to 100. 1 credit; nothing found and failed calls are free.
+        """The newest works in an artist's gallery, 30 a page and up to 100. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             username: DeviantArt username, with or without @, or a profile link (e.g. "yuumei").
@@ -58925,9 +58925,9 @@ class _DiscordNamespace:
         server_id: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """The public widget of a server by its id: how many members are online, the public voice channels and an instant invite link. Works only for servers that have turned the widget on. 3 credits; nothing found and failed calls are free.
+        """The public widget of a server by its id: how many members are online, the public voice channels and an instant invite link. Works only for servers that have turned the widget on. 3 credits (5 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 3 credits. Returns the API response as a dict.
+        Costs 3 credits (5 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             server_id: Discord server id, 17 to 20 digits. The server must have its public widget turned on (e.g. "267624335836053506").
@@ -58942,9 +58942,9 @@ class _DiscordNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Servers in Discord's public directory, 20 a page, with member and online counts. Filter by one category. 1 credit; nothing found and failed calls are free.
+        """Servers in Discord's public directory, 20 a page, with member and online counts. Filter by one category. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             category: Directory category. Leave out for all of them (e.g. "gaming").
@@ -58966,9 +58966,9 @@ class _DiscourseNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """The topics with the latest activity on the Hugging Face, PyTorch, OpenAI or Cursor forum, 30 a page, with view, reply and like counts. 7 credits; nothing found and failed calls are free.
+        """The topics with the latest activity on the Hugging Face, PyTorch, OpenAI or Cursor forum, 30 a page, with view, reply and like counts. 7 credits (14 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 7 credits. Returns the API response as a dict.
+        Costs 7 credits (14 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             forum: Forum: huggingface (default), pytorch, openai or cursor
@@ -58985,9 +58985,9 @@ class _DiscourseNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Posts and replies that match a keyword on one of the four forums, 50 a page, with the matching excerpt and the topic each belongs to. 6 credits; nothing found and failed calls are free.
+        """Posts and replies that match a keyword on one of the four forums, 50 a page, with the matching excerpt and the topic each belongs to. 6 credits (13 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 6 credits. Returns the API response as a dict.
+        Costs 6 credits (13 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             keyword: Keyword (e.g. "qwen").
@@ -59004,9 +59004,9 @@ class _DiscourseNamespace:
         forum: Optional[Literal["huggingface", "pytorch", "openai", "cursor"]] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A topic with its view, reply and like counts and its first posts in full text, up to 20. Post 1 is the opening post. 3 credits; nothing found and failed calls are free.
+        """A topic with its view, reply and like counts and its first posts in full text, up to 20. Post 1 is the opening post. 3 credits (5 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 3 credits. Returns the API response as a dict.
+        Costs 3 credits (5 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             url: Topic link, or the topic's number together with forum (e.g. "https://discuss.huggingface.co/t/some-topic/193250").
@@ -59028,9 +59028,9 @@ class _DoubanNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """An official Douban chart or list in order, 20 a page: the Top 250 movies, movies in theaters, popular movies and series, bestselling and nonfiction books, popular albums. 6 credits; nothing found and failed calls are free.
+        """An official Douban chart or list in order, 20 a page: the Top 250 movies, movies in theaters, popular movies and series, bestselling and nonfiction books, popular albums. 6 credits (12 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 6 credits. Returns the API response as a dict.
+        Costs 6 credits (12 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             chart: movie_top250 (Top 250 movies), movie_showing (in theaters), movie_hot_gaia (popular movies), tv_hot (popular series), book_bestseller (bestselling books), book_nonfiction (popular nonfiction), music_single (popular music) (e.g. "movie_top250").
@@ -59059,9 +59059,9 @@ class _DoubanNamespace:
         url: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A topic in a Douban group with its full text, group, author and up to 100 replies. 1 credit; nothing found and failed calls are free.
+        """A topic in a Douban group with its full text, group, author and up to 100 replies. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             url: Topic link, or its number (e.g. "https://www.douban.com/group/topic/509125930/").
@@ -59074,9 +59074,9 @@ class _DoubanNamespace:
         url: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """An actor, director or other film person on Douban: names, photo, short bio, gender, birth date and place, and follower count, as Douban writes them. 3 credits; nothing found and failed calls are free.
+        """An actor, director or other film person on Douban: names, photo, short bio, gender, birth date and place, and follower count, as Douban writes them. 3 credits (6 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 3 credits. Returns the API response as a dict.
+        Costs 3 credits (6 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             url: Celebrity link, or its number. Personage links do not work (e.g. "https://movie.douban.com/celebrity/1054521/").
@@ -59089,9 +59089,9 @@ class _DoubanNamespace:
         username: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A Douban user's public profile: name, bio, location, follower and following counts, how many books, movies and albums they have marked, post and review counts, and when they joined. 4 credits; nothing found and failed calls are free.
+        """A Douban user's public profile: name, bio, location, follower and following counts, how many books, movies and albums they have marked, post and review counts, and when they joined. 4 credits (9 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 4 credits. Returns the API response as a dict.
+        Costs 4 credits (9 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             username: Username or user number, or a profile link (e.g. "ahbei").
@@ -59107,9 +59107,9 @@ class _DoubanNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Movies, series, books and albums on Douban that match a title or keyword, up to 20 a page, with rating out of 10, rating count, year and makers. English titles work. 1 credit; nothing found and failed calls are free.
+        """Movies, series, books and albums on Douban that match a title or keyword, up to 20 a page, with rating out of 10, rating count, year and makers. English titles work. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             keyword: Keyword (e.g. "Harry Potter").
@@ -59126,9 +59126,9 @@ class _DoubanNamespace:
         type: Optional[Literal["movie", "tv", "book", "music"]] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """One Douban entry in full: titles, rating out of 10 and rating count, synopsis, genres, countries, release dates, comment and review counts and honors. Movies and series add directors, cast and running time, books add authors, translators, publisher, pages, price and table of contents, albums add artists and tracks. Fields that do not apply are null or empty. 1 credit; nothing found and failed calls are free.
+        """One Douban entry in full: titles, rating out of 10 and rating count, synopsis, genres, countries, release dates, comment and review counts and honors. Movies and series add directors, cast and running time, books add authors, translators, publisher, pages, price and table of contents, albums add artists and tracks. Fields that do not apply are null or empty. 1 credit (3 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (3 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             url: Link of a movie, series, book or album, or its number (e.g. "https://movie.douban.com/subject/1292052/").
@@ -59145,9 +59145,9 @@ class _DoubanNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Short comments on a movie, series, book or album, most popular first, 20 a page, with the commenter's rating of 1 to 5 stars, like count and location. 3 credits; nothing found and failed calls are free.
+        """Short comments on a movie, series, book or album, most popular first, 20 a page, with the commenter's rating of 1 to 5 stars, like count and location. 3 credits (7 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 3 credits. Returns the API response as a dict.
+        Costs 3 credits (7 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             url: Link of a movie, series, book or album, or its number (e.g. "https://movie.douban.com/subject/1292052/").
@@ -59168,9 +59168,9 @@ class _DribbbleNamespace:
         username: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A designer or studio: name, bio, avatar, location, follower count and rating, where the profile shows them. Takes up to a minute. 3 credits; nothing found and failed calls are free.
+        """A designer or studio: name, bio, avatar, location, follower count and rating, where the profile shows them. Takes up to a minute. 3 credits (6 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 3 credits. Returns the API response as a dict.
+        Costs 3 credits (6 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             username: Dribbble username, with or without @, or a profile link (e.g. "halolab").
@@ -59186,9 +59186,9 @@ class _DribbbleNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Shots (design works) that match a keyword, 24 a page and up to 72, with image, tags, views, likes and the designer. 1 credit; nothing found and failed calls are free.
+        """Shots (design works) that match a keyword, 24 a page and up to 72, with image, tags, views, likes and the designer. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             keyword: Keyword (e.g. "dashboard").
@@ -59209,9 +59209,9 @@ class _DribbbleNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Designers and studios for hire, up to 30 a page, by specialty, location, rating and budget, with rating, review count, starting price and response time. 1 credit; nothing found and failed calls are free.
+        """Designers and studios for hire, up to 30 a page, by specialty, location, rating and budget, with rating, review count, starting price and response time. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             category: Specialty of the designer
@@ -59235,9 +59235,9 @@ class _GabNamespace:
         url: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """One Gab post: text, media, author, and like, repost and reply counts. 1 credit; nothing found and failed calls are free.
+        """One Gab post: text, media, author, and like, repost and reply counts. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             url: Link of a Gab post (e.g. "https://gab.com/gab/posts/117649313363174874").
@@ -59250,9 +59250,9 @@ class _GabNamespace:
         url: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Replies to a Gab post, up to 20, with their like, repost and reply counts. 1 credit; nothing found and failed calls are free.
+        """Replies to a Gab post, up to 20, with their like, repost and reply counts. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             url: Link of a Gab post (e.g. "https://gab.com/gab/posts/117649313363174874").
@@ -59265,9 +59265,9 @@ class _GabNamespace:
         username: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A Gab account: name, bio, avatar, follower, following and post counts, and when it joined. For some accounts Gab shows only the name, bio and avatar; the other fields are then null. 1 credit; nothing found and failed calls are free.
+        """A Gab account: name, bio, avatar, follower, following and post counts, and when it joined. For some accounts Gab shows only the name, bio and avatar; the other fields are then null. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             username: Gab username, with or without @, or a profile link (e.g. "gab").
@@ -59280,9 +59280,9 @@ class _GabNamespace:
         username: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """An account's latest posts, usually 8, with like, repost and reply counts. Older posts are not available. 1 credit; nothing found and failed calls are free.
+        """An account's latest posts, usually 8, with like, repost and reply counts. Older posts are not available. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             username: Gab username, with or without @, or a profile link (e.g. "gab").
@@ -59302,9 +59302,9 @@ class _HackerNewsNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Ask HN posts, newest first, 20 a page, with the text of the question. 3 credits; nothing found and failed calls are free.
+        """Ask HN posts, newest first, 20 a page, with the text of the question. 3 credits (6 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 3 credits. Returns the API response as a dict.
+        Costs 3 credits (6 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             cursor: next_cursor from the previous response, sent with the same parameters within 24 hours
@@ -59316,9 +59316,9 @@ class _HackerNewsNamespace:
         self,
         **extra: Any,
     ) -> dict[str, Any]:
-        """The stories on the Hacker News front page now, up to 30, most points first. 4 credits; nothing found and failed calls are free.
+        """The stories on the Hacker News front page now, up to 30, most points first. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 4 credits. Returns the API response as a dict.
+        Costs 4 credits (8 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             extra: Additional wire parameters passed through verbatim.
@@ -59332,9 +59332,9 @@ class _HackerNewsNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """The comments of a story in thread order, 100 a page. Each comment carries its depth and the item it answers. A story without comments answers an empty list. 10 credits; nothing found and failed calls are free.
+        """The comments of a story in thread order, 100 a page. Each comment carries its depth and the item it answers. A story without comments answers an empty list. 10 credits (21 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 10 credits. Returns the API response as a dict.
+        Costs 10 credits (21 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             url: Link of the story, or its number (e.g. "https://news.ycombinator.com/item?id=8863").
@@ -59366,9 +59366,9 @@ class _HackerNewsNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Stories that match a keyword, 20 a page, by relevance or newest first, with points and comment count. Up to 50 pages. 3 credits; nothing found and failed calls are free.
+        """Stories that match a keyword, 20 a page, by relevance or newest first, with points and comment count. Up to 50 pages. 3 credits (6 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 3 credits. Returns the API response as a dict.
+        Costs 3 credits (6 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             keyword: Keyword (e.g. "postgres").
@@ -59384,9 +59384,9 @@ class _HackerNewsNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Show HN posts, newest first, 20 a page, with the link that was submitted. 3 credits; nothing found and failed calls are free.
+        """Show HN posts, newest first, 20 a page, with the link that was submitted. 3 credits (6 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 3 credits. Returns the API response as a dict.
+        Costs 3 credits (6 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             cursor: next_cursor from the previous response, sent with the same parameters within 24 hours
@@ -59404,9 +59404,9 @@ class _JuejinNamespace:
         self,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Articles from the recommended feed of Juejin, a Chinese developer community, up to 18 at a time: title, excerpt, author, tags, cover, and view, like, comment and bookmark counts. The feed changes over time; there is no second page. 10 credits; nothing found and failed calls are free.
+        """Articles from the recommended feed of Juejin, a Chinese developer community, up to 18 at a time: title, excerpt, author, tags, cover, and view, like, comment and bookmark counts. The feed changes over time; there is no second page. 10 credits (21 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 10 credits. Returns the API response as a dict.
+        Costs 10 credits (21 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             extra: Additional wire parameters passed through verbatim.
@@ -59429,9 +59429,9 @@ class _LemmyNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Comments on the posts of one community, 10 a page. Each comment carries its votes, its depth and the post it belongs to. sort orders the posts the comments are taken from. 1 credit; nothing found and failed calls are free.
+        """Comments on the posts of one community, 10 a page. Each comment carries its votes, its depth and the post it belongs to. sort orders the posts the comments are taken from. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             community: Community name, name@server for a community of another server, or a community link (e.g. "technology").
@@ -59453,9 +59453,9 @@ class _LemmyNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Posts of one community, 20 a page, with score, votes and comment count. 1 credit; nothing found and failed calls are free.
+        """Posts of one community, 20 a page, with score, votes and comment count. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             community: Community name, name@server for a community of another server, or a community link (e.g. "technology").
@@ -59476,9 +59476,9 @@ class _LemmyNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Posts from all communities a Lemmy server knows, 20 a page. 1 credit; nothing found and failed calls are free.
+        """Posts from all communities a Lemmy server knows, 20 a page. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             instance: Lemmy server to read from. Default lemmy.world (e.g. "lemmy.world").
@@ -59499,9 +59499,9 @@ class _LemmyNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Posts that match a keyword, as seen from one Lemmy server, 20 a page, with score, votes and comment count. 1 credit; nothing found and failed calls are free.
+        """Posts that match a keyword, as seen from one Lemmy server, 20 a page, with score, votes and comment count. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             keyword: Keyword (e.g. "linux").
@@ -59602,9 +59602,9 @@ class _LobstersNamespace:
         self,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Every tag on Lobsters in one answer: name, description, category, and whether it is active, for media, or limited to privileged users. 2 credits; nothing found and failed calls are free.
+        """Every tag on Lobsters in one answer: name, description, category, and whether it is active, for media, or limited to privileged users. 2 credits (5 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 2 credits. Returns the API response as a dict.
+        Costs 2 credits (5 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             extra: Additional wire parameters passed through verbatim.
@@ -59696,9 +59696,9 @@ class _MastodonNamespace:
         username: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Looks up a Mastodon account: display name, full handle, server and profile link. Follower counts and the bio are not included. 1 credit; nothing found and failed calls are free.
+        """Looks up a Mastodon account: display name, full handle, server and profile link. Follower counts and the bio are not included. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             username: Account with its server (user@server), or a profile link. A name without a server is looked up on mastodon.social (e.g. "Mastodon@mastodon.social").
@@ -59713,9 +59713,9 @@ class _MastodonNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """The newest public posts a server sees, its own and those of other servers, 20 a page. Some servers, mastodon.social among them, keep this timeline closed and return nothing. 1 credit; nothing found and failed calls are free.
+        """The newest public posts a server sees, its own and those of other servers, 20 a page. Some servers, mastodon.social among them, keep this timeline closed and return nothing. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             instance: Server domain. fosstodon.org when left out (e.g. "fosstodon.org").
@@ -59731,9 +59731,9 @@ class _MastodonNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Posts trending on a Mastodon server now, up to 20 a page, with like, reblog and reply counts. 1 credit; nothing found and failed calls are free.
+        """Posts trending on a Mastodon server now, up to 20 a page, with like, reblog and reply counts. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             instance: Server domain. mastodon.social when left out (e.g. "fosstodon.org").
@@ -59749,9 +59749,9 @@ class _MastodonNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """An account's newest posts, up to 20 a page, with like, reblog and reply counts. Replies and reblogs can be missing, and the list can end early for accounts that post many of them. A reblog is marked is_reblog and carries no text or counts. 1 credit; nothing found and failed calls are free.
+        """An account's newest posts, up to 20 a page, with like, reblog and reply counts. Replies and reblogs can be missing, and the list can end early for accounts that post many of them. A reblog is marked is_reblog and carries no text or counts. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             username: Account with its server (user@server), or a profile link. A name without a server is looked up on mastodon.social (e.g. "Mastodon@mastodon.social").
@@ -59801,9 +59801,9 @@ class _MediumNamespace:
         publication: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A Medium publication: name, tagline, description, subscriber count, its own domain and who created it. 4 credits; nothing found and failed calls are free.
+        """A Medium publication: name, tagline, description, subscriber count, its own domain and who created it. 4 credits (9 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 4 credits. Returns the API response as a dict.
+        Costs 4 credits (9 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             publication: The publication's name in its Medium link, or the link itself (e.g. "netflix-techblog").
@@ -59818,9 +59818,9 @@ class _MediumNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Stories of a Medium publication, newest first, 10 a page, with text, tags, clap and response counts and reading time. A list ends at the newest 25. The first page has each story's full text, later pages an opening line: send their url to post for the rest. Member-only stories can be cut to the public preview. 1 credit; nothing found and failed calls are free.
+        """Stories of a Medium publication, newest first, 10 a page, with text, tags, clap and response counts and reading time. A list ends at the newest 25. The first page has each story's full text, later pages an opening line: send their url to post for the rest. Member-only stories can be cut to the public preview. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             publication: The publication's name in its Medium link, or the link itself (e.g. "netflix-techblog").
@@ -59836,9 +59836,9 @@ class _MediumNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Medium tags that match a keyword, 10 a page, with follower and story counts. 2 credits; nothing found and failed calls are free.
+        """Medium tags that match a keyword, 10 a page, with follower and story counts. 2 credits (5 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 2 credits. Returns the API response as a dict.
+        Costs 2 credits (5 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             keyword: Keyword (e.g. "machine learning").
@@ -59854,9 +59854,9 @@ class _MediumNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """The latest 25 stories under a Medium tag, 10 a page, with text, tags, clap and response counts and reading time. Stories come in every language. 1 credit; nothing found and failed calls are free.
+        """The latest 25 stories under a Medium tag, 10 a page, with text, tags, clap and response counts and reading time. Stories come in every language. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             tag: Tag as in its Medium link. Spaces become hyphens. Find tags with search/tags (e.g. "machine-learning").
@@ -59872,9 +59872,9 @@ class _MediumNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """An author's stories, newest first, 10 a page, with text, tags, clap and response counts and reading time. A list ends at the newest 25. The first page has each story's full text, later pages an opening line: send their url to post for the rest. Member-only stories can be cut to the public preview. 1 credit; nothing found and failed calls are free.
+        """An author's stories, newest first, 10 a page, with text, tags, clap and response counts and reading time. A list ends at the newest 25. The first page has each story's full text, later pages an opening line: send their url to post for the rest. Member-only stories can be cut to the public preview. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             username: Medium username, with or without @, or a profile link (e.g. "netflixtechblog").
@@ -59896,9 +59896,9 @@ class _NextdoorNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """The first 50 neighborhoods of a city on Nextdoor with their page links, in alphabetical order, 25 a page. 1 credit; nothing found and failed calls are free.
+        """The first 50 neighborhoods of a city on Nextdoor with their page links, in alphabetical order, 25 a page. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             url: Link of a city page (e.g. "https://nextdoor.com/city/austin--tx/").
@@ -59912,9 +59912,9 @@ class _NextdoorNamespace:
         url: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A public Nextdoor page of a city, a neighborhood or a public agency such as a police department. City pages carry the most: residents, average age and income, homeowner share, scores, counts of neighborhoods, groups and classifieds, and FAQs. Neighborhood and agency pages carry name, description and image; the other fields are null. 1 credit; nothing found and failed calls are free.
+        """A public Nextdoor page of a city, a neighborhood or a public agency such as a police department. City pages carry the most: residents, average age and income, homeowner share, scores, counts of neighborhoods, groups and classifieds, and FAQs. Neighborhood and agency pages carry name, description and image; the other fields are null. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             url: Link of a city, neighborhood or agency-detail page (e.g. "https://nextdoor.com/city/austin--tx/").
@@ -60000,9 +60000,9 @@ class _NodeSeekNamespace:
         user_id: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A NodeSeek user by number: name, bio, level, coin and stardust balances, post, comment, follower and following counts, roles and join date. 4 credits; nothing found and failed calls are free.
+        """A NodeSeek user by number: name, bio, level, coin and stardust balances, post, comment, follower and following counts, roles and join date. 4 credits (9 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 4 credits. Returns the API response as a dict.
+        Costs 4 credits (9 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             user_id: User number (author.user_id of a post or comment), or a user page link (e.g. "1").
@@ -60023,9 +60023,9 @@ class _PatreonNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """The creators with the most patrons in a category, or across Patreon with top-1000, 20 a page: rank, patron count, tagline and launch date. 1 credit; nothing found and failed calls are free.
+        """The creators with the most patrons in a category, or across Patreon with top-1000, 20 a page: rank, patron count, tagline and launch date. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             category: Creator category. top-1000 is the overall ranking (e.g. "podcasts").
@@ -60039,9 +60039,9 @@ class _PatreonNamespace:
         username: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A creator's page: what they make, about text, post count, currency, images and launch date. Patron counts, tiers and social links are often not available and then come back empty. 1 credit; nothing found and failed calls are free.
+        """A creator's page: what they make, about text, post count, currency, images and launch date. Patron counts, tiers and social links are often not available and then come back empty. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             username: The creator's name in the page link, with or without @, or the page link itself (e.g. "kurzgesagt").
@@ -60056,9 +60056,9 @@ class _PatreonNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A creator's posts, newest first, 20 a page: title, type, like and comment counts, date and link. The list ends at the newest 50 posts. The body of a post is not included, open or paid. 1 credit; nothing found and failed calls are free.
+        """A creator's posts, newest first, 20 a page: title, type, like and comment counts, date and link. The list ends at the newest 50 posts. The body of a post is not included, open or paid. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             username: The creator's name in the page link, with or without @, or the page link itself (e.g. "kurzgesagt").
@@ -60093,9 +60093,9 @@ class _ProductHuntNamespace:
         url: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A Product Hunt product: name, tagline, description, website, topics, rating, review and follower counts, and its latest launch. 2 credits; nothing found and failed calls are free.
+        """A Product Hunt product: name, tagline, description, website, topics, rating, review and follower counts, and its latest launch. 2 credits (4 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 2 credits. Returns the API response as a dict.
+        Costs 2 credits (4 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             url: Product link, or its short name (notion) (e.g. "https://www.producthunt.com/products/notion").
@@ -60108,9 +60108,9 @@ class _ProductHuntNamespace:
         url: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Up to 20 reviews of a product as shown on its page: star ratings out of 5, what the reviewer likes and dislikes, tagged pros and cons, votes and author. Not every review of a much-reviewed product is included. 1 credit; nothing found and failed calls are free.
+        """Up to 20 reviews of a product as shown on its page: star ratings out of 5, what the reviewer likes and dislikes, tagged pros and cons, votes and author. Not every review of a much-reviewed product is included. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             url: Product link, or its short name (notion) (e.g. "https://www.producthunt.com/products/notion").
@@ -60124,9 +60124,9 @@ class _ProductHuntNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Products launching on Product Hunt today, 20 a page: name, tagline and link. Votes are not included, and the order is not the ranking. 1 credit; nothing found and failed calls are free.
+        """Products launching on Product Hunt today, 20 a page: name, tagline and link. Votes are not included, and the order is not the ranking. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             cursor: next_cursor from the previous response, sent with the same parameters within 24 hours
@@ -60147,9 +60147,9 @@ class _PttNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Posts on one board of PTT, Taiwan's largest bulletin board, newest first, about 20 a page. The first page also carries the pinned posts. score is pushes minus boos as the board shows it, so it stops at 100. 9 credits; nothing found and failed calls are free.
+        """Posts on one board of PTT, Taiwan's largest bulletin board, newest first, about 20 a page. The first page also carries the pinned posts. score is pushes minus boos as the board shows it, so it stops at 100. 9 credits (19 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 9 credits. Returns the API response as a dict.
+        Costs 9 credits (19 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             board: English board name (any case) or a board link (e.g. "Stock").
@@ -60164,9 +60164,9 @@ class _PttNamespace:
         folder_id: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """One level of PTT's board directory. Without folder_id it is the top level. Send the id of a folder as folder_id to open it; a row of type board is a board whose name the other endpoints take. 2 credits; nothing found and failed calls are free.
+        """One level of PTT's board directory. Without folder_id it is the top level. Send the id of a folder as folder_id to open it; a row of type board is a board whose name the other endpoints take. 2 credits (5 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 2 credits. Returns the API response as a dict.
+        Costs 2 credits (5 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             folder_id: id of a row of type folder (e.g. "2870").
@@ -60180,9 +60180,9 @@ class _PttNamespace:
         keyword: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """PTT's busiest boards right now, up to 128 in one answer, by the number of people online. A board's name is what the other endpoints take as board. 2 credits; nothing found and failed calls are free.
+        """PTT's busiest boards right now, up to 128 in one answer, by the number of people online. A board's name is what the other endpoints take as board. 2 credits (5 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 2 credits. Returns the API response as a dict.
+        Costs 2 credits (5 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             keyword: Only hot boards whose name or title contains this (e.g. "baseball").
@@ -60235,9 +60235,9 @@ class _PttNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Posts on one PTT board whose title matches a keyword, newest first, 20 a page. PTT has no search across boards. score is pushes minus boos as the board shows it, so it stops at 100. 9 credits; nothing found and failed calls are free.
+        """Posts on one PTT board whose title matches a keyword, newest first, 20 a page. PTT has no search across boards. score is pushes minus boos as the board shows it, so it stops at 100. 9 credits (19 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 9 credits. Returns the API response as a dict.
+        Costs 9 credits (19 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             board: English board name (any case) or a board link (e.g. "Stock").
@@ -60258,9 +60258,9 @@ class _SnapchatNamespace:
         url: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """One Spotlight video by link: text, hashtags, view and share counts, duration, date, author and media links. 1 credit; nothing found and failed calls are free.
+        """One Spotlight video by link: text, hashtags, view and share counts, duration, date, author and media links. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             url: Link of a Spotlight video
@@ -60273,9 +60273,9 @@ class _SnapchatNamespace:
         username: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A public Snapchat profile: name, bio, subscriber count, verification, category, website, images, related accounts, and how many lenses, highlights and Spotlight videos it shows. 1 credit; nothing found and failed calls are free.
+        """A public Snapchat profile: name, bio, subscriber count, verification, category, website, images, related accounts, and how many lenses, highlights and Spotlight videos it shows. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             username: Snapchat username of a public profile, with or without @, or a profile link (e.g. "nba").
@@ -60288,9 +60288,9 @@ class _SnapchatNamespace:
         username: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """The latest Spotlight videos on a profile in one answer, newest first, with description, date, media links and view counts where Snapchat shows them. 1 credit; nothing found and failed calls are free.
+        """The latest Spotlight videos on a profile in one answer, newest first, with description, date, media links and view counts where Snapchat shows them. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             username: Snapchat username of a public profile, with or without @, or a profile link (e.g. "nba").
@@ -60303,9 +60303,9 @@ class _SnapchatNamespace:
         username: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """The snaps in a profile's current public story, with media and thumbnail links. Empty when the profile has no public story to show. 1 credit; nothing found and failed calls are free.
+        """The snaps in a profile's current public story, with media and thumbnail links. Empty when the profile has no public story to show. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             username: Snapchat username of a public profile, with or without @, or a profile link (e.g. "nba").
@@ -60325,9 +60325,9 @@ class _SspaiNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Articles recommended on the front page of SSPAI, a Chinese site about apps, devices and productivity, about 10 a page: title, excerpt, author, cover, like and comment counts, and whether the article is free to read. 6 credits; nothing found and failed calls are free.
+        """Articles recommended on the front page of SSPAI, a Chinese site about apps, devices and productivity, about 10 a page: title, excerpt, author, cover, like and comment counts, and whether the article is free to read. 6 credits (12 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 6 credits. Returns the API response as a dict.
+        Costs 6 credits (12 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             cursor: next_cursor from the previous response, sent with the same parameters within 24 hours
@@ -60368,9 +60368,9 @@ class _StackOverflowNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """The answers to a question with their full text, 20 a page, highest score first unless sort says otherwise. 9 credits; nothing found and failed calls are free.
+        """The answers to a question with their full text, 20 a page, highest score first unless sort says otherwise. 9 credits (19 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 9 credits. Returns the API response as a dict.
+        Costs 9 credits (19 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             url: Question link, or the question's number together with site (e.g. "https://stackoverflow.com/questions/11227809").
@@ -60388,9 +60388,9 @@ class _StackOverflowNamespace:
         site: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A user: reputation, gold, silver and bronze badges, location, website and when the account was created. 4 credits; nothing found and failed calls are free.
+        """A user: reputation, gold, silver and bronze badges, location, website and when the account was created. 4 credits (9 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 4 credits. Returns the API response as a dict.
+        Costs 4 credits (9 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             user_id: User number, or a profile link (e.g. "22656").
@@ -60409,9 +60409,9 @@ class _StackOverflowNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Questions that match a keyword, 20 a page, with score, answer count, views and tags. Works on the other Stack Exchange sites too. The full question text is in the post endpoint. 3 credits; nothing found and failed calls are free.
+        """Questions that match a keyword, 20 a page, with score, answer count, views and tags. Works on the other Stack Exchange sites too. The full question text is in the post endpoint. 3 credits (6 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 3 credits. Returns the API response as a dict.
+        Costs 3 credits (6 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             keyword: Keyword (e.g. "python asyncio").
@@ -60432,9 +60432,9 @@ class _StackOverflowNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Questions that are hot now, or the top voted, newest, recently active, or hot this week or month, 20 a page. Can be limited to tags. 3 credits; nothing found and failed calls are free.
+        """Questions that are hot now, or the top voted, newest, recently active, or hot this week or month, 20 a page. Can be limited to tags. 3 credits (6 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 3 credits. Returns the API response as a dict.
+        Costs 3 credits (6 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             site: Stack Exchange site: stackoverflow (default), serverfault, superuser, askubuntu, math, (e.g. "stackoverflow").
@@ -60456,9 +60456,9 @@ class _SubstackNamespace:
         url: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """One Substack post by link: title, subtitle, preview text, audience, tags, like, comment and restack counts, word count, author and publication. The full body is not included. 1 credit; nothing found and failed calls are free.
+        """One Substack post by link: title, subtitle, preview text, audience, tags, like, comment and restack counts, word count, author and publication. The full body is not included. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             url: Post link, as returned in url by publication/posts (e.g. "https://www.generativevalue.com/p/an-overview-of-the-semiconductor").
@@ -60473,9 +60473,9 @@ class _SubstackNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Comments and replies on a post, 20 a page. A reply carries the id of the comment it answers. Empty when a publication keeps its comments to subscribers. 1 credit; nothing found and failed calls are free.
+        """Comments and replies on a post, 20 a page. A reply carries the id of the comment it answers. Empty when a publication keeps its comments to subscribers. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             url: Post link, as returned in url by publication/posts (e.g. "https://www.generativevalue.com/p/an-overview-of-the-semiconductor").
@@ -60489,9 +60489,9 @@ class _SubstackNamespace:
         url: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """One Substack publication by link: name, description, language, own domain, author, images and whether it sells paid subscriptions. The subscriber count is often not shown. 1 credit; nothing found and failed calls are free.
+        """One Substack publication by link: name, description, language, own domain, author, images and whether it sells paid subscriptions. The subscriber count is often not shown. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             url: The publication's link, on substack.com or its own domain, or the name before .substack.com (e.g. "https://lenny.substack.com").
@@ -60508,9 +60508,9 @@ class _SubstackNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Posts of a publication, newest first, 10 a page, with preview text, audience, like, comment and restack counts and word count. Limit them to a date range with since and until. 1 credit; nothing found and failed calls are free.
+        """Posts of a publication, newest first, 10 a page, with preview text, audience, like, comment and restack counts and word count. Limit them to a date range with since and until. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             url: The publication's link, on substack.com or its own domain, or the name before .substack.com (e.g. "https://lenny.substack.com").
@@ -60528,9 +60528,9 @@ class _SubstackNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Substack publications and writers that match a keyword, 10 a page, with description, author and subscriber count where Substack shows it. Large subscriber counts are rounded by Substack. 1 credit; nothing found and failed calls are free.
+        """Substack publications and writers that match a keyword, 10 a page, with description, author and subscriber count where Substack shows it. Large subscriber counts are rounded by Substack. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             keyword: Keyword (e.g. "technology").
@@ -60564,9 +60564,9 @@ class _SubstackNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A writer's Notes feed, newest first, 25 a page: their short notes and the posts they restacked. 1 credit; nothing found and failed calls are free.
+        """A writer's Notes feed, newest first, 25 a page: their short notes and the posts they restacked. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             username: Substack username, with or without @, or a profile link (e.g. "lenny").
@@ -60774,9 +60774,9 @@ class _ToutiaoNamespace:
         self,
         **extra: Any,
     ) -> dict[str, Any]:
-        """The Toutiao hot list now, about 50 topics in one call: title, link, rank, heat score, label and categories. A pinned topic comes first and has no rank or score. 5 credits; nothing found and failed calls are free.
+        """The Toutiao hot list now, about 50 topics in one call: title, link, rank, heat score, label and categories. A pinned topic comes first and has no rank or score. 5 credits (10 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 5 credits. Returns the API response as a dict.
+        Costs 5 credits (10 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             extra: Additional wire parameters passed through verbatim.
@@ -60847,9 +60847,9 @@ class _TruthSocialNamespace:
         url: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """One post by link: text, author, like, repost and reply counts, hashtags and media links. 1 credit; nothing found and failed calls are free.
+        """One post by link: text, author, like, repost and reply counts, hashtags and media links. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             url: Post link, as returned in url by user/posts (e.g. "https://truthsocial.com/@realDonaldTrump/117826655702262998").
@@ -60862,9 +60862,9 @@ class _TruthSocialNamespace:
         username: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A Truth Social account: name, bio, website, location, verification, follower, following and post counts, and when it joined. 1 credit; nothing found and failed calls are free.
+        """A Truth Social account: name, bio, website, location, verification, follower, following and post counts, and when it joined. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             username: Truth Social username, with or without @, or a profile link (e.g. "realDonaldTrump").
@@ -60878,9 +60878,9 @@ class _TruthSocialNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Posts trending on Truth Social now, 20 a page, with their authors and like, repost and reply counts. 1 credit; nothing found and failed calls are free.
+        """Posts trending on Truth Social now, 20 a page, with their authors and like, repost and reply counts. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             cursor: next_cursor from the previous response, sent with the same parameters within 24 hours
@@ -60895,9 +60895,9 @@ class _TruthSocialNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """An account's posts, newest first, 20 a page, with like, repost and reply counts, hashtags and media links. 1 credit; nothing found and failed calls are free.
+        """An account's posts, newest first, 20 a page, with like, repost and reply counts, hashtags and media links. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             username: Truth Social username, with or without @, or a profile link (e.g. "realDonaldTrump").
@@ -60913,9 +60913,9 @@ class _TruthSocialNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Replies an account wrote, up to 20 a page, each with the id of the post it answers. These are not the replies other people left on its posts. 1 credit; nothing found and failed calls are free.
+        """Replies an account wrote, up to 20 a page, each with the id of the post it answers. These are not the replies other people left on its posts. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             username: Truth Social username, with or without @, or a profile link (e.g. "realDonaldTrump").
@@ -60935,9 +60935,9 @@ class _TumblrNamespace:
         username: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A Tumblr blog: name, description, link and the time of its latest post. Tumblr does not publish follower counts. 1 credit; nothing found and failed calls are free.
+        """A Tumblr blog: name, description, link and the time of its latest post. Tumblr does not publish follower counts. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             username: Blog name, or a blog link such as https://nasa.tumblr.com (e.g. "nasa").
@@ -60953,9 +60953,9 @@ class _TumblrNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Public posts that carry a tag, newest first, up to 20 a page, with full text, tags, type and note count. Notes are likes, reblogs and replies together. 9 credits; nothing found and failed calls are free.
+        """Public posts that carry a tag, newest first, up to 20 a page, with full text, tags, type and note count. Notes are likes, reblogs and replies together. 9 credits (19 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 9 credits. Returns the API response as a dict.
+        Costs 9 credits (19 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             tag: Tag, with or without # (e.g. "nasa").
@@ -60973,9 +60973,9 @@ class _TumblrNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A blog's posts, newest first, up to 20 a page, with full text, tags, type and note count. Notes are likes, reblogs and replies together. 9 credits; nothing found and failed calls are free.
+        """A blog's posts, newest first, up to 20 a page, with full text, tags, type and note count. Notes are likes, reblogs and replies together. 9 credits (19 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 9 credits. Returns the API response as a dict.
+        Costs 9 credits (19 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             username: Blog name, or a blog link such as https://nasa.tumblr.com (e.g. "nasa").
@@ -60996,9 +60996,9 @@ class _V2exNamespace:
         node: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """The newest topics in one V2EX node (its name for a board), about 10 in one answer, with the full text, author and reply count. 6 credits; nothing found and failed calls are free.
+        """The newest topics in one V2EX node (its name for a board), about 10 in one answer, with the full text, author and reply count. 6 credits (12 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 6 credits. Returns the API response as a dict.
+        Costs 6 credits (12 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             node: Node slug as in v2ex.com/go/python, e.g. python, jobs, create, apple
@@ -61026,9 +61026,9 @@ class _V2exNamespace:
         username: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A V2EX member: member number, avatar and join date. The bio, website, GitHub, Twitter and location are filled only when the member gave them. 4 credits; nothing found and failed calls are free.
+        """A V2EX member: member number, avatar and join date. The bio, website, GitHub, Twitter and location are filled only when the member gave them. 4 credits (9 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 4 credits. Returns the API response as a dict.
+        Costs 4 credits (9 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             username: V2EX username or profile link (e.g. "Livid").
@@ -61040,9 +61040,9 @@ class _V2exNamespace:
         self,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Today's hot topics on V2EX, about 10 in one answer, with the full text, node, author and reply count. 5 credits; nothing found and failed calls are free.
+        """Today's hot topics on V2EX, about 10 in one answer, with the full text, node, author and reply count. 5 credits (11 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 5 credits. Returns the API response as a dict.
+        Costs 5 credits (11 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             extra: Additional wire parameters passed through verbatim.
@@ -61060,9 +61060,9 @@ class _VkNamespace:
         community_id: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A public VK community: name, description, subscriber count, avatar and cover image. 1 credit; nothing found and failed calls are free.
+        """A public VK community: name, description, subscriber count, avatar and cover image. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             community_id: Community number, with or without club or public in front, or such a vk.com link (e.g. "22822305").
@@ -61075,9 +61075,9 @@ class _VkNamespace:
         username: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Posts on the public wall of a VK community or user, up to 20, with like, comment, repost and view counts. A pinned post comes first, then the newest. There is no second page. 4 credits; nothing found and failed calls are free.
+        """Posts on the public wall of a VK community or user, up to 20, with like, comment, repost and view counts. A pinned post comes first, then the newest. There is no second page. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 4 credits. Returns the API response as a dict.
+        Costs 4 credits (8 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             username: Short name of a community or user (fastest), club number, or vk.com link (e.g. "vk").
@@ -61096,9 +61096,9 @@ class _WechatChannelsNamespace:
         username: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A WeChat Channels account: name, bio, avatar, region, verification, video and collection counts, live hours and linked WeChat accounts. The follower count is filled only for accounts that show it. 6 credits; nothing found and failed calls are free.
+        """A WeChat Channels account: name, bio, avatar, region, verification, video and collection counts, live hours and linked WeChat accounts. The follower count is filled only for accounts that show it. 6 credits (12 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 6 credits. Returns the API response as a dict.
+        Costs 6 credits (12 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             username: Channel id shown on the account's page (sph...), or the account id (v2_...@finder) from a video's author.username (e.g. "sphi9BjV8GK0Zsl").
@@ -61111,9 +61111,9 @@ class _WechatChannelsNamespace:
         video: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """One WeChat Channels video: title, description, cover, length, size, author, and like, favorite, share and comment counts. WeChat rounds like and favorite counts above 10,000 to the hundreds, and shows every count from 100,000 up as 100002. 5 credits; nothing found and failed calls are free.
+        """One WeChat Channels video: title, description, cover, length, size, author, and like, favorite, share and comment counts. WeChat rounds like and favorite counts above 10,000 to the hundreds, and shows every count from 100,000 up as 100002. 5 credits (10 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 5 credits. Returns the API response as a dict.
+        Costs 5 credits (10 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             video: Numeric video id (e.g. "15082111255489153148").
@@ -61128,9 +61128,9 @@ class _WechatChannelsNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Top-level comments on a WeChat Channels video, up to 25 a page, with like count, date and the commenter's region. The author's username is filled only for commenters who have a Channels account. 6 credits; nothing found and failed calls are free.
+        """Top-level comments on a WeChat Channels video, up to 25 a page, with like count, date and the commenter's region. The author's username is filled only for commenters who have a Channels account. 6 credits (12 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 6 credits. Returns the API response as a dict.
+        Costs 6 credits (12 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             video: Numeric video id (e.g. "15082111255489153148").
@@ -61150,9 +61150,9 @@ class _WechatNamespace:
         account: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """An official account: name, original ID, description, avatar and whether it is a subscription or a service account. WeChat publishes no follower counts. 6 credits; nothing found and failed calls are free.
+        """An official account: name, original ID, description, avatar and whether it is a subscription or a service account. WeChat publishes no follower counts. 6 credits (12 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 6 credits. Returns the API response as a dict.
+        Costs 6 credits (12 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             account: WeChat ID of the official account, its original ID (gh_...), or a link to one of its articles. Not a personal WeChat ID (e.g. "rmrbwx").
@@ -61167,9 +61167,9 @@ class _WechatNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """The latest articles of an official account, newest first, up to 30 a page. For some accounts WeChat gives only the first page. position is the article's place in the push it was sent with: 1 is the headline. 6 credits; nothing found and failed calls are free.
+        """The latest articles of an official account, newest first, up to 30 a page. For some accounts WeChat gives only the first page. position is the article's place in the push it was sent with: 1 is the headline. 6 credits (12 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 6 credits. Returns the API response as a dict.
+        Costs 6 credits (12 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             account: WeChat ID of the official account, its original ID (gh_...), its exact full name, or a link to one of its articles. Not a personal WeChat ID (e.g. "rmrbwx").
@@ -61185,9 +61185,9 @@ class _WechatNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Articles an official account published today, China time. Empty when it has not published today. 6 credits; nothing found and failed calls are free.
+        """Articles an official account published today, China time. Empty when it has not published today. 6 credits (12 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 6 credits. Returns the API response as a dict.
+        Costs 6 credits (12 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             account: WeChat ID of the official account, its original ID (gh_...), its exact full name, or a link to one of its articles. Not a personal WeChat ID (e.g. "rmrbwx").
@@ -61201,9 +61201,9 @@ class _WechatNamespace:
         url: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """One article in full: text, HTML, images, author, account, hashtags, date and the region it was published from. 4 credits; nothing found and failed calls are free.
+        """One article in full: text, HTML, images, author, account, hashtags, date and the region it was published from. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 4 credits. Returns the API response as a dict.
+        Costs 4 credits (8 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             url: Article link on mp.weixin.qq.com, as returned by search and account/articles. Temporary links that carry a signature and timestamp may not open.
@@ -61216,9 +61216,9 @@ class _WechatNamespace:
         url: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """The comments shown under an article, up to 260 in one answer, with like and reply counts, date and the commenter's country and province. An account chooses which comments it shows. 5 credits; nothing found and failed calls are free.
+        """The comments shown under an article, up to 260 in one answer, with like and reply counts, date and the commenter's country and province. An account chooses which comments it shows. 5 credits (10 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 5 credits. Returns the API response as a dict.
+        Costs 5 credits (10 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             url: Article link on mp.weixin.qq.com, as returned by search and account/articles. Temporary links that carry a signature and timestamp may not open.
@@ -61234,9 +61234,9 @@ class _WechatNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Replies to one comment under an article, with like count, date and the author's country and province. Reply ids count up from 1 inside each comment. 5 credits; nothing found and failed calls are free.
+        """Replies to one comment under an article, with like count, date and the author's country and province. Reply ids count up from 1 inside each comment. 5 credits (10 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 5 credits. Returns the API response as a dict.
+        Costs 5 credits (10 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             url: Article link on mp.weixin.qq.com, as returned by search and account/articles. Temporary links that carry a signature and timestamp may not open.
@@ -61251,9 +61251,9 @@ class _WechatNamespace:
         url: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Read, like, recommend (Wow), share, favorite and comment counts of an article. WeChat shows a read count above 100,000 as 100001. 4 credits; nothing found and failed calls are free.
+        """Read, like, recommend (Wow), share, favorite and comment counts of an article. WeChat shows a read count above 100,000 as 100001. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 4 credits. Returns the API response as a dict.
+        Costs 4 credits (8 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             url: Article link on mp.weixin.qq.com, as returned by search and account/articles. Temporary links that carry a signature and timestamp may not open.
@@ -61268,9 +61268,9 @@ class _WechatNamespace:
         category: Optional[Literal["all", "latest", "hot"]] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Articles by WeChat official accounts that match a keyword, up to 20, with title, summary, cover, account name and date. 6 credits; nothing found and failed calls are free.
+        """Articles by WeChat official accounts that match a keyword, up to 20, with title, summary, cover, account name and date. 6 credits (12 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 6 credits. Returns the API response as a dict.
+        Costs 6 credits (12 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             keyword: Keyword (e.g. "Tesla").
@@ -61290,9 +61290,9 @@ class _XiaohongshuNamespace:
         topic_id: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A hashtag topic: name, description, view count and how many notes discuss it. 4 credits; nothing found and failed calls are free.
+        """A hashtag topic: name, description, view count and how many notes discuss it. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 4 credits. Returns the API response as a dict.
+        Costs 4 credits (8 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             topic_id: Topic id from the topics of a post, or a topic link (e.g. "5a438d9d800086066172097e").
@@ -61308,9 +61308,9 @@ class _XiaohongshuNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Notes under a hashtag topic, up to 20 a page, with title, images, date and like count. Other counts and the text are often missing here: post has them. 4 credits; nothing found and failed calls are free.
+        """Notes under a hashtag topic, up to 20 a page, with title, images, date and like count. Other counts and the text are often missing here: post has them. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 4 credits. Returns the API response as a dict.
+        Costs 4 credits (8 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             topic_id: Topic id from the topics of a post, or a topic link (e.g. "5a438d9d800086066172097e").
@@ -61325,9 +61325,9 @@ class _XiaohongshuNamespace:
         url: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """One note in full: text, images, topics, like, collect, comment and share counts, and author. For the video file use post/video. 4 credits; nothing found and failed calls are free.
+        """One note in full: text, images, topics, like, collect, comment and share counts, and author. For the video file use post/video. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 4 credits. Returns the API response as a dict.
+        Costs 4 credits (8 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             url: Note link, share link (xhslink.com) or note id. Send a link from our responses unchanged, with its xsec_token (e.g. "https://www.xiaohongshu.com/explore/6b0a6ee3000000002501d310").
@@ -61343,9 +61343,9 @@ class _XiaohongshuNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Top-level comments on a note, up to 15 a page, with like and reply counts, region, images and the first replies. The default order changes between calls, so pages can repeat or miss a comment: newest is stable. 4 credits; nothing found and failed calls are free.
+        """Top-level comments on a note, up to 15 a page, with like and reply counts, region, images and the first replies. The default order changes between calls, so pages can repeat or miss a comment: newest is stable. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 4 credits. Returns the API response as a dict.
+        Costs 4 credits (8 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             url: Note link, share link (xhslink.com) or note id. Send a link from our responses unchanged, with its xsec_token (e.g. "https://www.xiaohongshu.com/explore/6b0a6ee3000000002501d310").
@@ -61363,9 +61363,9 @@ class _XiaohongshuNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Replies to one comment on a note, up to 10 a page. Xiaohongshu hides the user ids here, so authors carry their red_id and name. 4 credits; nothing found and failed calls are free.
+        """Replies to one comment on a note, up to 10 a page. Xiaohongshu hides the user ids here, so authors carry their red_id and name. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 4 credits. Returns the API response as a dict.
+        Costs 4 credits (8 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             url: Note link, share link (xhslink.com) or note id. Send a link from our responses unchanged, with its xsec_token (e.g. "https://www.xiaohongshu.com/explore/6b0a6ee3000000002501d310").
@@ -61380,9 +61380,9 @@ class _XiaohongshuNamespace:
         url: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """A link to the video file of a video note, with its length. 4 credits; nothing found and failed calls are free.
+        """A link to the video file of a video note, with its length. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 4 credits. Returns the API response as a dict.
+        Costs 4 credits (8 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             url: Note link, share link (xhslink.com) or note id. Send a link from our responses unchanged, with its xsec_token (e.g. "https://www.xiaohongshu.com/explore/6b09c7b1000000002a029cb7").
@@ -61395,9 +61395,9 @@ class _XiaohongshuNamespace:
         product_id: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """One product in the Xiaohongshu shop: price, stock, units sold, category, images, attributes, and the shop with its rating and sales. 4 credits; nothing found and failed calls are free.
+        """One product in the Xiaohongshu shop: price, stock, units sold, category, images, attributes, and the shop with its rating and sales. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 4 credits. Returns the API response as a dict.
+        Costs 4 credits (8 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             product_id: Product id from search/products, or a product link (e.g. "67f24b49ee8f09000139bcd8").
@@ -61413,9 +61413,9 @@ class _XiaohongshuNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Buyer reviews of a product, 20 a page, with product, service and delivery ratings, text, images, tags and the variant bought. created_at is exact to the day. 4 credits; nothing found and failed calls are free.
+        """Buyer reviews of a product, 20 a page, with product, service and delivery ratings, text, images, tags and the variant bought. created_at is exact to the day. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 4 credits. Returns the API response as a dict.
+        Costs 4 credits (8 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             product_id: Product id from search/products, or a product link (e.g. "67f24b49ee8f09000139bcd8").
@@ -61430,9 +61430,9 @@ class _XiaohongshuNamespace:
         user_id: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """An account: name, bio, avatar, region, follower, following and post counts, and the likes and collects its notes received. 4 credits; nothing found and failed calls are free.
+        """An account: name, bio, avatar, region, follower, following and post counts, and the likes and collects its notes received. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 4 credits. Returns the API response as a dict.
+        Costs 4 credits (8 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             user_id: User id or profile link (e.g. "5c908b6d00000000100287d3").
@@ -61450,9 +61450,9 @@ class _XiaohongshuNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Xiaohongshu (RedNote) notes that match a keyword, up to 20 a page, with like, collect, comment and share counts, images and author. The text can be cut short: post has it in full. 4 credits; nothing found and failed calls are free.
+        """Xiaohongshu (RedNote) notes that match a keyword, up to 20 a page, with like, collect, comment and share counts, images and author. The text can be cut short: post has it in full. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 4 credits. Returns the API response as a dict.
+        Costs 4 credits (8 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             keyword: Keyword (e.g. "starbucks").
@@ -61471,9 +61471,9 @@ class _XiaohongshuNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Products in the Xiaohongshu shop that match a keyword, up to 20 a page, with price, stock, units sold and shop. 4 credits; nothing found and failed calls are free.
+        """Products in the Xiaohongshu shop that match a keyword, up to 20 a page, with price, stock, units sold and shop. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 4 credits. Returns the API response as a dict.
+        Costs 4 credits (8 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             keyword: Keyword (e.g. "sunscreen").
@@ -61487,9 +61487,9 @@ class _XiaohongshuNamespace:
         keyword: str,
         **extra: Any,
     ) -> dict[str, Any]:
-        """What the Xiaohongshu search box suggests for a text, usually 12 to 15 rows. A row of type user is a suggested account and carries it in user. 4 credits; nothing found and failed calls are free.
+        """What the Xiaohongshu search box suggests for a text, usually 12 to 15 rows. A row of type user is a suggested account and carries it in user. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 4 credits. Returns the API response as a dict.
+        Costs 4 credits (8 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             keyword: Keyword (e.g. "iphone").
@@ -61506,9 +61506,9 @@ class _XiaohongshuNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Accounts that match a keyword, up to 20 a page, with their verification. 4 credits; nothing found and failed calls are free.
+        """Accounts that match a keyword, up to 20 a page, with their verification. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 4 credits. Returns the API response as a dict.
+        Costs 4 credits (8 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             keyword: Keyword (e.g. "starbucks").
@@ -61525,9 +61525,9 @@ class _XiaohongshuNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Notes Xiaohongshu recommends on its explore page right now, about 20 a page, with title, cover and author name. Use post for the counts and the text. 4 credits; nothing found and failed calls are free.
+        """Notes Xiaohongshu recommends on its explore page right now, about 20 a page, with title, cover and author name. Use post for the counts and the text. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 4 credits. Returns the API response as a dict.
+        Costs 4 credits (8 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             cursor: next_cursor from the previous response, sent with the same parameters within 24 hours
@@ -61539,9 +61539,9 @@ class _XiaohongshuNamespace:
         self,
         **extra: Any,
     ) -> dict[str, Any]:
-        """The Xiaohongshu hot search list: usually 20 terms in rank order, with the heat figure the site shows. The list can stay the same for a day. 4 credits; nothing found and failed calls are free.
+        """The Xiaohongshu hot search list: usually 20 terms in rank order, with the heat figure the site shows. The list can stay the same for a day. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 4 credits. Returns the API response as a dict.
+        Costs 4 credits (8 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             extra: Additional wire parameters passed through verbatim.
@@ -61555,9 +61555,9 @@ class _XiaohongshuNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Accounts that follow an account, up to 20 a page. Many accounts hide this list, and the answer is then empty. 4 credits; nothing found and failed calls are free.
+        """Accounts that follow an account, up to 20 a page. Many accounts hide this list, and the answer is then empty. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 4 credits. Returns the API response as a dict.
+        Costs 4 credits (8 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             user_id: User id or profile link (e.g. "5c908b6d00000000100287d3").
@@ -61573,9 +61573,9 @@ class _XiaohongshuNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Accounts an account follows, up to 20 a page, with bio and verification. Many accounts hide this list, and the answer is then empty. 4 credits; nothing found and failed calls are free.
+        """Accounts an account follows, up to 20 a page, with bio and verification. Many accounts hide this list, and the answer is then empty. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 4 credits. Returns the API response as a dict.
+        Costs 4 credits (8 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             user_id: User id or profile link (e.g. "63fc9210000000001002a65d").
@@ -61591,9 +61591,9 @@ class _XiaohongshuNamespace:
         cursor: Optional[str] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """An account's notes, pinned ones first, 20 or more a page, with title, cover, date and like count. Xiaohongshu leaves the other counts and the text out of this list: post has them. 4 credits; nothing found and failed calls are free.
+        """An account's notes, pinned ones first, 20 or more a page, with title, cover, date and like count. Xiaohongshu leaves the other counts and the text out of this list: post has them. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.
 
-        Costs 4 credits. Returns the API response as a dict.
+        Costs 4 credits (8 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             user_id: User id or profile link (e.g. "5c908b6d00000000100287d3").
