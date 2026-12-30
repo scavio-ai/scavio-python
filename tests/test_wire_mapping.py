@@ -3684,9 +3684,10 @@ def test_olx_credits_paths_and_wire(monkeypatch):
 def test_kroger_banners_credits_paths_and_wire(monkeypatch):
     """kroger (0.54.0): 8 endpoints on /api/v1/kroger, banner on every one.
 
-    banner is kroger (default), qfc, fred_meyer, jaycfoods (0.111.0) or smiths
-    (0.143.0, not on coupons). search and product 2 credits, prices 3, the rest
-    1; Smith's costs more on five of them (credits_note). prices needs
+    banner is kroger (default), qfc, fred_meyer, jaycfoods (0.111.0), smiths
+    (0.143.0), ralphs or king_soopers (0.145.0); coupons without smiths and
+    king_soopers. search and product 2 credits, prices 3, the rest
+    1; Smith's and King Soopers cost more on five of them (credits_note). prices needs
     store_id + upcs; stores takes zip, query or store_id; category url or
     taxonomy_id; coupons store_id or zip. 120 s timeout floor everywhere.
     """
@@ -3696,12 +3697,15 @@ def test_kroger_banners_credits_paths_and_wire(monkeypatch):
     )
     credits = {"search": 2, "product": 2, "prices": 3}
     smiths = {"prices": 4, "stores": 2, "category": 2, "deals": 4, "suggestions": 4}
-    banners = 'Optional[Literal["kroger", "qfc", "fred_meyer", "jaycfoods", "smiths"]]'
-    coupon_banners = 'Optional[Literal["kroger", "qfc", "fred_meyer", "jaycfoods"]]'
+    banners = (
+        'Optional[Literal["kroger", "qfc", "fred_meyer", "jaycfoods", "smiths", '
+        '"ralphs", "king_soopers"]]'
+    )
+    coupon_banners = 'Optional[Literal["kroger", "qfc", "fred_meyer", "jaycfoods", "ralphs"]]'
     for m, ep in eps.items():
         assert ep.credits == credits.get(m, 1), ep.key
         if m in smiths:
-            assert ep.credits_note.endswith(f"(Smith's: {smiths[m]})."), ep.key
+            assert ep.credits_note.endswith(f"(Smith's and King Soopers: {smiths[m]})."), ep.key
         else:
             assert ep.credits_note is None, ep.key
         assert ep.http == "POST", ep.key
@@ -3836,6 +3840,37 @@ def test_kroger_smiths_banner_wire(monkeypatch):
         (base + "prices", {"store_id": "70600358", "upcs": ["0002550030407"]}),
         (base + "stores", {"zip": "89101", "banner": "smiths"}),
         (base + "deals", {"banner": "smiths"}),
+    ]
+
+
+def test_kroger_ralphs_king_soopers_banner_wire(monkeypatch):
+    """kroger (0.145.0): ralphs and king_soopers pass through as sent.
+
+    Their store ids (703 and 620 prefixes) work without banner. coupons()
+    lists ralphs, not king_soopers.
+    """
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(method, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    k = ScavioClient(api_key="sk_test").kroger
+    k.search("milk", banner="ralphs")
+    k.search("milk", banner="king_soopers")
+    k.prices("70300022", ["0004138315547"])
+    k.prices("62000029", ["0004138315547"])
+    k.stores(zip="80203", banner="king_soopers")
+    k.coupons(zip="90012", banner="ralphs")
+    base = "/api/v1/kroger/"
+    assert seen == [
+        (base + "search", {"query": "milk", "banner": "ralphs"}),
+        (base + "search", {"query": "milk", "banner": "king_soopers"}),
+        (base + "prices", {"store_id": "70300022", "upcs": ["0004138315547"]}),
+        (base + "prices", {"store_id": "62000029", "upcs": ["0004138315547"]}),
+        (base + "stores", {"zip": "80203", "banner": "king_soopers"}),
+        (base + "coupons", {"zip": "90012", "banner": "ralphs"}),
     ]
 
 

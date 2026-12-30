@@ -324,7 +324,8 @@ _NS_META = {
     ),
     "kroger": (
         "Kroger",
-        "Kroger, QFC, Fred Meyer, Jay C Food Stores and Smith's grocery search, product detail, "
+        "Kroger, QFC, Fred Meyer, Jay C Food Stores, Smith's, Ralphs and King Soopers "
+        "grocery search, product detail, "
         "store-level prices, store "
         "locator, category, weekly digital deals, digital coupons and search suggestion "
         "endpoints.",
