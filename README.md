@@ -2851,16 +2851,17 @@ counts, phone numbers, messaging, delivery prices, checkout, average prices,
 notifications or price history: to watch for new listings or track prices,
 poll `sort="newest"` and store your own.
 
-### 43. Grocery -- Kroger, QFC, Fred Meyer and Jay C Food Stores
+### 43. Grocery -- Kroger, QFC, Fred Meyer, Jay C Food Stores and Smith's
 
 Kroger grocery data, namespace `kroger`, 8 endpoints: `search`, `product`,
 `prices`, `stores`, `category`, `deals`, `coupons`, `suggestions`. Every
 method takes `banner`: `kroger` (kroger.com, default), `qfc` (QFC, qfc.com:
 Washington and Oregon), `fred_meyer` (Fred Meyer, fredmeyer.com: the
 Pacific Northwest and Alaska, grocery plus general merchandise, apparel and
-home) or `jaycfoods` (Jay C Food Stores, jaycfoods.com: southern Indiana).
-Other Kroger banners (Ralphs, King Soopers, Fry's, Harris Teeter,
-Smith's...) are not supported yet. Prices are integer cents (`price` 399 =
+home), `jaycfoods` (Jay C Food Stores, jaycfoods.com: southern Indiana) or
+`smiths` (Smith's, smithsfoodanddrug.com: Utah, Nevada, New Mexico and nearby
+states; every method except `coupons`). Other Kroger banners (Ralphs, King
+Soopers, Fry's, Harris Teeter, Dillons...) are not supported yet. Prices are integer cents (`price` 399 =
 $3.99) and differ by banner and by store. Every method raises the request
 timeout to at least 120s.
 
@@ -2902,8 +2903,8 @@ print(kroger.suggestions("almond mi", banner="qfc")["data"]["suggestions"])
 stock and aisle of a store the site chooses for the request (`store`: it can
 change between calls and cannot be picked). For one store's price, stock and
 aisle, take a `location_id` from `stores()` and pass it as `store_id` to
-`prices()`; QFC store ids start with 705, Fred Meyer ids with 701, and 024
-ids are Jay C Food Stores or Kroger stores, told apart by the store's own
+`prices()`; QFC store ids start with 705, Fred Meyer ids with 701,
+Smith's ids with 706, and 024 ids are Jay C Food Stores or Kroger stores, told apart by the store's own
 record (a Jay C `store_id` works without `banner`). `search`,
 `category` and `deals` serve the first page only (up to 24 products) and
 cannot be sorted: `page` above 1 is a 400 and is not charged. `in_stock` is
@@ -20254,7 +20255,7 @@ Scavio works with popular AI/LLM frameworks:
 | EstateSales.net (`estatesales`) | `sales`, `sale`, `companies`, `company`, `search`, `item`; US; `sales` by `zip`, or `city` with `state`; `companies` by `state` and metro; `sale`, `company` and `item` by id or `url` | 1 each |
 | thredUP (`thredup`) | `search`, `sold`, `product`, `category`, `brand`, `deals`, `rescue_boxes`, `categories`, `brands`, `suggestions`, `trending`, `similar`; thredUP's US store (no `country`) | 1 each |
 | bol.com (`bolcom`) | `search`, `product`, `offers`, `seller`, `seller_products`, `category`, `brand`, `deals`, `campaign`; storefronts nl-nl, be-nl, be-fr via `country` and `language` | 2 each; `product` by `ean` 4 |
-| Kroger (`kroger`) | `search`, `product`, `prices`, `stores`, `category`, `deals`, `coupons`, `suggestions`; `banner` kroger, qfc, fred_meyer or jaycfoods | `search` and `product` 2, `prices` 3, the rest 1 each |
+| Kroger (`kroger`) | `search`, `product`, `prices`, `stores`, `category`, `deals`, `coupons`, `suggestions`; `banner` kroger, qfc, fred_meyer, jaycfoods or smiths (not on `coupons`) | `search` and `product` 2, `prices` 3, the rest 1 each; Smith's: `prices`, `deals` and `suggestions` 4, the rest 2 each |
 | Publix (`publix`) | `search`, `product`, `category`, `categories`, `weekly_ad`, `extra_savings`, `coupons`, `savings_search`, `order_ahead`, `stores`, `suggestions`; `store_id` from `stores` | 1 each |
 | IKEA (`ikea`) | `search`, `product`, `reviews`, `category`, `categories`, `deals`, `suggestions`, `stores`, `stock`, `items`, `compare`, `as_is`; 55 markets via `country` | 1 each; `compare` 1 per market that answered |
 | Wayfair (`wayfair`) | `search`, `product`, `category`, `deals`; markets us, ca (en / fr), gb, ie via `country`; `site` allmodern, birchlane, jossandmain or perigold | 1 each |
@@ -20426,6 +20427,18 @@ Scavio works with popular AI/LLM frameworks:
 Every method's full parameter list is available inline in your editor (typed
 keyword arguments with docstrings). See the [API docs](https://scavio.dev/docs?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
 for field-level details.
+
+### Changed in 0.143.0
+
+- **`kroger`: Smith's banner.** `banner` accepts `smiths` (Smith's,
+  smithsfoodanddrug.com: Utah, Nevada, New Mexico and nearby states) on
+  `search`, `product`, `prices`, `stores`, `category`, `deals` and
+  `suggestions`. Smith's coupons are not available: `coupons` with a Smith's
+  store is a 400 and is not charged. Smith's calls cost 2 credits, and 4 on
+  `prices`, `deals` and `suggestions`; the other banners cost the same as
+  before. Smith's store ids start with 706, so a Smith's `store_id` works
+  without `banner`. Without a store, `suggestions` uses the Smith's store
+  nearest ZIP 84101 (Salt Lake City).
 
 ### Changed in 0.142.0
 

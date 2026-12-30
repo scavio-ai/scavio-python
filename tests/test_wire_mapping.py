@@ -775,6 +775,11 @@ BODY_PRICED_KEYS = {
     "coach_suggestions",
     "pokemoncenter_category",
     "ubiquiti_search",
+    "kroger_prices",
+    "kroger_stores",
+    "kroger_category",
+    "kroger_deals",
+    "kroger_suggestions",
 }
 
 
@@ -3679,26 +3684,31 @@ def test_olx_credits_paths_and_wire(monkeypatch):
 def test_kroger_banners_credits_paths_and_wire(monkeypatch):
     """kroger (0.54.0): 8 endpoints on /api/v1/kroger, banner on every one.
 
-    banner is kroger (default), qfc, fred_meyer or jaycfoods (0.111.0). search and
-    product 2 credits,
-    prices 3, the rest 1. prices needs store_id + upcs; stores takes zip, query
-    or store_id; category url or taxonomy_id; coupons store_id or zip. 120 s
-    timeout floor everywhere.
+    banner is kroger (default), qfc, fred_meyer, jaycfoods (0.111.0) or smiths
+    (0.143.0, not on coupons). search and product 2 credits, prices 3, the rest
+    1; Smith's costs more on five of them (credits_note). prices needs
+    store_id + upcs; stores takes zip, query or store_id; category url or
+    taxonomy_id; coupons store_id or zip. 120 s timeout floor everywhere.
     """
     eps = {ep.method: ep for ep in ENDPOINTS.values() if ep.namespace == "kroger"}
     assert sorted(eps) == sorted(
         ["search", "product", "prices", "stores", "category", "deals", "coupons", "suggestions"]
     )
     credits = {"search": 2, "product": 2, "prices": 3}
-    banners = 'Optional[Literal["kroger", "qfc", "fred_meyer", "jaycfoods"]]'
+    smiths = {"prices": 4, "stores": 2, "category": 2, "deals": 4, "suggestions": 4}
+    banners = 'Optional[Literal["kroger", "qfc", "fred_meyer", "jaycfoods", "smiths"]]'
+    coupon_banners = 'Optional[Literal["kroger", "qfc", "fred_meyer", "jaycfoods"]]'
     for m, ep in eps.items():
         assert ep.credits == credits.get(m, 1), ep.key
-        assert ep.credits_note is None, ep.key
+        if m in smiths:
+            assert ep.credits_note.endswith(f"(Smith's: {smiths[m]})."), ep.key
+        else:
+            assert ep.credits_note is None, ep.key
         assert ep.http == "POST", ep.key
         assert ep.path == "/api/v1/kroger/" + m, ep.key
         assert ep.min_timeout == 120.0, ep.key
         banner = next(p for p in ep.params if p.name == "banner")
-        assert banner.annotation == banners, ep.key
+        assert banner.annotation == (coupon_banners if m == "coupons" else banners), ep.key
 
     seen: list[tuple[str, dict, float]] = []
 
@@ -3800,6 +3810,34 @@ def test_kroger_jaycfoods_banner_wire(monkeypatch):
         (base + "stores", {"zip": "47274", "banner": "jaycfoods"}),
         (base + "deals", {"banner": "jaycfoods"}),
     ]
+
+
+def test_kroger_smiths_banner_wire(monkeypatch):
+    """kroger (0.143.0): smiths (Smith's) passes through as sent.
+
+    A Smith's store_id (706 prefix) works without banner. Coupons are not
+    served for Smith's, so coupons() does not list the banner.
+    """
+    seen: list[tuple[str, dict]] = []
+
+    def fake_request(method, path, *, timeout, json=None, **_):
+        seen.append((path, json))
+        return {"ok": True}
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    k = ScavioClient(api_key="sk_test").kroger
+    k.search("milk", banner="smiths")
+    k.prices("70600358", ["0002550030407"])
+    k.stores(zip="89101", banner="smiths")
+    k.deals(banner="smiths")
+    base = "/api/v1/kroger/"
+    assert seen == [
+        (base + "search", {"query": "milk", "banner": "smiths"}),
+        (base + "prices", {"store_id": "70600358", "upcs": ["0002550030407"]}),
+        (base + "stores", {"zip": "89101", "banner": "smiths"}),
+        (base + "deals", {"banner": "smiths"}),
+    ]
+
 
 def test_publix_credits_paths_and_wire(monkeypatch):
     """publix (0.55.0): 11 endpoints on /api/v1/publix, 1 credit each.

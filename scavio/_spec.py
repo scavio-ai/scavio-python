@@ -1093,11 +1093,16 @@ _CARREFOUR_CHARGE = (
 _CARREFOUR_FR_NOTE = " fr only (carrefour.fr)."
 
 
-_KROGER_BANNERS = ("kroger", "qfc", "fred_meyer", "jaycfoods")
-_KROGER_BANNER_TEXT = (
+_KROGER_COUPONS_BANNERS = ("kroger", "qfc", "fred_meyer", "jaycfoods")
+_KROGER_BANNERS = (*_KROGER_COUPONS_BANNERS, "smiths")
+_KROGER_COUPONS_BANNER_TEXT = (
     "kroger (kroger.com, default), qfc (QFC, qfc.com: Washington and Oregon), fred_meyer "
-    "(Fred Meyer, fredmeyer.com: the Pacific Northwest and Alaska) or jaycfoods "
+    "(Fred Meyer, fredmeyer.com: the Pacific Northwest and Alaska), jaycfoods "
     "(Jay C Food Stores, jaycfoods.com: southern Indiana)"
+)
+_KROGER_BANNER_TEXT = (
+    f"{_KROGER_COUPONS_BANNER_TEXT} or smiths (Smith's, smithsfoodanddrug.com: Utah, Nevada, "
+    "New Mexico and nearby states)"
 )
 _KROGER_BANNER = _lit(
     "banner",
@@ -1108,8 +1113,14 @@ _KROGER_STORE_BANNER = _lit(
     "banner",
     _KROGER_BANNERS,
     f"The store banner: {_KROGER_BANNER_TEXT}. Optional with store_id: QFC ids start with 705, "
-    "Fred Meyer ids with 701; 024 ids are Jay C Food Stores or Kroger stores, told apart by "
-    "the store's own record; anything else is kroger.",
+    "Fred Meyer ids with 701, Smith's ids with 706; 024 ids are Jay C Food Stores or Kroger "
+    "stores, told apart by the store's own record; anything else is kroger.",
+)
+_KROGER_COUPONS_BANNER = _lit(
+    "banner",
+    _KROGER_COUPONS_BANNERS,
+    f"The store banner: {_KROGER_COUPONS_BANNER_TEXT}. Optional with store_id. "
+    "Smith's coupons are not available.",
 )
 
 
@@ -96593,9 +96604,10 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     ),
     # ================================ Kroger ===============================
     # 8 endpoints on /api/v1/kroger: kroger.com plus the QFC (qfc.com), Fred
-    # Meyer (fredmeyer.com) and Jay C Food Stores (jaycfoods.com) banners via
-    # `banner` on every endpoint. search and
-    # product 2 credits, prices 3, the rest 1. Prices are integer cents.
+    # Meyer (fredmeyer.com), Jay C Food Stores (jaycfoods.com) and Smith's
+    # (smithsfoodanddrug.com, not on coupons) banners via `banner`. search and
+    # product 2 credits, prices 3, the rest 1; Smith's: 2, and 4 on prices,
+    # deals and suggestions (credits_note). Prices are integer cents.
     # search / product / category / deals price at a store the site chooses
     # (returned in `store`); prices() takes the store you pick. search,
     # category and deals serve page 1 only (page > 1 is an unbilled 400), no
@@ -96610,7 +96622,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
         http="POST",
         path="/api/v1/kroger/search",
         summary=(
-            "Search Kroger, QFC, Fred Meyer or Jay C Food Stores products by keyword (banner): price, list and "
+            "Search Kroger, QFC, Fred Meyer, Jay C Food Stores or Smith's products by keyword (banner): price, list and "
             "promo price with end date, n-for deals, unit price, size, UPC, stock (in_stock "
             "null without a stock record), SNAP eligibility, dietary info, category and rating "
             "(average, count, star distribution; no review text), plus total and the store "
@@ -96636,7 +96648,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
         http="POST",
         path="/api/v1/kroger/product",
         summary=(
-            "One Kroger, QFC, Fred Meyer or Jay C Food Stores product by URL or UPC: the search fields plus "
+            "One Kroger, QFC, Fred Meyer, Jay C Food Stores or Smith's product by URL or UPC: the search fields plus "
             "description, nutrition facts, ingredients, allergens, images, country of origin, "
             "dimensions, weight, dietary flags, the aisle at the store (store_location), "
             "breadcrumbs, banner and store (a store the site chooses). Prices are integer "
@@ -96645,7 +96657,8 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
         params=(
             _str(
                 "product_url",
-                "Full or relative product URL on kroger.com, qfc.com, fredmeyer.com or jaycfoods.com "
+                "Full or relative product URL on kroger.com, qfc.com, fredmeyer.com, jaycfoods.com "
+                "or smithsfoodanddrug.com "
                 "(products[].url of search()). An absolute URL sets the banner; a banner that "
                 "contradicts its host is a 400.",
             ),
@@ -96669,7 +96682,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
         path="/api/v1/kroger/prices",
         summary=(
             "Price, promotion, stock and aisle for 1 to 25 UPCs at one Kroger, QFC, Fred "
-            "Meyer or Jay C Food Stores store you choose (store_id from stores()). The same "
+            "Meyer, Jay C Food Stores or Smith's store you choose (store_id from stores()). The same "
             "item is priced differently by banner and by store (Folgers Classic Roast ground "
             "coffee: $15.69 at Jay C Food Stores Seymour, IN, $16.99 at Kroger Cincinnati on "
             "2026-11-28). Per UPC: price, promo_price, "
@@ -96689,6 +96702,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
             _KROGER_STORE_BANNER,
         ),
         credits=3,
+        credits_note="Costs 3 credits (Smith's: 4).",
         min_timeout=120.0,
     ),
     Endpoint(
@@ -96698,7 +96712,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
         http="POST",
         path="/api/v1/kroger/stores",
         summary=(
-            "Kroger, QFC, Fred Meyer or Jay C Food Stores stores near a ZIP or a city / address (nearest first), "
+            "Kroger, QFC, Fred Meyer, Jay C Food Stores or Smith's stores near a ZIP or a city / address (nearest first), "
             "or one store by store_id; pass exactly one. Each store: location_id (the store_id "
             "for prices(), coupons() and suggestions()), banner, type (store or fuel_center), "
             "name, store_number, address, coordinates, phone, timezone, hours, open_24_hours, "
@@ -96719,6 +96733,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
         ),
         one_of=(("zip", "query", "store_id"),),
         credits=1,
+        credits_note="Costs 1 credit (Smith's: 2).",
         min_timeout=120.0,
     ),
     Endpoint(
@@ -96728,7 +96743,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
         http="POST",
         path="/api/v1/kroger/category",
         summary=(
-            "A Kroger, QFC, Fred Meyer or Jay C Food Stores category listing by /pl/ URL or taxonomy_id (not both): "
+            "A Kroger, QFC, Fred Meyer, Jay C Food Stores or Smith's category listing by /pl/ URL or taxonomy_id (not both): "
             "category (id, name, url) and the search fields (total, count, products, the store "
             "the site chose). Prices are integer cents. Only the first page (up to 24 "
             "products), no sort."
@@ -96737,7 +96752,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
             _str(
                 "url",
                 "A category listing URL (/pl/<name>/<id>) on kroger.com, qfc.com, "
-                "fredmeyer.com or jaycfoods.com. The URL's host sets the banner.",
+                "fredmeyer.com, jaycfoods.com or smithsfoodanddrug.com. The URL's host sets the banner.",
             ),
             _str(
                 "taxonomy_id",
@@ -96754,6 +96769,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
         ),
         one_of=(("url", "taxonomy_id"),),
         credits=1,
+        credits_note="Costs 1 credit (Smith's: 2).",
         min_timeout=120.0,
     ),
     Endpoint(
@@ -96763,7 +96779,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
         http="POST",
         path="/api/v1/kroger/deals",
         summary=(
-            "This week's weekly digital deals of Kroger, QFC, Fred Meyer or Jay C Food Stores: deals_week (id, "
+            "This week's weekly digital deals of Kroger, QFC, Fred Meyer, Jay C Food Stores or Smith's: deals_week (id, "
             "ends_at) and the search fields. Store promotions carry promo_price and "
             "promo_ends_at; digital-coupon deals show the shelf price (the coupon is in "
             "coupons(), tag Weekly Digital Deals). Prices are integer cents. Only the first "
@@ -96774,6 +96790,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
             _int("page", "Results page. Only page 1 is available; page above 1 is an unbilled 400."),
         ),
         credits=1,
+        credits_note="Costs 1 credit (Smith's: 4).",
         min_timeout=120.0,
     ),
     Endpoint(
@@ -96788,12 +96805,12 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
             "(category) or a text match (query). Each coupon: id, brand, title, description, "
             "details, savings (type, amount in cents, percent), tags, valid_for, starts_at, "
             "clip_by, expires_at and image; plus total_at_store, has_more and categories. "
-            "Listing only: coupons are not clipped."
+            "Listing only: coupons are not clipped. Smith's coupons are not available."
         ),
         params=(
             _str("store_id", "A store's 8-digit location_id from stores(), e.g. '70500847'."),
             _str("zip", "A 5-digit ZIP: the banner's nearest store is used."),
-            _KROGER_STORE_BANNER,
+            _KROGER_COUPONS_BANNER,
             _int("page", "Page of coupons, 24 per page, 1-50. Defaults to 1. Follow has_more."),
             _str("category", "Only coupons in one department: a name from the response's categories, e.g. 'Dairy'."),
             _str("query", "Only coupons whose brand or text matches, e.g. 'coffee'."),
@@ -96809,10 +96826,10 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
         http="POST",
         path="/api/v1/kroger/suggestions",
         summary=(
-            "Kroger, QFC, Fred Meyer or Jay C Food Stores search box suggestions for a partial query: suggestions "
+            "Kroger, QFC, Fred Meyer, Jay C Food Stores or Smith's search box suggestions for a partial query: suggestions "
             "(text, type), count and the store they were asked for. Without store_id the "
             "banner's store nearest a representative ZIP is used (Kroger 45202, QFC 98101, "
-            "Fred Meyer 97201, Jay C Food Stores 47274 Seymour, IN)."
+            "Fred Meyer 97201, Jay C Food Stores 47274 Seymour, IN, Smith's 84101 Salt Lake City)."
         ),
         params=(
             _req("query", "What a shopper has typed so far (2-100 characters), e.g. 'almond mi'."),
@@ -96820,6 +96837,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
             _str("store_id", "A store's 8-digit location_id from stores(). Optional."),
         ),
         credits=1,
+        credits_note="Costs 1 credit (Smith's: 4).",
         min_timeout=120.0,
     ),
     # ================================ Publix ===============================
