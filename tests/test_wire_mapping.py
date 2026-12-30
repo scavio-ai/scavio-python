@@ -8261,6 +8261,24 @@ def test_home_depot_us_calls_post_exactly_what_they_did(monkeypatch):
     assert captured["json"] == {"item_id": "325479354", "page": 3}
 
 
+def test_home_depot_availability_takes_several_items_and_stores(monkeypatch):
+    """0.144.0: item_ids x store_ids in one call; item_id calls are unchanged."""
+    captured = patch_sync(monkeypatch)
+    client = ScavioClient(api_key="sk_test")
+    client.home_depot.availability("202088775", store_id="0121", zip="30339")
+    assert captured["json"] == {"item_id": "202088775", "store_id": "0121", "zip": "30339"}
+    client.home_depot.availability(item_ids=["202088775", "100087613"], store_ids=["0121", "4702"])
+    assert captured["path"] == "/api/v1/homedepot/availability"
+    assert captured["json"] == {
+        "item_ids": ["202088775", "100087613"],
+        "store_ids": ["0121", "4702"],
+    }
+    with pytest.raises(ScavioError):
+        client.home_depot.availability(store_id="0121")
+    with pytest.raises(ScavioError):
+        client.home_depot.availability("202088775")
+
+
 def test_home_depot_ca_search_takes_store_filters_and_deals(monkeypatch):
     captured = patch_sync(monkeypatch)
     client = ScavioClient(api_key="sk_test")
@@ -8331,7 +8349,8 @@ def test_home_depot_shared_docstrings_state_both_rates(module):
     for method in ("search", "product", "reviews", "stores", "availability"):
         doc = getattr(cls, method).__doc__ or ""
         assert "Costs 2 credits." not in doc, method
-        assert "2 credits in the US" in doc and "1 credit with country='ca'" in doc, method
+        flat = " ".join(doc.split())
+        assert "2 credits in the US" in flat and "1 credit with country='ca'" in flat, method
 
 
 def test_home_depot_stores_availability_shipping(monkeypatch):

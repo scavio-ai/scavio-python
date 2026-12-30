@@ -93948,30 +93948,40 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
         summary=(
             "One Home Depot item's price, promotions and pickup stock at a store you choose, and "
             "delivery options, dates and charges to a ZIP you choose. Store and ZIP are "
-            "independent; pass either or both. With country='ca', one item at one Home Depot "
+            "independent; pass either or both. Pass item_ids (up to 15) and store_ids (up to 10) to "
+            "check every item at every store in one call: results has one entry per item and store, "
+            "plus not_found and failed_store_ids. With country='ca', one item at one Home Depot "
             "Canada store (store_id required; zip is a 400, no delivery quotes for Canada): the "
             "store's price, exact store_units, aisle and bay; when Home Depot Canada has no "
             "store record for an item that exists, the answer is an unbilled 502."
         ),
         params=(
-            _req(
+            Param(
                 "item_id",
-                "Home Depot item id (e.g. '325479354'), or a full homedepot.com/p/... product "
+                "Optional[str]",
+                positional=True,
+                doc="Home Depot item id (e.g. '325479354'), or a full homedepot.com/p/... product "
                 "URL. For 'ca' a 10-digit Home Depot Canada id (e.g. '1001769719') or a "
-                "homedepot.ca/product/... link.",
+                "homedepot.ca/product/... link. Pass item_id or item_ids.",
             ),
+            _str_list("item_ids", "US only: up to 15 item ids or product URLs in one call, instead of item_id."),
             _str(
                 "store_id",
                 "Store number from stores() (e.g. '4702'; for 'ca' e.g. '7076'), for pickup "
                 "stock and the store's price. Required for 'ca'.",
             ),
+            _str_list("store_ids", "US only: up to 10 store numbers in one call, instead of store_id."),
             _str("zip", "US only: 5-digit ZIP to quote delivery to (e.g. '98101')."),
             _HD_COUNTRY,
             _HDCA_LANGUAGE,
         ),
-        one_of=(("store_id", "zip"),),
+        one_of=(("item_id", "item_ids"), ("store_id", "store_ids", "zip")),
         credits=2,
-        credits_note=_HD_CREDITS,
+        credits_note=(
+            "Costs 2 credits in the US (homedepot.com); 1 credit with country='ca'. With item_ids or "
+            "store_ids, 2 credits per store for every 5 items; a store that could not be read is "
+            "free."
+        ),
     ),
     Endpoint(
         key="home_depot_shipping",

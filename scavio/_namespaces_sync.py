@@ -4294,28 +4294,33 @@ class _HomeDepotNamespace:
 
     def availability(
         self,
-        item_id: str,
+        item_id: Optional[str] = None,
         *,
+        item_ids: Optional[list[str]] = None,
         store_id: Optional[str] = None,
+        store_ids: Optional[list[str]] = None,
         zip: Optional[str] = None,
         country: Optional[Literal["us", "ca"]] = None,
         language: Optional[Literal["en", "fr"]] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """One Home Depot item's price, promotions and pickup stock at a store you choose, and delivery options, dates and charges to a ZIP you choose. Store and ZIP are independent; pass either or both. With country='ca', one item at one Home Depot Canada store (store_id required; zip is a 400, no delivery quotes for Canada): the store's price, exact store_units, aisle and bay; when Home Depot Canada has no store record for an item that exists, the answer is an unbilled 502.
+        """One Home Depot item's price, promotions and pickup stock at a store you choose, and delivery options, dates and charges to a ZIP you choose. Store and ZIP are independent; pass either or both. Pass item_ids (up to 15) and store_ids (up to 10) to check every item at every store in one call: results has one entry per item and store, plus not_found and failed_store_ids. With country='ca', one item at one Home Depot Canada store (store_id required; zip is a 400, no delivery quotes for Canada): the store's price, exact store_units, aisle and bay; when Home Depot Canada has no store record for an item that exists, the answer is an unbilled 502.
 
-        Costs 2 credits in the US (homedepot.com); 1 credit with country='ca'. Returns the API
-        response as a dict.
+        Costs 2 credits in the US (homedepot.com); 1 credit with country='ca'. With item_ids or
+        store_ids, 2 credits per store for every 5 items; a store that could not be read is
+        free. Returns the API response as a dict.
 
         Args:
-            item_id: Home Depot item id (e.g. '325479354'), or a full homedepot.com/p/... product URL. For 'ca' a 10-digit Home Depot Canada id (e.g. '1001769719') or a homedepot.ca/product/... link.
+            item_id: Home Depot item id (e.g. '325479354'), or a full homedepot.com/p/... product URL. For 'ca' a 10-digit Home Depot Canada id (e.g. '1001769719') or a homedepot.ca/product/... link. Pass item_id or item_ids.
+            item_ids: US only: up to 15 item ids or product URLs in one call, instead of item_id.
             store_id: Store number from stores() (e.g. '4702'; for 'ca' e.g. '7076'), for pickup stock and the store's price. Required for 'ca'.
+            store_ids: US only: up to 10 store numbers in one call, instead of store_id.
             zip: US only: 5-digit ZIP to quote delivery to (e.g. '98101').
             country: 'us' (default: homedepot.com, unchanged) or 'ca': Home Depot Canada (homedepot.ca, The Home Depot's Canadian store: 182 stores in 10 provinces), prices in CAD.
             language: Home Depot Canada only: 'en' (default) or 'fr'. Ids and CAD prices are the same; names, links and facets are in that language.
             extra: Additional wire parameters passed through verbatim.
         """
-        return self._client._call("home_depot_availability", {"item_id": item_id, "store_id": store_id, "zip": zip, "country": country, "language": language}, extra)
+        return self._client._call("home_depot_availability", {"item_id": item_id, "item_ids": item_ids, "store_id": store_id, "store_ids": store_ids, "zip": zip, "country": country, "language": language}, extra)
 
     def shipping(
         self,

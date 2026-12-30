@@ -20428,6 +20428,18 @@ Every method's full parameter list is available inline in your editor (typed
 keyword arguments with docstrings). See the [API docs](https://scavio.dev/docs?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
 for field-level details.
 
+### Changed in 0.144.0
+
+- **`home_depot.availability`: several items and stores in one call** (US).
+  Pass `item_ids` (up to 15) and `store_ids` (up to 10): `results` has one entry
+  per item and store with that store's price and stock, `not_found` lists the
+  items Home Depot does not know and `failed_store_ids` the stores that could
+  not be read (not charged). 2 credits per store for every 5 items. Calls with
+  `item_id` are unchanged.
+- **`allegro.product`** answers for a product nobody sells right now:
+  `offer_count` 0, `lowest_price` and `featured_offer` null, with the title,
+  images, category, description and parameters.
+
 ### Changed in 0.143.0
 
 - **`kroger`: Smith's banner.** `banner` accepts `smiths` (Smith's,
