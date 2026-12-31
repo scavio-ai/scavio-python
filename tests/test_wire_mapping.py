@@ -44486,3 +44486,63 @@ def test_us_stores_product_needs_url_or_id(ns):
 def test_us_stores_endpoints_and_credits(ns):
     credits = {e.method: e.credits for e in ENDPOINTS.values() if e.namespace == ns}
     assert credits == dict(zip(("search", "category", "product"), US_STORES[ns][4]))
+
+
+# --- 2027-01-01: Boot Barn, 6 endpoints on the US store ---
+
+BOOTBARN_CALLS = [
+    ("search", "search", {"query": "ariat boots", "sort_by": "best_sellers", "page": 2}),
+    (
+        "category",
+        "category",
+        {"category": "mens/boots-shoes", "sort_by": "customer_favorites", "page": 1},
+    ),
+    (
+        "product",
+        "product",
+        {
+            "url": "https://www.bootbarn.com/"
+            "ariat-mens-booker-chelsea-boots---square-toe/2000293990.html"
+        },
+    ),
+    ("product", "product", {"product_id": "2000293990"}),
+    ("clearance", "clearance", {"sort_by": "newest", "page": 1}),
+    ("clearance", "clearance", {}),
+    ("stores", "stores", {"zip": "84045", "radius_miles": 100}),
+    ("store_stock", "store-stock", {"sku": "36459600037", "zip": "84045"}),
+    ("store_stock", "store-stock", {"sku": "36459600037", "store_id": "0287"}),
+]
+
+
+@pytest.mark.parametrize(("method", "path", "body"), BOOTBARN_CALLS)
+def test_bootbarn_wire(monkeypatch, method, path, body):
+    """Sync and async post exactly what they were given, with the 100 s floor."""
+    import asyncio
+
+    seen = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((http, path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(*args, **kwargs):
+        return fake_request(*args, **kwargs)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    getattr(ScavioClient(api_key="sk_test").bootbarn, method)(**body)
+    asyncio.run(getattr(AsyncScavioClient(api_key="sk_test").bootbarn, method)(**body))
+    assert seen == [("POST", f"/api/v1/bootbarn/{path}", body, 100)] * 2
+
+
+def test_bootbarn_needs_one_of():
+    client = ScavioClient(api_key="sk_test")
+    with pytest.raises(ScavioError):
+        client.bootbarn.product()
+    with pytest.raises(ScavioError):
+        client.bootbarn.store_stock("36459600037")
+
+
+def test_bootbarn_endpoints_and_credits():
+    credits = {e.method: e.credits for e in ENDPOINTS.values() if e.namespace == "bootbarn"}
+    assert credits == {m: 2 for m, _, _ in BOOTBARN_CALLS}

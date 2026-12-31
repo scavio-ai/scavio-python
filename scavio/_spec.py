@@ -86508,6 +86508,136 @@ _COLUMBIA_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+_BOOTBARN_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="bootbarn_search",
+        namespace="bootbarn",
+        method="search",
+        http="POST",
+        path="/api/v1/bootbarn/search",
+        summary=(
+            "Search Boot Barn (western and work boots, clothing and hats): 24 products a page with"
+            " prices and the total number of results. US store, prices in USD. price is what the "
+            "store charges now, regular_price the original price when there is a markdown, null "
+            "otherwise. Words that match nothing are answered with loose matches. Usually 2 to 13 "
+            "s; allow 100 s. Failed calls and refused inputs are free; an empty list and a page "
+            "the store no longer has are charged."
+        ),
+        params=(
+            _req("query", "Search words, 1 to 100 characters."),
+            _lit("sort_by", ("relevance", "best_sellers", "newest", "price_asc", "price_desc"), "Sort order. Defaults to relevance."),
+            _int("page", "Page number, 1 to 250. Defaults to 1."),
+        ),
+        credits=2,
+        min_timeout=100,
+    ),
+    Endpoint(
+        key="bootbarn_category",
+        namespace="bootbarn",
+        method="category",
+        http="POST",
+        path="/api/v1/bootbarn/category",
+        summary=(
+            "One page of a Boot Barn category by its link or path, 48 products a page, with its "
+            "subcategories. US store, prices in USD. price is what the store charges now, "
+            "regular_price the original price when there is a markdown, null otherwise. Usually 2 "
+            "to 13 s; allow 100 s. Failed calls and refused inputs are free; an empty list and a "
+            "page the store no longer has are charged."
+        ),
+        params=(
+            _req("category", "A Boot Barn category link, or its path as subcategories[].path or breadcrumb[].path gives it."),
+            _lit("sort_by", ("relevance", "best_sellers", "newest", "featured", "customer_favorites", "price_asc", "price_desc"), "Sort order. Defaults to relevance."),
+            _int("page", "Page number, 1 to 250. Defaults to 1."),
+        ),
+        credits=2,
+        min_timeout=100,
+    ),
+    Endpoint(
+        key="bootbarn_product",
+        namespace="bootbarn",
+        method="product",
+        http="POST",
+        path="/api/v1/bootbarn/product",
+        summary=(
+            "One Boot Barn product by its link or id: prices, availability, description, features,"
+            " images, rating and one variant per size with its sku, price, availability and "
+            "online_quantity, how many are left online. US store, prices in USD. price is what the"
+            " store charges now, regular_price the original price when there is a markdown, null "
+            "otherwise. variants[].sku is the input of store_stock. Usually 2 to 13 s; allow 100 "
+            "s. Failed calls and refused inputs are free; a page the store no longer has is "
+            "charged."
+        ),
+        params=(
+            Param("url", "Optional[str]", positional=True, doc="A Boot Barn product link. Send url or product_id."),
+            _str("product_id", "Instead of url: product_id from search, category or clearance. It can have letters."),
+        ),
+        credits=2,
+        one_of=(("product_id", "url"),),
+        min_timeout=100,
+    ),
+    Endpoint(
+        key="bootbarn_clearance",
+        namespace="bootbarn",
+        method="clearance",
+        http="POST",
+        path="/api/v1/bootbarn/clearance",
+        summary=(
+            "One page of Boot Barn's online clearance, 48 products a page, with the price now and "
+            "the original price. Markdowns made only inside one store are not on the website. For "
+            "one kind of clearance send its subcategories[].path to category. US store, prices in "
+            "USD. Usually 2 to 13 s; allow 100 s. Failed calls and refused inputs are free; an "
+            "empty list is charged."
+        ),
+        params=(
+            _lit("sort_by", ("relevance", "best_sellers", "newest", "featured", "customer_favorites", "price_asc", "price_desc"), "Sort order. Defaults to relevance."),
+            _int("page", "Page number, 1 to 250. Defaults to 1."),
+        ),
+        credits=2,
+        min_timeout=100,
+    ),
+    Endpoint(
+        key="bootbarn_stores",
+        namespace="bootbarn",
+        method="stores",
+        http="POST",
+        path="/api/v1/bootbarn/stores",
+        summary=(
+            "Boot Barn stores near a US ZIP code, nearest first: store_id, name, address, phone, "
+            "coordinates, hours by day and distance in miles. Usually 2 to 13 s; allow 100 s. "
+            "Failed calls and refused inputs are free; an empty list is charged."
+        ),
+        params=(
+            _req("zip", "5-digit US ZIP code. Check it first: a ZIP that does not exist is answered with stores from somewhere else."),
+            _int("radius_miles", "How far to look, 1 to 500 miles. Defaults to 100."),
+        ),
+        credits=2,
+        min_timeout=100,
+    ),
+    Endpoint(
+        key="bootbarn_store_stock",
+        namespace="bootbarn",
+        method="store_stock",
+        http="POST",
+        path="/api/v1/bootbarn/store-stock",
+        summary=(
+            "How many of one size a Boot Barn store has. By zip: up to 5 of the nearest stores "
+            "that have it. By store_id: that store alone. Only stores with stock are listed; "
+            "in_stock false means no store was listed, and Boot Barn does not tell a sold-out size"
+            " from an unknown sku or store number. Usually 2 to 13 s; allow 100 s. Failed calls "
+            "and refused inputs are free; in_stock false is charged."
+        ),
+        params=(
+            _req("sku", "One size of a product: variants[].sku of product."),
+            _str("zip", "5-digit US ZIP code. Check it first: a ZIP that does not exist is answered with stores from somewhere else. Send zip or store_id, not both."),
+            _str("store_id", "Instead of zip: store_id from stores."),
+        ),
+        credits=2,
+        one_of=(("store_id", "zip"),),
+        min_timeout=100,
+    ),
+)
+
+
 # ====== 2026-12-20: generated from the API catalog by scripts/sync_catalog.py ======
 # Typed from the API's own request schemas. Edit freely; --emit only adds what is missing.
 _CATALOG_2026_12_20_ENDPOINTS: tuple[Endpoint, ...] = (
@@ -108335,6 +108465,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_NEIMANMARCUS_ENDPOINTS,
     *_RALPHLAUREN_ENDPOINTS,
     *_COLUMBIA_ENDPOINTS,
+    *_BOOTBARN_ENDPOINTS,
     *_CATALOG_2026_12_22_ENDPOINTS,
     *_CATALOG_2026_12_21_2_ENDPOINTS,
     *_CATALOG_2026_12_21_ENDPOINTS,
@@ -115533,6 +115664,7 @@ NAMESPACES: tuple[str, ...] = (
     "neimanmarcus",
     "ralphlauren",
     "columbia",
+    "bootbarn",
 )
 
 

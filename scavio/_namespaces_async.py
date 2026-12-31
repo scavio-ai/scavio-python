@@ -386,6 +386,7 @@ __all__ = [
     "_AsyncNeimanmarcusNamespace",
     "_AsyncRalphlaurenNamespace",
     "_AsyncColumbiaNamespace",
+    "_AsyncBootbarnNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -62599,3 +62600,123 @@ class _AsyncColumbiaNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("columbia_product", {"url": url, "product_id": product_id}, extra)
+
+class _AsyncBootbarnNamespace:
+    """Boot Barn (US store only; western and work boots, clothing and hats): product search, category, product, clearance, stores and store stock by size. Prices in USD."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: str,
+        *,
+        sort_by: Optional[Literal["relevance", "best_sellers", "newest", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search Boot Barn (western and work boots, clothing and hats): 24 products a page with prices and the total number of results. US store, prices in USD. price is what the store charges now, regular_price the original price when there is a markdown, null otherwise. Words that match nothing are answered with loose matches. Usually 2 to 13 s; allow 100 s. Failed calls and refused inputs are free; an empty list and a page the store no longer has are charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            query: Search words, 1 to 100 characters.
+            sort_by: Sort order. Defaults to relevance.
+            page: Page number, 1 to 250. Defaults to 1.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("bootbarn_search", {"query": query, "sort_by": sort_by, "page": page}, extra)
+
+    async def category(
+        self,
+        category: str,
+        *,
+        sort_by: Optional[Literal["relevance", "best_sellers", "newest", "featured", "customer_favorites", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One page of a Boot Barn category by its link or path, 48 products a page, with its subcategories. US store, prices in USD. price is what the store charges now, regular_price the original price when there is a markdown, null otherwise. Usually 2 to 13 s; allow 100 s. Failed calls and refused inputs are free; an empty list and a page the store no longer has are charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            category: A Boot Barn category link, or its path as subcategories[].path or breadcrumb[].path gives it.
+            sort_by: Sort order. Defaults to relevance.
+            page: Page number, 1 to 250. Defaults to 1.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("bootbarn_category", {"category": category, "sort_by": sort_by, "page": page}, extra)
+
+    async def product(
+        self,
+        url: Optional[str] = None,
+        *,
+        product_id: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Boot Barn product by its link or id: prices, availability, description, features, images, rating and one variant per size with its sku, price, availability and online_quantity, how many are left online. US store, prices in USD. price is what the store charges now, regular_price the original price when there is a markdown, null otherwise. variants[].sku is the input of store_stock. Usually 2 to 13 s; allow 100 s. Failed calls and refused inputs are free; a page the store no longer has is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            url: A Boot Barn product link. Send url or product_id.
+            product_id: Instead of url: product_id from search, category or clearance. It can have letters.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("bootbarn_product", {"url": url, "product_id": product_id}, extra)
+
+    async def clearance(
+        self,
+        *,
+        sort_by: Optional[Literal["relevance", "best_sellers", "newest", "featured", "customer_favorites", "price_asc", "price_desc"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One page of Boot Barn's online clearance, 48 products a page, with the price now and the original price. Markdowns made only inside one store are not on the website. For one kind of clearance send its subcategories[].path to category. US store, prices in USD. Usually 2 to 13 s; allow 100 s. Failed calls and refused inputs are free; an empty list is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            sort_by: Sort order. Defaults to relevance.
+            page: Page number, 1 to 250. Defaults to 1.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("bootbarn_clearance", {"sort_by": sort_by, "page": page}, extra)
+
+    async def stores(
+        self,
+        zip: str,
+        *,
+        radius_miles: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Boot Barn stores near a US ZIP code, nearest first: store_id, name, address, phone, coordinates, hours by day and distance in miles. Usually 2 to 13 s; allow 100 s. Failed calls and refused inputs are free; an empty list is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            zip: 5-digit US ZIP code. Check it first: a ZIP that does not exist is answered with stores from somewhere else.
+            radius_miles: How far to look, 1 to 500 miles. Defaults to 100.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("bootbarn_stores", {"zip": zip, "radius_miles": radius_miles}, extra)
+
+    async def store_stock(
+        self,
+        sku: str,
+        *,
+        zip: Optional[str] = None,
+        store_id: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """How many of one size a Boot Barn store has. By zip: up to 5 of the nearest stores that have it. By store_id: that store alone. Only stores with stock are listed; in_stock false means no store was listed, and Boot Barn does not tell a sold-out size from an unknown sku or store number. Usually 2 to 13 s; allow 100 s. Failed calls and refused inputs are free; in_stock false is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            sku: One size of a product: variants[].sku of product.
+            zip: 5-digit US ZIP code. Check it first: a ZIP that does not exist is answered with stores from somewhere else. Send zip or store_id, not both.
+            store_id: Instead of zip: store_id from stores.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("bootbarn_store_stock", {"sku": sku, "zip": zip, "store_id": store_id}, extra)

@@ -278,6 +278,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Neiman Marcus Product Search, Categories and Products, US store (3 endpoints) | Yes | No | No | No |
 | Ralph Lauren Product Search, Categories and Products, US store (3 endpoints) | Yes | No | No | No |
 | Columbia Sportswear Product Search, Categories and Products, US store (3 endpoints) | Yes | No | No | No |
+| Boot Barn Search, Categories, Products with Online Quantity by Size, Clearance, Stores and Store Stock (US; 6 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (14 endpoints) | Yes | No | No | No |
 | X Data (14 endpoints) | Yes | No | No | No |
@@ -19962,6 +19963,48 @@ for v in item["variants"]:
 
 Failed calls and refused inputs are free. A list with no products is a normal answer and is charged, and so is a 404 for a page the store no longer has. Calls usually take 2 to 60 seconds, so every method raises the request timeout to 100 seconds.
 
+### 299. [Boot Barn](https://scavio.dev/boot-barn-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+
+Boot Barn's US store: western and work boots, clothing and hats, with prices in USD. No other country. Scavio is not affiliated with Boot Barn. See the docs: [search](https://scavio.dev/docs/bootbarn-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [category](https://scavio.dev/docs/bootbarn-category?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [product](https://scavio.dev/docs/bootbarn-product?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [clearance](https://scavio.dev/docs/bootbarn-clearance?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [stores](https://scavio.dev/docs/bootbarn-stores?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [store stock](https://scavio.dev/docs/bootbarn-store-stock?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient(api_key="sk_live_your_key")
+
+sale = client.bootbarn.clearance(sort_by="newest")
+for p in sale["data"]["products"]:
+    print(p["price"], p["regular_price"], p["name"])
+
+item = client.bootbarn.product(product_id="2000293990")["data"]
+for v in item["variants"]:
+    print(v["sku"], v["size"], v["price"], v["online_quantity"])
+
+stock = client.bootbarn.store_stock(sku="36459600037", zip="84045")["data"]
+for s in stock["stores"]:
+    print(s["name"], s["quantity"], s["distance_miles"])
+```
+
+| Method | What it returns | Cost |
+|---|---|---|
+| `bootbarn.search` | Products for the words in `query`, 24 a page, with price, regular price, colors, image and link, and the total number of results. | 2 credits. |
+| `bootbarn.category` | One category by its link or path, 48 products a page, with its breadcrumb and subcategories. | 2 credits. |
+| `bootbarn.product` | One product by `url` or `product_id`: prices, availability, description, features, images, rating, and every size with its sku, price, availability and online quantity. | 2 credits. |
+| `bootbarn.clearance` | The website's clearance, 48 products a page, with the price now and the original price. | 2 credits. |
+| `bootbarn.stores` | Stores near a US ZIP, nearest first, within `radius_miles` (1 to 500, default 100): address, phone, coordinates, hours by day and distance. | 2 credits. |
+| `bootbarn.store_stock` | How many of one size a store has: up to 5 of the nearest stores that have it by `zip`, or one store by `store_id`. | 2 credits. |
+
+- `sort_by` takes `relevance` (the default), `best_sellers`, `newest`, `price_asc` or `price_desc`; `category` and `clearance` also take `featured` and `customer_favorites`. `page` goes up to 250.
+- `price` is what the store charges now. `regular_price` is the original price when there is a markdown, null otherwise.
+- Words that match nothing are answered with loose matches.
+- `clearance` is the website's clearance list. Markdowns made only inside one store are not on the website. For one kind of clearance send its `subcategories[].path` to `category`.
+- `variants[].online_quantity` is how many are left online in that size. `variants[].sku` is what `store_stock` takes, one sku a call.
+- `store_stock` takes `zip` or `store_id`, not both. Only stores that have the size are listed. `in_stock` false means no store was listed: Boot Barn does not tell a sold-out size from an unknown sku or store number.
+- Check the ZIP first: a ZIP that does not exist is answered with stores from somewhere else.
+- Not returned: review text, coupons, and stores of other countries.
+
+Failed calls and refused inputs are free. An empty list, `in_stock` false and a 404 for a page the store no longer has are charged. Calls usually take 2 to 13 seconds, so every method raises the request timeout to 100 seconds.
+
 ### 295. Forums, newsletters and social networks -- 34 platforms
 
 Behance, Bluesky, DeviantArt, Discord, Discourse, Douban, Dribbble, Gab,
@@ -20422,6 +20465,7 @@ Scavio works with popular AI/LLM frameworks:
 | Neiman Marcus (`neimanmarcus`) | `search`, `category`, `product`; US store, prices in USD; search 60 a page, category 120; no ratings on the site; misspelled words are corrected; `promo_price` is the price during the promotion named in `badges`; 100 s timeout floor; no review text or store stock | search 1, category 1, product 2 |
 | Ralph Lauren (`ralphlauren`) | `search`, `category`, `product`; US store, prices in USD; 30 a page; `variants` are the sizes of the color shown; a collection's price is the range over its pieces; a made to order piece has no price; 100 s timeout floor; no review text or store stock | 2 each |
 | Columbia Sportswear (`columbia`) | `search`, `category`, `product`; US store, prices in USD; the first 47 only; use `sort_by` or a subcategory to reach other products; 100 s timeout floor; no review text or store stock | 2 each |
+| Boot Barn (`bootbarn`) | `search`, `category`, `product`, `clearance`, `stores`, `store_stock`; US store, prices in USD; search 24 a page, category and clearance 48; `store_stock` takes one size's `sku` with `zip` or `store_id`; 100 s timeout floor; no review text or coupons | 2 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -20430,6 +20474,12 @@ Scavio works with popular AI/LLM frameworks:
 Every method's full parameter list is available inline in your editor (typed
 keyword arguments with docstrings). See the [API docs](https://scavio.dev/docs?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
 for field-level details.
+
+### Changed in 0.146.0
+
+New namespace `bootbarn` (sync and async): `search`, `category`, `product`, `clearance`, `stores` and `store_stock` on Boot Barn's US store, prices in USD. 2 credits a call.
+`product` lists every size with how many are left online; `store_stock` tells how many of one size the stores near a ZIP have.
+Failed calls and refused inputs are free; an empty list, `in_stock` false and a 404 for a page the store no longer has are charged.
 
 ### Changed in 0.145.1
 
