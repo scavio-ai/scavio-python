@@ -279,6 +279,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Ralph Lauren Product Search, Categories and Products, US store (3 endpoints) | Yes | No | No | No |
 | Columbia Sportswear Product Search, Categories and Products, US store (3 endpoints) | Yes | No | No | No |
 | Boot Barn Search, Categories, Products with Online Quantity by Size, Clearance, Stores and Store Stock (US; 6 endpoints) | Yes | No | No | No |
+| Sportsman's Warehouse Search, Categories, Products by Size with UPC, Clearance by Department and Stores (US; 5 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (14 endpoints) | Yes | No | No | No |
 | X Data (14 endpoints) | Yes | No | No | No |
@@ -20005,6 +20006,46 @@ for s in stock["stores"]:
 
 Failed calls and refused inputs are free. An empty list, `in_stock` false and a 404 for a page the store no longer has are charged. Calls usually take 2 to 13 seconds, so every method raises the request timeout to 100 seconds.
 
+### 300. [Sportsman's Warehouse](https://scavio.dev/sportsmans-warehouse-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+
+Sportsman's Warehouse's US store: camping, fishing, hunting and shooting gear, clothing and footwear, with prices in USD. No other country. Scavio is not affiliated with Sportsman's Warehouse. See the docs: [search](https://scavio.dev/docs/sportsmans-search?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [category](https://scavio.dev/docs/sportsmans-category?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [product](https://scavio.dev/docs/sportsmans-product?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [clearance](https://scavio.dev/docs/sportsmans-clearance?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [stores](https://scavio.dev/docs/sportsmans-stores?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient(api_key="sk_live_your_key")
+
+tents = client.sportsmans.category("camping-gear-supplies/tents-shelters/tents/c/cat100834")
+for p in tents["data"]["products"]:
+    print(p["price"], p["regular_price"], p["rating"], p["name"])
+
+item = client.sportsmans.product(product_id="p201543")["data"]
+for v in item["variants"]:
+    print(v["color"], v["size"], v["price"], v["availability"], v["clearance"])
+
+sale = client.sportsmans.clearance("footwear", sort_by="price_asc")["data"]
+print(sale["total"], "footwear clearance products")
+```
+
+| Method | What it returns | Cost |
+|---|---|---|
+| `sportsmans.search` | Products for the words in `query`, 46 a page, with price, regular price, rating, review count, colors, badges, image and link, and the total number of results. | 1 credit. |
+| `sportsmans.category` | One category by its link or path, 46 products a page, with its breadcrumb and subcategories. | 1 credit. |
+| `sportsmans.product` | One product by `url` or `product_id`: prices, availability, description, features, images, rating, and every size or choice with its sku, price, availability, UPC and clearance mark. | 1 credit. |
+| `sportsmans.clearance` | One `department` of the website's clearance, 46 products a page. | 1 credit. |
+| `sportsmans.stores` | The stores of a US `state` with city and link, or one store's address, ZIP, phone, coordinates and hours by `url`. | 1 credit. |
+
+- `sort_by` takes `relevance` (the default), `top_rated`, `price_asc`, `price_desc`, `sale` or `newest`. `page` goes up to 200.
+- `price` is what the store charges now, the lowest when sizes differ, and `price_max` the highest then. `regular_price` is the original price when the store shows a markdown for a single price, null otherwise.
+- A category path ends in `c/cat` and a number. A top category (`camping-gear-supplies/c/cat100829`) lists its subcategories and no products: send a `subcategories[].path`.
+- `department` is one of `ammo`, `guns`, `optics`, `gun_safes`, `shooting`, `hunting`, `archery`, `fishing`, `clothing`, `camo`, `footwear`, `camping`, `cooking`, `knives_tools`, `electronics`, `boating`. Markdowns made only inside one store are not on the website.
+- `product_id` is the product number (`p201543`) or one size's sku (`1526403`). `variants[].clearance` is true when the store marks that very size as clearance.
+- `stores` takes `state` or `url`, not both. There is no search by ZIP.
+- Words that match nothing are answered with loose matches.
+- Not returned: stock at a store, stock quantities, review text, coupons, and stores of other countries. `availability` is for the website.
+
+Failed calls and refused inputs are free. An empty list and a 404 for a page the store no longer has are charged. Calls usually take 4 to 20 seconds, at times 40 or more, so every method raises the request timeout to 100 seconds.
+
 ### 295. Forums, newsletters and social networks -- 34 platforms
 
 Behance, Bluesky, DeviantArt, Discord, Discourse, Douban, Dribbble, Gab,
@@ -20466,6 +20507,7 @@ Scavio works with popular AI/LLM frameworks:
 | Ralph Lauren (`ralphlauren`) | `search`, `category`, `product`; US store, prices in USD; 30 a page; `variants` are the sizes of the color shown; a collection's price is the range over its pieces; a made to order piece has no price; 100 s timeout floor; no review text or store stock | 2 each |
 | Columbia Sportswear (`columbia`) | `search`, `category`, `product`; US store, prices in USD; the first 47 only; use `sort_by` or a subcategory to reach other products; 100 s timeout floor; no review text or store stock | 2 each |
 | Boot Barn (`bootbarn`) | `search`, `category`, `product`, `clearance`, `stores`, `store_stock`; US store, prices in USD; search 24 a page, category and clearance 48; `store_stock` takes one size's `sku` with `zip` or `store_id`; 100 s timeout floor; no review text or coupons | 2 each |
+| Sportsman's Warehouse (`sportsmans`) | `search`, `category`, `product`, `clearance`, `stores`; US store, prices in USD; 46 a page; `clearance` takes a `department`; `stores` takes `state` or `url`; 100 s timeout floor; no store stock, review text or coupons | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -20479,6 +20521,8 @@ for field-level details.
 
 New namespace `bootbarn` (sync and async): `search`, `category`, `product`, `clearance`, `stores` and `store_stock` on Boot Barn's US store, prices in USD. 2 credits a call.
 `product` lists every size with how many are left online; `store_stock` tells how many of one size the stores near a ZIP have.
+New namespace `sportsmans` (sync and async): `search`, `category`, `product`, `clearance` and `stores` on Sportsman's Warehouse's US store, prices in USD. 1 credit a call.
+`clearance` lists one department of the website's clearance; stock at a store is not available.
 Failed calls and refused inputs are free; an empty list, `in_stock` false and a 404 for a page the store no longer has are charged.
 
 ### Changed in 0.145.1

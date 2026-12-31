@@ -387,6 +387,7 @@ __all__ = [
     "_AsyncRalphlaurenNamespace",
     "_AsyncColumbiaNamespace",
     "_AsyncBootbarnNamespace",
+    "_AsyncSportsmansNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -62720,3 +62721,105 @@ class _AsyncBootbarnNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("bootbarn_store_stock", {"sku": sku, "zip": zip, "store_id": store_id}, extra)
+
+class _AsyncSportsmansNamespace:
+    """Sportsman's Warehouse (US store only; hunting, fishing, shooting and camping gear, clothing and footwear): product search, category, product, clearance and stores. Prices in USD."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def search(
+        self,
+        query: str,
+        *,
+        sort_by: Optional[Literal["relevance", "top_rated", "price_asc", "price_desc", "sale", "newest"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Search Sportsman's Warehouse (hunting, fishing, shooting and camping gear, clothing and footwear): 46 products a page with prices, rating and the total number of results. US store, prices in USD. price is what the store charges now, the lowest when sizes differ, price_max the highest then, regular_price the original price when the store shows a markdown for a single price, null otherwise. Words that match nothing are answered with loose matches. Usually 4 to 20 s, at times 40 s or more; allow 100 s. Failed calls and refused inputs are free; an empty list and a page the store no longer has are charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            query: Search words, 1 to 100 characters.
+            sort_by: Sort order. Defaults to relevance.
+            page: Page number, 1 to 200. Defaults to 1.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("sportsmans_search", {"query": query, "sort_by": sort_by, "page": page}, extra)
+
+    async def category(
+        self,
+        category: str,
+        *,
+        sort_by: Optional[Literal["relevance", "top_rated", "price_asc", "price_desc", "sale", "newest"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One page of a Sportsman's Warehouse category by its link or path, 46 products a page, with its subcategories. A top category lists its subcategories and no products: send one of their paths. US store, prices in USD. price is what the store charges now, the lowest when sizes differ, price_max the highest then, regular_price the original price when the store shows a markdown for a single price, null otherwise. Usually 4 to 20 s, at times 40 s or more; allow 100 s. Failed calls and refused inputs are free; an empty list and a page the store no longer has are charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            category: A Sportsman's Warehouse category link, or its path as subcategories[].path or breadcrumb[].path gives it. It ends in c/cat and a number.
+            sort_by: Sort order. Defaults to relevance.
+            page: Page number, 1 to 200. Defaults to 1.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("sportsmans_category", {"category": category, "sort_by": sort_by, "page": page}, extra)
+
+    async def product(
+        self,
+        url: Optional[str] = None,
+        *,
+        product_id: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One Sportsman's Warehouse product by its link or id: prices, availability, description, features, images, rating and one variant per size or choice with its sku, price, availability, upc and clearance, whether the store marks that very size as clearance. US store, prices in USD. regular_price is known only for a product with one variant. Stock is the website's, not one store's, and has no quantity. Usually 4 to 20 s, at times 40 s or more; allow 100 s. Failed calls and refused inputs are free; a page the store no longer has is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            url: A Sportsman's Warehouse product link. Send url or product_id.
+            product_id: Instead of url: product_id from a list, or one size's sku.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("sportsmans_product", {"url": url, "product_id": product_id}, extra)
+
+    async def clearance(
+        self,
+        department: Literal['ammo', 'guns', 'optics', 'gun_safes', 'shooting', 'hunting', 'archery', 'fishing', 'clothing', 'camo', 'footwear', 'camping', 'cooking', 'knives_tools', 'electronics', 'boating'],
+        *,
+        sort_by: Optional[Literal["relevance", "top_rated", "price_asc", "price_desc", "sale", "newest"]] = None,
+        page: Optional[int] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One page of one department of Sportsman's Warehouse's online clearance, 46 products a page. Markdowns made only inside one store are not on the website. US store, prices in USD. price is what the store charges now, the lowest when sizes differ, price_max the highest then, regular_price the original price when the store shows a markdown for a single price, null otherwise. Usually 4 to 20 s, at times 40 s or more; allow 100 s. Failed calls and refused inputs are free; an empty list and a page the store no longer has are charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            department: The clearance department.
+            sort_by: Sort order. Defaults to relevance.
+            page: Page number, 1 to 200. Defaults to 1.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("sportsmans_clearance", {"department": department, "sort_by": sort_by, "page": page}, extra)
+
+    async def stores(
+        self,
+        *,
+        state: Optional[str] = None,
+        url: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """The Sportsman's Warehouse stores of a US state with city and link, or one store's address, ZIP, phone, coordinates and opening hours by its link. By state only city, state and url are filled: send a url for the rest. No search by ZIP. Usually 4 to 20 s, at times 40 s or more; allow 100 s. Failed calls and refused inputs are free; a page the store no longer has is charged.
+
+        Costs 1 credit. Returns the API response as a dict.
+
+        Args:
+            state: Two-letter US state code. Send state or url, not both.
+            url: Instead of state: one store's link, as stores[].url gives it.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("sportsmans_stores", {"state": state, "url": url}, extra)

@@ -44546,3 +44546,63 @@ def test_bootbarn_needs_one_of():
 def test_bootbarn_endpoints_and_credits():
     credits = {e.method: e.credits for e in ENDPOINTS.values() if e.namespace == "bootbarn"}
     assert credits == {m: 2 for m, _, _ in BOOTBARN_CALLS}
+
+
+# --- 2027-01-01: Sportsman's Warehouse, 5 endpoints on the US store ---
+
+SPORTSMANS_CALLS = [
+    ("search", {"query": "tent", "sort_by": "top_rated", "page": 2}),
+    (
+        "category",
+        {
+            "category": "camping-gear-supplies/tents-shelters/tents/c/cat100834",
+            "sort_by": "sale",
+            "page": 1,
+        },
+    ),
+    ("product", {"url": "https://www.sportsmans.com/x/p/p201543"}),
+    ("product", {"product_id": "p201543"}),
+    ("clearance", {"department": "footwear", "sort_by": "newest", "page": 1}),
+    ("stores", {"state": "UT"}),
+    (
+        "stores",
+        {
+            "url": "https://stores.sportsmans.com/"
+            "sportsmans-warehouse/us/ut/saratoga-springs/851-n.-redwood-rd"
+        },
+    ),
+]
+
+
+@pytest.mark.parametrize(("method", "body"), SPORTSMANS_CALLS)
+def test_sportsmans_wire(monkeypatch, method, body):
+    """Sync and async post exactly what they were given, with the 100 s floor."""
+    import asyncio
+
+    seen = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((http, path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(*args, **kwargs):
+        return fake_request(*args, **kwargs)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    getattr(ScavioClient(api_key="sk_test").sportsmans, method)(**body)
+    asyncio.run(getattr(AsyncScavioClient(api_key="sk_test").sportsmans, method)(**body))
+    assert seen == [("POST", f"/api/v1/sportsmans/{method}", body, 100)] * 2
+
+
+def test_sportsmans_needs_one_of():
+    client = ScavioClient(api_key="sk_test")
+    with pytest.raises(ScavioError):
+        client.sportsmans.product()
+    with pytest.raises(ScavioError):
+        client.sportsmans.stores()
+
+
+def test_sportsmans_endpoints_and_credits():
+    credits = {e.method: e.credits for e in ENDPOINTS.values() if e.namespace == "sportsmans"}
+    assert credits == {m: 1 for m, _ in SPORTSMANS_CALLS}

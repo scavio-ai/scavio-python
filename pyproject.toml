@@ -1007,6 +1007,8 @@ keywords = [
     "columbia-sportswear-api",
     "bootbarn",
     "boot-barn-api",
+    "sportsmans",
+    "sportsmans-warehouse-api",
 ]
 classifiers = [
     "Development Status :: 4 - Beta",

@@ -86638,6 +86638,124 @@ _BOOTBARN_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+_SPORTSMANS_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="sportsmans_search",
+        namespace="sportsmans",
+        method="search",
+        http="POST",
+        path="/api/v1/sportsmans/search",
+        summary=(
+            "Search Sportsman's Warehouse (hunting, fishing, shooting and camping gear, clothing "
+            "and footwear): 46 products a page with prices, rating and the total number of "
+            "results. US store, prices in USD. price is what the store charges now, the lowest "
+            "when sizes differ, price_max the highest then, regular_price the original price when "
+            "the store shows a markdown for a single price, null otherwise. Words that match "
+            "nothing are answered with loose matches. Usually 4 to 20 s, at times 40 s or more; "
+            "allow 100 s. Failed calls and refused inputs are free; an empty list and a page the "
+            "store no longer has are charged."
+        ),
+        params=(
+            _req("query", "Search words, 1 to 100 characters."),
+            _lit("sort_by", ("relevance", "top_rated", "price_asc", "price_desc", "sale", "newest"), "Sort order. Defaults to relevance."),
+            _int("page", "Page number, 1 to 200. Defaults to 1."),
+        ),
+        credits=1,
+        min_timeout=100,
+    ),
+    Endpoint(
+        key="sportsmans_category",
+        namespace="sportsmans",
+        method="category",
+        http="POST",
+        path="/api/v1/sportsmans/category",
+        summary=(
+            "One page of a Sportsman's Warehouse category by its link or path, 46 products a page,"
+            " with its subcategories. A top category lists its subcategories and no products: send"
+            " one of their paths. US store, prices in USD. price is what the store charges now, "
+            "the lowest when sizes differ, price_max the highest then, regular_price the original "
+            "price when the store shows a markdown for a single price, null otherwise. Usually 4 "
+            "to 20 s, at times 40 s or more; allow 100 s. Failed calls and refused inputs are "
+            "free; an empty list and a page the store no longer has are charged."
+        ),
+        params=(
+            _req("category", "A Sportsman's Warehouse category link, or its path as subcategories[].path or breadcrumb[].path gives it. It ends in c/cat and a number."),
+            _lit("sort_by", ("relevance", "top_rated", "price_asc", "price_desc", "sale", "newest"), "Sort order. Defaults to relevance."),
+            _int("page", "Page number, 1 to 200. Defaults to 1."),
+        ),
+        credits=1,
+        min_timeout=100,
+    ),
+    Endpoint(
+        key="sportsmans_product",
+        namespace="sportsmans",
+        method="product",
+        http="POST",
+        path="/api/v1/sportsmans/product",
+        summary=(
+            "One Sportsman's Warehouse product by its link or id: prices, availability, "
+            "description, features, images, rating and one variant per size or choice with its "
+            "sku, price, availability, upc and clearance, whether the store marks that very size "
+            "as clearance. US store, prices in USD. regular_price is known only for a product with"
+            " one variant. Stock is the website's, not one store's, and has no quantity. Usually 4"
+            " to 20 s, at times 40 s or more; allow 100 s. Failed calls and refused inputs are "
+            "free; a page the store no longer has is charged."
+        ),
+        params=(
+            Param("url", "Optional[str]", positional=True, doc="A Sportsman's Warehouse product link. Send url or product_id."),
+            _str("product_id", "Instead of url: product_id from a list, or one size's sku."),
+        ),
+        credits=1,
+        one_of=(("product_id", "url"),),
+        min_timeout=100,
+    ),
+    Endpoint(
+        key="sportsmans_clearance",
+        namespace="sportsmans",
+        method="clearance",
+        http="POST",
+        path="/api/v1/sportsmans/clearance",
+        summary=(
+            "One page of one department of Sportsman's Warehouse's online clearance, 46 products a"
+            " page. Markdowns made only inside one store are not on the website. US store, prices "
+            "in USD. price is what the store charges now, the lowest when sizes differ, price_max "
+            "the highest then, regular_price the original price when the store shows a markdown "
+            "for a single price, null otherwise. Usually 4 to 20 s, at times 40 s or more; allow "
+            "100 s. Failed calls and refused inputs are free; an empty list and a page the store "
+            "no longer has are charged."
+        ),
+        params=(
+            Param("department", "Literal['ammo', 'guns', 'optics', 'gun_safes', 'shooting', 'hunting', 'archery', 'fishing', 'clothing', 'camo', 'footwear', 'camping', 'cooking', 'knives_tools', 'electronics', 'boating']", required=True, doc="The clearance department."),
+            _lit("sort_by", ("relevance", "top_rated", "price_asc", "price_desc", "sale", "newest"), "Sort order. Defaults to relevance."),
+            _int("page", "Page number, 1 to 200. Defaults to 1."),
+        ),
+        credits=1,
+        min_timeout=100,
+    ),
+    Endpoint(
+        key="sportsmans_stores",
+        namespace="sportsmans",
+        method="stores",
+        http="POST",
+        path="/api/v1/sportsmans/stores",
+        summary=(
+            "The Sportsman's Warehouse stores of a US state with city and link, or one store's "
+            "address, ZIP, phone, coordinates and opening hours by its link. By state only city, "
+            "state and url are filled: send a url for the rest. No search by ZIP. Usually 4 to 20 "
+            "s, at times 40 s or more; allow 100 s. Failed calls and refused inputs are free; a "
+            "page the store no longer has is charged."
+        ),
+        params=(
+            _str("state", "Two-letter US state code. Send state or url, not both."),
+            _str("url", "Instead of state: one store's link, as stores[].url gives it."),
+        ),
+        credits=1,
+        one_of=(("state", "url"),),
+        min_timeout=100,
+    ),
+)
+
+
 # ====== 2026-12-20: generated from the API catalog by scripts/sync_catalog.py ======
 # Typed from the API's own request schemas. Edit freely; --emit only adds what is missing.
 _CATALOG_2026_12_20_ENDPOINTS: tuple[Endpoint, ...] = (
@@ -108466,6 +108584,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_RALPHLAUREN_ENDPOINTS,
     *_COLUMBIA_ENDPOINTS,
     *_BOOTBARN_ENDPOINTS,
+    *_SPORTSMANS_ENDPOINTS,
     *_CATALOG_2026_12_22_ENDPOINTS,
     *_CATALOG_2026_12_21_2_ENDPOINTS,
     *_CATALOG_2026_12_21_ENDPOINTS,
@@ -115665,6 +115784,7 @@ NAMESPACES: tuple[str, ...] = (
     "ralphlauren",
     "columbia",
     "bootbarn",
+    "sportsmans",
 )
 
 

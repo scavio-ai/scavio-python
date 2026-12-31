@@ -305,6 +305,7 @@ from ._namespaces_sync import (
     _SpecsNamespace,
     _SpencersNamespace,
     _SportchekNamespace,
+    _SportsmansNamespace,
     _SsenseNamespace,
     _SspaiNamespace,
     _StackOverflowNamespace,
@@ -827,6 +828,7 @@ class ScavioClient:
         self.ralphlauren = _RalphlaurenNamespace(self)
         self.columbia = _ColumbiaNamespace(self)
         self.bootbarn = _BootbarnNamespace(self)
+        self.sportsmans = _SportsmansNamespace(self)
         self._extract = ExtractNamespace(self)
         # Every endpoint by name: search, describe, call, agent tools (_tools.py).
         self._tools = ToolsNamespace(self)
