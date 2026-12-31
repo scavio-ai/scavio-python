@@ -20036,7 +20036,7 @@ print(sale["total"], "footwear clearance products")
 | `sportsmans.stores` | The stores of a US `state` with city and link, or one store's address, ZIP, phone, coordinates and hours by `url`. | 1 credit. |
 
 - `sort_by` takes `relevance` (the default), `top_rated`, `price_asc`, `price_desc`, `sale` or `newest`. `page` goes up to 200.
-- `price` is what the store charges now, the lowest when sizes differ, and `price_max` the highest then. `regular_price` is the original price when the store shows a markdown for a single price, null otherwise.
+- `price` is what the store charges now, the lowest when sizes differ, and `price_max` the highest then. `regular_price` is the original price when the store shows one, often null when sizes differ in price.
 - A category path ends in `c/cat` and a number. A top category (`camping-gear-supplies/c/cat100829`) lists its subcategories and no products: send a `subcategories[].path`.
 - `department` is one of `ammo`, `guns`, `optics`, `gun_safes`, `shooting`, `hunting`, `archery`, `fishing`, `clothing`, `camo`, `footwear`, `camping`, `cooking`, `knives_tools`, `electronics`, `boating`. Markdowns made only inside one store are not on the website.
 - `product_id` is the product number (`p201543`) or one size's sku (`1526403`). `variants[].clearance` is true when the store marks that very size as clearance.
