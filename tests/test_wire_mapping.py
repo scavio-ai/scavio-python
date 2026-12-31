@@ -44488,7 +44488,7 @@ def test_us_stores_endpoints_and_credits(ns):
     assert credits == dict(zip(("search", "category", "product"), US_STORES[ns][4]))
 
 
-# --- 2027-01-01: Boot Barn, 6 endpoints on the US store ---
+# --- 2026-12-31: Boot Barn, 6 endpoints on the US store ---
 
 BOOTBARN_CALLS = [
     ("search", "search", {"query": "ariat boots", "sort_by": "best_sellers", "page": 2}),
@@ -44548,7 +44548,7 @@ def test_bootbarn_endpoints_and_credits():
     assert credits == {m: 2 for m, _, _ in BOOTBARN_CALLS}
 
 
-# --- 2027-01-01: Sportsman's Warehouse, 5 endpoints on the US store ---
+# --- 2026-12-31: Sportsman's Warehouse, 5 endpoints on the US store ---
 
 SPORTSMANS_CALLS = [
     ("search", {"query": "tent", "sort_by": "top_rated", "page": 2}),
