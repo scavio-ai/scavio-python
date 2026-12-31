@@ -62736,7 +62736,7 @@ class _AsyncSportsmansNamespace:
         page: Optional[int] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """Search Sportsman's Warehouse (hunting, fishing, shooting and camping gear, clothing and footwear): 46 products a page with prices, rating and the total number of results. US store, prices in USD. price is what the store charges now, the lowest when sizes differ, price_max the highest then, regular_price the original price when the store shows one, often null when sizes differ in price. Words that match nothing are answered with loose matches. Usually 4 to 20 s, at times 40 s or more; allow 100 s. Failed calls and refused inputs are free; an empty list and a page the store no longer has are charged.
+        """Search Sportsman's Warehouse (hunting, fishing, shooting and camping gear, clothing and footwear): 46 products a page with prices, rating and the total number of results. US store, prices in USD. price is what the store charges now, the lowest when sizes differ, price_max the highest then, regular_price the original price when the store shows a markdown for a single price, null otherwise. Words that match nothing are answered with loose matches. Usually 4 to 20 s, at times 40 s or more; allow 100 s. Failed calls and refused inputs are free; an empty list and a page the store no longer has are charged.
 
         Costs 1 credit. Returns the API response as a dict.
 
@@ -62756,7 +62756,7 @@ class _AsyncSportsmansNamespace:
         page: Optional[int] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """One page of a Sportsman's Warehouse category by its link or path, 46 products a page, with its subcategories. A top category lists its subcategories and no products: send one of their paths. US store, prices in USD. price is what the store charges now, the lowest when sizes differ, price_max the highest then, regular_price the original price when the store shows one, often null when sizes differ in price. Usually 4 to 20 s, at times 40 s or more; allow 100 s. Failed calls and refused inputs are free; an empty list and a page the store no longer has are charged.
+        """One page of a Sportsman's Warehouse category by its link or path, 46 products a page, with its subcategories. A top category lists its subcategories and no products: send one of their paths. US store, prices in USD. price is what the store charges now, the lowest when sizes differ, price_max the highest then, regular_price the original price when the store shows a markdown for a single price, null otherwise. Usually 4 to 20 s, at times 40 s or more; allow 100 s. Failed calls and refused inputs are free; an empty list and a page the store no longer has are charged.
 
         Costs 1 credit. Returns the API response as a dict.
 
@@ -62794,7 +62794,7 @@ class _AsyncSportsmansNamespace:
         page: Optional[int] = None,
         **extra: Any,
     ) -> dict[str, Any]:
-        """One page of one department of Sportsman's Warehouse's online clearance, 46 products a page. Markdowns made only inside one store are not on the website. US store, prices in USD. price is what the store charges now, the lowest when sizes differ, price_max the highest then, regular_price the original price when the store shows one, often null when sizes differ in price. Usually 4 to 20 s, at times 40 s or more; allow 100 s. Failed calls and refused inputs are free; an empty list and a page the store no longer has are charged.
+        """One page of one department of Sportsman's Warehouse's online clearance, 46 products a page. Markdowns made only inside one store are not on the website. US store, prices in USD. price is what the store charges now, the lowest when sizes differ, price_max the highest then, regular_price the original price when the store shows a markdown for a single price, null otherwise. Usually 4 to 20 s, at times 40 s or more; allow 100 s. Failed calls and refused inputs are free; an empty list and a page the store no longer has are charged.
 
         Costs 1 credit. Returns the API response as a dict.
 
