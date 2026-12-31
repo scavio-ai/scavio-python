@@ -20211,7 +20211,7 @@ Scavio works with popular AI/LLM frameworks:
 | Target | `search`, `category`, `product`, `reviews`, `availability` | 1 each |
 | Home Depot | `search`, `product`, `reviews`, `stores`, `availability` (`country="ca"` for Home Depot Canada), `shipping` (US only); Canada only: `category`, `categories`, `stock`, `store`, `suggestions` | 2 each in the US, `shipping` 4; 1 each for Canada |
 | Zillow | `search`, `property`, `agent_reviews` | 1 each |
-| Redfin | `search`, `property`, `market` | 1 each |
+| Redfin | `search`, `property`, `market` | 1 each (2 from January 31, 2027) |
 | Realtor.com | `search`, `property`, `locations`, `market`, `agents`, `agent` | 1 each |
 | Rightmove | `locations` (start here), `search`, `property`, `sold`, `sold_property`, `agents`, `agent` | 1 each |
 | Rent.com (`rentcom`) | `search`, `listing`, `building`, `rent_trends`, `suggestions`, `cities`; US; `site` rent (default) or apartmentguide; `search` takes `city` and `state` or `zip` | 1 each |
@@ -20516,6 +20516,10 @@ Scavio works with popular AI/LLM frameworks:
 Every method's full parameter list is available inline in your editor (typed
 keyword arguments with docstrings). See the [API docs](https://scavio.dev/docs?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
 for field-level details.
+
+### Changed in 0.146.1
+
+Redfin `search`, `property` and `market` cost 2 credits from January 31, 2027 (1 today).
 
 ### Changed in 0.146.0
 

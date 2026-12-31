@@ -5513,7 +5513,7 @@ class _AsyncRedfinNamespace:
     ) -> dict[str, Any]:
         """Redfin listings: price, price per sqft, beds, baths, living area, lot size, year built, coordinates, listing remarks and full photo galleries, for sale, sold or for rent. Up to 350 per page. Provide location, or region_id together with region_type.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             location: A redfin.com region URL (/city/, /neighborhood/, /county/, /zipcode/) or a bare 5-digit ZIP (1-500 characters). CITY NAMES ARE NOT ACCEPTED - Redfin's own name lookup is blocked to us; use region_id + region_type instead.
@@ -5550,7 +5550,7 @@ class _AsyncRedfinNamespace:
     ) -> dict[str, Any]:
         """One Redfin listing in full: price, Redfin Estimate and rental estimate, complete MLS fact sheet, price and tax history, listing agents, open houses, schools, climate risk, walkability, sun exposure, monthly weather, permits, zoning, comparable sales and photos.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             property_id: Redfin property id, or any redfin.com listing URL carrying one (1-500 characters).
@@ -5568,7 +5568,7 @@ class _AsyncRedfinNamespace:
     ) -> dict[str, Any]:
         """Redfin housing-market stats for a region: median list and sale price, price per sqft, sale-to-list ratio, average offers and days on market, YoY movement, 0-100 compete score, live inventory by property type and by bedroom count, and Redfin agent presence. Provide location, or region_id together with region_type.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 31, 2027). Returns the API response as a dict.
 
         Args:
             location: A redfin.com region URL (/city/, /neighborhood/, /county/, /zipcode/) or a bare 5-digit ZIP (1-500 characters). City names are not accepted.
