@@ -1013,6 +1013,8 @@ keywords = [
     "doordash-api",
     "ubereats",
     "uber-eats-api",
+    "talabat",
+    "talabat-api",
 ]
 classifiers = [
     "Development Status :: 4 - Beta",

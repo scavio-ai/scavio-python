@@ -320,6 +320,7 @@ from ._namespaces_sync import (
     _SupremeNamespace,
     _SweetwaterNamespace,
     _TackledirectNamespace,
+    _TalabatNamespace,
     _TargetNamespace,
     _TaylormadeNamespace,
     _TcgplayerNamespace,
@@ -833,6 +834,7 @@ class ScavioClient:
         self.sportsmans = _SportsmansNamespace(self)
         self.doordash = _DoordashNamespace(self)
         self.ubereats = _UbereatsNamespace(self)
+        self.talabat = _TalabatNamespace(self)
         self._extract = ExtractNamespace(self)
         # Every endpoint by name: search, describe, call, agent tools (_tools.py).
         self._tools = ToolsNamespace(self)

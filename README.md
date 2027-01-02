@@ -282,6 +282,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Sportsman's Warehouse Search, Categories, Products by Size with UPC, Clearance by Department and Stores (US; 5 endpoints) | Yes | No | No | No |
 | DoorDash Restaurants by City and Cuisine, and Full Restaurant Menus with Prices (US; 2 endpoints) | Yes | No | No | No |
 | Uber Eats Restaurants by City, Page or Cuisine, and Every Menu of a Restaurant with Prices (US; 2 endpoints) | Yes | No | No | No |
+| Talabat Areas, Restaurants and Shops by Area with Delivery Fee and Minimum Order, and Menus (UAE, English or Arabic; 3 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (14 endpoints) | Yes | No | No | No |
 | X Data (14 endpoints) | Yes | No | No | No |
@@ -20082,7 +20083,7 @@ for section in shop["sections"]:
 - `store` returns the menu DoorDash shows now. `other_menus` gives the name and hours of menus shown at other hours, without their items.
 - `store` takes `url` or `store_id`, not both.
 - Not returned: delivery fee, service fee, delivery time, item options and extras, review text, promo codes, and restaurants of other countries. There is no search by address.
-- [Uber Eats](https://scavio.dev/ubereats-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) is the `ubereats` namespace.
+- [Uber Eats](https://scavio.dev/ubereats-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) is the `ubereats` namespace; [Talabat](https://scavio.dev/talabat-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), in the UAE, is `talabat`.
 
 Failed calls, incomplete menus and refused inputs are free. A 404 for a city, cuisine or restaurant DoorDash does not have, or for a shop without a menu, is charged. A few listed restaurants have no menu on DoorDash's website: those answer 502 and are free. Calls usually take 2 to 25 seconds, so every method raises the request timeout to 100 seconds.
 
@@ -20124,6 +20125,48 @@ for menu in shop["menus"]:
 - [DoorDash](https://scavio.dev/doordash-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) is the `doordash` namespace: it returns the menu on now and names the others, lists up to 50 restaurants in one call, and costs 2 credits.
 
 You pay nothing for a failed call, an incomplete menu or a refused input. A 404 is charged: Uber Eats does not have that city, cuisine or restaurant, or the shop has no menu. Most calls take 2 to 20 seconds; the request timeout is raised to 100 seconds.
+
+### 303. [Talabat](https://scavio.dev/talabat-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+
+Talabat in the United Arab Emirates, with prices in AED and text in English or Arabic. Start with an area, page through the restaurants and shops that deliver there, then read a branch's menu. Talabat's other countries (Kuwait, Qatar, Bahrain, Oman, Egypt, Jordan and Iraq) are not covered. Scavio is not affiliated with Talabat. Read more: [areas](https://scavio.dev/docs/talabat-areas?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [stores](https://scavio.dev/docs/talabat-stores?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [store](https://scavio.dev/docs/talabat-store?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient(api_key="sk_live_your_key")
+
+areas = client.talabat.areas(city="dubai")["data"]["areas"]
+print(len(areas), areas[0]["area_id"], areas[0]["name"])
+
+page = client.talabat.stores(1207, cuisine="pizza")["data"]
+print(page["area"], page["total"], page["max_page"])
+for s in page["stores"]:
+    print(s["store_id"], s["branch"], s["rating"], s["delivery_fee"], s["minimum_order"])
+
+menu = client.talabat.store(store_id="643028")["data"]
+for section in menu["sections"]:
+    for item in section["items"]:
+        print(section["name"], item["name"], item["price"], item["regular_price"])
+```
+
+| Method | What it returns | Cost |
+|---|---|---|
+| `talabat.areas` | About 700 delivery areas, or those of one `city`, each with its area_id, name, coordinates and link. | 1 credit. |
+| `talabat.stores` | 15 stores a page for an `area_id` or area `url`, all or one `cuisine`: name, branch, chain, cuisines, rating, open or not, delivery fee, minimum order, delivery minutes, sponsored or not, coordinates and image. | 1 credit. |
+| `talabat.store` | The menu of one branch by `store_id` or `url`, by section, with price, price before a discount, description and image per item. Also rating, coordinates, and whether cash and cards are accepted. | 1 credit. |
+
+- `city` is one of `abu-dhabi`, `ajman`, `al-ain`, `dubai`, `fujairah`, `ras-al-khaima`, `sharjah`, `umm-al-quwain`.
+- Every page can be read, up to `max_page`. Al Quoz 1 in Dubai (area 1207) had 7,679 stores on 512 pages on January 2, 2027. The order can change between calls.
+- `kind` is `restaurant` or `shop`. Some shops, such as florists and bakeries, have a menu; supermarkets do not.
+- `store_id` is one branch and `brand_id` the chain: Oregano in Al Quoz 1 is store 643028 of brand 367.
+- `delivery_fee`, `minimum_order` and `delivery_minutes` are what Talabat's website shows for the area without an address. An order can cost more.
+- `rating_count` is rounded down by Talabat to 100, 500 or 1000 from 100 up, so 1000 means 1,000 or more.
+- `regular_price` is filled when an item is discounted. When the price depends on the options, `price` is null and `priced_by_options` true.
+- With `language` set to `ar`, names, cuisines and menus come in Arabic where Talabat has them, and `cuisine` takes the Arabic value from `cuisines`.
+- No data on: the exact fee for an address, service fee, item options and extras, review text, voucher codes, supermarket products, phone numbers and opening hours. A restaurant cannot be looked up by name.
+- For the US, see [DoorDash](https://scavio.dev/doordash-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) and [Uber Eats](https://scavio.dev/ubereats-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+Charged: every answer, also an empty page after the last one, and a 404 for an area, cuisine or store Talabat does not have or for a supermarket. Free: failed calls, incomplete menus and refused inputs. An answer usually comes in 2 to 15 seconds, and the client waits at least 100 seconds.
 
 ### 295. Forums, newsletters and social networks -- 34 platforms
 
@@ -20589,6 +20632,7 @@ Scavio works with popular AI/LLM frameworks:
 | Sportsman's Warehouse (`sportsmans`) | `search`, `category`, `product`, `clearance`, `stores`; US store, prices in USD; 46 a page; `clearance` takes a `department`; `stores` takes `state` or `url`; 100 s timeout floor; no store stock, review text or coupons | 1 each |
 | DoorDash (`doordash`) | `stores`, `store`; US restaurants only, prices in USD; `stores` takes a `city` and an optional `cuisine`, up to 50 and no second page; `store` takes `url` or `store_id` and returns the whole current menu; menu prices before fees; 100 s timeout floor; no fees, delivery time, item options or review text | 2 each |
 | Uber Eats (`ubereats`) | `stores`, `store`; US restaurants only, prices in USD; `stores` takes a `city` with `page` (1 to 5, 20 a page) or `cuisine`; `store` takes `url` or `store_id` and returns all menus; ratings in `store` only; 100 s timeout floor; no fees, delivery time, option lists or review text | 1 each |
+| Talabat (`talabat`) | `areas`, `stores`, `store`; United Arab Emirates only, prices in AED; `language` en or ar; `areas` takes a `city`; `stores` takes `area_id` or `url`, `cuisine` and `page`, 15 a page, every page; `store` takes `url` or `store_id`; 100 s timeout floor; no exact fee for an address, option lists, opening hours or supermarket products | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -20604,7 +20648,9 @@ New namespace `doordash` (sync and async): `stores` and `store` on DoorDash, US 
 `stores` lists up to 50 restaurants of a US city, all cuisines or one; `store` returns one restaurant with its whole current menu.
 New namespace `ubereats` (sync and async): `stores` and `store` on Uber Eats, US restaurants only, prices in USD. 1 credit a call.
 `stores` lists a US city's restaurants 20 a page, or those of one cuisine; `store` returns every menu of one restaurant.
-For both, failed calls, incomplete menus and refused inputs are free; a city, cuisine or restaurant the platform does not have, and a shop without a menu, is charged.
+New namespace `talabat` (sync and async): `areas`, `stores` and `store` on Talabat, United Arab Emirates only, prices in AED, text in English or Arabic. 1 credit a call.
+`areas` lists the delivery areas; `stores` lists every restaurant and shop that delivers to one, 15 a page; `store` returns the menu of one branch.
+For all three, failed calls, incomplete menus and refused inputs are free; a city, area, cuisine or restaurant the platform does not have, and a shop without a menu, is charged.
 
 ### Changed in 0.146.2
 
