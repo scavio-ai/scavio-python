@@ -86811,6 +86811,60 @@ _DOORDASH_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+_UBEREATS_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="ubereats_stores",
+        namespace="ubereats",
+        method="stores",
+        http="POST",
+        path="/api/v1/ubereats/stores",
+        summary=(
+            "Restaurants Uber Eats lists for a US city, 20 a page and 5 pages, or one page of "
+            "about 20 for a cuisine. Each has store_id, name and url; cuisines and address come "
+            "with the first page of a city only, and image and offer are not on every page. No "
+            "rating here: store has it. Grocery, convenience and liquor shops, which have no menu "
+            "to read, and places in nearby cities can be in the list, and it can change between "
+            "calls. cuisines names the cuisine values this city has. Usually 2 to 20 s; allow 100 "
+            "s. Failed calls, incomplete menus and refused inputs are free; a city, cuisine or "
+            "restaurant Uber Eats does not have, and a shop without a menu, is charged."
+        ),
+        params=(
+            _req("city", "US city with its two-letter state, such as Phoenix, AZ or phoenix-az, or an Uber Eats US city link."),
+            _str("cuisine", "One of cuisines in the answer, such as mexican, pizza or thai. Leave out for the city's main list."),
+            _int("page", "Page of a city's main list, 1 to 5. Defaults to 1. Not with cuisine."),
+        ),
+        credits=1,
+        min_timeout=100,
+    ),
+    Endpoint(
+        key="ubereats_store",
+        namespace="ubereats",
+        method="store",
+        http="POST",
+        path="/api/v1/ubereats/store",
+        summary=(
+            "All menus of one US restaurant on Uber Eats in one answer, such as Breakfast and "
+            "Lunch/Dinner, also those of other hours: menus, their sections, and items with name, "
+            "description, price, calories, offer, badge, sold_out and has_options. Also rating, "
+            "review_count as shown (7000+), address, zip, coordinates, phone, chain, open_now and "
+            "hours per menu. item_count counts an item once, even when it is in two sections or "
+            "two menus. price is in USD before fees and can differ from the restaurant's own "
+            "price; it is null with priced_by_options true when the options set it, and 0 for "
+            "free items. has_options says that an item has options, not which. Usually 2 to 20 s; "
+            "allow 100 s. Failed calls, incomplete menus and refused inputs are free; a city, "
+            "cuisine or restaurant Uber Eats does not have, and a shop without a menu, is charged."
+        ),
+        params=(
+            Param("url", "Optional[str]", positional=True, doc="Uber Eats US restaurant link. Send url or store_id, not both."),
+            _str("store_id", "Instead of url: store_id from stores."),
+        ),
+        credits=1,
+        one_of=(("store_id", "url"),),
+        min_timeout=100,
+    ),
+)
+
+
 # ====== 2026-12-20: generated from the API catalog by scripts/sync_catalog.py ======
 # Typed from the API's own request schemas. Edit freely; --emit only adds what is missing.
 _CATALOG_2026_12_20_ENDPOINTS: tuple[Endpoint, ...] = (
@@ -108641,6 +108695,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_BOOTBARN_ENDPOINTS,
     *_SPORTSMANS_ENDPOINTS,
     *_DOORDASH_ENDPOINTS,
+    *_UBEREATS_ENDPOINTS,
     *_CATALOG_2026_12_22_ENDPOINTS,
     *_CATALOG_2026_12_21_2_ENDPOINTS,
     *_CATALOG_2026_12_21_ENDPOINTS,
@@ -115842,6 +115897,7 @@ NAMESPACES: tuple[str, ...] = (
     "bootbarn",
     "sportsmans",
     "doordash",
+    "ubereats",
 )
 
 

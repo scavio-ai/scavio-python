@@ -44648,3 +44648,50 @@ def test_doordash_store_needs_url_or_id():
 def test_doordash_endpoints_and_credits():
     credits = {e.method: e.credits for e in ENDPOINTS.values() if e.namespace == "doordash"}
     assert credits == {"stores": 2, "store": 2}
+
+
+# --- 2027-01-02: Uber Eats, 2 endpoints, US restaurants ---
+
+UBEREATS_CALLS = [
+    ("stores", {"city": "Phoenix, AZ", "page": 2}),
+    ("stores", {"city": "phoenix-az", "cuisine": "mexican"}),
+    (
+        "store",
+        {
+            "url": "https://www.ubereats.com/"
+            "store/taco-bell-7153-e-thomas-rd/GE3Aei6BSX-3sz4ryggrrg"
+        },
+    ),
+    ("store", {"store_id": "GE3Aei6BSX-3sz4ryggrrg"}),
+]
+
+
+@pytest.mark.parametrize(("method", "body"), UBEREATS_CALLS)
+def test_ubereats_wire(monkeypatch, method, body):
+    """Sync and async post exactly what they were given, with the 100 s floor."""
+    import asyncio
+
+    seen = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((http, path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(*args, **kwargs):
+        return fake_request(*args, **kwargs)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    getattr(ScavioClient(api_key="sk_test").ubereats, method)(**body)
+    asyncio.run(getattr(AsyncScavioClient(api_key="sk_test").ubereats, method)(**body))
+    assert seen == [("POST", f"/api/v1/ubereats/{method}", body, 100)] * 2
+
+
+def test_ubereats_store_needs_url_or_id():
+    with pytest.raises(ScavioError):
+        ScavioClient(api_key="sk_test").ubereats.store()
+
+
+def test_ubereats_endpoints_and_credits():
+    credits = {e.method: e.credits for e in ENDPOINTS.values() if e.namespace == "ubereats"}
+    assert credits == {"stores": 1, "store": 1}

@@ -281,6 +281,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Boot Barn Search, Categories, Products with Online Quantity by Size, Clearance, Stores and Store Stock (US; 6 endpoints) | Yes | No | No | No |
 | Sportsman's Warehouse Search, Categories, Products by Size with UPC, Clearance by Department and Stores (US; 5 endpoints) | Yes | No | No | No |
 | DoorDash Restaurants by City and Cuisine, and Full Restaurant Menus with Prices (US; 2 endpoints) | Yes | No | No | No |
+| Uber Eats Restaurants by City, Page or Cuisine, and Every Menu of a Restaurant with Prices (US; 2 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (14 endpoints) | Yes | No | No | No |
 | X Data (14 endpoints) | Yes | No | No | No |
@@ -20081,8 +20082,48 @@ for section in shop["sections"]:
 - `store` returns the menu DoorDash shows now. `other_menus` gives the name and hours of menus shown at other hours, without their items.
 - `store` takes `url` or `store_id`, not both.
 - Not returned: delivery fee, service fee, delivery time, item options and extras, review text, promo codes, and restaurants of other countries. There is no search by address.
+- [Uber Eats](https://scavio.dev/ubereats-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) is the `ubereats` namespace.
 
 Failed calls, incomplete menus and refused inputs are free. A 404 for a city, cuisine or restaurant DoorDash does not have, or for a shop without a menu, is charged. A few listed restaurants have no menu on DoorDash's website: those answer 502 and are free. Calls usually take 2 to 25 seconds, so every method raises the request timeout to 100 seconds.
+
+### 302. [Uber Eats](https://scavio.dev/ubereats-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+
+Find the restaurants Uber Eats lists in a US city, then read every menu of one of them, breakfast included, in a single call. US only, prices in USD. Scavio is not affiliated with Uber Eats. Docs: [stores](https://scavio.dev/docs/ubereats-stores?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) and [store](https://scavio.dev/docs/ubereats-store?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient(api_key="sk_live_your_key")
+
+city = client.ubereats.stores("Phoenix, AZ")["data"]
+for s in city["stores"]:
+    print(s["store_id"], s["name"], s["address"], s["offer"])
+
+shop = client.ubereats.store(store_id="GE3Aei6BSX-3sz4ryggrrg")["data"]
+print(shop["name"], shop["rating"], shop["review_count"])
+for menu in shop["menus"]:
+    for section in menu["sections"]:
+        for item in section["items"]:
+            print(menu["name"], section["name"], item["name"], item["price"])
+```
+
+| Method | What it returns | Cost |
+|---|---|---|
+| `ubereats.stores` | The restaurants of a US `city`, 20 a page, or those of one `cuisine`: store_id, name and link, plus cuisines, address, offer and image where Uber Eats gives them. | 1 credit. |
+| `ubereats.store` | All menus of one restaurant, by `store_id` or `url`, each with its sections and items: name, description, price, calories, offer, badge, sold out or not, and image. With them the rating, review count, address, ZIP, coordinates, phone, chain and the hours of each menu. | 1 credit. |
+
+- `page` runs from 1 to 5, so a city's main list gives up to 100 restaurants. A `cuisine` is one page of about 20 and takes no `page`. The values a city has are in `cuisines`.
+- In `stores`, cuisines and address come with the first page of a city only, and image and offer are not on every page. Ratings are in `store`, not in `stores`.
+- Some rows are grocery, convenience or liquor shops without a menu to read, or places in a nearby city. Two calls can give different lists.
+- Menu prices are before fees, and a restaurant can charge other prices itself. A `price` of 0 is a free item, such as straws. A null `price` with `priced_by_options` true is what Uber Eats shows as "Priced by add-ons".
+- `offer` is a text, such as "Buy 1, get 1 free". No struck or sale price is given.
+- `review_count` and `calories` are texts as shown: "7000+", "410" or "920 - 1160".
+- `item_count` counts an item once, also when it is in Featured items and its own section, or in two menus.
+- `has_options` tells that an item has options. Which ones, and their prices, are not returned.
+- Also not returned: fees, delivery time, review text, promo codes and restaurants outside the US. You cannot search by address.
+- [DoorDash](https://scavio.dev/doordash-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme) is the `doordash` namespace: it returns the menu on now and names the others, lists up to 50 restaurants in one call, and costs 2 credits.
+
+You pay nothing for a failed call, an incomplete menu or a refused input. A 404 is charged: Uber Eats does not have that city, cuisine or restaurant, or the shop has no menu. Most calls take 2 to 20 seconds; the request timeout is raised to 100 seconds.
 
 ### 295. Forums, newsletters and social networks -- 34 platforms
 
@@ -20547,6 +20588,7 @@ Scavio works with popular AI/LLM frameworks:
 | Boot Barn (`bootbarn`) | `search`, `category`, `product`, `clearance`, `stores`, `store_stock`; US store, prices in USD; search 24 a page, category and clearance 48; `store_stock` takes one size's `sku` with `zip` or `store_id`; 100 s timeout floor; no review text or coupons | 2 each |
 | Sportsman's Warehouse (`sportsmans`) | `search`, `category`, `product`, `clearance`, `stores`; US store, prices in USD; 46 a page; `clearance` takes a `department`; `stores` takes `state` or `url`; 100 s timeout floor; no store stock, review text or coupons | 1 each |
 | DoorDash (`doordash`) | `stores`, `store`; US restaurants only, prices in USD; `stores` takes a `city` and an optional `cuisine`, up to 50 and no second page; `store` takes `url` or `store_id` and returns the whole current menu; menu prices before fees; 100 s timeout floor; no fees, delivery time, item options or review text | 2 each |
+| Uber Eats (`ubereats`) | `stores`, `store`; US restaurants only, prices in USD; `stores` takes a `city` with `page` (1 to 5, 20 a page) or `cuisine`; `store` takes `url` or `store_id` and returns all menus; ratings in `store` only; 100 s timeout floor; no fees, delivery time, option lists or review text | 1 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -20560,7 +20602,9 @@ for field-level details.
 
 New namespace `doordash` (sync and async): `stores` and `store` on DoorDash, US restaurants only, prices in USD. 2 credits a call.
 `stores` lists up to 50 restaurants of a US city, all cuisines or one; `store` returns one restaurant with its whole current menu.
-Failed calls, incomplete menus and refused inputs are free; a city, cuisine or restaurant DoorDash does not have, and a shop without a menu, is charged.
+New namespace `ubereats` (sync and async): `stores` and `store` on Uber Eats, US restaurants only, prices in USD. 1 credit a call.
+`stores` lists a US city's restaurants 20 a page, or those of one cuisine; `store` returns every menu of one restaurant.
+For both, failed calls, incomplete menus and refused inputs are free; a city, cuisine or restaurant the platform does not have, and a shop without a menu, is charged.
 
 ### Changed in 0.146.2
 

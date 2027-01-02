@@ -1011,6 +1011,8 @@ keywords = [
     "sportsmans-warehouse-api",
     "doordash",
     "doordash-api",
+    "ubereats",
+    "uber-eats-api",
 ]
 classifiers = [
     "Development Status :: 4 - Beta",
