@@ -44606,3 +44606,45 @@ def test_sportsmans_needs_one_of():
 def test_sportsmans_endpoints_and_credits():
     credits = {e.method: e.credits for e in ENDPOINTS.values() if e.namespace == "sportsmans"}
     assert credits == {m: 1 for m, _ in SPORTSMANS_CALLS}
+
+
+# --- 2027-01-02: DoorDash, 2 endpoints, US restaurants ---
+
+DOORDASH_CALLS = [
+    ("stores", {"city": "Phoenix, AZ", "cuisine": "mexican"}),
+    ("stores", {"city": "phoenix-az"}),
+    ("store", {"url": "https://www.doordash.com/store/rainbow-donuts-phoenix-2160069/"}),
+    ("store", {"store_id": "2160069"}),
+    ("store", {"store_id": 2160069}),
+]
+
+
+@pytest.mark.parametrize(("method", "body"), DOORDASH_CALLS)
+def test_doordash_wire(monkeypatch, method, body):
+    """Sync and async post exactly what they were given, with the 100 s floor."""
+    import asyncio
+
+    seen = []
+
+    def fake_request(http, path, *, timeout, json=None, **_):
+        seen.append((http, path, json, timeout))
+        return {"ok": True}
+
+    async def fake_async_request(*args, **kwargs):
+        return fake_request(*args, **kwargs)
+
+    monkeypatch.setattr("scavio._client.sync_request", fake_request)
+    monkeypatch.setattr("scavio._async_client.async_request", fake_async_request)
+    getattr(ScavioClient(api_key="sk_test").doordash, method)(**body)
+    asyncio.run(getattr(AsyncScavioClient(api_key="sk_test").doordash, method)(**body))
+    assert seen == [("POST", f"/api/v1/doordash/{method}", body, 100)] * 2
+
+
+def test_doordash_store_needs_url_or_id():
+    with pytest.raises(ScavioError):
+        ScavioClient(api_key="sk_test").doordash.store()
+
+
+def test_doordash_endpoints_and_credits():
+    credits = {e.method: e.credits for e in ENDPOINTS.values() if e.namespace == "doordash"}
+    assert credits == {"stores": 2, "store": 2}

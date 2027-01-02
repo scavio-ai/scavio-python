@@ -86756,6 +86756,61 @@ _SPORTSMANS_ENDPOINTS: tuple[Endpoint, ...] = (
 )
 
 
+_DOORDASH_ENDPOINTS: tuple[Endpoint, ...] = (
+    Endpoint(
+        key="doordash_stores",
+        namespace="doordash",
+        method="stores",
+        http="POST",
+        path="/api/v1/doordash/stores",
+        summary=(
+            "Restaurants DoorDash lists for a US city, all cuisines or one: up to 50, with "
+            "store_id, name, url, cuisine, rating, review_count, price_range, address and image. "
+            "No second page: ask for a cuisine to get others. DoorDash can answer the same city "
+            "with a different list on the next call. The list can include nearby cities and a few "
+            "grocery or convenience shops, which have no menu to read. cuisines lists the cuisine "
+            "values the page links to. Usually 2 to 25 s; allow 100 s. Failed calls, incomplete "
+            "menus and refused inputs are free; a city, cuisine or restaurant DoorDash does not "
+            "have, and a shop without a menu, is charged."
+        ),
+        params=(
+            _req("city", "US city with its two-letter state, such as Phoenix, AZ or phoenix-az, or a DoorDash city link."),
+            _str("cuisine", "A DoorDash cuisine, such as mexican, thai or bakery; cuisines in the answer lists some. Leave out for the city's main list."),
+        ),
+        credits=2,
+        min_timeout=100,
+    ),
+    Endpoint(
+        key="doordash_store",
+        namespace="doordash",
+        method="store",
+        http="POST",
+        path="/api/v1/doordash/store",
+        summary=(
+            "One US restaurant on DoorDash with its whole current menu: sections with their "
+            "items, and for each item its name, description, price, price_from, regular_price, "
+            "offer, badge and image. Also rating, review_count, address, coordinates, phone, "
+            "hours, open_now, offers_delivery, offers_pickup and dashpass. An item can be in two "
+            "sections, such as Most Ordered and its own; item_count counts it once. Prices are "
+            "DoorDash's menu prices in USD, before fees, and can differ from the restaurant's "
+            "own. price_from true marks a starting price, price null an item shown without one, "
+            "offer an offer on several at once. other_menus names the menus shown at other hours, "
+            "without their items. A few listed restaurants have no menu on DoorDash's website: "
+            "those answer 502 and are free. Usually 2 to 25 s; allow 100 s. Failed calls, "
+            "incomplete menus and refused inputs are free; a city, cuisine or restaurant DoorDash "
+            "does not have, and a shop without a menu, is charged."
+        ),
+        params=(
+            Param("url", "Optional[str]", positional=True, doc="DoorDash restaurant link. Send url or store_id, not both."),
+            _str_or_int("store_id", "Instead of url: store_id from stores."),
+        ),
+        credits=2,
+        one_of=(("store_id", "url"),),
+        min_timeout=100,
+    ),
+)
+
+
 # ====== 2026-12-20: generated from the API catalog by scripts/sync_catalog.py ======
 # Typed from the API's own request schemas. Edit freely; --emit only adds what is missing.
 _CATALOG_2026_12_20_ENDPOINTS: tuple[Endpoint, ...] = (
@@ -108585,6 +108640,7 @@ _ENDPOINTS: tuple[Endpoint, ...] = (
     *_COLUMBIA_ENDPOINTS,
     *_BOOTBARN_ENDPOINTS,
     *_SPORTSMANS_ENDPOINTS,
+    *_DOORDASH_ENDPOINTS,
     *_CATALOG_2026_12_22_ENDPOINTS,
     *_CATALOG_2026_12_21_2_ENDPOINTS,
     *_CATALOG_2026_12_21_ENDPOINTS,
@@ -115785,6 +115841,7 @@ NAMESPACES: tuple[str, ...] = (
     "columbia",
     "bootbarn",
     "sportsmans",
+    "doordash",
 )
 
 

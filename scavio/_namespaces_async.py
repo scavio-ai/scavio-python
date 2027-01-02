@@ -388,6 +388,7 @@ __all__ = [
     "_AsyncColumbiaNamespace",
     "_AsyncBootbarnNamespace",
     "_AsyncSportsmansNamespace",
+    "_AsyncDoordashNamespace",
 ]
 
 class _AsyncGoogleNamespace:
@@ -62823,3 +62824,45 @@ class _AsyncSportsmansNamespace:
             extra: Additional wire parameters passed through verbatim.
         """
         return await self._client._call("sportsmans_stores", {"state": state, "url": url}, extra)
+
+class _AsyncDoordashNamespace:
+    """DoorDash (US restaurants only): the restaurants of a city, all cuisines or one, and one restaurant with its whole current menu. Prices in USD."""
+
+    def __init__(self, client: "AsyncScavioClient") -> None:
+        self._client = client
+
+    async def stores(
+        self,
+        city: str,
+        *,
+        cuisine: Optional[str] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """Restaurants DoorDash lists for a US city, all cuisines or one: up to 50, with store_id, name, url, cuisine, rating, review_count, price_range, address and image. No second page: ask for a cuisine to get others. DoorDash can answer the same city with a different list on the next call. The list can include nearby cities and a few grocery or convenience shops, which have no menu to read. cuisines lists the cuisine values the page links to. Usually 2 to 25 s; allow 100 s. Failed calls, incomplete menus and refused inputs are free; a city, cuisine or restaurant DoorDash does not have, and a shop without a menu, is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            city: US city with its two-letter state, such as Phoenix, AZ or phoenix-az, or a DoorDash city link.
+            cuisine: A DoorDash cuisine, such as mexican, thai or bakery; cuisines in the answer lists some. Leave out for the city's main list.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("doordash_stores", {"city": city, "cuisine": cuisine}, extra)
+
+    async def store(
+        self,
+        url: Optional[str] = None,
+        *,
+        store_id: Optional[Union[str, int]] = None,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        """One US restaurant on DoorDash with its whole current menu: sections with their items, and for each item its name, description, price, price_from, regular_price, offer, badge and image. Also rating, review_count, address, coordinates, phone, hours, open_now, offers_delivery, offers_pickup and dashpass. An item can be in two sections, such as Most Ordered and its own; item_count counts it once. Prices are DoorDash's menu prices in USD, before fees, and can differ from the restaurant's own. price_from true marks a starting price, price null an item shown without one, offer an offer on several at once. other_menus names the menus shown at other hours, without their items. A few listed restaurants have no menu on DoorDash's website: those answer 502 and are free. Usually 2 to 25 s; allow 100 s. Failed calls, incomplete menus and refused inputs are free; a city, cuisine or restaurant DoorDash does not have, and a shop without a menu, is charged.
+
+        Costs 2 credits. Returns the API response as a dict.
+
+        Args:
+            url: DoorDash restaurant link. Send url or store_id, not both.
+            store_id: Instead of url: store_id from stores.
+            extra: Additional wire parameters passed through verbatim.
+        """
+        return await self._client._call("doordash_store", {"url": url, "store_id": store_id}, extra)

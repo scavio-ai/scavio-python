@@ -280,6 +280,7 @@ The official Python SDK for the [Scavio](https://scavio.dev?utm_source=pypi-scav
 | Columbia Sportswear Product Search, Categories and Products, US store (3 endpoints) | Yes | No | No | No |
 | Boot Barn Search, Categories, Products with Online Quantity by Size, Clearance, Stores and Store Stock (US; 6 endpoints) | Yes | No | No | No |
 | Sportsman's Warehouse Search, Categories, Products by Size with UPC, Clearance by Department and Stores (US; 5 endpoints) | Yes | No | No | No |
+| DoorDash Restaurants by City and Cuisine, and Full Restaurant Menus with Prices (US; 2 endpoints) | Yes | No | No | No |
 | YouTube Search | Yes | No | Yes | No |
 | Reddit Data (14 endpoints) | Yes | No | No | No |
 | X Data (14 endpoints) | Yes | No | No | No |
@@ -20046,6 +20047,43 @@ print(sale["total"], "footwear clearance products")
 
 Failed calls and refused inputs are free. An empty list and a 404 for a page the store no longer has are charged. Calls usually take 4 to 20 seconds, at times 40 or more, so every method raises the request timeout to 100 seconds.
 
+### 301. [DoorDash](https://scavio.dev/doordash-api?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
+
+DoorDash restaurants in the US: the restaurants of a city, and one restaurant with its whole current menu, with prices in USD. No other country. Scavio is not affiliated with DoorDash. See the docs: [stores](https://scavio.dev/docs/doordash-stores?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme), [store](https://scavio.dev/docs/doordash-store?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme).
+
+```python
+from scavio import ScavioClient
+
+client = ScavioClient(api_key="sk_live_your_key")
+
+found = client.doordash.stores("Phoenix, AZ", cuisine="mexican")["data"]
+for s in found["stores"]:
+    print(s["store_id"], s["name"], s["rating"], s["review_count"], s["address"])
+
+shop = client.doordash.store(store_id="2160069")["data"]
+print(shop["name"], shop["open_now"], shop["item_count"])
+for section in shop["sections"]:
+    for item in section["items"]:
+        print(section["name"], item["name"], item["price"])
+```
+
+| Method | What it returns | Cost |
+|---|---|---|
+| `doordash.stores` | Up to 50 restaurants DoorDash lists for a US `city`, all cuisines or one `cuisine`: store_id, name, link, cuisine, rating, review count, price range, address and image. | 2 credits. |
+| `doordash.store` | One restaurant by `url` or `store_id` with its whole current menu by section: item name, description, price, regular price, offer, badge and image. Also rating, address, coordinates, phone, hours and whether it is open, delivers and takes pickup orders. | 2 credits. |
+
+- `city` takes a US city with its two-letter state (`Phoenix, AZ` or `phoenix-az`) or a DoorDash city link.
+- `stores` has no second page: ask for a `cuisine` to get others. `cuisines` in the answer lists the values the city's page links to. DoorDash can answer the same city with a different list on the next call.
+- The list can include nearby cities and a few grocery or convenience shops, which have no menu to read.
+- `price` is DoorDash's menu price before fees and can differ from the restaurant's own price. It is null for the few items shown without one. `price_from` is true for a starting price, such as $18.29+. `regular_price` is the struck price, null without one.
+- `offer` is an offer on several at once, such as 2 for $19.95. `price` is then what one costs.
+- An item can be in two sections, such as Most Ordered and its own. The `item_count` at the top counts it once.
+- `store` returns the menu DoorDash shows now. `other_menus` gives the name and hours of menus shown at other hours, without their items.
+- `store` takes `url` or `store_id`, not both.
+- Not returned: delivery fee, service fee, delivery time, item options and extras, review text, promo codes, and restaurants of other countries. There is no search by address.
+
+Failed calls, incomplete menus and refused inputs are free. A 404 for a city, cuisine or restaurant DoorDash does not have, or for a shop without a menu, is charged. A few listed restaurants have no menu on DoorDash's website: those answer 502 and are free. Calls usually take 2 to 25 seconds, so every method raises the request timeout to 100 seconds.
+
 ### 295. Forums, newsletters and social networks -- 34 platforms
 
 Behance, Bluesky, DeviantArt, Discord, Discourse, Douban, Dribbble, Gab,
@@ -20508,6 +20546,7 @@ Scavio works with popular AI/LLM frameworks:
 | Columbia Sportswear (`columbia`) | `search`, `category`, `product`; US store, prices in USD; the first 47 only; use `sort_by` or a subcategory to reach other products; 100 s timeout floor; no review text or store stock | 2 each |
 | Boot Barn (`bootbarn`) | `search`, `category`, `product`, `clearance`, `stores`, `store_stock`; US store, prices in USD; search 24 a page, category and clearance 48; `store_stock` takes one size's `sku` with `zip` or `store_id`; 100 s timeout floor; no review text or coupons | 2 each |
 | Sportsman's Warehouse (`sportsmans`) | `search`, `category`, `product`, `clearance`, `stores`; US store, prices in USD; 46 a page; `clearance` takes a `department`; `stores` takes `state` or `url`; 100 s timeout floor; no store stock, review text or coupons | 1 each |
+| DoorDash (`doordash`) | `stores`, `store`; US restaurants only, prices in USD; `stores` takes a `city` and an optional `cuisine`, up to 50 and no second page; `store` takes `url` or `store_id` and returns the whole current menu; menu prices before fees; 100 s timeout floor; no fees, delivery time, item options or review text | 2 each |
 | ChatGPT | `prompt` | 5 per answered prompt |
 | Gemini | `prompt` | 5 per answered prompt |
 | Company (`company`) | `enrich` | 10 from a `url`, 20 from a `place_id` (1 when the listing has no readable website); unreachable site free |
@@ -20516,6 +20555,12 @@ Scavio works with popular AI/LLM frameworks:
 Every method's full parameter list is available inline in your editor (typed
 keyword arguments with docstrings). See the [API docs](https://scavio.dev/docs?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
 for field-level details.
+
+### Changed in 0.147.0
+
+New namespace `doordash` (sync and async): `stores` and `store` on DoorDash, US restaurants only, prices in USD. 2 credits a call.
+`stores` lists up to 50 restaurants of a US city, all cuisines or one; `store` returns one restaurant with its whole current menu.
+Failed calls, incomplete menus and refused inputs are free; a city, cuisine or restaurant DoorDash does not have, and a shop without a menu, is charged.
 
 ### Changed in 0.146.2
 

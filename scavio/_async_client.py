@@ -113,6 +113,7 @@ from ._namespaces_async import (
     _AsyncDisneystoreNamespace,
     _AsyncDollarGeneralNamespace,
     _AsyncDollarTreeNamespace,
+    _AsyncDoordashNamespace,
     _AsyncDoubanNamespace,
     _AsyncDouglasNamespace,
     _AsyncDouyinNamespace,
@@ -824,6 +825,7 @@ class AsyncScavioClient:
         self.columbia = _AsyncColumbiaNamespace(self)
         self.bootbarn = _AsyncBootbarnNamespace(self)
         self.sportsmans = _AsyncSportsmansNamespace(self)
+        self.doordash = _AsyncDoordashNamespace(self)
         self._extract = AsyncExtractNamespace(self)
         # Every endpoint by name: search, describe, call, agent tools (_tools.py).
         self._tools = AsyncToolsNamespace(self)
