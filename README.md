@@ -20279,7 +20279,7 @@ Scavio works with popular AI/LLM frameworks:
 | Bath & Body Works (`bathandbodyworks`) | `search`, `category`, `categories`, `product`, `promotions`, `offers`, `store_availability`, `store`, `stores`, `reviews_summary`; `country` us or ca; `search` and `category` show 48 results (no page 2); `product`, `promotions`, `store_availability` and `reviews_summary` by `product_id` or `url` | 1 each |
 | Williams-Sonoma (`williamssonoma`) | `product`, `configurator`, `delivery_estimate`, `stock`, `store_pickup`, `stores`, `floor_samples`, `categories`, `category`, `search`, `popular_searches`, `reviews`; `brand` williams_sonoma, pottery_barn, pottery_barn_kids, pottery_barn_teen, west_elm, rejuvenation or mark_and_graham; `market` us (ca on `product`); `product`, `stock` and `reviews` by `product` or `url`; `store_pickup` takes up to 20 `skus` and 10 `stores` | 1 each, `search` and `category` 5 |
 | Bed Bath & Beyond (`bedbathbeyond`) | `search`, `category`, `categories`, `product`, `delivery_estimate`, `reviews`, `questions`, `stores`, `deals`; US; `search` by `query` or a `facet_url`; `category` by `slug` + `category_id` or `url`; `product`, `reviews` and `questions` by `product_id` or `url`; `delivery_estimate` takes an `option_id` and a `zip`; `deals` is the deals page or a deal list (`type`) | 1 each, `search`, `category` and deal lists 2 |
-| QVC + HSN (`qvc`) | `search`, `product`, `products`, `todays_special`, `on_air`, `program_guide`, `recently_aired`, `category`, `suggestions`, `reviews`; `site` qvc or hsn; QVC `market` us, uk, de, it or jp (each endpoint lists the markets it serves), HSN us; `product` and `reviews` by `item_number` or `url`; `products` takes up to 20 `item_numbers`; `recently_aired` hsn only; `reviews` is the first page | 1 each |
+| QVC + HSN (`qvc`) | `search`, `product`, `products`, `todays_special`, `on_air`, `program_guide`, `recently_aired`, `category`, `suggestions`, `reviews`; `site` qvc or hsn; QVC `market` us, uk, de, it or jp (each endpoint lists the markets it serves), HSN us; `product` and `reviews` by `item_number` or `url`; `products` takes up to 20 `item_numbers`; `recently_aired` hsn only; `reviews` is the first page | 1 each (2 from January 10, 2027) |
 | Saks Fifth Avenue (`saks`) | `search`, `product`, `category`, `brand`, `deals`, `stores`, `store_availability`, `suggestions`, `designers` | 2 each |
 | Kohl's (`kohls`) | `search`, `product`, `category`, `brand`, `deals`, `stores`, `store_availability`, `suggestions`, `coupons` | `stores` 1, the rest 2 each |
 | Belk (`belk`) | `search`, `category`, `deals`, `categories`, `product`, `variant`, `store_availability`, `stores`, `store`, `reviews`; US; `search`, `category` and `deals` 60 items a page, filtered by brand, color, size, sales promotion, coupon code, discount band, price and pickup store; `product` and `reviews` by `product_id` or `url`; `store_availability` takes 1-10 `store_ids` and a `variant_id` (with its `orin`, from `variant`) or up to 5 `items`; `reviews` is the 8 newest | 2 each; `product` and `variant` up to 4, `store_availability` 1 plus 2 per looked-up variant |
@@ -20516,6 +20516,10 @@ Scavio works with popular AI/LLM frameworks:
 Every method's full parameter list is available inline in your editor (typed
 keyword arguments with docstrings). See the [API docs](https://scavio.dev/docs?utm_source=pypi-scavio&utm_medium=package&utm_campaign=readme)
 for field-level details.
+
+### Changed in 0.146.2
+
+QVC + HSN and Sally Beauty endpoints cost 2 credits from January 10, 2027 (1 today).
 
 ### Changed in 0.146.1
 

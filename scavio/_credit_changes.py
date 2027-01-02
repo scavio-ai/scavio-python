@@ -1,6 +1,6 @@
 """Announced credit price changes.
 
-``CREDITS_FROM`` maps a path to its credits from ``STARTS_AT`` on. ``scavio/_catalog.json.gz``
+``CREDITS_FROM`` maps a path to its credits from ``starts_at(path)`` on. ``scavio/_catalog.json.gz``
 and ``scavio/_spec.py`` hold the credits before that date. After it, sync the catalog, put the
 new numbers in the spec and empty the table.
 """
@@ -51,9 +51,7 @@ CREDITS_FROM: dict[str, int] = {
     "/api/v1/hackernews/search": 6,
     "/api/v1/hackernews/show": 6,
     "/api/v1/hema/store": 3,
-    "/api/v2/instagram/user/reels": 2,
     "/api/v1/juejin/recommended": 21,
-    "/api/v2/kuaishou/user/posts": 2,
     "/api/v1/lemmy/community/comments": 2,
     "/api/v1/lemmy/community/posts": 2,
     "/api/v1/lemmy/feed": 2,
@@ -90,9 +88,28 @@ CREDITS_FROM: dict[str, int] = {
     "/api/v1/ptt/boards/directory": 5,
     "/api/v1/ptt/boards/trending": 5,
     "/api/v1/ptt/search": 19,
+    "/api/v1/qvc/category": 2,
+    "/api/v1/qvc/on-air": 2,
+    "/api/v1/qvc/product": 2,
+    "/api/v1/qvc/products": 2,
+    "/api/v1/qvc/program-guide": 2,
+    "/api/v1/qvc/recently-aired": 2,
+    "/api/v1/qvc/reviews": 2,
+    "/api/v1/qvc/search": 2,
+    "/api/v1/qvc/suggestions": 2,
+    "/api/v1/qvc/todays-special": 2,
     "/api/v1/redfin/market": 2,
     "/api/v1/redfin/property": 2,
     "/api/v1/redfin/search": 2,
+    "/api/v1/sallybeauty/brands": 2,
+    "/api/v1/sallybeauty/category": 2,
+    "/api/v1/sallybeauty/clearance": 2,
+    "/api/v1/sallybeauty/product": 2,
+    "/api/v1/sallybeauty/reviews": 2,
+    "/api/v1/sallybeauty/search": 2,
+    "/api/v1/sallybeauty/store-stock": 2,
+    "/api/v1/sallybeauty/stores": 2,
+    "/api/v1/sallybeauty/suggestions": 2,
     "/api/v1/snapchat/post": 2,
     "/api/v1/snapchat/profile": 2,
     "/api/v1/snapchat/user/posts": 2,
@@ -108,7 +125,6 @@ CREDITS_FROM: dict[str, int] = {
     "/api/v1/substack/publication/posts": 2,
     "/api/v1/substack/search": 2,
     "/api/v1/substack/user/notes": 2,
-    "/api/v2/tiktok-shop/search": 2,
     "/api/v1/toutiao/trending": 10,
     "/api/v1/truthsocial/post": 2,
     "/api/v1/truthsocial/profile": 2,
@@ -152,9 +168,20 @@ CREDITS_FROM: dict[str, int] = {
     "/api/v1/xiaohongshu/user/followers": 8,
     "/api/v1/xiaohongshu/user/following": 8,
     "/api/v1/xiaohongshu/user/posts": 8,
-    "/api/v2/youtube/channel/videos": 2,
     "/api/v1/youtube/streams": 6,
+    "/api/v2/instagram/user/reels": 2,
+    "/api/v2/kuaishou/user/posts": 2,
+    "/api/v2/tiktok-shop/search": 2,
+    "/api/v2/youtube/channel/videos": 2,
 }
+
+# The QVC + HSN and Sally Beauty changes start earlier than the rest.
+OWN_START = datetime(2027, 1, 10, tzinfo=timezone.utc)
+
+
+def starts_at(path: str) -> datetime:
+    """When the announced price of this path starts."""
+    return OWN_START if path.startswith(("/api/v1/qvc/", "/api/v1/sallybeauty/")) else STARTS_AT
 
 
 def _plural(credits: int) -> str:
@@ -166,20 +193,21 @@ def announced(path: str, credits: int) -> str:
     new = CREDITS_FROM.get(path)
     if new is None:
         return _plural(credits)
-    return f"{_plural(credits)} ({new} from {STARTS_AT:%B} {STARTS_AT.day}, {STARTS_AT.year})"
+    start = starts_at(path)
+    return f"{_plural(credits)} ({new} from {start:%B} {start.day}, {start.year})"
 
 
-def _active(now: Optional[datetime]) -> bool:
-    return (now or datetime.now(timezone.utc)) >= STARTS_AT
+def _active(path: str, now: Optional[datetime]) -> bool:
+    return (now or datetime.now(timezone.utc)) >= starts_at(path)
 
 
 def credits_now(path: str, credits: int, now: Optional[datetime] = None) -> int:
     """Credits a call to this path costs now, given its credits before the change."""
-    return CREDITS_FROM.get(path, credits) if _active(now) else credits
+    return CREDITS_FROM.get(path, credits) if _active(path, now) else credits
 
 
 def credits_text(path: str, credits: int, now: Optional[datetime] = None) -> str:
     """The price in words: both prices before the change, the new one after it."""
-    if _active(now):
+    if _active(path, now):
         return _plural(credits_now(path, credits, now))
     return announced(path, credits)

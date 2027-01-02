@@ -31021,7 +31021,7 @@ class _QvcNamespace:
     ) -> dict[str, Any]:
         """Search QVC (qvc.com) and HSN (hsn.com), the video shopping networks of QVC Group. Scavio fetches the public QVC or HSN page on request; neither has a public API. site picks qvc (default) or hsn; market picks the QVC storefront: us (qvc.com, USD), uk (qvcuk.com, GBP), de (qvc.de, EUR), it (qvc.it, EUR) or jp (qvc.jp, JPY; QVC Japan is a joint venture). HSN is US only. Data comes in each storefront's language and currency. By keyword. qvc: 7 sorts, 1-96 per page, facet filters on us, uk and de (filters: facets[].values[].filter tokens: brand, price band, rating, category...); returns page, page_size, total, total_pages, has_more, count, sort, filters_applied, facets [{id, name, multi_select, values [{name, count, filter, selected}]}] and items [{position, item_number (use it in product, products and reviews), title, brand, url, image, currency, price and price_max (current), qvc_price (QVC's everyday price), price_with_shipping and qvc_price_with_shipping (uk, as given), special_price {code, description, badge, starts_at, ends_at} (TSV, SPB Black Friday Sale...), comparison_price (it), easy_pay [{code, installments, installment_amount, text}], shipping_charge, rating, review_count, added_to_cart_last_week (as given), stock (in_stock, sold_out or waitlist), promo_text, colors and last_on_air (when given)}]. hsn: 6 sorts, 60 per page, the department filter; returns the same paging fields, departments [{code, name, count}] and items [{position, item_number (use it in product and reviews), sku, title, brand, url, image, currency, price, original_price, percent_off, flexpay {payments, amount}, shipping_charge, note (Free Shipping...), flag (Customer Pick, Clearance, Today's Special...), todays_special {today, presale, post_sale}, badge, on_air_today, available and categories}]. 1 credit. A not-found is charged; failed calls and refused inputs are not. Usually 2-20 s; set a client timeout of at least 90 s.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 10, 2027). Returns the API response as a dict.
 
         Args:
             query: Search keywords, in the market's language.
@@ -31047,7 +31047,7 @@ class _QvcNamespace:
     ) -> dict[str, Any]:
         """One product of QVC (qvc.com) and HSN (hsn.com), the video shopping networks of QVC Group. Scavio fetches the public QVC or HSN page on request; neither has a public API. site picks qvc (default) or hsn; market picks the QVC storefront: us (qvc.com, USD), uk (qvcuk.com, GBP), de (qvc.de, EUR), it (qvc.it, EUR) or jp (qvc.jp, JPY; QVC Japan is a joint venture). HSN is US only. Data comes in each storefront's language and currency. By item number or link. qvc: the item fields plus brand_id, description, bullets, retail_value with retail_value_reason as given (e.g. If Purchased Separately), price_excluding_tax and tax (jp), shipping_text, auto_delivery {text} for Auto-Delivery items, first_available, sold_last_30_days (as given), max_order_quantity, categories, images, promotions, protection_plans and variants [{color_code, color, size_code, size, stock (in_stock, sold_out, waitlist), buyable, price, qvc_price, retail_value, price_with_shipping, delivery_days}]. hsn: item_number, sku, item_code, title, brand, url, price, original_price, shipping_charge, flexpay, flexpay_options [{text, payments, amount, card_only}], flag, todays_special, sale_time_remaining (as given), on_air_today, rating, review_count, has_warranty, primary_category, description, images and variants [{item_number, sku, color_code, color, size_code, size, plus_size, stock (available, low_inventory, sold_out), units_left (when HSN shows it)}]. An unknown item is a charged 404. 1 credit. A not-found is charged; failed calls and refused inputs are not. Usually 2-20 s; set a client timeout of at least 90 s.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 10, 2027). Returns the API response as a dict.
 
         Args:
             item_number: The item number: items[].item_number (QVC US letter + digits, e.g. K341654; QVC UK, DE, IT and JP digits, e.g. 833632; HSN product id, e.g. 23550176).
@@ -31068,7 +31068,7 @@ class _QvcNamespace:
     ) -> dict[str, Any]:
         """Up to 20 products of QVC (qvc.com, us; or qvc.it, it) in one call: requested, count, items [{item_number, title, brand, url, image, currency, price, price_max, qvc_price, retail_value, special_price {code, description, starts_at, ends_at}, easy_pay, rating, review_count, stock}] in the order asked, and not_found. QVC (qvc.com) and HSN (hsn.com), the video shopping networks of QVC Group. Scavio fetches the public QVC or HSN page on request; neither has a public API. site picks qvc (default) or hsn; market picks the QVC storefront: us (qvc.com, USD), uk (qvcuk.com, GBP), de (qvc.de, EUR), it (qvc.it, EUR) or jp (qvc.jp, JPY; QVC Japan is a joint venture). HSN is US only. Data comes in each storefront's language and currency. 1 credit. A not-found is charged; failed calls and refused inputs are not. Usually 2-20 s; set a client timeout of at least 90 s.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 10, 2027). Returns the API response as a dict.
 
         Args:
             item_numbers: Up to 20 item numbers (array or comma-separated).
@@ -31087,7 +31087,7 @@ class _QvcNamespace:
     ) -> dict[str, Any]:
         """Today's special of QVC (qvc.com) and HSN (hsn.com), the video shopping networks of QVC Group. Scavio fetches the public QVC or HSN page on request; neither has a public API. site picks qvc (default) or hsn; market picks the QVC storefront: us (qvc.com, USD), uk (qvcuk.com, GBP), de (qvc.de, EUR), it (qvc.it, EUR) or jp (qvc.jp, JPY; QVC Japan is a joint venture). HSN is US only. Data comes in each storefront's language and currency. qvc (us): the Today's Special Value item with headline, item_number, window {code, description, starts_at, ends_at} as QVC gives it and the full product as product returns it (price, qvc_price, retail_value, easy_pay, variants...). hsn: current {item_number, title, price, original_price, flexpay, sale_time_remaining (as given), url, image}, item (the current item as product returns it), the Today's Specials list items [{position, item_number (use it in product and reviews), sku, title, brand, url, image, currency, price, original_price, percent_off, flexpay {payments, amount}, shipping_charge, note (Free Shipping...), flag (Customer Pick, Clearance, Today's Special...), todays_special {today, presale, post_sale}, badge, on_air_today, available and categories}] (about 9, each flagged today, presale or post_sale) and list_complete (false when the list could not be read this time). 1 credit. A not-found is charged; failed calls and refused inputs are not. Usually 2-20 s; set a client timeout of at least 90 s.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 10, 2027). Returns the API response as a dict.
 
         Args:
             site: qvc (default) or hsn.
@@ -31105,7 +31105,7 @@ class _QvcNamespace:
     ) -> dict[str, Any]:
         """What is on air now on each QVC channel (QVC, QVC2, QVC3, QVC Home): channels [{channel_code, channel, item_number, item {title, price, qvc_price, special_price, easy_pay, url, image...}}]. QVC (qvc.com) and HSN (hsn.com), the video shopping networks of QVC Group. Scavio fetches the public QVC or HSN page on request; neither has a public API. site picks qvc (default) or hsn; market picks the QVC storefront: us (qvc.com, USD), uk (qvcuk.com, GBP), de (qvc.de, EUR), it (qvc.it, EUR) or jp (qvc.jp, JPY; QVC Japan is a joint venture). HSN is US only. Data comes in each storefront's language and currency. 1 credit. A not-found is charged; failed calls and refused inputs are not. Usually 2-20 s; set a client timeout of at least 90 s.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 10, 2027). Returns the API response as a dict.
 
         Args:
             site: qvc (the default; HSN has none).
@@ -31127,7 +31127,7 @@ class _QvcNamespace:
     ) -> dict[str, Any]:
         """The TV program guide of QVC (qvc.com) and HSN (hsn.com), the video shopping networks of QVC Group. Scavio fetches the public QVC or HSN page on request; neither has a public API. site picks qvc (default) or hsn; market picks the QVC storefront: us (qvc.com, USD), uk (qvcuk.com, GBP), de (qvc.de, EUR), it (qvc.it, EUR) or jp (qvc.jp, JPY; QVC Japan is a joint venture). HSN is US only. Data comes in each storefront's language and currency. qvc (us): one day for every channel (or one), in Eastern, Central, Mountain or Pacific time: channels [{channel_code, channel, shows [{start, end, duration_hours, show_name, show_code, source_code, description}]}]. hsn: one day of HSN or HSN2, hourly: shows [{time, start, hour, show_name, network, items_aired {date, hour, network}}] (items_aired is the input for recently-aired). Show names are kept as given; on-air host and guest names are not included. 1 credit. A not-found is charged; failed calls and refused inputs are not. Usually 2-20 s; set a client timeout of at least 90 s.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 10, 2027). Returns the API response as a dict.
 
         Args:
             site: qvc (default) or hsn.
@@ -31152,7 +31152,7 @@ class _QvcNamespace:
     ) -> dict[str, Any]:
         """The items HSN presented in one show hour (HSN or HSN2, Eastern time): show {time, start, hour, show_name}, count, items [{position, item_number (use it in product and reviews), sku, title, brand, url, image, currency, price, original_price, percent_off, flexpay {payments, amount}, shipping_charge, note (Free Shipping...), flag (Customer Pick, Clearance, Today's Special...), todays_special {today, presale, post_sale}, badge, on_air_today, available and categories}] and shows (the day's other hours). QVC (qvc.com) and HSN (hsn.com), the video shopping networks of QVC Group. Scavio fetches the public QVC or HSN page on request; neither has a public API. site picks qvc (default) or hsn; market picks the QVC storefront: us (qvc.com, USD), uk (qvcuk.com, GBP), de (qvc.de, EUR), it (qvc.it, EUR) or jp (qvc.jp, JPY; QVC Japan is a joint venture). HSN is US only. Data comes in each storefront's language and currency. 1 credit. A not-found is charged; failed calls and refused inputs are not. Usually 2-20 s; set a client timeout of at least 90 s.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 10, 2027). Returns the API response as a dict.
 
         Args:
             site: hsn (QVC is not offered here).
@@ -31177,7 +31177,7 @@ class _QvcNamespace:
     ) -> dict[str, Any]:
         """One category or collection grid of QVC (qvc.com, us): a qvc.com category (/c/...) or collection (/collections/deals-clearance.html...) link, 96 per page in the site's sorts: title, page, total, total_pages, has_more, count, sort and items [{position, item_number, title, url, image, currency, price, was_price, price_code, easy_pay_count, promo_text, rating, review_count, added_to_cart_last_week}]. HSN categories are not offered yet (search with department covers HSN's departments). An unknown link is a charged 404. QVC (qvc.com) and HSN (hsn.com), the video shopping networks of QVC Group. Scavio fetches the public QVC or HSN page on request; neither has a public API. site picks qvc (default) or hsn; market picks the QVC storefront: us (qvc.com, USD), uk (qvcuk.com, GBP), de (qvc.de, EUR), it (qvc.it, EUR) or jp (qvc.jp, JPY; QVC Japan is a joint venture). HSN is US only. Data comes in each storefront's language and currency. 1 credit. A not-found is charged; failed calls and refused inputs are not. Usually 2-20 s; set a client timeout of at least 90 s.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 10, 2027). Returns the API response as a dict.
 
         Args:
             url: A qvc.com category or collection link: /c/<name>/-/<group>/c.html or /collections/<name>.html.
@@ -31200,7 +31200,7 @@ class _QvcNamespace:
     ) -> dict[str, Any]:
         """The QVC search-box suggestions for a partial query (us, uk, de): suggestions (search terms) and products (the suggested items, with the search item fields). HSN suggestions are not offered. QVC (qvc.com) and HSN (hsn.com), the video shopping networks of QVC Group. Scavio fetches the public QVC or HSN page on request; neither has a public API. site picks qvc (default) or hsn; market picks the QVC storefront: us (qvc.com, USD), uk (qvcuk.com, GBP), de (qvc.de, EUR), it (qvc.it, EUR) or jp (qvc.jp, JPY; QVC Japan is a joint venture). HSN is US only. Data comes in each storefront's language and currency. 1 credit. A not-found is charged; failed calls and refused inputs are not. Usually 2-20 s; set a client timeout of at least 90 s.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 10, 2027). Returns the API response as a dict.
 
         Args:
             query: What the shopper has typed so far.
@@ -31221,7 +31221,7 @@ class _QvcNamespace:
     ) -> dict[str, Any]:
         """The first page of reviews of one product of QVC (qvc.com) and HSN (hsn.com), the video shopping networks of QVC Group. Scavio fetches the public QVC or HSN page on request; neither has a public API. site picks qvc (default) or hsn; market picks the QVC storefront: us (qvc.com, USD), uk (qvcuk.com, GBP), de (qvc.de, EUR), it (qvc.it, EUR) or jp (qvc.jp, JPY; QVC Japan is a joint venture). HSN is US only. Data comes in each storefront's language and currency. As the product page shows it: qvc (us) the 8 newest, hsn the 12 highest rated. Returns total, average_rating, review_count, ratings_only_count, rating_distribution, recommended_count, not_recommended_count, reviews [{review_id, rating, title, text, submitted_at, recommended, syndicated, syndicated_from, helpful_votes, unhelpful_votes, pros, cons, verified_purchaser, badges, secondary_ratings, language, photo_count}] and the product's questions [{question, submitted_at, answer_count, answers [{answer, submitted_at, is_brand_answer}]}]. No paging, sort or star filter; no reviewer names. Takes 20-60 s. 1 credit. A not-found is charged; failed calls and refused inputs are not. Usually 2-20 s; set a client timeout of at least 90 s.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 10, 2027). Returns the API response as a dict.
 
         Args:
             item_number: The item number: items[].item_number (QVC US letter + digits, e.g. K341654; QVC UK, DE, IT and JP digits, e.g. 833632; HSN product id, e.g. 23550176).
@@ -38432,7 +38432,7 @@ class _SallybeautyNamespace:
     ) -> dict[str, Any]:
         """Search Sally Beauty (sallybeauty.com, the US beauty supply chain, and sallybeauty.ca) or its licensed-professional arm CosmoProf (cosmoprofbeauty.com, cosmoprofbeauty.ca), chosen by site. Scavio fetches the public page on request. Sally Beauty UK / Ireland is a separate storefront and is not covered. Sally Beauty prices in USD (sally-us) or CAD (sally-ca) as shown to a visitor who is not signed in; CosmoProf prices and stock are for signed-in licensed professionals, so they are null. By keyword, up to 24 per page, sorted and filtered by any facet (brand, product type, benefits, color, rating, clearance) or a price range. Returns page, page_size, sort, total, total_pages, has_more, count, items [{position, product_id, master_product_id (CosmoProf), name, brand, category, url, image, price, list_price (the regular price when a lower price applies), price_min / price_max (a range across sizes), currency, on_sale, clearance, promotions (callouts such as 20% off), rating, review_count, variation_count, variation_type (size, color), sizes (CosmoProf), pickup_eligible, same_day_delivery_eligible (CosmoProf)}], facets [{name, attribute_id, values [{value, count, selected}]}] (send to filters), price_ranges [{label, min, max, count}] and filters_applied. When the site sends a keyword to one of its categories or straight to a product, redirected_to {type, category or product_id, url} says so (a category is then listed with your paging and sort). 1 credit. A not-found is charged; failed calls and refused inputs are not. Usually 3-20 s; set a client timeout of at least 180 s.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 10, 2027). Returns the API response as a dict.
 
         Args:
             query: Search keywords.
@@ -38462,7 +38462,7 @@ class _SallybeautyNamespace:
     ) -> dict[str, Any]:
         """One category of Sally Beauty (sallybeauty.com, the US beauty supply chain, and sallybeauty.ca) or its licensed-professional arm CosmoProf (cosmoprofbeauty.com, cosmoprofbeauty.ca), chosen by site. Scavio fetches the public page on request. Sally Beauty UK / Ireland is a separate storefront and is not covered. Sally Beauty prices in USD (sally-us) or CAD (sally-ca) as shown to a visitor who is not signed in; CosmoProf prices and stock are for signed-in licensed professionals, so they are null. By category id, sorted and filtered like search, with category_name. Returns page, page_size, sort, total, total_pages, has_more, count, items [{position, product_id, master_product_id (CosmoProf), name, brand, category, url, image, price, list_price (the regular price when a lower price applies), price_min / price_max (a range across sizes), currency, on_sale, clearance, promotions (callouts such as 20% off), rating, review_count, variation_count, variation_type (size, color), sizes (CosmoProf), pickup_eligible, same_day_delivery_eligible (CosmoProf)}], facets [{name, attribute_id, values [{value, count, selected}]}] (send to filters), price_ranges [{label, min, max, count}] and filters_applied. An unknown category id is a charged 404. 1 credit. A not-found is charged; failed calls and refused inputs are not. Usually 3-20 s; set a client timeout of at least 180 s.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 10, 2027). Returns the API response as a dict.
 
         Args:
             category: A category id as the site's menu names it, e.g. hair-color, shampoo, nails-clearance (Sally Beauty) or shampoo (CosmoProf).
@@ -38492,7 +38492,7 @@ class _SallybeautyNamespace:
     ) -> dict[str, Any]:
         """Clearance products of Sally Beauty (sallybeauty.com, the US beauty supply chain, and sallybeauty.ca) or its licensed-professional arm CosmoProf (cosmoprofbeauty.com, cosmoprofbeauty.ca), chosen by site. Scavio fetches the public page on request. Sally Beauty UK / Ireland is a separate storefront and is not covered. Sally Beauty prices in USD (sally-us) or CAD (sally-ca) as shown to a visitor who is not signed in; CosmoProf prices and stock are for signed-in licensed professionals, so they are null. Sally Beauty by department (hair_care, hair_color, nails, tools, beauty), CosmoProf in one list; sorted and filtered like search. On clearance items price is the clearance price and list_price the regular price. Returns page, page_size, sort, total, total_pages, has_more, count, items [{position, product_id, master_product_id (CosmoProf), name, brand, category, url, image, price, list_price (the regular price when a lower price applies), price_min / price_max (a range across sizes), currency, on_sale, clearance, promotions (callouts such as 20% off), rating, review_count, variation_count, variation_type (size, color), sizes (CosmoProf), pickup_eligible, same_day_delivery_eligible (CosmoProf)}], facets [{name, attribute_id, values [{value, count, selected}]}] (send to filters), price_ranges [{label, min, max, count}] and filters_applied. 1 credit. A not-found is charged; failed calls and refused inputs are not. Usually 3-20 s; set a client timeout of at least 180 s.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 10, 2027). Returns the API response as a dict.
 
         Args:
             site: sally-us (sallybeauty.com, USD, the default), sally-ca (sallybeauty.ca, CAD), cosmoprof-us (cosmoprofbeauty.com) or cosmoprof-ca (cosmoprofbeauty.ca). CosmoProf sells to licensed professionals: no prices or stock.
@@ -38517,7 +38517,7 @@ class _SallybeautyNamespace:
     ) -> dict[str, Any]:
         """One product of Sally Beauty (sallybeauty.com, the US beauty supply chain, and sallybeauty.ca) or its licensed-professional arm CosmoProf (cosmoprofbeauty.com, cosmoprofbeauty.ca), chosen by site. Scavio fetches the public page on request. Sally Beauty UK / Ireland is a separate storefront and is not covered. Sally Beauty prices in USD (sally-us) or CAD (sally-ca) as shown to a visitor who is not signed in; CosmoProf prices and stock are for signed-in licensed professionals, so they are null. Sally Beauty: product_id, master_product_id, type (master, variant, standard), name, brand, short_description, url, breadcrumb, images, price, list_price, price_range {min, max} (a product with sizes), on_sale, clearance {is_clearance, original_price}, availability {in_stock, message, out_of_stock_label, online_units (the site's exact count of units it can sell online), in_stock_date}, min_order_quantity, max_order_quantity, unit, promotions [{id, name, callout, details, type}], manufacturer_sku, manufacturer_name, rating, review_count, variations [{attribute, values [{sku, label, selectable, selected}]}], specs [{group, name, values}], pickup_eligible, same_day_delivery_eligible, ship_to_home and no_ship_states. Send a size's sku for that size's price and units. CosmoProf: the catalogue facts (name, brand_url, upc, manufacturer, rating, variations with each size's sku and upc, ingredients, prop65_warning, badges) with price and availability null. An unknown product is a charged 404. 1 credit. A not-found is charged; failed calls and refused inputs are not. Usually 3-20 s; set a client timeout of at least 180 s.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 10, 2027). Returns the API response as a dict.
 
         Args:
             product_id: A product id as items[].product_id lists it, or a size's variations[].values[].sku. Send product_id or url.
@@ -38539,7 +38539,7 @@ class _SallybeautyNamespace:
     ) -> dict[str, Any]:
         """Stores of Sally Beauty (sallybeauty.com, the US beauty supply chain, and sallybeauty.ca) or its licensed-professional arm CosmoProf (cosmoprofbeauty.com, cosmoprofbeauty.ca), chosen by site. Scavio fetches the public page on request. Sally Beauty UK / Ireland is a separate storefront and is not covered. near a ZIP / postal code or a point, within 15, 30, 50 or 100 miles, ordered by distance: store_id, name, address {line1, line2, city, state, postal_code, country}, latitude, longitude, distance_miles, phone, hours [{day, hours}], pickup_eligible and url. 1 credit. A not-found is charged; failed calls and refused inputs are not. Usually 3-20 s; set a client timeout of at least 180 s.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 10, 2027). Returns the API response as a dict.
 
         Args:
             site: sally-us (sallybeauty.com, USD, the default), sally-ca (sallybeauty.ca, CAD), cosmoprof-us (cosmoprofbeauty.com) or cosmoprof-ca (cosmoprofbeauty.ca). CosmoProf sells to licensed professionals: no prices or stock.
@@ -38565,7 +38565,7 @@ class _SallybeautyNamespace:
     ) -> dict[str, Any]:
         """In-store stock of one product at the Sally Beauty stores near a ZIP / postal code or a point (sally-us, sally-ca): product {product_id, name, brand, url, price, currency, online_units}, count, in_stock_count and stores [{store_id, name, address, distance_miles, phone, hours, pickup_eligible, url, stock {units (the store's exact count), in_stock, status}}], ordered by distance. A product with sizes is stocked per size: send a size's sku (a product with sizes is an unbilled 400 listing them). CosmoProf sites are refused (400): their store stock is for signed-in professionals. 1 credit. A not-found is charged; failed fetches and refused inputs are not. Usually 3-20 s; set a client timeout of at least 180 s.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 10, 2027). Returns the API response as a dict.
 
         Args:
             product_id: A product id as items[].product_id lists it, or a size's variations[].values[].sku. Send product_id or url.
@@ -38588,7 +38588,7 @@ class _SallybeautyNamespace:
     ) -> dict[str, Any]:
         """The search box suggestions of Sally Beauty (sallybeauty.com, the US beauty supply chain, and sallybeauty.ca) or its licensed-professional arm CosmoProf (cosmoprofbeauty.com, cosmoprofbeauty.ca), chosen by site. Scavio fetches the public page on request. Sally Beauty UK / Ireland is a separate storefront and is not covered. for what a shopper has typed: phrases, products [{product_id, name, brand, category, url, image, price, currency, rating, review_count, in_stock}], brands and popular_searches. 1 credit. A not-found is charged; failed calls and refused inputs are not. Usually 3-20 s; set a client timeout of at least 180 s.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 10, 2027). Returns the API response as a dict.
 
         Args:
             query: What a shopper has typed so far.
@@ -38605,7 +38605,7 @@ class _SallybeautyNamespace:
     ) -> dict[str, Any]:
         """The brand directory of Sally Beauty (sallybeauty.com, the US beauty supply chain, and sallybeauty.ca) or its licensed-professional arm CosmoProf (cosmoprofbeauty.com, cosmoprofbeauty.ca), chosen by site. Scavio fetches the public page on request. Sally Beauty UK / Ireland is a separate storefront and is not covered. brands [{name, slug, url}] (about 370 on Sally Beauty, 140 on CosmoProf). List a brand's products with search filters (ValueBrand on Sally Beauty, brandcustom on CosmoProf). 1 credit. A not-found is charged; failed fetches and refused inputs are not. Usually 3-20 s; set a client timeout of at least 180 s.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 10, 2027). Returns the API response as a dict.
 
         Args:
             site: sally-us (sallybeauty.com, USD, the default), sally-ca (sallybeauty.ca, CAD), cosmoprof-us (cosmoprofbeauty.com) or cosmoprof-ca (cosmoprofbeauty.ca). CosmoProf sells to licensed professionals: no prices or stock.
@@ -38623,7 +38623,7 @@ class _SallybeautyNamespace:
     ) -> dict[str, Any]:
         """Customer reviews and questions of one product of Sally Beauty (sally-us, sally-ca; CosmoProf sites are refused with a 400). Scavio fetches the public page on request. Page 1 as the product page shows it: average_rating, total_reviews, rating_distribution {1-5}, recommended {yes, no}, total, count, reviews [{review_id, rating, title, text, submitted_at, recommended, helpful_votes, unhelpful_votes, verified_purchaser, incentivized, syndicated, syndication_source, photos, secondary_ratings, brand_response}] (8), total_questions, total_answers and questions [{question_id, question, details, submitted_at, answer_count, answers [{answer_id, text, submitted_at, by_brand, best_answer, helpful_votes, unhelpful_votes}]}] (up to 10). No further pages. No reviewer or answerer names, locations or personal details. An unknown product is a charged 404. 1 credit. Usually 30-120 s; set a client timeout of at least 240 s.
 
-        Costs 1 credit. Returns the API response as a dict.
+        Costs 1 credit (2 from January 10, 2027). Returns the API response as a dict.
 
         Args:
             product_id: A product id as items[].product_id lists it, or a size's variations[].values[].sku. Send product_id or url.
